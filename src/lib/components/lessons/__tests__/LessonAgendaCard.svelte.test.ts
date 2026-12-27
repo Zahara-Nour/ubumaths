@@ -28,7 +28,7 @@ describe('LessonAgendaCard', () => {
 		await expect
 			.element(screen.getByRole('listitem'))
 			.toHaveTextContent('Mercredi 14 janvier, 19h20 - 20h20 (17h20 à Paris)');
-		await expect.element(screen.getByText('À l’heure de Doha (Qatar).')).toBeVisible();
+		await expect.element(screen.getByText('Heure locale : Doha (Qatar)')).toBeVisible();
 	});
 
 	it('annulé et déplacé sont dits en toutes lettres', async () => {

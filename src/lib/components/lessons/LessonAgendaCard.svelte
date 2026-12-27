@@ -61,7 +61,7 @@
 			{className ? `Prochains cours : ${className}` : 'Prochains cours'}
 		</Card.Title>
 		{#if agenda}
-			<Card.Description>À l’heure de {timeZoneLabel(agenda.time_zone)}.</Card.Description>
+			<Card.Description>Heure locale : {timeZoneLabel(agenda.time_zone)}</Card.Description>
 		{/if}
 	</Card.Header>
 	<Card.Content>

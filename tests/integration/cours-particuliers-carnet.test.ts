@@ -52,8 +52,9 @@ function day(days: number): string {
 	return new Date(Date.parse(`${today}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 }
 
-function must<T>(result: { data: T | null; error: { message: string } | null }): T {
-	if (result.error || result.data === null) throw new Error(result.error?.message ?? 'vide');
+function must<T>(result: { data: T; error: { message: string } | null }): NonNullable<T> {
+	if (result.error || result.data === null || result.data === undefined)
+		throw new Error(result.error?.message ?? 'vide');
 	return result.data;
 }
 
@@ -152,6 +153,7 @@ beforeAll(async () => {
 			.insert({
 				student_id: a.id,
 				email: 'parent-agenda@example.test',
+				email_hash: '', // recalculée par le trigger
 				status: 'confirmed',
 				confirmed_at: new Date().toISOString(),
 				source: 'teacher'

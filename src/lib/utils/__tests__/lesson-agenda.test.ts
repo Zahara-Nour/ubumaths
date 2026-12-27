@@ -100,11 +100,14 @@ describe('cours et vacances mêlés, dans l’ordre', () => {
 	const winter = { name: 'Vacances d’Hiver', start_date: '2027-02-13', end_date: '2027-02-28' };
 
 	it('vacances sans cours : « Pas de cours »', () => {
-		const items = agendaItems({
-			time_zone: 'Europe/Paris',
-			lessons: [lesson('2027-02-10'), lesson('2027-03-03')],
-			holidays: [winter]
-		});
+		const items = agendaItems(
+			{
+				time_zone: 'Europe/Paris',
+				lessons: [lesson('2027-02-10'), lesson('2027-03-03')],
+				holidays: [winter]
+			},
+			'2027-01-10'
+		);
 		expect(items.map((item) => (item.kind === 'holiday' ? item.text : item.lesson.date))).toEqual([
 			'2027-02-10',
 			'Pas de cours du 13 au 28 février 2027 : vacances d’Hiver',
@@ -114,12 +117,40 @@ describe('cours et vacances mêlés, dans l’ordre', () => {
 
 	it('un cours a lieu pendant les vacances : ne dit pas « Pas de cours »', () => {
 		const text = (status: AgendaLesson['status']) =>
-			agendaItems({
-				time_zone: 'Europe/Paris',
-				lessons: [{ ...lesson('2027-02-17'), status }],
-				holidays: [winter]
-			}).flatMap((item) => (item.kind === 'holiday' ? [item.text] : []));
+			agendaItems(
+				{
+					time_zone: 'Europe/Paris',
+					lessons: [{ ...lesson('2027-02-17'), status }],
+					holidays: [winter]
+				},
+				'2027-01-10'
+			).flatMap((item) => (item.kind === 'holiday' ? [item.text] : []));
 		expect(text('planned')).toEqual(['Vacances d’Hiver, du 13 au 28 février 2027']);
 		expect(text('cancelled')).toEqual(['Pas de cours du 13 au 28 février 2027 : vacances d’Hiver']);
+	});
+
+	it('vacances commencées : un cours a pu y avoir lieu, ne dit plus « Pas de cours »', () => {
+		const at = (today: string) =>
+			agendaItems({ time_zone: 'Europe/Paris', lessons: [], holidays: [winter] }, today)[0];
+		expect(at('2027-02-12')).toMatchObject({ text: expect.stringMatching(/^Pas de cours/) });
+		expect(at('2027-02-18')).toMatchObject({
+			text: 'Vacances d’Hiver, du 13 au 28 février 2027'
+		});
+	});
+
+	it('cours la veille à Paris, le premier jour des vacances à Auckland : pas de contradiction', () => {
+		const items = agendaItems(
+			{
+				time_zone: 'Pacific/Auckland',
+				lessons: [lesson('2027-02-12')],
+				holidays: [winter]
+			},
+			'2027-01-10'
+		);
+		expect(items[0]).toEqual({
+			kind: 'holiday',
+			text: 'Vacances d’Hiver, du 13 au 28 février 2027'
+		});
+		expect(items[1].kind).toBe('lesson');
 	});
 });

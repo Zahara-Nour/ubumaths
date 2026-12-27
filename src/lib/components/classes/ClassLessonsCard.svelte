@@ -253,7 +253,7 @@
 				<Card.Description>
 					À l’heure de Paris.
 					{#if timeZone !== PARIS}
-						L’élève et le parent lisent aussi l’heure de {timeZoneLabel(timeZone)}.
+						L’élève et le parent lisent aussi leur heure locale : {timeZoneLabel(timeZone)}.
 					{/if}
 				</Card.Description>
 			</div>

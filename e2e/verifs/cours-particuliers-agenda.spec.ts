@@ -38,7 +38,7 @@ function winterWednesday(week: number): string {
 async function expectAgenda(page: Page) {
 	const lessons = page.getByRole('listitem').filter({ hasText: '19h20 - 20h20 (17h20 à Paris)' });
 	await expect(page.getByText('Prochains cours')).toBeVisible();
-	await expect(page.getByText('À l’heure de Doha (Qatar).')).toBeVisible();
+	await expect(page.getByText('Heure locale : Doha (Qatar)')).toBeVisible();
 	await expect(lessons).toHaveCount(3);
 	await expect(lessons.nth(1)).toContainText('Annulé');
 	await expect(lessons.nth(2)).toContainText('Déplacé');
@@ -115,7 +115,7 @@ test('fuseau réglé par le prof, puis mêmes cours pour l’élève et le paren
 	await page.getByRole('option', { name: 'Doha (Qatar)' }).click();
 	await expect(page.getByText('Fuseau enregistré')).toBeVisible();
 	await expect(
-		panel.getByText('L’élève et le parent lisent aussi l’heure de Doha (Qatar).')
+		panel.getByText('L’élève et le parent lisent aussi leur heure locale : Doha (Qatar).')
 	).toBeVisible();
 	// Le prof garde l'heure de Paris
 	await expect(panel.getByText('17h20 - 18h20')).toHaveCount(3);

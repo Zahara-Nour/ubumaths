@@ -10,7 +10,7 @@
  */
 
 import { formatHolidayRange, isHolidayDate } from '#lib/utils/class-holidays.ts';
-import { formatLessonDay } from '#lib/utils/class-lessons.ts';
+import { formatLessonDay, parisNow } from '#lib/utils/class-lessons.ts';
 import { formatTimeDisplay } from '#lib/utils/schedule.ts';
 
 // ============================================================================
@@ -192,28 +192,45 @@ export function lessonLine(
 	};
 }
 
-/** Cours et vacances mêlés, dans l'ordre des dates. */
-export function agendaItems(agenda: LessonAgenda): AgendaItem[] {
-	const dated: { date: string; item: AgendaItem }[] = [
-		...agenda.holidays.map((holiday) => ({
-			date: holiday.start_date,
-			item: { kind: 'holiday' as const, text: holidayText(holiday, agenda.lessons) }
-		})),
-		...agenda.lessons.map((lesson) => ({
-			date: lesson.date,
-			item: { kind: 'lesson' as const, lesson }
-		}))
-	];
-	// Tri stable : le premier jour des vacances passe avant un cours du même jour.
-	return dated.sort((a, b) => a.date.localeCompare(b.date)).map(({ item }) => item);
+/** Jour du cours chez l'élève, `AAAA-MM-JJ`. */
+function localDate(lesson: AgendaLesson, timeZone: string): string {
+	if (timeZone === PARIS) return lesson.date;
+	try {
+		return wallClock(parisInstant(lesson.date, lesson.start), timeZone).date;
+	} catch {
+		return lesson.date;
+	}
 }
 
-/** « Pas de cours du … » seulement si c'est vrai : une série maintenue a lieu pendant les vacances. */
-function holidayText(holiday: AgendaHoliday, lessons: AgendaLesson[]): string {
+/** Cours et vacances mêlés, dans l'ordre des jours affichés. `today` : jour de Paris. */
+export function agendaItems(agenda: LessonAgenda, today: string = parisNow().date): AgendaItem[] {
+	const lessons = agenda.lessons.map((lesson) => ({
+		date: localDate(lesson, agenda.time_zone),
+		item: { kind: 'lesson' as const, lesson }
+	}));
+	// Jours avec cours, à Paris et chez l'élève : ils diffèrent parfois.
+	const lessonDays = lessons
+		.filter(({ item }) => item.lesson.status === 'planned')
+		.flatMap(({ date, item }) => [date, item.lesson.date]);
+	const holidays = agenda.holidays.map((holiday) => ({
+		date: holiday.start_date,
+		item: { kind: 'holiday' as const, text: holidayText(holiday, lessonDays, today) }
+	}));
+	// Tri stable : le premier jour des vacances passe avant un cours du même jour.
+	return [...holidays, ...lessons]
+		.sort((a, b) => a.date.localeCompare(b.date))
+		.map(({ item }) => item);
+}
+
+/**
+ * « Pas de cours du … » seulement si c'est sûr : une série maintenue a lieu pendant les vacances,
+ * et, une fois celles-ci commencées, un cours a pu y avoir lieu (les cours passés ne sont pas lus).
+ */
+function holidayText(holiday: AgendaHoliday, lessonDays: string[], today: string): string {
 	const range = formatHolidayRange(holiday);
-	const hasLesson = lessons.some(
-		(lesson) => lesson.status === 'planned' && isHolidayDate(lesson.date, [holiday])
-	);
-	if (hasLesson) return `${holiday.name}, ${range}`;
+	const started = holiday.start_date <= today;
+	if (started || lessonDays.some((day) => isHolidayDate(day, [holiday]))) {
+		return `${holiday.name}, ${range}`;
+	}
 	return `Pas de cours ${range} : ${holiday.name.replace(/^Vacances/, 'vacances')}`;
 }
