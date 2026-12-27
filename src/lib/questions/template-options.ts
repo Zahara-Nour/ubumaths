@@ -19,6 +19,8 @@ const templateOptionSchema = z.object({
 	grades: z.array(z.string()),
 	level: z.number().nullable(),
 	draft: z.boolean(),
+	/** Carte de cours : l'élève s'évalue lui-même */
+	courseCard: z.boolean().optional(),
 	/** Notion ou sous-notion où le modèle est rangé */
 	notion: z.string().nullable()
 });

@@ -37,6 +37,8 @@
 		options: TemplateOption[] | null;
 		/** La lecture des modèles a échoué */
 		failed: boolean;
+		/** « Me tester » : ne pas proposer les cartes de cours, que l'élève évalue lui-même */
+		excludeCourseCards?: boolean;
 		onRetry: () => void;
 	}
 
@@ -45,7 +47,15 @@
 	const MAX_TEMPLATES = 50;
 
 	// Variables
-	let { title, hint, ids = $bindable(), options, failed, onRetry }: Props = $props();
+	let {
+		title,
+		hint,
+		ids = $bindable(),
+		options,
+		failed,
+		excludeCourseCards = false,
+		onRetry
+	}: Props = $props();
 
 	const uid = $props.id();
 	let query = $state('');
@@ -56,7 +66,9 @@
 	const results = $derived(
 		options === null
 			? null
-			: searchTemplateOptions(options, query)?.filter((o) => !ids.includes(o.id))
+			: searchTemplateOptions(options, query)?.filter(
+					(o) => !ids.includes(o.id) && !(excludeCourseCards && o.courseCard)
+				)
 	);
 
 	// Functions

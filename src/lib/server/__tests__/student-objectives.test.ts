@@ -16,6 +16,7 @@ import { practiceReturn } from '#lib/navigation/return-links.ts';
 const T1 = '11111111-1111-4111-8111-111111111111';
 const T2 = '22222222-2222-4222-8222-222222222222';
 const DRAFT = '33333333-3333-4333-8333-333333333333';
+const COURSE_CARD = '55555555-5555-4555-8555-555555555555';
 const CHAPTER = '99999999-9999-4999-8999-999999999999';
 
 type Row = Record<string, unknown>;
@@ -51,7 +52,8 @@ const TEMPLATES: Result = {
 	data: [
 		{ id: T1, status: 'published' },
 		{ id: T2, status: 'published' },
-		{ id: DRAFT, status: 'draft' }
+		{ id: DRAFT, status: 'draft' },
+		{ id: COURSE_CARD, status: 'published', options: { courseCard: true } }
 	],
 	error: null
 };
@@ -170,6 +172,18 @@ describe('loadStudentObjectives', () => {
 		expect(items.map((o) => o.study.mastery)).toEqual([null, null]);
 		expect(items.map((o) => o.study.testHref)).toEqual([null, null]);
 		expect(items[1].study.practiceHref).toBeNull();
+	});
+
+	it('carte de cours (auto-évaluée) : jamais dans « me tester », gardée dans « m’entraîner »', async () => {
+		const [seule, mixte] = await load({ data: [], error: null }, [
+			objective('o-1', [COURSE_CARD], [COURSE_CARD]),
+			objective('o-2', [], [T1, COURSE_CARD])
+		]);
+		expect(seule.study.mastery).toBeNull();
+		expect(seule.study.testHref).toBeNull();
+		expect(seule.study.practiceHref).toContain(COURSE_CARD);
+		expect(mixte.study.mastery).toEqual({ mastered: 0, total: 1, started: false });
+		expect(mixte.study.testHref).not.toContain(COURSE_CARD);
 	});
 
 	it('aucun brouillon ni disparu ne part vers l’élève', async () => {

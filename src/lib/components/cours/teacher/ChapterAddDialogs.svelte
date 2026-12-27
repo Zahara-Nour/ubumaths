@@ -573,6 +573,7 @@
 				title="Me tester"
 				hint="Les questions à réussir pour valider l’objectif. Sans aucune question publiée, l’élève le coche lui-même."
 				bind:ids={testTemplateIds}
+				excludeCourseCards
 				options={templateOptions}
 				failed={templateOptionsFailed}
 				onRetry={chargerModeles}

@@ -13,6 +13,7 @@ import { loadObjectiveMastery } from '../objective-mastery';
 // Données fictives
 const T1 = '11111111-1111-4111-8111-111111111111';
 const T2 = '22222222-2222-4222-8222-222222222222';
+const COURSE_CARD = '55555555-5555-4555-8555-555555555555';
 const DRAFT = '33333333-3333-4333-8333-333333333333';
 
 type Row = Record<string, unknown>;
@@ -53,7 +54,8 @@ const TEMPLATES: Result = {
 	data: [
 		{ id: T1, status: 'published' },
 		{ id: T2, status: 'published' },
-		{ id: DRAFT, status: 'draft' }
+		{ id: DRAFT, status: 'draft' },
+		{ id: COURSE_CARD, status: 'published', options: { courseCard: true } }
 	],
 	error: null
 };
@@ -161,7 +163,9 @@ describe('loadObjectiveMastery', () => {
 				{ id: 'o-1', testTemplateIds: [T1, DRAFT] },
 				{ id: 'o-2', testTemplateIds: [DRAFT] },
 				{ id: 'o-3', testTemplateIds: ['44444444-4444-4444-8444-444444444444'] },
-				{ id: 'o-4', testTemplateIds: [] }
+				{ id: 'o-4', testTemplateIds: [] },
+				// Une carte de cours s'auto-évalue : elle ne compte pas non plus
+				{ id: 'o-5', testTemplateIds: [COURSE_CARD] }
 			]
 		);
 		const m = await result;

@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées ; phase 0 du site validée par David le 2026-12-27. Étape 3 en trois PR :
-  (1) base de données : #4723, en prod ; (2) côté prof : boîte de l'objectif et état calculé du tableau
-  (#4728, mergée le 2026-12-27, pas encore déployée) ; (3) côté élève : à faire.
-- **Prochaine action** : PR 3, côté élève (section « Phase 0 du site ») : état à la place de la case,
-  « M'entraîner » et « Me tester », groupes repliables, avancement du chapitre, « Réviser ce chapitre ».
-- **Ensuite** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon, relus par
-  David dans `/dev/modeles`.
-- **En attente de David** : rien.
-- **Pièges** : l'élève voit encore une case à cocher ; `readStudentMastery` n'a pas `ignoreHelped`, et
-  l'élève reçoit les listes avec brouillons et disparus (voir « PR 2, côté prof »). Un modèle partagé ne se découpe pas sur place (voir plus bas).
-- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour la PR 3.
+- **État** : étapes 1 et 2 validées. Étape 3 (le site) finie : base (#4723, en prod), côté prof (#4728), côté
+  élève (#4730, mergée le 2026-12-27), puis la règle « seules comptent les réponses corrigées par le site »
+  (branche `fix/objectifs-reponses-corrigees`). #4728 et la suite ne sont pas déployées.
+- **Prochaine action** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon,
+  relus par David dans `/dev/modeles`.
+- **En attente de David** : faire compter les révisions en saisie et en QCM, que le site corrige mais enregistre
+  `student_self` ? (Recommandé : oui ; elles passeraient aussi de « déclaré » à « prouvé » dans le suivi du
+  prof.) Et : « M'entraîner » pose au moins 5 questions, choix à confirmer.
+- **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
+  une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas).
+- **Worktree** : `ubumaths-wt-objectifs-chapitre-reponses`, retiré au merge.
 
 ## Tranché par David (2026-12-27)
 

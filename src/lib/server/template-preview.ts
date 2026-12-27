@@ -37,7 +37,11 @@ import { toSeriesType, type SeriesType } from '#lib/validation/series-type.ts';
 import { buildSeriesLink, totalQuestions, type SeriesItem } from '#lib/validation/series.ts';
 import { buildCheckBlock } from '#lib/utils/chapter-check-block.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
-import { objectiveStudy, readPublishedIds } from '#lib/server/objective-mastery.ts';
+import {
+	objectiveStudy,
+	readUsableTemplates,
+	type UsableTemplates
+} from '#lib/server/objective-mastery.ts';
 import { seriesMastery, templateMastery } from '#lib/server/series-mastery.ts';
 import { readSeriesNotions, type NotionRead } from '#lib/server/chapter-series.ts';
 import { fetchTrackLabels } from '#lib/server/worksheets/track-labels.ts';
@@ -113,8 +117,8 @@ export interface TemplatePreviewInput {
 	/** Séries relues, par `series_id` ; `null` = lecture en échec. */
 	series: Map<string, PreviewSeriesSource> | null;
 	notions: ReadonlyMap<string, NotionRead>;
-	/** Modèles publiés des objectifs ; `null` = lecture en échec. */
-	publishedTemplateIds: ReadonlySet<string> | null;
+	/** Modèles des objectifs qui servent ; `null` = lecture en échec. */
+	usableTemplates: UsableTemplates | null;
 }
 
 export interface PreviewDocument {
@@ -341,7 +345,7 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 					groupName: i.groupName,
 					displayOrder: i.displayOrder,
 					isCompleted: false,
-					study: objectiveStudy(i, input.publishedTemplateIds, templateMastery([]), (href) =>
+					study: objectiveStudy(i, input.usableTemplates, templateMastery([]), (href) =>
 						fromTemplatePreview(href, templateId)
 					)
 				}))
@@ -479,7 +483,7 @@ export async function loadTemplatePreview(
 		supabase
 	);
 
-	const publishedTemplateIds = await readPublishedIds(supabase, [
+	const usableTemplates = await readUsableTemplates(supabase, [
 		...new Set(
 			content.checklistItems.flatMap((i) => [...i.practiceTemplateIds, ...i.testTemplateIds])
 		)
@@ -488,7 +492,7 @@ export async function loadTemplatePreview(
 	return buildTemplatePreview({
 		templateId,
 		content,
-		publishedTemplateIds,
+		usableTemplates,
 		exercises: exercices.error
 			? null
 			: new Map((exercices.data ?? []).map((e) => [e.id, { title: e.title }])),

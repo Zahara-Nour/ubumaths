@@ -45,15 +45,34 @@ const row = (id: string, title: string, status = 'published', node: string | nul
 });
 
 describe('GET /api/teacher/template-options', () => {
-	it('rend tous les modèles, triés, brouillons marqués', async () => {
+	it('rend tous les modèles, triés, brouillons et cartes de cours marqués', async () => {
 		const { response, setHeaders } = call('teacher', {
-			data: [row('b', 'Zéro', 'draft', null), row('a', 'Équation')],
+			data: [
+				{ ...row('b', 'Zéro', 'draft', null), course_card: true },
+				{ ...row('a', 'Équation'), course_card: null }
+			],
 			error: null
 		});
 		expect(await (await response).json()).toEqual({
 			templates: [
-				{ id: 'a', title: 'Équation', grades: ['4'], level: 1, draft: false, notion: 'Équations' },
-				{ id: 'b', title: 'Zéro', grades: ['4'], level: 1, draft: true, notion: null }
+				{
+					id: 'a',
+					title: 'Équation',
+					grades: ['4'],
+					level: 1,
+					draft: false,
+					courseCard: false,
+					notion: 'Équations'
+				},
+				{
+					id: 'b',
+					title: 'Zéro',
+					grades: ['4'],
+					level: 1,
+					draft: true,
+					courseCard: true,
+					notion: null
+				}
 			]
 		});
 		expect(setHeaders).toHaveBeenCalledWith({ 'Cache-Control': 'private, no-store' });
