@@ -11,7 +11,7 @@ import { render } from 'vitest-browser-svelte';
 import ChoiceList from '../ChoiceList.svelte';
 import type { ExpectedStatus } from '#lib/questions/simple-correction.ts';
 
-type Item = { content: string; status?: ExpectedStatus; checked?: boolean };
+type Item = { content: string; status?: ExpectedStatus };
 
 async function show(items: Item[]) {
 	const main = document.body.appendChild(document.createElement('main'));
@@ -26,9 +26,9 @@ const lines = (container: HTMLElement) => [
 describe('statuts : bon coché, coché à tort, bon oublié', () => {
 	it('état et libellé de chaque choix', async () => {
 		const { container } = await show([
-			{ content: 'c', checked: false, status: 'unoptimal' },
-			{ content: 'a', checked: true, status: 'correct' },
-			{ content: 'b', checked: true, status: 'incorrect' }
+			{ content: 'c', status: 'unoptimal' },
+			{ content: 'a', status: 'correct' },
+			{ content: 'b', status: 'incorrect' }
 		]);
 		const items = lines(container);
 		expect(items.map((li) => li.getAttribute('data-status'))).toEqual([
@@ -44,10 +44,10 @@ describe('statuts : bon coché, coché à tort, bon oublié', () => {
 
 describe('corrigé (David, 2026-12-27) : cadre vert = attendu, pastille = coché', () => {
 	const items: Item[] = [
-		{ content: 'neutre', checked: false, status: 'neutral' },
-		{ content: 'juste', checked: true, status: 'correct' },
-		{ content: 'tort', checked: true, status: 'incorrect' },
-		{ content: 'oubli', checked: false, status: 'unoptimal' }
+		{ content: 'neutre', status: 'neutral' },
+		{ content: 'juste', status: 'correct' },
+		{ content: 'tort', status: 'incorrect' },
+		{ content: 'oubli', status: 'unoptimal' }
 	];
 	const badge = (li: Element) =>
 		li.querySelector('[data-choice-badge]')?.getAttribute('data-choice-badge') ?? null;
@@ -77,8 +77,8 @@ describe('corrigé (David, 2026-12-27) : cadre vert = attendu, pastille = coché
 
 	it('rien coché : les bons choix seuls, sans pastille', async () => {
 		const { container } = await show([
-			{ content: 'a', checked: false, status: 'neutral' },
-			{ content: 'b', checked: false, status: 'solution' }
+			{ content: 'a', status: 'neutral' },
+			{ content: 'b', status: 'solution' }
 		]);
 		expect(lines(container)).toHaveLength(1);
 		expect(badge(lines(container)[0])).toBeNull();
@@ -92,10 +92,10 @@ describe('corrigé (David, 2026-12-27) : cadre vert = attendu, pastille = coché
 			props: {
 				corrected: true,
 				items: [
-					{ content: '$$(x+5)^2=x^2+10x+25$$', checked: true, status: 'correct' },
-					{ content: '$$(x+5)^2=x^2+5x+25$$', checked: true, status: 'incorrect' },
-					{ content: '$$(x-5)(x+5)=x^2-25$$', checked: false, status: 'unoptimal' },
-					{ content: '$(x+5)^2=x^2+10x+25$', checked: true, status: 'incorrect' }
+					{ content: '$$(x+5)^2=x^2+10x+25$$', status: 'correct' },
+					{ content: '$$(x+5)^2=x^2+5x+25$$', status: 'incorrect' },
+					{ content: '$$(x-5)(x+5)=x^2-25$$', status: 'unoptimal' },
+					{ content: '$(x+5)^2=x^2+10x+25$', status: 'incorrect' }
 				]
 			}
 		});
@@ -134,8 +134,8 @@ describe('choix d’horloges (chantier horloge, décision 5)', () => {
 	it('un choix en bloc ```horloge est dessiné, à 3 cm, pas affiché en texte brut', async () => {
 		const clock = (h: number) => `\`\`\`horloge\nheure: ${h} h\n\`\`\``;
 		const { container } = await show([
-			{ content: clock(3), checked: false, status: 'unoptimal' },
-			{ content: clock(9), checked: true, status: 'incorrect' }
+			{ content: clock(3), status: 'unoptimal' },
+			{ content: clock(9), status: 'incorrect' }
 		]);
 		const items = lines(container);
 		expect(text(items[0])).not.toContain('```');
@@ -162,7 +162,6 @@ describe('choix qui ne sont qu’une formule $$…$$ (QCM « Comparer deux nombr
 		const { container } = await show(
 			symboles.map((item, i) => ({
 				...item,
-				checked: i === 0,
 				status: i === 0 ? 'correct' : 'unoptimal'
 			}))
 		);
