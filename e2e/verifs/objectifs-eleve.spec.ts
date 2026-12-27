@@ -54,11 +54,12 @@ async function settle(page: Page): Promise<void> {
 test.beforeAll(async () => {
 	assertLocalServerEnv();
 	await cleanup();
-	// Des modèles à indice, auxquels cet élève n'a jamais répondu : l'état part du gris
+	// Des modèles dont CHAQUE variation a un indice (elle est tirée au hasard), auxquels cet élève n'a jamais répondu : l'état part du gris
 	const rows = await sql<{ id: string }>(
 		`select t.id from question_templates t
-		 where t.status = 'published' and t.variations::text like '%"hint"%'
-		 and t.variations::text like '%expectedAnswer%'
+		 where t.status = 'published' and jsonb_array_length(t.variations::jsonb) > 0
+		 and not exists (select 1 from jsonb_array_elements(t.variations::jsonb) v
+			where coalesce(v->>'hint', '') = '' or v->'blanks'->0->>'expectedAnswer' is null)
 		 and not exists (select 1 from skill_attempts a where a.template_id = t.id
 			and a.student_id = (select id from auth.users where email = $1))
 		 order by t.id limit 2`,
