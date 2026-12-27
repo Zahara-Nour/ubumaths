@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 5 prête à ouvrir._
+_Mis à jour le 2026-12-27, PR 5 mergée._
 
-- **État** : PR 1 (#4708), PR 2 (#4714), PR 3 (#4722) mergées et **déployées** (0.184.0) ; PR 4 (#4724, S3 : compte existant) mergée, migration `20261227123721` en prod, code à déployer. PR 5 (S5 : nom de la classe neuve) codée et testée
-- **Prochaine action** : ouvrir la PR 5, `pnpm pr:merger`, `db:migrate` de `20261227131312` ; puis clore : verser le durable dans `docs/systeme/`, archiver ce journal
-- **En attente de David** : rien (`deploy:prod` quand il voudra, après la PR 5)
+- **État** : tout est codé. PR 1 à 3 **déployées** (0.184.0) ; PR 4 (#4724, compte existant) et PR 5 (#4725, nom de la classe) mergées, migrations `20261227123721` et `20261227131312` en prod, code à déployer. Dernière PR ouverte : politique de confidentialité 1.11 (`fix/parcours-inscription-confidentialite`)
+- **Prochaine action** : une fois cette PR mergée, clore : `status: clos`, journal déplacé dans `docs/archive/wip/` (le durable est déjà dans `docs/systeme/`)
+- **En attente de David** : rien (`deploy:prod` quand il voudra)
 - **Pièges en cours** : ajouter un élève à un groupe existant active le carnet de tout le groupe ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; retour arrière du code de la PR 4 : annuler d'abord les passages ouverts ; écarts laissés hors lot : L280, E126
-- **Worktree / branche** : `ubumaths-wt-parcours-inscription-nom-classe`, `feat/parcours-inscription-nom-classe`
+- **Worktree / branche** : `ubumaths-wt-parcours-inscription-confidentialite`, `fix/parcours-inscription-confidentialite`
 
 ## Demande de David (2026-12-27)
 
@@ -90,6 +90,7 @@ David (prof et admin) seulement ; l'élève voit la sienne ; ni les autres élè
 - **PR 2** : S2 sans l'adresse de l'élève (texte, tous âges, choix de classe, carnet, codes fermés).
 - **PR 3** : S4 (adresse de l'élève : confirmation, connexion, mot de passe oublié) et son champ dans S2.
 - **PR 4** : S3 (compte existant).
+- **PR 5** : S5 (nom de la classe neuve), ajoutée le 2026-12-27.
 
 PR 2 à 4 : tests d'intégration, `code-reviewer` et `security-auditor`.
 
