@@ -6,7 +6,8 @@ import {
 	controlerModelesObjectifs,
 	ecartsObjectifs,
 	lignesObjectifs,
-	lireObjectifs
+	lireObjectifs,
+	planRetrait
 } from '../lib/objectifs-chapitre';
 
 const M1 = '00000001-0000-4000-8000-000000000000';
@@ -26,6 +27,7 @@ const objectif = (content: string) => ({
 const contenu = () => ({
 	modeleDeChapitre: { titre: 'Chapitre', id: MODELE },
 	section: 'Le cours' as string | null,
+	seriesRemplacees: [] as { id: string; titre: string }[],
 	objectifs: [objectif('Développer'), objectif('Factoriser')]
 });
 function fichier(c: unknown): string {
@@ -106,5 +108,29 @@ describe('ecartsObjectifs', () => {
 		const base = enBase();
 		base[0].display_order = 9;
 		expect(ecartsObjectifs(contenu(), SECTION, base)).toEqual(['ordre des objectifs différent']);
+	});
+});
+
+describe('planRetrait', () => {
+	const series = [
+		{ id: M1, titre: 'Une' },
+		{ id: M2, titre: 'Deux' }
+	];
+	const ligne = (series_id: string, title: string, retired_at: string | null = null) => ({
+		id: MODELE,
+		series_id,
+		title,
+		retired_at
+	});
+	it('retire les séries nommées et jamais les autres', () => {
+		const autre = ligne(SECTION, 'Cours');
+		const plan = planRetrait(series, [ligne(M1, 'Une'), autre, ligne(M2, 'Deux')]);
+		expect(plan.aRetirer.map((l) => l.series_id)).toEqual([M1, M2]);
+		expect(plan.refus).toEqual([]);
+	});
+	it('saute une série déjà retirée ou absente, refuse un titre différent', () => {
+		expect(planRetrait(series, [ligne(M1, 'Une', '2026-12-27')]).deja).toEqual(['Une', 'Deux']);
+		const plan = planRetrait(series, [ligne(M1, 'Cours'), ligne(M2, 'Deux')]);
+		expect(plan.refus).toEqual(['« Une » : la base dit « Cours »']);
 	});
 });

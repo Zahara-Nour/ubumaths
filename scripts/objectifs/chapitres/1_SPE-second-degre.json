@@ -4,6 +4,36 @@
 		"id": "0be4f7e7-9e33-48b8-857c-417dcc974dae"
 	},
 	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "877d21ee-a48f-4364-827d-4845985798cd",
+			"titre": "1ère Spé · Formes d'un trinôme · Applications"
+		},
+		{
+			"id": "3e5b1466-92a3-4487-ace7-08cbd620f3a7",
+			"titre": "1ère Spé · Racines et factorisation · Applications"
+		},
+		{
+			"id": "c524d305-bc8e-4466-af52-b13e9ff34a50",
+			"titre": "1ère Spé · Parabole · Applications"
+		},
+		{
+			"id": "2aca0076-5d19-4806-89aa-f18957df7db7",
+			"titre": "1ère Spé · Équations du second degré · Applications"
+		},
+		{
+			"id": "7d34c9ce-29d7-4adb-b49a-d7935053c2ba",
+			"titre": "1ère Spé · Signe d'un trinôme · Applications"
+		},
+		{
+			"id": "eeb991a3-bb2e-4c08-8c1b-f2b7c59aeabb",
+			"titre": "1ère Spé · Inéquations · Applications"
+		},
+		{
+			"id": "ff255615-52d1-4197-ac5c-06a2e1937f5a",
+			"titre": "1ère Spé · Choisir une forme pour résoudre · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Reconnaître une fonction du second degré et dire sous quelle forme elle est écrite",
