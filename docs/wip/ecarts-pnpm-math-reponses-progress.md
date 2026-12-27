@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-27, phase 0 posée._
 
 - **État** : V326 et V327 vérifiés, tous deux encore vrais ; corrigés sur la branche, tests verts.
-- **Prochaine action** : revue, PR, merge, puis clore le lot (registre, `ecarts-lots.md`, archivage).
+- **Prochaine action** : merge de la PR, puis clore le lot (registre, `ecarts-lots.md`, archivage).
 - **En attente de David** : rien.
 - **Pièges** : `result.output` de la conduite est le texte brut du moteur, attendu par des tests de `src/lib/atelier` et de `mathAST/cli` : ne pas le changer là, `pnpm math` lit `answerText`.
 - **Worktree / branche** : `ubumaths-wt-ecarts-pnpm-math-reponses`, `fix/ecarts-pnpm-math-reponses`.
@@ -37,3 +37,4 @@ registre), `pnpm math` écrit `output` (le texte du moteur).
   `answer`. Il fallait plus qu'ôter un préfixe : `.intégrer 0,5x` écrivait `{1/4}x^2` là où
   l'Atelier dit `0,25 x^2`. L'Atelier et la calculatrice ne changent pas (`output` intact).
 - Reste, hors du lot : `.dériver` rappelle la question (`d/dx(x^3/2) = …`), noté dans `pnpm-math.md`.
+- 2026-12-27 : revue (`code-reviewer`) sans défaut introduit ; deux écritures déjà là sur des lignes de sonde (`.s x*0/x`, `.s x/x+20° avec x ≠ 0`), pas inscrites : aucun cas réel.
