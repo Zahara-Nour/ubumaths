@@ -6,7 +6,7 @@
  * (« 1+ ») ; une fiche mélangée se numérote en continu, sans numéro posé (Q18).
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeAll } from 'vitest';
 import {
 	tableMock,
 	twoLevelExercise,
@@ -128,6 +128,11 @@ async function fetchCopy(config: Record<string, unknown>): Promise<StudentView> 
 // ============================================================================
 // TESTS
 // ============================================================================
+
+// Charge l'API avant les tests : sinon le premier paie tout son chargement et peut dépasser 5 s en CI
+beforeAll(async () => {
+	await import('../+server');
+}, 60_000);
 
 describe('API élève : copie d’une déclinaison', () => {
 	it('garde les seules lignes de la déclinaison, avec leur numéro', async () => {

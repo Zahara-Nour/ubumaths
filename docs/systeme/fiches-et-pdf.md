@@ -320,7 +320,7 @@ Le Markdown → Typst lui-même vit dans ubumark : `src/lib/ubumark/generators/t
   `[id]/` (édition + `PdfPreview`), `templates/` (gabarits perso), `[id]/assignments/[assignmentId]/`
   (`preview/` vue élève, `copies/` une copie par élève à son nom, `progress/`, `reports/`
   signalements).
-- Élève : `src/routes/(protected)/dashboard/student/worksheets/` (liste, `[assignmentId]/`). La liste
+- Élève : `src/routes/(protected)/dashboard/student/worksheets/` (liste, `[assignmentId]/`). L'écran d'une fiche (`StudentWorksheetScreen.svelte`) et le calcul de ses exercices (`server/worksheets/student-sheet-content.ts`) servent aussi à l'aperçu d'un modèle de chapitre (`server/worksheets/preview-worksheet.ts` : sans affectation, guidage par défaut, sans date ni correction ; rien n'est enregistré). La liste
   s'ouvre depuis « Mon travail » (« Toutes mes fiches ») et y revient par « Retour à Mon travail ».
 - Résolution de références, sans page propre (elles redirigent) : `exercice/[id]/` côté prof et côté
   élève (lien `[[worksheet_exercise:<id>|…]]`, identifiant de la jonction `worksheet_exercises`) et

@@ -11,9 +11,12 @@
 
 	// Props
 	let {
-		assignmentId
+		assignmentId,
+		preview = false
 	}: {
 		assignmentId?: string;
+		/** Aperçu d'un modèle : liste vide, rien n'est demandé */
+		preview?: boolean;
 	} = $props();
 
 	// State
@@ -52,6 +55,10 @@
 	 * Load reports with current filters
 	 */
 	async function loadReports() {
+		if (preview) {
+			loading = false;
+			return;
+		}
 		loading = true;
 
 		try {

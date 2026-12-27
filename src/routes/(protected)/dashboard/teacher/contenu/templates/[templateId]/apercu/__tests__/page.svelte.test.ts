@@ -1,8 +1,8 @@
 /**
  * Aperçu d'un modèle : bandeau, retour au modèle, modèle vide, partie illisible,
- * et un rendu en lecture seule (pas de case d'objectif).
+ * objectifs cochables à l'écran seulement, et liens vers les pages de l'aperçu.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import Page from '../+page.svelte';
@@ -43,7 +43,15 @@ describe('aperçu d’un modèle de chapitre', () => {
 						items: [
 							{
 								kind: 'checklist',
-								items: [{ id: 'c1', content: 'Savoir calculer', description: null }]
+								items: [
+									{
+										id: 'c1',
+										content: 'Savoir calculer',
+										description: null,
+										displayOrder: 0,
+										isCompleted: false
+									}
+								]
 							}
 						]
 					}
@@ -52,18 +60,80 @@ describe('aperçu d’un modèle de chapitre', () => {
 		});
 		await expect.element(page.getByText('(fiches)', { exact: false })).toBeVisible();
 		await expect.element(page.getByText('Savoir calculer')).toBeVisible();
-		await expect.element(page.getByRole('checkbox')).not.toBeInTheDocument();
 	});
 
-	it('un exercice ouvre la page du professeur, qui revient à l’aperçu', async () => {
-		const href = `/dashboard/teacher/contenu/exercices/e1?depuis=apercu-modele&modele=${MODELE}`;
+	it('un objectif se coche à l’écran : avancement à jour, rien ne part', async () => {
+		const fetchMock = vi.fn();
+		vi.stubGlobal('fetch', fetchMock);
 		await render(Page, {
 			data: donnees({
 				plan: [
-					{ id: 'non-classe', title: null, items: [{ kind: 'exercise', title: 'Limites', href }] }
+					{
+						id: 'non-classe',
+						title: null,
+						items: [
+							{
+								kind: 'checklist',
+								items: [
+									{
+										id: 'c1',
+										content: 'Savoir calculer',
+										description: null,
+										displayOrder: 0,
+										isCompleted: false
+									}
+								]
+							}
+						]
+					}
 				]
 			})
 		});
-		await expect.element(page.getByRole('link', { name: /Limites/ })).toHaveAttribute('href', href);
+		await expect.element(page.getByText('0/1 complete')).toBeVisible();
+		await page.getByRole('checkbox').click();
+		await expect.element(page.getByText('1/1 complete')).toBeVisible();
+		await expect.element(page.getByText('Tous les objectifs sont atteints !')).toBeVisible();
+		expect(document.querySelector('form')).toBeNull();
+		expect(fetchMock).not.toHaveBeenCalled();
+		vi.unstubAllGlobals();
+	});
+
+	it('un exercice et une fiche ouvrent les pages de l’aperçu, la fiche par la carte élève', async () => {
+		const apercu = `/dashboard/teacher/contenu/templates/${MODELE}/apercu`;
+		await render(Page, {
+			data: donnees({
+				plan: [
+					{
+						id: 'non-classe',
+						title: null,
+						items: [
+							{ kind: 'exercise', title: 'Limites', href: `${apercu}/exercice/e1` },
+							{
+								kind: 'worksheet',
+								href: `${apercu}/fiche/w1`,
+								worksheet: {
+									assignment_id: 'w1',
+									worksheet_id: 'w1',
+									title: 'Calculs',
+									type: 'worksheet',
+									class_id: null,
+									class_name: null,
+									available_from: null,
+									closes_at: null,
+									show_corrections: false,
+									exercise_count: 3
+								}
+							}
+						]
+					}
+				]
+			})
+		});
+		await expect
+			.element(page.getByRole('link', { name: /Limites/ }))
+			.toHaveAttribute('href', `${apercu}/exercice/e1`);
+		await expect
+			.element(page.getByRole('link', { name: 'Voir la fiche' }))
+			.toHaveAttribute('href', `${apercu}/fiche/w1`);
 	});
 });
