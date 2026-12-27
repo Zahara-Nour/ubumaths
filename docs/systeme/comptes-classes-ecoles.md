@@ -12,6 +12,7 @@ couvre:
   - src/lib/email-templates/private-lesson-invitation.ts
   - src/lib/email-templates/private-lesson-welcome.ts
   - src/lib/email-templates/private-lesson-transfer.ts
+  - src/lib/utils/private-lesson-class-name.ts
   - src/lib/email-templates/private-lesson-layout.ts
   - static/images/email/**
   - src/routes/api/cron/invitations-cours-particulier/**
