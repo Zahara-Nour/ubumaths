@@ -130,6 +130,9 @@
 			<p class="text-sm text-muted-foreground">
 				{loginId ? `Identifiant : ${loginId}` : data.profile.email}
 			</p>
+			{#if data.personalEmail}
+				<p class="text-sm break-all text-muted-foreground">Adresse : {data.personalEmail}</p>
+			{/if}
 			<span
 				class="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
 			>

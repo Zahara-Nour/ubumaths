@@ -10,7 +10,12 @@
  */
 import { z } from 'zod';
 import { uuidSchema } from './common';
-import { childFirstnameSchema, enforcePasswordPolicy, parentContactEmailSchema } from './auth';
+import {
+	childFirstnameSchema,
+	enforcePasswordPolicy,
+	parentContactEmailSchema,
+	studentEmailSchema
+} from './auth';
 import { gradeCodeSchema } from './grades';
 
 /**
@@ -58,13 +63,21 @@ function requiredCheckbox(message: string) {
 export const privateLessonTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 
 /**
- * Page du parent : mot de passe de l'enfant (deux fois), CGU et accord du parent, le même à
+ * Page du parent : mot de passe de l'enfant (deux fois), adresse de l'élève (facultative), CGU et accord du parent, le même à
  * tout âge (chantier `parcours-inscription`, D9). Le prénom n'est pas un champ : il vient de l'invitation.
  */
 export const privateLessonRedeemFormSchema = z
 	.object({
 		password: z.string().min(8, 'Le mot de passe doit contenir au moins 8 caractères').max(72),
 		confirmPassword: z.string().min(1, 'Confirmation du mot de passe requise').max(72),
+		/** Adresse de l'élève, facultative (D5) : champ vide ou absent → null. */
+		studentEmail: z
+			.string()
+			.trim()
+			.max(254, 'Adresse trop longue')
+			.optional()
+			.transform((value) => value || null)
+			.pipe(studentEmailSchema.nullable()),
 		acceptTerms: requiredCheckbox(
 			'Acceptation des CGU et de la politique de confidentialité requise'
 		),

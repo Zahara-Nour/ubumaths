@@ -52,7 +52,7 @@ describe('load', () => {
 		const data = await load({
 			url: new URL(`http://localhost/auth/reset-password/parent?u=${U}&t=${T}`)
 		} as never);
-		expect(data).toEqual({ link: LIEN });
+		expect(data).toEqual({ link: LIEN, forStudent: false });
 		expect(setChildPasswordFromToken).not.toHaveBeenCalled();
 	});
 
@@ -68,7 +68,7 @@ describe('load', () => {
 		const data = await load({
 			url: new URL(`http://localhost/auth/reset-password/parent${query}`)
 		} as never);
-		expect(data).toEqual({ link: null });
+		expect(data).toEqual({ link: null, forStudent: false });
 	});
 });
 
@@ -76,7 +76,25 @@ describe('action setPassword', () => {
 	it('nominal → mot de passe changé, rend le prénom et l’identifiant', async () => {
 		const res = await envoyer({ ...LIEN, password: BON, confirmPassword: BON });
 		expect(setChildPasswordFromToken).toHaveBeenCalledWith(expect.anything(), U, T, BON);
-		expect(res).toEqual({ success: true, firstname: 'Noélie', loginId: 'noelie42' });
+		expect(res).toEqual({
+			success: true,
+			firstname: 'Noélie',
+			loginId: 'noelie42',
+			forStudent: false
+		});
+	});
+
+	it('lien parti à l’élève (`pour=eleve`) : la page le tutoie, avant et après l’envoi', async () => {
+		const data = await load({
+			url: new URL(`http://localhost/auth/reset-password/parent?u=${U}&t=${T}&pour=eleve`)
+		} as never);
+		expect(data).toEqual({ link: LIEN, forStudent: true });
+		const champs = { ...LIEN, pour: 'eleve', password: BON };
+		expect(await envoyer({ ...champs, confirmPassword: BON })).toMatchObject({ forStudent: true });
+		expect((await envoyer({ ...champs, confirmPassword: 'Autre-2026!x' })).data).toMatchObject({
+			link: LIEN,
+			forStudent: true
+		});
 	});
 
 	it('deux mots de passe différents → erreur, jeton intact', async () => {

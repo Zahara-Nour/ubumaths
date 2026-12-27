@@ -67,7 +67,10 @@ point, est dans le sommaire de la conformité. Ce que l'appli fait aujourd'hui p
   Blocs, atelier, calculatrice, grapheur, parties de jeux…) est effacé à la déconnexion, et dès
   qu'un autre compte ouvre une page sur le même appareil : l'élève suivant, sur l'ordinateur de la
   salle, ne voit pas le travail du précédent.
-- **Les courriels** ne partent **qu'aux parents**, jamais à l'enfant, par un service français.
+- **Les courriels** à propos d'un enfant à identifiant partent **au parent**, par un service français.
+  Seule exception : si l'enfant a sa propre adresse (facultative, donnée par le parent ou le prof), il y
+  reçoit le lien pour la confirmer (avec son identifiant, pour qu'une adresse mal tapée ne donne pas le
+  compte à un inconnu), puis « Mot de passe oublié ».
   Sur l'ordinateur de travail, ils ne partent pas : ils sont rangés dans un dossier, pour qu'un
   essai n'écrive jamais à un vrai parent.
 - **Les pages publiques** : politique de confidentialité (version 1.8 du 23 décembre 2026),
@@ -687,6 +690,9 @@ _Vérifié le 2026-12-08._
 > **2026-10-21** : un enfant inscrit par son parent n'a pas d'adresse ; son compte porte une
 > adresse fictive `@eleves.chiph.re`. `sendEmail` refuse ce domaine : rien ne part vers l'enfant,
 > tout passe par l'adresse du parent ([auth.md](../auth.md#le-domaine-fictif-eleveschiphre)).
+> Depuis le 2026-12-27, il peut avoir une adresse personnelle (`student_emails`), sans effet avant son
+> clic ; lue par le prof, l'admin et lui-même ; dans son export (§ 7.3,
+> `profile.adresse_personnelle`) ; voir [auth.md](../auth.md#ladresse-personnelle-de-lélève).
 > Le parent qui inscrit son enfant (`/auth/register/parent`) reçoit **un seul** courriel Brevo
 > (`sendChildRegistrationEmail`) : identifiant de l'enfant + lien de consentement. Minimisation :
 > prénom seul ; l'adresse du parent n'est stockée que dans `parental_consents` (lue par le prof et

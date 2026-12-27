@@ -313,6 +313,12 @@ function setupMockSupabase() {
 							welcome_back_on: '2026-10-20',
 							week_celebrated_on: '2026-10-19'
 						};
+					case 'student_emails':
+						return {
+							email: 'perso@exemple.fr',
+							confirmed_at: '2026-12-27T10:00:00Z',
+							pending_email: null
+						};
 					case 'game_players':
 						return null; // maybeSingle returns null if no data
 					default:
@@ -786,6 +792,15 @@ describe('GET /api/account/export', () => {
 			).toBe(false);
 		});
 
+		test('le profil exporte l’adresse personnelle de l’élève', async () => {
+			const data = await (await GET(createMockEvent() as never)).json();
+			expect(data.profile.adresse_personnelle).toEqual({
+				email: 'perso@exemple.fr',
+				confirmed_at: '2026-12-27T10:00:00Z',
+				pending_email: null
+			});
+		});
+
 		test('le profil exporte le consentement parental et la déclaration d’âge', async () => {
 			const response = await GET(createMockEvent() as never);
 			const data = await response.json();
@@ -1003,6 +1018,7 @@ describe('GET /api/account/export', () => {
 			'student_buddies',
 			'bug_reports',
 			'student_last_visits',
+			'student_emails',
 			'messages',
 			'private_messages',
 			'profiles',

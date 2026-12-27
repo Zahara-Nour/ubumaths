@@ -5,7 +5,8 @@
  * particulier expirée, annulée ou utilisée est effacée 30 jours après sa fin
  * (`purgeEndedInvitations`, `src/lib/server/private-lessons/invitations.ts`). PR 4 : le même
  * passage supprime les comptes orphelins d'une création interrompue
- * (`cleanupOrphanAccounts`, `src/lib/server/private-lessons/orphans.ts`).
+ * (`cleanupOrphanAccounts`, `src/lib/server/private-lessons/orphans.ts`), et efface les adresses
+ * d'élèves jamais confirmées, 30 jours après l'échéance du lien (`purgeStaleStudentEmails`).
  *
  * Appelée chaque nuit par le cron Vercel (GET, `vercel.json`) et à la demande depuis
  * `/dashboard/admin/cron` (POST). AUTH : `Bearer CRON_SECRET` seulement.
@@ -18,6 +19,7 @@ import { verifyCronAuth } from '#lib/server/auth/cron.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { purgeEndedInvitations } from '#lib/server/private-lessons/invitations.ts';
 import { cleanupOrphanAccounts } from '#lib/server/private-lessons/orphans.ts';
+import { purgeStaleStudentEmails } from '#lib/server/student-email.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/cron/invitations-cours-particulier/+server');
@@ -34,7 +36,7 @@ const handler: RequestHandler = async ({ request }) => {
 	// Le journal sert à l'admin ; son absence ne doit pas empêcher la purge.
 	if (startError) logger.error('[CRON] Journal de la tâche non ouvert :', startError);
 
-	// Deux travaux indépendants : l'échec de l'un n'empêche pas l'autre. Le nettoyage des
+	// Trois travaux indépendants : l'échec de l'un n'empêche pas les autres. Le nettoyage des
 	// orphelins d'abord : il relit l'invitation, que la purge pourrait effacer.
 	const errors: string[] = [];
 	const orphans = await cleanupOrphanAccounts(serviceClient).catch((err: unknown) => {
@@ -45,7 +47,12 @@ const handler: RequestHandler = async ({ request }) => {
 		errors.push(err instanceof Error ? err.message : 'Purge : erreur inconnue');
 		return null;
 	});
-	const report = { ...purge, orphans };
+	// Adresses d'élèves jamais confirmées (chantier `parcours-inscription`, S4).
+	const studentEmails = await purgeStaleStudentEmails(serviceClient).catch((err: unknown) => {
+		errors.push(err instanceof Error ? err.message : 'Purge des adresses : erreur inconnue');
+		return null;
+	});
+	const report = { ...purge, orphans, studentEmails };
 
 	if (runId) {
 		await serviceClient.rpc('complete_job_run', {

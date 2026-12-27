@@ -4,8 +4,9 @@
  *
  * Trois recours quand un élève a perdu son mot de passe (décision 4, phase 0 de la PR 3) :
  *
- * - **Le parent** d'un enfant inscrit par identifiant : le lien part à SON adresse, et
- *   seulement si elle est confirmée (R1), par Brevo. Le jeton du lien est À NOUS : aléatoire,
+ * - **Le lien par courriel** d'un enfant inscrit par identifiant : à l'ÉLÈVE s'il a une adresse
+ *   personnelle confirmée (`student_emails`, chantier `parcours-inscription`, D4 et D5), sinon
+ *   au PARENT, et seulement si son adresse est confirmée (R1) ; par Brevo. Le jeton du lien est À NOUS : aléatoire,
  *   seule son empreinte est gardée dans `app_metadata.password_reset` de l'enfant (écrit par la
  *   clé service seulement). Jamais un jeton de GoTrue : présenté à `/auth/v1/verify`, celui-ci
  *   ouvrirait une session sur le compte de l'enfant (audit de la PR 3, B1). La page du lien
@@ -29,7 +30,14 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 type ServiceClient = SupabaseClient<Database>;
 
 export type ChildResetTarget =
-	| { ok: true; userId: string; firstname: string; loginId: string; parentEmail: string }
+	| {
+			ok: true;
+			userId: string;
+			firstname: string;
+			loginId: string;
+			recipient: 'student' | 'parent';
+			email: string;
+	  }
 	| { ok: false; reason: 'unknown' | 'no_parent' | 'unconfirmed' | 'server_error' };
 
 export type SetChildPasswordResult =
@@ -236,7 +244,7 @@ export function isFreshEmailLinkSession(amr: unknown, nowSeconds: number): boole
 type ServiceUser = { id: string; email?: string; app_metadata?: Record<string, unknown> };
 
 /** Compte d'un enfant : adresse du domaine fictif ET marque posée par la clé service. */
-function isChildUser(user: ServiceUser): user is ServiceUser & { email: string } {
+export function isChildUser(user: ServiceUser): user is ServiceUser & { email: string } {
 	return (
 		!!user.email && isChildAccountEmail(user.email) && user.app_metadata?.child_account === true
 	);
@@ -247,8 +255,9 @@ function sha256(value: string): Buffer {
 }
 
 /**
- * À qui envoyer le lien pour l'enfant de cette adresse fictive : l'adresse du parent de la
- * demande la plus récente, si elle est confirmée (`granted`, R1). Sinon, rien. Le compte est
+ * À qui envoyer le lien pour l'enfant de cette adresse fictive : à l'élève s'il a confirmé une
+ * adresse personnelle (D4) ; sinon au parent de la demande la plus récente, si son adresse est
+ * confirmée (`granted`, R1). Sinon, rien. Le compte est
  * relu dans GoTrue (adresse et marque) : `profiles.email` est modifiable par son propriétaire.
  */
 export async function findChildResetTarget(
@@ -279,6 +288,24 @@ export async function findChildResetTarget(
 		return { ok: false, reason: 'unknown' };
 	}
 
+	const account = {
+		ok: true as const,
+		userId: profile.id,
+		firstname: profile.firstname ?? '',
+		loginId: childLoginIdOf(email) ?? ''
+	};
+
+	const { data: own, error: ownError } = await service
+		.from('student_emails')
+		.select('email')
+		.eq('student_id', profile.id)
+		.maybeSingle();
+	if (ownError) {
+		logger.error('Adresse de l’élève illisible :', ownError.code);
+		return { ok: false, reason: 'server_error' };
+	}
+	if (own?.email) return { ...account, recipient: 'student', email: own.email };
+
 	const { data: request, error: requestError } = await service
 		.from('parental_consents')
 		.select('parent_email, status')
@@ -293,13 +320,7 @@ export async function findChildResetTarget(
 	if (!request) return { ok: false, reason: 'no_parent' };
 	if (request.status !== 'granted') return { ok: false, reason: 'unconfirmed' };
 
-	return {
-		ok: true,
-		userId: profile.id,
-		firstname: profile.firstname ?? '',
-		loginId: childLoginIdOf(email) ?? '',
-		parentEmail: request.parent_email
-	};
+	return { ...account, recipient: 'parent', email: request.parent_email };
 }
 
 /**

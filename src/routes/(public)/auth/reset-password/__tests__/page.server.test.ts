@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
+// Pas d'adresse personnelle dans ce fichier : ce qui est tapé passe tel quel.
+vi.mock('#lib/server/student-email.ts', () => ({
+	resolveLoginEmail: vi.fn(async (_service: unknown, email: string) => email)
+}));
+
 vi.mock('#lib/server/response-floor.ts', () => ({ waitForResponseFloor: vi.fn(async () => {}) }));
 vi.mock('#lib/server/rateLimiter.ts', () => ({
 	checkPasswordResetRateLimitByIP: vi.fn(async () => ({ allowed: true })),

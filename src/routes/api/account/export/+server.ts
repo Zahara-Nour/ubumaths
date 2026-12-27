@@ -144,7 +144,8 @@ export const GET: RequestHandler = async ({ locals }) => {
 			combatMoves,
 			buddy,
 			bugReportRows,
-			lastVisit
+			lastVisit,
+			ownEmail
 		] = await Promise.all([
 			// Profile data
 			readOne('profiles', supabase.from('profiles').select('*').eq('id', userId).maybeSingle()),
@@ -478,6 +479,16 @@ export const GET: RequestHandler = async ({ locals }) => {
 					.select('last_visit_date, welcome_back_on, week_celebrated_on')
 					.eq('student_id', userId)
 					.maybeSingle()
+			),
+
+			// Adresse personnelle d'un compte à identifiant (chantier `parcours-inscription`)
+			readOne(
+				'student_emails',
+				supabase
+					.from('student_emails')
+					.select('email, confirmed_at, pending_email')
+					.eq('student_id', userId)
+					.maybeSingle()
 			)
 		]);
 
@@ -502,6 +513,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 		const sanitizedProfile = {
 			id: profile.id,
 			email: profile.email,
+			adresse_personnelle: ownEmail,
 			firstname: profile.firstname,
 			lastname: profile.lastname,
 			avatar_url: profile.avatar_url,

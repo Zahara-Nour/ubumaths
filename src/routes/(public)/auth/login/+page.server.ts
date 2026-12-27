@@ -18,7 +18,8 @@
  *
  * AUTHENTICATION METHODS:
  * 1. Google OAuth - Initiates OAuth flow with Google provider
- * 2. Email (or child login id, see #lib/utils/child-account)/Password
+ * 2. Email (or child login id, see #lib/utils/child-account)/Password. A child account may also
+ *    use its confirmed personal address (`student_emails`): resolved to the account address.
  *
  * FLOW (Email/Password):
  * 1. User submits form (POST to /login?/login)
@@ -53,6 +54,8 @@ import { skipsLoginRateLimit } from '#lib/server/local-login-rate-limit.ts';
 import { validateFormData, loginFormSchema } from '#lib/server/validation/index.ts';
 import { GOOGLE_LOGIN_ENABLED } from '#lib/config/google-login.ts';
 import { validateRedirectUrl } from '#lib/server/validateRedirectUrl.ts';
+import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
+import { resolveLoginEmail } from '#lib/server/student-email.ts';
 
 const logger = createServerLogger('login/+page.server.ts');
 
@@ -166,10 +169,14 @@ export const actions = {
 			});
 		}
 
-		const { email, password } = validation.data;
+		const { password } = validation.data;
 
 		// Limiteurs de débit (singleton globalThis, résistant au HMR).
 		// Levés seulement sous `pnpm dev` depuis la boucle locale (cf. local-login-rate-limit.ts).
+		// La limite par adresse compte ce qui est TAPÉ, jamais le compte trouvé : un compteur
+		// commun à l'identifiant et à l'adresse personnelle dirait, par son blocage, que les deux
+		// désignent le même élève.
+		const typedEmail = validation.data.email;
 		const ip = getClientAddress();
 		if (!skipsLoginRateLimit(dev, ip)) {
 			const ipLimit = await checkLoginRateLimitByIP(ip);
@@ -177,11 +184,14 @@ export const actions = {
 				return fail(429, { error: ipLimit.message, email: typedIdentifier });
 			}
 
-			const emailLimit = await checkLoginRateLimitByEmail(email);
+			const emailLimit = await checkLoginRateLimitByEmail(typedEmail);
 			if (!emailLimit.allowed) {
 				return fail(429, { error: emailLimit.message, email: typedIdentifier });
 			}
 		}
+
+		// Adresse personnelle confirmée d'un compte à identifiant → adresse du compte.
+		const email = await resolveLoginEmail(createServiceRoleClient, typedEmail);
 
 		// Sign in on the server - this is the key!
 		// The server Supabase client will set cookies via the cookie handlers
@@ -208,7 +218,7 @@ export const actions = {
 		logger.info('Email/password login successful for:', email);
 
 		// Seuls les échecs consécutifs comptent pour la limite par adresse.
-		await clearLoginRateLimitByEmail(email);
+		await clearLoginRateLimitByEmail(typedEmail);
 
 		// Cookies posés. Retour à la page demandée : le formulaire porte `redirectTo` dans un
 		// champ caché (l'action `?/login` efface la query de la page).

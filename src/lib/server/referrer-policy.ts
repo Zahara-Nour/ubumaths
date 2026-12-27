@@ -5,7 +5,7 @@
  * - Le site : `strict-origin-when-cross-origin` (l'adresse complète vers le site
  *   lui-même, l'origine seule vers les autres).
  * - Les pages dont l'adresse porte un jeton (carnet de liaison, invitation,
- *   cours particulier, cahier, consentement parental) :
+ *   cours particulier, adresse de l'élève, cahier, consentement parental) :
  *   `strict-origin`, l'origine seule partout. Leur balise
  *   `<meta name="referrer" content="strict-origin">` ne suffit pas : ce qui la
  *   précède dans le `<head>` (icônes de `app.html`, feuilles CSS préchargées)
@@ -28,6 +28,7 @@ export const TOKEN_ROUTE_IDS: ReadonlySet<string> = new Set([
 	'/(public)/carnet/[token]',
 	'/(public)/carnet/confirmer/[token]',
 	'/(public)/auth/register/invitation/[token]',
+	'/(public)/auth/confirm-email/[token]',
 	// Ajoutées à la demande de David (2026-12-05, suite de L148). Pas `/l/[code]` :
 	// le lien court d'un QR code mène à une page publique, son code n'est pas secret.
 	'/(public)/cours/[token]',

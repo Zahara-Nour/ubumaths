@@ -108,7 +108,7 @@ describe('titre de niveau 1 des pages publiques', () => {
 		const screen = await renderPage();
 		const text = screen.container.textContent ?? '';
 		expect(text).not.toMatch(
-			/\b(password|reset|email address|send|update|back to|new|confirm|characters|letters|numbers)\b/i
+			/(?<!\p{L})(password|reset|email address|send|update|back to|new|confirm|characters|letters|numbers)(?!\p{L})/iu
 		);
 	});
 });

@@ -26,6 +26,20 @@ describe('redactSecretUrl', () => {
 		);
 	});
 
+	it('masque le jeton qui confirme l’adresse d’un élève', () => {
+		expect(redactSecretUrl(`https://chiph.re/auth/confirm-email/${JETON}?/confirm`)).toBe(
+			'https://chiph.re/auth/confirm-email/[token]?/confirm'
+		);
+	});
+
+	it('retire le compte et le jeton du lien qui choisit un mot de passe', () => {
+		const lien = 'https://chiph.re/auth/reset-password/parent';
+		expect(redactSecretUrl(`${lien}?u=compte&t=${JETON}&pour=eleve`)).toBe(lien);
+		expect(redactSecretUrl('https://chiph.re/auth/reset-password')).toBe(
+			'https://chiph.re/auth/reset-password'
+		);
+	});
+
 	it('masque le jeton d’une invitation de cours particulier', () => {
 		expect(redactSecretUrl(`https://chiph.re/auth/register/invitation/${JETON}?/create`)).toBe(
 			'https://chiph.re/auth/register/invitation/[token]?/create'

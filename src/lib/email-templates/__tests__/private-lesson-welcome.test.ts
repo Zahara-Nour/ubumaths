@@ -11,6 +11,7 @@ const JETON = 'AbC-123_xyzAbC-123_xyzAbC-123_xyzAbC-123_x';
 const DATA: PrivateLessonWelcomeEmailData = {
 	childFirstname: 'Jade',
 	loginId: 'jade123',
+	studentEmailGiven: false,
 	carnet: { token: JETON, expiresAt: new Date('2027-08-31T23:59:59Z') }
 };
 
@@ -67,5 +68,11 @@ describe('courriel final de cours particulier', () => {
 		expect(html).not.toContain('<b>x</b>');
 		expect(html).toContain('&lt;b&gt;x&lt;/b&gt;');
 		expect(html).toContain('a&amp;b');
+	});
+
+	it('adresse de l’élève donnée : le lien de mot de passe pourra aller chez lui, une fois confirmée', () => {
+		const suite = "ou à celle de Jade une fois qu'elle est confirmée";
+		expect(getPrivateLessonWelcomeEmailText(DATA)).not.toContain(suite);
+		expect(getPrivateLessonWelcomeEmailText({ ...DATA, studentEmailGiven: true })).toContain(suite);
 	});
 });

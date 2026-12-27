@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { childAccountEmail } from '#lib/utils/child-account.ts';
 import { CHILD_ACCOUNT_DOMAIN } from '#lib/utils/child-account.ts';
 import {
 	privateLessonInvitationCreateSchema,
@@ -91,9 +92,20 @@ describe('formulaire de la page du parent (PR 3)', () => {
 		expect(privateLessonRedeemFormSchema.parse(FORMULAIRE)).toEqual({
 			password: 'Zz-Enfant-2026!',
 			confirmPassword: 'Zz-Enfant-2026!',
+			studentEmail: null,
 			acceptTerms: true,
 			consent: true
 		});
+	});
+
+	it('adresse de l’élève : facultative ; réelle si elle est donnée', () => {
+		const lue = (studentEmail: string) =>
+			privateLessonRedeemFormSchema.parse({ ...FORMULAIRE, studentEmail }).studentEmail;
+		expect(lue('  ')).toBeNull();
+		expect(lue(' Noelie@Example.com ')).toBe('noelie@example.com');
+		for (const refusee of ['noelie042', childAccountEmail('noelie042')]) {
+			expect(champsEnErreur({ ...FORMULAIRE, studentEmail: refusee })).toEqual(['studentEmail']);
+		}
 	});
 
 	it('consentement ou CGU non cochés : refusé sur leur champ', () => {

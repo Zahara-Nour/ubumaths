@@ -181,10 +181,14 @@ describe('invitations de cours particulier : comptes orphelins (base locale)', (
 		const inv = await inviter();
 		const outcome = await redeemInvitation(
 			service,
-			async () => ({ success: true, messageId: 'faux' }),
+			{
+				welcome: async () => ({ success: true, messageId: 'faux' }),
+				studentEmail: async () => ({ success: true, messageId: 'faux' })
+			},
 			{
 				token: inv.token,
 				password: MOT_DE_PASSE,
+				studentEmail: null,
 				termsVersion: 'cgu-test',
 				ip: null,
 				userAgent: null

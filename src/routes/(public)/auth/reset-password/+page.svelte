@@ -27,7 +27,8 @@
 			>
 			<Card.Description class="text-center">
 				Indique ton adresse email : tu recevras un lien pour choisir un nouveau mot de passe. Pas
-				d'adresse ? Indique ton identifiant : le lien partira à l'adresse de ton parent.
+				d'adresse ? Indique ton identifiant : le lien partira à ton adresse si tu en as confirmé
+				une, sinon à celle de ton parent.
 			</Card.Description>
 		</Card.Header>
 
