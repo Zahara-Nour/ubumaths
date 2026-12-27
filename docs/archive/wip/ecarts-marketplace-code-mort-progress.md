@@ -1,7 +1,7 @@
 ---
 title: Écarts, lot marketplace-code-mort
 date: 2026-12-27
-status: en cours
+status: clos, #4698 mergée le 2026-12-27
 ---
 
 # Chantier `ecarts-marketplace-code-mort`
@@ -10,11 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-27._
 
-- **État** : M83 vérifié et corrigé sur la branche, PR à merger
-- **Prochaine action** : merger la PR, puis clore le lot (registre, `ecarts-lots.md`, archivage)
+- **État** : lot fini, M83 clos, #4698 mergée
+- **Prochaine action** : aucune
 - **En attente de David** : rien
 - **Pièges** : aucun
-- **Worktree / branche** : `../ubumaths-wt-ecarts-marketplace-code-mort` · `fix/ecarts-marketplace-code-mort`
+- **Worktree / branche** : retirés au merge
 
 ## M83
 
