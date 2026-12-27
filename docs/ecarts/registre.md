@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V429 · L280 · M84 · C72 · D65 · T63 · E126
+Derniers numéros : V429 · L280 · M84 · C72 · D67 · T63 · E126
 
 ## Écarts
 
@@ -926,3 +926,5 @@ Derniers numéros : V429 · L280 · M84 · C72 · D65 · T63 · E126
 - ~~V428 · bug visible · fiches · Page des modèles de mise en page (contenu/worksheets/templates), fenêtre « Templates par défaut », à 1000 px de large : l'étiquette du type dépasse de la carte (« Fiche d'exercices » sur « Minimaliste ») et touche le nom sur « Standard » et « Contrôle ». Vu dans le lot accents-styles-fiche, 2026-12-27 · preuve : à la main · à faire~~ · clos le 2026-12-27 (#4715, fenêtre à 768 px, étiquette sous le nom si la place manque)
 - M84 · code mort · jeux · Le classement des succès n'est monté par aucune page et la base le refuse à tout compte connecté : route src/routes/api/achievements/leaderboard/+server.ts, getAchievementLeaderboard (service.ts), AchievementLeaderboard.svelte et leurs tests à retirer · preuve : commande `test -d src/lib/server/achievements && ! test -f src/routes/api/achievements/leaderboard/+server.ts && ! test -f src/lib/components/achievements/AchievementLeaderboard.svelte` · à faire
 - V429 · bug visible · mathAST · .factoriser 0,5x+0,25x répond x*0,75 au lieu de 0,75x (valeur juste, coefficient décimal écrit derrière ; 3x+2x donne bien 5x). Relevé le 2026-12-27 pendant mathast-divers-3 · preuve : à la main · à faire
+- D66 · décision produit · cours · Page du chapitre côté prof (cours/[classId]/[chapterId]/+page.svelte) : « Progression des élèves » annonce les objectifs publiés, mais montre et compte aussi les objectifs préparés ou masqués, ce qui baisse les pourcentages · preuve : à la main · à faire
+- D67 · décision produit · cours · Boîte de l'objectif (ChapterAddDialogs.svelte) : « Ce que l'Galopin doit savoir faire », l'élision ne va pas avec le mot du lore · preuve : à la main · à faire
