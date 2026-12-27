@@ -23,9 +23,7 @@ import {
 //
 // The handler imports its business-logic guards from this module. We mock the
 // guard functions (so each test can drive them) while keeping the username
-// enrichment real. The `checkCardsUnused` guard is intentionally NOT wired into
-// the proposal handler anymore (removed in commit 8260972a3 because it queried
-// vip_cards_activity, which logs power activations rather than consumption).
+// enrichment real.
 // Garde commune : session/profil lus dans `locals` (cf. helper)
 vi.mock('#lib/server/middleware/auth.ts', async (importActual) =>
 	(await import('#tests/helpers/garde-auth-locals.ts')).gardeAuthDepuisLocals(importActual)
@@ -432,7 +430,7 @@ describe('/api/marketplace/listings/[id]/proposals', () => {
 		});
 
 		// NOTE: the proposal handler no longer enforces a "cards already in use"
-		// guard. The `checkCardsUnused` call was removed in commit 8260972a3
+		// guard (removed in commit 8260972a3)
 		// because vip_cards_activity logs power activations, not consumption, so
 		// cards with activated powers were wrongly blocked from trading. Ownership
 		// (incl. usedAt + active locks) is enforced by validateCardOwnership.
