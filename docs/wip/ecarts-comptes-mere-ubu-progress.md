@@ -10,10 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-27, avant toute PR._
 
-- **État** : T63 et L279 corrigés sur la branche, tests rouges puis verts. V425 pas commencé.
-- **Prochaine action** : V425 après la réponse de David, puis revues (`code-reviewer` +
-  `security-auditor`), doc système (`jeux-et-economie.md`), une seule PR.
-- **En attente de David** : phase 0 de V425 (ci-dessous).
+- **État** : T63, L279 et V425 corrigés, tests rouges puis verts, V425 vérifié au clavier dans la
+  page. Revues `code-reviewer` et `security-auditor` faites : rien de bloquant.
+- **Prochaine action** : PR ouverte, merger dès la CI verte ; puis clore le lot (registre,
+  `ecarts-lots.md`, ce journal aux archives).
+- **En attente de David** : rien pour cette PR.
 - **Pièges** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-comptes-mere-ubu`, `fix/ecarts-comptes-mere-ubu`.
 
@@ -29,8 +30,8 @@ les trois corrections, elles servent de modèle.
   du Compte d'hier (`src/lib/server/games/comptes.ts`).
 - **V425** : focus perdu au clavier quand « Vérifier » disparaît (`ComptesPartie.svelte`).
 
-## Phase 0 de V425, à valider
+## Phase 0 de V425, validée par David le 2026-12-27
 
-Au clavier, après une grille juste, « Vérifier » disparaît. Proposition : le focus passe au message
+Au clavier, après une grille juste, « Vérifier » disparaît. Décidé : le focus passe au message
 « Les comptes tombent juste. » ; Tab mène ensuite à « Registre suivant ». Comme aux Péages. Rien ne
 change à la souris ni au doigt, ni après une grille fausse.
