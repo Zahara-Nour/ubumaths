@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27._
+_Mis à jour le 2026-12-27, après #4704 : lot fini, journal archivé._
 
-- **État** : L277 corrigé sur la branche, PR à merger.
-- **Prochaine action** : merger la PR, barrer L277 au registre, clore le lot dans `ecarts-lots.md`, archiver ce journal.
+- **État** : lot fini. L277 corrigé par #4704, barré au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-nuit-verrou-git`, `fix/ecarts-nuit-verrou-git`.
+- **Worktree / branche** : retirés.
 
 ## Journal
 
