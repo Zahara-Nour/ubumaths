@@ -534,9 +534,10 @@ _Vérifié le 2026-12-08._
 | Énigmes                                           | `src/routes/(protected)/dashboard/student/riddles/leaderboard/+page.server.ts` (`riddle_school_leaderboard`)                                                    | voir Doutes                                                                   |
 | Succès                                            | `src/routes/api/achievements/leaderboard/+server.ts` → `get_achievement_leaderboard`                                                                            | fermé à tout compte connecté (migration `20261227102509`), lu par aucune page |
 
-Les classements des Comptes, des Épures, des Péages et des énigmes refusent aussi en base un élève sans
-consentement parental valide (`has_full_access`, migrations `20261227095315` et `20261227102045`) : aucune ligne.
-La page des énigmes affiche alors « Consentement parental requis pour voir le classement ».
+Les classements des Comptes, des Épures, des Péages, des énigmes, de 2048, de Mathémo et du Démineur refusent
+aussi en base un élève sans consentement parental valide (`has_full_access`, migrations `20261227095315`,
+`20261227102045` et `20261227105214`) : aucune ligne. La page des énigmes, la page « Classements » et les statistiques
+du démineur affichent alors « Consentement parental requis pour voir le classement ».
 
 Les scores qui nourrissent ces classements s'écrivent **par le serveur** : `upsert_2048_score`
 (lot 3, Q141) et `upsert_mathemo_score` (client service depuis `20261016100400` ; garde : client
