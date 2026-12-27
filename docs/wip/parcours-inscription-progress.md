@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27 : phase 0 validée, PR 1 codée._
+_Mis à jour le 2026-12-27, après #4708._
 
-- **État** : phase 0 **validée par David le 2026-12-27**, question d'accès comprise ; PR 1 (S1) codée, PR à ouvrir · **Prochaine action** : merger la PR 1, puis PR 2 (S2) · **En attente de David** : rien · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : `../ubumaths-wt-parcours-inscription`, `feat/parcours-inscription`
+- **État** : phase 0 validée par David le 2026-12-27, question d'accès comprise ; PR 1 (S1) mergée (#4708), pas encore en prod · **Prochaine action** : PR 2 (S2 sans l'adresse de l'élève) : texte et accord à tout âge, choix de la classe, carnet activé d'office, inscriptions par code fermées dans Akadada ; tests d'intégration, `code-reviewer` et `security-auditor` · **En attente de David** : rien · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) ; une classe d'Akadada a encore ses inscriptions ouvertes en prod (à fermer par la PR 2) ; écarts laissés hors lot : L280, E126 · **Worktree / branche** : aucun (retirés), en créer un pour la PR 2
 
 ## Demande de David (2026-12-27)
 
