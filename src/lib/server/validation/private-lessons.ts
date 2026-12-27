@@ -19,13 +19,24 @@ import { gradeCodeSchema } from './grades';
  */
 const DB_EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
-/** « Inviter un élève » : prénom, adresse du parent, niveau (décision 4). */
+/** Choix « Nouvelle classe » de « Inviter un élève ». */
+export const NEW_CLASS_CHOICE = 'new';
+
+/** « Inviter un élève » : prénom, adresse du parent, niveau (décision 4), classe (D8). */
 export const privateLessonInvitationCreateSchema = z.object({
 	firstname: childFirstnameSchema,
 	parentEmail: parentContactEmailSchema.pipe(
 		z.string().regex(DB_EMAIL_PATTERN, 'Adresse email invalide')
 	),
-	grade: gradeCodeSchema
+	grade: gradeCodeSchema,
+	/** Nouvelle classe → null ; sinon l'id d'une classe de l'école (vérifié par le serveur). */
+	targetClassId: z
+		.string()
+		.max(36, 'Classe invalide')
+		.refine((value) => value === NEW_CLASS_CHOICE || uuidSchema.safeParse(value).success, {
+			message: 'Classe invalide'
+		})
+		.transform((value) => (value === NEW_CLASS_CHOICE ? null : value))
 });
 
 /** « Renvoyer » et « Annuler » : l'invitation visée. */
@@ -47,8 +58,8 @@ function requiredCheckbox(message: string) {
 export const privateLessonTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 
 /**
- * Page du parent : mot de passe de l'enfant (deux fois), CGU et consentement (décisions 1
- * et 6 : toujours exigé). Le prénom n'est pas un champ : il vient de l'invitation.
+ * Page du parent : mot de passe de l'enfant (deux fois), CGU et accord du parent, le même à
+ * tout âge (chantier `parcours-inscription`, D9). Le prénom n'est pas un champ : il vient de l'invitation.
  */
 export const privateLessonRedeemFormSchema = z
 	.object({
@@ -57,7 +68,7 @@ export const privateLessonRedeemFormSchema = z
 		acceptTerms: requiredCheckbox(
 			'Acceptation des CGU et de la politique de confidentialité requise'
 		),
-		consent: requiredCheckbox('Votre consentement est nécessaire pour créer le compte')
+		consent: requiredCheckbox('Votre accord est nécessaire pour créer le compte')
 	})
 	.refine((d) => d.password === d.confirmPassword, {
 		message: 'Les mots de passe ne correspondent pas',

@@ -146,9 +146,11 @@ prof n'approuve et ne modifie que des comptes d'élèves.
 - **« Importer des Étudiants »** : choisir l'école, coller une ligne par élève (adresse, prénom, nom,
   niveau, codes de classe). L'élève qui a déjà un compte entre aussitôt dans ses classes ; les
   autres y entrent quand ils s'inscrivent avec la même adresse.
-- **« Cours particuliers »** : inviter un enfant de moins de 15 ans (prénom, adresse du parent,
-  niveau). Le parent reçoit un lien valable 7 jours qui crée le compte de l'enfant, sa classe à lui,
-  et enregistre l'accord parental. « Renvoyer » (5 courriels au plus ; l'ancien lien ne marche
+- **« Cours particuliers »** : inviter un élève, quel que soit son âge (prénom, adresse du parent,
+  niveau, nouvelle classe ou classe existante pour un petit groupe). Le parent reçoit un lien
+  valable 7 jours qui crée le compte de l'élève, dans sa classe, et enregistre son accord ; un seul
+  courriel lui redit ensuite l'identifiant et lui donne le lien du carnet de liaison. On n'entre
+  dans ces classes que par cette invitation : leur code n'est pas affiché et n'inscrit personne. « Renvoyer » (5 courriels au plus ; l'ancien lien ne marche
   plus), « Annuler ».
 - **Sauvegarde des exercices** : télécharger tous les exercices, privés du prof compris, avec
   leur rangement (notions, thèmes, points du programme, sujet d'examen), et leurs modèles, et les
@@ -326,8 +328,10 @@ de 2nde de répondre une fois à la question d'âge.
 ### Admin : cours particuliers
 
 Chantier `invitation-cours-particulier` ([journal archivé](../archive/wip/invitation-cours-particulier-progress.md), clos le 2026-12-02) :
-l'admin invite un élève de moins de 15 ans sans code de classe ; le parent reçoit un lien qui crée
-le compte et la classe (page du lien : § « Page du parent » ci-dessous). Table et accès :
+l'admin invite un élève sans code de classe ; le parent reçoit un lien qui crée
+le compte et la classe (page du lien : § « Page du parent » ci-dessous). Chantier
+`parcours-inscription` (décisions du 2026-12-27) : même accord du parent **à tout âge**, choix de la
+classe, carnet de liaison d'office, aucune inscription par code. Table et accès :
 [base-de-donnees.md § Cours particuliers](base-de-donnees.md).
 
 - Page `src/routes/(protected)/dashboard/admin/cours-particuliers/+page.svelte` (+ `+page.server.ts`),
@@ -335,7 +339,16 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   L'école est **toujours** celle du réglage `schools.is_private_lessons` (Akadada), relue par le
   serveur ; le formulaire n'en envoie aucune. Sans année scolaire commencée (`current_school_year`),
   l'écran le dit et l'envoi est refusé (409).
-- Actions `invite` (prénom, adresse du parent, niveau), `resend`, `cancel`. Schémas :
+- **Aucune inscription par code** (D8) : `resolve_open_class_by_code`, seul passage du code à la
+  classe, ignore les classes de l'école `is_private_lessons`, même `registration_open`
+  (migration `20261227094748`, qui ferme aussi celles qui étaient ouvertes). « Mes classes » et la
+  page admin des classes n'affichent ni code, ni lien, ni bouton d'ouverture pour elles ;
+  `toggleRegistration` refuse de les ouvrir (409).
+- **Classe** (D8) : « Nouvelle classe » (défaut) ou une classe active de l'école, gardée dans
+  `private_lesson_invitations.target_class_id` et vérifiée à l'envoi (`class_unavailable`). Classe
+  archivée ou supprimée avant le clic du parent : l'élève reçoit une classe neuve, le parent n'est
+  pas bloqué ; la liste des invitations le dit.
+- Actions `invite` (prénom, adresse du parent, niveau, classe), `resend`, `cancel`. Schémas :
   `src/lib/server/validation/private-lessons.ts` — mêmes règles de prénom et d'adresse que
   l'inscription par le parent (`childFirstnameSchema`, `parentContactEmailSchema` de
   `validation/auth.ts`), adresse au format de la contrainte de la base, niveau en code
@@ -381,8 +394,8 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `load` lit l'invitation par `get_private_lesson_invitation` (service role) : prénom, niveau,
   école, échéance ; jamais l'adresse du parent. Lien mal formé, inconnu, expiré, annulé ou utilisé :
   la même page « Ce lien n'est plus valable », rien de révélé. Formulaire
-  (`privateLessonRedeemFormSchema`) : mot de passe deux fois, case CGU, case consentement ; le
-  prénom n'est pas un champ. Limite par IP des inscriptions (`checkSignupRateLimitByIP`) sur
+  (`privateLessonRedeemFormSchema`) : mot de passe deux fois, case CGU, case d'accord du parent (même texte
+  à tout âge, D9) ; le prénom n'est pas un champ. Limite par IP des inscriptions (`checkSignupRateLimitByIP`) sur
   l'action `create`.
 - **Création** : `redeemInvitation` (`src/lib/server/private-lessons/redeem.ts`), en service role.
   1. **Réservation** : `claimed_at` posé par un `update` gardé (empreinte du lien, ni utilisée ni
@@ -391,7 +404,7 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   2. **Compte** par `createChildAuthUser` (`src/lib/server/child-registration.ts`, identifiant
      `prenom` + 3 chiffres, domaine fictif), **sans** code de classe : `handle_new_user` le crée en
      attente, puis le serveur le passe `approved` avec l'école et le niveau de l'invitation.
-  3. **Classe** nommée d'après l'identifiant en majuscules (`JADE123`), école et niveau de
+  3. **Classe** choisie par l'admin si elle est encore active ; sinon une classe neuve, nommée d'après l'identifiant en majuscules (`JADE123`), école et niveau de
      l'invitation, année en cours (`current_school_year`), `registration_open = false`, code tiré
      par `generate_join_code` ; l'enfant y est inscrit (`class_members`).
   4. **CGU** (`terms_acceptances`), puis **consentement** : demande `parental_consents` à l'adresse
@@ -401,12 +414,18 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
      `claimed_at` et `cancelled_at is null`. Une annulation passée entre-temps (l'admin est refusé
      pendant une réservation, mais une réservation périmée ne le retient plus) fait échouer la
      création.
-  6. **Courriel final** au parent (`sendPrivateLessonWelcomeEmail`,
+  6. **Carnet de liaison** (D10), une fois l'invitation utilisée : activé dans la classe
+     (`enableClassCarnet` ; dès l'étape 3 pour une classe neuve), adresse du parent confirmée par son
+     accord et lien émis (`issueLinkForNewConsent`, `src/lib/server/carnet/envois.ts`). ⚠️ Activer le
+     carnet d'un groupe existant fait partir, au passage de nuit, le lien des autres parents du
+     groupe qui ont donné leur accord et n'en ont pas.
+  7. **Courriel final** au parent (`sendPrivateLessonWelcomeEmail`,
      `src/lib/email-templates/private-lesson-welcome.ts`, objet « Chiphre : l'espace de <prénom> est
-     prêt ») : identifiant et adresse de connexion. Son échec n'annule rien ; l'écran affiche
-     l'identifiant dans tous les cas.
+     prêt ») : identifiant, adresse de connexion et lien du carnet, en un seul courriel. Son échec
+     n'annule rien ; l'écran affiche l'identifiant dans tous les cas, et le lien du carnet, que
+     personne ne connaît, est révoqué : le passage de nuit du carnet en envoie un autre.
 
-  Échec à une étape 2 à 5 : la classe puis le compte sont supprimés (le profil, l'adhésion, les CGU
+  Échec à une étape 2 à 5 : la classe **neuve** puis le compte sont supprimés ; une classe existante n'est jamais touchée (le profil, l'adhésion, les CGU
   et le consentement partent avec le compte), la réservation est retirée, le lien reste valable
   (« Réessayez dans un instant »). École sans année en cours : même chose. Défait **en partie**
   (suppression de la classe ou du compte en échec) : la réservation n'est pas retirée (le lien
@@ -451,7 +470,8 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   invitation disparue, non marqué : gardés ; classe partagée gardée),
   `tests/integration/invitations-cours-particuliers-parent.test.ts` (création complète,
   double validation, liens plus valables, réservation récente ou périmée, annulation pendant la
-  création, école sans année, courriel final refusé, sur la vraie base),
+  création, école sans année, courriel final refusé, classe existante, carnet, Terminale, sur la
+  vraie base), `tests/integration/cours-particuliers-sans-code.test.ts` (code refusé),
   `src/routes/(public)/auth/register/invitation/[token]/__tests__/page.server.test.ts`,
   `tests/integration/invitations-cours-particuliers-envoi.test.ts` (écritures, doublon,
   renvoi et renvois simultanés, annulation, purge, sur la vraie base),

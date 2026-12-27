@@ -39,7 +39,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		.select(
 			`
 			*,
-			school:schools(id, name)
+			school:schools(id, name, is_private_lessons)
 		`
 		)
 		.order('name');

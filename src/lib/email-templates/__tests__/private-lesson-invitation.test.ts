@@ -28,7 +28,10 @@ describe("courriel d'invitation de cours particulier", () => {
 			getPrivateLessonInvitationEmailHtml(DATA)
 		]) {
 			expect(body).toContain(link);
-			expect(body).toContain('consentement');
+			expect(body).toContain('donnez votre accord');
+			expect(body).toContain('carnet de liaison');
+			// Même texte à tout âge (chantier `parcours-inscription`, D9)
+			expect(body).not.toMatch(/15 ans|RGPD/);
 		}
 	});
 

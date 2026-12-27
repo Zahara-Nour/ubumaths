@@ -7,7 +7,12 @@ import {
 	type PrivateLessonWelcomeEmailData
 } from '../private-lesson-welcome';
 
-const DATA: PrivateLessonWelcomeEmailData = { childFirstname: 'Jade', loginId: 'jade123' };
+const JETON = 'AbC-123_xyzAbC-123_xyzAbC-123_xyzAbC-123_x';
+const DATA: PrivateLessonWelcomeEmailData = {
+	childFirstname: 'Jade',
+	loginId: 'jade123',
+	carnet: { token: JETON, expiresAt: new Date('2027-08-31T21:59:59Z') }
+};
 
 describe('courriel final de cours particulier', () => {
 	it('sujet', () => {
@@ -26,6 +31,27 @@ describe('courriel final de cours particulier', () => {
 		}
 	});
 
+	it('lien du carnet de liaison et son échéance, dans les deux versions', () => {
+		for (const body of [
+			getPrivateLessonWelcomeEmailText(DATA),
+			getPrivateLessonWelcomeEmailHtml(DATA)
+		]) {
+			expect(body).toContain(`https://www.chiph.re/carnet/${JETON}`);
+			expect(body).toContain('31 août 2027');
+			expect(body).toContain('sans les notes');
+		}
+	});
+
+	it('carnet non émis : ni lien ni phrase sur le carnet', () => {
+		for (const body of [
+			getPrivateLessonWelcomeEmailText({ ...DATA, carnet: null }),
+			getPrivateLessonWelcomeEmailHtml({ ...DATA, carnet: null })
+		]) {
+			expect(body).not.toContain('carnet');
+			expect(body).toContain('jade123');
+		}
+	});
+
 	it('même bandeau que le courriel d’invitation', () => {
 		expect(getPrivateLessonWelcomeEmailHtml(DATA)).toContain(
 			'src="https://www.chiph.re/images/email/logo-chiphre.png"'
@@ -34,6 +60,7 @@ describe('courriel final de cours particulier', () => {
 
 	it('prénom et identifiant échappés en HTML', () => {
 		const html = getPrivateLessonWelcomeEmailHtml({
+			...DATA,
 			childFirstname: '<b>x</b>',
 			loginId: 'a&b'
 		});

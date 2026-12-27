@@ -47,7 +47,7 @@ const ANON_KEY =
 const TABLE = 'private_lesson_invitations';
 const PARENT_EMAIL = 'parent.jade@example.test';
 const COLONNES_LISIBLES =
-	'id, school_id, firstname, parent_email, grade, expires_at, email_sent_at, sent_count, cancelled_at, claimed_at, used_at, student_id, class_id, created_by, created_at';
+	'id, school_id, firstname, parent_email, grade, expires_at, email_sent_at, sent_count, cancelled_at, claimed_at, used_at, student_id, class_id, target_class_id, created_by, created_at';
 const JOUR = 86_400_000;
 const service = createServiceRoleClient();
 

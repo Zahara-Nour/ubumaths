@@ -5,12 +5,14 @@
  * Chantier `invitation-cours-particulier` (docs/archive/wip/invitation-cours-particulier-progress.md),
  * PR 3. Le parent vient de créer l'espace de son enfant par le lien reçu : ce courriel lui
  * redit l'identifiant et l'adresse de connexion (phase 0, « Écran final »). Le mot de passe
- * n'y figure jamais : le parent vient de le choisir. Habillage commun : `private-lesson-layout.ts`.
+ * n'y figure jamais : le parent vient de le choisir. Il porte aussi le lien du carnet de liaison
+ * (chantier `parcours-inscription`, D10) : c'est le seul courriel que le parent reçoit. Habillage commun : `private-lesson-layout.ts`.
  *
  * Prénom et identifiant échappés en HTML (le prénom vient d'un formulaire de l'admin).
  */
 
 import { escapeHtml } from '#lib/utils/html-escape.ts';
+import { getCarnetLink, getCarnetLostLink } from './carnet';
 import { getSiteUrl } from './parental-consent';
 import {
 	PRIVATE_LESSON_SIGNATURE_TEXT,
@@ -24,6 +26,8 @@ import {
 export interface PrivateLessonWelcomeEmailData {
 	childFirstname: string;
 	loginId: string;
+	/** Lien du carnet de liaison ; null s'il n'a pas pu être émis (il partira la nuit suivante). */
+	carnet: { token: string; expiresAt: Date } | null;
 }
 
 // Functions
@@ -45,6 +49,45 @@ function forgottenPasswordSentence(data: PrivateLessonWelcomeEmailData): string 
 	return `Si ${data.childFirstname} oublie son mot de passe : sur la page de connexion, « Mot de passe oublié » avec l'identifiant ${data.loginId}. Le lien vous arrivera à cette adresse.`;
 }
 
+function carnetSentence(data: PrivateLessonWelcomeEmailData): string {
+	return `Votre carnet de liaison est une page à vous, sans compte ni mot de passe, pour suivre le travail de ${data.childFirstname} : régularité, révisions en retard, évaluations faites ou non (sans les notes).`;
+}
+
+function carnetKeepSentence(expiresAt: Date): string {
+	const date = expiresAt.toLocaleDateString('fr-FR', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'Europe/Paris'
+	});
+	return `Gardez ce courriel : ce lien vous est personnel et sert jusqu'au ${date}.`;
+}
+
+function carnetText(data: PrivateLessonWelcomeEmailData): string {
+	if (!data.carnet) return '';
+	return `
+${carnetSentence(data)}
+
+Ouvrir le carnet de ${data.childFirstname} :
+${getCarnetLink(data.carnet.token)}
+
+${carnetKeepSentence(data.carnet.expiresAt)} Lien perdu : ${getCarnetLostLink()}
+`;
+}
+
+/** Bloc du carnet : prénom et liens échappés. */
+function carnetHtml(data: PrivateLessonWelcomeEmailData): string {
+	if (!data.carnet) return '';
+	const link = escapeHtml(getCarnetLink(data.carnet.token));
+	const lost = escapeHtml(getCarnetLostLink());
+	return `<hr style="${PRIVATE_LESSON_STYLES.rule}">
+        <p>${escapeHtml(carnetSentence(data))}</p>
+        <div style="text-align: center; margin: 28px 0;">
+          ${privateLessonButton(link, `Ouvrir le carnet de ${escapeHtml(data.childFirstname)}`)}
+        </div>
+        <p style="${PRIVATE_LESSON_STYLES.muted}">${escapeHtml(carnetKeepSentence(data.carnet.expiresAt))} <a href="${lost}">Lien perdu&nbsp;?</a></p>`;
+}
+
 export function getPrivateLessonWelcomeEmailText(data: PrivateLessonWelcomeEmailData): string {
 	return `Bonjour,
 
@@ -55,7 +98,7 @@ Mot de passe : celui que vous venez de choisir.
 Adresse de connexion : ${getPrivateLessonLoginLink()}
 
 ${forgottenPasswordSentence(data)}
-
+${carnetText(data)}
 ${PRIVATE_LESSON_SIGNATURE_TEXT}`;
 }
 
@@ -79,6 +122,7 @@ export function getPrivateLessonWelcomeEmailHtml(data: PrivateLessonWelcomeEmail
           <p style="${PRIVATE_LESSON_STYLES.faint} margin-top: 8px;">${escapeHtml(loginLink)}</p>
         </div>
         <hr style="${PRIVATE_LESSON_STYLES.rule}">
-        <p style="${PRIVATE_LESSON_STYLES.muted}">${escapeHtml(forgottenPasswordSentence(data))}</p>`
+        <p style="${PRIVATE_LESSON_STYLES.muted}">${escapeHtml(forgottenPasswordSentence(data))}</p>
+        ${carnetHtml(data)}`
 	);
 }

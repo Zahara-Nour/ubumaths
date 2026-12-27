@@ -12,6 +12,7 @@
  *  - « Renvoyer » : nouveau lien, l'ancien ne s'ouvre plus ; compté si le courriel part ;
  *    refusé après utilisation, annulation, réservation récente, ou 5 courriels ;
  *  - « Annuler » : le lien ne s'ouvre plus ; une seconde annulation est refusée ;
+ *  - classe choisie : active et de l'école, sinon refusée avant tout courriel ;
  *  - purge (décision 8) : finie depuis plus de 30 jours → effacée ; en cours, ou finie
  *    depuis moins de 30 jours → gardée ;
  *  - l'école de cours particuliers et son année scolaire.
@@ -31,6 +32,7 @@ import {
 	createInvitation,
 	getPrivateLessonsSchool,
 	listOpenInvitations,
+	listPrivateLessonClasses,
 	purgeEndedInvitations,
 	resendInvitation,
 	type InvitationEmailSender
@@ -94,6 +96,7 @@ async function inviter(sender: InvitationEmailSender = expediteurOk, firstname =
 		firstname,
 		parentEmail: PARENT_EMAIL,
 		grade: '6',
+		targetClassId: null,
 		createdBy: adminId
 	});
 	if (!outcome.ok) throw new Error(`invitation refusée : ${outcome.reason}`);
@@ -243,6 +246,7 @@ describe('invitations de cours particulier : écritures du serveur (base locale)
 						firstname,
 						parentEmail: PARENT_EMAIL,
 						grade: '6',
+						targetClassId: null,
 						createdBy: adminId
 					})
 				).toEqual({ ok: false, reason: 'duplicate' });
@@ -384,6 +388,78 @@ describe('invitations de cours particulier : écritures du serveur (base locale)
 				await cancelInvitation(service, { id: invitation.id, schoolId: crypto.randomUUID() })
 			).toEqual({ ok: false, reason: 'not_found' });
 			expect((await ligne(invitation.id))?.cancelled_at).toBeNull();
+		});
+	});
+
+	describe('classe choisie (chantier `parcours-inscription`, D8)', () => {
+		const classes: string[] = [];
+		let autreEcole: string;
+
+		async function classe(name: string, schoolId: string, isActive = true): Promise<string> {
+			const { data: code } = await service.rpc('generate_join_code');
+			const { data, error } = await service
+				.from('classes')
+				.insert({ name, school_id: schoolId, join_code: code!, is_active: isActive })
+				.select('id')
+				.single();
+			if (error || !data) throw new Error(`classes : ${error?.message}`);
+			classes.push(data.id);
+			return data.id;
+		}
+
+		function inviterDans(targetClassId: string) {
+			return createInvitation(service, expediteurOk, {
+				school: ecole,
+				firstname: prenomNeuf(),
+				parentEmail: 'parent.groupe@example.test',
+				grade: '6',
+				targetClassId,
+				createdBy: adminId
+			});
+		}
+
+		beforeAll(async () => {
+			// L'insertion d'une classe crée sa conversation, qui exige le prof.
+			await TestData.profile().withRole('teacher').create();
+			const { data, error } = await service
+				.from('schools')
+				.insert({ name: 'Lycée envoi test', city: 'Testville', country: 'France' })
+				.select('id')
+				.single();
+			if (error || !data) throw new Error(`schools : ${error?.message}`);
+			autreEcole = data.id;
+		});
+
+		afterAll(async () => {
+			await service.from('classes').delete().in('id', classes).select('id');
+			await service.from('schools').delete().eq('id', autreEcole).select('id');
+		});
+
+		it('classe active de l’école : gardée, aussi après « Renvoyer »', async () => {
+			const groupe = await classe('zz Groupe', ecole.id);
+			const outcome = await inviterDans(groupe);
+			expect(outcome).toMatchObject({ ok: true, invitation: { target_class_id: groupe } });
+			if (!outcome.ok) return;
+			const renvoi = await resendInvitation(service, expediteurOk, {
+				id: outcome.invitation.id,
+				school: ecole
+			});
+			expect(renvoi).toMatchObject({ ok: true, invitation: { target_class_id: groupe } });
+			const proposees = await listPrivateLessonClasses(service, ecole.id);
+			expect(proposees.map((c) => c.id)).toEqual([groupe]);
+		});
+
+		it('autre école, archivée ou inconnue : refusée, aucun courriel', async () => {
+			const refusees = [
+				await classe('zz Ailleurs', autreEcole),
+				await classe('zz Archivée', ecole.id, false),
+				crypto.randomUUID()
+			];
+			const avant = envoyes.length;
+			for (const id of refusees) {
+				expect(await inviterDans(id)).toEqual({ ok: false, reason: 'class_unavailable' });
+			}
+			expect(envoyes).toHaveLength(avant);
 		});
 	});
 

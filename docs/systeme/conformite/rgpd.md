@@ -696,7 +696,7 @@ _Vérifié le 2026-12-08._
 > par le clic ; un adolescent qui saisit sa propre seconde adresse se donne le consentement — même
 > limite que l'inscription de l'élève seul. En 1re/Tle, le clic est une confirmation d'adresse
 > enregistrée dans `parental_consents` comme un accord (`granted`) : décision de David.
-> **2026-11-25, cours particuliers** : l'admin peut inviter un élève de moins de 15 ans ; le parent
+> **2026-11-25, cours particuliers** : l'admin peut inviter un élève (de tout âge depuis le 2026-12-27) ; le parent
 > reçoit un courriel Brevo (`sendPrivateLessonInvitationEmail`) avec un lien de 7 jours. La page
 > du lien (`/auth/register/invitation/[token]`) crée le compte et recueille CGU et consentement en
 > une fois (même preuve que `/consent/[token]` : IP et navigateur de la requête, par

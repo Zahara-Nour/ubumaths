@@ -3,9 +3,9 @@
  * ==========================================
  *
  * Chantier `invitation-cours-particulier` (docs/archive/wip/invitation-cours-particulier-progress.md),
- * PR 2. L'admin invite un élève de moins de 15 ans : le parent reçoit un lien (7 jours,
+ * PR 2. L'admin invite un élève, quel que soit son âge : le parent reçoit un lien (7 jours,
  * usage unique) qui crée le compte et la classe de l'enfant, et recueille CGU et
- * consentement en une fois (décision 1). Habillage commun : `private-lesson-layout.ts`.
+ * accord en une fois (décision 1 ; même texte à tout âge, chantier `parcours-inscription`, D9). Habillage commun : `private-lesson-layout.ts`.
  *
  * L'adresse du parent n'apparaît pas dans le courriel ; le prénom est échappé en HTML (il
  * vient d'un formulaire, même si Zod n'y laisse que lettres, espaces, tirets, apostrophes).
@@ -57,7 +57,7 @@ function introSentence(data: PrivateLessonInvitationEmailData): string {
 }
 
 function stepsSentence(data: PrivateLessonInvitationEmailData): string {
-	return `Sur la page du lien, vous choisissez le mot de passe de ${data.childFirstname}, puis vous acceptez les conditions d'utilisation et donnez votre consentement (RGPD, article 8 : votre enfant a moins de 15 ans). Son identifiant de connexion s'affiche à la fin, et vous le recevez aussi par courriel.`;
+	return `Sur la page du lien, vous choisissez le mot de passe de ${data.childFirstname}, puis vous acceptez les conditions d'utilisation et donnez votre accord. Son identifiant de connexion s'affiche à la fin ; vous le recevez aussi par courriel, avec le lien de votre carnet de liaison.`;
 }
 
 const NOT_ME_SENTENCE =

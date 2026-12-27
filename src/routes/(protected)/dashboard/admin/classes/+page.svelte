@@ -235,25 +235,30 @@
 								</div>
 							</td>
 							<td class="px-6 py-4 whitespace-nowrap">
-								<div class="flex items-center gap-2">
-									<code
-										class="rounded border border-border bg-muted px-2 py-1 font-mono text-sm text-foreground"
-									>
-										{classItem.join_code}
-									</code>
-									<button
-										type="button"
-										onclick={() => copyJoinCode(classItem.join_code)}
-										class="text-muted-foreground transition-colors hover:text-foreground"
-										title="Copier le code"
-									>
-										{#if copiedCode === classItem.join_code}
-											<Check class="h-4 w-4 text-success" />
-										{:else}
-											<Copy class="h-4 w-4" />
-										{/if}
-									</button>
-								</div>
+								{#if classItem.school?.is_private_lessons}
+									<!-- D8 : aucune inscription par code en cours particulier. -->
+									<span class="text-sm text-muted-foreground">Sur invitation</span>
+								{:else}
+									<div class="flex items-center gap-2">
+										<code
+											class="rounded border border-border bg-muted px-2 py-1 font-mono text-sm text-foreground"
+										>
+											{classItem.join_code}
+										</code>
+										<button
+											type="button"
+											onclick={() => copyJoinCode(classItem.join_code)}
+											class="text-muted-foreground transition-colors hover:text-foreground"
+											title="Copier le code"
+										>
+											{#if copiedCode === classItem.join_code}
+												<Check class="h-4 w-4 text-success" />
+											{:else}
+												<Copy class="h-4 w-4" />
+											{/if}
+										</button>
+									</div>
+								{/if}
 							</td>
 							<td class="px-6 py-4 whitespace-nowrap">
 								<div class="text-sm text-muted-foreground">{classItem.student_count}</div>

@@ -66,6 +66,7 @@ async function inviter(firstname = prenomNeuf()) {
 		firstname,
 		parentEmail: PARENT_EMAIL,
 		grade: '5',
+		targetClassId: null,
 		createdBy: adminId
 	});
 	if (!outcome.ok) throw new Error(`invitation refusée : ${outcome.reason}`);
