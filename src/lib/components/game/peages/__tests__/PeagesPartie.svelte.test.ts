@@ -145,9 +145,16 @@ describe('Péages : après « Vérifier »', () => {
 		await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
 		expect(corps(fetchMock, 0)).toEqual({ partie: PARTIE, chemin: faux.cases });
 
+		// Le même chemin faux, retracé : pas une réponse de plus (le total est compté à la fin)
+		await page.getByRole('button', { name: 'Tout effacer' }).click();
+		await tracer(faux.cases);
+		await verifier.click();
+		await expect.element(page.getByText(/^Tu sors avec .*, il fallait/)).toBeVisible();
+
 		await page.getByRole('button', { name: 'Tout effacer' }).click();
 		await tracer(g.chemin);
 		await verifier.click();
+		await expect.element(page.getByText(/le compte est bon/)).toHaveFocus();
 		await expect
 			.element(page.getByText('+1 gidouille : ta première grille du jour.'))
 			.toBeVisible();

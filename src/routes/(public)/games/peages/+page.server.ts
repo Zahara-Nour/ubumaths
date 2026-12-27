@@ -10,6 +10,7 @@
 
 import type { PageServerLoad } from './$types';
 import { dateDuJour } from '#lib/games/comptes/comptes.ts';
+import { hasValidConsent } from '#lib/utils/consent.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // ============================================================================
@@ -39,7 +40,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 	const date = dateDuJour();
 	const { user, profile, supabase } = locals;
 
-	if (!user || !profile || profile.role !== 'student') {
+	// Sans consentement parental, ni gain ni classement : rien n'est lu, pas seulement masqué
+	if (!user || !profile || profile.role !== 'student' || !hasValidConsent(profile)) {
 		return { date, jourReussi: false, classement: [] as LigneClassementPeages[] };
 	}
 

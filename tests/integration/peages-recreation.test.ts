@@ -286,7 +286,8 @@ describe('Grilles du jour et classement de l’école', () => {
 			.select('student_id');
 		expect(error).toBeNull();
 		expect(data).toEqual([{ student_id: a1.id }]);
-		expect((await client().from('peages_daily_wins').select('student_id')).data ?? []).toEqual([]);
+		const anon = await client().from('peages_daily_wins').select('student_id');
+		expect(anon.error?.code).toBe('42501');
 	});
 
 	it('un élève n’écrit, ne modifie ni n’efface rien', async () => {
@@ -318,6 +319,17 @@ describe('Grilles du jour et classement de l’école', () => {
 		expect(lignes.find((l) => !l.is_me)?.wins).toBe(jourDuMois >= 2 ? 2 : 1);
 		expect(lignes[0].rank).toBe(1);
 		expect(Object.keys(lignes[0]).sort()).toEqual(['firstname', 'is_me', 'rank', 'wins']);
+	});
+
+	it('un prof lit le classement de son école, jamais la table', async () => {
+		const prof = await TestData.profile().withRole('teacher').create();
+		const pg = await getPostgresClient();
+		await pg.query('update profiles set school_id = $1 where id = $2', [ecoles[0], prof.id]);
+		const c = await connexion(prof);
+		expect((await classement(c)).map((l) => l.is_me)).toEqual([false, false]);
+		const table = await c.from('peages_daily_wins').select('student_id');
+		expect(table.error).toBeNull();
+		expect(table.data).toEqual([]);
 	});
 
 	it('une autre école ne voit que la sienne ; sans école, rien ; anon, refusé', async () => {
