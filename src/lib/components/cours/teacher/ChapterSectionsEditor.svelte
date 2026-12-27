@@ -57,7 +57,7 @@
 		ChapterSection,
 		ChapterDocument,
 		ChapterExercise,
-		ChapterChecklistItem,
+		EditableObjective,
 		ChapterSeries,
 		ChapterWorksheet
 	} from '#lib/types/chapters.ts';
@@ -123,7 +123,7 @@
 	type DocumentRow = Placed &
 		Pick<ChapterDocument, 'title' | 'sourceType' | 'googleDriveUrl' | 'storagePath'>;
 	type ExerciseRow = Placed & Pick<ChapterExercise, 'exerciseId'>;
-	type ChecklistRow = Placed & Pick<ChapterChecklistItem, 'content' | 'description'>;
+	type ChecklistRow = Placed & EditableObjective;
 	type WorksheetRow = Placed & Pick<ChapterWorksheet, 'worksheetId'> & { title: string | null };
 	type SeriesRow = Placed &
 		Pick<ChapterSeries, 'form' | 'seriesId'> & {
@@ -182,16 +182,12 @@
 		 */
 		onAdd: (kind: SectionContentKind, sectionId: string | null) => void;
 		/**
-		 * Corriger le texte d'un objectif.
+		 * Modifier un objectif : texte, groupe, modèles de questions.
 		 *
 		 * Sans ça, le plan ne saurait que supprimer : une coquille obligerait à
 		 * refaire l'objectif, et sa publication avec.
 		 */
-		onEditChecklistItem: (item: {
-			id: string;
-			content: string;
-			description: string | null;
-		}) => void;
+		onEditChecklistItem: (item: EditableObjective) => void;
 	};
 
 	let {
@@ -278,8 +274,6 @@
 		openUrl: string | null;
 		/** Fiche seulement : a-t-elle été distribuée ? */
 		distributed?: boolean;
-		/** Objectif seulement : sa précision, pour la reprise du texte. */
-		description?: string | null;
 		/** Série seulement : la forme de lancement choisie (Q124 a). */
 		seriesForm?: ChapterSeries['form'];
 		/** Série seulement : sa page de modification (titre, notion, type de série). */
@@ -443,8 +437,7 @@
 						label: c.content,
 						typeLabel: 'Objectif',
 						...etat(c),
-						openUrl: null,
-						description: c.description
+						openUrl: null
 					}
 				})),
 				...worksheets.map((w) => ({
@@ -1049,12 +1042,10 @@
 				size="icon-sm"
 				class="shrink-0"
 				aria-label="Modifier {ressource.label}"
-				onclick={() =>
-					onEditChecklistItem({
-						id: ressource.contentId,
-						content: ressource.label,
-						description: ressource.description ?? null
-					})}
+				onclick={() => {
+					const item = checklistItems.find((c) => c.id === ressource.contentId);
+					if (item) onEditChecklistItem(item);
+				}}
 			>
 				<Pencil class="h-4 w-4" />
 			</Button>

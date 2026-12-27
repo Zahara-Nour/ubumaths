@@ -143,7 +143,7 @@ function singular(word: string): string {
 }
 
 /** Texte normalisé, mots au singulier, précédé d'une espace (début de mot) */
-function searchableWords(text: string): string {
+export function searchableWords(text: string): string {
 	const normalized = normalizeForSearch(text);
 	return normalized ? ` ${normalized.split(' ').map(singular).join(' ')}` : '';
 }

@@ -232,6 +232,58 @@ export type CreateDocumentInput = z.infer<typeof createDocumentSchema>;
 // CHECKLIST SCHEMAS
 // ============================================================================
 
+/** Bornes de la base (migration 20261227124450). */
+const OBJECTIVE_GROUP_MAX = 100;
+const OBJECTIVE_TEMPLATES_MAX = 50;
+
+/** Modèles d'une liste d'un objectif, dans l'ordre ; un doublon garde sa première place. */
+const objectiveTemplateIdsSchema = z
+	.array(uuidSchema, 'Liste de modèles illisible')
+	.max(OBJECTIVE_TEMPLATES_MAX, `Trop de modèles (max ${OBJECTIVE_TEMPLATES_MAX})`)
+	.transform((ids) => [...new Set(ids)]);
+
+/** Groupe et listes de modèles d'un objectif ; absent = inchangé, groupe vide = sans groupe. */
+const objectiveFieldSchemas = {
+	groupName: z
+		.string()
+		.trim()
+		.max(OBJECTIVE_GROUP_MAX, `Le groupe est trop long (max ${OBJECTIVE_GROUP_MAX} caractères)`)
+		.transform((name) => name || null)
+		.nullable()
+		.optional(),
+	practiceTemplateIds: objectiveTemplateIdsSchema.optional(),
+	testTemplateIds: objectiveTemplateIdsSchema.optional()
+};
+
+/** Liste postée en JSON. Illisible : rendue telle quelle, le schéma la refuse (jamais « vide »). */
+function jsonField(value: FormDataEntryValue): unknown {
+	if (typeof value !== 'string') return value;
+	try {
+		return JSON.parse(value) as unknown;
+	} catch {
+		return value;
+	}
+}
+
+/**
+ * Les champs de la boîte de l'objectif, à valider ensuite. Un champ absent du
+ * formulaire n'est pas dans l'objet rendu : il reste inchangé.
+ */
+export function objectiveFormFields(formData: FormData): Record<string, unknown> {
+	const fields: Record<string, unknown> = {};
+	for (const name of ['content', 'description', 'groupName']) {
+		const value = formData.get(name);
+		if (value !== null) fields[name] = value;
+	}
+	// Une précision vidée n'est pas une précision vide
+	if (fields.description === '') fields.description = null;
+	for (const name of ['practiceTemplateIds', 'testTemplateIds']) {
+		const value = formData.get(name);
+		if (value !== null) fields[name] = jsonField(value);
+	}
+	return fields;
+}
+
 /**
  * Schema for creating a checklist item
  */
@@ -248,7 +300,8 @@ export const createChecklistItemSchema = z.object({
 		.max(1000, 'La description est trop longue (max 1000 caractères)')
 		.optional()
 		.nullable(),
-	displayOrder: displayOrderSchema.optional()
+	displayOrder: displayOrderSchema.optional(),
+	...objectiveFieldSchemas
 });
 
 export type CreateChecklistItemInput = z.infer<typeof createChecklistItemSchema>;
@@ -270,7 +323,8 @@ export const updateChecklistItemSchema = z
 			.max(1000, 'La description est trop longue (max 1000 caractères)')
 			.optional()
 			.nullable(),
-		displayOrder: displayOrderSchema.optional()
+		displayOrder: displayOrderSchema.optional(),
+		...objectiveFieldSchemas
 	})
 	.refine((data) => Object.keys(data).length > 0, {
 		message: 'Au moins un champ doit être fourni pour la mise à jour'

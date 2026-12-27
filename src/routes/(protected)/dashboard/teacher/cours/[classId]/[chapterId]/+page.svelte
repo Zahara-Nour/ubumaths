@@ -295,6 +295,7 @@
 			students={data.students}
 			checklistItems={data.checklistItems}
 			progress={data.checklistProgress}
+			mastery={data.objectiveMastery}
 		/>
 	</section>
 </main>
@@ -385,6 +386,7 @@
 	takenWorksheetIds={data.worksheets.map((w) => w.worksheetId)}
 	takenSeriesIds={data.chapterSeries.map((cs) => cs.seriesId)}
 	availableBlockly={data.availableBlockly}
+	objectiveGroupNames={data.checklistItems.flatMap((c) => c.groupName ?? [])}
 	takenBlocklyIds={data.chapterBlockly.map((b) => b.blocklyExerciseId)}
 	onDocumentAdded={() => refreshAll()}
 />

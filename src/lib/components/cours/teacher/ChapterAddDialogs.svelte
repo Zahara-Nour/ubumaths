@@ -25,6 +25,9 @@
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import DocumentUpload from './DocumentUpload.svelte';
+	import ObjectiveTemplateList from './ObjectiveTemplateList.svelte';
+	import { fetchTemplateOptions, type TemplateOption } from '#lib/questions/template-options.ts';
+	import type { EditableObjective } from '#lib/types/chapters.ts';
 	import type { SectionContentKind } from '#lib/server/validation/chapter-sections.ts';
 	import type { SubmitFunction } from '$app/forms';
 	import type { SupabaseClient } from '@supabase/supabase-js';
@@ -48,6 +51,8 @@
 		takenWorksheetIds: string[];
 		takenSeriesIds: string[];
 		takenBlocklyIds?: string[];
+		/** Groupes déjà donnés aux objectifs du plan, proposés à la saisie. */
+		objectiveGroupNames?: string[];
 		/** Un document vient d'être ajouté (la page recharge). */
 		onDocumentAdded: () => void;
 	};
@@ -64,6 +69,7 @@
 		takenSeriesIds,
 		availableBlockly = [],
 		takenBlocklyIds = [],
+		objectiveGroupNames = [],
 		onDocumentAdded
 	}: Props = $props();
 
@@ -76,6 +82,7 @@
 
 	// Variables
 	const isTemplate = $derived(templateId !== undefined);
+	const groupNames = $derived([...new Set(objectiveGroupNames)]);
 
 	let showLinkExerciseDialog = $state(false);
 	let showLinkWorksheetDialog = $state(false);
@@ -98,6 +105,14 @@
 	let checklistItemId = $state('');
 	let checklistContent = $state('');
 	let checklistDescription = $state('');
+	let checklistGroup = $state('');
+	let practiceTemplateIds = $state<string[]>([]);
+	let testTemplateIds = $state<string[]>([]);
+
+	/** Modèles de questions proposés, relus à chaque ouverture (publiés entre-temps) ; `null` = pas lus. */
+	let templateOptions = $state.raw<TemplateOption[] | null>(null);
+	let templateOptionsFailed = $state(false);
+	let isLoadingTemplateOptions = false;
 
 	let selectedExerciseId = $state('');
 	let selectedWorksheetId = $state('');
@@ -165,10 +180,14 @@
 		targetSectionId = sectionId;
 
 		if (kind === 'checklistItem') {
-			checklistItemId = '';
-			checklistContent = '';
-			checklistDescription = '';
-			showChecklistDialog = true;
+			ouvrirObjectif({
+				id: '',
+				content: '',
+				description: null,
+				groupName: null,
+				practiceTemplateIds: [],
+				testTemplateIds: []
+			});
 		} else if (kind === 'exercise') {
 			selectedExerciseId = '';
 			showLinkExerciseDialog = true;
@@ -187,18 +206,36 @@
 		}
 	}
 
-	/** Reprendre le texte d'un objectif déjà posé. */
-	export function modifierObjectif(item: {
-		id: string;
-		content: string;
-		description: string | null;
-	}) {
+	/** Reprendre un objectif déjà posé. */
+	export function modifierObjectif(item: EditableObjective) {
+		// La section ne bouge pas : on ne fait que corriger l'objectif.
+		targetSectionId = null;
+		ouvrirObjectif(item);
+	}
+
+	function ouvrirObjectif(item: EditableObjective) {
 		checklistItemId = item.id;
 		checklistContent = item.content;
 		checklistDescription = item.description ?? '';
-		// La section ne bouge pas : on ne fait que corriger le texte.
-		targetSectionId = null;
+		checklistGroup = item.groupName ?? '';
+		practiceTemplateIds = [...item.practiceTemplateIds];
+		testTemplateIds = [...item.testTemplateIds];
 		showChecklistDialog = true;
+		void chargerModeles();
+	}
+
+	/** L'ancienne liste sert pendant la relecture, et si celle-ci échoue. */
+	async function chargerModeles() {
+		if (isLoadingTemplateOptions) return;
+		isLoadingTemplateOptions = true;
+		templateOptionsFailed = false;
+		try {
+			templateOptions = await fetchTemplateOptions();
+		} catch {
+			templateOptionsFailed = templateOptions === null;
+		} finally {
+			isLoadingTemplateOptions = false;
+		}
 	}
 
 	/**
@@ -450,12 +487,12 @@
 	=========================================
 
 	`checklistItemId` fait la bascule — vide, on crée dans la section visée ;
-	rempli, on corrige un texte existant sans toucher à son rangement. Deux
+	rempli, on corrige un objectif existant sans toucher à sa section. Deux
 	boîtes auraient divergé, et le professeur aurait fini par ne plus savoir
 	laquelle ouvre quoi.
 -->
 <Dialog.Root bind:open={showChecklistDialog}>
-	<Dialog.Content class="max-w-lg">
+	<Dialog.Content class="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
 		<Dialog.Header>
 			<Dialog.Title>
 				{checklistItemId ? 'Modifier l’objectif' : 'Ajouter un objectif'}
@@ -504,6 +541,43 @@
 					rows={2}
 				/>
 			</div>
+
+			<div class="space-y-2">
+				<Label for="checklist-group">Groupe (facultatif)</Label>
+				<Input
+					id="checklist-group"
+					name="groupName"
+					bind:value={checklistGroup}
+					maxlength={100}
+					list="checklist-group-names"
+					autocomplete="off"
+				/>
+				<datalist id="checklist-group-names">
+					{#each groupNames as name (name)}
+						<option value={name}></option>
+					{/each}
+				</datalist>
+			</div>
+
+			<ObjectiveTemplateList
+				title="M’entraîner"
+				hint="Les questions pour travailler l’objectif, coup de pouce permis."
+				bind:ids={practiceTemplateIds}
+				options={templateOptions}
+				failed={templateOptionsFailed}
+				onRetry={chargerModeles}
+			/>
+			<input type="hidden" name="practiceTemplateIds" value={JSON.stringify(practiceTemplateIds)} />
+
+			<ObjectiveTemplateList
+				title="Me tester"
+				hint="Les questions à réussir pour valider l’objectif. Sans aucune question publiée, l’élève le coche lui-même."
+				bind:ids={testTemplateIds}
+				options={templateOptions}
+				failed={templateOptionsFailed}
+				onRetry={chargerModeles}
+			/>
+			<input type="hidden" name="testTemplateIds" value={JSON.stringify(testTemplateIds)} />
 
 			<Dialog.Footer>
 				<Button type="button" variant="outline" onclick={() => (showChecklistDialog = false)}>

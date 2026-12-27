@@ -250,6 +250,12 @@ export interface ChapterChecklistItem {
 	chapterId: string;
 	content: string;
 	description: string | null;
+	/** Titre sous lequel l'objectif se range (« Formes »…) ; `null` = sans groupe. */
+	groupName: string | null;
+	/** « M'entraîner » : modèles de questions, dans l'ordre (brouillons et disparus compris). */
+	practiceTemplateIds: string[];
+	/** « Me tester » : modèles à réussir ; aucun publié = l'élève coche lui-même. */
+	testTemplateIds: string[];
 	displayOrder: number;
 	/**
 	 * Section du chapitre qui range ce contenu. `null` = « Non classé »,
@@ -435,6 +441,22 @@ export type SeriesMastery = {
 	mastered: number;
 	total: number;
 	started: boolean;
+};
+
+/** Ce que la boîte « Modifier l'objectif » reprend d'un objectif. */
+export type EditableObjective = Pick<
+	ChapterChecklistItem,
+	'id' | 'content' | 'description' | 'groupName' | 'practiceTemplateIds' | 'testTemplateIds'
+>;
+
+/** État calculé des objectifs d'un chapitre, élève par élève (tableau du prof). */
+export type ObjectiveMastery = {
+	/** Objectifs dont l'état se calcule ; les autres se cochent. */
+	computedIds: string[];
+	/** Élève → objectif calculé → modèles « me tester » réussis. */
+	byStudent: Record<string, Record<string, SeriesMastery>>;
+	/** Réponses ou modèles illisibles : « Progression indisponible ». */
+	unavailable: boolean;
 };
 
 /**
@@ -630,6 +652,9 @@ export function dbChecklistItemToApp(db: DbChapterChecklistItem): ChapterCheckli
 		chapterId: chapterIdOf(db),
 		content: db.content,
 		description: db.description,
+		groupName: db.group_name,
+		practiceTemplateIds: db.practice_template_ids,
+		testTemplateIds: db.test_template_ids,
 		displayOrder: db.display_order,
 		sectionId: db.section_id,
 		sectionOrder: db.section_order,
