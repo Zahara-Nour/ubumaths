@@ -4,9 +4,9 @@
 
 - **État** : conception avec David, rien de codé, rien en prod. Aucun des 111 modèles de chapitre
   (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
-- **Prochaine action** : faire trancher les propositions restantes, une par une ; la suivante :
-  le pilote, puis la liste du second degré.
-- **En attente de David** : les propositions non tranchées, puis la liste du second degré (1re spé).
+- **Prochaine action** : faire valider la liste du second degré (étape 1). Proposé à David : ajouter
+  « Dresser le tableau de variations », couper en deux les n° 28, 29 et 30.
+- **En attente de David** : la liste du second degré (1re spé).
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
   sans lien avec les modèles de questions.
 - **Worktree** : aucun.
@@ -32,9 +32,15 @@
   (gris, orange avec « 2 / 4 », vert, comme les séries). Gardée pour un objectif sans question, avec la
   mention « à cocher toi-même ».
 
-## Proposé, pas tranché
+## Ordre du chantier (validé le 2026-12-27)
 
-- Pilote : le second degré de 1re spé en entier, essayé par des élèves, avant les autres chapitres.
+Pilote : le second degré de 1re spé en entier, avant les 110 autres chapitres.
+
+1. La liste des objectifs, validée par David.
+2. Pour chaque objectif, ses deux paquets : modèles à découper, à créer, à retirer.
+3. Le site : lien objectif ↔ modèles, état calculé, boutons « M'entraîner » et « Me tester ».
+4. Essai par quelques élèves (le modèle de chapitre est en brouillon : il faudra le rendre visible à une classe).
+5. Étape ajoutée à `/series-chapitre`, puis les autres chapitres.
 
 ## Second degré (1re spé) : liste proposée
 
