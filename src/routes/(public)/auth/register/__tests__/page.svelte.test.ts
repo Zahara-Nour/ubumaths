@@ -29,6 +29,9 @@ describe('page d’inscription', () => {
 		await expect.element(page.getByLabelText('Code de classe')).toBeVisible();
 		expect(container.querySelector('input[type="hidden"][name="classCode"]')).toBeNull();
 		expect(container.querySelector('form')?.getAttribute('action')).toBe('?/register');
+		await expect
+			.element(page.getByRole('link', { name: "J'inscris mon enfant" }))
+			.toHaveAttribute('href', '/auth/register/parent');
 	});
 
 	it('lien valable : classe et école affichées, code caché dans le formulaire', async () => {
@@ -48,6 +51,10 @@ describe('page d’inscription', () => {
 		);
 		expect(hidden?.value).toBe('8B237F');
 		expect(container.querySelector('form')?.getAttribute('action')).toBe('?code=8B237F&/register');
+		// Le parent qui passe à son écran garde la classe du lien
+		await expect
+			.element(page.getByRole('link', { name: "J'inscris mon enfant" }))
+			.toHaveAttribute('href', '/auth/register/parent?code=8B237F');
 	});
 
 	it.each([

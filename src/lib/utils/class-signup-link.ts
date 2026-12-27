@@ -17,5 +17,10 @@ export const CLASS_SIGNUP_CODE_PARAM = 'code';
 
 /** Le chemin du lien d'inscription d'une classe (sans origine) */
 export function classSignupPath(joinCode: string): string {
-	return `/auth/register?${CLASS_SIGNUP_CODE_PARAM}=${encodeURIComponent(joinCode)}`;
+	return `/auth/register${classSignupQuery(joinCode)}`;
+}
+
+/** `?code=…`, pour garder la classe en passant de l'écran de l'élève à celui du parent */
+export function classSignupQuery(joinCode: string): string {
+	return `?${CLASS_SIGNUP_CODE_PARAM}=${encodeURIComponent(joinCode)}`;
 }

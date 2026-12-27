@@ -123,7 +123,8 @@ qu'il se déconnecte.
 
 **Le parent** :
 
-- **« J'inscris mon enfant »** (lien sous le formulaire de « Créer un compte ») : code de la classe, prénom de
+- **« J'inscris mon enfant »** (lien sous le formulaire de « Créer un compte ») : code de la classe (déjà connu
+  s'il vient du lien ou du QR code donné par le prof), prénom de
   l'enfant, son mot de passe, l'adresse du parent. L'écran affiche l'identifiant de l'enfant ; un
   courriel le redonne, avec le lien pour donner son accord. De la primaire à la Seconde, l'enfant est en lecture seule dès sa
   création, et tant que le parent n'a pas cliqué ce lien.
@@ -603,6 +604,8 @@ archivée ou code inconnu → « Ce lien d'inscription n'est plus valable… »,
 rien révéler ; plafond atteint ou panne → leur message, sans formulaire. Réponse en
 `Cache-Control: private, no-store`. **Question d'accès tranchée par David (2026-12-08)** : qui a
 le code d'une classe **ouverte** lit, sans compte, le nom de la classe et celui de l'école.
+L'écran du parent (`/auth/register/parent?code=…`) lit le même lien, avec les mêmes règles
+(2026-12-27) : passer de l'un à l'autre garde la classe, le parent ne recopie pas le code.
 
 ### Inscription par le parent (`/auth/register/parent`)
 

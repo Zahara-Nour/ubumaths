@@ -22,7 +22,7 @@
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { Loader2, MailCheck, School } from '@lucide/svelte';
 	import MyPasswordInput from '#lib/components/MyPasswordInput.svelte';
-	import { CLASS_SIGNUP_CODE_PARAM } from '#lib/utils/class-signup-link.ts';
+	import { classSignupQuery } from '#lib/utils/class-signup-link.ts';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
@@ -40,10 +40,10 @@
 	});
 	/** Garder le code dans l'adresse après l'envoi, même sans JavaScript */
 	const formAction = $derived(
-		linkClass === null
-			? '?/register'
-			: `?${CLASS_SIGNUP_CODE_PARAM}=${encodeURIComponent(linkClass.code)}&/register`
+		linkClass === null ? '?/register' : `${classSignupQuery(linkClass.code)}&/register`
 	);
+	/** Le parent qui passe à son écran garde la classe du lien */
+	const parentQuery = $derived(linkClass === null ? '' : classSignupQuery(linkClass.code));
 
 	let isLoading = $state(false);
 	let acceptTerms = $state(false);
@@ -250,8 +250,9 @@
 
 					<p class="text-center text-sm text-muted-foreground">
 						Parent d'un enfant sans adresse email ?
-						<a href={resolve('auth/register/parent')} class="text-primary hover:underline"
-							>J'inscris mon enfant</a
+						<a
+							href="{resolve('auth/register/parent')}{parentQuery}"
+							class="text-primary hover:underline">J'inscris mon enfant</a
 						>
 					</p>
 
