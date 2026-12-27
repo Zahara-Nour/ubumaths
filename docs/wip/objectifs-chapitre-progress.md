@@ -4,7 +4,8 @@
 
 - **État** : conception avec David, rien de codé, rien en prod. Aucun des 111 modèles de chapitre
   (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
-- **Prochaine action** : faire trancher les questions ouvertes ci-dessous, une par une.
+- **Prochaine action** : faire trancher les propositions restantes, une par une ; la suivante :
+  un modèle par cas dans « me tester ».
 - **En attente de David** : les propositions non tranchées, puis la liste du second degré (1re spé).
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
   sans lien avec les modèles de questions.
@@ -18,11 +19,12 @@
 - Modifier, retirer ou ajouter des modèles est permis : c'est le moment, peu d'élèves utilisent le site.
 - **Un objectif ne promet que ce que la réponse de l'élève peut montrer** : le résultat, par n'importe
   quelle méthode. Le choix de la méthode est un objectif séparé. Donc jamais « sans le discriminant ».
+- **Chaque objectif a deux paquets de modèles de questions** : « m'entraîner » (avec aide) et « me tester »
+  (sans aide). Un modèle peut être dans les deux. Pas de « sur-modèle » : l'objectif rassemble des
+  modèles ordinaires.
 
 ## Proposé, pas tranché
 
-- L'objectif agrège lui-même ses modèles (rôle « travailler » ou « valider », un modèle peut avoir les
-  deux) ; pas de « sur-modèle ».
 - Un modèle de validation par cas ; les cas suivent les erreurs possibles, pas les méthodes.
 - Validation : chaque cas réussi, réussites sur deux jours différents, pas d'échec récent non rattrapé,
   sans indice.
