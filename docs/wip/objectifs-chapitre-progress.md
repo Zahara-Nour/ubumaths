@@ -5,11 +5,12 @@
 - **État** : étapes 1 et 2 validées ; étape 3 (le site) finie et **en prod** (0.185.0, 2026-12-27). Les 103 modèles
   neufs des 32 objectifs sont écrits, simulation verte, joués en base locale, vus à l'écran par sondage (12 modèles) :
   Formes 13, Racines 28, Parabole 18, Équations 20, Signe et inéquations 17, Problèmes et raisonnement 7.
-- **Prochaine action** : les 103 modèles sont publiés et les 32 objectifs écrits en prod, section « Les exercices »
-  (#4739). Une fois les 7 séries en double retirées, relancer le script sans `--publier` (« déjà retirée » 7 fois),
-  puis étape 4 : essai par quelques élèves.
-- **En attente de David** : lancer, depuis le dépôt principal à jour, `pnpm tsx
-scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/1_SPE-second-degre.json --publier`.
+- **Prochaine action** : le pilote est en place en prod (2026-12-27) : 103 modèles publiés, 32 objectifs dans
+  « Les exercices » (#4739), 7 séries en double retirées (#4742). Reste l'étape 4, l'essai par quelques élèves, puis
+  l'étape 5 (`/series-chapitre`).
+- **En attente de David** : regarder l'aperçu
+  `/dashboard/teacher/contenu/templates/0be4f7e7-9e33-48b8-857c-417dcc974dae/apercu` ; dire dans quelle classe et par
+  quel modèle de chapitre faire l'essai.
 - **Deux modèles de chapitre en 1re spé** : les objectifs sont dans « Sortir du modèle linéaire : le second degré »
   (`0be4f7e7`, aucune classe). Les PDF de David et ses classes 1SPE 1 et 1SPE 2 sont sur « Le modèle quadratique »
   (`f74e72c8`). David n'a pas voulu y ajouter les objectifs le 2026-12-27 ; à lui reposer pour l'étape 4.
