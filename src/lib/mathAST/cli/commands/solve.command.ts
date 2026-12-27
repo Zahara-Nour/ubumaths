@@ -355,7 +355,7 @@ interface GlobalAlignedSteps {
  * Padding is added AFTER the colon, BEFORE the equation.
  */
 function formatAllStepsGloballyAligned(
-	headerPrefix: string, // e.g., "Equation lineaire"
+	headerPrefix: string, // e.g., "Équation linéaire"
 	headerEquation: string, // e.g., "-3x+4=1"
 	steps: PedagogicalStep[]
 ): GlobalAlignedSteps {
@@ -980,18 +980,18 @@ function generateQuadraticPedagogicalSteps(
 	// Step 3: Interpret discriminant
 	const deltaNum = parseFloat(deltaStr);
 	// Δ littéral (x² = a : Δ = 4a) : son signe dépend du paramètre. `parseFloat`
-	// rendait NaN, lu comme « Δ < 0, pas de solution reelle » juste au-dessus
+	// rendait NaN, lu comme « Δ < 0, pas de solution réelle » juste au-dessus
 	// de x = ±√a (2026-10-13). On s'arrête au calcul de Δ.
 	if (Number.isNaN(deltaNum)) return steps;
 	let interpretation: string;
 	if (deltaNum > 0) {
-		interpretation = `Delta = ${deltaStr} > 0, deux solutions reelles`;
+		interpretation = `Delta = ${deltaStr} > 0, deux solutions réelles`;
 	} else if (deltaNum === 0) {
 		interpretation = `Delta = ${deltaStr} = 0, une solution double`;
 	} else {
-		interpretation = `Delta = ${deltaStr} < 0, pas de solution reelle`;
+		interpretation = `Delta = ${deltaStr} < 0, pas de solution réelle`;
 		steps.push({
-			description: 'On interprete le discriminant',
+			description: 'On interprète le discriminant',
 			transformation: `Delta = ${deltaStr}`,
 			result: interpretation
 		});
@@ -999,7 +999,7 @@ function generateQuadraticPedagogicalSteps(
 	}
 
 	steps.push({
-		description: 'On interprete le discriminant',
+		description: 'On interprète le discriminant',
 		transformation: `Delta = ${deltaStr}`,
 		result: interpretation
 	});
@@ -1064,7 +1064,7 @@ const SOLVE_FLAGS: ReadonlySet<string> = new Set(['--verbose', '-v', '--quiet', 
  * Equation quadratique: x^2 - 5x + 6 = 0
  * Coefficients: a = 1, b = -5, c = 6
  * Discriminant: Delta = 25 - 24 = 1 > 0
- * Deux solutions reelles distinctes
+ * Deux solutions réelles distinctes
  * x_1 = (5 - 1) / 2 = 2
  * x_2 = (5 + 1) / 2 = 3
  * ```
@@ -1446,7 +1446,7 @@ export class SolveCommand extends BaseCommand {
 				};
 			}
 
-			const message = err instanceof Error ? err.message : 'Erreur inconnue lors de la resolution';
+			const message = err instanceof Error ? err.message : 'Erreur inconnue lors de la résolution';
 			return {
 				success: false,
 				output: '',
@@ -1964,12 +1964,12 @@ export class SolveCommand extends BaseCommand {
 
 		// Header with equation type
 		const typeLabels: Record<string, string> = {
-			linear: 'lineaire',
+			linear: 'linéaire',
 			quadratic: 'quadratique',
 			polynomial: 'polynomiale',
 			exponential: 'exponentielle',
 			logarithmic: 'logarithmique',
-			trigonometric: 'trigonometrique',
+			trigonometric: 'trigonométrique',
 			rational: 'rationnelle',
 			mixed: 'mixte',
 			constant: 'constante',
@@ -1977,7 +1977,7 @@ export class SolveCommand extends BaseCommand {
 		};
 
 		const typeLabel = typeLabels[result.equationType] ?? result.equationType;
-		const headerPrefix = `Equation ${typeLabel}`;
+		const headerPrefix = `Équation ${typeLabel}`;
 
 		// Build header lines (for detailed/summarized verbosity)
 		const headerLines: string[] = [];
@@ -2083,7 +2083,7 @@ export class SolveCommand extends BaseCommand {
 
 			case 'no-solution': {
 				// Check if this is an unsupported equation type vs truly contradictory
-				const msg = result.error ? result.error : "Pas de solution: l'equation est contradictoire";
+				const msg = result.error ? result.error : "Pas de solution: l'équation est contradictoire";
 				const headerPrefix = headerLines.length > 0 ? headerLines.join('\n') + '\n\n' : '';
 
 				return {
@@ -2093,7 +2093,7 @@ export class SolveCommand extends BaseCommand {
 			}
 
 			case 'no-real-solution': {
-				const msg = 'Pas de solution reelle';
+				const msg = 'Pas de solution réelle';
 				const headerPrefix = headerLines.length > 0 ? headerLines.join('\n') + '\n\n' : '';
 
 				return {
@@ -2103,7 +2103,7 @@ export class SolveCommand extends BaseCommand {
 			}
 
 			default: {
-				const msg = result.error ? `Erreur: ${result.error}` : 'Resolution non supportee';
+				const msg = result.error ? `Erreur: ${result.error}` : 'Résolution non supportée';
 				const headerPrefix = headerLines.length > 0 ? headerLines.join('\n') + '\n\n' : '';
 
 				return {

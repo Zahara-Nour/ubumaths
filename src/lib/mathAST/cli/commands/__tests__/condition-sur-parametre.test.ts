@@ -45,9 +45,9 @@ describe('la condition sur le paramètre accompagne la solution', () => {
 });
 
 describe('Δ littéral : pas de conclusion sur son signe', () => {
-	it('x^2=a : ni « Delta < 0 » ni « pas de solution reelle »', () => {
+	it('x^2=a : ni « Delta < 0 » ni « pas de solution réelle »', () => {
 		const r = run('.solve x^2=a');
-		expect(r.output).not.toContain('pas de solution reelle');
+		expect(r.output).not.toContain('pas de solution réelle');
 		expect(r.output).not.toContain('< 0');
 	});
 });

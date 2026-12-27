@@ -6,7 +6,7 @@ exports[`snapshot — edge-cases > 0·x = 0 1`] = `
 
 ========== TECHNIQUE — solveur algorithmique (solve()) ==========
 [1] identify-linear-coefficients: On identifie les coefficients: a = 0, b = 0
-[2] infinite-solutions: L'equation 0 = 0 a une infinite de solutions
+[2] infinite-solutions: L'équation 0 = 0 a une infinité de solutions
 
 ========== TECHNIQUE — pipeline pédagogique (EquationStep) ==========
 [1] identify-equation: Équation du premier degré
@@ -35,7 +35,7 @@ exports[`snapshot — edge-cases > 0·x = 5 1`] = `
 
 ========== TECHNIQUE — solveur algorithmique (solve()) ==========
 [1] identify-linear-coefficients: On identifie les coefficients: a = 0, b = -5
-[2] no-solution: L'equation -5 = 0 n'a pas de solution
+[2] no-solution: L'équation -5 = 0 n'a pas de solution
 
 ========== TECHNIQUE — pipeline pédagogique (EquationStep) ==========
 [1] identify-equation: Équation du premier degré
@@ -64,7 +64,7 @@ exports[`snapshot — edge-cases > x = x + 1 1`] = `
 
 ========== TECHNIQUE — solveur algorithmique (solve()) ==========
 [1] identify-linear-coefficients: On identifie les coefficients: a = 0, b = -1
-[2] no-solution: L'equation -1 = 0 n'a pas de solution
+[2] no-solution: L'équation -1 = 0 n'a pas de solution
 
 ========== TECHNIQUE — pipeline pédagogique (EquationStep) ==========
 [1] identify-equation: Équation du premier degré

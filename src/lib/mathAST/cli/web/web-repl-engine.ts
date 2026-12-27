@@ -2659,7 +2659,7 @@ export class WebReplEngine {
 		if (xRaw.length !== yRaw.length) {
 			return {
 				success: false,
-				output: `Erreur: nombre de valeurs X (${xRaw.length}) different de Y (${yRaw.length})`,
+				output: `Erreur: nombre de valeurs X (${xRaw.length}) différent de Y (${yRaw.length})`,
 				error: {
 					code: 'INVALID_OPTIONS',
 					message: 'X and Y must have same length'
@@ -2670,7 +2670,7 @@ export class WebReplEngine {
 		if (xRaw.length < 2) {
 			return {
 				success: false,
-				output: 'Erreur: au moins 2 points sont necessaires',
+				output: 'Erreur: au moins 2 points sont nécessaires',
 				error: {
 					code: 'INVALID_OPTIONS',
 					message: 'Need at least 2 points'
@@ -2719,10 +2719,10 @@ export class WebReplEngine {
 			// constant only if X is, the eight functions are one-to-one on their domain.
 			return {
 				success: false,
-				output: 'Erreur: les valeurs X sont toutes identiques (regression impossible)',
+				output: 'Erreur: les valeurs X sont toutes identiques (régression impossible)',
 				error: {
 					code: 'MATH_ERROR',
-					message: 'les valeurs X sont toutes identiques (regression impossible)'
+					message: 'les valeurs X sont toutes identiques (régression impossible)'
 				}
 			};
 		}

@@ -71,9 +71,9 @@ describe('Limites aux bornes en e^u', () => {
 		expect(limitLatex(limitAt(result, '+\\infty'))).toBe('infinity');
 	});
 
-	it('le tableau texte ne dit plus « indetermine »', () => {
+	it('le tableau texte ne dit plus « indéterminé »', () => {
 		for (const f of ['x e^x', 'x e^(-x)', 'x e^(2x)', 'e^(-x^2)', 'e^x/x']) {
-			expect(formatVariationTable(study(f))).not.toContain('indetermine');
+			expect(formatVariationTable(study(f))).not.toContain('indéterminé');
 		}
 	});
 });
@@ -166,15 +166,15 @@ describe('Témoins inchangés', () => {
 			'x^2',
 			[
 				'Expression : x^2',
-				"Derivee : f'(x) = 2x",
+				"Dérivée : f'(x) = 2x",
 				'',
-				'Domaine : R (tous les reels)',
+				'Domaine : R (tous les réels)',
 				'',
 				'Points critiques :',
 				"  x = 0 (f'=0)",
 				'',
 				"Signe de f'(x) :",
-				'  ]-inf ; 0[ : -  (f decroissante)',
+				'  ]-inf ; 0[ : -  (f décroissante)',
 				'  {0}        : 0  (f constante)',
 				'  ]0 ; +inf[ : +  (f croissante)',
 				'',
@@ -190,7 +190,7 @@ describe('Témoins inchangés', () => {
 			'sqrt(x) - x',
 			[
 				'Expression : sqrt(x)-x',
-				"Derivee : f'(x) = 1/{2sqrt(x)}-1",
+				"Dérivée : f'(x) = 1/{2sqrt(x)}-1",
 				'',
 				'Domaine : [0 ; +∞[',
 				'',
@@ -200,7 +200,7 @@ describe('Témoins inchangés', () => {
 				"Signe de f'(x) :",
 				'  [0 ; 1/4[    : +  (f croissante)',
 				'  {1/4}        : 0  (f constante)',
-				'  ]1/4 ; +inf[ : -  (f decroissante)',
+				'  ]1/4 ; +inf[ : -  (f décroissante)',
 				'',
 				'Extrema :',
 				'  Maximum global : f(1/4) = 1/4',
@@ -214,7 +214,7 @@ describe('Témoins inchangés', () => {
 			'ln(x)',
 			[
 				'Expression : ln(x)',
-				"Derivee : f'(x) = 1/x",
+				"Dérivée : f'(x) = 1/x",
 				'',
 				'Domaine : ]0 ; +∞[',
 				'',
@@ -236,7 +236,7 @@ describe('Témoins inchangés', () => {
 			'x ln(x)',
 			[
 				'Expression : xln(x)',
-				"Derivee : f'(x) = ln(x)+x*1/x",
+				"Dérivée : f'(x) = ln(x)+x*1/x",
 				'',
 				'Domaine : ]0 ; +∞[',
 				'',
@@ -244,7 +244,7 @@ describe('Témoins inchangés', () => {
 				"  x = 1/e (f'=0)",
 				'',
 				"Signe de f'(x) :",
-				'  ]0 ; 1/e[    : -  (f decroissante)',
+				'  ]0 ; 1/e[    : -  (f décroissante)',
 				'  {1/e}        : 0  (f constante)',
 				'  ]1/e ; +inf[ : +  (f croissante)',
 				'',

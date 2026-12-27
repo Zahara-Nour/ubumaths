@@ -584,7 +584,7 @@ function solveExponential(
 	if (constantNumeric <= 0) {
 		recorder.recordStep(
 			'no-real-solution',
-			`L'equation exponentielle n'a pas de solution reelle car la valeur cible est negative ou nulle`,
+			`L'équation exponentielle n'a pas de solution réelle car la valeur cible est négative ou nulle`,
 			expr,
 			expr,
 			'summarized'
@@ -649,7 +649,7 @@ function solveExponential(
 
 	recorder.recordStep(
 		'apply-logarithm',
-		`On applique le logarithme neperien`,
+		`On applique le logarithme népérien`,
 		expr,
 		equals(varNode(variable), solutionSimplified),
 		'detailed'
@@ -838,7 +838,7 @@ function solveTrigonometric(
 		if (constant !== null && (constant < -1 || constant > 1)) {
 			recorder.recordStep(
 				'no-real-solution',
-				`L'equation ${funcName}(x) = ${constant} n'a pas de solution car ${constant} n'est pas dans [-1, 1]`,
+				`L'équation ${funcName}(x) = ${constant} n'a pas de solution car ${constant} n'est pas dans [-1, 1]`,
 				expr,
 				expr,
 				'summarized'
@@ -940,7 +940,7 @@ function solveTrigonometric(
 	// Record steps
 	recorder.recordStep(
 		`apply-${inverseFuncName}`,
-		`On resout ${funcName}(u) = ${constant ?? 'c'}`,
+		`On résout ${funcName}(u) = ${constant ?? 'c'}`,
 		expr,
 		expr,
 		'detailed'
@@ -948,7 +948,7 @@ function solveTrigonometric(
 
 	recorder.recordStep(
 		'periodic-solutions',
-		`${xSolutions.length} solution(s) de base, periode ${xPeriodNumeric.toPrecision(6)}`,
+		`${xSolutions.length} solution(s) de base, période ${xPeriodNumeric.toPrecision(6)}`,
 		expr,
 		expr,
 		'summarized'
@@ -1019,7 +1019,7 @@ export const transcendentalSolver: EquationSolver = {
 			equationType: transcType ?? 'mixed',
 			strategy: 'algebraic',
 			steps: recorder.getStepsFiltered(options.verbosity),
-			error: "Type d'equation transcendante non supporte"
+			error: "Type d'équation transcendante non supporté"
 		};
 	}
 };

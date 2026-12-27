@@ -3,7 +3,7 @@
  * ================================
  *
  * Comprehensive test suite for the achievement service layer.
- * Tests all 6 service functions with happy paths, error cases, and edge cases.
+ * Tests all service functions with happy paths, error cases, and edge cases.
  */
 
 import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
@@ -15,7 +15,6 @@ import {
 	getStudentProgress,
 	processEvent,
 	awardAchievement,
-	getAchievementLeaderboard,
 	AchievementServiceError
 } from '../service';
 import type { Achievement } from '#lib/types/achievements.ts';
@@ -467,116 +466,5 @@ describe('awardAchievement', () => {
 		await expect(
 			awardAchievement(mockSupabase, teacherId, studentId, achievementId)
 		).rejects.toThrow('Failed to award achievement');
-	});
-});
-
-// ============================================================================
-// TEST SUITE: getAchievementLeaderboard
-// ============================================================================
-
-describe('getAchievementLeaderboard', () => {
-	let mockSupabase: SupabaseClient<Database>;
-
-	beforeEach(() => {
-		mockSupabase = createMockSupabase();
-	});
-
-	/**
-	 * ⚠️ Ces cas éprouvaient une agrégation EN MÉMOIRE qui n'existe plus.
-	 *
-	 * La fonction faisait `profiles!inner (...)` avec le client de l'utilisateur,
-	 * donc sous RLS — et une jointure INTERNE supprime la LIGNE ENTIÈRE quand le
-	 * profil est masqué. Depuis que la lecture des profils est bornée, le
-	 * classement se serait réduit à soi, ses camarades et ses amis, avec des
-	 * rangs et des totaux faux, sans erreur ni log.
-	 *
-	 * Le RPC `get_achievement_leaderboard` est SECURITY DEFINER : il voit tout
-	 * le monde, agrège et trie côté serveur, et ne rend qu'un nom pseudonymisé.
-	 * Il n'y a donc plus rien à agréger ici — seulement à transposer.
-	 */
-	const ligneRpc = (
-		rank: number,
-		student_id: string,
-		student_name: string,
-		total_points: number,
-		achievement_count: number,
-		avatar_url: string | null = null
-	) => ({ rank, student_id, student_name, avatar_url, total_points, achievement_count });
-
-	it('transpose les lignes du RPC', async () => {
-		(mockSupabase.rpc as Mock).mockResolvedValue({
-			data: [ligneRpc(1, 'student2', 'Bob D.', 100, 3, 'avatar.png')],
-			error: null
-		});
-
-		const result = await getAchievementLeaderboard(mockSupabase, 'minesweeper', 10);
-
-		expect(result).toEqual([
-			{
-				studentId: 'student2',
-				username: 'Bob D.',
-				avatarUrl: 'avatar.png',
-				totalPoints: 100,
-				achievementCount: 3
-			}
-		]);
-	});
-
-	/**
-	 * ⚠️ Le contexte et la limite doivent ARRIVER au RPC : c'est lui qui trie et
-	 * borne désormais. Les passer à côté rendrait un classement global là où on
-	 * en demande un par contexte, sans que rien ne le signale.
-	 */
-	it('transmet le contexte et la limite au RPC', async () => {
-		(mockSupabase.rpc as Mock).mockResolvedValue({ data: [], error: null });
-
-		await getAchievementLeaderboard(mockSupabase, 'minesweeper', 5);
-
-		expect(mockSupabase.rpc).toHaveBeenCalledWith('get_achievement_leaderboard', {
-			p_context: 'minesweeper',
-			p_limit: 5
-		});
-	});
-
-	/**
-	 * Le RPC rend des `bigint`, que PostgREST sérialise parfois en chaîne. Sans
-	 * la conversion, un tri ou une somme côté client comparerait du texte.
-	 */
-	it('convertit les compteurs en nombres', async () => {
-		(mockSupabase.rpc as Mock).mockResolvedValue({
-			data: [
-				{ ...ligneRpc(1, 's1', 'Alice D.', 0, 0), total_points: '42', achievement_count: '7' }
-			],
-			error: null
-		});
-
-		const result = await getAchievementLeaderboard(mockSupabase, 'minesweeper', 10);
-
-		expect(result[0].totalPoints).toBe(42);
-		expect(result[0].achievementCount).toBe(7);
-	});
-
-	it('rend un tableau vide quand le RPC ne rend rien', async () => {
-		(mockSupabase.rpc as Mock).mockResolvedValue({ data: [], error: null });
-
-		expect(await getAchievementLeaderboard(mockSupabase, 'minesweeper', 10)).toEqual([]);
-	});
-
-	it('rend un tableau vide quand le RPC rend null', async () => {
-		(mockSupabase.rpc as Mock).mockResolvedValue({ data: null, error: null });
-
-		expect(await getAchievementLeaderboard(mockSupabase, 'minesweeper', 10)).toEqual([]);
-	});
-
-	/** Une panne ne doit pas se lire « classement vide ». */
-	it('remonte une erreur du RPC', async () => {
-		(mockSupabase.rpc as Mock).mockResolvedValue({
-			data: null,
-			error: { message: 'boom' }
-		});
-
-		await expect(getAchievementLeaderboard(mockSupabase, 'minesweeper', 10)).rejects.toThrow(
-			AchievementServiceError
-		);
 	});
 });

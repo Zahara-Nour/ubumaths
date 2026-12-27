@@ -18,21 +18,21 @@ import type { MatrixRule } from './types';
 const RULE_DESCRIPTIONS: Record<MatrixRule, string> = {
 	// Determinant rules
 	'identify-matrix-size': 'On identifie la taille de la matrice',
-	'det-1x1': "Le determinant d'une matrice 1x1 est son unique element",
-	'det-2x2-formula': 'On applique la formule du determinant 2x2: ad - bc',
-	'det-cofactor-expansion': 'On developpe selon la premiere ligne (methode des cofacteurs)',
+	'det-1x1': "Le déterminant d'une matrice 1x1 est son unique élément",
+	'det-2x2-formula': 'On applique la formule du déterminant 2x2: ad - bc',
+	'det-cofactor-expansion': 'On développe selon la première ligne (méthode des cofacteurs)',
 	'compute-minor': 'On calcule le mineur',
 	'compute-cofactor': 'On calcule le cofacteur',
-	'sum-cofactors': 'On somme les produits element x cofacteur',
-	'det-result': 'Le determinant vaut',
+	'sum-cofactors': 'On somme les produits élément x cofacteur',
+	'det-result': 'Le déterminant vaut',
 
 	// Inverse rules
-	'check-determinant': 'On verifie que le determinant est non nul',
+	'check-determinant': 'On vérifie que le déterminant est non nul',
 	'inverse-2x2-formula': "On applique la formule de l'inverse 2x2: (1/det) x adj(A)",
-	'augment-identity': 'On forme la matrice augmentee [A|I]',
-	'row-swap': 'On echange deux lignes',
+	'augment-identity': 'On forme la matrice augmentée [A|I]',
+	'row-swap': 'On échange deux lignes',
 	'row-scale': 'On multiplie une ligne par un scalaire',
-	'row-add': "On ajoute un multiple d'une ligne a une autre",
+	'row-add': "On ajoute un multiple d'une ligne à une autre",
 	'extract-inverse': 'On extrait la matrice inverse (partie droite)',
 	'inverse-result': 'La matrice inverse est'
 };
@@ -66,7 +66,7 @@ export function describeDet2x2(a: string, b: string, c: string, d: string): stri
  * Describe cofactor expansion.
  */
 export function describeCofactorExpansion(n: number): string {
-	return `On developpe le determinant ${n}x${n} selon la premiere ligne`;
+	return `On développe le déterminant ${n}x${n} selon la première ligne`;
 }
 
 /**
@@ -125,7 +125,7 @@ export function describeInverse2x2(detValue: string): string {
  * Describe forming augmented matrix [A|I].
  */
 export function describeAugmentedMatrix(n: number): string {
-	return `On forme la matrice augmentee [A|I_{${n}}]`;
+	return `On forme la matrice augmentée [A|I_{${n}}]`;
 }
 
 /**
@@ -161,7 +161,7 @@ export function describeRowAdd(target: number, source: number, factor: string): 
  * Describe extracting inverse from augmented matrix.
  */
 export function describeExtractInverse(): string {
-	return 'La partie droite de la matrice augmentee est A^{-1}';
+	return 'La partie droite de la matrice augmentée est A^{-1}';
 }
 
 /**
