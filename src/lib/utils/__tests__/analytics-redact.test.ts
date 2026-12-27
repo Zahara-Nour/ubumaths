@@ -26,6 +26,12 @@ describe('redactSecretUrl', () => {
 		);
 	});
 
+	it('masque le jeton qui confirme l’adresse d’un élève', () => {
+		expect(redactSecretUrl(`https://chiph.re/auth/confirm-email/${JETON}?/confirm`)).toBe(
+			'https://chiph.re/auth/confirm-email/[token]?/confirm'
+		);
+	});
+
 	it('masque le jeton d’une invitation de cours particulier', () => {
 		expect(redactSecretUrl(`https://chiph.re/auth/register/invitation/${JETON}?/create`)).toBe(
 			'https://chiph.re/auth/register/invitation/[token]?/create'

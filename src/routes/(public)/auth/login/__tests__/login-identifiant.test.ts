@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { CHILD_ACCOUNT_DOMAIN } from '#lib/utils/child-account.ts';
 
+// Pas d'adresse personnelle dans ce fichier : ce qui est tapé passe tel quel.
+vi.mock('#lib/server/student-email.ts', () => ({
+	resolveLoginEmail: vi.fn(async (_service: unknown, email: string) => email)
+}));
+
 vi.mock('#lib/utils/logger.ts', () => ({
 	createServerLogger: () => ({ info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() })
 }));
@@ -13,6 +18,7 @@ vi.mock('#lib/server/rateLimiter.ts', () => ({
 }));
 
 const { actions } = await import('../+page.server');
+const { resolveLoginEmail } = await import('#lib/server/student-email.ts');
 const { checkLoginRateLimitByEmail } = await import('#lib/server/rateLimiter.ts');
 
 async function login(identifier: string) {
@@ -72,5 +78,19 @@ describe('/auth/login — identifiant de l’enfant', () => {
 		const { res, signInWithPassword } = await login(' - ');
 		expect(res).toMatchObject({ status: 400 });
 		expect(signInWithPassword).not.toHaveBeenCalled();
+	});
+
+	it('adresse personnelle confirmée → le compte de l’enfant, avec le même compteur (S4)', async () => {
+		vi.mocked(resolveLoginEmail).mockResolvedValueOnce(`noelie42@${CHILD_ACCOUNT_DOMAIN}`);
+		const { res, signInWithPassword } = await login('Noelie@Example.com');
+		expect(resolveLoginEmail).toHaveBeenLastCalledWith(expect.any(Function), 'noelie@example.com');
+		expect(signInWithPassword).toHaveBeenCalledWith({
+			email: `noelie42@${CHILD_ACCOUNT_DOMAIN}`,
+			password: 'secret'
+		});
+		expect(checkLoginRateLimitByEmail).toHaveBeenLastCalledWith(`noelie42@${CHILD_ACCOUNT_DOMAIN}`);
+		// L'identifiant n'est jamais révélé à qui tape l'adresse.
+		expect(res).toMatchObject({ data: { email: 'Noelie@Example.com' } });
+		expect(JSON.stringify(res)).not.toContain('noelie42');
 	});
 });

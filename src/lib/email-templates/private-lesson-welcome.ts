@@ -26,6 +26,8 @@ import {
 export interface PrivateLessonWelcomeEmailData {
 	childFirstname: string;
 	loginId: string;
+	/** Le parent a donné une adresse pour l'enfant : elle ne sert qu'une fois confirmée. */
+	studentEmailGiven: boolean;
 	/** Lien du carnet de liaison ; null s'il n'a pas pu être émis (il partira la nuit suivante). */
 	carnet: { token: string; expiresAt: Date } | null;
 }
@@ -46,7 +48,10 @@ function introSentence(data: PrivateLessonWelcomeEmailData): string {
 }
 
 function forgottenPasswordSentence(data: PrivateLessonWelcomeEmailData): string {
-	return `Si ${data.childFirstname} oublie son mot de passe : sur la page de connexion, « Mot de passe oublié » avec l'identifiant ${data.loginId}. Le lien vous arrivera à cette adresse.`;
+	const start = `Si ${data.childFirstname} oublie son mot de passe : sur la page de connexion, « Mot de passe oublié » avec l'identifiant ${data.loginId}. Le lien vous arrivera à cette adresse`;
+	return data.studentEmailGiven
+		? `${start}, ou à celle de ${data.childFirstname} une fois qu'elle est confirmée.`
+		: `${start}.`;
 }
 
 function carnetSentence(data: PrivateLessonWelcomeEmailData): string {

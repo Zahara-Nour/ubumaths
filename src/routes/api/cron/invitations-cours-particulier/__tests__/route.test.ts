@@ -11,6 +11,7 @@ import { getEnv } from '#lib/server/env.ts';
 vi.mock('#lib/server/env.ts', () => ({ getEnv: vi.fn() }));
 vi.mock('#lib/server/private-lessons/invitations.ts', () => ({ purgeEndedInvitations: vi.fn() }));
 vi.mock('#lib/server/private-lessons/orphans.ts', () => ({ cleanupOrphanAccounts: vi.fn() }));
+vi.mock('#lib/server/student-email.ts', () => ({ purgeStaleStudentEmails: vi.fn(async () => 4) }));
 
 const rpc = vi.fn();
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({
@@ -20,7 +21,7 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 const SECRET = 'test-secret-12345678901234567890';
 const PURGE = { used: 2, cancelled: 1, expired: 3 };
 const ORPHELINS = { checked: 2, cleared: 1, deleted: 1, kept: 0, failed: 0 };
-const RAPPORT = { ...PURGE, orphans: ORPHELINS };
+const RAPPORT = { ...PURGE, orphans: ORPHELINS, studentEmails: 4 };
 
 function event(headers: Record<string, string>) {
 	return {
@@ -67,7 +68,7 @@ describe('api/cron/invitations-cours-particulier', () => {
 		expect(rpc).toHaveBeenCalledWith('complete_job_run', {
 			p_run_id: 'run-1',
 			p_status: 'failed',
-			p_metadata: { orphans: ORPHELINS },
+			p_metadata: { orphans: ORPHELINS, studentEmails: 4 },
 			p_error_message: 'Purge des expirées : boum'
 		});
 		// Le nettoyage des orphelins a tourné quand même.
@@ -85,7 +86,7 @@ describe('api/cron/invitations-cours-particulier', () => {
 		expect(rpc).toHaveBeenCalledWith('complete_job_run', {
 			p_run_id: 'run-1',
 			p_status: 'failed',
-			p_metadata: { ...PURGE, orphans: null },
+			p_metadata: { ...PURGE, orphans: null, studentEmails: 4 },
 			p_error_message: 'Orphelins : Comptes illisibles : x'
 		});
 	});

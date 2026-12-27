@@ -1,10 +1,10 @@
 /**
- * Courriel au parent : nouveau mot de passe pour son enfant (« Mot de passe oublié »)
+ * Courriel « Mot de passe oublié » d'un compte à identifiant, au parent ou à l'élève
  * =================================================================================
  *
- * L'enfant inscrit par identifiant n'a pas d'adresse : le lien part à celle du parent,
- * confirmée (R1). Il ouvre une page où le parent choisit le mot de passe sans être connecté
- * au compte de l'enfant (R2). Le jeton est le nôtre (`createChildResetToken`), valable 1 heure.
+ * L'adresse du compte est fictive : le lien part à l'adresse personnelle de l'élève s'il en a
+ * confirmé une, sinon à celle du parent, confirmée (R1). Il ouvre une page où l'on choisit le
+ * mot de passe sans être connecté au compte (R2) ; `pour=eleve` n'y change que les mots. Le jeton est le nôtre (`createChildResetToken`), valable 1 heure.
  */
 
 import { escapeHtml } from '#lib/utils/html-escape.ts';
@@ -17,30 +17,67 @@ export interface ChildPasswordResetEmailData {
 	loginId: string;
 	userId: string;
 	token: string;
+	/** À qui l'on écrit : vouvoiement du parent, tutoiement de l'élève. */
+	recipient: 'student' | 'parent';
 }
+
+interface Wording {
+	title: string;
+	intro: (firstname: string, loginId: string) => string;
+	action: string;
+	ignore: string;
+}
+
+// Constantes
+
+const WORDING: Record<ChildPasswordResetEmailData['recipient'], Wording> = {
+	parent: {
+		title: 'Nouveau mot de passe pour',
+		intro: (firstname, loginId) =>
+			`Un nouveau mot de passe a été demandé pour ${firstname} (identifiant : ${loginId}) sur Chiphre.`,
+		action: 'Choisir le nouveau mot de passe',
+		ignore:
+			"Si vous n'êtes pas à l'origine de cette demande, ignorez ce courriel : le mot de passe actuel reste valable."
+	},
+	student: {
+		title: 'Ton nouveau mot de passe,',
+		intro: (_firstname, loginId) =>
+			`Un nouveau mot de passe a été demandé pour ton compte Chiphre (identifiant : ${loginId}).`,
+		action: 'Choisir mon nouveau mot de passe',
+		ignore: "Si tu n'as rien demandé, ignore ce courriel : ton mot de passe actuel reste valable."
+	}
+};
 
 // Functions
 
-export function getChildPasswordResetLink(userId: string, token: string): string {
+export function getChildPasswordResetLink(
+	userId: string,
+	token: string,
+	recipient: ChildPasswordResetEmailData['recipient'] = 'parent'
+): string {
 	const query = new URLSearchParams({ u: userId, t: token });
+	if (recipient === 'student') query.set('pour', 'eleve');
 	return `${getSiteUrl()}/auth/reset-password/parent?${query.toString()}`;
 }
 
 export function getChildPasswordResetSubject(data: ChildPasswordResetEmailData): string {
-	return `Nouveau mot de passe pour ${data.childFirstname} sur Chiphre`;
+	return data.recipient === 'student'
+		? 'Ton nouveau mot de passe sur Chiphre'
+		: `Nouveau mot de passe pour ${data.childFirstname} sur Chiphre`;
 }
 
 export function getChildPasswordResetEmailText(data: ChildPasswordResetEmailData): string {
+	const words = WORDING[data.recipient];
 	return `Bonjour,
 
-Un nouveau mot de passe a été demandé pour ${data.childFirstname} (identifiant : ${data.loginId}) sur Chiphre.
+${words.intro(data.childFirstname, data.loginId)}
 
-Choisir le nouveau mot de passe :
-${getChildPasswordResetLink(data.userId, data.token)}
+${words.action} :
+${getChildPasswordResetLink(data.userId, data.token, data.recipient)}
 
 Ce lien est valable 1 heure et ne sert qu'une fois.
 
-Si vous n'êtes pas à l'origine de cette demande, ignorez ce courriel : le mot de passe actuel reste valable.
+${words.ignore}
 
 Cordialement,
 L'équipe Chiphre`;
@@ -48,9 +85,10 @@ L'équipe Chiphre`;
 
 /** Version HTML : le prénom saisi est échappé. */
 export function getChildPasswordResetEmailHtml(data: ChildPasswordResetEmailData): string {
+	const words = WORDING[data.recipient];
 	const firstname = escapeHtml(data.childFirstname);
 	const loginId = escapeHtml(data.loginId);
-	const link = escapeHtml(getChildPasswordResetLink(data.userId, data.token));
+	const link = escapeHtml(getChildPasswordResetLink(data.userId, data.token, data.recipient));
 
 	return `<!DOCTYPE html>
 <html lang="fr">
@@ -60,14 +98,14 @@ export function getChildPasswordResetEmailHtml(data: ChildPasswordResetEmailData
 </head>
 <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
   <div style="background-color: #f8fafc; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
-    <h1 style="color: #1e40af; margin-top: 0;">Nouveau mot de passe pour ${firstname}</h1>
+    <h1 style="color: #1e40af; margin-top: 0;">${words.title} ${firstname}</h1>
     <p>Bonjour,</p>
-    <p>Un nouveau mot de passe a été demandé pour <strong>${firstname}</strong> (identifiant : <strong>${loginId}</strong>) sur <strong>Chiphre</strong>.</p>
+    <p>${words.intro(`<strong>${firstname}</strong>`, `<strong>${loginId}</strong>`)}</p>
   </div>
 
   <div style="text-align: center; margin: 30px 0;">
     <a href="${link}" style="display: inline-block; background-color: #2563eb; color: white; text-decoration: none; padding: 15px 30px; border-radius: 8px; font-weight: bold; font-size: 1.1em;">
-      Choisir le nouveau mot de passe
+      ${words.action}
     </a>
   </div>
 
@@ -78,7 +116,7 @@ export function getChildPasswordResetEmailHtml(data: ChildPasswordResetEmailData
   <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;">
 
   <p style="color: #94a3b8; font-size: 0.85em;">
-    Si vous n'êtes pas à l'origine de cette demande, ignorez ce courriel : le mot de passe actuel reste valable.
+    ${words.ignore}
   </p>
 
   <p style="color: #64748b; font-size: 0.9em;">

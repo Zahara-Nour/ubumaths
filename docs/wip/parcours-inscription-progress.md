@@ -2,9 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 2 mergée._
+_Mis à jour le 2026-12-27, PR 3 en cours._
 
-- **État** : PR 1 (#4708) mergée ; **PR 2 (#4714) mergée, migration `20261227094748` appliquée et vérifiée en prod** ; code pas encore déployé (`deploy:prod` : David) · **Prochaine action** : PR 3 = S4 (adresse de l'élève : confirmation, connexion, mot de passe oublié) et son champ dans S2 ; nouveau worktree · **En attente de David** : rien · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) ; ajouter un élève à un groupe existant active le carnet de tout le groupe, même coupé par le prof (les autres parents reçoivent leur lien la nuit suivante) ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; écarts laissés hors lot : L280, E126 · **Worktree / branche** : aucun (retiré au merge)
+- **État** : PR 1 (#4708) et PR 2 (#4714) mergées, migration `20261227094748` en prod ; code pas encore déployé (`deploy:prod` : David). **PR 3 (S4, adresse de l'élève) codée et testée sur sa branche**, migration `20261227102615` (additive) pas encore appliquée
+- **Prochaine action** : PR 3 : revues, écran, doc, PR, merge, `db:migrate` ; puis PR 4 = S3 (compte existant)
+- **En attente de David** : rien
+- **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) ; ajouter un élève à un groupe existant active le carnet de tout le groupe, même coupé par le prof ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; écarts laissés hors lot : L280, E126
+- **Worktree / branche** : `ubumaths-wt-parcours-inscription` / `feat/parcours-inscription-adresse-eleve`
 
 ## Demande de David (2026-12-27)
 
@@ -88,6 +92,16 @@ David (prof et admin) seulement ; l'élève voit la sienne ; ni les autres élè
 - **PR 4** : S3 (compte existant).
 
 PR 2 à 4 : tests d'intégration, `code-reviewer` et `security-auditor`.
+
+## PR 3 : choix techniques
+
+- **Compte à identifiant** : l'adresse du compte reste fictive ; l'adresse confirmée vit dans la table
+  `student_emails` et se traduit en adresse du compte à la connexion et au « mot de passe oublié ».
+  Écarté : mettre la vraie adresse dans le compte, car l'identifiant se lit dans `profiles.email`
+  partout (listes, courriels, choix d'un identifiant libre).
+- **Compte à vraie adresse** : la nouvelle remplace l'ancienne (`auth.users`, `profiles.email`) au clic.
+- La page du lien ne confirme rien à l'ouverture : il faut le bouton (antivirus de messagerie).
+- « Retirer » l'adresse est possible sur la fiche (elle est facultative, D5).
 
 ## Constats (code et prod lus le 2026-12-27)
 

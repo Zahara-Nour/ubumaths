@@ -81,6 +81,7 @@ export const DOMAINS: Domain[] = [
 			'student_warnings',
 			'parental_consents',
 			'private_lesson_invitations',
+			'student_emails',
 			'parent_contacts',
 			'parent_carnet_links',
 			'parent_notifications',

@@ -27,7 +27,9 @@
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Switch } from '#lib/components/ui/switch/index.ts';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
+	import StudentEmail from '#lib/components/admin/StudentEmail.svelte';
 	import StudentPasswordReset from '#lib/components/admin/StudentPasswordReset.svelte';
+	import { isChildAccountEmail } from '#lib/utils/child-account.ts';
 	import StudentDeletion from '#lib/components/admin/StudentDeletion.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
@@ -1300,9 +1302,13 @@
 									</button>
 								</div>
 
-								<!-- Mot de passe provisoire : élèves approuvés seulement (PR 3) -->
+								<!-- Adresse personnelle et mot de passe provisoire : élèves approuvés seulement -->
 								{#if selectedUser.role === 'student' && selectedUser.status === 'approved'}
 									{#key selectedUser.id}
+										<StudentEmail
+											studentId={selectedUser.id}
+											hasLoginId={isChildAccountEmail(selectedUser.email ?? '')}
+										/>
 										<StudentPasswordReset
 											studentId={selectedUser.id}
 											studentName={getFullName(selectedUser)}

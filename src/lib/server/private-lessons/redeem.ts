@@ -27,7 +27,11 @@
  *    avant : un échec n'a rien changé pour les autres élèves d'un groupe, et le passage de nuit
  *    du carnet n'écrit pas au parent pour un compte orphelin. L'accord confirme l'adresse du
  *    parent, son lien est émis. Activation en échec : journalisée, le prof l'active à la main.
- * 7. UN courriel final au parent : identifiant, adresse de connexion, lien du carnet. Son échec
+ * 7. Adresse de l'élève, si le parent l'a donnée (chantier `parcours-inscription`, S4) : la
+ *    demande est enregistrée et le courriel de confirmation part à l'élève. Refusée (adresse déjà
+ *    prise) ou en panne : le compte reste, rien n'est dit au parent. Celle du parent lui-même est
+ *    refusée AVANT toute création.
+ * 8. UN courriel final au parent : identifiant, adresse de connexion, lien du carnet. Son échec
  *    n'annule rien ; le lien du carnet est alors révoqué et le passage de nuit en envoie un.
  *
  * ÉCHEC au milieu (phase 0, « Erreurs ») : tout est défait (classe neuve, compte — le profil, la
@@ -56,6 +60,11 @@ import {
 } from '#lib/server/carnet/envois.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { listPrivateLessonClasses } from '#lib/server/private-lessons/invitations.ts';
+import {
+	isSameMailbox,
+	requestStudentEmail,
+	type StudentEmailSender
+} from '#lib/server/student-email.ts';
 import { clearInvitationMark, INVITATION_MARK } from '#lib/server/private-lessons/orphans.ts';
 
 // Types
@@ -71,6 +80,8 @@ export interface RedeemInput {
 	/** Jeton en clair, tel que dans l'adresse de la page. */
 	token: string;
 	password: string;
+	/** Adresse personnelle de l'élève, facultative. */
+	studentEmail: string | null;
 	termsVersion: string;
 	/** Preuve du consentement : la requête reçue par le serveur. */
 	ip: string | null;
@@ -81,9 +92,11 @@ export interface RedeemInput {
  * - `invalid` : lien inconnu, expiré, annulé ou utilisé (aussi : annulé pendant la création) ;
  * - `in_use` : une autre validation de ce lien est en cours (moins de 5 min) ;
  * - `weak_password` : refusé par l'authentification ;
+ * - `parent_email` : l'adresse donnée pour l'élève est celle du parent (rien n'est créé) ;
  * - `server_error` : échec en route (tout est défait, le lien reste valable).
  */
-export type RedeemRefusal = 'invalid' | 'in_use' | 'weak_password' | 'server_error';
+export type RedeemRefusal =
+	'invalid' | 'in_use' | 'weak_password' | 'parent_email' | 'server_error';
 
 export type RedeemOutcome =
 	| {
@@ -425,10 +438,34 @@ async function openCarnet(
 	}
 }
 
+/** Étape 7 : l'adresse de l'élève. Son échec n'annule rien et n'est pas dit au parent. */
+async function requestChildEmail(
+	service: Client,
+	send: StudentEmailSender,
+	invitation: ClaimedInvitation,
+	studentId: string,
+	email: string
+): Promise<void> {
+	try {
+		const outcome = await requestStudentEmail(service, send, {
+			studentId,
+			firstname: invitation.firstname,
+			email
+		});
+		if (!outcome.ok) {
+			logger.warn(`[Invitation ${invitation.id}] Adresse de l’élève refusée : ${outcome.reason}`);
+		}
+	} catch (err) {
+		logger.error(
+			`[Invitation ${invitation.id}] Adresse de l’élève : ${err instanceof Error ? err.message : 'exception'}`
+		);
+	}
+}
+
 /** Crée l'espace de l'enfant à partir du lien. Voir l'en-tête du fichier. */
 export async function redeemInvitation(
 	service: Client,
-	send: WelcomeEmailSender,
+	senders: { welcome: WelcomeEmailSender; studentEmail: StudentEmailSender },
 	input: RedeemInput,
 	options: RedeemOptions = {}
 ): Promise<RedeemOutcome> {
@@ -437,6 +474,11 @@ export async function redeemInvitation(
 
 	const claimed = await claim(service, sha256Hex(input.token), claimedAt, now);
 	if (typeof claimed === 'string') return { ok: false, reason: claimed };
+
+	if (input.studentEmail && isSameMailbox(input.studentEmail, claimed.parent_email)) {
+		await release(service, claimed.id, claimedAt);
+		return { ok: false, reason: 'parent_email' };
+	}
 
 	const created: Created = {};
 	let result: { space: CreatedSpace; consent: GrantedConsent };
@@ -463,12 +505,23 @@ export async function redeemInvitation(
 	const { space, consent } = result;
 	const carnet = await openCarnet(service, space.classId, consent);
 
-	// 7. Courriel final : son échec n'annule rien (l'écran a déjà l'identifiant).
+	if (input.studentEmail) {
+		await requestChildEmail(
+			service,
+			senders.studentEmail,
+			claimed,
+			space.studentId,
+			input.studentEmail
+		);
+	}
+
+	// 8. Courriel final : son échec n'annule rien (l'écran a déjà l'identifiant).
 	let emailSent = false;
 	try {
-		const sent = await send(claimed.parent_email, {
+		const sent = await senders.welcome(claimed.parent_email, {
 			childFirstname: claimed.firstname,
 			loginId: space.loginId,
+			studentEmailGiven: input.studentEmail !== null,
 			carnet: carnet && { token: carnet.token, expiresAt: carnet.expiresAt }
 		});
 		emailSent = sent.success;

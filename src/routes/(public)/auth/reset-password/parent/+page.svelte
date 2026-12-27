@@ -2,7 +2,8 @@
   Page du lien du parent : nouveau mot de passe de l'enfant (PR 3)
 
   Le parent choisit le mot de passe sans être connecté au compte de l'enfant ; à la fin, il
-  lit l'identifiant à transmettre. Vouvoiement : la page s'adresse au parent.
+  lit l'identifiant à transmettre. Vouvoiement du parent ; tutoiement si le lien est parti à
+  l'élève (`pour=eleve`).
 -->
 <script lang="ts">
 	import { enhance } from '#lib/utils/enhance.ts';
@@ -18,6 +19,7 @@
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	const link = $derived(form && 'link' in form ? form.link : data.link);
+	const forStudent = $derived(form?.forStudent ?? data.forStudent);
 	const done = $derived(form && 'success' in form ? form : null);
 	const expired = $derived(!link || (form && 'expired' in form && form.expired));
 </script>
@@ -30,7 +32,9 @@
 			>
 			{#if !done && !expired}
 				<Card.Description class="text-center">
-					Choisissez le nouveau mot de passe de votre enfant.
+					{forStudent
+						? 'Choisis ton nouveau mot de passe.'
+						: 'Choisissez le nouveau mot de passe de votre enfant.'}
 				</Card.Description>
 			{/if}
 		</Card.Header>
@@ -39,8 +43,13 @@
 			{#if done}
 				<Alert.Root class="border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-900/20">
 					<Alert.Description class="text-green-700 dark:text-green-400">
-						C'est fait : {done.firstname || 'votre enfant'} peut se connecter avec l'identifiant
-						<strong>{done.loginId}</strong> et ce nouveau mot de passe.
+						{#if forStudent}
+							C'est fait : connecte-toi avec ton adresse ou ton identifiant
+							<strong>{done.loginId}</strong>, et ce nouveau mot de passe.
+						{:else}
+							C'est fait : {done.firstname || 'votre enfant'} peut se connecter avec l'identifiant
+							<strong>{done.loginId}</strong> et ce nouveau mot de passe.
+						{/if}
 					</Alert.Description>
 				</Alert.Root>
 				<div class="text-center text-sm">
@@ -52,7 +61,9 @@
 				<Alert.Root variant="destructive">
 					<Alert.Description>
 						{form?.error ??
-							'Ce lien est incomplet. Ouvrez le lien du courriel en entier, ou refaites une demande.'}
+							(forStudent
+								? 'Ce lien est incomplet. Ouvre le lien du courriel en entier, ou refais une demande.'
+								: 'Ce lien est incomplet. Ouvrez le lien du courriel en entier, ou refaites une demande.')}
 					</Alert.Description>
 				</Alert.Root>
 				<div class="text-center text-sm">
@@ -64,6 +75,7 @@
 				<form method="POST" action="?/setPassword" use:enhance={stayOnPage} class="space-y-4">
 					<input type="hidden" name="userId" value={link?.userId} />
 					<input type="hidden" name="token" value={link?.token} />
+					{#if forStudent}<input type="hidden" name="pour" value="eleve" />{/if}
 
 					<div class="space-y-2">
 						<Label for="password">Nouveau mot de passe</Label>
@@ -75,7 +87,9 @@
 					</div>
 
 					<div class="space-y-2">
-						<Label for="confirmPassword">Confirmez le mot de passe</Label>
+						<Label for="confirmPassword"
+							>{forStudent ? 'Confirme' : 'Confirmez'} le mot de passe</Label
+						>
 						<MyPasswordInput
 							id="confirmPassword"
 							name="confirmPassword"

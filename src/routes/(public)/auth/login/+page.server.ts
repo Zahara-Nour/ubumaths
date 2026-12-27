@@ -18,7 +18,8 @@
  *
  * AUTHENTICATION METHODS:
  * 1. Google OAuth - Initiates OAuth flow with Google provider
- * 2. Email (or child login id, see #lib/utils/child-account)/Password
+ * 2. Email (or child login id, see #lib/utils/child-account)/Password. A child account may also
+ *    use its confirmed personal address (`student_emails`): resolved to the account address.
  *
  * FLOW (Email/Password):
  * 1. User submits form (POST to /login?/login)
@@ -53,6 +54,8 @@ import { skipsLoginRateLimit } from '#lib/server/local-login-rate-limit.ts';
 import { validateFormData, loginFormSchema } from '#lib/server/validation/index.ts';
 import { GOOGLE_LOGIN_ENABLED } from '#lib/config/google-login.ts';
 import { validateRedirectUrl } from '#lib/server/validateRedirectUrl.ts';
+import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
+import { resolveLoginEmail } from '#lib/server/student-email.ts';
 
 const logger = createServerLogger('login/+page.server.ts');
 
@@ -166,7 +169,7 @@ export const actions = {
 			});
 		}
 
-		const { email, password } = validation.data;
+		const { password } = validation.data;
 
 		// Limiteurs de débit (singleton globalThis, résistant au HMR).
 		// Levés seulement sous `pnpm dev` depuis la boucle locale (cf. local-login-rate-limit.ts).
@@ -176,7 +179,13 @@ export const actions = {
 			if (!ipLimit.allowed) {
 				return fail(429, { error: ipLimit.message, email: typedIdentifier });
 			}
+		}
 
+		// Adresse personnelle confirmée d'un compte à identifiant → adresse du compte. Avant la
+		// limite par adresse : les deux façons de se connecter partagent le même compteur.
+		const email = await resolveLoginEmail(createServiceRoleClient, validation.data.email);
+
+		if (!skipsLoginRateLimit(dev, ip)) {
 			const emailLimit = await checkLoginRateLimitByEmail(email);
 			if (!emailLimit.allowed) {
 				return fail(429, { error: emailLimit.message, email: typedIdentifier });

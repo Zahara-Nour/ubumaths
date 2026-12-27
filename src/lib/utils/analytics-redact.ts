@@ -7,7 +7,8 @@
  * `/carnet/[token]` à la place, jamais le jeton.
  *
  * Même chose pour le lien d'invitation de cours particulier
- * (`/auth/register/invitation/<jeton>`) : il crée le compte d'un enfant.
+ * (`/auth/register/invitation/<jeton>`) : il crée le compte d'un enfant ; et pour le lien qui
+ * confirme l'adresse d'un élève (`/auth/confirm-email/<jeton>`).
  *
  * Et pour le lien de consentement parental (`/consent/<jeton>`) : il accorde
  * ou refuse le consentement pour un élève mineur.
@@ -24,6 +25,9 @@ const SECRET_PATH = /\/carnet\/(confirmer\/)?[A-Za-z0-9_-]+/g;
 
 /** `/auth/register/invitation/<jeton>` ; jeton en base64url. */
 const INVITATION_PATH = /\/auth\/register\/invitation\/[A-Za-z0-9_-]+/g;
+
+/** `/auth/confirm-email/<jeton>` ; jeton en base64url. */
+const CONFIRM_EMAIL_PATH = /\/auth\/confirm-email\/[A-Za-z0-9_-]+/g;
 
 /** `/consent/<jeton>` ; jeton UUID. `/consent/success` reste lisible. */
 const CONSENT_PATH =
@@ -44,6 +48,7 @@ export function redactSecretUrl(url: string): string {
 			confirmer ? '/carnet/confirmer/[token]' : '/carnet/[token]'
 		)
 		.replace(INVITATION_PATH, '/auth/register/invitation/[token]')
+		.replace(CONFIRM_EMAIL_PATH, '/auth/confirm-email/[token]')
 		.replace(CONSENT_PATH, '/consent/[token]')
 		.replace(SHARE_PATH, (_m, page: string) => `/${page}/[token]`);
 }

@@ -7,8 +7,9 @@
  * 3. User receives email with reset link pointing to /auth/update-password
  * 4. User clicks link and is taken to password update page
  *
- * CHILD ACCOUNT (PR 3): the account address is fictitious. The link goes to the parent's
- * CONFIRMED address, sent by Brevo; it opens /auth/reset-password/parent, which changes the
+ * CHILD ACCOUNT (PR 3): the account address is fictitious. The link goes to the student's own
+ * confirmed address if there is one (typed here, or reached through the login id), otherwise to
+ * the parent's CONFIRMED address, sent by Brevo; it opens /auth/reset-password/parent, which changes the
  * password without logging the parent in (`#lib/server/child-password.ts`).
  *
  * SECURITY:
@@ -24,6 +25,7 @@ import { isChildAccountEmail } from '#lib/utils/child-account.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { createChildResetToken, findChildResetTarget } from '#lib/server/child-password.ts';
 import { sendChildPasswordResetEmail } from '#lib/server/email/brevo.ts';
+import { resolveLoginEmail } from '#lib/server/student-email.ts';
 import { waitForResponseFloor } from '#lib/server/response-floor.ts';
 import { runAfterResponse } from '#lib/server/after-response.ts';
 import {
@@ -47,8 +49,8 @@ const GENERIC_SUCCESS = {
 		'Si un compte existe avec cette adresse ou cet identifiant, un lien pour choisir un nouveau mot de passe va être envoyé.'
 };
 
-/** Lien au parent de l'enfant ; rien si l'adresse du parent n'est pas confirmée. */
-async function sendResetLinkToParent(childEmail: string): Promise<void> {
+/** Lien à l'élève (adresse confirmée), sinon au parent ; rien si aucune n'est confirmée. */
+async function sendChildResetLink(childEmail: string): Promise<void> {
 	const service = createServiceRoleClient();
 	const target = await findChildResetTarget(service, childEmail);
 	if (!target.ok) {
@@ -57,11 +59,12 @@ async function sendResetLinkToParent(childEmail: string): Promise<void> {
 	}
 	const token = await createChildResetToken(service, target.userId);
 	if (!token) return;
-	const sent = await sendChildPasswordResetEmail(target.parentEmail, {
+	const sent = await sendChildPasswordResetEmail(target.email, {
 		childFirstname: target.firstname,
 		loginId: target.loginId,
 		userId: target.userId,
-		token
+		token,
+		recipient: target.recipient
 	});
 	if (!sent.success) logger.error('Child password reset email not sent:', sent.error);
 }
@@ -81,8 +84,10 @@ export const actions = {
 		if (!validation.success) {
 			return fail(400, { error: validation.error.issues[0].message, email: rawEmail });
 		}
-		const { email } = validation.data;
 		const startedAt = Date.now();
+		// Adresse personnelle d'un compte à identifiant → adresse du compte : même chemin et même
+		// compteur que l'identifiant.
+		const email = await resolveLoginEmail(createServiceRoleClient, validation.data.email);
 
 		// If rate-limited, return the SAME generic success (don't leak the limit state
 		// or the account's existence) but skip sending.
@@ -97,11 +102,11 @@ export const actions = {
 		}
 
 		// L'adresse d'un enfant inscrit par son parent est fictive : GoTrue y enverrait le
-		// lien pour rien. Le lien part au parent, si son adresse est confirmée (R1). Même
+		// lien pour rien. Le lien part à l'élève ou au parent, si l'adresse est confirmée. Même
 		// réponse neutre dans tous les cas (pas d'énumération). L'envoi part APRÈS la
 		// réponse : un Brevo lent ne dépasse plus le plancher, le temps ne dit rien.
 		if (isChildAccountEmail(email)) {
-			runAfterResponse(sendResetLinkToParent(email), 'lien au parent');
+			runAfterResponse(sendChildResetLink(email), 'lien de mot de passe');
 			await waitForResponseFloor(startedAt, RESPONSE_FLOOR_MS);
 			return GENERIC_SUCCESS;
 		}

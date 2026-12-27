@@ -59,6 +59,14 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// jeton vérifié en base) et création du compte de l'enfant, après la forme du jeton,
 	// le formulaire et la limite de débit
 	'/auth/register/invitation/[token]/+page.server',
+	// Connexion et mot de passe oublié : adresse personnelle confirmée d'un compte à identifiant
+	// → adresse du compte (RPC réservée à service_role ; réponse jamais rendue au visiteur)
+	'/auth/login/+page.server',
+	'/auth/reset-password/',
+	// Adresse de l'élève : table écrite par le serveur seul, APRÈS la forme du jeton et la
+	// limite de débit (clic du courriel) ou la garde prof/admin (fiche de l'élève)
+	'/auth/confirm-email/[token]/+page.server',
+	'/api/admin/users/[id]/email',
 	// Lien du cours (ADR 0025) : chemin de stockage d'un document rendu par une RPC
 	// réservée à service_role, jeton vérifié en base, puis URL signée de 60 s
 	'/cours/[token]/document/[id]/+server',

@@ -356,7 +356,9 @@ export const JAMAIS: readonly string[] = [
 	'worksheet_instances',
 	// Invitations de cours particulier (2026-11-24) : adresses de parents réelles et liens ;
 	// pas encore de page qui les lit, à inventer avec la PR 2 si l'essai local en a besoin.
-	'private_lesson_invitations'
+	'private_lesson_invitations',
+	// Adresses personnelles d'élèves (2026-12-27) : réelles, donc jamais copiées.
+	'student_emails'
 ];
 
 /**

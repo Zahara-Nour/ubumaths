@@ -23,7 +23,9 @@
  *    parent confirmée, lien dans le courriel final, qui ouvre le carnet ;
  *  - classe existante (D8) : l'enfant la rejoint, aucune classe créée ; un échec ne la touche
  *    pas ; archivée entre-temps → une classe neuve ;
- *  - élève de Terminale (D9) : même parcours, même accord.
+ *  - élève de Terminale (D9) : même parcours, même accord ;
+ *  - adresse de l'élève (S4) : en attente jusqu'à son clic ; celle du parent → rien n'est créé,
+ *    le lien reste valable ; déjà prise → compte créé sans elle, sans le dire.
  *
  * ⚠️ Aucune assertion ne se contente d'un `error === null`.
  *
@@ -43,6 +45,11 @@ import {
 	type InvitationEmailSender
 } from '#lib/server/private-lessons/invitations.ts';
 import { redeemInvitation, type WelcomeEmailSender } from '#lib/server/private-lessons/redeem.ts';
+import {
+	confirmStudentEmail,
+	getStudentEmailState,
+	type StudentEmailSender
+} from '#lib/server/student-email.ts';
 import type { PrivateLessonWelcomeEmailData } from '#lib/email-templates/private-lesson-welcome.ts';
 import { CHILD_ACCOUNT_DOMAIN, normalizeLoginIdentifier } from '#lib/utils/child-account.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
@@ -67,6 +74,7 @@ let adminId: string;
 let anneeId: string;
 let jetons: string[] = [];
 let finaux: { to: string; data: PrivateLessonWelcomeEmailData }[] = [];
+let eleves: { to: string; token: string }[] = [];
 const comptes: string[] = [];
 
 // Functions
@@ -78,6 +86,11 @@ const expediteurInvitation: InvitationEmailSender = async (_to, data) => {
 
 const expediteurFinal: WelcomeEmailSender = async (to, data) => {
 	finaux.push({ to, data });
+	return { success: true, messageId: 'faux' };
+};
+
+const expediteurEleve: StudentEmailSender = async (to, data) => {
+	eleves.push({ to, token: data.token });
 	return { success: true, messageId: 'faux' };
 };
 
@@ -115,12 +128,20 @@ async function inviter(
 function valider(
 	token: string,
 	send: WelcomeEmailSender = expediteurFinal,
-	beforeFinalize?: () => Promise<void>
+	beforeFinalize?: () => Promise<void>,
+	studentEmail: string | null = null
 ) {
 	return redeemInvitation(
 		service,
-		send,
-		{ token, password: MOT_DE_PASSE, termsVersion: 'cgu-test', ip: IP, userAgent: NAVIGATEUR },
+		{ welcome: send, studentEmail: expediteurEleve },
+		{
+			token,
+			password: MOT_DE_PASSE,
+			studentEmail,
+			termsVersion: 'cgu-test',
+			ip: IP,
+			userAgent: NAVIGATEUR
+		},
 		{ beforeFinalize }
 	).then((outcome) => {
 		if (outcome.ok) comptes.push(outcome.studentId);
@@ -230,6 +251,7 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 	beforeEach(() => {
 		jetons = [];
 		finaux = [];
+		eleves = [];
 	});
 
 	afterAll(async () => {
@@ -604,5 +626,40 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 		expect(outcome.classId).not.toBe(groupe);
 		expect(await membresDe(groupe)).toEqual([]);
 		expect(await traces(inv.firstname)).toEqual({ users: 1, classes: 1 });
+	});
+
+	it('adresse de l’élève : courriel de confirmation à l’élève, utile après son clic', async () => {
+		const inv = await inviter();
+		const email = `zz-${crypto.randomUUID().slice(0, 8)}@example.test`;
+		const outcome = await valider(inv.token, expediteurFinal, undefined, email);
+		if (!outcome.ok) throw new Error(outcome.reason);
+		expect(eleves.map((e) => e.to)).toEqual([email]);
+		expect(finaux[0]).toMatchObject({ to: PARENT_EMAIL, data: { studentEmailGiven: true } });
+		expect(await getStudentEmailState(service, outcome.studentId)).toMatchObject({
+			email: null,
+			pendingEmail: email
+		});
+		expect((await confirmStudentEmail(service, eleves[0].token)).ok).toBe(true);
+		expect((await getStudentEmailState(service, outcome.studentId)).email).toBe(email);
+
+		// Prise : le compte d'un autre enfant est créé sans elle, et rien ne le dit.
+		const autre = await valider((await inviter()).token, expediteurFinal, undefined, email);
+		if (!autre.ok) throw new Error(autre.reason);
+		expect(autre).not.toHaveProperty('studentEmail');
+		expect(eleves).toHaveLength(1);
+		expect(await getStudentEmailState(service, autre.studentId)).toMatchObject({
+			email: null,
+			pendingEmail: null
+		});
+	});
+
+	it('adresse de l’élève = celle du parent : rien n’est créé, le lien reste valable', async () => {
+		const inv = await inviter();
+		expect(await valider(inv.token, expediteurFinal, undefined, PARENT_EMAIL)).toEqual({
+			ok: false,
+			reason: 'parent_email'
+		});
+		expect(await traces(inv.firstname)).toEqual({ users: 0, classes: 0 });
+		expect((await valider(inv.token)).ok).toBe(true);
 	});
 });

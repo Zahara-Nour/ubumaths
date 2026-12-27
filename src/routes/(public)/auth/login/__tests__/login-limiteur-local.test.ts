@@ -3,6 +3,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // `dev` réglable par test : faux = build (Vercel, aperçu), vrai = pnpm dev.
 const env = vi.hoisted(() => ({ dev: true }));
 
+// Pas d'adresse personnelle dans ce fichier : ce qui est tapé passe tel quel.
+vi.mock('#lib/server/student-email.ts', () => ({
+	resolveLoginEmail: vi.fn(async (_service: unknown, email: string) => email)
+}));
+
 vi.mock('$app/env', () => ({
 	browser: false,
 	building: false,
