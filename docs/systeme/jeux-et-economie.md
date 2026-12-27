@@ -119,7 +119,8 @@ relatifs), en passant par les décimaux ; un registre réussi ouvre le suivant, 
 registre libre, une grille neuve à chaque partie. L'avancement est gardé sur l'appareil : sur un
 autre, on repart du registre 1. Le **Compte du jour**, pour les élèves connectés, est la même
 grille pour tous, une nouvelle chaque jour ; le classement de l'école compte les Comptes du jour
-réussis dans le mois (prénom seul, jamais de temps). Une grille réussie rapporte comme les autres
+réussis dans le mois (prénom seul, jamais de temps) ; sans consentement parental, il n'est même pas
+envoyé au navigateur. Une grille réussie rapporte comme les autres
 jeux ; le serveur refait la grille et revérifie les cases rayées avant de payer. Le Compte de la
 veille rendu après minuit est refusé : « Ce Compte était celui d'hier : voici celui du jour ».
 

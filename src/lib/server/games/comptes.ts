@@ -140,7 +140,9 @@ export async function rendreGrille(
 		const aujourdhui = dateDuJour(deps.maintenant);
 		if (partie.date !== aujourdhui) {
 			// Compte d'hier rendu après minuit : il ne gagne plus rien, la réponse compte
-			if (partie.date === veilleDe(aujourdhui)) await enregistrerReponse(deps, grille, juste);
+			// (sauf « Réessayer » la gidouille : elle est déjà enregistrée)
+			if (partie.date === veilleDe(aujourdhui) && !renvoi)
+				await enregistrerReponse(deps, grille, juste);
 			throw new ComptesRefus('compte_perime');
 		}
 	}
