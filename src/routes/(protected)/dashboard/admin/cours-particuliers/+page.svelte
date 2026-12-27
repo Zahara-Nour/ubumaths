@@ -40,7 +40,10 @@
 	let parentEmail = $state('');
 	let grade = $state('');
 	let targetClassId = $state(NEW_CLASS);
-	/** null = pas touché : le nom suit le prénom et le niveau. */
+	/**
+	 * null = pas touché : le nom suit le prénom et le niveau. Remis à null quand le prénom change
+	 * (jamais « Jade 4e mardi » pour Léo) ou quand le champ est laissé vide.
+	 */
 	let typedClassName = $state<string | null>(null);
 	let sending = $state(false);
 	let busyId = $state<string | null>(null);
@@ -182,6 +185,7 @@
 						autocomplete="off"
 						required
 						bind:value={firstname}
+						oninput={() => (typedClassName = null)}
 					/>
 				</div>
 				<div class="space-y-1.5">
@@ -237,6 +241,7 @@
 							autocomplete="off"
 							aria-describedby="invite-class-name-help"
 							bind:value={() => newClassName, (value) => (typedClassName = value)}
+							onblur={() => (typedClassName = typedClassName?.trim() ? typedClassName : null)}
 						/>
 						<p id="invite-class-name-help" class="text-sm text-muted-foreground">
 							Visible de l’élève et de ses camarades. Si le nom est déjà pris, ajoutez un repère : «
@@ -269,7 +274,7 @@
 											· {className(invitation.target_class_id) ??
 												'classe indisponible : une nouvelle sera créée'}
 										{:else if invitation.class_name}
-											· nouvelle classe « {invitation.class_name} »
+											· nouvelle classe «&nbsp;{invitation.class_name}&nbsp;»
 										{/if}
 										{#if invitation.transfer_student_id}
 											· a déjà un compte

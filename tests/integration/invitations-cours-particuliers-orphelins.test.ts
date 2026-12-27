@@ -366,6 +366,28 @@ describe('invitations de cours particulier : comptes orphelins (base locale)', (
 		expect((await existe(o.userId, sienne)).classe).toBe(1);
 	});
 
+	it('classe vide au même nom : née avec le compte → supprimée ; créée plus tard → gardée', async () => {
+		const pg = await getPostgresClient();
+		for (const [minutes, reste] of [
+			[1, 0],
+			[20, 1]
+		]) {
+			const inv = await inviter();
+			const o = await creationInterrompue({
+				firstname: inv.firstname,
+				mark: inv.id,
+				ageMs: 2 * 3600_000
+			});
+			await service.from('class_members').delete().eq('class_id', o.classId).select('id');
+			await pg.query(`update classes set created_at = $2 where id = $1`, [
+				o.classId,
+				new Date(Date.now() - 2 * 3600_000 + minutes * 60_000).toISOString()
+			]);
+			await cleanupOrphanAccounts(service);
+			expect(await existe(o.userId, o.classId)).toEqual({ compte: 0, classe: reste });
+		}
+	});
+
 	it('classe vide plus ancienne au même nom : gardée', async () => {
 		const inv = await inviter();
 		const o = await creationInterrompue({

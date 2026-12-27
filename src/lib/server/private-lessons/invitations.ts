@@ -249,9 +249,9 @@ async function takenClassNames(service: Client, schoolId: string): Promise<Set<s
 	);
 }
 
-/** Deux noms qui se lisent pareil : casse et espaces ignorés. */
+/** Deux noms qui se lisent pareil : casse, espaces et façon d'écrire les accents ignorés. */
 function nameKey(name: string): string {
-	return name.trim().replace(/\s+/g, ' ').toLocaleLowerCase('fr');
+	return name.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('fr');
 }
 
 /**

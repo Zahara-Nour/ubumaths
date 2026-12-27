@@ -13,7 +13,7 @@
 --
 -- ADDITIVE : une colonne facultative, un corps de fonction (signature et droits inchangés).
 --
--- ROLLBACK :
+-- ROLLBACK (revenir d'abord au code précédent : le nouveau lit `class_name` partout) :
 --   rejouer `apply_private_lesson_transfer` de 20261227123721 ;
 --   alter table public.private_lesson_invitations drop column if exists class_name;
 -- ============================================================================

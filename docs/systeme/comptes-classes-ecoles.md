@@ -366,7 +366,8 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `private_lesson_invitations.class_name`, colonne fermée aux comptes connectés. Refusé à l'envoi
   (`class_name_taken`) si une classe active de l'école ou une invitation ouverte le porte déjà, casse
   et espaces ignorés ; un nom pris **après** l'envoi ne bloque pas le parent. Groupe choisi : le
-  serveur garde un nom de secours, au cas où ce groupe serait archivé. Même règle sur la fiche d'un
+  serveur garde un nom de secours, au cas où ce groupe serait archivé (non réservé : deux classes
+  peuvent alors porter le même nom, sans autre effet). Même règle sur la fiche d'un
   élève qui a déjà un compte. L'identifiant, lui, ne sert qu'à se connecter.
   Une classe nommée d'après l'**identifiant** d'un de ses élèves (`JADE123`, classe neuve d'une
   invitation d'avant ce champ) n'est jamais proposée, même renommée (son salon garde l'ancien nom) : un camarade y

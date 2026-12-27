@@ -49,7 +49,7 @@ const classNameField = z
 	.string()
 	.max(200, 'Nom de la classe trop long')
 	.optional()
-	.transform((value) => value?.trim().replace(/\s+/g, ' ') || null)
+	.transform((value) => value?.normalize('NFC').trim().replace(/\s+/g, ' ') || null)
 	.pipe(
 		z
 			.string()

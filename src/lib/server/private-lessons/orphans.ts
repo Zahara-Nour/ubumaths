@@ -51,6 +51,11 @@ export const INVITATION_MARK = 'private_lesson_invitation_id';
 
 /** Un compte plus jeune peut être en cours de création : jamais touché. */
 const MIN_AGE_MS = 60 * 60_000;
+/**
+ * La classe naît quelques secondes après le compte. Fenêtre courte : le nom (« Jade 4e ») n'est
+ * pas unique, une classe vide créée plus tard à la main n'est pas la sienne.
+ */
+const CLASS_BIRTH_WINDOW_MS = 5 * 60_000;
 const PAGE_SIZE = 1000;
 const MAX_PAGES = 50;
 
@@ -98,7 +103,7 @@ async function markedUsers(service: Client): Promise<User[]> {
 /**
  * Supprime la classe de l'orphelin : au nom prévu par l'invitation (ou, avant ce champ, à son
  * identifiant), jamais le groupe choisi par l'admin, dans l'école de l'invitation, dont il est le seul élève — ou, sans aucun élève (adhésion jamais
- * écrite), née dans l'heure qui suit le compte. Rend `false` si une suppression échoue.
+ * écrite), née dans les 5 minutes qui suivent le compte. Rend `false` si une suppression échoue.
  */
 async function deleteOrphanClasses(
 	service: Client,
@@ -129,7 +134,7 @@ async function deleteOrphanClasses(
 		const bornWithHim =
 			members.length === 0 &&
 			classCreated >= userCreated &&
-			classCreated - userCreated < MIN_AGE_MS;
+			classCreated - userCreated < CLASS_BIRTH_WINDOW_MS;
 		// Toute autre classe de ce nom n'est pas celle de l'orphelin.
 		if (!onlyHim && !bornWithHim) continue;
 		const { data, error: delError } = await service

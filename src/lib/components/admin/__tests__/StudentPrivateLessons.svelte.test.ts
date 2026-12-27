@@ -76,7 +76,7 @@ describe('StudentPrivateLessons', () => {
 		await expect.element(page.getByLabelText('Adresse du parent')).toHaveValue('parent@exemple.fr');
 		await userEvent.fill(page.getByLabelText('Nom de la classe'), 'Jade 4e mardi');
 		await userEvent.click(page.getByRole('button', { name: 'Envoyer au parent' }));
-		await expect.element(page.getByText(/nouvelle classe « Jade 4e »/)).toBeVisible();
+		await expect.element(page.getByText(/nouvelle classe «\sJade 4e\s»/)).toBeVisible();
 		expect(JSON.parse(fetchMock.mock.calls[3][1].body).className).toBe('Jade 4e mardi');
 	});
 

@@ -92,7 +92,7 @@
 	}
 
 	function className(id: string | null, newName: string | null): string {
-		if (!id) return newName ? `nouvelle classe « ${newName} »` : 'nouvelle classe';
+		if (!id) return newName ? `nouvelle classe «\u00a0${newName}\u00a0»` : 'nouvelle classe';
 		return (
 			current?.classes.find((c) => c.id === id)?.name ??
 			'classe indisponible : une nouvelle sera créée'
@@ -281,6 +281,7 @@
 							maxlength={CLASS_NAME_MAX}
 							aria-describedby="transfer-class-name-help"
 							bind:value={() => newClassName, (value) => (typedClassName = value)}
+							onblur={() => (typedClassName = typedClassName?.trim() ? typedClassName : null)}
 						/>
 						<p id="transfer-class-name-help" class="text-sm text-muted-foreground">
 							Visible de l’élève et de ses camarades. Si le nom est déjà pris, ajouter un repère : «
