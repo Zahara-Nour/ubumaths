@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 à Q19 tranchées), relecture des 6 brouillons attendue._
+_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 à Q20 tranchées), relecture des 6 brouillons attendue._
 
 - **État** : nouveau tirage en prod (0.183.0) ; 6 brouillons créés, rangés et tagués (#4693, migration appliquée).
 - **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les publier.
 - **Prochaine action** (possible sans attendre la relecture) : suite de la phase 0 de la PR 3, la récréation (questions
-  à partir de Q20, en bas du journal) ; puis un worktree neuf pour coder.
+  à partir de Q21, en bas du journal) ; puis un worktree neuf pour coder.
 - **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
   dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
   `'verifs/<fichier>\.spec'`, pas `peages`.
@@ -244,5 +244,21 @@ l'ouverture du jeu ; `traverser` est déjà dans `CHALLENGE_KINDS`.
 - **Q19** : les gains ? → **Validés (David, 2026-12-27)** : 1 gidouille à la première grille réussie du jour, toutes
   campagnes confondues ; bonus de la semaine = valeur de la meilleure grille. Valeurs : 5e petite 1, grande 2 ; 4e
   petite 3, grande 4 ; 2de petite 4, grande 6 ; Péage et Écluse du jour 4 ; grilles d'apprentissage : rien.
-- **Q20** : le nombre de grilles et leur ordre dans chaque campagne ? → posée.
-- **À poser ensuite** : ligne du Compendium ; question d'accès ; puis les comportements à valider.
+- **Q20** : les grilles de chaque campagne ? → **Validées (David, 2026-12-27)**. Réussir une grille ouvre la suivante ;
+  les mêmes pour tous, à regarder une par une pour écarter les plates. Après la dernière, une **grille libre** du
+  niveau le plus dur de la campagne (valeur 4 aux Péages, 6 aux Écluses).
+
+  | Campagne | Grilles | Contenu                                    | Taille            |
+  | -------- | ------- | ------------------------------------------ | ----------------- |
+  | Péages   | 1 et 2  | apprentissage, + −, nombre affiché         | 3 × 3             |
+  | Péages   | 3       | + −                                        | 4 × 3             |
+  | Péages   | 4 à 6   | + −, comparaisons                          | 4 × 3, puis 4 × 4 |
+  | Péages   | 7 à 9   | + − ×                                      | 3 × 3, puis 4 × 3 |
+  | Péages   | 10 à 12 | + − ×, comparaisons                        | 4 × 3, puis 4 × 4 |
+  | Écluses  | 1 et 2  | apprentissage, + − ×, distances, nombre vu | 3 × 3             |
+  | Écluses  | 3 à 5   | + − ×, distances                           | 3 × 3, puis 4 × 3 |
+  | Écluses  | 6 à 9   | + − × carré, distances                     | 4 × 3, puis 4 × 4 |
+
+- **Q21** : la question d'accès (classement de l'école, comme les Épures : `20261224015157_epures_du_jour.sql`) ? →
+  posée.
+- **À poser ensuite** : ligne du Compendium ; puis les comportements à valider.
