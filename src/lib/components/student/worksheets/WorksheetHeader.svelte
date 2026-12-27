@@ -304,7 +304,9 @@
 			</div>
 
 			<!-- Title -->
-			<Card.Title class="text-2xl leading-tight sm:text-3xl">{worksheet.title}</Card.Title>
+			<h1 data-slot="card-title" class="text-2xl leading-tight font-semibold sm:text-3xl">
+				{worksheet.title}
+			</h1>
 		</Card.Header>
 
 		<Card.Content class="space-y-4">

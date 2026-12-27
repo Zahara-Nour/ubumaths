@@ -7,7 +7,7 @@
  * réponses donnent le résultat : les servir plus tôt, c'est donner la solution.
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeAll } from 'vitest';
 import {
 	tableMock,
 	twoLevelExercise,
@@ -137,6 +137,11 @@ async function fetchCopy(): Promise<StudentView> {
 // ============================================================================
 // TESTS
 // ============================================================================
+
+// Charge l'API avant les tests : sinon le premier paie tout son chargement et peut dépasser 5 s en CI
+beforeAll(async () => {
+	await import('../+server');
+}, 60_000);
 
 describe('API élève : les réponses suivent la visibilité de la correction', () => {
 	it('correction visible : les réponses sont servies, variables résolues', async () => {

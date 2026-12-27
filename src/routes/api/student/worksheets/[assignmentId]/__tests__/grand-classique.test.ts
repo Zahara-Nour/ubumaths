@@ -5,7 +5,7 @@
  * L'élève reçoit la mention d'après le tag de l'exercice, jamais la liste des tags.
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeAll } from 'vitest';
 import {
 	tableMock,
 	twoLevelExercise,
@@ -135,6 +135,11 @@ async function firstExercise(tags: string[]): Promise<Record<string, unknown>> {
 // ============================================================================
 // TESTS
 // ============================================================================
+
+// Charge l'API avant les tests : sinon le premier paie tout son chargement et peut dépasser 5 s en CI
+beforeAll(async () => {
+	await import('../+server');
+}, 60_000);
 
 describe('mention « Grand classique »', () => {
 	it('exercice qui porte le tag : la mention, sans les autres tags', async () => {
