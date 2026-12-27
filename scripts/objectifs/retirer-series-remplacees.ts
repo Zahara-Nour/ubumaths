@@ -49,19 +49,30 @@ async function main(): Promise<number> {
 	const { supabase, target } = createScriptClient(publier);
 	console.log(`${publier ? '✍️  ÉCRITURE' : '🔍 SIMULATION'} — base ${target}\n`);
 
-	const [modele, objectifs, rattachees] = await Promise.all([
+	const [modele, objectifs, series, rattachees] = await Promise.all([
 		supabase.from('chapter_templates').select('title').eq('id', modeleId).maybeSingle(),
 		supabase
 			.from('chapter_checklist_items')
 			.select('id')
 			.eq('template_id', modeleId)
 			.is('retired_at', null),
+		supabase
+			.from('series')
+			.select('id, title')
+			.in(
+				'id',
+				fichier.seriesRemplacees.map((s) => s.id)
+			),
 		lireRattachees(supabase, modeleId)
 	]);
-	for (const r of [modele, objectifs]) {
+	for (const r of [modele, objectifs, series]) {
 		if (r.error) throw new Error(`lecture impossible — ${r.error.message}`);
 	}
-	const { aRetirer, deja, refus } = planRetrait(fichier.seriesRemplacees, rattachees);
+	const { aRetirer, deja, refus } = planRetrait(
+		fichier.seriesRemplacees,
+		series.data ?? [],
+		rattachees
+	);
 	if (modele.data?.title !== fichier.modeleDeChapitre.titre) {
 		refus.push(`modèle de chapitre : la base dit « ${modele.data?.title ?? 'introuvable'} »`);
 	}
@@ -90,11 +101,19 @@ async function main(): Promise<number> {
 		return 0;
 	}
 	for (const l of aRetirer) {
-		const { error } = await retireTemplateElement(modeleId, 'series', l.id, supabase);
+		const { data, error } = await retireTemplateElement(modeleId, 'series', l.id, supabase);
 		if (error) throw new Error(`« ${l.title} » : retrait impossible — ${error.message}`);
-		console.log(`✅ ${l.title}`);
+		console.log(
+			data?.deleted
+				? `✅ ${l.title}`
+				: `⚠️  ${l.title} : retirée du modèle, encore publiée dans un chapitre de classe`
+		);
 	}
-	const apres = planRetrait(fichier.seriesRemplacees, await lireRattachees(supabase, modeleId));
+	const apres = planRetrait(
+		fichier.seriesRemplacees,
+		series.data ?? [],
+		await lireRattachees(supabase, modeleId)
+	);
 	if (apres.aRetirer.length > 0) {
 		throw new Error(`${apres.aRetirer.length} série(s) encore rattachée(s)`);
 	}

@@ -168,20 +168,25 @@ export interface LigneSerieRattachee {
 
 /**
  * Le plan de retrait des séries remplacées : rattachements à retirer, séries déjà parties, refus
- * (titre de la base différent du fichier : l'id est sans doute celui d'une autre série).
+ * (id inconnu, ou titre de la base différent : l'id est sans doute mal recopié).
+ * `enBase` : les séries elles-mêmes, qui existent encore une fois leur rattachement supprimé.
  */
 export function planRetrait(
 	series: ObjectifsFichier['seriesRemplacees'],
+	enBase: readonly { id: string; title: string }[],
 	rattachees: readonly LigneSerieRattachee[]
 ): { aRetirer: LigneSerieRattachee[]; deja: string[]; refus: string[] } {
+	const titres = new Map(enBase.map((s) => [s.id, s.title]));
 	const parSerie = new Map(rattachees.map((r) => [r.series_id, r]));
 	const aRetirer: LigneSerieRattachee[] = [];
 	const deja: string[] = [];
 	const refus: string[] = [];
 	for (const s of series) {
 		const ligne = parSerie.get(s.id);
-		if (!ligne || ligne.retired_at) deja.push(s.titre);
-		else if (ligne.title !== s.titre) refus.push(`« ${s.titre} » : la base dit « ${ligne.title} »`);
+		const titre = titres.get(s.id);
+		if (titre === undefined) refus.push(`« ${s.titre} » : série ${s.id} absente de la base`);
+		else if (titre !== s.titre) refus.push(`« ${s.titre} » : la base dit « ${titre} »`);
+		else if (!ligne || ligne.retired_at) deja.push(s.titre);
 		else aRetirer.push(ligne);
 	}
 	return { aRetirer, deja, refus };

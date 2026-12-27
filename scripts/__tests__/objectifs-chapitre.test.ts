@@ -116,6 +116,10 @@ describe('planRetrait', () => {
 		{ id: M1, titre: 'Une' },
 		{ id: M2, titre: 'Deux' }
 	];
+	const enBaseSeries = [
+		{ id: M1, title: 'Une' },
+		{ id: M2, title: 'Deux' }
+	];
 	const ligne = (series_id: string, title: string, retired_at: string | null = null) => ({
 		id: MODELE,
 		series_id,
@@ -124,13 +128,22 @@ describe('planRetrait', () => {
 	});
 	it('retire les séries nommées et jamais les autres', () => {
 		const autre = ligne(SECTION, 'Cours');
-		const plan = planRetrait(series, [ligne(M1, 'Une'), autre, ligne(M2, 'Deux')]);
+		const plan = planRetrait(series, enBaseSeries, [ligne(M1, 'Une'), autre, ligne(M2, 'Deux')]);
 		expect(plan.aRetirer.map((l) => l.series_id)).toEqual([M1, M2]);
 		expect(plan.refus).toEqual([]);
 	});
-	it('saute une série déjà retirée ou absente, refuse un titre différent', () => {
-		expect(planRetrait(series, [ligne(M1, 'Une', '2026-12-27')]).deja).toEqual(['Une', 'Deux']);
-		const plan = planRetrait(series, [ligne(M1, 'Cours'), ligne(M2, 'Deux')]);
-		expect(plan.refus).toEqual(['« Une » : la base dit « Cours »']);
+	it('saute une série déjà retirée ou dont le rattachement est supprimé', () => {
+		expect(planRetrait(series, enBaseSeries, [ligne(M1, 'Une', '2026-12-27')]).deja).toEqual([
+			'Une',
+			'Deux'
+		]);
+	});
+	it("refuse un id inconnu ou celui d'une autre série, même non rattachée", () => {
+		const plan = planRetrait(series, [{ id: M1, title: 'Cours' }], []);
+		expect(plan.refus).toEqual([
+			'« Une » : la base dit « Cours »',
+			`« Deux » : série ${M2} absente de la base`
+		]);
+		expect(plan.deja).toEqual([]);
 	});
 });
