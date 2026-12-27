@@ -1,0 +1,873 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Sortir du modèle linéaire : le second degré",
+		"id": "0be4f7e7-9e33-48b8-857c-417dcc974dae"
+	},
+	"section": "Les exercices",
+	"objectifs": [
+		{
+			"content": "Reconnaître une fonction du second degré et dire sous quelle forme elle est écrite",
+			"group_name": "Formes",
+			"entrainer": [
+				{
+					"templateId": "2871990c-21d1-4d96-a2df-897ee2a1cc5c",
+					"modele": "Reconnaître un polynôme du second degré"
+				},
+				{
+					"templateId": "44b58fce-45ec-4979-819f-e4bdb8540944",
+					"modele": "Reconnaître la forme d'une expression du second degré"
+				},
+				{
+					"templateId": "64e53490-57b0-44ba-9737-94779b78191b",
+					"modele": "Lire le coefficient du terme de degré 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0a0a4c5c-3533-4725-803a-2aaa19e48c49",
+					"modele": "Cocher les expressions du second degré"
+				},
+				{
+					"templateId": "44b58fce-45ec-4979-819f-e4bdb8540944",
+					"modele": "Reconnaître la forme d'une expression du second degré"
+				}
+			]
+		},
+		{
+			"content": "Développer une forme factorisée ou canonique",
+			"group_name": "Formes",
+			"entrainer": [
+				{
+					"templateId": "cd7ebefd-568e-4369-bbb9-406e86559ccf",
+					"modele": "Développer une forme canonique simple"
+				},
+				{
+					"templateId": "afbd955c-b3e4-4181-98c9-1b0d36b9431f",
+					"modele": "Développer une forme canonique, avec une fraction devant"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ecd1e509-af6e-4210-9b82-5319de7152a5",
+					"modele": "Développer une forme canonique, avec un facteur devant"
+				},
+				{
+					"templateId": "24593810-3615-4a26-9c4a-9df572843864",
+					"modele": "Développer une forme factorisée, avec un facteur devant"
+				}
+			]
+		},
+		{
+			"content": "Mettre une expression du second degré sous forme canonique",
+			"group_name": "Formes",
+			"entrainer": [
+				{
+					"templateId": "4bbc0109-23e0-4c43-995e-67d8ab0b8b06",
+					"modele": "Méthode : forme canonique par complétion du carré, étapes"
+				},
+				{
+					"templateId": "3a4972e3-f033-4c33-80ba-d8ba22bf220a",
+					"modele": "Compléter le début d'un carré"
+				},
+				{
+					"templateId": "22259123-8cc1-4e06-ac97-d2d25084e3ad",
+					"modele": "Trouver la forme canonique, coefficient de x impair"
+				},
+				{
+					"templateId": "21909756-45c7-44a4-94a0-d1642c9a354a",
+					"modele": "Passer de la forme factorisée à la forme canonique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "933d1293-69dc-4e4e-af91-210dbdd1584f",
+					"modele": "Trouver la forme canonique, x² seul"
+				},
+				{
+					"templateId": "cead03e7-650d-4bb8-a2de-2bea028808a7",
+					"modele": "Trouver la forme canonique, avec un coefficient devant x²"
+				}
+			]
+		},
+		{
+			"content": "Choisir la forme la plus pratique pour répondre à une question",
+			"group_name": "Formes",
+			"entrainer": [
+				{
+					"templateId": "b280b04b-a216-4ee7-b757-02db1592698d",
+					"modele": "Méthode : quelle forme d'un trinôme utiliser ?"
+				},
+				{
+					"templateId": "9e5c79e3-b684-4ad7-9e21-bc5fcb044789",
+					"modele": "Résoudre en choisissant la forme adaptée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8ed29dfe-bdbc-4dbb-be34-52d2a2802fe4",
+					"modele": "Choisir la forme pour résoudre f(x) = 0"
+				},
+				{
+					"templateId": "7411f126-8130-4e23-8290-697e5d3b5d58",
+					"modele": "Choisir la forme pour trouver le sommet"
+				},
+				{
+					"templateId": "989a0ed7-7628-47df-bd9e-03b8088541a2",
+					"modele": "Choisir la forme pour calculer f(0)"
+				}
+			]
+		},
+		{
+			"content": "Vérifier qu'un nombre est une racine",
+			"group_name": "Racines et factorisation",
+			"entrainer": [
+				{
+					"templateId": "a0089728-f07a-46ba-8109-7550d2ac800d",
+					"modele": "Vérifier si un nombre est racine d'un polynôme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3f082a4a-b481-47b3-8100-529d6a949041",
+					"modele": "Vérifier qu'un nombre est une racine, par le calcul"
+				}
+			]
+		},
+		{
+			"content": "Donner les racines d'une expression factorisée",
+			"group_name": "Racines et factorisation",
+			"entrainer": [
+				{
+					"templateId": "d3c75a28-c088-4793-a068-a31a040ca154",
+					"modele": "Lire les racines, coefficient dans une parenthèse"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6a01a4af-cd5c-482c-b6fa-8811e45623e7",
+					"modele": "Lire les racines, avec un nombre devant"
+				},
+				{
+					"templateId": "0cc05711-4067-41bb-8126-414f69235725",
+					"modele": "Lire les racines, avec x en facteur"
+				},
+				{
+					"templateId": "a5d45eff-e2a9-4f9d-aa28-2fcaec477dce",
+					"modele": "Lire les racines, avec une fraction"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'autre racine quand j'en connais une",
+			"group_name": "Racines et factorisation",
+			"entrainer": [
+				{
+					"templateId": "f6219e5a-af46-4818-8537-6c65b6d9ae63",
+					"modele": "Trouver l'autre racine avec le produit des racines"
+				},
+				{
+					"templateId": "a408fd96-d376-47bd-ae76-9adf26b0e343",
+					"modele": "Méthode : trouver l'autre racine par le produit, étapes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cbd2c12c-0ffb-499d-84de-6aeef3a9e503",
+					"modele": "Trouver l'autre racine"
+				}
+			]
+		},
+		{
+			"content": "Factoriser une expression du second degré",
+			"group_name": "Racines et factorisation",
+			"entrainer": [
+				{
+					"templateId": "aae109b4-dcc6-4f1d-942b-02c1dbb863c9",
+					"modele": "Factoriser quand les racines sont données"
+				},
+				{
+					"templateId": "f6e50d0b-b87b-4f6e-a142-cc9f3c10d94b",
+					"modele": "Factoriser en calculant les racines"
+				},
+				{
+					"templateId": "791ba39f-3128-4fe4-a1f4-8c6dfa036fb3",
+					"modele": "Factoriser avec des racines carrées"
+				},
+				{
+					"templateId": "ed4e333d-36fc-4fd6-aad5-71bb2d1d2113",
+					"modele": "Factoriser avec une identité remarquable"
+				},
+				{
+					"templateId": "7dda36d0-10ff-4c52-8a58-a93fb59e9f2f",
+					"modele": "Factoriser avec x en facteur commun"
+				},
+				{
+					"templateId": "2dd2b712-3687-4910-ab92-378c46125129",
+					"modele": "Trouver une racine évidente d'un polynôme"
+				},
+				{
+					"templateId": "ea7b2d85-335c-4880-a4ad-58a964434428",
+					"modele": "Trouver deux entiers de somme et de produit donnés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "304575ce-1f7a-4f29-a872-f3aa02730bf9",
+					"modele": "Factoriser si possible : cas 1"
+				},
+				{
+					"templateId": "fbe3571d-1c94-457b-9f52-26c79b4f9a61",
+					"modele": "Factoriser si possible : cas 2"
+				},
+				{
+					"templateId": "0aee4d97-5e05-4efe-aee3-52a604ab40c4",
+					"modele": "Factoriser si possible : cas 3"
+				},
+				{
+					"templateId": "5da96519-6054-479d-ba55-565cd3ed8288",
+					"modele": "Factoriser si possible : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode la plus rapide pour factoriser",
+			"group_name": "Racines et factorisation",
+			"entrainer": [
+				{
+					"templateId": "34833ca9-0206-4a51-9bad-e0c13ae161c3",
+					"modele": "Méthode : quelle stratégie pour factoriser un trinôme ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4090de18-078f-45d2-bb37-17deabec3b28",
+					"modele": "Méthode la plus rapide pour factoriser : cas 1"
+				},
+				{
+					"templateId": "fced4a96-261b-49da-91e9-fa7936a07139",
+					"modele": "Méthode la plus rapide pour factoriser : cas 2"
+				},
+				{
+					"templateId": "52239fe2-4477-4aa5-bc10-406ae2ddf3b0",
+					"modele": "Méthode la plus rapide pour factoriser : cas 3"
+				},
+				{
+					"templateId": "7ad3308a-75dd-441a-96cb-8149e28bc4c2",
+					"modele": "Méthode la plus rapide pour factoriser : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Écrire les fonctions du second degré qui s'annulent en deux nombres donnés",
+			"group_name": "Racines et factorisation",
+			"entrainer": [
+				{
+					"templateId": "cbc2cb44-40d5-463d-98bd-d2243231035b",
+					"modele": "Trouver la fonction qui s'annule en deux nombres, coefficient donné"
+				},
+				{
+					"templateId": "b9675c75-7bba-4a20-985a-6e975a254087",
+					"modele": "Trouver le coefficient grâce à l'image de 0"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "32c8fecf-430a-4b00-b7a5-4ce2bb4cbf46",
+					"modele": "Trouver toutes les fonctions du second degré qui s'annulent en deux nombres"
+				},
+				{
+					"templateId": "fc5fdb76-8174-4200-bab6-7dc1cc5e8dca",
+					"modele": "Trouver la fonction qui s'annule en deux nombres et passe par un point"
+				}
+			]
+		},
+		{
+			"content": "Donner la somme et le produit des racines",
+			"group_name": "Racines et factorisation",
+			"entrainer": [
+				{
+					"templateId": "7755be8b-cd63-4ace-8b00-c83cf9b036ea",
+					"modele": "Donner la somme des racines, x² seul"
+				},
+				{
+					"templateId": "300aa810-02c1-4143-827d-810b6331cc3a",
+					"modele": "Donner le produit des racines, x² seul"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7e3e1408-9a34-44b2-859a-b7fa69d75bc8",
+					"modele": "Donner la somme des racines, coefficient devant x²"
+				},
+				{
+					"templateId": "4caa75bc-bc85-404f-b2b3-698eb49aef81",
+					"modele": "Donner le produit des racines, coefficient devant x²"
+				}
+			]
+		},
+		{
+			"content": "Trouver le sommet et l'axe de symétrie d'une parabole",
+			"group_name": "Parabole et variations",
+			"entrainer": [
+				{
+					"templateId": "9f00da01-a030-4697-8d69-20c380fa0b78",
+					"modele": "Déterminer l'équation de l'axe de symétrie de la parabole"
+				},
+				{
+					"templateId": "f81b8735-9b8f-41aa-ada0-08b7415a6076",
+					"modele": "Axe de symétrie d'une parabole, sans formule"
+				},
+				{
+					"templateId": "493adeb4-7eb9-4156-bd1b-79996f54c5e4",
+					"modele": "Coordonnées du sommet d'une parabole, par la symétrie"
+				},
+				{
+					"templateId": "36a36831-0622-4b65-a2fa-f3c38af8ccc0",
+					"modele": "Lire le sommet sur la parabole"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7527df00-1584-418b-bfeb-b71e13a7b9b6",
+					"modele": "Trouver le sommet et l'axe : forme canonique"
+				},
+				{
+					"templateId": "4811709b-61ec-4cf3-8d82-113ffbcf7287",
+					"modele": "Trouver le sommet et l'axe : forme factorisée"
+				},
+				{
+					"templateId": "d11efc55-282a-4215-a4f6-36fc18bd691e",
+					"modele": "Trouver le sommet et l'axe : forme développée"
+				}
+			]
+		},
+		{
+			"content": "Trouver le maximum ou le minimum d'une fonction du second degré, et dire où il est atteint",
+			"group_name": "Parabole et variations",
+			"entrainer": [
+				{
+					"templateId": "1acb6d47-5d88-4ccf-830f-98dc57d0022c",
+					"modele": "Déterminer la nature de l'extremum"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bad55d02-a2f3-4d30-bfff-77e642a73050",
+					"modele": "Trouver le maximum ou le minimum : forme canonique"
+				},
+				{
+					"templateId": "abfd598a-90cc-4c43-864a-9bcf5226c0e8",
+					"modele": "Trouver le maximum ou le minimum : forme développée"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations d'une fonction du second degré",
+			"group_name": "Parabole et variations",
+			"entrainer": [
+				{
+					"templateId": "0113c53d-ee4a-4da9-9327-537461ffdc85",
+					"modele": "Variations et extremum d'une fonction du second degré"
+				},
+				{
+					"templateId": "e539088a-1eee-4259-8e61-b0f6fa514eaf",
+					"modele": "Tableau de variation d'une fonction du second degré"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "280940f3-bc57-43e2-a1b8-1805059015cd",
+					"modele": "Dresser le tableau de variations : forme canonique"
+				},
+				{
+					"templateId": "75f3e718-236c-4ab8-a57e-0a7da9320848",
+					"modele": "Dresser le tableau de variations : forme développée"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux images par une fonction du second degré",
+			"group_name": "Parabole et variations",
+			"entrainer": [
+				{
+					"templateId": "6ea9ece7-5713-404f-b53b-499ea186fb76",
+					"modele": "Comparer deux images d'une fonction du second degré"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "151feed4-2f53-428b-afd8-51b8b54f4f9b",
+					"modele": "Comparer deux images : du même côté de l'axe"
+				},
+				{
+					"templateId": "9dd242db-7333-4f8f-9cf2-d5c4e9129aee",
+					"modele": "Comparer deux images : de part et d'autre de l'axe"
+				}
+			]
+		},
+		{
+			"content": "Associer une parabole à son expression",
+			"group_name": "Parabole et variations",
+			"entrainer": [
+				{
+					"templateId": "59590b93-8d69-4e58-b309-8e82a0cc763d",
+					"modele": "Choisir la parabole : ax² et ax² + c"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9ce5a432-c649-41d3-bad3-7e16a4466abd",
+					"modele": "Choisir la parabole : forme factorisée"
+				},
+				{
+					"templateId": "a022bfd1-032a-4313-bfee-10660fade438",
+					"modele": "Choisir l'expression d'une parabole"
+				},
+				{
+					"templateId": "c64b2414-7bb3-44d5-91fe-96a79f3c62d8",
+					"modele": "Choisir la parabole : forme canonique"
+				}
+			]
+		},
+		{
+			"content": "Retrouver l'expression d'une fonction à partir de sa parabole",
+			"group_name": "Parabole et variations",
+			"entrainer": [
+				{
+					"templateId": "073de5c5-4526-4919-9533-c2e04788dca1",
+					"modele": "Retrouver une fonction : sommet et point donnés"
+				},
+				{
+					"templateId": "04d9759c-9d0e-4130-b7b6-a1cb71eb4b2d",
+					"modele": "Retrouver une fonction : coefficient en fraction"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0b0049cd-d01c-4c39-9e26-d2da33a35fc4",
+					"modele": "Retrouver une fonction : sommet lu sur la parabole"
+				},
+				{
+					"templateId": "21832e24-f78c-43ec-a492-7bbb102ee294",
+					"modele": "Retrouver une fonction : racines lues sur la parabole"
+				}
+			]
+		},
+		{
+			"content": "Lire sur une parabole les racines, le signe de a et celui du discriminant",
+			"group_name": "Parabole et variations",
+			"entrainer": [
+				{
+					"templateId": "eae2ff6a-5e46-445b-bfa6-02cadb6d956a",
+					"modele": "Déterminer les racines d'un polynôme du second degré."
+				},
+				{
+					"templateId": "80489c90-34aa-4212-bf2e-62438ab017a0",
+					"modele": "Lire le signe de a et de Δ sur une parabole"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "eae2ff6a-5e46-445b-bfa6-02cadb6d956a",
+					"modele": "Déterminer les racines d'un polynôme du second degré."
+				},
+				{
+					"templateId": "80489c90-34aa-4212-bf2e-62438ab017a0",
+					"modele": "Lire le signe de a et de Δ sur une parabole"
+				}
+			]
+		},
+		{
+			"content": "Dire combien de solutions a une équation du second degré",
+			"group_name": "Équations",
+			"entrainer": [
+				{
+					"templateId": "b09c430a-8ed5-44f1-a431-7b108299982b",
+					"modele": "Calculer le discriminant"
+				},
+				{
+					"templateId": "6429ba57-bb09-478d-a662-bc1331538d99",
+					"modele": "Nombre de solutions, discriminant donné"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d054bd5f-fcfb-40ae-ace5-0dcd7800fe96",
+					"modele": "Nombre de solutions : cas 1"
+				},
+				{
+					"templateId": "43f4e82e-6318-40ac-9dac-a82f990dff62",
+					"modele": "Nombre de solutions : cas 2"
+				},
+				{
+					"templateId": "4b4a57d3-e783-402a-b3b7-acde8810c6c9",
+					"modele": "Nombre de solutions : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation du second degré",
+			"group_name": "Équations",
+			"entrainer": [
+				{
+					"templateId": "bcb8a4ce-b510-4fdb-abec-3051648c21f0",
+					"modele": "Méthode : résoudre avec le discriminant, étapes"
+				},
+				{
+					"templateId": "d91a0f77-64e0-4d8d-b528-51b1044f9e7f",
+					"modele": "Méthode : se ramener à un membre nul, étapes"
+				},
+				{
+					"templateId": "f69a6e9e-28cf-46e3-b823-5712a2e028d9",
+					"modele": "Calculer les racines avec le discriminant (Δ carré parfait)"
+				},
+				{
+					"templateId": "c2e70ba1-08e2-4d6e-ba97-9194e2d2109d",
+					"modele": "Calculer les racines avec le discriminant (valeurs exactes)"
+				},
+				{
+					"templateId": "25a7549a-34f5-4afc-a97d-d61c0a9efe4d",
+					"modele": "Calculer la racine double"
+				},
+				{
+					"templateId": "f199b3c7-fa23-426e-ac6d-a66f75dff0c5",
+					"modele": "Résoudre une équation par la forme canonique"
+				},
+				{
+					"templateId": "bf1fd08a-bebe-4427-a000-0d5e1ba6ef87",
+					"modele": "Résoudre avec le discriminant, coefficient 1"
+				},
+				{
+					"templateId": "04e87d86-6fec-4d4e-8a5d-9db7b61a51df",
+					"modele": "Résoudre ax² = bx"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0a472665-6ac6-4e9d-9d6e-7fcce7176539",
+					"modele": "Résoudre une équation : cas 1"
+				},
+				{
+					"templateId": "bd6f7cb5-9cfa-487b-a045-570613428685",
+					"modele": "Résoudre une équation, valeurs exactes"
+				},
+				{
+					"templateId": "27b45e87-17d8-410d-a128-4f8ceedc5e23",
+					"modele": "Résoudre une équation : cas 2"
+				},
+				{
+					"templateId": "cd3ebb65-0bf7-4ecb-a910-2231beac9f6b",
+					"modele": "Résoudre une équation : cas 3"
+				},
+				{
+					"templateId": "d734e886-d995-4cf4-9495-55f9c6f3c02b",
+					"modele": "Résoudre une équation, termes des deux côtés"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode la plus rapide pour résoudre une équation du second degré",
+			"group_name": "Équations",
+			"entrainer": [
+				{
+					"templateId": "a08d33ab-0444-446f-936a-dff2cbf0d235",
+					"modele": "Méthode : résoudre sans discriminant ou avec ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4786d063-4416-4917-a6d4-a1804632ad75",
+					"modele": "Choisir la méthode la plus rapide : cas 1"
+				},
+				{
+					"templateId": "0c9253b8-53c0-4866-b041-bdf29660b5ad",
+					"modele": "Choisir la méthode la plus rapide : cas 2"
+				},
+				{
+					"templateId": "800e850c-3478-4bed-b536-6314b150153b",
+					"modele": "Choisir la méthode la plus rapide : cas 3"
+				},
+				{
+					"templateId": "10c0fa60-cf32-4fe1-ba62-de69f94a86f9",
+					"modele": "Choisir la méthode la plus rapide : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Trouver pour quelles valeurs de m une équation a deux solutions, une seule ou aucune",
+			"group_name": "Équations",
+			"entrainer": [
+				{
+					"templateId": "0904ef72-50b5-4775-8927-53d5b650c9f8",
+					"modele": "Paramètre devant x : deux solutions"
+				},
+				{
+					"templateId": "c302d902-ab8c-4675-9ac2-154d58272827",
+					"modele": "Paramètre devant x² : une seule solution"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "61a637ce-1a07-476f-b02c-5d46b3f71237",
+					"modele": "Paramètre : deux solutions"
+				},
+				{
+					"templateId": "d908e7af-0ea9-4fe9-aeff-13785c9166d7",
+					"modele": "Paramètre : une seule solution"
+				},
+				{
+					"templateId": "c05e35d8-1974-440d-ba4c-2931ddd5bc28",
+					"modele": "Paramètre : aucune solution"
+				}
+			]
+		},
+		{
+			"content": "Étudier le signe d'une expression du second degré",
+			"group_name": "Signe et inéquations",
+			"entrainer": [
+				{
+					"templateId": "568c7bee-093c-4765-839c-7b94e95d4a67",
+					"modele": "Signe d'un trinôme sur un intervalle"
+				},
+				{
+					"templateId": "afe51ac4-8552-454e-b45e-46f0edbd9416",
+					"modele": "Signe d'un trinôme sous forme factorisée"
+				},
+				{
+					"templateId": "f02e95e1-0a48-42e4-830a-49872fdafcaf",
+					"modele": "Tableau de signes, avec un facteur u − x"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "368d766b-bd61-4644-b7b8-bbb1eb3eea79",
+					"modele": "Tableau de signes, forme factorisée"
+				},
+				{
+					"templateId": "efd4aae1-2752-4a59-a753-e07b07b02859",
+					"modele": "Tableau de signes, forme développée"
+				},
+				{
+					"templateId": "b48d72dd-e93b-4f5c-ac81-117ff1c2c79c",
+					"modele": "Déterminer le signe d'une expression du second degré"
+				}
+			]
+		},
+		{
+			"content": "Lire le signe d'une fonction sur sa courbe",
+			"group_name": "Signe et inéquations",
+			"entrainer": [
+				{
+					"templateId": "9518e580-4764-4a9b-a24f-60cd8e4ef1f4",
+					"modele": "Signe sur un intervalle, lu sur la courbe"
+				},
+				{
+					"templateId": "16383568-61b9-4db5-b426-2423bd265ec2",
+					"modele": "Choisir le tableau de signes qui va avec la courbe"
+				},
+				{
+					"templateId": "9338f105-2765-4d57-a995-1bc56bbfb22b",
+					"modele": "Tableau de signes lu sur une droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ae55173a-cf0c-4005-958e-975eb789a91b",
+					"modele": "Tableau de signes lu sur une courbe"
+				},
+				{
+					"templateId": "ada3007d-2e99-49fa-a630-9645ed1b9555",
+					"modele": "Résoudre f(x) ≥ 0 sur une courbe"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation du second degré",
+			"group_name": "Signe et inéquations",
+			"entrainer": [
+				{
+					"templateId": "4392675d-df1e-4529-b6a8-2009997bf357",
+					"modele": "Méthode : résoudre une inéquation du second degré, étapes"
+				},
+				{
+					"templateId": "389d8354-4dba-4046-8cf4-4e3c2ace7949",
+					"modele": "Méthode : solutions entre les racines ou à l'extérieur ?"
+				},
+				{
+					"templateId": "df724aa3-87c2-4ba9-8178-6f8e197a9129",
+					"modele": "Résoudre une inéquation, valeurs exactes"
+				},
+				{
+					"templateId": "bc252728-09e2-46ee-8d4c-186ba65e0be9",
+					"modele": "Résoudre une inéquation, termes des deux côtés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "727e5fda-6d78-47b3-ae7c-11b076e505b8",
+					"modele": "Résoudre une inéquation : cas 1"
+				},
+				{
+					"templateId": "5f62fc66-e7f7-4981-9079-675e4b718999",
+					"modele": "Résoudre une inéquation : cas 2"
+				},
+				{
+					"templateId": "871f2439-26dc-43b5-92c3-c62bf2bd4f6b",
+					"modele": "Résoudre une inéquation : cas 3"
+				},
+				{
+					"templateId": "387f3f10-5af8-4be5-afbe-a8f15e75238d",
+					"modele": "Résoudre une inéquation : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Dire où une parabole est au-dessus ou en dessous d'une droite",
+			"group_name": "Signe et inéquations",
+			"entrainer": [
+				{
+					"templateId": "73a85ba9-ae44-4871-b060-e7713e7ac0dc",
+					"modele": "Parabole au-dessus d'une droite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "73a85ba9-ae44-4871-b060-e7713e7ac0dc",
+					"modele": "Parabole au-dessus d'une droite"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'ensemble de définition d'une fonction avec une racine carrée ou un quotient",
+			"group_name": "Signe et inéquations",
+			"entrainer": [
+				{
+					"templateId": "79d6aaf6-43fe-4002-9988-b6292882ff46",
+					"modele": "Ensemble de définition d'une racine carrée"
+				},
+				{
+					"templateId": "73aafb18-d15c-46db-b8c3-c14bff43dfbe",
+					"modele": "Ensemble de définition d'un quotient"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "79d6aaf6-43fe-4002-9988-b6292882ff46",
+					"modele": "Ensemble de définition d'une racine carrée"
+				},
+				{
+					"templateId": "73aafb18-d15c-46db-b8c3-c14bff43dfbe",
+					"modele": "Ensemble de définition d'un quotient"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec une fonction du second degré",
+			"group_name": "Problèmes et raisonnement",
+			"entrainer": [
+				{
+					"templateId": "fc2ea534-fc93-4564-b957-141019b4cb4b",
+					"modele": "Problème : aire maximale d'un enclos"
+				},
+				{
+					"templateId": "32a83509-5f36-4f61-a4f3-38b31e2d241d",
+					"modele": "Problème : quand le bénéfice est-il positif ?"
+				},
+				{
+					"templateId": "345fb23d-5efb-4d83-8542-456017985f50",
+					"modele": "Problème : quelle longueur pour une aire donnée ?"
+				},
+				{
+					"templateId": "5ca0aac5-b087-4988-8ec0-90eddb7f5802",
+					"modele": "Problème : hauteur d'une balle lancée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fc2ea534-fc93-4564-b957-141019b4cb4b",
+					"modele": "Problème : aire maximale d'un enclos"
+				},
+				{
+					"templateId": "32a83509-5f36-4f61-a4f3-38b31e2d241d",
+					"modele": "Problème : quand le bénéfice est-il positif ?"
+				},
+				{
+					"templateId": "345fb23d-5efb-4d83-8542-456017985f50",
+					"modele": "Problème : quelle longueur pour une aire donnée ?"
+				}
+			]
+		},
+		{
+			"content": "Distinguer une identité d'une équation",
+			"group_name": "Problèmes et raisonnement",
+			"entrainer": [
+				{
+					"templateId": "536c01bb-8401-4f53-b8ca-faf9bf4c243d",
+					"modele": "Identité ou équation : reconnaître une identité"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0c22f92-cdd3-4f9b-9752-7b3928663204",
+					"modele": "Cocher les égalités vraies pour tout réel"
+				}
+			]
+		},
+		{
+			"content": "Dire si une lettre est une variable, une inconnue ou un paramètre",
+			"group_name": "Problèmes et raisonnement",
+			"entrainer": [
+				{
+					"templateId": "fb3b536c-1ead-4863-85b2-a6104d949d50",
+					"modele": "Statut d'une lettre : variable, inconnue ou paramètre"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1c344c92-1861-44dc-9e26-0575867b2f53",
+					"modele": "Donner le rôle de deux lettres"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître une condition nécessaire, une condition suffisante",
+			"group_name": "Problèmes et raisonnement",
+			"entrainer": [
+				{
+					"templateId": "ecd4d98e-5ff7-4c0a-934e-48f71baf518d",
+					"modele": "Condition nécessaire, suffisante : multiples"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3970e037-2b34-4d1c-a0f9-ddddb3125625",
+					"modele": "Condition nécessaire, suffisante : inégalités"
+				},
+				{
+					"templateId": "b58a2a6c-4502-487b-8455-2e4f19b4f936",
+					"modele": "Condition nécessaire, suffisante : carrés"
+				}
+			]
+		},
+		{
+			"content": "Utiliser une contraposée",
+			"group_name": "Problèmes et raisonnement",
+			"entrainer": [
+				{
+					"templateId": "40851736-3cd6-43e3-8c50-88a16d4cba33",
+					"modele": "Méthode : contraposée de « si Δ < 0, pas de solution »"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d0c7509a-cd82-409f-936c-ccd2ce42ceb3",
+					"modele": "Trouver la contraposée d'une phrase"
+				},
+				{
+					"templateId": "9447d8de-88a1-4fc7-8666-f14bf5bc1a2e",
+					"modele": "Conclure avec la contraposée"
+				}
+			]
+		}
+	]
+}
