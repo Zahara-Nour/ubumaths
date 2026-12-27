@@ -1,20 +1,20 @@
 ---
 title: Lot defilement-pages — une page neuve s'ouvre en haut (V423)
 date: 2026-12-27
-status: phase 0, en attente de la réponse de David
+status: codé, PR à ouvrir
 ---
 
 # Lot `defilement-pages` (V423)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, avant toute PR._
+_Mis à jour le 2026-12-27, avant la PR._
 
-- **État** : défaut reproduit et mesuré ; aucun code écrit.
-- **Prochaine action** : après la réponse de David, tests d'abord (rouges), puis le code.
-- **En attente de David** : la question de la phase 0 ci-dessous (retour en arrière).
-- **Pièges en cours** : remettre seulement les pages en haut casserait le retour, qui ne retrouve la
-  liste au bon endroit que parce que rien n'est remis en haut.
+- **État** : codé, tests verts (unitaires et à l'écran), revue en cours.
+- **Prochaine action** : ouvrir la PR, la merger quand la CI est verte, puis clore le lot (étape 7 de
+  `/prendre-lot`).
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-defilement-pages`, `fix/ecarts-defilement-pages`.
 
 ## Mesures (Chromium, 393 × 852, base locale)
@@ -31,12 +31,22 @@ _Mis à jour le 2026-12-27, avant toute PR._
 SvelteKit ne remet en haut, ne mémorise et ne rétablit que la fenêtre. Passage d'une page publique
 à une autre : même structure dans le code, pas encore mesuré.
 
-## Phase 0 (à valider)
+## Phase 0 (validée par David le 2026-12-27, choix A pour le retour)
 
 - **Nominal** : un clic vers une autre page l'ouvre en haut, tableau de bord et reste du site.
-- **Retour (question posée)** : « Précédent » retrouve la page là où on l'avait laissée.
+- **Retour** : « Précédent » retrouve la page là où on l'avait laissée.
 - **Nominal** : page suivante d'une liste (`/shtam?page=2`) : en haut aussi. Aujourd'hui on arrive
   tout en bas de la page 2 du Shtam.
 - **Limite** : filtre ou onglet qui change l'adresse sans changer de page : rien ne bouge.
 - **Limite** : lien vers une ancre (`#…`) : l'ancre reste visée.
 - **Limite** : au retour, si la page est devenue plus courte, on s'arrête à son bas.
+
+## Fait
+
+- `src/lib/utils/defilement-des-pages.ts`, appelé par le layout racine : `afterNavigate` remet le
+  cadre en haut, `snapshot` de SvelteKit garde la position de chaque entrée de l'historique.
+- Banque d'exercices : la pagination par `fetch` remonte en haut ; `history.replaceState({}, …)`
+  effaçait les repères de SvelteKit, « Précédent » n'y ramenait plus (test rouge avec `{}`, vert
+  avec `history.state`). Même correction sur `/exercice/[slug]` et `/python`, sans test propre.
+- Tests : `defilement-des-pages.test.ts` (15), `e2e/verifs/defilement-pages.spec.ts` (4).
+- Ancre vers une autre page (`/shtam?page=2#…`) : essayée à la main dans Chromium, elle y mène.

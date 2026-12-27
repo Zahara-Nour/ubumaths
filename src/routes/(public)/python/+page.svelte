@@ -14,7 +14,7 @@
 	let confirmReceived = $state(false);
 
 	function clearAddress() {
-		window.history.replaceState({}, '', window.location.pathname);
+		window.history.replaceState(window.history.state, '', window.location.pathname);
 	}
 
 	function loadReceived() {
@@ -42,7 +42,7 @@
 			// Non-fatal: leave the playground on its default draft.
 		} finally {
 			// Keep the URL clean whether or not the load succeeded.
-			window.history.replaceState({}, '', window.location.pathname);
+			window.history.replaceState(window.history.state, '', window.location.pathname);
 		}
 	}
 

@@ -2,6 +2,7 @@
 	import { lore } from '#lib/config/lore.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { Button } from '#lib/components/ui/button/index.ts';
+	import { remonterEnHaut } from '#lib/utils/defilement-des-pages.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import * as Table from '#lib/components/ui/table/index.ts';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
@@ -183,7 +184,8 @@
 		const url = params.toString()
 			? `${window.location.pathname}?${params.toString()}`
 			: window.location.pathname;
-		history.replaceState({}, '', url);
+		// `history.state` gardé : sans les repères de SvelteKit, « Précédent » ne ramène plus ici
+		history.replaceState(history.state, '', url);
 	}
 
 	/**
@@ -230,6 +232,12 @@
 		} finally {
 			isLoading = false;
 		}
+	}
+
+	/** Page précédente ou suivante de la liste : elle s'ouvre en haut (V423) */
+	async function goToPage(page: number) {
+		await fetchExercises(page);
+		remonterEnHaut();
 	}
 
 	/**
@@ -611,7 +619,7 @@
 			<Button
 				variant="outline"
 				disabled={pagination.page === 1 || isLoading}
-				onclick={() => fetchExercises(pagination.page - 1)}
+				onclick={() => goToPage(pagination.page - 1)}
 			>
 				Précédent
 			</Button>
@@ -621,7 +629,7 @@
 			<Button
 				variant="outline"
 				disabled={pagination.page === pagination.totalPages || isLoading}
-				onclick={() => fetchExercises(pagination.page + 1)}
+				onclick={() => goToPage(pagination.page + 1)}
 			>
 				Suivant
 			</Button>
