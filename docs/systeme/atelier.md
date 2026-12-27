@@ -1932,7 +1932,9 @@ décimal est un choix d'affichage de l'outil, qui pose `=`/`≈`, la virgule et 
 expression à lettres non liées répond par sa **forme rangée**, celle de l'écran (`tidy`, ordre
 de l'élève, S3 : `x/x` gardé ; décision D, 2026-11-03), dans `answer` et dans le texte ; son `ast`
 reste l'entrée lue, que `resultToShow` range. Un résultat exact trop long répond par son
-**écriture gardée**, celle de l'écran (`(1+1/1000)^{1000}`, `1000!` ; lot 2, 2026-11-03). L'Atelier
+**écriture gardée**, celle de l'écran (`(1+1/1000)^{1000}`, `1000!` ; lot 2, 2026-11-03). `.simplify`,
+`.taylor` et `.integrate` donnent aussi leur réponse en texte seul (`answerText`), que `pnpm math`
+écrit ([pnpm-math.md](pnpm-math.md), V326, V327) ; l'Atelier ne la lit pas. L'Atelier
 l'habille, il ne la remplace pas : `.dériver` et « Dériver » affichent la réponse du registre
 (forme finale de f′, `(x + 1)eˣ`), les étapes de `deriveSteps` y aboutissent (garde
 `src/lib/atelier/__tests__/deriver-registre.test.ts`, PR 1, 2026-11-03). Le contrat est le corpus
