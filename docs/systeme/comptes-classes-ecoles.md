@@ -19,9 +19,11 @@ couvre:
   - src/routes/api/cron/vacances-cours-particuliers/**
   - 'src/routes/(protected)/dashboard/teacher/{classes,students,welcome-email,settings}/**'
   - 'src/routes/(protected)/dashboard/profile/**'
-  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons,class-holidays,lesson-agenda,lesson-calendar}.ts'
+  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons,class-holidays,lesson-agenda,lesson-calendar,busy-calendars,busy-ics}.ts'
   - 'src/lib/components/{classes,lessons}/**'
   - src/lib/utils/lesson-agenda.ts
+  - src/lib/utils/busy-day.ts
+  - 'src/routes/api/teacher/busy-day/**'
   - src/lib/utils/lesson-calendar.ts
   - 'src/routes/(public)/agenda/**'
   - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
@@ -125,7 +127,10 @@ particulier. Les détails de l'inscription sont dans la doc de l'identification.
    la liste, sert à un élève qui vit à l'étranger : lui et son parent lisent d'abord l'heure de chez
    eux, puis celle de Paris. **« Calendrier d'Apple »** donne un lien privé à coller dans ton agenda :
    tous tes cours particuliers y apparaissent, avec le nom de la classe. Le lien ne s'affiche qu'une
-   fois ; « Remplacer le lien » coupe l'ancien.
+   fois ; « Remplacer le lien » coupe l'ancien. **« Heures prises dans votre agenda »** fait
+   l'inverse : colle le lien « Calendrier public » d'un agenda iCloud (cinq au plus), et la fenêtre
+   d'ajout ou de déplacement d'un cours montre les heures déjà prises ce jour-là, sans titre, avec
+   tes autres cours. Une heure prise avertit, sans bloquer. Le lien collé n'est plus jamais affiché.
 5. **Liste des élèves** : le nom mène au suivi de l'élève, l'icône à côté à l'historique de ses
    récompenses ; « Envoyer email » envoie le courriel de bienvenue (une seule fois, ensuite
    « Envoyé le … »). Un enfant inscrit par son parent n'a pas d'adresse : on voit son identifiant et
@@ -636,6 +641,18 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `webcal://`, qui pourrait envoyer le jeton en clair. Tests :
   `tests/integration/abonnement-agenda-cours.test.ts`, `src/lib/utils/__tests__/lesson-calendar.test.ts`,
   `e2e/verifs/cours-particuliers-abonnement.spec.ts`. _Vérifié le 2026-12-27._
+- **Heures prises dans l'agenda du professeur** (2026-12-27) : carte
+  `src/lib/components/classes/BusyCalendarsCard.svelte` (actions `addBusyCalendar`,
+  `removeBusyCalendar`), panneau `src/lib/components/classes/BusyDayPanel.svelte`, route
+  `/api/teacher/busy-day`. `src/lib/server/busy-calendars.ts` lit le lien à chaque demande, sans rien
+  garder : hôtes iCloud seulement, redirections comprises, 8 s et 5 Mo au plus. `busy-ics.ts`
+  (`ical.js`, arrêté de force après 2 s : une invitation piégée le ferait tourner sans fin) n'en
+  tire que des heures de Paris ; les rendez-vous annulés ou marqués « disponible » et
+  les cours de Chiphre (`LESSON_UID_SUFFIX`) sont écartés, ceux d'une journée entière comptés à part.
+  Le lien est un secret : ni rendu, ni journalisé, erreurs comprises. Agenda illisible : « Agenda
+  indisponible », jamais une journée libre. Pour un cours « chaque semaine », seul le premier jour est
+  regardé, le panneau le dit. Tests : `tests/integration/heures-prises-agenda.test.ts`,
+  `src/lib/server/__tests__/busy-ics.test.ts`, `busy-calendars.test.ts`. _Vérifié le 2026-12-27._
 - **Prochains cours vus par l'élève et le parent** (2026-12-27) : carte
   `src/lib/components/lessons/LessonAgendaCard.svelte`, sur le tableau de bord de l'élève
   (`loadStudentAgendas`, `src/lib/server/lesson-agenda.ts`, à ses droits) et dans le carnet de liaison

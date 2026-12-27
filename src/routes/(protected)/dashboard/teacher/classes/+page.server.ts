@@ -91,6 +91,14 @@ import {
 	replaceCalendarLink,
 	type CalendarLinkStatus
 } from '#lib/server/lesson-calendar.ts';
+import {
+	addBusyCalendar,
+	addBusyCalendarSchema,
+	busyCalendarIdSchema,
+	loadBusyCalendars,
+	removeBusyCalendar,
+	type BusyCalendar
+} from '#lib/server/busy-calendars.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/classes/+page.server');
 
@@ -321,8 +329,20 @@ export const load: PageServerLoad = async ({ locals }) => {
 		}
 	}
 
+	// Ses agendas personnels, sans leur lien : `null` si illisibles.
+	let busyCalendars: BusyCalendar[] | null = [];
+	if (privateClassIds.length > 0) {
+		try {
+			busyCalendars = await loadBusyCalendars(supabase, user.id);
+		} catch (calendarsError) {
+			logger.error('Lecture des agendas impossible :', calendarsError);
+			busyCalendars = null;
+		}
+	}
+
 	return {
 		calendarLink,
+		busyCalendars,
 		classes: classesWithData.map((c) => ({
 			...c,
 			timetable: (registrationById.get(c.id)?.school?.timetable ??
@@ -411,6 +431,21 @@ export const actions: Actions = {
 		);
 	},
 
+	/** Agenda personnel (lien public d'iCloud) dont on lira les heures prises. */
+	addBusyCalendar: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(addBusyCalendarSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		const result = await addBusyCalendar(locals.supabase, validation.data);
+		return result.ok ? { success: true } : fail(result.status, { message: result.message });
+	},
+	removeBusyCalendar: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(busyCalendarIdSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		const result = await removeBusyCalendar(locals.supabase, validation.data.calendarId);
+		return result.ok ? { success: true } : fail(result.status, { message: result.message });
+	},
 	/** Cours particuliers : lien d'abonnement de l'agenda ; l'ancien cesse de marcher. */
 	replaceCalendarLink: async ({ locals, url, setHeaders }) => {
 		await requireRoles(locals, ['teacher', 'admin']);

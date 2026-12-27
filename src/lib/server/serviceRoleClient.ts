@@ -86,6 +86,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Agenda du professeur : cours lus par le lien d'abonnement (RPC réservée à service_role,
 	// jeton vérifié en base), APRÈS la forme du jeton et la limite de débit de la route
 	'lib/server/lesson-calendar.ts',
+	// Agendas personnels du professeur : le lien iCloud n'est lisible par aucun compte (D9) ;
+	// `teacherId` vient de la session, APRÈS `requireRoles`
+	'lib/server/busy-calendars.ts',
 	// Style d'une fiche (lot 4b, D11) : l'élève destinataire reçoit la mise en page
 	// du style de l'auteur ; il n'a aucun droit sur les tables des styles
 	'lib/server/worksheets/worksheet-styles.ts',

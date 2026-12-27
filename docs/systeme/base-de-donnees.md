@@ -241,6 +241,9 @@ Accès :
   son lien, jamais l'empreinte (droits par colonne), et le crée ou le remplace par
   `replace_lesson_calendar_link` (prof et admin). `get_lesson_calendar` rend les cours au détenteur
   du lien : `service_role` seul. Rien pour l'élève ni le visiteur.
+- **Agendas personnels du professeur** (`busy_calendars`, `20261227154225`) : il lit le nom et la date
+  d'ajout des siens, jamais `url` (droits par colonne), les ajoute par `add_busy_calendar` (cinq au
+  plus) et les retire. Le lien est lu par `service_role` seul. Rien pour un autre compte.
 - **Fuseau de l'élève** (`classes.time_zone`, `20261227142337`) : lu avec la classe, réglé par le
   professeur et l'admin seulement ; `Europe/Paris` au départ. Les cours restent à l'heure de Paris.
 - **Calendrier de l'école** (`school_years`, `school_holidays`, `academic_periods`, `class_schedules`) :
