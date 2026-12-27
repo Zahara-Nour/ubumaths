@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-27, PR 4 prête à ouvrir._
 
-- **État** : PR 1 (#4708), PR 2 (#4714), PR 3 (#4722) mergées et leurs migrations en prod. PR 4 (S3, compte existant) codée, revue et testée ; code des quatre PR pas encore déployé (`deploy:prod` : David)
+- **État** : PR 1 (#4708), PR 2 (#4714), PR 3 (#4722) mergées, migrées et **déployées** (0.184.0, 2026-12-27). PR 4 (S3, compte existant) codée, revue et testée, à déployer après son merge (`deploy:prod` : David)
 - **Prochaine action** : ouvrir la PR 4, `pnpm pr:merger`, puis `db:migrate` de `20261227123721` ; ensuite clore le chantier (versement dans `docs/systeme/`, journal archivé), découpage terminé
 - **En attente de David** : rien
 - **Pièges en cours** : ajouter un élève à un groupe existant active le carnet de tout le groupe ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; retour arrière du code de la PR 4 : annuler d'abord les passages ouverts ; écarts laissés hors lot : L280, E126
