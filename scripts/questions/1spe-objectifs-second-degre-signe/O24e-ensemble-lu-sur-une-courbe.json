@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > signe",
+		"point": "1SPE-432"
+	},
+	"title": "Résoudre f(x) ≥ 0 sur une courbe",
+	"description": "Réunion de deux intervalles.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"acceptDecimal": true,
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:a>0|[{{r}};{{s}}]\\cup[{{t}};{{eval:t+1}}]|[{{eval:r-1}};{{r}}]\\cup[{{s}};{{t}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|]{{r}};{{s}}[\\cup]{{t}};{{eval:t+1}}[|]{{eval:r-1}};{{r}}[\\cup]{{s}};{{t}}[}}",
+							"message": "L'inégalité est large : les valeurs où $f$ s'annule sont des solutions, comme les bornes où $f$ est positive.",
+							"label": "Crochets ouverts"
+						},
+						{
+							"answer": "{{if:a>0|[{{eval:r-1}};{{r}}]\\cup[{{s}};{{t}}]|[{{r}};{{s}}]\\cup[{{t}};{{eval:t+1}}]}}",
+							"message": "Tu as donné l'ensemble où $f$ est négative : $f(x)\\geqslant0$ là où la courbe est au-dessus de l'axe des abscisses ou le coupe.",
+							"label": "Ensemble de f(x) ≤ 0"
+						},
+						{
+							"answer": "{{if:a>0|[{{r}};{{s}}]\\cup[{{t}};+\\infty[|]-\\infty;{{r}}]\\cup[{{s}};{{t}}]}}",
+							"message": "$f$ n'est définie que sur $\\left[{{eval:r-1}}\\,;{{eval:t+1}}\\right]$ : les solutions restent dans cet intervalle.",
+							"label": "Ensemble de définition oublié"
+						}
+					]
+				}
+			],
+			"statement": "La fonction $f$ est définie sur $\\left[{{eval:r-1}}\\,;{{eval:t+1}}\\right]$ ; sa courbe $\\mathcal{C}_f$ est tracée ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = {{a}}*(x{{eval:-r;+}})*(x{{eval:-s;+}})*(x{{eval:-t;+}})/4 sur [{{eval:r-1}} ; {{eval:t+1}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction qui coupe l'axe des abscisses en {{r}}, {{s}} et {{t}}.\n```\n\nRésous l'inéquation $f(x)\\geqslant0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2|3"
+				},
+				{
+					"name": "g",
+					"expression": "2|3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:r+d"
+				},
+				{
+					"name": "t",
+					"expression": "eval:s+g"
+				}
+			],
+			"conditions": ["d + g <= 5", "t <= 4"],
+			"correction": {
+				"steps": [
+					"$f(x)$ est **positif** là où $\\mathcal{C}_f$ est au-dessus de l'axe des abscisses, **négatif** là où elle est au-dessous, et **nul** là où elle le coupe : en ${{r}}$, ${{s}}$ et ${{t}}$.",
+					"```variation\nvariable: x\ndomain: {{eval:r-1}}, {{r}}, {{s}}, {{t}}, {{eval:t+1}}\n\nsign: f(x)\n  {{eval:r-1}},{{r}}: {{if:a>0|-|+}}\n  {{r}}: z\n  {{r}},{{s}}: {{if:a>0|+|-}}\n  {{s}}: z\n  {{s}},{{t}}: {{if:a>0|-|+}}\n  {{t}}: z\n  {{t}},{{eval:t+1}}: {{if:a>0|+|-}}\n```",
+					"On garde les intervalles où $\\mathcal{C}_f$ est au-dessus de l'axe, **et** les points où elle le coupe (l'inégalité est large), sans sortir de l'ensemble de définition.",
+					"$S=\\textcolor{{{color:primary.0}}}{{{if:a>0|\\left[{{r}}\\,;{{s}}\\right]\\cup\\left[{{t}}\\,;{{eval:t+1}}\\right]|\\left[{{eval:r-1}}\\,;{{r}}\\right]\\cup\\left[{{s}}\\,;{{t}}\\right]}}}$"
+				]
+			},
+			"hint": "Compare la position de la courbe à l'axe des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["[-2;0]\\cup[3;4]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"g": "3",
+				"r": "-2",
+				"s": "0",
+				"t": "3"
+			},
+			"description": "a > 0 : [−2 ; 0] ∪ [3 ; 4]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-2;0[\\cup]3;4["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"g": "3",
+				"r": "-2",
+				"s": "0",
+				"t": "3"
+			},
+			"description": "Erreur : crochets ouverts",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-3;-2]\\cup[0;3]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"d": "2",
+				"g": "3",
+				"r": "-2",
+				"s": "0",
+				"t": "3"
+			},
+			"description": "a < 0 : [−3 ; −2] ∪ [0 ; 3]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[-2;0]\\cup[3;4]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-1",
+				"d": "2",
+				"g": "3",
+				"r": "-2",
+				"s": "0",
+				"t": "3"
+			},
+			"description": "Erreur : a < 0, ensemble de f(x) ≤ 0",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : crochets ouverts",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"g": "3",
+				"r": "-2",
+				"s": "0",
+				"t": "3"
+			},
+			"answers": ["]-2;0[\\cup]3;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : les valeurs où $f$ s'annule sont des solutions, comme les bornes où $f$ est positive."
+			}
+		},
+		{
+			"description": "Erreur prévue : ensemble de f(x) ≤ 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"g": "3",
+				"r": "-2",
+				"s": "0",
+				"t": "3"
+			},
+			"answers": ["[-3;-2]\\cup[0;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ensemble où $f$ est négative : $f(x)\\geqslant0$ là où la courbe est au-dessus de l'axe des abscisses ou le coupe."
+			}
+		},
+		{
+			"description": "Erreur prévue : prolongé à l'infini",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"g": "3",
+				"r": "-2",
+				"s": "0",
+				"t": "3"
+			},
+			"answers": ["[-2;0]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est définie que sur $\\left[-3\\,;4\\right]$ : les solutions restent dans cet intervalle."
+			}
+		}
+	]
+}

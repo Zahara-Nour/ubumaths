@@ -1,0 +1,151 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : second degré",
+		"point": "1SPE-250"
+	},
+	"title": "Parabole au-dessus d'une droite",
+	"description": "Comparer deux courbes par une inéquation.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère, on considère la parabole $\\mathcal{P}$ d'équation $y={{eval:x^2+B*x+C}}$ et la droite $D$ d'équation $y={{eval:mm*x+n}}$.\n\nLa parabole est strictement au-dessus de la droite sur l'ensemble $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "r",
+					"expression": "-5..5"
+				},
+				{
+					"name": "s",
+					"expression": "-5..5"
+				},
+				{
+					"name": "mm",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "n",
+					"expression": "-5..5"
+				},
+				{
+					"name": "B",
+					"expression": "eval:mm-(r+s)"
+				},
+				{
+					"name": "C",
+					"expression": "eval:n+r*s"
+				}
+			],
+			"conditions": ["r < s", "r != -s"],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "]-\\infty;{{r}}[\\cup]{{s}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};{{s}}[",
+							"message": "Entre ${{r}}$ et ${{s}}$, la différence est négative : la parabole y est en dessous de la droite.",
+							"label": "Intérieur des racines"
+						},
+						{
+							"answer": "]-\\infty;{{r}}]\\cup[{{s}};+\\infty[",
+							"message": "Aux points d'intersection, la parabole n'est pas strictement au-dessus : les bornes sont exclues.",
+							"label": "Bornes incluses"
+						},
+						{
+							"answer": "]-\\infty;{{eval:-s}}[\\cup]{{eval:-r}};+\\infty[",
+							"label": "Signes des racines",
+							"message": "Attention au signe des racines."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ est au-dessus de $D$ quand ${{eval:x^2+B*x+C}}>{{eval:mm*x+n}}$, soit ${{eval:x^2-(r+s)*x+r*s}}>0$.",
+					"Ce trinôme a pour racines ${{r}}$ et ${{s}}$ ; de coefficient $1>0$, il est positif à l'extérieur des racines.",
+					"L'ensemble cherché est $\\textcolor{{{color:primary.0}}}{\\left]-\\infty\\,;{{r}}\\right[\\cup\\left]{{s}}\\,;+\\infty\\right[}$."
+				]
+			},
+			"hint": "Traduis la question par une inéquation, puis étudie le signe du trinôme obtenu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x² − 2 au-dessus de 2x + 1",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-1",
+				"s": "3",
+				"mm": "2",
+				"n": "1",
+				"B": "0",
+				"C": "-2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;-1[\\cup]3;+\\infty["]
+		},
+		{
+			"description": "Intérieur",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-1",
+				"s": "3",
+				"mm": "2",
+				"n": "1",
+				"B": "0",
+				"C": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $-1$ et $3$, la différence est négative : la parabole y est en dessous de la droite."
+			},
+			"answers": ["]-1;3["]
+		},
+		{
+			"description": "Bornes incluses",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-1",
+				"s": "3",
+				"mm": "2",
+				"n": "1",
+				"B": "0",
+				"C": "-2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aux points d'intersection, la parabole n'est pas strictement au-dessus : les bornes sont exclues."
+			},
+			"answers": ["]-\\infty;-1]\\cup[3;+\\infty["]
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-1",
+				"s": "3",
+				"mm": "2",
+				"n": "1",
+				"B": "0",
+				"C": "-2"
+			},
+			"answers": ["]-\\infty;-3[\\cup]1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe des racines."
+			}
+		}
+	]
+}

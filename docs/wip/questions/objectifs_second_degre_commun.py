@@ -3,6 +3,7 @@
 `dossier(chemin)` rend la fonction `ecrire` du groupe. Relancé, un script garde l'`id` déjà écrit en tête
 d'un fichier.
 """
+import copy
 import json
 import os
 
@@ -46,6 +47,30 @@ def spec(desc, vi, reponses, statut, variables, message=None):
     return {'description': desc, 'variationIndex': vi,
             'variables': {k: str(v) for k, v in variables.items()},
             'answers': reponses if isinstance(reponses, list) else [reponses], 'expected': attendu}
+
+
+def reprendre(source, index, vi=0, enonce=None, remplacer=(), indice=None, erreurs=None, conditions=(), variables=()):
+    """Reprend une variation d'un modèle publié : rend (variation, specs renumérotées `vi`).
+
+    Les réglages communs des cases du modèle source passent sur chaque case. `erreurs` : {case: [err…]}, ajoutées.
+    """
+    modele = json.load(open(source, encoding='utf-8'))
+    v = copy.deepcopy(modele['variations'][index])
+    defaut = ((modele.get('shared') or {}).get('blankDefaults')) or {}
+    v['blanks'] = [{**defaut, **b} for b in v['blanks']]
+    if enonce:
+        v['statement'] = enonce
+    for avant, apres in remplacer:
+        assert avant in v['statement'], (source, index, avant)
+        v['statement'] = v['statement'].replace(avant, apres)
+    if indice:
+        v['hint'] = indice
+    for i, ajout in (erreurs or {}).items():
+        v['blanks'][i]['expectedErrors'] = v['blanks'][i].get('expectedErrors', []) + ajout
+    v['conditions'] = (v.get('conditions') or []) + list(conditions)
+    v['variables'] = list(variables) + (v.get('variables') or [])
+    specs = [{**copy.deepcopy(s), 'variationIndex': vi} for s in modele['testSpecs'] if s['variationIndex'] == index]
+    return v, specs
 
 
 def dossier(chemin_dossier, noeud_defaut):

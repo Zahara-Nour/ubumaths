@@ -1,0 +1,95 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > signe",
+		"point": "1SPE-432"
+	},
+	"title": "Choisir le tableau de signes qui va avec la courbe",
+	"description": "Trois tableaux, une courbe.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "La fonction $f$ est définie sur $\\left[{{eval:r-1}}\\,;{{eval:t+1}}\\right]$ ; sa courbe $\\mathcal{C}_f$ est tracée ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = {{a}}*(x{{eval:-r;+}})*(x{{eval:-s;+}})*(x{{eval:-t;+}})/4 sur [{{eval:r-1}} ; {{eval:t+1}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction qui coupe l'axe des abscisses en {{r}}, {{s}} et {{t}}.\n```\n\nLe tableau de signes de $f(x)$ est :\n\n````choix\n- ```variation\n  variable: x\n  domain: {{eval:r-1}}, {{r}}, {{s}}, {{t}}, {{eval:t+1}}\n  \n  sign: f(x)\n    {{eval:r-1}},{{r}}: {{if:a>0|-|+}}\n    {{r}}: z\n    {{r}},{{s}}: {{if:a>0|+|-}}\n    {{s}}: z\n    {{s}},{{t}}: {{if:a>0|-|+}}\n    {{t}}: z\n    {{t}},{{eval:t+1}}: {{if:a>0|+|-}}\n  ```\n- ```variation\n  variable: x\n  domain: {{eval:r-1}}, {{r}}, {{s}}, {{t}}, {{eval:t+1}}\n  \n  sign: f(x)\n    {{eval:r-1}},{{r}}: {{if:a>0|+|-}}\n    {{r}}: z\n    {{r}},{{s}}: {{if:a>0|-|+}}\n    {{s}}: z\n    {{s}},{{t}}: {{if:a>0|+|-}}\n    {{t}}: z\n    {{t}},{{eval:t+1}}: {{if:a>0|-|+}}\n  ```\n- ```variation\n  variable: x\n  domain: {{eval:r-1}}, {{r}}, {{s}}, {{t}}, {{eval:t+1}}\n  \n  sign: f(x)\n    {{eval:r-1}},{{r}}: {{if:a>0|-|+}}\n    {{r}}: z\n    {{r}},{{s}}: {{if:a>0|+|-}}\n    {{s}}: z\n    {{s}},{{t}}: {{if:a>0|+|-}}\n    {{t}}: z\n    {{t}},{{eval:t+1}}: {{if:a>0|+|-}}\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2|3"
+				},
+				{
+					"name": "g",
+					"expression": "2|3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:r+d"
+				},
+				{
+					"name": "t",
+					"expression": "eval:s+g"
+				}
+			],
+			"conditions": ["d + g <= 5", "t <= 4"],
+			"correction": {
+				"steps": [
+					"$f(x)$ est **positif** là où $\\mathcal{C}_f$ est au-dessus de l'axe des abscisses, **négatif** là où elle est au-dessous, et **nul** là où elle le coupe : en ${{r}}$, ${{s}}$ et ${{t}}$.",
+					"Entre deux zéros consécutifs, le signe se lit à la position de la courbe : elle est {{if:a>0|au-dessous|au-dessus}} de l'axe avant ${{r}}$, puis elle **traverse** l'axe en chacun des trois zéros, donc le signe change à chaque fois.",
+					"```variation\nvariable: x\ndomain: {{eval:r-1}}, {{r}}, {{s}}, {{t}}, {{eval:t+1}}\n\nsign: f(x)\n  {{eval:r-1}},{{r}}: {{if:a>0|-|+}}\n  {{r}}: z\n  {{r}},{{s}}: {{if:a>0|+|-}}\n  {{s}}: z\n  {{s}},{{t}}: {{if:a>0|-|+}}\n  {{t}}: z\n  {{t}},{{eval:t+1}}: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Compare la position de la courbe à l'axe des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"g": "3",
+				"r": "-2",
+				"s": "0",
+				"t": "3"
+			},
+			"description": "Tableau juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"g": "3",
+				"r": "-2",
+				"s": "0",
+				"t": "3"
+			},
+			"description": "Erreur : signes inversés",
+			"variationIndex": 0
+		}
+	]
+}

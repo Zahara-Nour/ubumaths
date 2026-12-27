@@ -1,0 +1,107 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-248"
+	},
+	"title": "Paramètre devant x : deux solutions",
+	"description": "x² + mx + k² = 0.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'ensemble des réels $m$ pour lesquels l'équation $x^2+mx+{{eval:k^2}}=0$ a deux solutions réelles distinctes est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "]-\\infty;{{eval:-2*k}}[\\cup]{{eval:2*k}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:-2*k}};{{eval:2*k}}[",
+							"message": "Entre $-{{eval:2*k}}$ et ${{eval:2*k}}$, $\\Delta<0$ : aucune solution. $\\Delta=m^2-{{eval:4*k^2}}$ est positif à l'extérieur de ses racines.",
+							"label": "Intérieur des racines"
+						},
+						{
+							"answer": "]{{eval:2*k}};+\\infty[",
+							"message": "$m^2>{{eval:4*k^2}}$ a aussi des solutions négatives : $m<-{{eval:2*k}}$.",
+							"label": "Solutions négatives oubliées"
+						},
+						{
+							"answer": "]-\\infty;{{eval:-k}}[\\cup]{{k}};+\\infty[",
+							"message": "$\\Delta=m^2-4\\times{{eval:k^2}}$ s'annule en $\\pm{{eval:2*k}}$, pas en $\\pm{{k}}$.",
+							"label": "Racine de 4k² fausse"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta=m^2-4\\times1\\times{{eval:k^2}}=m^2-{{eval:4*k^2}}=(m-{{eval:2*k}})(m+{{eval:2*k}})$.",
+					"Deux solutions distinctes $\\iff \\Delta>0$ : un trinôme en $m$ de coefficient $1>0$ est positif à l'extérieur de ses racines $-{{eval:2*k}}$ et ${{eval:2*k}}$.",
+					"L'ensemble cherché est $\\textcolor{{{color:primary.0}}}{\\left]-\\infty\\,;-{{eval:2*k}}\\right[\\cup\\left]{{eval:2*k}}\\,;+\\infty\\right[}$."
+				]
+			},
+			"hint": "Exprime le discriminant en fonction de $m$, puis traduis la condition sur le nombre de solutions par une condition sur le signe de $\\Delta$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x² + mx + 9 : |m| > 6",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["]-\\infty;-6[\\cup]6;+\\infty["]
+		},
+		{
+			"description": "Intérieur",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $-6$ et $6$, $\\Delta < 0$ : aucune solution. $\\Delta = m^2 - 36$ est positif à l'extérieur de ses racines."
+			},
+			"answers": ["]-6;6["]
+		},
+		{
+			"description": "Négatives oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$m^2 > 36$ a aussi des solutions négatives : $m<-6$."
+			},
+			"answers": ["]6;+\\infty["]
+		},
+		{
+			"description": "Racines ±3",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\Delta=m^2-4\\times9$ s'annule en $\\pm6$, pas en $\\pm3$."
+			},
+			"answers": ["]-\\infty;-3[\\cup]3;+\\infty["]
+		}
+	]
+}
