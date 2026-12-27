@@ -45,7 +45,7 @@ ajoutées le 2026-12-21) : personne ne l'a signée.
 
 Elle répond, dans l'ordre que recommande la CNIL, à six questions :
 
-- **Quelles données ?** Le prénom, le nom et l'avatar ; l'adresse e-mail et le mot de passe
+- **Quelles données ?** Le prénom, le nom et l'avatar ; l'adresse e-mail (facultative pour un élève à identifiant) et le mot de passe
   (jamais gardé en clair) ; les réponses, scores et progrès ; les messages, échanges de cartes et
   tableaux blancs ; les amis et la présence ; les gidouilles, cartes et succès. Des **parents** :
   l'adresse e-mail (accord des parents, carnet de liaison, invitation de cours particulier), et la
@@ -174,7 +174,7 @@ particulier**. Les finalités détaillées figurent dans le
 | Catégorie                  | Exemples                                                                                                                       | Sensibilité        |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
 | Identité                   | prénom, nom, avatar (aucun pseudonyme en base)                                                                                 | Données de mineurs |
-| Authentification           | email, mot de passe **haché**, identifiants Google OAuth                                                                       | Élevée (secrets)   |
+| Authentification           | email (dont l'adresse personnelle, facultative, d'un élève à identifiant), mot de passe **haché**, identifiants Google OAuth   | Élevée (secrets)   |
 | Pédagogiques (profilage)   | réponses, scores, niveau de maîtrise, progression                                                                              | Données de mineurs |
 | Contenus utilisateur (UGC) | messages, échanges marketplace, tableau blanc, notebooks                                                                       | Modérables         |
 | Social                     | liste d'amis, présence                                                                                                         | Données de mineurs |

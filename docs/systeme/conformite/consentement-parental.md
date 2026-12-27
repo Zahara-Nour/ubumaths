@@ -160,7 +160,8 @@ lui en donner à la main). Dès que le parent a donné son accord, tout se débl
 ![Le haut de la page que le parent ouvre depuis le courriel, au téléphone : informations de l'élève (ici un compte sans prénom, d'où « votre enfant »), niveau, prof, puis l'explication de l'article 8 ; la case et le bouton « J'autorise l'accès » sont plus bas](images/consentement-page-du-parent.webp)
 
 **Ce que l'adresse du parent sert ensuite** : une fois l'accord donné, elle ne change plus. C'est là
-qu'arrive le lien « Mot de passe oublié » d'un enfant qui se connecte avec un identifiant, et elle
+qu'arrive le lien « Mot de passe oublié » d'un enfant qui se connecte avec un identifiant (sauf s'il a
+confirmé une adresse à lui), et elle
 devient une adresse du carnet de liaison quand le prof l'active pour la classe.
 
 **Les cours particuliers** : quand l'admin invite un parent, l'accord se donne dans le même
