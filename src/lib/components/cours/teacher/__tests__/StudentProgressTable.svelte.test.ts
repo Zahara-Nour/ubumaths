@@ -38,8 +38,8 @@ const STUDENTS = [
 	{ id: 'e2', name: 'Bruno Fictif' }
 ];
 
-function show(mastery: ObjectiveMastery) {
-	render(StudentProgressTable, {
+async function show(mastery: ObjectiveMastery) {
+	await render(StudentProgressTable, {
 		students: STUDENTS,
 		checklistItems: [CALCULE, COCHE],
 		progress: [
@@ -60,7 +60,7 @@ const row = (name: string) =>
 
 describe('StudentProgressTable', () => {
 	it('montre l’état calculé, et compte les verts et les cochés', async () => {
-		show({
+		await show({
 			computedIds: ['calcule'],
 			byStudent: {
 				e1: { calcule: { mastered: 2, total: 4, started: true } },
@@ -78,7 +78,7 @@ describe('StudentProgressTable', () => {
 	});
 
 	it('illisible : « – » et « Progression indisponible », jamais 0 %', async () => {
-		show({ computedIds: ['calcule'], byStudent: {}, unavailable: true });
+		await show({ computedIds: ['calcule'], byStudent: {}, unavailable: true });
 		await expect
 			.element(page.getByText('Progression indisponible', { exact: true }).first())
 			.toBeVisible();
@@ -88,7 +88,7 @@ describe('StudentProgressTable', () => {
 	});
 
 	it('sans modèle nulle part : le tableau de cases', async () => {
-		show({ computedIds: [], byStudent: {}, unavailable: false });
+		await show({ computedIds: [], byStudent: {}, unavailable: false });
 		await expect.element(page.getByText('50% global')).toBeVisible();
 		expect(row('Alice Fictive')).toContain('100%');
 	});

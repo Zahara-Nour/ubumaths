@@ -21,11 +21,11 @@ const OPTIONS = [
 	option('c', 'Développer une expression', { notion: 'Calcul littéral' })
 ];
 
-function show(
+async function show(
 	props: Partial<{ ids: string[]; options: TemplateOption[] | null; failed: boolean }>
 ) {
 	const onRetry = vi.fn();
-	render(ObjectiveTemplateList, {
+	await render(ObjectiveTemplateList, {
 		title: 'Me tester',
 		hint: 'Aide',
 		ids: [],
@@ -42,7 +42,7 @@ const chosen = () =>
 
 describe('ObjectiveTemplateList', () => {
 	it('cherche sans accents et ajoute le modèle à la fin', async () => {
-		show({ ids: ['c'] });
+		await show({ ids: ['c'] });
 		await page.getByRole('searchbox').fill('equation resoudre');
 		await page.getByRole('button', { name: /Ajouter.*Résoudre une équation/ }).click();
 		await expect.poll(() => chosen().length).toBe(2);
@@ -53,7 +53,7 @@ describe('ObjectiveTemplateList', () => {
 	});
 
 	it('monte, descend et retire', async () => {
-		show({ ids: ['a', 'b', 'c'] });
+		await show({ ids: ['a', 'b', 'c'] });
 		await page.getByRole('button', { name: 'Monter le modèle 3 : Développer' }).click();
 		await expect.poll(() => chosen()[1]).toContain('Développer');
 		await page.getByRole('button', { name: 'Descendre le modèle 1 : Résoudre' }).click();
@@ -66,7 +66,7 @@ describe('ObjectiveTemplateList', () => {
 	});
 
 	it('au clavier, le focus reste sur un bouton voisin', async () => {
-		show({ ids: ['a', 'b', 'c'] });
+		await show({ ids: ['a', 'b', 'c'] });
 		const label = () => document.activeElement?.getAttribute('aria-label');
 		await page.getByRole('button', { name: /^Monter le modèle 2/ }).click();
 		// Arrivé en tête, « Monter » est désactivé : le focus passe à « Descendre »
@@ -76,13 +76,13 @@ describe('ObjectiveTemplateList', () => {
 	});
 
 	it('marque un brouillon et un modèle supprimé', async () => {
-		show({ ids: ['b', 'disparu'] });
+		await show({ ids: ['b', 'disparu'] });
 		await expect.poll(() => chosen()[0]).toContain('brouillon');
 		expect(chosen()[1]).toContain('Modèle supprimé');
 	});
 
 	it('liste illisible : les modèles choisis restent, « Réessayer » relance', async () => {
-		const { onRetry } = show({ ids: ['a', 'b'], options: null, failed: true });
+		const { onRetry } = await show({ ids: ['a', 'b'], options: null, failed: true });
 		await expect.element(page.getByText('Me tester (2)')).toBeVisible();
 		expect(chosen()).toHaveLength(2);
 		await page.getByRole('button', { name: 'Réessayer' }).click();
@@ -90,7 +90,7 @@ describe('ObjectiveTemplateList', () => {
 	});
 
 	it('50 modèles : plus de recherche', async () => {
-		show({ ids: Array.from({ length: 50 }, (_, i) => `m${i}`) });
+		await show({ ids: Array.from({ length: 50 }, (_, i) => `m${i}`) });
 		await expect.element(page.getByText('50 modèles au plus.')).toBeVisible();
 		await expect.element(page.getByRole('searchbox')).not.toBeInTheDocument();
 	});
