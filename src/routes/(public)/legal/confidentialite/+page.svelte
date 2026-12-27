@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 27 décembre 2026 | Version 1.10</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 27 décembre 2026 | Version 1.11</p>
 
 		<hr />
 
@@ -422,11 +422,13 @@
 						<tr>
 							<td>
 								Invitation de cours particulier (prénom de l'enfant, adresse e-mail du parent,
-								niveau ; lien conservé sous forme chiffrée)
+								niveau, nom de la classe à créer ; lien conservé sous forme chiffrée ; pour un élève
+								qui a déjà un compte, sa nouvelle adresse e-mail s'il y en a une)
 							</td>
 							<td>
-								Effacée 30 jours après sa fin : création du compte, annulation, ou expiration du
-								lien (valable 7 jours)
+								Effacée 30 jours après sa fin : création du compte, accord du parent pour un élève
+								qui a déjà un compte, annulation, ou expiration du lien (valable 7 jours). La
+								nouvelle adresse de l'élève en est effacée dès l'accord ou l'annulation
 							</td>
 						</tr>
 						<tr>
