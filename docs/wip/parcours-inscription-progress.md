@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-27 : conception en cours, rien n'est codé._
 
-- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : trancher Q3, puis les questions restantes, puis écrire les comportements (nominal / limite / erreur) et les faire valider **avant de coder** · **En attente de David** : Q3 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
+- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : trancher Q4, puis les questions restantes, puis écrire les comportements (nominal / limite / erreur) et les faire valider **avant de coder** · **En attente de David** : Q4 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-27)
 
@@ -21,6 +21,9 @@ comptes. L'âge compte aussi, mais après cette première distinction.
   avec son identifiant (les 3 chiffres de l'identifiant se retiennent mal).
 - **D4** (Q2, mot de passe oublié ; posée pour les 15 ans et plus) : le lien part à l'**élève** s'il a
   donné son adresse, sinon au parent.
+- **D5** (Q3) : D4 vaut à **tout âge**, une seule règle. Pour un élève de moins de 15 ans, c'est le parent
+  qui décide de donner ou non l'adresse de l'enfant. L'adresse est facultative et ne sert qu'une fois
+  confirmée par un clic (proposé à David avec Q3, sans objection).
 
 ## Constats (code et prod lus le 2026-12-27)
 
@@ -39,8 +42,7 @@ comptes. L'âge compte aussi, mais après cette première distinction.
 
 ## Questions
 
-- **Q3 (posée)** : D4 vaut-elle aussi pour un élève de moins de 15 ans qui a une adresse ?
-- Q4 : qui saisit l'adresse de l'élève, et quand (parent à la création, élève dans son profil) ?
+- **Q4 (posée)** : qui saisit l'adresse de l'élève, et quand (parent à la création, élève dans son profil) ?
 - Q5 : passage en cours particulier d'un élève qui a déjà un compte : déroulé, accord du parent.
 - Q6 : case d'accord du parent pour un élève de 15 ans et plus : quel texte ?
 - Q7 : codes de classe dans Akadada : les interdire ?
