@@ -61,7 +61,7 @@ export const DELETE: RequestHandler = async ({ request, locals, getClientAddress
 	try {
 		body = await request.json();
 	} catch {
-		throw error(400, 'Corps de requete JSON invalide');
+		throw error(400, 'Corps de requête JSON invalide');
 	}
 
 	const validation = deleteAccountSchema.safeParse(body);
@@ -101,6 +101,6 @@ export const DELETE: RequestHandler = async ({ request, locals, getClientAddress
 
 	return Response.json({
 		success: true,
-		message: 'Votre compte a ete supprime avec succes.'
+		message: 'Votre compte a été supprimé avec succès.'
 	});
 };

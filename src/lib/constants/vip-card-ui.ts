@@ -42,8 +42,8 @@ export const RARITY_ACCENT_COLORS: Record<VipCardRarity, string> = {
 export const RARITY_LABELS: Record<VipCardRarity, string> = {
 	common: 'Commune',
 	rare: 'Rare',
-	epic: 'Epique',
-	legendary: 'Legendaire'
+	epic: 'Épique',
+	legendary: 'Légendaire'
 };
 
 /**
@@ -60,11 +60,11 @@ export const RARITY_ORDER: Record<VipCardRarity, number> = {
  * Filter options for rarity dropdown (includes 'all' option)
  */
 export const RARITY_FILTER_OPTIONS = [
-	{ value: 'all', label: 'Toutes les raretes' },
+	{ value: 'all', label: 'Toutes les raretés' },
 	{ value: 'common', label: 'Commune' },
 	{ value: 'rare', label: 'Rare' },
-	{ value: 'epic', label: 'Epique' },
-	{ value: 'legendary', label: 'Legendaire' }
+	{ value: 'epic', label: 'Épique' },
+	{ value: 'legendary', label: 'Légendaire' }
 ] as const;
 
 /**

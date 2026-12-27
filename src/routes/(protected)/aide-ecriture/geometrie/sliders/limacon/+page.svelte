@@ -85,55 +85,55 @@ L2 = lieu(P2, A, couleur="cyan")`;
 </script>
 
 <svelte:head>
-	<title>Limacon de Pascal — Constructions</title>
+	<title>Limaçon de Pascal — Constructions</title>
 </svelte:head>
 
 <div class="container mx-auto max-w-6xl space-y-10 p-4">
 	<div>
 		<BackLink href="/aide-ecriture/geometrie/sliders" label="Retour aux sliders" />
-		<h1 class="mt-2 text-2xl font-bold">Limacon de Pascal</h1>
+		<h1 class="mt-2 text-2xl font-bold">Limaçon de Pascal</h1>
 		<p class="text-muted-foreground">
-			Exploration de toutes les constructions possibles du limacon avec le DSL geometry-core. Cercle
-			c de centre K, rayon a=2, pole O sur ou hors du cercle.
+			Exploration de toutes les constructions possibles du limaçon avec le DSL geometry-core. Cercle
+			c de centre K, rayon a=2, pôle O sur ou hors du cercle.
 		</p>
 	</div>
 
 	<DslDemo
 		dsl={c1Dsl}
-		title="C1. Homothetie — branche exterieure"
-		description="r = 1 + d/n donne |OP| = |OA| + d. Comme O est sur le cercle, seule la branche exterieure est tracee."
+		title="C1. Homothétie — branche extérieure"
+		description="r = 1 + d/n donne |OP| = |OA| + d. Comme O est sur le cercle, seule la branche extérieure est tracée."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={c2Dsl}
-		title="C2. Double homothetie — deux branches"
-		description="r1 = 1+d/n (violet, exterieur) et r2 = 1-d/n (cyan, interieur). Quand |OA| < d, r2 < 0 et P2 passe de l'autre cote de O : c'est la boucle interieure."
+		title="C2. Double homothétie — deux branches"
+		description="r1 = 1+d/n (violet, extérieur) et r2 = 1-d/n (cyan, intérieur). Quand |OA| < d, r2 < 0 et P2 passe de l'autre côté de O : c'est la boucle intérieure."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={c3Dsl}
-		title="C3. Conchoide — intersection droite/cercle"
-		description="Droite (OA) et cercle(A, d) : les 2 intersections sont les points a distance d de A sur la droite. Le choix d'intersection peut sauter quand A traverse certaines positions."
+		title="C3. Conchoïde — intersection droite/cercle"
+		description="Droite (OA) et cercle(A, d) : les 2 intersections sont les points à distance d de A sur la droite. Le choix d'intersection peut sauter quand A traverse certaines positions."
 		width={600}
 		height={500}
 	/>
 
 	<DslDemo
 		dsl={c4Dsl}
-		title="C4. Courbe implicite — limacon complet"
-		description="Equation polaire p = 3 + 4cos(t) convertie en implicite : (x²+y²-4x)² = 9(x²+y²). Donne le limacon complet en une seule courbe (pas de slider)."
+		title="C4. Courbe implicite — limaçon complet"
+		description="Équation polaire p = 3 + 4cos(t) convertie en implicite : (x²+y²-4x)² = 9(x²+y²). Donne le limaçon complet en une seule courbe (pas de slider)."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={c5Dsl}
-		title="C5. Pole HORS du cercle"
-		description="Quand O=(4,0) n'est pas sur le cercle, la direction O→A couvre tout le plan. Une seule homothetie r = 1+d/n trace le limacon complet."
+		title="C5. Pôle HORS du cercle"
+		description="Quand O=(4,0) n'est pas sur le cercle, la direction O→A couvre tout le plan. Une seule homothétie r = 1+d/n trace le limaçon complet."
 		width={600}
 		height={400}
 	/>
@@ -141,7 +141,7 @@ L2 = lieu(P2, A, couleur="cyan")`;
 	<DslDemo
 		dsl={c7Dsl}
 		title="C7. Cercle roulant (animation)"
-		description="Deplacez A (rouge) autour du cercle pour voir le cercle roulant (orange). P1 et P2 sont a distance d de A sur la droite (OA), exactement sur le cercle roulant."
+		description="Déplacez A (rouge) autour du cercle pour voir le cercle roulant (orange). P1 et P2 sont à distance d de A sur la droite (OA), exactement sur le cercle roulant."
 		width={600}
 		height={450}
 	/>
@@ -149,14 +149,14 @@ L2 = lieu(P2, A, couleur="cyan")`;
 	<DslDemo
 		dsl={c6Dsl}
 		title="C6. Cas particuliers (slider d)"
-		description="Double homothetie avec segment [P2,P1] visible. d=0 : point O. d<4 : limacon avec boucle. d=4 (=2a) : cardioide. d>4 : convexe."
+		description="Double homothétie avec segment [P2,P1] visible. d=0 : point O. d<4 : limaçon avec boucle. d=4 (=2a) : cardioïde. d>4 : convexe."
 		width={600}
 		height={400}
 	/>
 
 	<!-- Synthese -->
 	<section class="space-y-2 rounded-lg border p-4">
-		<h2 class="text-lg font-semibold">Synthese</h2>
+		<h2 class="text-lg font-semibold">Synthèse</h2>
 		<table class="w-full text-sm">
 			<thead>
 				<tr class="border-b">
@@ -168,19 +168,19 @@ L2 = lieu(P2, A, couleur="cyan")`;
 			</thead>
 			<tbody>
 				<tr class="border-b">
-					<td class="py-1">C1. Homothetie simple</td>
+					<td class="py-1">C1. Homothétie simple</td>
 					<td>1 (ext.)</td>
 					<td>d</td>
-					<td>Demi-limacon seulement</td>
+					<td>Demi-limaçon seulement</td>
 				</tr>
 				<tr class="border-b">
-					<td class="py-1">C2. Double homothetie</td>
+					<td class="py-1">C2. Double homothétie</td>
 					<td>2</td>
 					<td>d</td>
-					<td>Complet, 2 lieux separes</td>
+					<td>Complet, 2 lieux séparés</td>
 				</tr>
 				<tr class="border-b">
-					<td class="py-1">C3. Conchoide</td>
+					<td class="py-1">C3. Conchoïde</td>
 					<td>2 (instable)</td>
 					<td>d</td>
 					<td>Saut de branche possible</td>
@@ -189,10 +189,10 @@ L2 = lieu(P2, A, couleur="cyan")`;
 					<td class="py-1">C4. Implicite</td>
 					<td>complete</td>
 					<td>non</td>
-					<td>Equation fixe, pas de slider</td>
+					<td>Équation fixe, pas de slider</td>
 				</tr>
 				<tr class="border-b">
-					<td class="py-1">C5. Pole hors cercle</td>
+					<td class="py-1">C5. Pôle hors cercle</td>
 					<td>1 (complete)</td>
 					<td>d</td>
 					<td>Le meilleur compromis</td>
@@ -201,13 +201,13 @@ L2 = lieu(P2, A, couleur="cyan")`;
 					<td class="py-1">C6. Cas particuliers</td>
 					<td>2</td>
 					<td>d</td>
-					<td>Pedagogique, montre la transition</td>
+					<td>Pédagogique, montre la transition</td>
 				</tr>
 				<tr>
 					<td class="py-1 font-semibold">C7. Cercle roulant</td>
 					<td>2</td>
 					<td>d</td>
-					<td>Animation interactive, conchoide visuelle</td>
+					<td>Animation interactive, conchoïde visuelle</td>
 				</tr>
 			</tbody>
 		</table>

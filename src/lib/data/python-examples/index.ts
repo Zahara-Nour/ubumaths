@@ -195,7 +195,7 @@ export const PYTHON_EXAMPLES: PythonExample[] = [
 	{
 		id: 'comprehensions-avancees',
 		title: 'Compréhensions avancées',
-		description: 'Compréhensions de liste/dict/set avec filtre, comprehensions imbriquées',
+		description: 'Compréhensions de liste/dict/set avec filtre, compréhensions imbriquées',
 		category: 'bases',
 		tags: ['comprehensions', 'list', 'dict', 'lycee'],
 		code: comprehensionsAvancees

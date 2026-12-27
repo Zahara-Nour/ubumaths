@@ -648,7 +648,7 @@ async function runUnitTestBehavior(
 				test_results: [
 					{
 						passed: false,
-						error: `La fonction '${behavior.function_name}' n'est pas definie`
+						error: `La fonction '${behavior.function_name}' n'est pas définie`
 					}
 				]
 			};

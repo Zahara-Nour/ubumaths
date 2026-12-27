@@ -200,11 +200,11 @@ export const actions: Actions = {
 		// AUTRE panne produisait le même « accès refusé ».
 		if (classDataError && classDataError.code !== 'PGRST116') {
 			logger.error('Vérification impossible :', classDataError);
-			return fail(500, { error: 'Verification impossible' });
+			return fail(500, { error: 'Vérification impossible' });
 		}
 
 		if (!classData) {
-			return fail(403, { error: 'Acces refuse', action: 'create' });
+			return fail(403, { error: 'Accès refusé', action: 'create' });
 		}
 
 		const formData = await request.formData();
@@ -234,7 +234,7 @@ export const actions: Actions = {
 
 		if (createError) {
 			logger.error('[Create Chapter] Error:', createError);
-			return fail(500, { error: 'Erreur lors de la creation', action: 'create' });
+			return fail(500, { error: 'Erreur lors de la création', action: 'create' });
 		}
 
 		return { success: true, action: 'create', chapterId: chapter?.id };
@@ -261,11 +261,11 @@ export const actions: Actions = {
 		// AUTRE panne produisait le même « accès refusé ».
 		if (chapterDataError && chapterDataError.code !== 'PGRST116') {
 			logger.error('Vérification impossible :', chapterDataError);
-			return fail(500, { error: 'Verification impossible' });
+			return fail(500, { error: 'Vérification impossible' });
 		}
 
 		if (!chapterData || chapterData.class_id !== classId) {
-			return fail(403, { error: 'Acces refuse', action: 'update' });
+			return fail(403, { error: 'Accès refusé', action: 'update' });
 		}
 
 		const data = {
@@ -293,7 +293,7 @@ export const actions: Actions = {
 
 		if (updateError) {
 			logger.error('[Update Chapter] Error:', updateError);
-			return fail(500, { error: 'Erreur lors de la mise a jour', action: 'update' });
+			return fail(500, { error: 'Erreur lors de la mise à jour', action: 'update' });
 		}
 
 		return { success: true, action: 'update' };
@@ -320,11 +320,11 @@ export const actions: Actions = {
 		// AUTRE panne produisait le même « accès refusé ».
 		if (chapterDataError && chapterDataError.code !== 'PGRST116') {
 			logger.error('Vérification impossible :', chapterDataError);
-			return fail(500, { error: 'Verification impossible' });
+			return fail(500, { error: 'Vérification impossible' });
 		}
 
 		if (!chapterData || chapterData.class_id !== classId) {
-			return fail(403, { error: 'Acces refuse', action: 'delete' });
+			return fail(403, { error: 'Accès refusé', action: 'delete' });
 		}
 
 		// Delete chapter (orphan trigger handles documents)
@@ -405,11 +405,11 @@ export const actions: Actions = {
 		// AUTRE panne produisait le même « accès refusé ».
 		if (chapterDataError && chapterDataError.code !== 'PGRST116') {
 			logger.error('Vérification impossible :', chapterDataError);
-			return fail(500, { error: 'Verification impossible' });
+			return fail(500, { error: 'Vérification impossible' });
 		}
 
 		if (!chapterData || chapterData.class_id !== classId) {
-			return fail(403, { error: 'Acces refuse', action: 'toggleVisibility' });
+			return fail(403, { error: 'Accès refusé', action: 'toggleVisibility' });
 		}
 
 		// Update visibility
@@ -417,7 +417,7 @@ export const actions: Actions = {
 
 		if (updateError) {
 			logger.error('[Toggle Visibility] Error:', updateError);
-			return fail(500, { error: 'Erreur lors de la mise a jour', action: 'toggleVisibility' });
+			return fail(500, { error: 'Erreur lors de la mise à jour', action: 'toggleVisibility' });
 		}
 
 		return { success: true, action: 'toggleVisibility' };
@@ -441,11 +441,11 @@ export const actions: Actions = {
 		// AUTRE panne produisait le même « accès refusé ».
 		if (classDataError && classDataError.code !== 'PGRST116') {
 			logger.error('Vérification impossible :', classDataError);
-			return fail(500, { error: 'Verification impossible' });
+			return fail(500, { error: 'Vérification impossible' });
 		}
 
 		if (!classData) {
-			return fail(403, { error: 'Acces refuse', action: 'instantiateFromTemplate' });
+			return fail(403, { error: 'Accès refusé', action: 'instantiateFromTemplate' });
 		}
 
 		const formData = await request.formData();
@@ -481,7 +481,7 @@ export const actions: Actions = {
 		if (instError || !result) {
 			logger.error('[Instantiate Template] Error:', instError);
 			return fail(500, {
-				error: 'Erreur lors de la creation du chapitre depuis le template',
+				error: 'Erreur lors de la création du chapitre depuis le template',
 				action: 'instantiateFromTemplate'
 			});
 		}

@@ -66,12 +66,12 @@ export const COMMON_PLACEHOLDERS: TemplatePlaceholder[] = [
 	{ key: 'title', type: 'text', label: 'Titre', default_value: "Feuille d'exercices" },
 	{ key: 'date', type: 'date', label: 'Date', default_value: '' },
 	{ key: 'class', type: 'text', label: 'Classe', default_value: '' },
-	{ key: 'student_name', type: 'text', label: "Nom de l'eleve", default_value: '' },
+	{ key: 'student_name', type: 'text', label: "Nom de l'élève", default_value: '' },
 	{ key: 'exercises', type: 'dynamic', label: 'Exercices', default_value: '' },
 	{ key: 'total_points', type: 'text', label: 'Total des points', default_value: '' },
-	{ key: 'duration', type: 'text', label: 'Duree estimee', default_value: '' },
+	{ key: 'duration', type: 'text', label: 'Durée estimée', default_value: '' },
 	{ key: 'instructions', type: 'text', label: 'Consignes', default_value: '' },
-	{ key: 'school_name', type: 'text', label: "Nom de l'ecole", default_value: '' },
+	{ key: 'school_name', type: 'text', label: "Nom de l'école", default_value: '' },
 	{ key: 'teacher_name', type: 'text', label: 'Nom du professeur', default_value: '' }
 ];
 
@@ -102,7 +102,7 @@ export const DEFAULT_TEMPLATE_IDS = {
 export const STANDARD_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.standard,
 	name: 'Standard',
-	description: 'Mise en page basique avec titre, informations eleve et exercices',
+	description: 'Mise en page basique avec titre, informations élève et exercices',
 	type: 'worksheet',
 	is_system: true,
 	placeholders: COMMON_PLACEHOLDERS,
@@ -178,7 +178,7 @@ export const ASSESSMENT_TEMPLATE: DefaultTemplate = {
 	is_system: true,
 	placeholders: [
 		...COMMON_PLACEHOLDERS,
-		{ key: 'competences', type: 'text', label: 'Competences evaluees', default_value: '' }
+		{ key: 'competences', type: 'text', label: 'Compétences évaluées', default_value: '' }
 	],
 	template_content: `// Configuration de la page
 #set page(
@@ -227,7 +227,7 @@ export const ASSESSMENT_TEMPLATE: DefaultTemplate = {
 
 #v(0.5cm)
 
-// Informations eleve
+// Informations élève
 #grid(
   columns: (1fr, 1fr, 1fr),
   gutter: 0.5cm,
@@ -238,7 +238,7 @@ export const ASSESSMENT_TEMPLATE: DefaultTemplate = {
 
 #v(0.3cm)
 
-// Duree et calculatrice (selon le type de la fiche)
+// Durée et calculatrice (selon le type de la fiche)
 #align(right)[
   {{#if show_duration}}#text(style: "italic")[{{label_duration}} : {{duration}} {{label_minutes}}]{{/if}}
   {{#if show_calculator}}#text(style: "italic")[{{calculator}}]{{/if}}
@@ -268,7 +268,7 @@ export const ASSESSMENT_TEMPLATE: DefaultTemplate = {
 // Exercices
 {{exercises}}
 
-// Bareme en bas de page (optionnel)
+// Barème en bas de page (optionnel)
 #v(1cm)
 #line(length: 100%, stroke: 0.5pt)
 #align(center)[
@@ -286,7 +286,7 @@ export const ASSESSMENT_TEMPLATE: DefaultTemplate = {
 export const EXAM_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.exam,
 	name: 'Examen',
-	description: "Mise en page officielle d'examen avec en-tete, consignes et ligne de signature",
+	description: "Mise en page officielle d'examen avec en-tête, consignes et ligne de signature",
 	type: 'exam',
 	is_system: true,
 	placeholders: [
@@ -420,7 +420,7 @@ export const EXAM_TEMPLATE: DefaultTemplate = {
 export const HOMEWORK_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.homework,
 	name: 'Devoirs',
-	description: 'Mise en page simple pour devoirs a la maison',
+	description: 'Mise en page simple pour devoirs à la maison',
 	type: 'homework',
 	is_system: true,
 	placeholders: [
@@ -481,7 +481,7 @@ export const HOMEWORK_TEMPLATE: DefaultTemplate = {
 
 #v(0.3cm)
 
-// Nom de l'eleve
+// Nom de l'élève
 {{#if show_student_name}}*{{label_name}} :* {{student_name}}{{/if}}
 
 ${HEADER_NOTES}
@@ -534,7 +534,7 @@ ${HEADER_NOTES}
 export const QUIZ_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.quiz,
 	name: 'Quiz',
-	description: 'Format quiz rapide avec questions numerotees',
+	description: 'Format quiz rapide avec questions numérotées',
 	type: 'quiz',
 	is_system: true,
 	placeholders: COMMON_PLACEHOLDERS,
@@ -619,7 +619,7 @@ export const QUIZ_TEMPLATE: DefaultTemplate = {
 export const MINIMAL_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.minimal,
 	name: 'Minimaliste',
-	description: 'Mise en page epuree et minimaliste',
+	description: 'Mise en page épurée et minimaliste',
 	type: 'worksheet',
 	is_system: true,
 	placeholders: COMMON_PLACEHOLDERS,
@@ -1785,20 +1785,20 @@ export function getDefaultTemplatesByType(type: string): DefaultTemplate[] {
  * Sample data for template preview
  */
 export const SAMPLE_PREVIEW_DATA = {
-	title: 'Equations du premier degre',
+	title: 'Équations du premier degré',
 	date: new Date().toLocaleDateString('fr-FR'),
 	class: '3eme B',
 	student_name: 'Jean DUPONT',
 	total_points: '20',
 	duration: '45',
-	instructions: 'Repondez a toutes les questions. La calculatrice est autorisee.',
-	school_name: 'College Victor Hugo',
+	instructions: 'Répondez à toutes les questions. La calculatrice est autorisée.',
+	school_name: 'Collège Victor Hugo',
 	teacher_name: 'Mme Martin',
 	due_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString('fr-FR'),
 	exam_session: 'Session 2025',
 	subject: 'Mathematiques',
 	coefficient: '4',
-	competences: 'Resoudre une equation, Modeliser un probleme',
+	competences: 'Résoudre une équation, Modéliser un problème',
 	// Chrome vocabulary and typst lang. The template editor and the gallery render
 	// through this data, so without them a preview would show raw {{label_*}}.
 	// French: the application UI is French, whatever a worksheet's own language.
@@ -1813,7 +1813,7 @@ export const SAMPLE_PREVIEW_DATA = {
 	level_badges:
 		'#box(fill: rgb("#e8590c"), radius: 3pt, inset: (x: 0.4em, y: 0.25em), baseline: 0.25em)[#text(fill: white, weight: "bold")[1ère Spé]]',
 	title_sub: 'entraînement technique',
-	footer_title: 'Equations du premier degre · Entraînement technique',
+	footer_title: 'Équations du premier degré · Entraînement technique',
 	// Display-option flags: previews always show every field, whatever a given
 	// worksheet's config says. Kept last so the editor's placeholder panel, which
 	// lists the first entries, keeps showing content fields.
@@ -1836,7 +1836,7 @@ export const SAMPLE_PREVIEW_DATA = {
 	semester: '1',
 	exercises: `*Exercice 1* (5 points)
 
-Resoudre les equations suivantes:
+Résoudre les équations suivantes:
 
 a) 2x + 5 = 11
 
@@ -1846,7 +1846,7 @@ b) 3x - 7 = 2x + 4
 
 *Exercice 2* (5 points)
 
-Un rectangle a un perimetre de 36 cm. Sa longueur est le triple de sa largeur.
+Un rectangle a un périmètre de 36 cm. Sa longueur est le triple de sa largeur.
 Calculer les dimensions de ce rectangle.
 
 #v(1cm)
@@ -1857,9 +1857,9 @@ Dans un cinema, le prix d'une place adulte est 12 euros et le prix d'une place e
 Une famille de 5 personnes paie 48 euros au total.
 Combien y a-t-il d'adultes et d'enfants dans cette famille?`,
 	// Same sample, rendered the way {{exercises_badge}} numbers exercises
-	exercises_badge: `#grid(columns: (auto, 1fr, auto), column-gutter: 0.5em, align: horizon, box(fill: rgb("#e8590c"), radius: 3pt, inset: (x: 6pt, y: 3pt))[#text(fill: white, weight: "bold")[1]], [#text(weight: "bold")[Equations]], [])
+	exercises_badge: `#grid(columns: (auto, 1fr, auto), column-gutter: 0.5em, align: horizon, box(fill: rgb("#e8590c"), radius: 3pt, inset: (x: 6pt, y: 3pt))[#text(fill: white, weight: "bold")[1]], [#text(weight: "bold")[Équations]], [])
 
-Resoudre les equations suivantes:
+Résoudre les équations suivantes:
 
 a) 2x + 5 = 11
 
@@ -1867,9 +1867,9 @@ b) 3x - 7 = 2x + 4
 
 #v(1cm)
 
-#grid(columns: (auto, 1fr, auto), column-gutter: 0.5em, align: horizon, box(fill: rgb("#e8590c"), radius: 3pt, inset: (x: 6pt, y: 3pt))[#text(fill: white, weight: "bold")[2]], [#text(weight: "bold")[Perimetre]], [])
+#grid(columns: (auto, 1fr, auto), column-gutter: 0.5em, align: horizon, box(fill: rgb("#e8590c"), radius: 3pt, inset: (x: 6pt, y: 3pt))[#text(fill: white, weight: "bold")[2]], [#text(weight: "bold")[Périmètre]], [])
 
-Un rectangle a un perimetre de 36 cm. Sa longueur est le triple de sa largeur.
+Un rectangle a un périmètre de 36 cm. Sa longueur est le triple de sa largeur.
 Calculer les dimensions de ce rectangle.
 
 #v(1cm)

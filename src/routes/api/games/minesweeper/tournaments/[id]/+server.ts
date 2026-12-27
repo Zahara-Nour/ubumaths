@@ -173,17 +173,17 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
 
 		// Check authorization: only creator or admin can cancel
 		if (tournament.creator_id !== profile.id && profile.role !== 'admin') {
-			throw error(403, 'Seul le createur ou un administrateur peut annuler ce tournoi');
+			throw error(403, 'Seul le créateur ou un administrateur peut annuler ce tournoi');
 		}
 
 		// Check status: cannot cancel completed tournaments
 		if (tournament.status === 'completed') {
-			throw error(400, "Impossible d'annuler un tournoi termine");
+			throw error(400, "Impossible d'annuler un tournoi terminé");
 		}
 
 		// Already cancelled
 		if (tournament.status === 'cancelled') {
-			throw error(400, 'Ce tournoi est deja annule');
+			throw error(400, 'Ce tournoi est déjà annulé');
 		}
 
 		// Update status to cancelled
@@ -198,7 +198,7 @@ export const DELETE: RequestHandler = async ({ params, locals }) => {
 
 		return Response.json({
 			success: true,
-			message: 'Tournoi annule'
+			message: 'Tournoi annulé'
 		});
 	} catch (err) {
 		sanitizePostgresError(err, 'MINESWEEPER_TOURNAMENT_DELETE');

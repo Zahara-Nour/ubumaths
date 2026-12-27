@@ -406,7 +406,7 @@ async function loadPyodideModule(): Promise<LoadPyodideFunc> {
 		return pyodideModule.loadPyodide as LoadPyodideFunc;
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
-		throw new Error(`Echec du chargement du module Pyodide: ${message}`);
+		throw new Error(`Échec du chargement du module Pyodide: ${message}`);
 	}
 }
 
@@ -1172,7 +1172,7 @@ def _chiphre_debug_generator(code, breakpoints_json):
 		const errorMessage = error instanceof Error ? error.message : String(error);
 		postMessage({
 			type: 'error',
-			message: `Echec du chargement de Pyodide: ${errorMessage}`,
+			message: `Échec du chargement de Pyodide: ${errorMessage}`,
 			id: ''
 		});
 	}

@@ -109,7 +109,7 @@ export const actions: Actions = {
 			return fail(response.status, { message: error.message || 'Erreur lors de la suppression' });
 		}
 
-		return { success: true, message: 'Feuille supprimee avec succes' };
+		return { success: true, message: 'Feuille supprimée avec succès' };
 	},
 
 	/**
@@ -131,7 +131,7 @@ export const actions: Actions = {
 		// First, get the worksheet details
 		const getResponse = await fetch(`/api/worksheets/${worksheetId}`);
 		if (!getResponse.ok) {
-			return fail(404, { message: 'Feuille non trouvee' });
+			return fail(404, { message: 'Feuille non trouvée' });
 		}
 
 		const { worksheet: original } = await getResponse.json();
@@ -162,6 +162,6 @@ export const actions: Actions = {
 
 		const { worksheet: newWorksheet } = await createResponse.json();
 
-		return { success: true, message: 'Feuille dupliquee', worksheetId: newWorksheet.id };
+		return { success: true, message: 'Feuille dupliquée', worksheetId: newWorksheet.id };
 	}
 };

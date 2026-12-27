@@ -41,7 +41,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 
 		if (dbError) {
 			logger.error('[API] Error fetching exercise mastery:', dbError);
-			throw error(500, 'Erreur lors de la recuperation des statuts de maitrise');
+			throw error(500, 'Erreur lors de la récupération des statuts de maîtrise');
 		}
 
 		// Transform to response format

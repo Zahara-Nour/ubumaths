@@ -155,7 +155,7 @@ function createBlankChip(number: number, isEditable: boolean): HTMLSpanElement {
 
 	// ARIA attributes for accessibility
 	chip.setAttribute('role', 'button');
-	chip.setAttribute('aria-label', `Champ de reponse ${number}`);
+	chip.setAttribute('aria-label', `Champ de réponse ${number}`);
 
 	if (isEditable) {
 		chip.tabIndex = 0;
@@ -185,7 +185,7 @@ function createBlankEditPopover(
 	input.type = 'number';
 	input.min = '1';
 	input.value = String(currentNumber);
-	input.setAttribute('aria-label', 'Numero du champ');
+	input.setAttribute('aria-label', 'Numéro du champ');
 
 	const saveBtn = document.createElement('button');
 	saveBtn.textContent = 'OK';

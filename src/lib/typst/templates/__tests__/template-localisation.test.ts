@@ -58,6 +58,8 @@ function renderEnglish(templateContent: string): string {
 		exercises_badge: 'CONTENT',
 		instructions: 'CONTENT',
 		title: 'CONTENT',
+		// L'établissement d'exemple (« Collège ») est du contenu, pas de l'habillage
+		school_name: 'CONTENT',
 		// Catégorie et notions (ADR 0041) : traduites ou retirées par le générateur
 		title_sub: 'CONTENT',
 		footer_title: 'CONTENT',

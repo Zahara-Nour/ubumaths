@@ -466,7 +466,7 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 				expect(result.failed_layer).toBe('behavior');
 				expect(result.test_results).toHaveLength(1);
 				expect(result.test_results[0].passed).toBe(false);
-				expect(result.test_results[0].error).toMatch(/'add'.*n'est pas definie/);
+				expect(result.test_results[0].error).toMatch(/'add'.*n'est pas définie/);
 			},
 			TEST_TIMEOUT_MS
 		);
@@ -808,7 +808,7 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 				const result = await executor.validateExercise('pass', config);
 
 				expect(result.valid).toBe(false);
-				expect(result.test_results[0].error).toMatch(/'factorielle'.*n'est pas definie/);
+				expect(result.test_results[0].error).toMatch(/'factorielle'.*n'est pas définie/);
 			},
 			TEST_TIMEOUT_MS * 2
 		);
@@ -860,7 +860,7 @@ describe('Exercise validation strategies (real Pyodide)', () => {
 				const second = await executor.validateExercise('pass', config);
 
 				expect(second.valid).toBe(false);
-				expect(second.test_results[0].error).toMatch(/'double'.*n'est pas definie/);
+				expect(second.test_results[0].error).toMatch(/'double'.*n'est pas définie/);
 			},
 			TEST_TIMEOUT_MS * 2
 		);

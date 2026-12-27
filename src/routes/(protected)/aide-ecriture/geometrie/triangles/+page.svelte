@@ -136,15 +136,15 @@ style(de, couleur="cyan", trait="tirets")`;
 		<BackLink href="/aide-ecriture/geometrie" label="Retour à la géométrie" />
 		<h1 class="mt-2 text-2xl font-bold">Points remarquables du triangle</h1>
 		<p class="text-muted-foreground">
-			Exploration des proprietes geometriques remarquables d'un triangle. Deplacez les sommets A, B,
+			Exploration des propriétés géométriques remarquables d'un triangle. Déplacez les sommets A, B,
 			C pour observer le comportement.
 		</p>
 	</div>
 
 	<DslDemo
 		dsl={centreGraviteDsl}
-		title="Centre de gravite (G)"
-		description="Intersection des trois medianes. G divise chaque mediane en ratio 2:1 depuis le sommet."
+		title="Centre de gravité (G)"
+		description="Intersection des trois médianes. G divise chaque médiane en ratio 2:1 depuis le sommet."
 		width={600}
 		height={500}
 	/>
@@ -160,7 +160,7 @@ style(de, couleur="cyan", trait="tirets")`;
 	<DslDemo
 		dsl={cercleInscritDsl}
 		title="Cercle inscrit"
-		description="Cercle tangent aux trois cotes. Son centre I (incentre) est l'intersection des trois bissectrices."
+		description="Cercle tangent aux trois côtés. Son centre I (incentre) est l'intersection des trois bissectrices."
 		width={600}
 		height={500}
 	/>
@@ -168,7 +168,7 @@ style(de, couleur="cyan", trait="tirets")`;
 	<DslDemo
 		dsl={cercleCirconscritDsl}
 		title="Cercle circonscrit"
-		description="Cercle passant par les trois sommets. Son centre O est l'intersection des trois mediatrices."
+		description="Cercle passant par les trois sommets. Son centre O est l'intersection des trois médiatrices."
 		width={600}
 		height={500}
 	/>
@@ -176,7 +176,7 @@ style(de, couleur="cyan", trait="tirets")`;
 	<DslDemo
 		dsl={droiteEulerDsl}
 		title="Droite d'Euler"
-		description="G (orange), H (rouge) et O (violet) sont toujours alignes sur la droite d'Euler (cyan). Pour un triangle equilateral, les trois points sont confondus."
+		description="G (orange), H (rouge) et O (violet) sont toujours alignés sur la droite d'Euler (cyan). Pour un triangle équilatéral, les trois points sont confondus."
 		width={600}
 		height={500}
 	/>
@@ -184,7 +184,7 @@ style(de, couleur="cyan", trait="tirets")`;
 	<DslDemo
 		dsl={cercleEulerDsl}
 		title="Cercle d'Euler (9 points)"
-		description="Cercle passant par les milieux des trois cotes. Son rayon est la moitie du rayon du cercle circonscrit."
+		description="Cercle passant par les milieux des trois côtés. Son rayon est la moitié du rayon du cercle circonscrit."
 		width={600}
 		height={500}
 	/>
@@ -192,7 +192,7 @@ style(de, couleur="cyan", trait="tirets")`;
 	<DslDemo
 		dsl={tousPointsDsl}
 		title="Vue d'ensemble"
-		description="Tous les elements remarquables reunis : G (orange), H (rouge), O (violet), I (vert), cercle d'Euler (cyan)."
+		description="Tous les éléments remarquables réunis : G (orange), H (rouge), O (violet), I (vert), cercle d'Euler (cyan)."
 		width={700}
 		height={550}
 	/>

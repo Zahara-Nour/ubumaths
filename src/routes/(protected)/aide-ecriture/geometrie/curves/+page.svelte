@@ -77,8 +77,8 @@ c4 = courbe("x^2*y - y^3 - x^2 + y = 0", couleur="violet")`;
 
 	<DslDemo
 		dsl={courbeDsl}
-		title="Droites par equation — courbe()"
-		description="Droites creees via le builtin courbe() du DSL."
+		title="Droites par équation — courbe()"
+		description="Droites créées via le builtin courbe() du DSL."
 		width={700}
 		height={500}
 	/>
@@ -88,7 +88,7 @@ c4 = courbe("x^2*y - y^3 - x^2 + y = 0", couleur="violet")`;
 	<DslDemo
 		dsl={functionDsl}
 		title="Courbes y=f(x) — courbe()"
-		description="Courbes avec echantillonnage adaptatif et lissage Catmull-Rom."
+		description="Courbes avec échantillonnage adaptatif et lissage Catmull-Rom."
 		width={700}
 		height={500}
 	/>
@@ -98,7 +98,7 @@ c4 = courbe("x^2*y - y^3 - x^2 + y = 0", couleur="violet")`;
 	<DslDemo
 		dsl={tangentDsl}
 		title="Tangentes — tangente() + point_sur()"
-		description="Deplacez le point P sur la courbe pour voir la tangente suivre."
+		description="Déplacez le point P sur la courbe pour voir la tangente suivre."
 		center={{ x: 0, y: 2 }}
 		width={700}
 		height={500}
@@ -149,7 +149,7 @@ c4 = courbe("x^2*y - y^3 - x^2 + y = 0", couleur="violet")`;
 	<DslDemo
 		dsl={conicDsl}
 		title="Coniques — courbe() quadratique"
-		description="Courbes implicites de degre 2, classifiees et tracees parametriquement."
+		description="Courbes implicites de degré 2, classifiées et tracées paramétriquement."
 		width={700}
 		height={500}
 	/>
@@ -158,8 +158,8 @@ c4 = courbe("x^2*y - y^3 - x^2 + y = 0", couleur="violet")`;
 
 	<DslDemo
 		dsl={implicitDsl}
-		title="Courbes implicites generales — courbe() marching squares"
-		description="Courbes implicites F(x,y) = 0 de degre > 2 ou transcendantes (grille 200x200)."
+		title="Courbes implicites générales — courbe() marching squares"
+		description="Courbes implicites F(x,y) = 0 de degré > 2 ou transcendantes (grille 200x200)."
 		width={700}
 		height={500}
 	/>

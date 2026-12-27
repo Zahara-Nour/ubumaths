@@ -42,7 +42,7 @@ describe('ProgressionManager', () => {
 		it('should open chest and return data', () => {
 			const data = progression.openChest(ChestKind.CLeftCtrl);
 			expect(data).not.toBeNull();
-			expect(data?.name).toBe('Fleche Gauche');
+			expect(data?.name).toBe('Flèche Gauche');
 		});
 
 		it('should not open same chest twice', () => {
@@ -323,7 +323,7 @@ describe('createDefaultProgression', () => {
 describe('getChestData', () => {
 	it('should return chest data by kind', () => {
 		const data = getChestData(ChestKind.CWeapon);
-		expect(data.name).toBe('Epee');
+		expect(data.name).toBe('Épée');
 	});
 });
 

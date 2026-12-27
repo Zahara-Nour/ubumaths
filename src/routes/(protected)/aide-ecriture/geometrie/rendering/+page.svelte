@@ -350,17 +350,17 @@
 
 	<h1 class="mt-4 mb-4 text-2xl font-bold">Geometry Demo</h1>
 	<p class="mb-4 text-muted-foreground">
-		Deplacez les points pour explorer la figure. Les elements dependants suivent en temps reel :
-		milieux (rouge), centre de gravite G (jaune, intersection des medianes), symetriques A' B' C'
-		(violet, par rapport au centre S). Deplacez R pour changer le rayon du cercle, S pour deplacer
-		le centre de symetrie. Arcs : K (cyan, arc par angles), P/Q/R2 (orange, arc par 3 points —
-		deplacez P ou R2 pour changer l'angle).
+		Déplacez les points pour explorer la figure. Les éléments dépendants suivent en temps réel :
+		milieux (rouge), centre de gravité G (jaune, intersection des médianes), symétriques A' B' C'
+		(violet, par rapport au centre S). Déplacez R pour changer le rayon du cercle, S pour déplacer
+		le centre de symétrie. Arcs : K (cyan, arc par angles), P/Q/R2 (orange, arc par 3 points —
+		déplacez P ou R2 pour changer l'angle).
 	</p>
 
 	<GeometryCanvas {figure} center={{ x: 0, y: 0 }} pixelsPerUnit={40} width={800} height={600} />
 
 	<p class="mt-4 text-sm text-muted-foreground">
-		{figure.size} elements | geometry-core demo | renderMode="normal"
+		{figure.size} éléments | geometry-core demo | renderMode="normal"
 	</p>
 
 	<hr class="my-8" />
@@ -368,7 +368,7 @@
 	<h2 class="mb-4 text-xl font-bold">Rough mode (renderMode="rough")</h2>
 	<p class="mb-4 text-muted-foreground">
 		Toute la figure est rendue en style "fait main" via rough.js. Les points et labels restent nets.
-		Deplacez les points — le rendu reste stable grace aux seeds deterministes.
+		Déplacez les points — le rendu reste stable grâce aux seeds déterministes.
 	</p>
 
 	<GeometryCanvas
@@ -381,7 +381,7 @@
 	/>
 
 	<p class="mt-4 text-sm text-muted-foreground">
-		{roughFig.size} elements | rough mode | defaultRoughness=1.2
+		{roughFig.size} éléments | rough mode | defaultRoughness=1.2
 	</p>
 
 	<hr class="my-8" />
@@ -389,7 +389,7 @@
 	<h2 class="mb-4 text-xl font-bold">Mixed mode (renderMode="mixed")</h2>
 	<p class="mb-4 text-muted-foreground">
 		Segments bleus = normaux, segments/cercle/arc rouges et orange = rough (style: render="rough").
-		Chaque element choisit individuellement son style de rendu.
+		Chaque élément choisit individuellement son style de rendu.
 	</p>
 
 	<GeometryCanvas
@@ -402,28 +402,28 @@
 	/>
 
 	<p class="mt-4 text-sm text-muted-foreground">
-		{mixedFig.size} elements | mixed mode
+		{mixedFig.size} éléments | mixed mode
 	</p>
 
 	<hr class="my-8" />
 
-	<h2 class="mb-4 text-xl font-bold">Parametres rough.js</h2>
+	<h2 class="mb-4 text-xl font-bold">Paramètres rough.js</h2>
 	<p class="mb-4 text-muted-foreground">
-		<strong>Ligne 1</strong> : bowing (courbure des traits) — 0 = droit, 1 = defaut, 8 = tres
+		<strong>Ligne 1</strong> : bowing (courbure des traits) — 0 = droit, 1 = défaut, 8 = très
 		courbe.
 		<br />
-		<strong>Ligne 2</strong> : fillStyle (motif de remplissage) — hachure, cross-hatch, zigzag,
+		<strong>Ligne 2</strong> : fillStyle (motif de remplissage) — hachuré, cross-hatch, zigzag,
 		dots. Cercle bleu : solid fill.
 		<br />
 		<strong>Ligne 3</strong> : styles de trait — solid, tirets (dashed), pointilles (dotted) en mode
 		rough.
 		<br />
-		<strong>Ligne 4</strong> : epaisseur de trait — 1, 3, 6 en mode rough.
+		<strong>Ligne 4</strong> : épaisseur de trait — 1, 3, 6 en mode rough.
 		<br />
-		<strong>Ligne 5</strong> : tirets/pointilles epais — dashed ep=3, dashed ep=5, dotted ep=5.
+		<strong>Ligne 5</strong> : tirets/pointilles épais — dashed ep=3, dashed ep=5, dotted ep=5.
 		<br />
-		<strong>Ligne 6</strong> : preserveVertices — false (sommets decales aleatoirement) vs true (sommets
-		precis).
+		<strong>Ligne 6</strong> : preserveVertices — false (sommets décalés aléatoirement) vs true (sommets
+		précis).
 	</p>
 
 	<GeometryCanvas
@@ -436,6 +436,6 @@
 	/>
 
 	<p class="mt-4 text-sm text-muted-foreground">
-		{paramsFig.size} elements | parametres rough
+		{paramsFig.size} éléments | paramètres rough
 	</p>
 </div>

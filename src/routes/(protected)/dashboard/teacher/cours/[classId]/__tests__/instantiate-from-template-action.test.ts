@@ -83,7 +83,7 @@ describe('instantiateFromTemplate', () => {
 		});
 		const r = resultat(await actions.instantiateFromTemplate!(evenement()));
 		expect(r.status).toBe(500);
-		expect(r.error).toBe('Erreur lors de la creation du chapitre depuis le template');
+		expect(r.error).toBe('Erreur lors de la création du chapitre depuis le template');
 	});
 
 	it('succès → le chapitre créé', async () => {

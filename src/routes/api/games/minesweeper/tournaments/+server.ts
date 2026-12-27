@@ -227,13 +227,13 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		if (rpcError) {
 			// Handle specific RPC errors
 			if (rpcError.message?.includes('Only admins can create global')) {
-				throw error(403, 'Seuls les administrateurs peuvent creer des tournois globaux');
+				throw error(403, 'Seuls les administrateurs peuvent créer des tournois globaux');
 			}
 			if (rpcError.message?.includes('does not own class')) {
 				throw error(403, 'Création de tournois réservée aux classes du professeur');
 			}
 			if (rpcError.message?.includes('Class not found')) {
-				throw error(404, 'Une ou plusieurs classes specifiees sont introuvables');
+				throw error(404, 'Une ou plusieurs classes spécifiées sont introuvables');
 			}
 			sanitizeRPCError(rpcError, 'create_tournament');
 		}

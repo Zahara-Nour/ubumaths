@@ -69,7 +69,7 @@ class Parser {
 		const t = this.peek();
 		if (t.type !== type) {
 			const ctx = context ? ` (${context})` : '';
-			throw new DslParseError(`Attendu ${type}, recu ${t.type} '${t.value}'${ctx}`, t.line, t.col);
+			throw new DslParseError(`Attendu ${type}, reçu ${t.type} '${t.value}'${ctx}`, t.line, t.col);
 		}
 		return this.advance();
 	}
@@ -127,7 +127,7 @@ class Parser {
 	private parseBlock(indented: boolean): DslStatement[] {
 		const stmts: DslStatement[] = [];
 		if (indented) {
-			this.expect('INDENT', 'debut de bloc');
+			this.expect('INDENT', 'début de bloc');
 		}
 		this.skipNewlines();
 
@@ -257,10 +257,10 @@ class Parser {
 		const line = this.peek().line;
 		this.advance(); // macro
 		const name = this.expect('IDENTIFIER', 'nom de macro').value;
-		this.expect('LPAREN', 'parametres de macro');
+		this.expect('LPAREN', 'paramètres de macro');
 		const params = this.parseParams();
-		this.expect('RPAREN', 'parametres de macro');
-		this.expect('COLON', 'debut du corps de macro');
+		this.expect('RPAREN', 'paramètres de macro');
+		this.expect('COLON', 'début du corps de macro');
 		this.expectNewline();
 		const body = this.parseBlock(true);
 		return { kind: 'macroDef', name, params, body, line };
@@ -299,14 +299,14 @@ class Parser {
 			const from = this.parseExpr();
 			if (!this.isIdentifierWithValue('a')) {
 				throw new DslParseError(
-					"Attendu 'a' apres l'expression de debut",
+					"Attendu 'a' après l'expression de début",
 					this.peek().line,
 					this.peek().col
 				);
 			}
 			this.advance(); // a
 			const to = this.parseExpr();
-			this.expect('COLON', 'debut du corps de boucle');
+			this.expect('COLON', 'début du corps de boucle');
 			this.expectNewline();
 			const body = this.parseBlock(true);
 			return { kind: 'forRange', variable, from, to, body, line };
@@ -314,14 +314,14 @@ class Parser {
 			// pour x dans liste:
 			this.advance(); // dans
 			const iterable = this.parseExpr();
-			this.expect('COLON', 'debut du corps de boucle');
+			this.expect('COLON', 'début du corps de boucle');
 			this.expectNewline();
 			const body = this.parseBlock(true);
 			return { kind: 'forIn', variable, iterable, body, line };
 		}
 
 		throw new DslParseError(
-			"Attendu 'de' ou 'dans' apres la variable de boucle",
+			"Attendu 'de' ou 'dans' après la variable de boucle",
 			this.peek().line,
 			this.peek().col
 		);
@@ -331,7 +331,7 @@ class Parser {
 		const line = this.peek().line;
 		this.advance(); // si
 		const condition = this.parseExpr();
-		this.expect('COLON', 'debut du bloc si');
+		this.expect('COLON', 'début du bloc si');
 		this.expectNewline();
 		const body = this.parseBlock(true);
 
@@ -339,7 +339,7 @@ class Parser {
 		this.skipNewlines();
 		if (this.isKeyword('sinon')) {
 			this.advance(); // sinon
-			this.expect('COLON', 'debut du bloc sinon');
+			this.expect('COLON', 'début du bloc sinon');
 			this.expectNewline();
 			elseBody = this.parseBlock(true);
 		}
@@ -358,7 +358,7 @@ class Parser {
 	private expectNewline(): void {
 		const t = this.peek();
 		if (t.type !== 'NEWLINE' && t.type !== 'EOF' && t.type !== 'DEDENT') {
-			throw new DslParseError(`Attendu fin de ligne, recu ${t.type} '${t.value}'`, t.line, t.col);
+			throw new DslParseError(`Attendu fin de ligne, reçu ${t.type} '${t.value}'`, t.line, t.col);
 		}
 		if (t.type === 'NEWLINE') this.advance();
 	}
@@ -394,7 +394,7 @@ class Parser {
 				const t = this.advance();
 				if (this.peek().type === 'LPAREN') {
 					throw new DslParseError(
-						`Decorateur \`@${t.value}\` avec arguments non supporte en suffixe. Decorateurs autorises : @contrainte, @methode, @visibilite (sans arguments).`,
+						`Décorateur \`@${t.value}\` avec arguments non supporté en suffixe. Décorateurs autorisés : @contrainte, @methode, @visibilite (sans arguments).`,
 						t.line,
 						t.col
 					);
@@ -408,7 +408,7 @@ class Parser {
 				const ident = this.peek();
 				if (ident.type !== 'IDENTIFIER') {
 					throw new DslParseError(
-						`Identifiant attendu apres \`${sign}\` dans les decorateurs (par ex. \`${sign}arcs\`).`,
+						`Identifiant attendu après \`${sign}\` dans les décorateurs (par ex. \`${sign}arcs\`).`,
 						signToken.line,
 						signToken.col
 					);
@@ -629,7 +629,7 @@ class Parser {
 				this.expect('RPAREN', 'tuple');
 				return this.withPos(startPos, { kind: 'tuple', elements, line: t.line });
 			}
-			this.expect('RPAREN', 'expression parenthesee');
+			this.expect('RPAREN', 'expression parenthésée');
 			// Parenthesized expression: positions span the outer parens.
 			return this.withPos(startPos, first);
 		}
@@ -706,7 +706,7 @@ class Parser {
 		} else {
 			if (namedArgs.size > 0) {
 				throw new DslParseError(
-					'Les arguments positionnels doivent preceder les arguments nommes',
+					'Les arguments positionnels doivent précéder les arguments nommés',
 					this.peek().line,
 					this.peek().col
 				);

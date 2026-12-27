@@ -22,7 +22,7 @@ L = lieu(M, A, couleur="violet")`;
 		<h1 class="mt-2 text-2xl font-bold">Spirographe</h1>
 		<p class="text-muted-foreground">
 			M = milieu(A, B) ou B = rotation(A, centre=O, angle=a1). Deux sliders : R (rayon du cercle) et
-			a1 (angle de rotation). Essayez a1=72 (pentagone), 60 (hexagone), 144 (etoile), 90 (carre).
+			a1 (angle de rotation). Essayez a1=72 (pentagone), 60 (hexagone), 144 (étoile), 90 (carré).
 		</p>
 	</div>
 

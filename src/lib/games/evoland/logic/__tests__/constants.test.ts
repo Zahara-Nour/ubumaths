@@ -99,7 +99,7 @@ describe('ChestKind enum', () => {
 	});
 
 	it('should have French text in chest data', () => {
-		expect(CHEST_DATA[ChestKind.CWeapon].name).toBe('Epee');
+		expect(CHEST_DATA[ChestKind.CWeapon].name).toBe('Épée');
 		expect(CHEST_DATA[ChestKind.CPrincess].name).toBe('Princesse');
 	});
 });

@@ -81,7 +81,7 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 			.single();
 
 		if (docError || !document) {
-			throw error(404, 'Document non trouve');
+			throw error(404, 'Document non trouvé');
 		}
 
 		// Access control - chapter is array from join, get first element.
@@ -130,7 +130,7 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 		}
 
 		if (!hasAccess) {
-			throw error(403, 'Acces refuse');
+			throw error(403, 'Accès refusé');
 		}
 
 		// Google Drive documents are external
@@ -151,7 +151,7 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 			storagePath.includes('..')
 		) {
 			logger.error('Chemin hors des dossiers servis :', document.id);
-			throw error(404, 'Document non trouve');
+			throw error(404, 'Document non trouvé');
 		}
 
 		// Fetch from Supabase Storage — APRÈS la garde de la ligne ci-dessus.

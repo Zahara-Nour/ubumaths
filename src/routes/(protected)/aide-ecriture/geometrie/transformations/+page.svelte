@@ -210,14 +210,14 @@ style(c4, couleur="cyan")`;
 <div class="mx-auto max-w-6xl space-y-4 p-8">
 	<BackLink href="/aide-ecriture/geometrie" label="Retour à la géométrie" />
 
-	<h1 class="text-3xl font-bold">Transformations geometriques</h1>
+	<h1 class="text-3xl font-bold">Transformations géométriques</h1>
 
 	<hr class="my-8" />
 
 	<DslDemo
 		dsl={transformTriangleDsl}
-		title="Objets transformation — rotation reutilisable"
-		description="Un objet rotation r = rotation(angle=60, centre=O) applique a chaque sommet du triangle via transforme(r, A). Deplacez O pour deplacer le centre de rotation, deplacez A/B/C pour voir les images suivre."
+		title="Objets transformation — rotation réutilisable"
+		description="Un objet rotation r = rotation(angle=60, centre=O) applique à chaque sommet du triangle via transforme(r, A). Déplacez O pour déplacer le centre de rotation, déplacez A/B/C pour voir les images suivre."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -228,8 +228,8 @@ style(c4, couleur="cyan")`;
 
 	<DslDemo
 		dsl={transformAllTypesDsl}
-		title="Transformations — rotation, symetrie centrale, symetrie axiale"
-		description="Un segment et un cercle transformes par 3 types de transformation differents. Deplacez les points pour voir les images reagir."
+		title="Transformations — rotation, symétrie centrale, symétrie axiale"
+		description="Un segment et un cercle transformés par 3 types de transformation différents. Déplacez les points pour voir les images réagir."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={35}
 		width={700}
@@ -241,7 +241,7 @@ style(c4, couleur="cyan")`;
 	<DslDemo
 		dsl={composeDsl}
 		title="Composition — compose(homothetie, rotation)"
-		description="f = compose(h, r) : applique rotation 45° puis homothetie rapport 1.5. Le triangle bleu est transforme en deux etapes visibles."
+		description="f = compose(h, r) : applique rotation 45° puis homothétie rapport 1.5. Le triangle bleu est transformé en deux étapes visibles."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={35}
 		width={700}
@@ -265,7 +265,7 @@ style(c4, couleur="cyan")`;
 	<DslDemo
 		dsl={polygoneDsl}
 		title="Polygone — polygone(A, B, C, D, E) + transforme()"
-		description="Builtin polygone(A, B, C, ...) pour creer des polygones a N sommets. Ici un pentagone transforme par rotation 72° et symetrie centrale. Deplacez les sommets ou le centre O."
+		description="Builtin polygone(A, B, C, ...) pour créer des polygones à N sommets. Ici un pentagone transformé par rotation 72° et symétrie centrale. Déplacez les sommets ou le centre O."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -277,7 +277,7 @@ style(c4, couleur="cyan")`;
 	<DslDemo
 		dsl={projectionDsl}
 		title="Projection orthogonale — polygone sur une droite"
-		description="projection(axe=d) projette un pentagone sur l'axe Ox. Le resultat est un polygone aplati. Deplacez les sommets pour observer la projection."
+		description="projection(axe=d) projette un pentagone sur l'axe Ox. Le résultat est un polygone aplati. Déplacez les sommets pour observer la projection."
 		center={{ x: 1, y: 2 }}
 		pixelsPerUnit={60}
 		width={700}
@@ -288,8 +288,8 @@ style(c4, couleur="cyan")`;
 
 	<DslDemo
 		dsl={affiniteDsl}
-		title="Affinite orthogonale — cercle vers ellipse"
-		description="affinite(axe=(A,B), rapport=k) etire perpendiculairement a l'axe. Un cercle devient une ellipse. Deplacez O pour observer la deformation."
+		title="Affinité orthogonale — cercle vers ellipse"
+		description="affinite(axe=(A,B), rapport=k) étire perpendiculairement à l'axe. Un cercle devient une ellipse. Déplacez O pour observer la déformation."
 		center={{ x: 0, y: 2 }}
 		pixelsPerUnit={40}
 		width={700}

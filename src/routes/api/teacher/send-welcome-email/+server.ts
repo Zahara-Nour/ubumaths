@@ -47,7 +47,7 @@ const logger = createServerLogger('api/teacher/send-welcome-email/+server');
  * Request body schema
  */
 const requestSchema = z.object({
-	student_id: z.string().uuid('ID eleve invalide')
+	student_id: z.string().uuid('ID élève invalide')
 });
 
 export const POST: RequestHandler = async ({ request, locals }) => {
@@ -68,7 +68,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	try {
 		body = await request.json();
 	} catch {
-		throw error(400, 'Corps de requete JSON invalide');
+		throw error(400, 'Corps de requête JSON invalide');
 	}
 
 	const validation = requestSchema.safeParse(body);
@@ -93,11 +93,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	if (studentError || !student) {
 		logger.error('[Send Welcome Email] Error fetching student:', studentError);
-		throw error(404, 'Eleve non trouve');
+		throw error(404, 'Élève non trouvé');
 	}
 
 	if (!student.email) {
-		throw error(400, "L'eleve n'a pas d'adresse email configuree");
+		throw error(400, "L'élève n'a pas d'adresse email configurée");
 	}
 
 	// 6. Send welcome email via Brevo. The teacher's email is used as Reply-To so the
@@ -110,7 +110,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	if (!result.success) {
 		logger.error('[Send Welcome Email] Brevo error:', result.error);
-		throw error(500, `Echec de l'envoi de l'email: ${result.error}`);
+		throw error(500, `Échec de l'envoi de l'email: ${result.error}`);
 	}
 
 	// 7. Record in welcome_emails_sent
@@ -135,7 +135,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 	return Response.json({
 		success: true,
-		message: 'Email de bienvenue envoye avec succes !',
+		message: 'Email de bienvenue envoyé avec succès !',
 		messageId: result.messageId
 	});
 };

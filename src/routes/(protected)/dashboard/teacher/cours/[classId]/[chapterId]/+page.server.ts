@@ -587,11 +587,11 @@ export const actions: Actions = {
 		// s'entendait dire qu'il n'a pas accès à son propre chapitre.
 		if (chapterError && chapterError.code !== 'PGRST116') {
 			logger.error('[addChecklistItem] Lecture impossible :', chapterError);
-			return fail(500, { error: 'Verification impossible', action: 'addChecklistItem' });
+			return fail(500, { error: 'Vérification impossible', action: 'addChecklistItem' });
 		}
 
 		if (!chapter) {
-			return fail(403, { error: 'Acces refuse', action: 'addChecklistItem' });
+			return fail(403, { error: 'Accès refusé', action: 'addChecklistItem' });
 		}
 
 		const formData = await request.formData();
@@ -646,11 +646,11 @@ export const actions: Actions = {
 		// s'entendait dire qu'il n'a pas accès à son propre chapitre.
 		if (itemError && itemError.code !== 'PGRST116') {
 			logger.error('[updateChecklistItem] Lecture impossible :', itemError);
-			return fail(500, { error: 'Verification impossible', action: 'updateChecklistItem' });
+			return fail(500, { error: 'Vérification impossible', action: 'updateChecklistItem' });
 		}
 
 		if (!item) {
-			return fail(403, { error: 'Acces refuse', action: 'updateChecklistItem' });
+			return fail(403, { error: 'Accès refusé', action: 'updateChecklistItem' });
 		}
 
 		const data = {
@@ -675,7 +675,7 @@ export const actions: Actions = {
 		);
 
 		if (updateError) {
-			return fail(500, { error: 'Erreur lors de la mise a jour', action: 'updateChecklistItem' });
+			return fail(500, { error: 'Erreur lors de la mise à jour', action: 'updateChecklistItem' });
 		}
 
 		return { success: true, action: 'updateChecklistItem' };
@@ -699,11 +699,11 @@ export const actions: Actions = {
 		// s'entendait dire qu'il n'a pas accès à son propre chapitre.
 		if (itemError && itemError.code !== 'PGRST116') {
 			logger.error('[deleteChecklistItem] Lecture impossible :', itemError);
-			return fail(500, { error: 'Verification impossible', action: 'deleteChecklistItem' });
+			return fail(500, { error: 'Vérification impossible', action: 'deleteChecklistItem' });
 		}
 
 		if (!item) {
-			return fail(403, { error: 'Acces refuse', action: 'deleteChecklistItem' });
+			return fail(403, { error: 'Accès refusé', action: 'deleteChecklistItem' });
 		}
 
 		if (item.source_id !== null) {
@@ -872,11 +872,11 @@ export const actions: Actions = {
 		// s'entendait dire qu'il n'a pas accès à son propre chapitre.
 		if (chapterError && chapterError.code !== 'PGRST116') {
 			logger.error('[linkExercise] Lecture impossible :', chapterError);
-			return fail(500, { error: 'Verification impossible', action: 'linkExercise' });
+			return fail(500, { error: 'Vérification impossible', action: 'linkExercise' });
 		}
 
 		if (!chapter) {
-			return fail(403, { error: 'Acces refuse', action: 'linkExercise' });
+			return fail(403, { error: 'Accès refusé', action: 'linkExercise' });
 		}
 
 		const formData = await request.formData();
@@ -924,11 +924,11 @@ export const actions: Actions = {
 		// s'entendait dire qu'il n'a pas accès à son propre chapitre.
 		if (linkError && linkError.code !== 'PGRST116') {
 			logger.error('[unlinkExercise] Lecture impossible :', linkError);
-			return fail(500, { error: 'Verification impossible', action: 'unlinkExercise' });
+			return fail(500, { error: 'Vérification impossible', action: 'unlinkExercise' });
 		}
 
 		if (!link) {
-			return fail(403, { error: 'Acces refuse', action: 'unlinkExercise' });
+			return fail(403, { error: 'Accès refusé', action: 'unlinkExercise' });
 		}
 
 		if (link.source_id !== null) {
@@ -966,11 +966,11 @@ export const actions: Actions = {
 		// s'entendait dire qu'il n'a pas accès à son propre chapitre.
 		if (chapterError && chapterError.code !== 'PGRST116') {
 			logger.error('[linkWorksheet] Lecture impossible :', chapterError);
-			return fail(500, { error: 'Verification impossible', action: 'linkWorksheet' });
+			return fail(500, { error: 'Vérification impossible', action: 'linkWorksheet' });
 		}
 
 		if (!chapter) {
-			return fail(403, { error: 'Acces refuse', action: 'linkWorksheet' });
+			return fail(403, { error: 'Accès refusé', action: 'linkWorksheet' });
 		}
 
 		const formData = await request.formData();
@@ -1185,11 +1185,11 @@ export const actions: Actions = {
 		// message plutôt qu'un « accès refusé » trompeur.
 		if (chapterError && chapterError.code !== 'PGRST116') {
 			logger.error('[createTemplate] Lecture impossible :', chapterError);
-			return fail(500, { error: 'Verification impossible', action: 'createTemplate' });
+			return fail(500, { error: 'Vérification impossible', action: 'createTemplate' });
 		}
 
 		if (!chapter) {
-			return fail(403, { error: 'Acces refuse', action: 'createTemplate' });
+			return fail(403, { error: 'Accès refusé', action: 'createTemplate' });
 		}
 
 		const formData = await request.formData();
@@ -1213,8 +1213,8 @@ export const actions: Actions = {
 		} = await createTemplateFromChapter(validation.data, user.id, locals.supabase);
 
 		if (createError || !template) {
-			logger.error('[createTemplate] Creation impossible :', createError);
-			return fail(500, { error: 'Erreur lors de la creation du modele', action: 'createTemplate' });
+			logger.error('[createTemplate] Création impossible :', createError);
+			return fail(500, { error: 'Erreur lors de la création du modèle', action: 'createTemplate' });
 		}
 
 		// Modèle créé, mais une partie du chapitre n'a pas pu le relier : le dire.
@@ -1237,11 +1237,11 @@ export const actions: Actions = {
 
 		if (linkError && linkError.code !== 'PGRST116') {
 			logger.error('[unlinkWorksheet] Lecture impossible :', linkError);
-			return fail(500, { error: 'Verification impossible', action: 'unlinkWorksheet' });
+			return fail(500, { error: 'Vérification impossible', action: 'unlinkWorksheet' });
 		}
 
 		if (!link) {
-			return fail(403, { error: 'Acces refuse', action: 'unlinkWorksheet' });
+			return fail(403, { error: 'Accès refusé', action: 'unlinkWorksheet' });
 		}
 
 		if (link.source_id !== null) {
@@ -1275,11 +1275,11 @@ export const actions: Actions = {
 		// s'entendait dire qu'il n'a pas accès à son propre chapitre.
 		if (chapterError && chapterError.code !== 'PGRST116') {
 			logger.error('[addGoogleDriveDocument] Lecture impossible :', chapterError);
-			return fail(500, { error: 'Verification impossible', action: 'addGoogleDriveDocument' });
+			return fail(500, { error: 'Vérification impossible', action: 'addGoogleDriveDocument' });
 		}
 
 		if (!chapter) {
-			return fail(403, { error: 'Acces refuse', action: 'addGoogleDriveDocument' });
+			return fail(403, { error: 'Accès refusé', action: 'addGoogleDriveDocument' });
 		}
 
 		const formData = await request.formData();
@@ -1365,11 +1365,11 @@ export const actions: Actions = {
 		// s'entendait dire qu'il n'a pas accès à son propre chapitre.
 		if (documentError && documentError.code !== 'PGRST116') {
 			logger.error('[deleteDocument] Lecture impossible :', documentError);
-			return fail(500, { error: 'Verification impossible', action: 'deleteDocument' });
+			return fail(500, { error: 'Vérification impossible', action: 'deleteDocument' });
 		}
 
 		if (!document) {
-			return fail(403, { error: 'Acces refuse', action: 'deleteDocument' });
+			return fail(403, { error: 'Accès refusé', action: 'deleteDocument' });
 		}
 
 		// Élément du modèle : il se masque, et son fichier — celui du modèle,

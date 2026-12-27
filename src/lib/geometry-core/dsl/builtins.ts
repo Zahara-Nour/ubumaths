@@ -111,10 +111,10 @@ function resolveAxeArg(
 			axeArg.elementType === 'demidroite')
 	) {
 		const lineEl = figure.getElementById(axeArg.figureId!);
-		if (!lineEl) throw new DslRuntimeError(`axe: element introuvable`, line);
+		if (!lineEl) throw new DslRuntimeError(`axe: élément introuvable`, line);
 		const pts = resolveLinePoints(lineEl);
 		if (!pts)
-			throw new DslRuntimeError('axe: impossible de resoudre les points de la droite', line);
+			throw new DslRuntimeError('axe: impossible de résoudre les points de la droite', line);
 		return pts;
 	}
 	const tuple = requireTuple(axeArg, 'axe', line);
@@ -1363,7 +1363,7 @@ function handleTangente(ctx: BuiltinCtx): BuiltinResult | BuiltinMultiResult {
 		const ptEl = figure.getElementById(ptId);
 		if (!ptEl || ptEl.type !== 'pointOnCurve') {
 			throw new DslRuntimeError(
-				'tangente(): le deuxieme argument doit etre un point_sur ou un nombre',
+				'tangente(): le deuxième argument doit être un point_sur ou un nombre',
 				line
 			);
 		}

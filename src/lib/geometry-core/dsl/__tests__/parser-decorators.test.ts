@@ -88,7 +88,7 @@ describe('parser — assignment-suffix decorators', () => {
 
 	it('rejects decorator with arguments (KISS V1)', () => {
 		expect(() => parse('d = mediatrice(A, B) @euclide(args)')).toThrow(
-			/Decorateur.*arguments non supporte/
+			/Décorateur.*arguments non supporté/
 		);
 	});
 

@@ -282,7 +282,7 @@ export abstract class BasePythonExecutor {
 
 		if (!this.workerSupported) {
 			this.state = 'error';
-			this.stderr = 'Les Web Workers ne sont pas supportes dans ce navigateur.';
+			this.stderr = 'Les Web Workers ne sont pas supportés dans ce navigateur.';
 			return;
 		}
 
@@ -335,8 +335,8 @@ export abstract class BasePythonExecutor {
 			this.state = 'error';
 			this.stderr =
 				error instanceof Error
-					? `Echec de creation du worker: ${error.message}`
-					: 'Echec de creation du worker';
+					? `Échec de création du worker: ${error.message}`
+					: 'Échec de création du worker';
 		}
 	}
 

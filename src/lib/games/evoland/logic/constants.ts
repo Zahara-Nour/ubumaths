@@ -275,16 +275,16 @@ export interface ChestData {
 
 export const CHEST_DATA: Record<ChestKind, ChestData> = {
 	[ChestKind.CLeftCtrl]: {
-		name: 'Fleche Gauche',
-		description: "Vous pouvez maintenant aller a gauche avec la fleche gauche ou 'Q'!"
+		name: 'Flèche Gauche',
+		description: "Vous pouvez maintenant aller à gauche avec la flèche gauche ou 'Q'!"
 	},
 	[ChestKind.C2D]: {
 		name: 'Mouvement 2D',
-		description: 'Vous pouvez maintenant vous deplacer en haut et en bas!'
+		description: 'Vous pouvez maintenant vous déplacer en haut et en bas!'
 	},
 	[ChestKind.CScroll]: {
-		name: 'Defilement',
-		description: "L'ecran suit maintenant vos mouvements!"
+		name: 'Défilement',
+		description: "L'écran suit maintenant vos mouvements!"
 	},
 	[ChestKind.CColor]: {
 		name: 'Couleurs',
@@ -295,12 +295,12 @@ export const CHEST_DATA: Record<ChestKind, ChestData> = {
 		description: 'Des monstres apparaissent! Attention danger!'
 	},
 	[ChestKind.CWeapon]: {
-		name: 'Epee',
-		description: "Vous avez trouve une epee! Appuyez sur 'Espace' pour attaquer!"
+		name: 'Épée',
+		description: "Vous avez trouvé une épée! Appuyez sur 'Espace' pour attaquer!"
 	},
 	[ChestKind.CZoom]: {
 		name: 'Zoom',
-		description: 'La camera fait un zoom arriere pour voir plus loin!'
+		description: 'La caméra fait un zoom arrière pour voir plus loin!'
 	},
 	[ChestKind.CAllowSave]: {
 		name: 'Sauvegarde',
@@ -308,35 +308,35 @@ export const CHEST_DATA: Record<ChestKind, ChestData> = {
 	},
 	[ChestKind.CWeb]: {
 		name: 'Web',
-		description: 'Connexion au monde en ligne activee!'
+		description: 'Connexion au monde en ligne activée!'
 	},
 	[ChestKind.CNpc]: {
 		name: 'PNJ',
 		description: 'Les villageois peuvent maintenant vous parler!'
 	},
 	[ChestKind.CGoldCoin]: {
-		name: "Piece d'Or",
-		description: "Vous avez trouve une piece d'or! Les monstres en laissent tomber aussi."
+		name: "Pièce d'Or",
+		description: "Vous avez trouvé une pièce d'or! Les monstres en laissent tomber aussi."
 	},
 	[ChestKind.CKey]: {
-		name: 'Cle',
-		description: 'Une cle pour ouvrir les portes verrouillees!'
+		name: 'Clé',
+		description: 'Une clé pour ouvrir les portes verrouillées!'
 	},
 	[ChestKind.CFreeMove]: {
 		name: 'Mouvement Libre',
-		description: 'Vous pouvez maintenant vous deplacer librement en diagonale!'
+		description: 'Vous pouvez maintenant vous déplacer librement en diagonale!'
 	},
 	[ChestKind.CDiablo]: {
 		name: 'Mode Diablo',
-		description: 'Le jeu passe en vue isometrique style Diablo!'
+		description: 'Le jeu passe en vue isométrique style Diablo!'
 	},
 	[ChestKind.CExit]: {
 		name: 'Sortie',
 		description: 'La sortie du donjon est maintenant accessible!'
 	},
 	[ChestKind.CPorn]: {
-		name: 'Contenu Cache',
-		description: 'Vous avez trouve un coffre mysterieux...'
+		name: 'Contenu caché',
+		description: 'Vous avez trouvé un coffre mystérieux...'
 	},
 	[ChestKind.CSounds]: {
 		name: 'Sons',
@@ -344,15 +344,15 @@ export const CHEST_DATA: Record<ChestKind, ChestData> = {
 	},
 	[ChestKind.CMusic]: {
 		name: 'Musique',
-		description: 'La musique de fond commence a jouer!'
+		description: 'La musique de fond commence à jouer!'
 	},
 	[ChestKind.CTitleScreen]: {
-		name: 'Ecran Titre',
-		description: 'Le jeu a maintenant un ecran titre!'
+		name: 'Écran Titre',
+		description: 'Le jeu a maintenant un écran titre!'
 	},
 	[ChestKind.CRightCtrl]: {
-		name: 'Fleches Haut/Bas',
-		description: "Vous pouvez maintenant aller en haut et en bas avec les fleches ou 'Z' et 'S'!"
+		name: 'Flèches Haut/Bas',
+		description: "Vous pouvez maintenant aller en haut et en bas avec les flèches ou 'Z' et 'S'!"
 	},
 	[ChestKind.CPushBlock]: {
 		name: 'Pousser',
@@ -360,15 +360,15 @@ export const CHEST_DATA: Record<ChestKind, ChestData> = {
 	},
 	[ChestKind.CDungeon]: {
 		name: 'Donjon',
-		description: "L'entree du donjon est maintenant accessible!"
+		description: "L'entrée du donjon est maintenant accessible!"
 	},
 	[ChestKind.CDungeonKills]: {
 		name: 'Compteur de Monstres',
-		description: 'Un compteur de monstres tues apparait!'
+		description: 'Un compteur de monstres tués apparaît!'
 	},
 	[ChestKind.CPuzzle]: {
-		name: 'Enigme',
-		description: 'Les enigmes du donjon sont maintenant activees!'
+		name: 'Énigme',
+		description: 'Les énigmes du donjon sont maintenant activées!'
 	},
 	[ChestKind.CLevelUp]: {
 		name: 'Niveau',
@@ -380,7 +380,7 @@ export const CHEST_DATA: Record<ChestKind, ChestData> = {
 	},
 	[ChestKind.CPrincess]: {
 		name: 'Princesse',
-		description: 'Vous avez sauve la princesse! Felicitations!'
+		description: 'Vous avez sauvé la princesse! Félicitations!'
 	}
 } as const;
 
