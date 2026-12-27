@@ -8,7 +8,7 @@
  */
 
 import { MOCK_GUIDANCE } from '#lib/server/worksheets/__tests__/student-assignment-view-mock.ts';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import {
 	selectedColumns,
 	tableMock,
@@ -205,6 +205,11 @@ function framedExercise() {
 // ============================================================================
 // TESTS
 // ============================================================================
+
+// Charge l'API avant les tests : sinon le premier paie tout son chargement et peut dépasser 5 s en CI
+beforeAll(async () => {
+	await import('../+server');
+}, 60_000);
 
 describe('API élève : la copie suit l’affectation', () => {
 	beforeEach(() => {

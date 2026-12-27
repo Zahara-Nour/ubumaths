@@ -46,12 +46,15 @@
 		textSize?: TextSize;
 		/** Lecture facilitée enregistrée pour l'élève (PDF en Luciole) */
 		easyReading?: boolean;
+		/** Aperçu d'un modèle : retour à l'aperçu, et les réglages du PDF ne s'enregistrent pas */
+		previewBackHref?: string;
 	}
 
 	let {
 		worksheet,
 		textSize: savedTextSize = 'normal',
-		easyReading: savedEasyReading = false
+		easyReading: savedEasyReading = false,
+		previewBackHref
 	}: Props = $props();
 
 	// L'élève peut la changer (dérivé réassignable : le choix l'emporte jusqu'au
@@ -113,6 +116,7 @@
 	async function handleTextSizeChange(size: TextSize) {
 		const previous = textSize;
 		textSize = size;
+		if (previewBackHref) return;
 		isSavingTextSize = true;
 		try {
 			const response = await fetch('/api/worksheets/print-settings', {
@@ -134,6 +138,7 @@
 	async function handleEasyReadingChange(checked: boolean) {
 		const previous = easyReading;
 		easyReading = checked;
+		if (previewBackHref) return;
 		isSavingEasyReading = true;
 		try {
 			const response = await fetch('/api/worksheets/print-settings', {
@@ -244,7 +249,7 @@
 <div class="space-y-4">
 	<!-- Fiche en cours : « Quitter » ; consultation seule : simple retour -->
 	<BackLink
-		href="/dashboard/student/worksheets"
+		href={previewBackHref ?? '/dashboard/student/worksheets'}
 		label={readOnly ? 'Retour aux fiches' : 'Quitter'}
 		kind={readOnly ? 'back' : 'quit'}
 		class="mb-0"
@@ -299,7 +304,9 @@
 			</div>
 
 			<!-- Title -->
-			<Card.Title class="text-2xl leading-tight sm:text-3xl">{worksheet.title}</Card.Title>
+			<h1 data-slot="card-title" class="text-2xl leading-tight font-semibold sm:text-3xl">
+				{worksheet.title}
+			</h1>
 		</Card.Header>
 
 		<Card.Content class="space-y-4">

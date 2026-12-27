@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-27 : conception en cours, rien n'est codé._
 
-- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : trancher Q6, puis les questions restantes, puis écrire les comportements (nominal / limite / erreur) et les faire valider **avant de coder** · **En attente de David** : Q6 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
+- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : trancher Q8, puis les questions restantes, puis écrire les comportements (nominal / limite / erreur) et les faire valider **avant de coder** · **En attente de David** : Q8 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-27)
 
@@ -32,6 +32,9 @@ comptes. L'âge compte aussi, mais après cette première distinction.
 - **D8** (Q7) : dans Akadada, **aucune inscription par code** de classe (toujours fermée, code non
   affiché) ; on n'y entre que par le parent. L'invitation propose « nouvelle classe » ou une classe
   existante, pour un petit groupe (amende la décision 5 de l'invitation).
+- **D9** (Q6) : cours particulier = **la même case d'accord du parent à tout âge**, avec un texte qui
+  convient à tous (« Je suis le parent ou le responsable légal de <prénom>. J'accepte qu'il ou elle
+  utilise Chiphre pour ses cours particuliers. », à affiner). Aucune question d'âge, même en Seconde.
 
 ## Constats (code et prod lus le 2026-12-27)
 
@@ -50,8 +53,7 @@ comptes. L'âge compte aussi, mais après cette première distinction.
 
 ## Questions
 
-- **Q6 (posée)** : case d'accord du parent pour un élève de 15 ans et plus : quel texte ?
-- Q8 : rendre des comptes aux parents : carnet activé d'office ? suffit-il ?
+- **Q8 (posée)** : rendre des comptes aux parents : carnet activé d'office ? suffit-il ?
 - Q9 : élèves en classe : l'écran d'inscription doit-il mieux séparer élève et parent ?
 
 ⚠️ Question d'accès à poser avant tout SQL : qui pourra lire l'adresse personnelle de l'élève et celle

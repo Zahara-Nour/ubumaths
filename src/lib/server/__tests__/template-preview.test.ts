@@ -41,7 +41,12 @@ function entree(content: Partial<TemplatePreviewInput['content']> = {}): Templat
 	return {
 		templateId: MODELE,
 		content: { ...VIDE, ...content },
-		worksheets: new Map([[FICHE, { title: 'Fiche de calculs', status: 'published' }]]),
+		worksheets: new Map([
+			[
+				FICHE,
+				{ title: 'Fiche de calculs', status: 'published', type: 'worksheet', exerciseCount: 4 }
+			]
+		]),
 		exercises: new Map([[EXERCICE, { title: 'Limites en un point' }]]),
 		series: new Map([
 			[
@@ -119,6 +124,7 @@ describe('buildTemplatePreview', () => {
 						id: 'c1',
 						content: 'Savoir calculer',
 						description: null,
+						displayOrder: 0,
 						sectionId: null,
 						sectionOrder: 0
 					}
@@ -132,8 +138,22 @@ describe('buildTemplatePreview', () => {
 		const preview = buildTemplatePreview(
 			entree({
 				checklistItems: [
-					{ id: 'c1', content: 'A', description: null, sectionId: null, sectionOrder: 1 },
-					{ id: 'c2', content: 'B', description: 'précision', sectionId: null, sectionOrder: 2 }
+					{
+						id: 'c1',
+						content: 'A',
+						description: null,
+						displayOrder: 0,
+						sectionId: null,
+						sectionOrder: 1
+					},
+					{
+						id: 'c2',
+						content: 'B',
+						description: 'précision',
+						displayOrder: 0,
+						sectionId: null,
+						sectionOrder: 2
+					}
 				]
 			})
 		);
@@ -142,30 +162,78 @@ describe('buildTemplatePreview', () => {
 		expect(items[0]).toEqual({
 			kind: 'checklist',
 			items: [
-				{ id: 'c1', content: 'A', description: null },
-				{ id: 'c2', content: 'B', description: 'précision' }
+				{ id: 'c1', content: 'A', description: null, displayOrder: 0, isCompleted: false },
+				{ id: 'c2', content: 'B', description: 'précision', displayOrder: 0, isCompleted: false }
 			]
 		});
 	});
 
-	it('les liens de chaque ressource mènent à sa page de professeur et reviennent à l’aperçu', () => {
+	it('un exercice et une fiche mènent à leur page de l’aperçu, jamais à la page de modification', () => {
 		const preview = buildTemplatePreview(
 			entree({
 				exercises: [{ id: 'e1', exerciseId: EXERCICE, sectionId: null, sectionOrder: 0 }],
 				worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 1 }]
 			})
 		);
-		const depuis = `depuis=apercu-modele&modele=${MODELE}`;
+		const apercu = `/dashboard/teacher/contenu/templates/${MODELE}/apercu`;
 		expect(preview.plan[0].items).toEqual([
-			{
-				kind: 'exercise',
-				title: 'Limites en un point',
-				href: `/dashboard/teacher/contenu/exercices/${EXERCICE}?${depuis}`
-			},
+			{ kind: 'exercise', title: 'Limites en un point', href: `${apercu}/exercice/${EXERCICE}` },
 			{
 				kind: 'worksheet',
-				title: 'Fiche de calculs',
-				href: `/dashboard/teacher/contenu/worksheets/${FICHE}?${depuis}`
+				href: `${apercu}/fiche/${FICHE}`,
+				worksheet: {
+					assignment_id: FICHE,
+					worksheet_id: FICHE,
+					title: 'Fiche de calculs',
+					type: 'worksheet',
+					class_id: null,
+					class_name: null,
+					available_from: null,
+					closes_at: null,
+					show_corrections: false,
+					exercise_count: 4
+				}
+			}
+		]);
+	});
+
+	it('une fiche publiée sans version prête n’apparaît pas', () => {
+		const input = entree({
+			worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 0 }]
+		});
+		input.worksheets = new Map([
+			[FICHE, { title: 'Fiche', status: 'published', type: 'worksheet', exerciseCount: null }]
+		]);
+		expect(buildTemplatePreview(input).plan).toEqual([]);
+	});
+
+	it('les objectifs gardent leur ordre d’affichage et partent non cochés', () => {
+		const preview = buildTemplatePreview(
+			entree({
+				checklistItems: [
+					{
+						id: 'c1',
+						content: 'Objectif',
+						description: null,
+						displayOrder: 3,
+						sectionId: null,
+						sectionOrder: 0
+					}
+				]
+			})
+		);
+		expect(preview.plan[0].items).toEqual([
+			{
+				kind: 'checklist',
+				items: [
+					{
+						id: 'c1',
+						content: 'Objectif',
+						description: null,
+						displayOrder: 3,
+						isCompleted: false
+					}
+				]
 			}
 		]);
 	});
@@ -174,7 +242,9 @@ describe('buildTemplatePreview', () => {
 		const input = entree({
 			worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 0 }]
 		});
-		input.worksheets = new Map([[FICHE, { title: 'Brouillon', status: 'draft' }]]);
+		input.worksheets = new Map([
+			[FICHE, { title: 'Brouillon', status: 'draft', type: 'worksheet', exerciseCount: 1 }]
+		]);
 		expect(buildTemplatePreview(input).plan).toEqual([]);
 	});
 
@@ -277,7 +347,14 @@ describe('buildTemplatePreview', () => {
 			exercises: [{ id: 'e1', exerciseId: EXERCICE, sectionId: null, sectionOrder: 0 }],
 			worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 1 }],
 			checklistItems: [
-				{ id: 'c1', content: 'Objectif', description: null, sectionId: null, sectionOrder: 2 }
+				{
+					id: 'c1',
+					content: 'Objectif',
+					description: null,
+					displayOrder: 0,
+					sectionId: null,
+					sectionOrder: 2
+				}
 			]
 		});
 		input.worksheets = null;
@@ -324,19 +401,53 @@ describe('loadTemplatePreview', () => {
 	function client(enPanne: string[]) {
 		const lignes: Record<string, unknown[]> = {
 			exercises: [{ id: EXERCICE, title: 'Limites en un point' }],
-			worksheets: [{ id: FICHE, title: 'Fiche de calculs', status: 'published' }],
+			worksheets: [
+				{ id: FICHE, title: 'Fiche de calculs', status: 'published', type: 'worksheet' }
+			],
+			worksheet_versions: [{ id: 'v1' }],
+			worksheet_tracks: [{ id: 'principale' }],
+			// Trois lignes dans la version, dont une réservée à une autre déclinaison
+			worksheet_exercises: [{ id: 'l1' }, { id: 'l2' }, { id: 'l3' }],
 			series: [],
 			blockly_exercises: [{ id: BLOCS, title: 'Le carré', archived_at: null }]
 		};
-		const from = (table: string) => ({
-			select: () => ({
-				in: async () =>
-					enPanne.includes(table)
-						? { data: null, error: { message: 'panne' } }
-						: { data: lignes[table] ?? [], error: null }
-			})
-		});
-		return { from } as unknown as SupabaseClient<Database>;
+		const from = (table: string) => {
+			const reponse = () =>
+				enPanne.includes(table)
+					? { data: null, error: { message: 'panne' } }
+					: { data: lignes[table] ?? [], error: null };
+			// Chaque filtre se renvoie lui-même ; la requête se résout à l'attente
+			const requete = {
+				select: () => requete,
+				in: () => requete,
+				eq: () => requete,
+				order: () => requete,
+				limit: () => requete,
+				maybeSingle: () => {
+					const { data, error } = reponse();
+					return Promise.resolve({ data: data?.[0] ?? null, error });
+				},
+				// oxlint-disable-next-line unicorn/no-thenable
+				then: (resolve: (value: unknown) => unknown) => Promise.resolve(reponse()).then(resolve)
+			};
+			return requete;
+		};
+		const rpc = (_name: string, args: { p_version_id: string; p_track_id: string }) =>
+			Promise.resolve(
+				enPanne.includes('numéros')
+					? { data: null, error: { message: 'panne' } }
+					: {
+							data:
+								args.p_version_id === 'v1' && args.p_track_id === 'principale'
+									? [
+											{ worksheet_exercise_id: 'l1', label: '1' },
+											{ worksheet_exercise_id: 'l3', label: '2' }
+										]
+									: [],
+							error: null
+						}
+			);
+		return { from, rpc } as unknown as SupabaseClient<Database>;
 	}
 
 	const contenu = {
@@ -373,10 +484,20 @@ describe('loadTemplatePreview', () => {
 		]);
 	});
 
-	it('tout lisible : rien n’est signalé', async () => {
+	it('tout lisible : rien n’est signalé, la carte compte les exercices de la déclinaison principale', async () => {
 		const preview = await loadTemplatePreview(MODELE, contenu, client([]));
 		expect(preview.unavailable).toEqual([]);
+		const [carte] = preview.plan[0].items.flatMap((i) => (i.kind === 'worksheet' ? [i] : []));
+		expect(carte.worksheet.exercise_count).toBe(2);
 	});
+
+	it.each(['worksheet_versions', 'worksheet_tracks', 'numéros'])(
+		'comptage impossible (%s) : les fiches sont signalées',
+		async (panne) => {
+			const preview = await loadTemplatePreview(MODELE, contenu, client([panne]));
+			expect(preview.unavailable).toEqual(['fiches']);
+		}
+	);
 
 	it('exercices Blocs illisibles : idem', async () => {
 		const preview = await loadTemplatePreview(MODELE, contenu, client(['blockly_exercises']));

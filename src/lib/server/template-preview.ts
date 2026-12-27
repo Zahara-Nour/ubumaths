@@ -13,17 +13,17 @@
  * sans ressource. Un modèle n'a ni masquage ni publication : ce sont des notions
  * du chapitre (`hidden`, `publishedAt`).
  *
- * Lecture seule : aucune écriture, aucune classe, aucun élève. Une série se LANCE
- * comme chez l'élève (même lien, même forme ; décision de David du 2026-12-27, qui
- * remplace la page de modification) et sa carte montre la maîtrise d'un élève qui
- * n'a rien fait. Un exercice ou une fiche pointe vers la page que le professeur a
- * déjà. Tous ont de quoi revenir ici (`?depuis=`, `navigation/return-links`).
+ * Lecture seule : aucune écriture, aucune classe, aucun élève. Tout s'ouvre comme
+ * chez l'élève (décision de David du 2026-12-27, qui remplace les pages de
+ * modification) : une série se LANCE ; un exercice et une fiche ouvrent les pages
+ * `…/apercu/exercice/` et `…/apercu/fiche/`, qui rendent les écrans de l'élève sans
+ * rien enregistrer ; une fiche se montre par la carte de l'élève, sans date ni
+ * correction ; les objectifs ont leurs cases, non cochées.
  *
  * Écart assumé avec le lien de consultation (`buildPublicCourseView`) : celui-ci
  * range la charge utile d'une fonction SQL publique, sans exercices, et ses
  * ressources mènent aux pages publiques ; l'aperçu lit des tables aux droits du
- * professeur et lie des pages de professeur. Les composants d'affichage, eux, sont
- * partagés.
+ * professeur. Les composants d'affichage, eux, sont partagés.
  *
  * @module server/template-preview
  */
@@ -38,8 +38,16 @@ import { buildCheckBlock } from '#lib/utils/chapter-check-block.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
 import { seriesMastery, templateMastery } from '#lib/server/series-mastery.ts';
 import { readSeriesNotions, type NotionRead } from '#lib/server/chapter-series.ts';
+import { fetchTrackLabels } from '#lib/server/worksheets/track-labels.ts';
+import { mainWorksheetTrackId } from '#lib/server/worksheets/worksheet-track.ts';
+import { readLatestReadyWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import { safeExternalUrl } from '#lib/server/course-share-tokens.ts';
-import { fromTemplatePreview } from '#lib/navigation/return-links.ts';
+import {
+	fromTemplatePreview,
+	templatePreviewExerciseHref,
+	templatePreviewWorksheetHref
+} from '#lib/navigation/return-links.ts';
+import type { StudentWorksheetListItem, WorksheetType } from '#lib/types/worksheets.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('server/template-preview');
@@ -57,7 +65,10 @@ type PreviewContent = {
 			'id' | 'title' | 'description' | 'sourceType' | 'storagePath' | 'mimeType' | 'googleDriveUrl'
 		>)[];
 	checklistItems: (Placed &
-		Pick<TemplateContent['checklistItems'][number], 'id' | 'content' | 'description'>)[];
+		Pick<
+			TemplateContent['checklistItems'][number],
+			'id' | 'content' | 'description' | 'displayOrder'
+		>)[];
 	exercises: (Placed & Pick<TemplateContent['exercises'][number], 'id' | 'exerciseId'>)[];
 	worksheets: (Placed & Pick<TemplateContent['worksheets'][number], 'id' | 'worksheetId'>)[];
 	series: (Placed & Pick<TemplateContent['series'][number], 'id' | 'seriesId' | 'form'>)[];
@@ -74,11 +85,19 @@ export interface PreviewSeriesSource {
 	partName: string | null;
 }
 
+export interface PreviewWorksheetSource {
+	title: string | null;
+	status: string | null;
+	type: string;
+	/** Exercices de la dernière version prête ; `null` : aucune version prête */
+	exerciseCount: number | null;
+}
+
 export interface TemplatePreviewInput {
 	templateId: string;
 	content: PreviewContent;
-	/** Titre et statut des fiches, par `worksheet_id` ; `null` = lecture en échec. */
-	worksheets: Map<string, { title: string | null; status: string | null }> | null;
+	/** Fiches, par `worksheet_id` ; `null` = lecture en échec. */
+	worksheets: Map<string, PreviewWorksheetSource> | null;
 	/** Titre des exercices, par `exercise_id` ; `null` = lecture en échec. */
 	exercises: Map<string, { title: string | null }> | null;
 	/** Titre et archivage des exercices Blocs, par id ; `null` = lecture en échec. */
@@ -102,10 +121,19 @@ export interface PreviewDocument {
 export type PreviewItem =
 	| { kind: 'document'; document: PreviewDocument }
 	| { kind: 'exercise'; title: string; href: string }
-	| { kind: 'worksheet'; title: string; href: string }
+	| { kind: 'worksheet'; worksheet: StudentWorksheetListItem; href: string }
 	| { kind: 'blockly'; title: string; href: string }
-	| { kind: 'checklist'; items: { id: string; content: string; description: string | null }[] }
+	| { kind: 'checklist'; items: PreviewObjective[] }
 	| { kind: 'series'; series: CheckSeries };
+
+/** Un objectif tel que le lit un élève qui n'a rien coché */
+export interface PreviewObjective {
+	id: string;
+	content: string;
+	description: string | null;
+	displayOrder: number;
+	isCompleted: boolean;
+}
 
 export interface PreviewSection {
 	id: string;
@@ -129,8 +157,6 @@ export interface TemplatePreview {
 
 // Constantes
 const UNASSIGNED_SECTION_ID = 'non-classe';
-const TEACHER_EXERCISE = '/dashboard/teacher/contenu/exercices';
-const TEACHER_WORKSHEET = '/dashboard/teacher/contenu/worksheets';
 const BLOCKLY_EXERCISE = '/blocs/exercices';
 
 // Functions
@@ -241,9 +267,11 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 				order: e.sectionOrder,
 				item: {
 					kind: 'exercise',
-					// Un exercice sans titre reste ouvrable : libellé de repli.
-					title: exercises.get(e.exerciseId)?.title ?? 'Exercice',
-					href: fromTemplatePreview(`${TEACHER_EXERCISE}/${e.exerciseId}`, templateId)
+					// Un exercice sans titre reste ouvrable : les replis de la page élève.
+					title: exercises.has(e.exerciseId)
+						? (exercises.get(e.exerciseId)?.title ?? 'Exercice sans titre')
+						: 'Exercice',
+					href: templatePreviewExerciseHref(templateId, e.exerciseId)
 				}
 			});
 		}
@@ -253,15 +281,28 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 		const worksheets = input.worksheets;
 		for (const w of content.worksheets) {
 			const fiche = worksheets.get(w.worksheetId);
-			// Une fiche en brouillon (ou illisible) n'est pas distribuable.
-			if (!fiche || fiche.status !== 'published') continue;
+			// Une fiche en brouillon (ou illisible, ou sans version prête) n'est pas distribuable.
+			if (!fiche || fiche.status !== 'published' || fiche.exerciseCount === null) continue;
 			places.push({
 				sectionId: w.sectionId,
 				order: w.sectionOrder,
 				item: {
 					kind: 'worksheet',
-					title: fiche.title ?? 'Fiche',
-					href: fromTemplatePreview(`${TEACHER_WORKSHEET}/${w.worksheetId}`, templateId)
+					href: templatePreviewWorksheetHref(templateId, w.worksheetId),
+					// La carte de la liste élève, comme distribuée sans rien régler. Aucune
+					// affectation : l'identifiant de la fiche en tient lieu (`href` prime).
+					worksheet: {
+						assignment_id: w.worksheetId,
+						worksheet_id: w.worksheetId,
+						title: fiche.title ?? 'Fiche',
+						type: fiche.type as WorksheetType,
+						class_id: null,
+						class_name: null,
+						available_from: null,
+						closes_at: null,
+						show_corrections: false,
+						exercise_count: fiche.exerciseCount
+					}
 				}
 			});
 		}
@@ -281,7 +322,13 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 			order: tries[0].sectionOrder,
 			item: {
 				kind: 'checklist',
-				items: tries.map((i) => ({ id: i.id, content: i.content, description: i.description }))
+				items: tries.map((i) => ({
+					id: i.id,
+					content: i.content,
+					description: i.description,
+					displayOrder: i.displayOrder,
+					isCompleted: false
+				}))
 			}
 		});
 	}
@@ -338,6 +385,36 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 }
 
 /**
+ * Nombre d'exercices de chaque fiche telle qu'une distribution neuve la donnerait : dernière version
+ * prête, déclinaison principale (comme la page d'aperçu de la fiche, `loadPreviewWorksheet`). Fiche
+ * sans version prête : absente. `null` : lecture en échec.
+ */
+async function readDistributedLineCounts(
+	worksheetIds: readonly string[],
+	supabase: SupabaseClient<Database>
+): Promise<Map<string, number> | null> {
+	try {
+		const counts = await Promise.all(
+			worksheetIds.map(async (worksheetId): Promise<[string, number] | null> => {
+				const versionId = await readLatestReadyWorksheetVersionId(supabase, worksheetId);
+				if (!versionId) return null;
+				const trackId = await mainWorksheetTrackId(supabase, worksheetId);
+				if (!trackId) throw new Error(`Déclinaison principale illisible : ${worksheetId}`);
+				const labels = await fetchTrackLabels(supabase, {
+					worksheet_version_id: versionId,
+					worksheet_track_id: trackId
+				});
+				return [worksheetId, labels.size];
+			})
+		);
+		return new Map(counts.filter((entry) => entry !== null));
+	} catch (e) {
+		logger.error('[loadTemplatePreview] Exercices des fiches illisibles :', e);
+		return null;
+	}
+}
+
+/**
  * Lit ce que la construction attend (titres des fiches et exercices, séries,
  * notions) aux droits du professeur, puis construit. Une lecture en échec ne
  * fait pas tomber l'aperçu : la partie est nommée dans `unavailable`.
@@ -357,7 +434,7 @@ export async function loadTemplatePreview(
 			? supabase.from('exercises').select('id, title').in('id', exerciseIds)
 			: Promise.resolve({ data: [], error: null }),
 		worksheetIds.length > 0
-			? supabase.from('worksheets').select('id, title, status').in('id', worksheetIds)
+			? supabase.from('worksheets').select('id, title, status, type').in('id', worksheetIds)
 			: Promise.resolve({ data: [], error: null }),
 		seriesIds.length > 0
 			? supabase
@@ -375,6 +452,9 @@ export async function loadTemplatePreview(
 	if (fiches.error) logger.error('[loadTemplatePreview] Fiches illisibles :', fiches.error);
 	if (series.error) logger.error('[loadTemplatePreview] Séries illisibles :', series.error);
 	if (blocs.error) logger.error('[loadTemplatePreview] Exercices Blocs illisibles :', blocs.error);
+
+	// La carte d'une fiche compte les exercices de la version qu'on distribuerait
+	const counts = fiches.error ? null : await readDistributedLineCounts(worksheetIds, supabase);
 
 	const seriesRows = series.error ? [] : (series.data ?? []);
 	const compositions = readStoredSeriesMany(seriesRows);
@@ -397,9 +477,20 @@ export async function loadTemplatePreview(
 						{ title: b.title, archived: b.archived_at !== null }
 					])
 				),
-		worksheets: fiches.error
-			? null
-			: new Map((fiches.data ?? []).map((w) => [w.id, { title: w.title, status: w.status }])),
+		worksheets:
+			fiches.error || counts === null
+				? null
+				: new Map(
+						(fiches.data ?? []).map((w) => [
+							w.id,
+							{
+								title: w.title,
+								status: w.status,
+								type: w.type,
+								exerciseCount: counts.get(w.id) ?? null
+							}
+						])
+					),
 		series: series.error
 			? null
 			: new Map(

@@ -18,10 +18,18 @@
 		exercisePosition: number;
 		existingReports: StudentErrorReportView[];
 		onReportCreated: (report: StudentErrorReportView) => void;
+		/** Aperçu : la fenêtre s'ouvre, rien n'est envoyé */
+		preview?: boolean;
 	}
 
-	let { assignmentId, exerciseId, exercisePosition, existingReports, onReportCreated }: Props =
-		$props();
+	let {
+		assignmentId,
+		exerciseId,
+		exercisePosition,
+		existingReports,
+		onReportCreated,
+		preview = false
+	}: Props = $props();
 
 	let dialogOpen = $state(false);
 	let popoverOpen = $state(false);
@@ -172,4 +180,5 @@
 	{exercisePosition}
 	onOpenChange={handleOpenChange}
 	{onReportCreated}
+	{preview}
 />

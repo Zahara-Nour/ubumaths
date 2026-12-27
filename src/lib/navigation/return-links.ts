@@ -348,9 +348,9 @@ export function evaluationResultsReturn(searchParams: ReadonlyURLSearchParams): 
 }
 
 // ============================================================================
-// APERÇU D'UN MODÈLE DE CHAPITRE (prof) — « Voir comme un élève ». Chaque
-// ressource ouvre la page que le professeur a déjà pour elle (exercice, fiche,
-// série) ; cette page revient à l'aperçu par `?depuis=apercu-modele&modele=<uuid>`.
+// APERÇU D'UN MODÈLE DE CHAPITRE (prof) — « Voir comme un élève ». Exercices et
+// fiches s'ouvrent dans des pages de l'aperçu ; une série et un exercice Blocs
+// ouvrent la page commune, qui revient par `?depuis=apercu-modele&modele=<uuid>`.
 // ============================================================================
 
 const TEMPLATE_PREVIEW_FROM = 'apercu-modele';
@@ -358,6 +358,16 @@ const TEMPLATE_PARAM = 'modele';
 
 export function templatePreviewHref(templateId: string): string {
 	return `/dashboard/teacher/contenu/templates/${templateId}/apercu`;
+}
+
+/** Un exercice de l'aperçu : le même écran que la page élève */
+export function templatePreviewExerciseHref(templateId: string, exerciseId: string): string {
+	return `${templatePreviewHref(templateId)}/exercice/${exerciseId}`;
+}
+
+/** Une fiche de l'aperçu : la même page que chez l'élève */
+export function templatePreviewWorksheetHref(templateId: string, worksheetId: string): string {
+	return `${templatePreviewHref(templateId)}/fiche/${worksheetId}`;
 }
 
 /** Ajoute à la page d'une ressource de quoi revenir à l'aperçu du modèle. */
