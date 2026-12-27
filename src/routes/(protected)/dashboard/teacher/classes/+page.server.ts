@@ -252,16 +252,17 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// Single-teacher (Option B): students not enrolled in any active class.
 	const unassignedStudents = await getUnassignedStudents(user.id, supabase);
 
-	// registration_open flag per class (not returned by the classes RPC).
+	// registration_open flag per class (not returned by the classes RPC), and whether its
+	// school is the private-lessons one: no sign-up by code there (D8, parcours-inscription).
 	const { data: regRows, error: regRowsError } = await supabase
 		.from('classes')
-		.select('id, registration_open');
+		.select('id, registration_open, school:schools(is_private_lessons)');
 
 	if (regRowsError) {
 		logger.error('Lecture impossible :', regRowsError);
 		throw error(500, 'Impossible de charger les données');
 	}
-	const registrationOpenById = new Map((regRows ?? []).map((r) => [r.id, r.registration_open]));
+	const registrationById = new Map((regRows ?? []).map((r) => [r.id, r]));
 
 	// Groupes de chaque classe (ADR 0054). Enrichissement : illisibles, la carte « Groupes » est
 	// masquée (null) plutôt que montrée vide, et le reste de la page s'affiche.
@@ -275,7 +276,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 	return {
 		classes: classesWithData.map((c) => ({
 			...c,
-			registration_open: registrationOpenById.get(c.id) ?? false
+			registration_open: registrationById.get(c.id)?.registration_open ?? false,
+			is_private_lessons: registrationById.get(c.id)?.school?.is_private_lessons ?? false
 		})),
 		unassignedStudents,
 		school,
@@ -639,6 +641,25 @@ export const actions: Actions = {
 			return fail(400, { errors: validation.errors });
 		}
 		const { classId, open } = validation.data;
+
+		// Cours particuliers : on n'entre que par l'invitation au parent (D8). La base refuse
+		// déjà le code (`resolve_open_class_by_code`) ; ici, on ne dit pas « ouvertes » à tort.
+		if (open) {
+			const { data: target, error: targetError } = await locals.supabase
+				.from('classes')
+				.select('school:schools(is_private_lessons)')
+				.eq('id', classId)
+				.maybeSingle();
+			if (targetError) {
+				logger.error('[toggleRegistration] École illisible :', targetError);
+				return fail(500, { message: "Erreur lors du changement d'état de l'inscription" });
+			}
+			if (target?.school?.is_private_lessons) {
+				return fail(409, {
+					message: 'Cours particuliers : l’inscription passe par l’invitation au parent'
+				});
+			}
+		}
 
 		// Même piège : zéro ligne touchée n'est pas un succès.
 		const { data: updatedClasses, error: updateError } = await locals.supabase

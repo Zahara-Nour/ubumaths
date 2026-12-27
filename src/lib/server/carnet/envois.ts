@@ -53,6 +53,15 @@ export type ConfirmationOutcome = 'sent' | 'not_pending' | 'quota' | 'send_faile
 /** Issue d'un lien envoyé (A1, A6, D2, Q26). */
 export type LinkOutcome = 'sent' | 'not_confirmed' | 'not_issued' | 'send_failed';
 
+/** Un lien émis, pas encore remis : à porter par un courriel, puis `recordLinkDelivery`. */
+export interface IssuedCarnetLink {
+	contactId: string;
+	studentId: string;
+	/** En clair : la base n'a que son empreinte. */
+	token: string;
+	expiresAt: Date;
+}
+
 export interface GrantedConsent {
 	id: string;
 	student_id: string;
@@ -233,24 +242,44 @@ export async function sendCarnetLink(
 	}
 	if (!contact || contact.status !== 'confirmed' || !contact.email) return 'not_confirmed';
 
+	const link = await issueLink(contactId, contact.student_id, service);
+	if (!link) return 'not_issued';
+
+	const sent = await sendCarnetLinkEmail(contact.email, {
+		studentFirstname: await studentFirstname(service, contact.student_id),
+		token: link.token,
+		expiresAt: link.expiresAt
+	});
+	await recordLinkDelivery(link, sent.success, service);
+	return sent.success ? 'sent' : 'send_failed';
+}
+
+/**
+ * Émettre un lien neuf pour une adresse confirmée, SANS courriel. `null` = carnet fermé ou
+ * partage coupé. L'appelant remet le lien, puis appelle `recordLinkDelivery`.
+ */
+async function issueLink(
+	contactId: string,
+	studentId: string,
+	service: SB
+): Promise<IssuedCarnetLink | null> {
 	// Carnet fermé (classe désactivée ou archivée, élève sorti) : un lien
 	// n'ouvrirait que « lien plus valide ». La fonction SQL ne regarde que la
 	// coupure du partage ; cette porte-ci regarde tout (B4).
 	const { data: shared, error: sharedError } = await service.rpc('carnet_student_is_shared', {
-		p_student_id: contact.student_id
+		p_student_id: studentId
 	});
 	if (sharedError) {
 		logger.error('[carnet_student_is_shared]', sharedError);
 		throw new Error('Carnet illisible');
 	}
-	if (shared !== true) return 'not_issued';
+	if (shared !== true) return null;
 
-	const expiresAt = await studentLinkExpiry(service, contact.student_id);
+	const expiresAt = await studentLinkExpiry(service, studentId);
 	const token = generateCarnetToken();
-	const tokenHash = hashCarnetToken(token);
 	const { data: issued, error: issueError } = await service.rpc('issue_parent_carnet_link', {
 		p_contact_id: contactId,
-		p_token_hash: tokenHash,
+		p_token_hash: hashCarnetToken(token),
 		p_expires_at: expiresAt.toISOString()
 	});
 	if (issueError) {
@@ -258,33 +287,81 @@ export async function sendCarnetLink(
 		throw new Error('Lien du carnet impossible');
 	}
 	// Partage coupé entre-temps (opt-out, revérifié sous verrou) : aucun lien.
-	if (issued !== true) return 'not_issued';
+	if (issued !== true) return null;
+	return { contactId, studentId, token, expiresAt };
+}
 
-	const sent = await sendCarnetLinkEmail(contact.email, {
-		studentFirstname: await studentFirstname(service, contact.student_id),
-		token,
-		expiresAt
-	});
+/** Note le courriel qui portait le lien ; s'il n'est pas parti, révoque le lien. */
+export async function recordLinkDelivery(
+	link: IssuedCarnetLink,
+	delivered: boolean,
+	service: SB = createServiceRoleClient()
+): Promise<void> {
 	await logNotification(service, {
-		student_id: contact.student_id,
-		contact_id: contactId,
+		student_id: link.studentId,
+		contact_id: link.contactId,
 		kind: 'link',
-		status: sent.success ? 'sent' : 'failed'
+		status: delivered ? 'sent' : 'failed'
 	});
-	if (sent.success) return 'sent';
+	if (delivered) return;
 
 	// Sans cette révocation, un lien que personne ne connaît masquerait
 	// l'adresse dans le plan des liens manquants.
 	const { data: revoked, error: revokeError } = await service
 		.from('parent_carnet_links')
 		.update({ revoked_at: new Date().toISOString() })
-		.eq('token_hash', tokenHash)
+		.eq('token_hash', hashCarnetToken(link.token))
 		.is('revoked_at', null)
 		.select('id');
 	if (revokeError || !revoked?.length) {
 		logger.error('[parent_carnet_links] lien non remis non révoqué', revokeError ?? 'aucune ligne');
 	}
-	return 'send_failed';
+}
+
+/** Activer le carnet d'une classe ; ses seuils, s'ils existent, sont gardés. */
+export async function enableClassCarnet(classId: string, service: SB): Promise<boolean> {
+	const { data, error } = await service
+		.from('class_carnet_settings')
+		.upsert(
+			{ class_id: classId, enabled: true, updated_at: new Date().toISOString() },
+			{ onConflict: 'class_id' }
+		)
+		.select('class_id');
+	if (!error && data?.length === 1) return true;
+	logger.error('[class_carnet_settings] activation', error?.code ?? 'aucune ligne');
+	return false;
+}
+
+/**
+ * Cours particulier (chantier `parcours-inscription`, D10) : l'accord que le parent vient de
+ * donner confirme son adresse (A1) ; son lien est émis pour voyager dans le courriel final,
+ * le seul qu'il reçoive. Compte tout neuf : aucune adresse n'existe encore. `null` = pas de
+ * lien (journalisé) ; le passage de nuit enverra le lien manquant.
+ */
+export async function issueLinkForNewConsent(
+	consent: GrantedConsent,
+	service: SB
+): Promise<IssuedCarnetLink | null> {
+	const email = parentEmailSchema.parse(consent.parent_email);
+	const { data, error } = await service
+		.from('parent_contacts')
+		.insert({
+			student_id: consent.student_id,
+			email,
+			email_hash: hashParentEmail(email),
+			status: 'confirmed',
+			source: 'consent',
+			consent_id: consent.id,
+			confirmed_at: new Date().toISOString()
+		})
+		.select('id')
+		.single();
+	if (error || !data) {
+		// Le code seul : le détail d'une erreur de contrainte cite la ligne (adresse).
+		logger.error('[parent_contacts] adresse du consentement', error?.code ?? 'aucune ligne');
+		return null;
+	}
+	return issueLink(data.id, consent.student_id, service);
 }
 
 /**

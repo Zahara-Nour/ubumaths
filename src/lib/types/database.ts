@@ -10290,6 +10290,7 @@ export type Database = {
 					school_id: string;
 					sent_count: number;
 					student_id: string | null;
+					target_class_id: string | null;
 					token_hash: string;
 					used_at: string | null;
 				};
@@ -10309,6 +10310,7 @@ export type Database = {
 					school_id: string;
 					sent_count?: number;
 					student_id?: string | null;
+					target_class_id?: string | null;
 					token_hash: string;
 					used_at?: string | null;
 				};
@@ -10327,6 +10329,7 @@ export type Database = {
 					school_id?: string;
 					sent_count?: number;
 					student_id?: string | null;
+					target_class_id?: string | null;
 					token_hash?: string;
 					used_at?: string | null;
 				};
@@ -10386,6 +10389,13 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'private_lesson_invitations_target_class_id_fkey';
+						columns: ['target_class_id'];
+						isOneToOne: false;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
 					}
 				];
 			};

@@ -132,7 +132,7 @@ export function getCarnetConfirmationEmailHtml(data: CarnetConfirmationEmailData
 // --- Lien du carnet (A1, Q26, A6, D2) ---------------------------------------
 
 /** « 15 juillet 2027 » : le jour d'expiration, tel que la base le compte (UTC) */
-function formatExpiry(date: Date): string {
+export function formatExpiry(date: Date): string {
 	return date.toLocaleDateString('fr-FR', {
 		day: 'numeric',
 		month: 'long',

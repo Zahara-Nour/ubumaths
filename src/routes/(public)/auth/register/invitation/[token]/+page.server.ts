@@ -126,7 +126,8 @@ export const actions = {
 				success: true as const,
 				loginId: outcome.loginId,
 				childFirstname: outcome.childFirstname,
-				emailSent: outcome.emailSent
+				emailSent: outcome.emailSent,
+				carnetSent: outcome.carnetSent
 			};
 		}
 

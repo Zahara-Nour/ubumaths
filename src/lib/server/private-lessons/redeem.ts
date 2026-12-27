@@ -14,16 +14,23 @@
  *    classe, le trigger `handle_new_user` le crée EN ATTENTE ; le serveur le complète
  *    (approuvé, école, niveau). Pourquoi pas un code de classe : la classe naît inscriptions
  *    fermées (phase 0), et le trigger n'inscrit que dans une classe ouverte.
- * 3. Classe nommée d'après l'identifiant (`JADE123`), de l'école de cours particuliers, du
- *    niveau de l'invitation, année en cours, inscriptions fermées ; l'enfant y est inscrit.
+ * 3. Classe choisie par l'admin (`target_class_id`, chantier `parcours-inscription`, D8), si
+ *    elle est encore active ; sinon une classe nommée d'après l'identifiant (`JADE123`), de
+ *    l'école de cours particuliers, du niveau de l'invitation, année en cours, inscriptions
+ *    fermées. L'enfant y est inscrit.
  * 4. CGU notées ; demande au parent créée puis accordée par `grant_parental_consent`, avec
  *    l'IP et le navigateur de la requête (même preuve que le lien de consentement).
  * 5. Invitation « utilisée » (`used_at` + `student_id` + `class_id` ensemble), gardée sur
  *    NOTRE réservation et sur `cancelled_at is null` : une annulation passée entre-temps
  *    fait échouer la création.
- * 6. Courriel final au parent : identifiant + adresse de connexion. Son échec n'annule rien.
+ * 6. Carnet de liaison (D10) : activé dans la classe une fois l'invitation utilisée, jamais
+ *    avant : un échec n'a rien changé pour les autres élèves d'un groupe, et le passage de nuit
+ *    du carnet n'écrit pas au parent pour un compte orphelin. L'accord confirme l'adresse du
+ *    parent, son lien est émis. Activation en échec : journalisée, le prof l'active à la main.
+ * 7. UN courriel final au parent : identifiant, adresse de connexion, lien du carnet. Son échec
+ *    n'annule rien ; le lien du carnet est alors révoqué et le passage de nuit en envoie un.
  *
- * ÉCHEC au milieu (phase 0, « Erreurs ») : tout est défait (classe, compte — le profil, la
+ * ÉCHEC au milieu (phase 0, « Erreurs ») : tout est défait (classe neuve, compte — le profil, la
  * classe, les CGU et le consentement partent avec lui), la réservation est retirée, le lien
  * reste valable.
  *
@@ -40,7 +47,15 @@ import {
 	createParentRequest,
 	deleteChildAccount
 } from '#lib/server/child-registration.ts';
+import {
+	enableClassCarnet,
+	issueLinkForNewConsent,
+	recordLinkDelivery,
+	type GrantedConsent,
+	type IssuedCarnetLink
+} from '#lib/server/carnet/envois.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { listPrivateLessonClasses } from '#lib/server/private-lessons/invitations.ts';
 import { clearInvitationMark, INVITATION_MARK } from '#lib/server/private-lessons/orphans.ts';
 
 // Types
@@ -78,6 +93,8 @@ export type RedeemOutcome =
 			studentId: string;
 			classId: string;
 			emailSent: boolean;
+			/** Le courriel final portait le lien du carnet de liaison. */
+			carnetSent: boolean;
 	  }
 	| { ok: false; reason: RedeemRefusal };
 
@@ -96,12 +113,20 @@ interface ClaimedInvitation {
 	firstname: string;
 	parent_email: string;
 	grade: string;
+	target_class_id: string | null;
 }
 
 /** Ce qui a été créé, pour le défaire en cas d'échec. */
 interface Created {
 	userId?: string;
+	/** Classe NEUVE seulement : une classe existante n'est jamais supprimée. */
 	classId?: string;
+}
+
+interface CreatedSpace {
+	loginId: string;
+	studentId: string;
+	classId: string;
 }
 
 // Constantes
@@ -147,7 +172,7 @@ async function claim(
 		.is('cancelled_at', null)
 		.gt('expires_at', now.toISOString())
 		.or(`claimed_at.is.null,claimed_at.lt.${staleBefore}`)
-		.select('id, school_id, firstname, parent_email, grade');
+		.select('id, school_id, firstname, parent_email, grade, target_class_id');
 	if (error) throw new RedeemStepError('Réservation', 'server_error', error.code);
 	if (data && data.length === 1) return data[0];
 
@@ -219,6 +244,48 @@ async function usedBy(service: Client, invitationId: string, userId: string): Pr
 	}
 }
 
+/**
+ * La classe choisie par l'admin, si elle est encore proposable (`listPrivateLessonClasses`).
+ * Archivée depuis l'envoi : `null`, le parent n'est pas bloqué, l'enfant a une classe neuve.
+ */
+async function targetClass(service: Client, invitation: ClaimedInvitation): Promise<string | null> {
+	if (!invitation.target_class_id) return null;
+	const classes = await listPrivateLessonClasses(service, invitation.school_id);
+	if (classes.some((c) => c.id === invitation.target_class_id)) return invitation.target_class_id;
+	logger.warn(`[Invitation ${invitation.id}] Classe choisie indisponible : classe neuve`);
+	return null;
+}
+
+/** Classe neuve au nom de l'enfant, inscriptions fermées. */
+async function createOwnClass(
+	service: Client,
+	invitation: ClaimedInvitation,
+	loginId: string,
+	schoolYearId: string,
+	created: Created
+): Promise<string> {
+	const { data: joinCode, error: codeError } = await service.rpc('generate_join_code');
+	if (codeError || !joinCode)
+		throw new RedeemStepError('Code de classe', 'server_error', codeError?.code);
+
+	const { data: cls, error: classError } = await service
+		.from('classes')
+		.insert({
+			name: loginId.toUpperCase(),
+			school_id: invitation.school_id,
+			grade: invitation.grade,
+			join_code: joinCode,
+			school_year_id: schoolYearId,
+			is_active: true,
+			registration_open: false
+		})
+		.select('id')
+		.single();
+	if (classError || !cls) throw new RedeemStepError('Classe', 'server_error', classError?.code);
+	created.classId = cls.id;
+	return cls.id;
+}
+
 /** Étapes 2 à 5, sur une invitation réservée. Toute erreur lève : l'appelant défait. */
 async function createEverything(
 	service: Client,
@@ -227,7 +294,7 @@ async function createEverything(
 	claimedAt: string,
 	created: Created,
 	options: RedeemOptions
-): Promise<{ loginId: string; studentId: string; classId: string }> {
+): Promise<{ space: CreatedSpace; consent: GrantedConsent }> {
 	// Année en cours de l'école : la classe y est rattachée (phase 0).
 	const { data: year, error: yearError } = await service
 		.rpc('current_school_year', { p_school_id: invitation.school_id })
@@ -268,30 +335,14 @@ async function createEverything(
 		throw new RedeemStepError('Profil', 'server_error', profileError?.code ?? 'aucune ligne');
 	}
 
-	// 3. Classe, inscriptions fermées : son code ne sert jamais.
-	const { data: joinCode, error: codeError } = await service.rpc('generate_join_code');
-	if (codeError || !joinCode)
-		throw new RedeemStepError('Code de classe', 'server_error', codeError?.code);
-
-	const { data: cls, error: classError } = await service
-		.from('classes')
-		.insert({
-			name: loginId.toUpperCase(),
-			school_id: invitation.school_id,
-			grade: invitation.grade,
-			join_code: joinCode,
-			school_year_id: year.id,
-			is_active: true,
-			registration_open: false
-		})
-		.select('id')
-		.single();
-	if (classError || !cls) throw new RedeemStepError('Classe', 'server_error', classError?.code);
-	created.classId = cls.id;
+	// 3. Classe choisie par l'admin, ou classe neuve.
+	const classId =
+		(await targetClass(service, invitation)) ??
+		(await createOwnClass(service, invitation, loginId, year.id, created));
 
 	const { error: memberError } = await service
 		.from('class_members')
-		.insert({ class_id: cls.id, student_id: userId });
+		.insert({ class_id: classId, student_id: userId });
 	if (memberError) throw new RedeemStepError('Adhésion', 'server_error', memberError.code);
 
 	// 4. CGU, puis consentement (dernier : il retire le délai de grâce que les règles de
@@ -314,6 +365,15 @@ async function createEverything(
 	if (grantError || !granted) {
 		throw new RedeemStepError('Consentement', 'server_error', grantError?.code ?? 'refusé');
 	}
+	const { data: consent, error: consentError } = await service
+		.from('parental_consents')
+		.select('id, student_id, parent_email')
+		.eq('student_id', userId)
+		.eq('status', 'granted')
+		.single();
+	if (consentError)
+		throw new RedeemStepError('Consentement relu', 'server_error', consentError.code);
+	const result = { space: { loginId, studentId: userId, classId }, consent };
 
 	// 5. Invitation utilisée, sur NOTRE réservation, si personne ne l'a annulée entre-temps.
 	await options.beforeFinalize?.();
@@ -325,7 +385,7 @@ async function createEverything(
 			.update({
 				used_at: (options.now ?? new Date()).toISOString(),
 				student_id: userId,
-				class_id: cls.id
+				class_id: classId
 			})
 			.eq('id', invitation.id)
 			.eq('claimed_at', claimedAt)
@@ -341,13 +401,28 @@ async function createEverything(
 		// Réponse perdue : l'écriture a peut-être eu lieu. Défaire un compte que l'invitation
 		// désigne déjà effacerait l'invitation avec lui (cascade) : on relit d'abord.
 		if (await usedBy(service, invitation.id, userId)) {
-			return { loginId, studentId: userId, classId: cls.id };
+			return result;
 		}
 		throw new RedeemStepError('Utilisation', 'server_error', usedError);
 	}
 	if (usedRows !== 1) throw new RedeemStepError('Utilisation', 'invalid', 'annulée');
 
-	return { loginId, studentId: userId, classId: cls.id };
+	return result;
+}
+
+/** Étape 6 : le carnet. Son échec n'annule rien (journalisé) : le courriel part sans le lien. */
+async function openCarnet(
+	service: Client,
+	classId: string,
+	consent: GrantedConsent
+): Promise<IssuedCarnetLink | null> {
+	try {
+		if (!(await enableClassCarnet(classId, service))) return null;
+		return await issueLinkForNewConsent(consent, service);
+	} catch (err) {
+		logger.error(`Carnet non ouvert : ${err instanceof Error ? err.message : 'exception'}`);
+		return null;
+	}
 }
 
 /** Crée l'espace de l'enfant à partir du lien. Voir l'en-tête du fichier. */
@@ -364,7 +439,7 @@ export async function redeemInvitation(
 	if (typeof claimed === 'string') return { ok: false, reason: claimed };
 
 	const created: Created = {};
-	let result: { loginId: string; studentId: string; classId: string };
+	let result: { space: CreatedSpace; consent: GrantedConsent };
 	try {
 		result = await createEverything(service, claimed, input, claimedAt, created, options);
 	} catch (err) {
@@ -385,22 +460,39 @@ export async function redeemInvitation(
 		return { ok: false, reason };
 	}
 
-	// 6. Courriel final : son échec n'annule rien (l'écran a déjà l'identifiant).
+	const { space, consent } = result;
+	const carnet = await openCarnet(service, space.classId, consent);
+
+	// 7. Courriel final : son échec n'annule rien (l'écran a déjà l'identifiant).
 	let emailSent = false;
 	try {
 		const sent = await send(claimed.parent_email, {
 			childFirstname: claimed.firstname,
-			loginId: result.loginId
+			loginId: space.loginId,
+			carnet: carnet && { token: carnet.token, expiresAt: carnet.expiresAt }
 		});
 		emailSent = sent.success;
 		if (!sent.success) logger.warn(`[Invitation ${claimed.id}] Courriel final refusé`);
 	} catch {
 		logger.error(`[Invitation ${claimed.id}] Courriel final : exception`);
 	}
+	if (carnet) {
+		try {
+			await recordLinkDelivery(carnet, emailSent, service);
+		} catch {
+			logger.error(`[Invitation ${claimed.id}] Lien du carnet : suite non notée`);
+		}
+	}
 
 	// Succès : la marque tombe. Un échec ici ne gêne pas : la tâche de nuit la retirera en
 	// voyant l'invitation utilisée par ce compte.
-	await clearInvitationMark(service, result.studentId);
+	await clearInvitationMark(service, space.studentId);
 
-	return { ok: true, childFirstname: claimed.firstname, emailSent, ...result };
+	return {
+		ok: true,
+		childFirstname: claimed.firstname,
+		emailSent,
+		carnetSent: emailSent && carnet !== null,
+		...space
+	};
 }

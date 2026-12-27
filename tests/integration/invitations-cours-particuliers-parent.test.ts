@@ -17,7 +17,13 @@
  *  - lien réservé depuis moins de 5 min : « en cours » ;
  *  - annulation pendant la création : tout est défait, rien ne reste ;
  *  - école sans année en cours : tout est défait, le lien reste valable ;
- *  - courriel final refusé : l'espace est créé quand même.
+ *  - courriel final refusé : l'espace est créé quand même ; le lien du carnet qu'il portait est
+ *    révoqué, donc « manquant » pour le passage de nuit ;
+ *  - carnet de liaison (chantier `parcours-inscription`, D10) : activé d'office, adresse du
+ *    parent confirmée, lien dans le courriel final, qui ouvre le carnet ;
+ *  - classe existante (D8) : l'enfant la rejoint, aucune classe créée ; un échec ne la touche
+ *    pas ; archivée entre-temps → une classe neuve ;
+ *  - élève de Terminale (D9) : même parcours, même accord.
  *
  * ⚠️ Aucune assertion ne se contente d'un `error === null`.
  *
@@ -33,12 +39,15 @@ import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import {
 	createInvitation,
+	listPrivateLessonClasses,
 	type InvitationEmailSender
 } from '#lib/server/private-lessons/invitations.ts';
 import { redeemInvitation, type WelcomeEmailSender } from '#lib/server/private-lessons/redeem.ts';
 import type { PrivateLessonWelcomeEmailData } from '#lib/email-templates/private-lesson-welcome.ts';
 import { CHILD_ACCOUNT_DOMAIN, normalizeLoginIdentifier } from '#lib/utils/child-account.ts';
+import type { GradeCode } from '#lib/types/grades.ts';
 import { hasValidConsent } from '#lib/utils/consent.ts';
+import { planClassMissingLinks } from '#lib/server/carnet/envois.ts';
 
 // Constantes
 
@@ -86,13 +95,15 @@ function prenomNeuf(): string {
 
 async function inviter(
 	firstname = prenomNeuf(),
-	school = ecole
+	school = ecole,
+	options: { targetClassId?: string; grade?: GradeCode } = {}
 ): Promise<{ id: string; token: string; firstname: string }> {
 	const outcome = await createInvitation(service, expediteurInvitation, {
 		school,
 		firstname,
 		parentEmail: PARENT_EMAIL,
-		grade: '5',
+		grade: options.grade ?? '5',
+		targetClassId: options.targetClassId ?? null,
 		createdBy: adminId
 	});
 	if (!outcome.ok) throw new Error(`invitation refusée : ${outcome.reason}`);
@@ -115,6 +126,44 @@ function valider(
 		if (outcome.ok) comptes.push(outcome.studentId);
 		return outcome;
 	});
+}
+
+/** Une classe d'un petit groupe, déjà là, inscriptions fermées. */
+async function classeExistante(name: string): Promise<string> {
+	const { data: code } = await service.rpc('generate_join_code');
+	const { data, error } = await service
+		.from('classes')
+		.insert({
+			name,
+			school_id: ecole.id,
+			grade: '5',
+			join_code: code!,
+			school_year_id: anneeId,
+			is_active: true
+		})
+		.select('id')
+		.single();
+	if (error || !data) throw new Error(`classes : ${error?.message}`);
+	return data.id;
+}
+
+async function carnetActif(classId: string): Promise<boolean | null> {
+	const { data, error } = await service
+		.from('class_carnet_settings')
+		.select('enabled')
+		.eq('class_id', classId)
+		.maybeSingle();
+	if (error) throw new Error(error.message);
+	return data?.enabled ?? null;
+}
+
+async function membresDe(classId: string): Promise<string[]> {
+	const { data, error } = await service
+		.from('class_members')
+		.select('student_id')
+		.eq('class_id', classId);
+	if (error) throw new Error(error.message);
+	return (data ?? []).map((m) => m.student_id);
 }
 
 async function invitation(id: string) {
@@ -277,9 +326,35 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 		expect(await lireParLien(inv.token)).toBeNull();
 
 		// Courriel final au parent
-		expect(finaux).toEqual([
-			{ to: PARENT_EMAIL, data: { childFirstname: 'Zélie', loginId: outcome.loginId } }
-		]);
+		expect(finaux).toHaveLength(1);
+		expect(finaux[0]).toMatchObject({
+			to: PARENT_EMAIL,
+			data: { childFirstname: 'Zélie', loginId: outcome.loginId }
+		});
+
+		// Carnet de liaison : activé, adresse confirmée par l'accord, lien qui s'ouvre
+		expect(await carnetActif(outcome.classId)).toBe(true);
+		const { data: contacts } = await service
+			.from('parent_contacts')
+			.select('email, status, source, consent_id')
+			.eq('student_id', outcome.studentId);
+		expect(contacts).toHaveLength(1);
+		expect(contacts![0]).toMatchObject({
+			email: PARENT_EMAIL,
+			status: 'confirmed',
+			source: 'consent'
+		});
+		expect(contacts![0].consent_id).not.toBeNull();
+		const jetonCarnet = finaux[0].data.carnet?.token;
+		expect(jetonCarnet).toMatch(/^[A-Za-z0-9_-]{43}$/);
+		const { data: carnet } = await service.rpc('get_carnet_by_token', { p_token: jetonCarnet! });
+		expect(carnet).toMatchObject({ firstname: 'Zélie' });
+		// Rien à renvoyer cette nuit : un seul courriel
+		expect(await planClassMissingLinks(outcome.classId)).toEqual({
+			create: [],
+			promote: [],
+			link: []
+		});
 
 		// L'enfant se connecte avec son identifiant
 		const { data: session, error } = await createTestSupabaseClient().auth.signInWithPassword({
@@ -424,5 +499,110 @@ describe('invitation de cours particulier : la page du parent (base locale)', ()
 		expect(outcome).toMatchObject({ ok: true, emailSent: false });
 		expect(await traces(inv.firstname)).toEqual({ users: 1, classes: 1 });
 		expect((await invitation(inv.id)).used_at).not.toBeNull();
+
+		// Personne ne connaît le lien du carnet : révoqué, le passage de nuit en enverra un autre.
+		if (!outcome.ok) return;
+		const plan = await planClassMissingLinks(outcome.classId);
+		expect(plan.link).toHaveLength(1);
+	});
+
+	it('Terminale : même parcours, accord du parent noté', async () => {
+		const inv = await inviter(prenomNeuf(), ecole, { grade: 'T_SPE' });
+		const outcome = await valider(inv.token);
+		expect(outcome.ok).toBe(true);
+		if (!outcome.ok) return;
+		const { data } = await service
+			.from('parental_consents')
+			.select('status, parent_email')
+			.eq('student_id', outcome.studentId);
+		expect(data).toEqual([{ status: 'granted', parent_email: PARENT_EMAIL }]);
+		expect(finaux[0].data.carnet).not.toBeNull();
+	});
+
+	it('classe existante : l’enfant la rejoint, aucune classe créée, carnet activé', async () => {
+		const groupe = await classeExistante('zz-INV Groupe A');
+		expect(await carnetActif(groupe)).toBeNull();
+		const inv = await inviter(prenomNeuf(), ecole, { targetClassId: groupe });
+		const outcome = await valider(inv.token);
+		expect(outcome).toMatchObject({ ok: true, classId: groupe });
+		if (!outcome.ok) return;
+		expect(await membresDe(groupe)).toEqual([outcome.studentId]);
+		expect(await traces(inv.firstname)).toEqual({ users: 1, classes: 0 });
+		expect((await invitation(inv.id)).class_id).toBe(groupe);
+		expect(await carnetActif(groupe)).toBe(true);
+		expect(finaux[0].data.carnet).not.toBeNull();
+	});
+
+	it('classe existante, création défaite : la classe, ses élèves et son carnet restent', async () => {
+		const groupe = await classeExistante('zz-INV Groupe B');
+		const premier = await valider(
+			(await inviter(prenomNeuf(), ecole, { targetClassId: groupe })).token
+		);
+		expect(premier.ok).toBe(true);
+		if (!premier.ok) return;
+		await service
+			.from('class_carnet_settings')
+			.update({ enabled: false })
+			.eq('class_id', groupe)
+			.select('class_id');
+
+		const inv = await inviter(prenomNeuf(), ecole, { targetClassId: groupe });
+		const outcome = await valider(inv.token, expediteurFinal, async () => {
+			await service
+				.from(TABLE)
+				.update({ cancelled_at: new Date().toISOString() })
+				.eq('id', inv.id)
+				.select('id');
+		});
+		expect(outcome).toEqual({ ok: false, reason: 'invalid' });
+		expect(await membresDe(groupe)).toEqual([premier.studentId]);
+		expect(await carnetActif(groupe)).toBe(false);
+		expect(await traces(inv.firstname)).toEqual({ users: 0, classes: 0 });
+	});
+
+	it('classe au nom de l’identifiant d’un élève : jamais proposée, même renommée', async () => {
+		const seul = await valider((await inviter()).token);
+		expect(seul.ok).toBe(true);
+		if (!seul.ok) return;
+		const proposees = async () =>
+			(await listPrivateLessonClasses(service, ecole.id)).map((c) => c.id);
+		expect(await proposees()).not.toContain(seul.classId);
+
+		// Renommée : son salon porte encore l'identifiant.
+		await service
+			.from('classes')
+			.update({ name: 'zz-INV Renommée' })
+			.eq('id', seul.classId)
+			.select('id');
+		expect(await proposees()).not.toContain(seul.classId);
+
+		await expect(inviter(prenomNeuf(), ecole, { targetClassId: seul.classId })).rejects.toThrow(
+			'class_unavailable'
+		);
+
+		// Visée quand même : le parent n'est pas bloqué, l'enfant a une classe neuve.
+		const inv = await inviter();
+		await service
+			.from(TABLE)
+			.update({ target_class_id: seul.classId })
+			.eq('id', inv.id)
+			.select('id');
+		const outcome = await valider(inv.token);
+		expect(outcome.ok).toBe(true);
+		if (!outcome.ok) return;
+		expect(outcome.classId).not.toBe(seul.classId);
+		expect(await membresDe(seul.classId)).toEqual([seul.studentId]);
+	});
+
+	it('classe choisie archivée avant le clic : une classe neuve', async () => {
+		const groupe = await classeExistante('zz-INV Groupe C');
+		const inv = await inviter(prenomNeuf(), ecole, { targetClassId: groupe });
+		await service.from('classes').update({ is_active: false }).eq('id', groupe).select('id');
+		const outcome = await valider(inv.token);
+		expect(outcome.ok).toBe(true);
+		if (!outcome.ok) return;
+		expect(outcome.classId).not.toBe(groupe);
+		expect(await membresDe(groupe)).toEqual([]);
+		expect(await traces(inv.firstname)).toEqual({ users: 1, classes: 1 });
 	});
 });

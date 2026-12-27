@@ -30,13 +30,16 @@ verifie: 2026-12-08
 
 > **Invitation de cours particulier (2026-11-25)** : le consentement d'un élève invité par l'admin
 > est recueilli sur la page du lien d'invitation (`/auth/register/invitation/[token]`), dans le même
-> formulaire que la création du compte : case explicite, toujours exigée (décision 6). Le serveur
+> formulaire que la création du compte : case explicite, toujours exigée, **le même texte à tout
+> âge** depuis le 2026-12-27 (« Je suis le parent ou le responsable légal de <prénom>. J'accepte
+> qu'il ou elle utilise Chiphre pour ses cours particuliers. »). Le texte coché n'est pas gardé en
+> base : il se retrouve par la date de l'accord et celle de la mise en production du texte. Le serveur
 > crée une demande `parental_consents` à l'adresse de l'invitation (`createParentRequest`) et
 > l'accorde aussitôt par `grant_parental_consent`, avec l'IP et le navigateur de la requête : la
 > preuve a la même forme qu'un clic sur `/consent/[token]`, et l'adresse est confirmée (lien reçu à
 > cette adresse), donc « Mot de passe oublié » y part. Le courriel final
 > (`sendPrivateLessonWelcomeEmail`, `src/lib/email-templates/private-lesson-welcome.ts`) redit
-> l'identifiant ; il ne porte aucun lien de consentement.
+> l'identifiant et donne le lien du carnet de liaison ; il ne porte aucun lien de consentement.
 > [comptes-classes-ecoles.md § Admin : cours particuliers](../comptes-classes-ecoles.md#admin--cours-particuliers).
 
 > **Adresse du parent et lien (2026-10-21, PR 3 de l'inscription par le parent)** : l'adresse
@@ -161,7 +164,7 @@ qu'arrive le lien « Mot de passe oublié » d'un enfant qui se connecte avec un
 devient une adresse du carnet de liaison quand le prof l'active pour la classe.
 
 **Les cours particuliers** : quand l'admin invite un parent, l'accord se donne dans le même
-formulaire que la création du compte (une case à cocher, toujours exigée). Aucun courriel de plus.
+formulaire que la création du compte (une case à cocher, toujours exigée, quel que soit l'âge). Aucun courriel de plus.
 
 ### Comment s'en servir
 

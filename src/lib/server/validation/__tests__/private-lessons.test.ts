@@ -7,15 +7,33 @@ import {
 	privateLessonTokenSchema
 } from '../private-lessons';
 
-const VALIDE = { firstname: '  Jade ', parentEmail: ' Parent.Jade@Example.TEST ', grade: '5' };
+const VALIDE = {
+	firstname: '  Jade ',
+	parentEmail: ' Parent.Jade@Example.TEST ',
+	grade: '5',
+	targetClassId: 'new'
+};
 
 describe("entrées d'une invitation de cours particulier", () => {
 	it('prénom rogné, adresse en minuscules, niveau au format de la base', () => {
 		expect(privateLessonInvitationCreateSchema.parse(VALIDE)).toEqual({
 			firstname: 'Jade',
 			parentEmail: 'parent.jade@example.test',
-			grade: '5'
+			grade: '5',
+			targetClassId: null
 		});
+	});
+
+	it('classe : nouvelle (null) ou UUID, rien d’autre', () => {
+		const id = '11111111-1111-4111-8111-111111111111';
+		expect(
+			privateLessonInvitationCreateSchema.parse({ ...VALIDE, targetClassId: id }).targetClassId
+		).toBe(id);
+		for (const targetClassId of ['', 'groupe', undefined]) {
+			expect(
+				privateLessonInvitationCreateSchema.safeParse({ ...VALIDE, targetClassId }).success
+			).toBe(false);
+		}
 	});
 
 	it('mêmes règles de prénom que l’inscription par le parent', () => {

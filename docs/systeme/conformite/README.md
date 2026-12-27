@@ -56,7 +56,7 @@ Depuis :
   le monde (mesuré le 2026-10-10, réparée le 2026-10-14) ; plus rien n'effaçait le travail des
   élèves partis (depuis le 2026-10-11, un compte élève sans connexion depuis **5 ans** est effacé
   chaque dimanche) ;
-- l'**accord des parents** est demandé à **tout niveau sauf la Première et la Terminale** ; sans
+- l'**accord des parents** est demandé à **tout niveau sauf la Première et la Terminale**, et **à tout âge en cours particulier** ; sans
   lui, l'élève a 30 jours, puis passe en lecture seule.
 
 Le bilan détaille, sujet par sujet, les durées de conservation (erreurs 30 jours, journal des
@@ -355,7 +355,7 @@ _Vérifié le 2026-12-08._
 | ------------------------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | Supabase                             | UE                        | **UE — France eu-west-3**                                                                                                                                                    | ✓ (migration)                                |
 | Google (OAuth/Classroom/Drive/Gmail) | 7 scopes                  | **+`classroom.topics.readonly`, `courseworkmaterials`**                                                                                                                      | scopes élargis                               |
-| Brevo                                | emails parents            | + carnet de liaison (2026-11, politique v1.4 ; expiration du lien v1.6)                                                                                                      | ✓ documenté (2026-11-17)                     |
+| Brevo                                | emails parents            | + carnet de liaison (2026-11, politique v1.4 ; expiration du lien v1.6 ; actif d'office en cours particulier v1.10)                                                          | ✓ documenté (2026-11-17)                     |
 | Gmail API                            | emails élèves (scolaires) | **retiré** : bienvenue des élèves par Brevo (2026-08-25), scope `gmail.send` retiré (2026-12-18, M73)                                                                        | jetons déjà accordés : T46                   |
 | **Groq** (LLM tuteur/chat)           | « à vérifier »            | **🟠 branché en prod** (`/api/chat`, llama-3.3-70b ; sans nom ni e-mail ajouté, le texte de l'élève part tel quel ; tuteur en pause depuis le 2026-11-03, sans interrupteur) | ✓ au registre ; CCT / zero-retention ouverts |
 | **HuggingFace** (embeddings RAG)     | **absent**                | **non activé** (`HF_API_KEY` absente en prod, non vérifié le 2026-12-08)                                                                                                     | ✓ documenté (2026-11-03)                     |
