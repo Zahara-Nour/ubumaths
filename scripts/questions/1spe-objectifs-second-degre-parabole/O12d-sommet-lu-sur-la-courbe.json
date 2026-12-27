@@ -1,0 +1,92 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1SPE-247"
+	},
+	"title": "Lire le sommet sur la parabole",
+	"description": "Coordonnées entières, a = ±1.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```courbe\nx: -6 ; 6\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = {{a}}*(x-({{h}}))^2+({{k}})   bleu\ntaille: moyenne\ndescription: Parabole dont le sommet a des coordonnées entières.\n```\n\nLe sommet de cette parabole est $S(?\\,;?)$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-4..4"
+				},
+				{
+					"name": "k",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["h != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Coordonnées échangées",
+							"message": "Tu as donné l'ordonnée : l'abscisse se lit sur l'axe horizontal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{h}}",
+							"label": "Coordonnées échangées",
+							"message": "Tu as donné l'abscisse : l'ordonnée se lit sur l'axe vertical."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le sommet est le point le plus {{if:a>0|bas|haut}} de la parabole : $S({{h}}\\,;{{k}})$."
+				]
+			},
+			"hint": "Le sommet est le point où la parabole change de sens."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "S(2 ; −3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"h": "2",
+				"k": "-3"
+			},
+			"answers": ["2", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"h": "2",
+				"k": "-3"
+			},
+			"answers": ["-3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée : l'abscisse se lit sur l'axe horizontal."
+			}
+		}
+	]
+}

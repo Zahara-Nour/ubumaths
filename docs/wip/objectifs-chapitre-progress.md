@@ -8,8 +8,8 @@
   Code de #4728 à #4732 pas encore déployé.
 - **Prochaine action** : écrire les modèles, un script et un dossier par groupe
   (`docs/wip/questions/objectifs-second-degre-<groupe>.py`, `scripts/questions/1spe-objectifs-second-degre-<groupe>/`).
-  « Formes » (13 modèles) et « Racines et factorisation » (28) écrits, simulation verte. Reste : Parabole et
-  variations, Équations, Signe et inéquations, Problèmes et raisonnement. Puis essai en base locale, PR, brouillons en prod
+  « Formes » (13 modèles), « Racines et factorisation » (28), « Parabole et variations » (18) écrits, simulation verte. Reste :
+  Équations, Signe et inéquations, Problèmes et raisonnement. Puis essai en base locale, PR, brouillons en prod
   (lancés par David), rangement par migration, relecture dans `/dev/modeles`.
 - **En attente de David** : rien (go pour déployer donné le 2026-12-27, `deploy:prod` 0.185.0 lancé ; vérifier sa fin).
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans

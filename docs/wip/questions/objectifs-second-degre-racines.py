@@ -265,7 +265,7 @@ ecrire('O8i-factoriser-x-commun', 'Factoriser avec x en facteur commun', 'kx² +
         spec('signe', 0, '2x(x+3)', 'incorrect', v, M_FC[1])], consigne='Factorise.')
 v = {'r': -2, 's': 5}
 ecrire('O8j-somme-et-produit-donnes', 'Trouver deux entiers de somme et de produit donnés', 'La recherche qui sert à factoriser x² + bx + c.',
-       '1SPE-253',
+       '1SPE-258',
        [variation('Deux entiers ont pour somme ${{eval:r+s}}$ et pour produit ${{eval:r*s}}$. Ce sont $?$ et $?$.',
                   [var('r', '-7..8'), var('s', '-6..9')], [case('{{r}}'), case('{{s}}')],
                   ['On cherche les produits de deux entiers égaux à ${{eval:r*s}}$, puis on garde celui qui a la bonne somme.',
@@ -273,7 +273,7 @@ ecrire('O8j-somme-et-produit-donnes', 'Trouver deux entiers de somme et de produ
                   'Commence par le produit : son signe dit si les deux entiers sont de même signe.',
                   ['r < s', 'r != 0', 's != 0', 'r != -s'])],
        [spec('−2 et 5', 0, ['-2', '5'], 'correct', v), spec('ordre libre', 0, ['5', '-2'], 'correct', v),
-        spec('signes', 0, ['2', '-5'], 'incorrect', v)], options=LIBRE)
+        spec('signes', 0, ['2', '-5'], 'incorrect', v)], options=LIBRE, noeud=SP)
 
 # --- Objectif 9 -------------------------------------------------------------------------------
 METH = ['reconnaître une identité remarquable', 'mettre $x$ en facteur',

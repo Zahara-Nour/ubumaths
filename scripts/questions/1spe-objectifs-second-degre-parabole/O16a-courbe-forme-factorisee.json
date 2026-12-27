@@ -1,0 +1,129 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1SPE-403"
+	},
+	"title": "Choisir la parabole : forme factorisée",
+	"description": "Expression → courbe, par les racines.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe qui représente la fonction $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})$ est :\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{a}}*(x-({{r}}))*(x-({{s}}))   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a>0|le haut|le bas}}, qui coupe l'axe des abscisses en {{r}} et {{s}}.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -({{a}})*(x-({{r}}))*(x-({{s}}))   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a<0|le haut|le bas}}, qui coupe l'axe des abscisses en {{r}} et {{s}}.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{a}}*(x+({{r}}))*(x+({{s}}))   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a>0|le haut|le bas}}, qui coupe l'axe des abscisses en {{eval:-r}} et {{eval:-s}}.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -({{a}})*(x+({{r}}))*(x+({{s}}))   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a<0|le haut|le bas}}, qui coupe l'axe des abscisses en {{eval:-r}} et {{eval:-s}}.\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-4..2"
+				},
+				{
+					"name": "d",
+					"expression": "2|4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:r+d"
+				}
+			],
+			"conditions": ["s <= 4", "r + s != 0", "r != 0", "s != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de la parabole",
+							"message": "Regarde le signe du coefficient de $x^2$ : il donne le sens de la parabole."
+						},
+						{
+							"answer": "2",
+							"label": "Signe dans la parenthèse",
+							"message": "Attention au signe dans les parenthèses."
+						},
+						{
+							"answer": "3",
+							"label": "Sens et signe",
+							"message": "Vérifie le sens de la parabole et les signes dans les parenthèses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=0$ pour $x={{r}}$ ou $x={{s}}$ : la courbe coupe l'axe des abscisses en ces deux nombres.",
+					"La parabole est tournée {{if:a>0|vers le haut|vers le bas}}."
+				]
+			},
+			"hint": "Où la courbe coupe-t-elle l'axe des abscisses ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-1",
+				"d": "4",
+				"s": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de la parabole",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-1",
+				"d": "4",
+				"s": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du coefficient de $x^2$ : il donne le sens de la parabole."
+			}
+		},
+		{
+			"description": "Signe dans la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-1",
+				"d": "4",
+				"s": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe dans les parenthèses."
+			}
+		},
+		{
+			"description": "Sens et signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-1",
+				"d": "4",
+				"s": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de la parabole et les signes dans les parenthèses."
+			}
+		}
+	]
+}

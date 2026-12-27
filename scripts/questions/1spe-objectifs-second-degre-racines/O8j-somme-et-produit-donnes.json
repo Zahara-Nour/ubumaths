@@ -1,7 +1,7 @@
 {
 	"rangement": {
-		"noeud": "Fonctions > Second degré",
-		"point": "1SPE-253"
+		"noeud": "Fonctions > Second degré > somme et produit des racines",
+		"point": "1SPE-258"
 	},
 	"title": "Trouver deux entiers de somme et de produit donnés",
 	"description": "La recherche qui sert à factoriser x² + bx + c.",

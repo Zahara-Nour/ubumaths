@@ -1,0 +1,122 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-402"
+	},
+	"title": "Trouver le maximum ou le minimum : forme canonique",
+	"description": "Nature, valeur, et où il est atteint.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-h;+}})^2{{eval:k;+}}$ admet un [_] égal à $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "h",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["h != k"],
+			"blanks": [
+				{
+					"pool": ["minimum", "maximum"],
+					"expectedAnswer": "{{if:a>0|minimum|maximum}}"
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{h}}",
+							"label": "Valeur de x donnée",
+							"message": "C'est la valeur de $x$ : ici on demande l'image du sommet."
+						},
+						{
+							"answer": "{{eval:-k}}",
+							"label": "Signe",
+							"message": "Attention au signe du second nombre."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Image donnée",
+							"message": "C'est l'image : ici on demande la valeur de $x$."
+						},
+						{
+							"answer": "{{eval:-h}}",
+							"label": "Signe",
+							"message": "Attention au signe : le carré est nul quand la parenthèse est nulle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x^2$ est {{if:a>0|positif : la parabole est tournée vers le haut, $f$ a un minimum|négatif : la parabole est tournée vers le bas, $f$ a un maximum}}.",
+					"Il est atteint quand le carré est nul, en $x={{h}}$, et vaut ${{k}}$."
+				]
+			},
+			"hint": "Le signe du coefficient de $x^2$ dit si la parabole est tournée vers le haut ou vers le bas."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "maximum 5 en 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"h": "3",
+				"k": "5"
+			},
+			"answers": ["maximum", "5", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "nature",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"h": "3",
+				"k": "5"
+			},
+			"answers": ["minimum", "5", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "valeur et abscisse échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"h": "3",
+				"k": "5"
+			},
+			"answers": ["maximum", "3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : ici on demande l'image du sommet."
+			}
+		}
+	]
+}

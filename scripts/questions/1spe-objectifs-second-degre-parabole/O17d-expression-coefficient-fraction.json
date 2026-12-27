@@ -1,0 +1,131 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-246"
+	},
+	"title": "Retrouver une fonction : coefficient en fraction",
+	"description": "Sommet et point A à lire, a = ±1/4 ou ±3/4.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```courbe\nx: -6 ; 6\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{n}})/4*(x-({{h}}))^2+({{k}})   bleu\npoints: A({{c}} ; {{y}})\ntaille: moyenne\ndescription: Parabole qui passe par le point A, à coordonnées entières.\n```\n\nLa forme canonique de la fonction représentée par cette parabole est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "n",
+					"expression": "1|3|-1|-3"
+				},
+				{
+					"name": "h",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "t",
+					"expression": "-1|1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:h+2*t"
+				},
+				{
+					"name": "y",
+					"expression": "eval:k+n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{4}(x{{eval:-h;+}})^2{{eval:k;+}}",
+					"requiredForm": {
+						"pattern": "u*($x+v)^2+w"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{4}(x{{eval:h;+}})^2{{eval:k;+}}",
+							"label": "Signe de l'abscisse",
+							"message": "Attention au signe dans la parenthèse : elle doit être nulle au sommet."
+						},
+						{
+							"answer": "(x{{eval:-h;+}})^2{{eval:k;+}}",
+							"label": "Coefficient non cherché",
+							"message": "Il manque le coefficient de $x^2$ : utilise le point $A$ pour le trouver."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le sommet est $S({{h}}\\,;{{k}})$ : $f(x)=a(x{{eval:-h;+}})^2{{eval:k;+}}$.",
+					"Le point $A({{c}}\\,;{{y}})$ donne $4a{{eval:k;+}}={{y}}$, donc $a={{eval:n/4}}$.",
+					"Donc $f(x)={{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{4}(x{{eval:-h;+}})^2{{eval:k;+}}$."
+				]
+			},
+			"hint": "Lis le sommet, puis utilise le point $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "−1/4(x−2)²+3",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-1",
+				"h": "2",
+				"k": "3",
+				"t": "1",
+				"c": "4",
+				"y": "2"
+			},
+			"answers": ["-\\frac{1}{4}(x-2)^2+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-1",
+				"h": "2",
+				"k": "3",
+				"t": "1",
+				"c": "4",
+				"y": "2"
+			},
+			"answers": ["-\\frac{1}{4}(x+2)^2+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe dans la parenthèse : elle doit être nulle au sommet."
+			}
+		},
+		{
+			"description": "coefficient non cherché",
+			"variationIndex": 0,
+			"variables": {
+				"n": "-1",
+				"h": "2",
+				"k": "3",
+				"t": "1",
+				"c": "4",
+				"y": "2"
+			},
+			"answers": ["(x-2)^2+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le coefficient de $x^2$ : utilise le point $A$ pour le trouver."
+			}
+		}
+	]
+}
