@@ -23,3 +23,14 @@ describe('V271 : .intégrer avec un paramètre', () => {
 		expect(result.message).toContain("n'est pas définie sur [-1 ; 1]");
 	});
 });
+
+describe('V419 : la racine cinquième d’un cube négatif est calculée', () => {
+	it.each([
+		['.intégrer 1/x^(2/5) de -1 à 1', '\\dfrac{10}{3}'],
+		['.intégrer x^(2/5) de -1 à 1', '\\dfrac{10}{7}']
+	])('%s → %s', (input, expected) => {
+		const result = line(input);
+		if (result.kind !== 'commande') throw new Error(`reçu ${result.kind}`);
+		expect(result.latex?.replace(/\s/g, '')).toBe(expected);
+	});
+});

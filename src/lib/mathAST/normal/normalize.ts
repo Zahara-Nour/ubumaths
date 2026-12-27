@@ -4483,15 +4483,17 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 	// cas, le radicande négatif tombait sur le garde `rootIndex !== 2n` plus bas
 	// et le nœud restait opaque. Une racine PAIRE d'un négatif n'est pas
 	// concernée. L'évaluation numérique (`eval/`) n'est pas touchée.
-	if (rootIndex % 2n === 1n) {
-		const unsigned = stripOpposites(originalArg);
-		if (unsigned.negated && isNonNegativeIntegerLiteral(unsigned.node)) {
-			const positiveRoot = normalizeSqrt({ ...node, args: [unsigned.node] }, ctx);
-			const result = negNormalForm(positiveRoot);
-			recordNormalizationStep(ctx, 'radical-simplify', node, result, 'summarized');
-			return result;
-		}
-	}
+	const oddRootOfNegative = (radicand: MathNode): NormalForm | null => {
+		if (rootIndex % 2n !== 1n) return null;
+		const unsigned = stripOpposites(radicand);
+		if (!unsigned.negated || !isNonNegativeIntegerLiteral(unsigned.node)) return null;
+		const positiveRoot = normalizeSqrt({ ...node, args: [unsigned.node] }, ctx);
+		const result = negNormalForm(positiveRoot);
+		recordNormalizationStep(ctx, 'radical-simplify', node, result, 'summarized');
+		return result;
+	};
+	const written = oddRootOfNegative(originalArg);
+	if (written !== null) return written;
 
 	// ════════ PHASE A: Check BEFORE canonicalization ════════
 	// These checks must happen before canonicalization to avoid
@@ -4564,6 +4566,10 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 	// ════════ PHASE B: Canonicalize and process ════════
 	const canonicalNode = canonicalizeFunctionNode(node, ctx);
 	const arg = canonicalNode.args[0];
+
+	// B0. Le même cas qu'en A0, le radicande une fois calculé : ⁵√((−1)³) = −1 (V419)
+	const computed = oddRootOfNegative(arg);
+	if (computed !== null) return computed;
 
 	// B1. √[n]{m} for positive integer m — use AlgebraicCoefficient (existing logic)
 	if (arg.type === 'number' && /^\d+$/.test(arg.value)) {

@@ -42,6 +42,15 @@ const FRACTION_CASES: readonly (readonly [string, string])[] = [
 	['(x+\\frac{i}{y})^2', 'x^2-\\dfrac{1}{y^2}+\\dfrac{2ix}{y}']
 ];
 
+/** Racines, exponentielles et i² calculés dans une fraction (V426, V427). */
+const COMPUTED_IN_FRACTION: readonly (readonly [string, string])[] = [
+	['(\\frac{\\sqrt{6}+\\sqrt{2}}{4})^2', '\\dfrac{1}{2}+\\dfrac{\\sqrt{3}}{4}'],
+	['(\\frac{\\sqrt{6}-\\sqrt{2}}{4})^2', '\\dfrac{1}{2}-\\dfrac{\\sqrt{3}}{4}'],
+	['(\\frac{e^{ix}+e^{-ix}}{2})^2', '\\dfrac{1}{4}e^{2ix}+\\dfrac{1}{4}e^{-2ix}+\\dfrac{1}{2}'],
+	['(\\frac{e^{ix}-e^{-ix}}{2i})^2', '-\\dfrac{1}{4}e^{2ix}-\\dfrac{1}{4}e^{-2ix}+\\dfrac{1}{2}'],
+	['(\\frac{e^{x}+e^{-x}}{2})^2', '\\dfrac{1}{4}e^{2x}+\\dfrac{1}{4}e^{-2x}+\\dfrac{1}{2}']
+];
+
 /** Les règles de la rédaction de `.développer`. */
 function rulesOf(latex: string): string[] {
 	const explained = explainExpansion(parseLatex(latex), { schoolLevel: 'lycee' });
@@ -90,6 +99,33 @@ describe('développer avec i', () => {
 
 		expect(developed(source)).toBe(written(expected));
 		expect(toLatex(explained.answer)).toBe(written(expected));
+	});
+
+	it.each(COMPUTED_IN_FRACTION)('%s → %s : calculé dans une fraction', (source, expected) => {
+		const explained = explainExpansion(parseLatex(source), { schoolLevel: 'lycee' });
+		if (explained.kind !== 'expanded') throw new Error('non développé');
+
+		expect(developed(source)).toBe(written(expected));
+		expect(toLatex(explained.answer)).toBe(written(expected));
+	});
+
+	it('(√6/4 + √2/4)² : la dernière étape finit sur la réponse (V426)', () => {
+		const explained = explainExpansion(
+			parseLatex('(\\frac{\\sqrt{6}}{4}+\\frac{\\sqrt{2}}{4})^2'),
+			{ schoolLevel: 'lycee' }
+		);
+		if (explained.kind !== 'expanded' || explained.steps === null) throw new Error('sans étapes');
+
+		const last = explained.steps.raw.steps.at(-1)?.globalAfter;
+		if (last === undefined) throw new Error('sans dernière image');
+		expect(toLatex(last)).toBe(toLatex(explained.answer));
+		expect(toLatex(explained.answer)).toBe(written('\\dfrac{1}{2}+\\dfrac{\\sqrt{3}}{4}'));
+	});
+
+	it('(e^{iπ/12})³ : les termes en i se regroupent encore (revue de V426)', () => {
+		const source = '(\\frac{\\sqrt{6}+\\sqrt{2}}{4}+\\frac{\\sqrt{6}-\\sqrt{2}}{4}i)^3';
+
+		expect(developed(source)).toBe(written('\\dfrac{\\sqrt{2}}{2}+\\dfrac{\\sqrt{2}}{2}i'));
 	});
 
 	it('racine cinquième de l’unité : la partie réelle reste réduite (revue de V411)', () => {
