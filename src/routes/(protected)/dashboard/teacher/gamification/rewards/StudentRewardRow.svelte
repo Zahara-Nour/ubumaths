@@ -84,7 +84,7 @@
 	 * Get student name for toast notifications
 	 */
 	function getStudentDisplayName(): string {
-		return student.firstname || student.full_name || 'Eleve';
+		return student.firstname || student.full_name || 'Élève';
 	}
 </script>
 

@@ -62,11 +62,11 @@
 			});
 
 			if (response.ok) {
-				toaster.success('Construction mise a jour');
+				toaster.success('Construction mise à jour');
 				goto(`/constructions/${data.construction.id}`);
 			} else {
 				const result = await response.json();
-				toaster.error(result.message || 'Erreur lors de la mise a jour');
+				toaster.error(result.message || 'Erreur lors de la mise à jour');
 			}
 		} catch (err: unknown) {
 			console.error('Save error:', err);
@@ -109,13 +109,13 @@
 			<EditorComponent bind:value={script} width={500} height={400} onSave={handleSave} />
 		{:else}
 			<div class="flex h-[400px] items-center justify-center rounded-md border">
-				<p class="text-muted-foreground">Chargement de l'editeur...</p>
+				<p class="text-muted-foreground">Chargement de l'éditeur...</p>
 			</div>
 		{/if}
 	{:else}
 		<div class="rounded-md border border-border bg-muted p-4 text-sm text-muted-foreground">
-			Cette construction utilise l'ancien format JSON. L'edition du script n'est pas disponible dans
-			ce mode. Vous pouvez modifier le titre, la description et la visibilite.
+			Cette construction utilise l'ancien format JSON. L'édition du script n'est pas disponible dans
+			ce mode. Vous pouvez modifier le titre, la description et la visibilité.
 		</div>
 	{/if}
 

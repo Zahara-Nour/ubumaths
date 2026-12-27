@@ -76,7 +76,7 @@
 			textColor: 'text-purple-700 dark:text-purple-300',
 			borderColor: 'border-purple-400 dark:border-purple-600',
 			iconColor: 'text-purple-500 dark:text-purple-400',
-			label: 'Epique',
+			label: 'Épique',
 			icon: Crown
 		},
 		legendary: {
@@ -84,7 +84,7 @@
 			textColor: 'text-amber-700 dark:text-amber-300',
 			borderColor: 'border-amber-400 dark:border-amber-600',
 			iconColor: 'text-amber-500 dark:text-amber-400',
-			label: 'Legendaire',
+			label: 'Légendaire',
 			icon: Gem
 		}
 	};
@@ -114,9 +114,9 @@
 	// Category labels in French
 	const categoryLabels: Record<string, string> = {
 		speed: 'Vitesse',
-		accuracy: 'Precision',
-		streak: 'Serie',
-		mastery: 'Maitrise',
+		accuracy: 'Précision',
+		streak: 'Série',
+		mastery: 'Maîtrise',
 		participation: 'Participation',
 		social: 'Social',
 		collection: 'Collection'
@@ -141,8 +141,8 @@
 		)}
 		role="article"
 		aria-label={unlocked
-			? `Achievement debloquer: ${achievement.name}`
-			: `Achievement verrouille: ${achievement.name}`}
+			? `Achievement débloqué : ${achievement.name}`
+			: `Achievement verrouillé : ${achievement.name}`}
 	>
 		<!-- Icon -->
 		<div
@@ -214,7 +214,7 @@
 						unlocked ? config.bgColor : 'bg-muted grayscale'
 					)}
 					role="img"
-					aria-label={unlocked ? `Icone: ${achievement.icon}` : 'Achievement verrouille'}
+					aria-label={unlocked ? `Icône : ${achievement.icon}` : 'Achievement verrouillé'}
 				>
 					{#if unlocked}
 						{achievement.icon}
@@ -273,7 +273,7 @@
 					</div>
 					{#if formattedDate}
 						<span class="text-xs text-muted-foreground">
-							Debloquer le {formattedDate}
+							Débloqué le {formattedDate}
 						</span>
 					{/if}
 				</div>
@@ -281,7 +281,7 @@
 				<!-- Locked state hint -->
 				<div class="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
 					<Lock class="h-4 w-4" />
-					<span>Non debloquer</span>
+					<span>Non débloqué</span>
 				</div>
 			{/if}
 		</Card.Content>

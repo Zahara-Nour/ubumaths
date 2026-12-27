@@ -34,16 +34,16 @@
 		</div>
 
 		<!-- Title -->
-		<h2 id="idle-title" class="mb-2 text-center text-xl font-semibold">Etes-vous toujours la ?</h2>
+		<h2 id="idle-title" class="mb-2 text-center text-xl font-semibold">Êtes-vous toujours là ?</h2>
 
 		<!-- Description -->
 		<p id="idle-description" class="mb-6 text-center text-muted-foreground">
-			Vous etes inactif depuis un moment. Voulez-vous continuer l'echange ?
+			Vous êtes inactif depuis un moment. Voulez-vous continuer l'échange ?
 		</p>
 
 		<!-- Actions -->
 		<div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
-			<Button onclick={onContinue} class="flex-1 sm:flex-initial">Continuer l'echange</Button>
+			<Button onclick={onContinue} class="flex-1 sm:flex-initial">Continuer l'échange</Button>
 			<Button variant="outline" onclick={onQuit} class="flex-1 sm:flex-initial">
 				<LogOut class="mr-2 h-4 w-4" />
 				Quitter

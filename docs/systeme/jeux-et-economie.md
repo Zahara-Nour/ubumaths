@@ -285,7 +285,7 @@ sont ouverts comme à tous.
 
 - Libellés : la page du Marché s'appelle « Marketplace » alors que le menu dit « Marché Polonais »,
   l'onglet du prof « Marché » et la page « Marché d'échange » ; onglet « Rewards » au-dessus de « Gestion
-  des Récompenses », pages des tournois sans accents ; admin en anglais (« VIP
+  des Récompenses », admin en anglais (« VIP
   Cards »).
 - Le catalogue des jeux n'a aucune présentation sous Trio, Mathémo, Démineur et 2048.
 - Les classements ne s'ouvrent que depuis les pages des jeux, et les tournois que depuis celle

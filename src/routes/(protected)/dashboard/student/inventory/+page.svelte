@@ -41,13 +41,13 @@
 	// Rarity configuration for sections
 	const rarityConfig = {
 		legendary: {
-			label: 'Legendaire',
+			label: 'Légendaire',
 			color: 'text-orange-500 dark:text-orange-400',
 			bgColor: 'bg-orange-500/10 dark:bg-orange-400/10',
 			borderColor: 'border-orange-500/20 dark:border-orange-400/20'
 		},
 		epic: {
-			label: 'Epique',
+			label: 'Épique',
 			color: 'text-purple-500 dark:text-purple-400',
 			bgColor: 'bg-purple-500/10 dark:bg-purple-400/10',
 			borderColor: 'border-purple-500/20 dark:border-purple-400/20'
@@ -174,7 +174,7 @@
 
 			// 3. SUCCESS: Cache and local state already correct
 			toaster.success(
-				`Demande d'activation envoyee ! Ton ${lore.entities.teacher} recevra la demande pour : ${result.cardName}`
+				`Demande d'activation envoyée ! Ton ${lore.entities.teacher} recevra la demande pour : ${result.cardName}`
 			);
 		} catch (err) {
 			// 4. ERROR: Rollback optimistic update
@@ -201,7 +201,7 @@
 		);
 
 		if (instances.length === 0) {
-			toaster.error('Aucune instance disponible a la vente');
+			toaster.error('Aucune instance disponible à la vente');
 			return;
 		}
 
@@ -257,7 +257,7 @@
 	<!-- Page Header -->
 	<div class="space-y-2">
 		<h1 class="text-3xl font-bold tracking-tight">Mon Inventaire</h1>
-		<p class="text-muted-foreground">Tous tes objets et recompenses en un seul endroit</p>
+		<p class="text-muted-foreground">Tous tes objets et récompenses en un seul endroit</p>
 
 		<!-- Collection Stats -->
 		<div class="flex flex-wrap gap-3 pt-2">
@@ -271,7 +271,7 @@
 			</Badge>
 			<Badge variant="outline" class="gap-1.5 text-sm">
 				<Lock class="h-4 w-4" />
-				{data.collectionStats.neverObtainedCards} a decouvrir
+				{data.collectionStats.neverObtainedCards} à découvrir
 			</Badge>
 		</div>
 	</div>

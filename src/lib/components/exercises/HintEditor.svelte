@@ -18,7 +18,7 @@
 	let { hints = $bindable([]), statementMd = '', solutionMd = '', onchange }: Props = $props();
 
 	const hintTypes: { value: ExerciseResourceType; label: string }[] = [
-		{ value: 'video', label: 'Video' },
+		{ value: 'video', label: 'Vidéo' },
 		{ value: 'pdf', label: 'PDF' },
 		{ value: 'link', label: 'Lien' },
 		{ value: 'geogebra', label: 'GeoGebra' },
@@ -100,7 +100,7 @@
 	async function copyHintReference(hintId: string) {
 		try {
 			await navigator.clipboard.writeText(`{{hint:${hintId}}}`);
-			toaster.success('Reference copiee');
+			toaster.success('Référence copiée');
 		} catch {
 			toaster.error('Erreur lors de la copie');
 		}
@@ -116,7 +116,7 @@
 	function addHint() {
 		// Enforce maximum limit
 		if (hints.length >= MAX_HINTS) {
-			toaster.warning(`Maximum ${MAX_HINTS} aides autorisees`);
+			toaster.warning(`Maximum ${MAX_HINTS} aides autorisées`);
 			return;
 		}
 
@@ -143,7 +143,7 @@
 				return;
 			}
 			if (newContent.trim().length > 5000) {
-				toaster.error('Le contenu est trop long (max 5000 caracteres)');
+				toaster.error('Le contenu est trop long (max 5000 caractères)');
 				return;
 			}
 		} else {
@@ -186,7 +186,7 @@
 		newDescription = '';
 		newType = 'video';
 
-		toaster.success('Aide ajoutee');
+		toaster.success('Aide ajoutée');
 	}
 
 	/**
@@ -229,7 +229,7 @@
 				return;
 			}
 			if (editContent.trim().length > 5000) {
-				toaster.error('Le contenu est trop long (max 5000 caracteres)');
+				toaster.error('Le contenu est trop long (max 5000 caractères)');
 				return;
 			}
 		} else {
@@ -354,7 +354,7 @@
 								<Input
 									id="edit-hint-title"
 									type="text"
-									placeholder="Rappel : Theoreme de Pythagore"
+									placeholder="Rappel : Théorème de Pythagore"
 									bind:value={editTitle}
 									class="h-9"
 								/>
@@ -389,7 +389,7 @@
 								<Label for="edit-hint-description" class="text-xs">Description (optionnel)</Label>
 								<Textarea
 									id="edit-hint-description"
-									placeholder="Explication supplementaire..."
+									placeholder="Explication supplémentaire..."
 									bind:value={editDescription}
 									rows={2}
 									class="resize-none text-sm"
@@ -423,11 +423,11 @@
 									📋
 								</button>
 								{#if isHintUsed(hint.id)}
-									<span class="text-xs text-green-600" title="Utilise dans l'enonce ou la solution"
+									<span class="text-xs text-green-600" title="Utilisé dans l'énoncé ou la solution"
 										>✓</span
 									>
 								{:else}
-									<span class="text-xs text-amber-600" title="Non utilise">⚠️</span>
+									<span class="text-xs text-amber-600" title="Non utilisé">⚠️</span>
 								{/if}
 							</div>
 							{#if hint.type === 'ubumark'}
@@ -503,7 +503,7 @@
 				<Input
 					id="new-hint-title"
 					type="text"
-					placeholder="Rappel : Theoreme de Pythagore"
+					placeholder="Rappel : Théorème de Pythagore"
 					bind:value={newTitle}
 					class="h-9"
 				/>
@@ -538,7 +538,7 @@
 				<Label for="new-hint-description" class="text-xs">Description (optionnel)</Label>
 				<Textarea
 					id="new-hint-description"
-					placeholder="Explication supplementaire..."
+					placeholder="Explication supplémentaire..."
 					bind:value={newDescription}
 					rows={2}
 					class="resize-none text-sm"

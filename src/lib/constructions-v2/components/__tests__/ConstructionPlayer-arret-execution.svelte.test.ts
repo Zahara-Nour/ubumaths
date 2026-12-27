@@ -48,14 +48,14 @@ function authorInstruction(container: HTMLElement): string | null {
 
 async function next(container: HTMLElement, times = 1): Promise<void> {
 	const button = container.querySelector<HTMLButtonElement>(
-		'button[title="Etape suivante (instantane)"]'
+		'button[title="Étape suivante (instantané)"]'
 	);
 	if (!button) throw new Error('bouton « étape suivante » introuvable');
 	for (let i = 0; i < times; i++) await userEvent.click(button);
 }
 
 async function previous(container: HTMLElement): Promise<void> {
-	const button = container.querySelector<HTMLButtonElement>('button[title="Etape precedente"]');
+	const button = container.querySelector<HTMLButtonElement>('button[title="Étape précédente"]');
 	if (!button) throw new Error('bouton « étape précédente » introuvable');
 	await userEvent.click(button);
 }

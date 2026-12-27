@@ -190,7 +190,7 @@
 	// Format closes_at date relative to now (same logic as WorksheetCard)
 	function formatClosesAt(closesAt: string | null): { text: string; urgent: boolean } {
 		if (!closesAt) {
-			return { text: 'Disponible indefiniment', urgent: false };
+			return { text: 'Disponible indéfiniment', urgent: false };
 		}
 
 		const closes = new Date(closesAt);
@@ -218,7 +218,7 @@
 		}
 
 		if (diffDays === 1) {
-			return { text: "Disponible jusqu'a demain", urgent: true };
+			return { text: "Disponible jusqu'à demain", urgent: true };
 		}
 
 		if (diffDays < 7) {
@@ -285,12 +285,12 @@
 					onclick={handlePdfClick}
 					variant="outline"
 					size="sm"
-					title="Telecharger en PDF"
+					title="Télécharger en PDF"
 					disabled={isPdfLoading}
 				>
 					{#if isPdfLoading}
 						<Loader2 class="h-4 w-4 animate-spin sm:mr-2" />
-						<span class="sr-only sm:not-sr-only">Generation...</span>
+						<span class="sr-only sm:not-sr-only">Génération...</span>
 					{:else}
 						<Download class="h-4 w-4 sm:mr-2" />
 						<span class="sr-only sm:not-sr-only">PDF</span>
@@ -344,7 +344,7 @@
 <Dialog.Root bind:open={showPdfDialog}>
 	<Dialog.Content class="sm:max-w-md">
 		<Dialog.Header>
-			<Dialog.Title>Telecharger en PDF</Dialog.Title>
+			<Dialog.Title>Télécharger en PDF</Dialog.Title>
 			<Dialog.Description>
 				Ajouter à la fin les réponses seules, ou le corrigé détaillé ?
 			</Dialog.Description>

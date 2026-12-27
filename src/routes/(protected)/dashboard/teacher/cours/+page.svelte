@@ -63,10 +63,10 @@
 				<GraduationCap class="mx-auto mb-4 h-16 w-16 text-muted-foreground/50" />
 				<h2 class="text-xl font-semibold">Aucun {lore.entities.class}</h2>
 				<p class="mt-2 text-muted-foreground">
-					Vous devez d'abord creer un {lore.entities.class} pour ajouter des chapitres.
+					Vous devez d'abord créer un {lore.entities.class} pour ajouter des chapitres.
 				</p>
 				<Button href="/dashboard/teacher/classes" class="mt-4"
-					>Gerer les {lore.entities.class}s</Button
+					>Gérer les {lore.entities.class}s</Button
 				>
 			</Card.Content>
 		</Card.Root>
@@ -106,7 +106,7 @@
 									size="sm"
 									class="mt-2"
 								>
-									Creer le premier chapitre
+									Créer le premier chapitre
 								</Button>
 							</Card.Content>
 						</Card.Root>

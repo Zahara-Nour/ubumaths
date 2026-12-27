@@ -90,8 +90,6 @@ modifié les données de cet enfant ? » (le RGPD demande de pouvoir le prouver)
   parcourt toute la table. Peu gênant tant qu'il ne garde que 60 jours.
 - **Le journal des récompenses n'a pas de durée** : il vit autant que le compte de l'élève (effacé
   5 ans après la dernière connexion).
-- **Accents manquants** sur la page du journal côté prof (« Historique des recompenses et
-  activites », « Rafraichir »).
 
 ## Table of Contents
 

@@ -635,9 +635,9 @@
 
 			// Corrigés : un exemplaire général, sans nom d'élève (et sans énoncé)
 			if (mode === 'answers' || mode === 'correction') {
-				const general = mode === 'answers' ? 'REPONSES GENERALES' : 'CORRECTION GENERALE';
+				const general = mode === 'answers' ? 'RÉPONSES GÉNÉRALES' : 'CORRECTION GÉNÉRALE';
 				batchCurrentStudent =
-					mode === 'answers' ? 'Reponses generales...' : 'Correction generale...';
+					mode === 'answers' ? 'Réponses générales...' : 'Correction générale...';
 				const masterInstance = generateSimpleInstance(ws, level);
 				clearTrackedExternalImages();
 				const masterTypst = generateWorksheetTypst({
@@ -692,16 +692,16 @@
 		const modeLabel = PDF_KIND_ITEMS.find((item) => item.value === mode)?.label ?? 'Fiche';
 
 		return `========================================
-GENERATION BATCH DE PDFS
+GÉNÉRATION BATCH DE PDFS
 ========================================
 
 Feuille de travail : ${worksheet.title}
 Type : ${worksheet.type}
 Mode : ${modeLabel}
-Date de generation : ${date}
+Date de génération : ${date}
 
 ========================================
-LISTE DES ELEVES (${students.length})
+LISTE DES ÉLÈVES (${students.length})
 ========================================
 
 ${students.map((s, i) => `${i + 1}. ${formatStudentName(s)}`).join('\n')}
@@ -710,16 +710,16 @@ ${students.map((s, i) => `${i + 1}. ${formatStudentName(s)}`).join('\n')}
 INFORMATIONS
 ========================================
 
-- Chaque PDF est personnalise avec le nom de l'eleve
-- Les ${lore.learning.exercise}s peuvent etre melangees selon la configuration
+- Chaque PDF est personnalisé avec le nom de l'élève
+- Les ${lore.learning.exercise}s peuvent être mélangées selon la configuration
 - ${
 			mode === 'worksheet'
 				? 'Les solutions ne sont pas incluses'
 				: mode === 'worksheet_correction'
-					? 'Chaque correction sous son enonce'
-					: 'Sans les enonces : ' + (mode === 'answers' ? 'les reponses seules' : 'le corrige')
+					? 'Chaque correction sous son énoncé'
+					: 'Sans les énoncés : ' + (mode === 'answers' ? 'les réponses seules' : 'le corrigé')
 		}
-- Generation effectuee cote client (navigateur)
+- Génération effectuée côté client (navigateur)
 
 ========================================
 `;
@@ -735,7 +735,7 @@ INFORMATIONS
 		if (!student) return '';
 		const firstName = student.first_name || '';
 		const lastName = student.last_name || '';
-		return `${lastName} ${firstName}`.trim() || 'Eleve';
+		return `${lastName} ${firstName}`.trim() || 'Élève';
 	}
 
 	// ============================================================================
@@ -900,7 +900,7 @@ INFORMATIONS
 
 						{#if students.length > 0}
 							<div class="space-y-2">
-								<Label>Eleve</Label>
+								<Label>Élève</Label>
 								<MySelect
 									type="single"
 									bind:value={selectedStudentId}

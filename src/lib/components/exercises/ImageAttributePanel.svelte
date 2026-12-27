@@ -152,7 +152,7 @@
 		try {
 			await navigator.clipboard.writeText(markdownSyntax);
 			copied = true;
-			toaster.success('Markdown copie dans le presse-papiers');
+			toaster.success('Markdown copié dans le presse-papiers');
 			setTimeout(() => {
 				copied = false;
 			}, 2000);
@@ -221,14 +221,14 @@
 				id="alt-text"
 				type="text"
 				bind:value={altText}
-				placeholder="Description de l'image pour l'accessibilite"
+				placeholder="Description de l'image pour l'accessibilité"
 				class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
 				required
 				aria-describedby="alt-text-hint"
 			/>
 			<p id="alt-text-hint" class="text-xs text-muted-foreground">
-				Important pour l'accessibilite. Decrit le contenu et le contexte de l'image pour les
-				utilisateurs de lecteurs d'ecran.
+				Important pour l'accessibilité. Décrit le contenu et le contexte de l'image pour les
+				utilisateurs de lecteurs d'écran.
 			</p>
 		</div>
 
@@ -237,7 +237,7 @@
 		<!-- Settings Section -->
 		<div class="flex items-center gap-2">
 			<Settings class="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-			<h3 class="text-sm font-medium">Parametres d'affichage</h3>
+			<h3 class="text-sm font-medium">Paramètres d'affichage</h3>
 		</div>
 
 		<!-- Size Selector -->
@@ -258,18 +258,18 @@
 		<!-- Generated Markdown Preview -->
 		<div class="flex flex-col gap-2">
 			<div class="flex items-center justify-between">
-				<h3 class="text-sm font-medium">Syntaxe Markdown generee</h3>
+				<h3 class="text-sm font-medium">Syntaxe Markdown générée</h3>
 				<Button
 					variant="ghost"
 					size="sm"
 					onclick={copyToClipboard}
 					disabled={!markdownSyntax}
 					class="h-8 gap-1"
-					aria-label={copied ? 'Copie dans le presse-papiers' : 'Copier dans le presse-papiers'}
+					aria-label={copied ? 'Copié dans le presse-papiers' : 'Copier dans le presse-papiers'}
 				>
 					{#if copied}
 						<Check class="h-4 w-4 text-green-500" aria-hidden="true" />
-						<span>Copie!</span>
+						<span>Copié !</span>
 					{:else}
 						<Copy class="h-4 w-4" aria-hidden="true" />
 						<span>Copier</span>
@@ -280,13 +280,13 @@
 			<div
 				class="rounded-md border border-border bg-muted/30 p-3"
 				role="region"
-				aria-label="Code Markdown genere"
+				aria-label="Code Markdown généré"
 			>
 				<code
 					class="block font-mono text-xs break-all whitespace-pre-wrap text-foreground"
-					aria-label="Syntaxe: {markdownSyntax || 'Aucune image selectionnee'}"
+					aria-label="Syntaxe: {markdownSyntax || 'Aucune image sélectionnée'}"
 				>
-					{markdownSyntax || 'Aucune image selectionnee'}
+					{markdownSyntax || 'Aucune image sélectionnée'}
 				</code>
 			</div>
 		</div>

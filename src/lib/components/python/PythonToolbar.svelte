@@ -205,7 +205,7 @@
 
 		<!-- Modified indicator -->
 		{#if isModified}
-			<span class="ml-1 text-xl font-bold text-destructive" title="Code modifie (non sauvegarde)"
+			<span class="ml-1 text-xl font-bold text-destructive" title="Code modifié (non sauvegardé)"
 				>*</span
 			>
 		{/if}
@@ -219,7 +219,7 @@
 			onclick={onNewFile}
 			disabled={!isLoggedIn}
 			aria-label="Nouveau fichier"
-			title={isLoggedIn ? 'Nouveau fichier' : 'Connectez-vous pour creer un fichier'}
+			title={isLoggedIn ? 'Nouveau fichier' : 'Connectez-vous pour créer un fichier'}
 			class="size-8"
 		>
 			<FilePlus class="size-4" />
@@ -260,7 +260,7 @@
 			<FileCode class="size-4 text-muted-foreground" />
 			<span class="max-w-32 truncate text-sm font-medium">{currentFileName}</span>
 			{#if isModifiedFromCloud}
-				<span class="text-xs text-destructive" title="Modifications non sauvegardees">*</span>
+				<span class="text-xs text-destructive" title="Modifications non sauvegardées">*</span>
 			{/if}
 		</div>
 	{/if}
@@ -287,8 +287,8 @@
 		variant="ghost"
 		size="icon"
 		onclick={onOpenSettings}
-		aria-label="Parametres"
-		title="Parametres de l'editeur"
+		aria-label="Paramètres"
+		title="Paramètres de l'éditeur"
 	>
 		<Settings class="size-4" />
 	</Button>

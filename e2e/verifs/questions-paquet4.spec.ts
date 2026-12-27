@@ -417,7 +417,7 @@ test('#1855 — lycée : « Valeur de e⁰ » et « Suite majorée, minorée ou 
 // #1816, #1822 — Case choix dans l'éditeur de modèle
 // ============================================================================
 
-const STATEMENT_PLACEHOLDER = "Ecrivez l'enonce de la question en markdown...";
+const STATEMENT_PLACEHOLDER = "Écrivez l'énoncé de la question en markdown...";
 
 /** Un brouillon « Verifs4 … » sans case, ouvert dans l'éditeur admin. */
 async function openEditor(page: Page, title: string, statement = 'Quels nombres sont pairs ?') {
@@ -621,7 +621,7 @@ test('#1816 #1822 — éditeur de tests : la case choix s’affiche (A. pair, B.
 	// La case choix du test : deux cases à cocher, « A. pair » et « B. impair », aucune cochée au départ
 	const form = page
 		.locator('div')
-		.filter({ has: page.getByText('Reponses (LaTeX)') })
+		.filter({ has: page.getByText('Réponses (LaTeX)') })
 		.filter({ has: page.getByRole('checkbox', { name: /^A\. pair/ }) })
 		.last();
 	await expect(form.getByText('Case 1 : choix')).toBeVisible();
@@ -635,7 +635,7 @@ test('#1816 #1822 — éditeur de tests : la case choix s’affiche (A. pair, B.
 	// Le test ajouté (il lui faut une description)
 	await page.getByPlaceholder('Ex: 3+7 = 10').fill('La parité de 8');
 	await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
-	await expect(page.getByText(/Aucun test defini/)).toHaveCount(0);
+	await expect(page.getByText(/Aucun test défini/)).toHaveCount(0);
 	await expect(page.getByText('La parité de 8')).toBeVisible();
 });
 

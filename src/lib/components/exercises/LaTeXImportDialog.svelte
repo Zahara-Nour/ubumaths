@@ -377,9 +377,9 @@
 								class="h-4 w-4"
 							/>
 							<div class="flex-1">
-								<span class="text-sm font-medium">Tout dans l'enonce</span>
+								<span class="text-sm font-medium">Tout dans l'énoncé</span>
 								<p class="text-xs text-muted-foreground">
-									Le contenu sera utilise uniquement comme enonce
+									Le contenu sera utilisé uniquement comme énoncé
 								</p>
 							</div>
 						</label>
@@ -401,9 +401,9 @@
 								<span class="text-sm font-medium">Diviser automatiquement</span>
 								<p class="text-xs text-muted-foreground">
 									{#if canAutoSplit}
-										Division detectee (environnement solution, section, ou commentaire)
+										Division détectée (environnement solution, section, ou commentaire)
 									{:else}
-										Aucune separation detectee dans le contenu
+										Aucune séparation détectée dans le contenu
 									{/if}
 								</p>
 							</div>
@@ -420,7 +420,7 @@
 							<div class="flex-1">
 								<span class="text-sm font-medium">Fichier = Solution uniquement</span>
 								<p class="text-xs text-muted-foreground">
-									Le contenu sera utilise uniquement comme solution
+									Le contenu sera utilisé uniquement comme solution
 								</p>
 							</div>
 						</label>
@@ -459,7 +459,7 @@
 							</div>
 						{:else}
 							<div class="rounded-md border border-dashed p-8 text-center text-muted-foreground">
-								Pas d'enonce (mode solution uniquement)
+								Pas d'énoncé (mode solution uniquement)
 							</div>
 						{/if}
 					</Tabs.Content>
@@ -473,7 +473,7 @@
 							</div>
 						{:else}
 							<div class="rounded-md border border-dashed p-8 text-center text-muted-foreground">
-								Pas de solution detectee
+								Pas de solution détectée
 							</div>
 						{/if}
 					</Tabs.Content>
@@ -540,7 +540,7 @@
 					Annuler
 				</Button>
 				<Button onclick={handleConvert} disabled={!latexInput.trim() || converting}>
-					{converting ? 'Conversion...' : 'Convertir et Apercu'}
+					{converting ? 'Conversion...' : 'Convertir et Aperçu'}
 				</Button>
 			{:else}
 				<Button variant="outline" onclick={handleBack}>Retour</Button>
@@ -549,7 +549,7 @@
 					disabled={!convertedStatement && !convertedSolution}
 					variant={errorCount > 0 ? 'destructive' : 'default'}
 				>
-					{errorCount > 0 ? 'Importer malgre les erreurs' : 'Importer'}
+					{errorCount > 0 ? 'Importer malgré les erreurs' : 'Importer'}
 				</Button>
 			{/if}
 		</Dialog.Footer>

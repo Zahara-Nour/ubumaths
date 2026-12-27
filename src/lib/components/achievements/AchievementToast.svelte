@@ -78,7 +78,7 @@
 			textColor: 'text-purple-700 dark:text-purple-300',
 			iconColor: 'text-purple-500 dark:text-purple-400',
 			particleColor: '#9333ea',
-			label: 'Epique',
+			label: 'Épique',
 			icon: Crown
 		},
 		legendary: {
@@ -87,7 +87,7 @@
 			textColor: 'text-amber-700 dark:text-amber-300',
 			iconColor: 'text-amber-500 dark:text-amber-400',
 			particleColor: '#f59e0b',
-			label: 'Legendaire',
+			label: 'Légendaire',
 			icon: Gem
 		}
 	};
@@ -183,7 +183,7 @@
 			<div class="mb-3 flex items-center gap-2">
 				<RarityIcon class={cn('h-4 w-4', config.iconColor)} />
 				<span class={cn('text-xs font-semibold tracking-wider uppercase', config.textColor)}>
-					Achievement debloquer!
+					Achievement débloqué !
 				</span>
 			</div>
 
@@ -198,7 +198,7 @@
 						'animate-bounce-subtle'
 					)}
 					role="img"
-					aria-label={`Icone: ${achievement.icon}`}
+					aria-label={`Icône : ${achievement.icon}`}
 				>
 					{achievement.icon}
 				</div>

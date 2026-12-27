@@ -11,8 +11,8 @@ status: en cours
 - **État** : V420 corrigé, commité et poussé sur la branche ; PR **pas encore ouverte**. Verts :
   `check:incremental`, cliquet, tests client (1609) et serveur (5470) ciblés, tests à l'écran
   `constructions`, `questions-paquet4`, `fiches-paquet9` (2938), `base-locale-paquet9` (2986).
-- **Prochaine action** : (1) `pnpm docs:check-a-jour --depuis origin/main` (docs signalées :
-  `Doc-inchangée: accents seulement`) ; (2) ouvrir la PR, `pnpm pr:merger <n>` ; (3) depuis le
+- **Prochaine action** : (1) `Doc-inchangée` déjà dans le commit de code ;
+  (2) ouvrir la PR, `pnpm pr:merger <n>` ; (3) depuis le
   dépôt principal, `pnpm ecarts ajouter V` pour les textes laissés dehors (voir plus bas) ;
   (4) barrer V420 et clore le lot.
 - **En attente de David** : rien (lot sans décision).

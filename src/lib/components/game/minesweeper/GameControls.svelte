@@ -57,7 +57,7 @@
 	// Status
 	const statusMessage = $derived.by(() => {
 		if (gameStatus === 'won') return 'Victoire !';
-		if (gameStatus === 'lost') return 'Defaite';
+		if (gameStatus === 'lost') return 'Défaite';
 		return null;
 	});
 	const statusColor = $derived.by(() => {
@@ -75,9 +75,9 @@
 	const hintDisabled = $derived(!gameInProgress || hintMaxed || isLoading);
 
 	const hintTooltip = $derived.by(() => {
-		const base = 'Indice : revele une cellule sure au hasard.';
-		if (hasHintCards) return `${base} Penalite reduite avec carte VIP.`;
-		return `${base} Coute 5 gidouilles.`;
+		const base = 'Indice : révèle une cellule sûre au hasard.';
+		if (hasHintCards) return `${base} Pénalité réduite avec carte VIP.`;
+		return `${base} Coûte 5 gidouilles.`;
 	});
 
 	// Detector state
@@ -85,9 +85,9 @@
 	const detectorDisabled = $derived(!gameInProgress || hintMaxed || isLoading);
 
 	const detectorTooltip = $derived.by(() => {
-		const base = 'Detecteur : signale une mine au hasard avec un drapeau.';
-		if (hasDetectorCards) return `${base} Penalite reduite avec carte VIP.`;
-		return `${base} Coute 10 gidouilles.`;
+		const base = 'Détecteur : signale une mine au hasard avec un drapeau.';
+		if (hasDetectorCards) return `${base} Pénalité réduite avec carte VIP.`;
+		return `${base} Coûte 10 gidouilles.`;
 	});
 
 	// Freeze state helpers
@@ -96,7 +96,7 @@
 	function freezeTooltip(type: 'freeze' | 'chronostase'): string {
 		const duration = type === 'freeze' ? 60 : 120;
 		const name = type === 'freeze' ? 'Gel Temporaire' : 'Chronostase';
-		return `${name} : gele le chronometre pendant ${duration}s.`;
+		return `${name} : gèle le chronomètre pendant ${duration}s.`;
 	}
 
 	const showPowers = $derived(
@@ -127,7 +127,7 @@
 						'rounded-lg border border-border bg-muted/50 px-4 py-1.5 font-mono',
 						isFrozen && 'border-cyan-500/50 bg-cyan-50 dark:bg-cyan-950/20'
 					)}
-					aria-label="Temps ecoule"
+					aria-label="Temps écoulé"
 				>
 					<span
 						class={cn(
@@ -144,7 +144,7 @@
 			<div
 				class="flex animate-pulse items-center justify-center gap-2 rounded-md bg-cyan-100 px-3 py-1 text-sm font-semibold text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-400"
 			>
-				❄️ Gele : {freezeRemainingSeconds}s
+				❄️ Gelé : {freezeRemainingSeconds}s
 			</div>
 		{/if}
 
@@ -209,7 +209,7 @@
 									<span
 										class="absolute -top-1.5 -right-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-white shadow"
 									>
-										<img src={gidouilleImg} alt="Coute des gidouilles" class="h-4 w-4" />
+										<img src={gidouilleImg} alt="Coûte des gidouilles" class="h-4 w-4" />
 									</span>
 								{/if}
 							{/if}
@@ -261,7 +261,7 @@
 									<span
 										class="absolute -top-1.5 -right-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-white shadow"
 									>
-										<img src={gidouilleImg} alt="Coute des gidouilles" class="h-4 w-4" />
+										<img src={gidouilleImg} alt="Coûte des gidouilles" class="h-4 w-4" />
 									</span>
 								{/if}
 							{/if}

@@ -165,9 +165,9 @@
 		<div class="border-b p-4">
 			<h2 id="confirmation-title" class="flex items-center gap-2 text-xl font-bold">
 				<ArrowRightLeft class="h-6 w-6 text-primary" />
-				Confirmation de l'echange
+				Confirmation de l'échange
 			</h2>
-			<p class="text-sm text-muted-foreground">Verifiez les details et confirmez l'echange</p>
+			<p class="text-sm text-muted-foreground">Vérifiez les détails et confirmez l'échange</p>
 		</div>
 
 		<!-- Content -->
@@ -182,7 +182,7 @@
 							class="flex h-7 w-7 items-center justify-center rounded-full {myConfirmation
 								? 'bg-green-500 text-white'
 								: 'bg-muted-foreground/20'}"
-							title={myConfirmation ? 'Vous avez confirme' : "Vous n'avez pas confirme"}
+							title={myConfirmation ? 'Vous avez confirmé' : "Vous n'avez pas confirmé"}
 						>
 							{#if myConfirmation}
 								<Check class="h-4 w-4" />
@@ -231,8 +231,8 @@
 								? 'bg-green-500 text-white'
 								: 'bg-muted-foreground/20'}"
 							title={partnerConfirmation
-								? `${partnerName} a confirme`
-								: `${partnerName} n'a pas confirme`}
+								? `${partnerName} a confirmé`
+								: `${partnerName} n'a pas confirmé`}
 						>
 							{#if partnerConfirmation}
 								<Check class="h-4 w-4" />

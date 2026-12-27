@@ -56,13 +56,13 @@
 	 */
 	function validateIdentifier(name: string): string | null {
 		if (!name.trim()) {
-			return 'Le nom ne peut pas etre vide';
+			return 'Le nom ne peut pas être vide';
 		}
 		if (!IDENTIFIER_REGEX.test(name)) {
 			return 'Doit commencer par une lettre (a-z, A-Z)';
 		}
 		if (value.includes(name)) {
-			return 'Cette fonction est deja ajoutee';
+			return 'Cette fonction est déjà ajoutée';
 		}
 		if (value.length >= max) {
 			return `Maximum ${max} fonctions`;
@@ -134,12 +134,12 @@
 	<!-- Current selection info -->
 	{#if usingDefaults}
 		<p class="text-sm text-muted-foreground">
-			Par defaut, les fonctions reconnues sont :
+			Par défaut, les fonctions reconnues sont :
 			<span class="font-mono">{DEFAULT_FUNCTIONS.join(', ')}</span>
 		</p>
 	{:else}
 		<p class="text-sm text-muted-foreground">
-			Fonctions personnalisees ({value.length}/{max})
+			Fonctions personnalisées ({value.length}/{max})
 		</p>
 	{/if}
 

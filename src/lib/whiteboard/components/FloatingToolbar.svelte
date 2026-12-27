@@ -78,13 +78,13 @@
 
 	const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
 		plain: 'Vierge',
-		grid: 'Quadrille',
+		grid: 'Quadrillé',
 		ruled: 'Ligne',
-		dotted: 'Pointille',
+		dotted: 'Pointillé',
 		triangular: 'Triangulaire',
-		'triangular-dotted': 'Triangulaire pointille',
+		'triangular-dotted': 'Triangulaire pointillé',
 		hexagonal: 'Hexagonal',
-		'hexagonal-dotted': 'Hexagonal pointille'
+		'hexagonal-dotted': 'Hexagonal pointillé'
 	};
 
 	/** Quick access colors for the toolbar */

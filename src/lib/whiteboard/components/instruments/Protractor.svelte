@@ -193,7 +193,7 @@
 			y={BAR_WIDTH - 2}
 			style="font-family: sans-serif; font-size: 7pt; font-weight: bold; text-anchor: middle; fill: maroon;"
 		>
-			Sesamath
+			Sésamath
 		</text>
 	</g>
 {/if}

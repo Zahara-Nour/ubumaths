@@ -1078,7 +1078,7 @@
 				variant="ghost"
 				size="sm"
 				onclick={toggleFullscreen}
-				title={isFullscreen ? 'Quitter le plein écran (Echap)' : 'Plein écran'}
+				title={isFullscreen ? 'Quitter le plein écran (Échap)' : 'Plein écran'}
 				aria-label={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
 				class="h-7 w-7 p-0"
 			>

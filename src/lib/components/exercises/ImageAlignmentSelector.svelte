@@ -112,7 +112,7 @@
 				onclick={() => handleSelect(option.value)}
 				onkeydown={(e) => handleKeyDown(e, index)}
 				aria-pressed={isSelected}
-				aria-label="{option.label} - {isSelected ? 'selectionne' : 'non selectionne'}"
+				aria-label="{option.label} - {isSelected ? 'sélectionné' : 'non sélectionné'}"
 			>
 				<Icon class="h-4 w-4" aria-hidden="true" />
 				<span class="hidden sm:inline">{option.label}</span>
@@ -124,7 +124,7 @@
 	<div
 		class="mt-2 flex h-12 items-center rounded-md border border-dashed border-border bg-muted/20 px-3"
 		role="region"
-		aria-label="Apercu de l'alignement: {value === 'left'
+		aria-label="Aperçu de l'alignement: {value === 'left'
 			? 'gauche'
 			: value === 'center'
 				? 'centre'

@@ -57,7 +57,7 @@ interface State {
 }
 
 function stepButton(page: Page): Locator {
-	return page.getByTitle('Etape suivante (instantane)');
+	return page.getByTitle('Étape suivante (instantané)');
 }
 
 /** Tape le script dans l'éditeur des essais et attend que le lecteur l'ait pris */
@@ -78,7 +78,7 @@ async function typeScript(page: Page, lines: string[]): Promise<void> {
 	}).toPass({ timeout: 15000 });
 	// La validation est différée (300 ms) puis le lecteur recharge le script :
 	// on attend que son nombre d'étapes ne bouge plus.
-	const total = page.getByText(/Etape \d+ \/ \d+/);
+	const total = page.getByText(/Étape \d+ \/ \d+/);
 	let previous = '';
 	await expect(async () => {
 		await page.waitForTimeout(400); // le lecteur ne signale pas son rechargement
@@ -151,13 +151,13 @@ async function playAll(
 	await page.getByTitle('Recommencer').click();
 	const steps: State[] = [];
 	await expect(stepButton(page)).toBeEnabled();
-	const counter = page.getByText(/Etape \d+ \/ \d+/);
+	const counter = page.getByText(/Étape \d+ \/ \d+/);
 	const currentStep = async (): Promise<number> =>
-		Number(/Etape (\d+) \//.exec(await counter.innerText())?.[1]);
+		Number(/Étape (\d+) \//.exec(await counter.innerText())?.[1]);
 	while (await stepButton(page).isEnabled()) {
 		const before = await currentStep();
 		await stepButton(page).click();
-		// le compteur « Etape n / m » avance quand le lecteur a peint l'étape
+		// le compteur « Étape n / m » avance quand le lecteur a peint l'étape
 		await expect.poll(currentStep).toBe(before + 1);
 		steps.push(await readState(page));
 		const name = shots[steps.length];
@@ -658,7 +658,7 @@ test.describe('lecteur des essais (prof)', () => {
 		await page
 			.locator('.construction-player')
 			.screenshot({ path: `${SHOTS}/1623-ligne-rouge-arret.png` });
-		await page.getByTitle('Etape precedente').click();
+		await page.getByTitle('Étape précédente').click();
 		await expect(arret).toHaveCount(0);
 
 		const horsDroite = await playAll(page, [
@@ -841,13 +841,13 @@ test.describe('pages et droits', () => {
 		await page.waitForLoadState('networkidle');
 		const lecteurs = page.locator('.construction-player');
 		await expect(lecteurs).toHaveCount(3);
-		// Ouverte sur la figure finie : « Etape n / n »
+		// Ouverte sur la figure finie : « Étape n / n »
 		for (let i = 0; i < 3; i++) {
 			const etape = await lecteurs
 				.nth(i)
-				.getByText(/Etape \d+ \/ \d+/)
+				.getByText(/Étape \d+ \/ \d+/)
 				.innerText();
-			const [, courante, total] = /Etape (\d+) \/ (\d+)/.exec(etape)!;
+			const [, courante, total] = /Étape (\d+) \/ (\d+)/.exec(etape)!;
 			expect(courante, `lecteur ${i + 1} ouvert sur la figure finie`).toBe(total);
 		}
 		const premier = lecteurs.first();
@@ -886,7 +886,7 @@ test.describe('pages et droits', () => {
 		expect(toile.width, 'toile réduite à l’écran').toBeLessThanOrEqual(PHONE.width);
 		expect(toile.width).toBeLessThan(500);
 		// boutons lisibles : dans l'écran, au moins 32 px
-		for (const titre of ['Recommencer', 'Lecture', 'Etape suivante (instantane)']) {
+		for (const titre of ['Recommencer', 'Lecture', 'Étape suivante (instantané)']) {
 			const box = (await lecteur.getByTitle(titre).boundingBox())!;
 			expect(box.width, `bouton ${titre}`).toBeGreaterThanOrEqual(32);
 			expect(box.x + box.width).toBeLessThanOrEqual(PHONE.width);
@@ -953,7 +953,7 @@ test.describe('pages et droits', () => {
 			const lecteur = page.locator('.construction-player');
 			await expect(lecteur).toBeVisible();
 			await noHorizontalScroll(page);
-			for (const titre of ['Recommencer', 'Lecture', 'Etape suivante (instantane)']) {
+			for (const titre of ['Recommencer', 'Lecture', 'Étape suivante (instantané)']) {
 				const box = (await lecteur.getByTitle(titre).boundingBox())!;
 				expect(box.x, `bouton ${titre}`).toBeGreaterThanOrEqual(0);
 				expect(box.x + box.width).toBeLessThanOrEqual(taille.width);

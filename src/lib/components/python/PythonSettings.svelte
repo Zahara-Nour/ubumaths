@@ -44,10 +44,10 @@
 		<Dialog.Header>
 			<Dialog.Title class="flex items-center gap-2">
 				<Settings class="size-5" />
-				Parametres de l'editeur
+				Paramètres de l'éditeur
 			</Dialog.Title>
 			<Dialog.Description>
-				Personnalisez l'apparence et le comportement de l'editeur Python.
+				Personnalisez l'apparence et le comportement de l'éditeur Python.
 			</Dialog.Description>
 		</Dialog.Header>
 
@@ -56,17 +56,17 @@
 			<div class="space-y-2">
 				<Label class="flex items-center gap-2 text-sm font-medium">
 					<Palette class="size-4" />
-					Theme de l'editeur
+					Thème de l'éditeur
 				</Label>
 				<MySelect
 					type="single"
 					items={themeItems}
 					value={selectedTheme}
 					onValueChange={handleThemeChange}
-					placeholder="Choisir un theme..."
+					placeholder="Choisir un thème..."
 				/>
 				<p class="text-xs text-muted-foreground">
-					Le theme sera applique immediatement a l'editeur.
+					Le thème sera appliqué immédiatement à l'éditeur.
 				</p>
 			</div>
 
@@ -81,7 +81,7 @@
 						variant="outline"
 						size="icon"
 						onclick={() => pythonStore.decreaseFontSize()}
-						aria-label="Reduire la taille"
+						aria-label="Réduire la taille"
 						class="size-9"
 					>
 						<Minus class="size-4" />
@@ -99,7 +99,7 @@
 						<Plus class="size-4" />
 					</Button>
 				</div>
-				<p class="text-xs text-muted-foreground">Ajustez la taille du texte dans l'editeur.</p>
+				<p class="text-xs text-muted-foreground">Ajustez la taille du texte dans l'éditeur.</p>
 			</div>
 
 			<!-- Pedagogic Errors Toggle -->
@@ -107,7 +107,7 @@
 				<div class="flex items-center justify-between">
 					<Label for="pedagogic-errors" class="flex items-center gap-2 text-sm font-medium">
 						<GraduationCap class="size-4" />
-						Messages d'erreur pedagogiques
+						Messages d'erreur pédagogiques
 					</Label>
 					<Switch
 						id="pedagogic-errors"
@@ -116,7 +116,7 @@
 					/>
 				</div>
 				<p class="text-xs text-muted-foreground">
-					Affiche des explications en francais pour les erreurs Python courantes.
+					Affiche des explications en français pour les erreurs Python courantes.
 				</p>
 			</div>
 		</div>

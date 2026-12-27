@@ -55,7 +55,7 @@ function canvasWidth(container: HTMLElement): number {
 
 async function next(container: HTMLElement, times = 1): Promise<void> {
 	const button = container.querySelector<HTMLButtonElement>(
-		'button[title="Etape suivante (instantane)"]'
+		'button[title="Étape suivante (instantané)"]'
 	);
 	if (!button) throw new Error('bouton « étape suivante » introuvable');
 	for (let i = 0; i < times; i++) await userEvent.click(button);
@@ -91,7 +91,7 @@ describe('ConstructionPlayer — instruments à l’arrêt entre deux étapes', 
 		await expect.poll(() => shownInstruments(container)).toEqual(['pencil', 'ruler']);
 		const pencilX = instrumentX(container, 'pencil');
 		await next(container);
-		await expect.poll(() => container.textContent).toContain('Etape 4 / 6');
+		await expect.poll(() => container.textContent).toContain('Étape 4 / 6');
 		expect(shownInstruments(container)).toEqual(['pencil', 'ruler']);
 		expect(instrumentX(container, 'pencil')).toBeCloseTo(pencilX);
 	});
@@ -99,14 +99,14 @@ describe('ConstructionPlayer — instruments à l’arrêt entre deux étapes', 
 	it('étape suivante qui crée un point : les instruments disparaissent', async () => {
 		const { container } = await render(ConstructionPlayer, { script: SCRIPT });
 		await next(container, 5);
-		await expect.poll(() => container.textContent).toContain('Etape 5 / 6');
+		await expect.poll(() => container.textContent).toContain('Étape 5 / 6');
 		expect(shownInstruments(container)).toEqual([]);
 	});
 
 	it('fin de toute la construction : figure finale sans instrument', async () => {
 		const { container } = await render(ConstructionPlayer, { script: SCRIPT });
 		await next(container, 6);
-		await expect.poll(() => container.textContent).toContain('Etape 6 / 6');
+		await expect.poll(() => container.textContent).toContain('Étape 6 / 6');
 		expect(shownInstruments(container)).toEqual([]);
 	});
 
