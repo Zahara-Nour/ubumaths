@@ -10,7 +10,7 @@
  * fait rien bouger ; un lien vers une ancre y mène.
  */
 
-import { afterNavigate, snapshot } from '$app/navigation';
+import { afterNavigate, beforeNavigate, snapshot } from '$app/navigation';
 
 // Types
 
@@ -24,6 +24,10 @@ interface ChangementDePage {
 // Constantes
 
 const ID_DU_CADRE = 'contenu-principal';
+// Au retour, temps laissé à une liste chargée après l'affichage pour atteindre sa hauteur
+const ATTENTE_DU_CONTENU = 5000;
+// Gestes qui reprennent la main sur le défilement
+const GESTES = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
 
 // Functions
 
@@ -58,6 +62,35 @@ function placer(top: number): void {
 	cadre()?.scrollTo({ top, behavior: 'instant' });
 }
 
+/**
+ * Rend sa position à une page retrouvée. Si elle est encore trop courte (liste chargée après
+ * l'affichage), recommence quand elle grandit, jusqu'à la bonne hauteur, un geste de
+ * l'utilisateur ou la fin de l'attente. Rend de quoi arrêter.
+ */
+function retrouver(top: number): () => void {
+	placer(top);
+	const element = cadre();
+	if (element === null || Math.abs(element.scrollTop - top) <= 1) return () => {};
+
+	const observateur = new ResizeObserver(() => {
+		placer(top);
+		if (Math.abs(element.scrollTop - top) <= 1) arreter();
+	});
+	const minuterie = setTimeout(arreter, ATTENTE_DU_CONTENU);
+
+	function arreter() {
+		clearTimeout(minuterie);
+		observateur.disconnect();
+		for (const geste of GESTES) window.removeEventListener(geste, arreter, true);
+	}
+
+	for (const enfant of element.children) observateur.observe(enfant);
+	for (const geste of GESTES) {
+		window.addEventListener(geste, arreter, { capture: true, passive: true });
+	}
+	return arreter;
+}
+
 /** Pour une liste qui charge sa page suivante sans changer de page SvelteKit */
 export function remonterEnHaut(): void {
 	placer(0);
@@ -77,6 +110,10 @@ function viseUneAncre(url: URL): boolean {
 
 /** À appeler une fois, à l'initialisation du layout racine */
 export function gererLeDefilementDesPages(): void {
+	let arreterLaRecherche = () => {};
+
+	beforeNavigate(() => arreterLaRecherche());
+
 	afterNavigate((navigation) => {
 		if (navigation.to === null || viseUneAncre(navigation.to.url)) return;
 		if (doitRemonterEnHaut(navigation)) placer(0);
@@ -87,6 +124,9 @@ export function gererLeDefilementDesPages(): void {
 	snapshot<number>({
 		id: 'defilement-du-cadre',
 		capture: () => cadre()?.scrollTop ?? 0,
-		restore: placer
+		restore: (top) => {
+			arreterLaRecherche();
+			arreterLaRecherche = retrouver(top);
+		}
 	});
 }

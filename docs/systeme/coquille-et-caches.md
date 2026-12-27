@@ -297,12 +297,15 @@ SvelteKit remet en haut et mémorise. Le layout racine appelle donc `gererLeDefi
 
 - une page neuve, ou la page suivante d'une liste (seul `page` change dans l'adresse), s'ouvre en haut ;
 - « Précédent » et « Suivant » du navigateur retrouvent la page là où on l'avait laissée (`snapshot`
-  de `$app/navigation`, une position par entrée de l'historique), un rechargement aussi ;
+  de `$app/navigation`, une position par entrée de l'historique), un rechargement aussi ; si une liste arrive après
+  l'affichage, la position est rendue quand la page est assez haute (5 s au plus, un geste arrête) ;
 - un filtre ou un onglet qui change l'adresse sans changer de page ne fait rien bouger ;
-- un lien vers une ancre présente dans la page y mène.
+- un lien vers une ancre présente dans la page y mène ; « Précédent » après une ancre de la **même**
+  page ne ramène pas à la position d'avant (SvelteKit ne garde alors que celle de la fenêtre).
 
 `BackLink` est un lien ordinaire : il ouvre la page parente en haut. Une liste qui charge sa page
-suivante par `fetch` appelle `remonterEnHaut` elle-même (banque d'exercices). ⚠️ Réécrire l'adresse à
+suivante par `fetch` appelle `remonterEnHaut` elle-même (banque d'exercices, documents) ; un tableau paginé au milieu d'une page
+(modération, signalements) reste en place. ⚠️ Réécrire l'adresse à
 la main se fait avec `history.replaceState(history.state, …)`, jamais `{}` : sans les repères que
 SvelteKit y range, « Précédent » change l'adresse sans changer la page.
 

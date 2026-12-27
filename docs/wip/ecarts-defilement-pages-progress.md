@@ -1,7 +1,7 @@
 ---
 title: Lot defilement-pages — une page neuve s'ouvre en haut (V423)
 date: 2026-12-27
-status: codé, PR à ouvrir
+status: PR ouverte
 ---
 
 # Lot `defilement-pages` (V423)
@@ -10,8 +10,8 @@ status: codé, PR à ouvrir
 
 _Mis à jour le 2026-12-27, avant la PR._
 
-- **État** : codé, tests verts (unitaires et à l'écran), revue en cours.
-- **Prochaine action** : ouvrir la PR, la merger quand la CI est verte, puis clore le lot (étape 7 de
+- **État** : codé, relu, tests verts (unitaires et à l'écran), PR ouverte.
+- **Prochaine action** : merger quand la CI est verte (`pnpm pr:merger`), puis clore le lot (étape 7 de
   `/prendre-lot`).
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
@@ -48,5 +48,14 @@ SvelteKit ne remet en haut, ne mémorise et ne rétablit que la fenêtre. Passag
 - Banque d'exercices : la pagination par `fetch` remonte en haut ; `history.replaceState({}, …)`
   effaçait les repères de SvelteKit, « Précédent » n'y ramenait plus (test rouge avec `{}`, vert
   avec `history.state`). Même correction sur `/exercice/[slug]` et `/python`, sans test propre.
-- Tests : `defilement-des-pages.test.ts` (15), `e2e/verifs/defilement-pages.spec.ts` (4).
+- Tests : `defilement-des-pages.test.ts` (15), `e2e/verifs/defilement-pages.spec.ts` (5).
 - Ancre vers une autre page (`/shtam?page=2#…`) : essayée à la main dans Chromium, elle y mène.
+
+## Revue (`code-reviewer`, rien de bloquant)
+
+- Corrigé : au retour, une liste chargée après l'affichage perdait la position (« Mes documents » :
+  3000 → 1018) ; la position est rendue quand la page a grandi. « Mes documents » remonte en paginant.
+- Laissé : modération et signalements, tableaux au milieu d'une page, restent en place.
+- Laissé (déjà le cas avant) : « Précédent » après une ancre de la même page reste sur l'ancre
+  (écrit dans `coquille-et-caches.md`) ; banque d'exercices en page 2, le lien du menu vers la même
+  banque ne remonte pas, SvelteKit ignorant l'adresse réécrite à la main.
