@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26 : 6 brouillons rangés en prod, relecture de David attendue._
+_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 tranchée), relecture des 6 brouillons attendue._
 
 - **État** : nouveau tirage en prod (0.183.0) ; 6 brouillons créés, rangés et tagués (#4693, migration appliquée).
 - **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les publier.
-- **Prochaine action** (possible sans attendre la relecture) : phase 0 de la PR 3, la récréation, dans un worktree
-  neuf.
+- **Prochaine action** (possible sans attendre la relecture) : suite de la phase 0 de la PR 3, la récréation (questions
+  à partir de Q16, en bas du journal) ; puis un worktree neuf pour coder.
 - **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
   dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
   `'verifs/<fichier>\.spec'`, pas `peages`.
@@ -221,3 +221,17 @@ Aucun modèle en prod ne contient ` ```traverser ` (compté le 2026-12-26) : le 
   200 000 tirages) → 20 000 essais au lieu de 10 000 (environ 70 ms au pire). 0 grille au-delà de 200 sur les 1 800 tirées
   des modèles 03, 04 et 06. Coup de pouce et corrigé des distances expliquent `|x + 3| < 5`. Les 6 modèles vus en
   375 px (grande grille de chacun, coup de pouce ouvert, corrigé) : rien ne déborde, 0 erreur console.
+
+## PR 3 : la récréation, phase 0 (ouverte le 2026-12-27)
+
+Déjà acquis : chaque grille vérifiée compte comme une réponse (ADR 0060), donc les 6 modèles doivent être publiés avant
+l'ouverture du jeu ; `traverser` est déjà dans `CHALLENGE_KINDS`.
+
+**Questions à David, une par une**
+
+- **Q15** : une seule campagne, ou deux ? → **Deux (David, 2026-12-27)**, de 9 à 12 grilles, ouvertes toutes les deux
+  dès le départ : « Les Péages » (relatifs, 5e et 4e) et « Les Écluses de Turingrad » (distances, 2de). Jeu, juge et
+  gidouille du jour communs.
+- **Q16** : l'élève voit-il son nombre changer pendant qu'il avance (Q5, à reposer pour la récréation) ? → posée.
+- **À poser ensuite** : jouable sans compte ; grille du jour et classement (une, ou une par campagne) ; gains ; nombre
+  exact de grilles par campagne ; ligne du Compendium.
