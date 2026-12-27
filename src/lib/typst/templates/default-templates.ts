@@ -102,7 +102,7 @@ export const DEFAULT_TEMPLATE_IDS = {
 export const STANDARD_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.standard,
 	name: 'Standard',
-	description: 'Mise en page basique avec titre, informations élève et exercices',
+	description: 'Mise en page basique avec titre, informations eleve et exercices',
 	type: 'worksheet',
 	is_system: true,
 	placeholders: COMMON_PLACEHOLDERS,
@@ -286,7 +286,7 @@ export const ASSESSMENT_TEMPLATE: DefaultTemplate = {
 export const EXAM_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.exam,
 	name: 'Examen',
-	description: "Mise en page officielle d'examen avec en-tête, consignes et ligne de signature",
+	description: "Mise en page officielle d'examen avec en-tete, consignes et ligne de signature",
 	type: 'exam',
 	is_system: true,
 	placeholders: [
@@ -420,7 +420,7 @@ export const EXAM_TEMPLATE: DefaultTemplate = {
 export const HOMEWORK_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.homework,
 	name: 'Devoirs',
-	description: 'Mise en page simple pour devoirs à la maison',
+	description: 'Mise en page simple pour devoirs a la maison',
 	type: 'homework',
 	is_system: true,
 	placeholders: [
@@ -534,7 +534,7 @@ ${HEADER_NOTES}
 export const QUIZ_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.quiz,
 	name: 'Quiz',
-	description: 'Format quiz rapide avec questions numérotées',
+	description: 'Format quiz rapide avec questions numerotees',
 	type: 'quiz',
 	is_system: true,
 	placeholders: COMMON_PLACEHOLDERS,
@@ -619,7 +619,7 @@ export const QUIZ_TEMPLATE: DefaultTemplate = {
 export const MINIMAL_TEMPLATE: DefaultTemplate = {
 	id: DEFAULT_TEMPLATE_IDS.minimal,
 	name: 'Minimaliste',
-	description: 'Mise en page épurée et minimaliste',
+	description: 'Mise en page epuree et minimaliste',
 	type: 'worksheet',
 	is_system: true,
 	placeholders: COMMON_PLACEHOLDERS,
