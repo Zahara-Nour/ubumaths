@@ -1,7 +1,7 @@
 ---
 rubrique: contenus
 couvre:
-  - 'src/lib/server/{chapter*,chapters*,series-mastery,content-owner,template-content,template-guard,template-preview,class-sessions,course-share-tokens,curriculum*,journal*,programme-tree,programme-tags,school-year}.ts'
+  - 'src/lib/server/{chapter*,chapters*,series-mastery,content-owner,template-content,template-guard,template-preview,template-preview-access,class-sessions,course-share-tokens,curriculum*,journal*,programme-tree,programme-tags,school-year}.ts'
   - 'src/lib/server/validation/{chapter*,chapters,curriculum,journal,academic}.ts'
   - 'src/lib/server/progression/**'
   - 'src/lib/server/programmes/**'
@@ -274,7 +274,8 @@ _Vérifié le 2026-12-08._
 | `chapter-template-copy.ts`   | Aides de « Faire un modèle » : `readChapterContent`, `copyContentToTemplate` (lignes et fichiers copiés chez le modèle), `adoptMappedRows` (le chapitre adopte ses copies), `LINKED_TABLES_SECTIONS_LAST`. Sans module virtuel SvelteKit : importable par `tsx`.                                                                   |
 | `template-content.ts`        | Contenu POSSÉDÉ par un modèle (ADR 0029) : `listTemplateContent`, `templateHasContent`, `retireTemplateElement`, `copyStoredFile`, `removeStoredFiles`.                                                                                                                                                                            |
 | `content-owner.ts`           | Propriétaire d'un contenu (`ContentOwner` : chapitre ou modèle) : colonne, insertion, dossier `chapters/<id>/` ou `templates/<id>/`, chemin neuf d'un fichier.                                                                                                                                                                     |
-| `template-preview.ts`        | Aperçu « Voir comme un élève » d'un modèle : `buildTemplatePreview` (pur : plan rangé comme `buildChapterPlan`, bloc « Je vérifie… », fiches en brouillon écartées, liens vers les pages du professeur) et `loadTemplatePreview` (lit titres, séries, notions aux droits du professeur).                                           |
+| `template-preview.ts`        | Aperçu « Voir comme un élève » d'un modèle : `buildTemplatePreview` (pur : plan rangé comme `buildChapterPlan`, bloc « Je vérifie… », fiches en brouillon écartées, liens vers les pages de l'aperçu) et `loadTemplatePreview` (lit titres, fiches, séries, notions aux droits du professeur).                                     |
+| `template-preview-access.ts` | `requireTemplatePreview` : garde des pages de l'aperçu (professeur propriétaire, sinon 404), rend le contenu non retiré.                                                                                                                                                                                                           |
 | `template-guard.ts`          | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403 ; 500 si la lecture échoue), pour les routes et actions du contenu d'un modèle.                                                                                                                                                       |
 | `chapter-template-points.ts` | Points du programme d'un modèle (ADR 0055) : `loadTemplateProgramme` (arbre des niveaux du modèle, ou de tous les niveaux s'il n'en a pas, archivés reliés gardés ; points reliés ; autres modèles du prof qui relient chaque point).                                                                                              |
 
@@ -714,23 +715,33 @@ après la garde de publication.
   sa section **à l'insertion** (`nextSectionOrder` puis `insert*(…, placement)`) : la base crée ses
   lignes de lien à l'insertion même, et un rangement après coup les laisserait en « Non classé ».
 - **Voir comme un élève** (`contenu/templates/[templateId]/apercu`, bouton sur la page du modèle) :
-  le modèle rendu comme le chapitre d'une classe liée, en lecture seule (aucune classe, aucun élève,
-  aucune action). Garde : professeur propriétaire ; un modèle d'un autre professeur rend 404 (la page du modèle répond 403).
+  le modèle rendu comme le chapitre d'une classe liée (aucune classe, aucun élève, aucune écriture).
+  Garde : professeur propriétaire ; un modèle d'un autre professeur rend 404 (la page du modèle répond
+  403), comme une ressource absente du contenu non retiré (`requireTemplatePreview`,
+  `server/template-preview-access.ts`).
   C'est le chapitre tel qu'un élève le verra quand le professeur aura publié dans sa classe ce que le modèle y apporte (un ajout arrive dans le chapitre lié préparé, non publié ; une fiche publiée du modèle est montrée même si elle n'est pas encore distribuée).
   `loadTemplatePreview` relit le contenu NON RETIRÉ (`listTemplateContent`) et le range comme
-  `buildChapterPlan` ; une fiche en brouillon n'y figure pas (un élève ne la verrait pas). Mêmes
-  composants que le lien de consultation (`ResourceRow`, `ChapterSeriesCard`, `ChapterCheckBlock`),
-  sans cases d'objectifs ni révision ; la maîtrise est celle d'un élève qui n'a rien fait (« 0 / 6 »). Une partie illisible (fiches, exercices, séries,
-  exercices Blocs)
-  est nommée dans un message, le reste s'affiche ; sans rien à montrer : « Ce modèle est encore
-  vide. ». Une série se **lance comme chez l'élève** (même lien, même
-  forme ; décision de David du 2026-12-27, qui remplace la page de modification) et « Quitter » ramène
-  à l'aperçu (`practiceReturn`). Les autres ressources ouvrent la page que le professeur a déjà :
-  fichier (`/api/documents/<id>`, ou Drive en `https:`), exercice (`contenu/exercices/<id>`), fiche
-  (`contenu/worksheets/<id>`), exercice Blocs non archivé
-  (`/blocs/exercices/<id>`). Ces pages reviennent à l'aperçu par
-  `?depuis=apercu-modele&modele=<uuid>` (`templatePreviewHref`, `fromTemplatePreview`,
-  `templatePreviewReturn` dans `navigation/return-links.ts` ; l'UUID est validé, jamais d'URL libre).
+  `buildChapterPlan` ; une fiche en brouillon ou sans version prête n'y figure pas. Tout s'ouvre
+  comme chez l'élève (décision de David du 2026-12-27) :
+  - **objectifs** : mêmes cases et même avancement (`ChecklistSection`, `ChapterProgressIndicator`),
+    cochés à l'écran seulement ;
+  - **série** : lancée par le même lien, « Quitter » ramène à l'aperçu (`practiceReturn`) ; maîtrise
+    d'un élève qui n'a rien fait (« 0 / 6 ») ;
+  - **exercice** (`…/apercu/exercice/<id>`) : l'écran élève (`StudentExerciseScreen`), sans
+    affectation ; « complété » ne change qu'à l'écran, ni « vu » ni « complété » ne partent ;
+  - **fiche** : la carte de l'élève (`WorksheetCard`) puis `…/apercu/fiche/<id>`, l'écran élève
+    (`StudentWorksheetScreen`) « comme distribuée sans rien régler » (`loadPreviewWorksheet`) :
+    dernière version prête, déclinaison principale, guidage par défaut, sans date ni correction.
+    Hors affectation : valeurs de la fiche et ordre des positions, même si la fiche mélange. La
+    maîtrise bascule à l'écran, les signalements sont vides et rien ne part (ni réglage de PDF) ; le
+    tuteur, qui écrit des conversations, est remplacé par une phrase ;
+  - fichier (`/api/documents/<id>`, ou Drive en `https:`) ; exercice Blocs non archivé
+    (`/blocs/exercices/<id>`, retour par `?depuis=apercu-modele&modele=<uuid>`).
+
+  Pas de bouton de révision : son paquet n'existe que pour le chapitre d'une classe. Une partie
+  illisible (fiches, exercices, séries, exercices Blocs) est nommée dans un message, le reste
+  s'affiche ; sans rien à montrer : « Ce modèle est encore vide. ».
+
 - **Tester une série** (prof) : bouton ▶ sur chaque ligne de série de l'éditeur
   (`ChapterSectionsEditor`, `launchHref`), dans un modèle comme dans le chapitre d'une classe ;
   « Quitter » ramène au modèle (`fromTemplateEditor`) ou au chapitre (`fromClassChapter`). Sur la page

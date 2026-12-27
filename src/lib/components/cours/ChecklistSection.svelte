@@ -18,18 +18,25 @@
 	import { enhance } from '#lib/utils/enhance.ts';
 
 	// Item with progress included
-	type ChecklistItemWithProgress = ChapterChecklistItem & {
+	type ChecklistItemWithProgress = Pick<
+		ChapterChecklistItem,
+		'id' | 'content' | 'description' | 'displayOrder'
+	> & {
 		isCompleted: boolean;
-		completedAt: string | null;
 	};
 
 	// Props
 	interface Props {
 		items: ChecklistItemWithProgress[];
 		progress: ChapterProgress;
+		/**
+		 * Aperçu d'un modèle : cocher ne passe par aucun formulaire, la page garde l'état
+		 * à l'écran. Absent : la coche s'enregistre (action `toggleChecklist`).
+		 */
+		onToggle?: (itemId: string, completed: boolean) => void;
 	}
 
-	let { items, progress: _progress }: Props = $props();
+	let { items, progress: _progress, onToggle }: Props = $props();
 
 	// Calculate completion statistics
 	const completedCount = $derived(items.filter((item) => item.isCompleted).length);
@@ -101,33 +108,41 @@
 							completed ? 'bg-green-50 dark:bg-green-900/20' : 'bg-muted/50 hover:bg-muted'
 						)}
 					>
-						<form
-							method="POST"
-							action="?/toggleChecklist"
-							use:enhance={() => {
-								// Optimistic update
-								optimisticUpdates[item.id] = !completed;
-								return async ({ update }) => {
-									await update();
-									// Clear optimistic state after server response
-									delete optimisticUpdates[item.id];
-								};
-							}}
-						>
-							<input type="hidden" name="checklistItemId" value={item.id} />
-							<input type="hidden" name="isCompleted" value={!completed} />
+						{#if onToggle}
 							<MyCheckbox
 								checked={completed}
-								onCheckedChange={() => {
-									// Trigger form submission
-									const form = document
-										.querySelector(`form[action="?/toggleChecklist"] input[value="${item.id}"]`)
-										?.closest('form');
-									form?.requestSubmit();
-								}}
+								onCheckedChange={() => onToggle(item.id, !completed)}
 								class="mt-0.5"
 							/>
-						</form>
+						{:else}
+							<form
+								method="POST"
+								action="?/toggleChecklist"
+								use:enhance={() => {
+									// Optimistic update
+									optimisticUpdates[item.id] = !completed;
+									return async ({ update }) => {
+										await update();
+										// Clear optimistic state after server response
+										delete optimisticUpdates[item.id];
+									};
+								}}
+							>
+								<input type="hidden" name="checklistItemId" value={item.id} />
+								<input type="hidden" name="isCompleted" value={!completed} />
+								<MyCheckbox
+									checked={completed}
+									onCheckedChange={() => {
+										// Trigger form submission
+										const form = document
+											.querySelector(`form[action="?/toggleChecklist"] input[value="${item.id}"]`)
+											?.closest('form');
+										form?.requestSubmit();
+									}}
+									class="mt-0.5"
+								/>
+							</form>
+						{/if}
 
 						<div class="min-w-0 flex-1">
 							<p

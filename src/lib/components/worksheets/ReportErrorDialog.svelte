@@ -15,10 +15,19 @@
 		exercisePosition: number;
 		onOpenChange: (open: boolean) => void;
 		onReportCreated: (report: StudentErrorReportView) => void;
+		/** Aperçu : rien n'est envoyé */
+		preview?: boolean;
 	}
 
-	let { open, assignmentId, exerciseId, exercisePosition, onOpenChange, onReportCreated }: Props =
-		$props();
+	let {
+		open,
+		assignmentId,
+		exerciseId,
+		exercisePosition,
+		onOpenChange,
+		onReportCreated,
+		preview = false
+	}: Props = $props();
 
 	// Form state - use both value (for char counting) and jsonValue (for storage)
 	let htmlValue = $state('');
@@ -39,6 +48,12 @@
 
 	async function handleSubmit() {
 		if (!isValid || isSubmitting) return;
+
+		if (preview) {
+			toaster.info('Aperçu : le signalement n’est pas envoyé');
+			onOpenChange(false);
+			return;
+		}
 
 		isSubmitting = true;
 

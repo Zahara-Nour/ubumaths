@@ -29,9 +29,11 @@
 
 	interface Props {
 		worksheet: StudentWorksheetListItem;
+		/** Autre destination que la page élève (aperçu d'un modèle) */
+		href?: string;
 	}
 
-	let { worksheet }: Props = $props();
+	let { worksheet, href }: Props = $props();
 
 	// Get icon and label for worksheet type
 	function getTypeInfo(type: WorksheetType): { icon: typeof FileText; label: string } {
@@ -171,7 +173,7 @@
 		<Button
 			variant="outline"
 			class="w-full"
-			href="/dashboard/student/worksheets/{worksheet.assignment_id}"
+			href={href ?? `/dashboard/student/worksheets/${worksheet.assignment_id}`}
 		>
 			Voir la fiche
 			<ArrowRight class="ml-2 h-4 w-4" />

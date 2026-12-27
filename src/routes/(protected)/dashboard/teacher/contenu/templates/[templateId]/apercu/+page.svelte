@@ -2,23 +2,29 @@
 	Aperçu d'un modèle de chapitre — « Voir comme un élève »
 	========================================================
 
-	Ce que verrait un élève d'une classe liée à ce modèle, en lecture seule.
-	Le plan arrive DÉJÀ rangé et filtré par `buildTemplatePreview` : ne rien
-	filtrer ici. Mêmes composants que le lien de consultation (`ResourceRow`,
-	`ChapterSeriesCard`, `ChapterCheckBlock`) ; pas de cases d'objectifs, pas de
-	révision.
+	Ce que verrait un élève d'une classe liée à ce modèle. Le plan arrive DÉJÀ
+	rangé et filtré par `buildTemplatePreview` : ne rien filtrer ici. Les
+	composants sont ceux de la page de chapitre de l'élève (lignes, carte de
+	fiche, objectifs et leur avancement, séries) ; pas de révision, son paquet
+	n'existe que pour le chapitre d'une classe.
 
-	Une série se lance comme chez l'élève ; exercice et fiche ouvrent la page que le
-	professeur a déjà. Toutes reviennent ici (`?depuis=apercu-modele`).
+	Cocher un objectif ne vaut que pour l'écran : rien n'est enregistré.
 -->
 <script lang="ts">
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
-	import { ChapterCheckBlock, ChapterSeriesCard } from '#lib/components/cours/index.ts';
+	import {
+		ChapterCheckBlock,
+		ChapterProgressIndicator,
+		ChapterSeriesCard,
+		ChecklistSection
+	} from '#lib/components/cours/index.ts';
+	import TemplatePreviewBanner from '#lib/components/cours/TemplatePreviewBanner.svelte';
+	import WorksheetCard from '#lib/components/student/worksheets/WorksheetCard.svelte';
 	import ResourceRow from '#lib/components/cours/ResourceRow.svelte';
 	import { documentKind, groupPlanItems } from '#lib/components/cours/plan-groups.ts';
-	import { getChapterColorClasses } from '#lib/types/chapters.ts';
-	import { Eye, Target } from '@lucide/svelte';
+	import { getChapterColorClasses, type ChapterProgress } from '#lib/types/chapters.ts';
+	import { SvelteSet } from 'svelte/reactivity';
 	import type { PageData } from './$types';
 
 	// Types
@@ -29,15 +35,38 @@
 	const colorClasses = $derived(getChapterColorClasses(data.template.color));
 	const modeleHref = $derived(`/dashboard/teacher/contenu/templates/${data.template.id}`);
 
-	/** Documents, exercices et fiches en lignes ; objectifs et séries restent des blocs. */
+	/** Documents et exercices en lignes, comme chez l'élève. */
 	function isRow(item: PlanItem): boolean {
-		return (
-			item.kind === 'document' ||
-			item.kind === 'exercise' ||
-			item.kind === 'worksheet' ||
-			item.kind === 'blockly'
-		);
+		return item.kind === 'document' || item.kind === 'exercise' || item.kind === 'blockly';
 	}
+
+	/** Objectifs cochés à l'écran seulement : rien ne part. */
+	const checked = new SvelteSet<string>();
+
+	function toggleObjective(itemId: string, completed: boolean) {
+		if (completed) checked.add(itemId);
+		else checked.delete(itemId);
+	}
+
+	function withChecks(items: Extract<PlanItem, { kind: 'checklist' }>['items']) {
+		return items.map((item) => ({ ...item, isCompleted: checked.has(item.id) }));
+	}
+
+	/** L'avancement du chapitre, calculé comme celui de l'élève. */
+	const progress = $derived.by((): ChapterProgress => {
+		const objectives = data.preview.plan.flatMap((section) =>
+			section.items.flatMap((item) => (item.kind === 'checklist' ? item.items : []))
+		);
+		const done = objectives.filter((item) => checked.has(item.id)).length;
+		return {
+			chapterId: data.template.id,
+			studentId: '',
+			totalChecklistItems: objectives.length,
+			completedChecklistItems: done,
+			checklistProgress: objectives.length > 0 ? Math.round((done / objectives.length) * 100) : 0,
+			lastActivityAt: null
+		};
+	});
 
 	/** « Une partie du chapitre (fiches, séries) n'a pas pu être chargée. » */
 	const manquant = $derived(data.preview.unavailable.join(', '));
@@ -50,21 +79,20 @@
 <main class="container mx-auto max-w-4xl px-4 py-6">
 	<BackLink href={modeleHref} label="Retour au modèle" />
 
-	<!-- Le professeur ne doit pas croire que cette page est celle d'une classe. -->
-	<div
-		class="mb-6 flex items-start gap-2 rounded-lg border border-dashed bg-muted/40 px-3 py-2 text-sm text-muted-foreground"
-		role="note"
-	>
-		<Eye class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-		<p>Aperçu : ce que verra un élève d'une classe liée à ce modèle. Rien n'est enregistré.</p>
-	</div>
+	<TemplatePreviewBanner />
 
-	<div class="mb-8 space-y-1.5 border-b-2 border-foreground pb-4">
-		<p class="text-xs font-semibold tracking-wider uppercase {colorClasses.text}">Chapitre</p>
-		<h1 class="text-2xl! leading-tight! text-balance">{data.template.title}</h1>
-		{#if data.template.description}
-			<p class="text-muted-foreground">{data.template.description}</p>
-		{/if}
+	<div class="mb-8 space-y-4 border-b-2 border-foreground pb-4">
+		<!-- Même bandeau de chapitre que chez l'élève, avancement compris. -->
+		<div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+			<div class="min-w-0 flex-1 space-y-1.5">
+				<p class="text-xs font-semibold tracking-wider uppercase {colorClasses.text}">Chapitre</p>
+				<h1 class="text-2xl! leading-tight! text-balance">{data.template.title}</h1>
+				{#if data.template.description}
+					<p class="text-muted-foreground">{data.template.description}</p>
+				{/if}
+			</div>
+			<ChapterProgressIndicator {progress} />
+		</div>
 	</div>
 
 	{#if data.preview.unavailable.length > 0}
@@ -109,33 +137,19 @@
 										/>
 									{:else if item.kind === 'exercise'}
 										<ResourceRow title={item.title} kind="exercise" href={item.href} />
-									{:else if item.kind === 'worksheet'}
-										<ResourceRow title={item.title} kind="worksheet" href={item.href} />
 									{:else if item.kind === 'blockly'}
 										<ResourceRow title={item.title} kind="blocks" href={item.href} />
 									{/if}
 								{/each}
 							</ul>
+						{:else if group.item.kind === 'worksheet'}
+							<WorksheetCard worksheet={group.item.worksheet} href={group.item.href} />
 						{:else if group.item.kind === 'checklist'}
-							<!-- Texte seul : aucune progression à cocher dans un aperçu. -->
-							<Card.Root>
-								<Card.Content class="space-y-2 p-4">
-									<div class="flex items-center gap-2 text-sm font-medium">
-										<Target class="h-4 w-4" aria-hidden="true" />
-										Objectifs
-									</div>
-									<ul class="list-disc space-y-1 pl-6 text-sm">
-										{#each group.item.items as objectif (objectif.id)}
-											<li>
-												{objectif.content}
-												{#if objectif.description}
-													<span class="block text-muted-foreground">{objectif.description}</span>
-												{/if}
-											</li>
-										{/each}
-									</ul>
-								</Card.Content>
-							</Card.Root>
+							<ChecklistSection
+								items={withChecks(group.item.items)}
+								{progress}
+								onToggle={toggleObjective}
+							/>
 						{:else if group.item.kind === 'series'}
 							<ChapterSeriesCard series={group.item.series} />
 						{/if}

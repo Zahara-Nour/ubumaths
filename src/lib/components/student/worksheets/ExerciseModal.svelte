@@ -48,6 +48,8 @@
 		 * quittée. Le serveur refuse déjà ses écritures ; on ne les propose pas.
 		 */
 		readOnly?: boolean;
+		/** Aperçu d'un modèle : ni signalement envoyé, ni tuteur (il écrit des conversations) */
+		preview?: boolean;
 		onMasteryChange: (status: MasteryStatus) => void;
 		onReportCreated: (worksheetExerciseId: string, report: StudentErrorReportView) => void;
 	}
@@ -61,6 +63,7 @@
 		assignmentId,
 		reportsMap,
 		readOnly = false,
+		preview = false,
 		onOpenChange,
 		onNavigate,
 		onMasteryChange,
@@ -156,6 +159,12 @@
 	}
 </script>
 
+{#snippet tutorUnavailable()}
+	<p class="flex h-full items-center justify-center p-6 text-center text-muted-foreground">
+		Le tuteur n'est pas disponible dans l'aperçu.
+	</p>
+{/snippet}
+
 <Dialog.Root {open} {onOpenChange}>
 	<Dialog.Content
 		class="fixed inset-0 !top-0 !left-0 z-50 flex h-screen !max-h-none w-screen !max-w-none !translate-x-0 !translate-y-0 flex-col rounded-none border-none p-0"
@@ -190,6 +199,7 @@
 								exerciseId={exercise.exercise_id}
 								exercisePosition={exercise.position}
 								existingReports={currentReports}
+								{preview}
 								onReportCreated={(report) => onReportCreated(exercise.id, report)}
 							/>
 						{/if}
@@ -347,7 +357,11 @@
 					{#if isDesktop && tutorContext}
 						<!-- Key forces remount when exercise changes, ensuring fresh state -->
 						{#key tutorContext.exerciseId}
-							<TutorChat exerciseContext={tutorContext} {assignmentId} />
+							{#if preview}
+								{@render tutorUnavailable()}
+							{:else}
+								<TutorChat exerciseContext={tutorContext} {assignmentId} />
+							{/if}
 						{/key}
 					{:else if isDesktop}
 						<div class="flex h-full items-center justify-center text-muted-foreground">
@@ -382,6 +396,7 @@
 							exerciseId={exercise.exercise_id}
 							exercisePosition={exercise.position}
 							existingReports={currentReports}
+							{preview}
 							onReportCreated={(report) => onReportCreated(exercise.id, report)}
 						/>
 					{/if}
@@ -533,7 +548,11 @@
 					{#if tutorContext}
 						<!-- Key forces remount when exercise changes, ensuring fresh state -->
 						{#key tutorContext.exerciseId}
-							<TutorChat exerciseContext={tutorContext} {assignmentId} />
+							{#if preview}
+								{@render tutorUnavailable()}
+							{:else}
+								<TutorChat exerciseContext={tutorContext} {assignmentId} />
+							{/if}
 						{/key}
 					{:else}
 						<div class="flex h-full items-center justify-center text-muted-foreground">

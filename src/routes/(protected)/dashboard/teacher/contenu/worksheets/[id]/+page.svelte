@@ -3,8 +3,6 @@
 	import { refreshAll } from '$app/navigation';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
-	import { page } from '$app/state';
-	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import * as Tabs from '#lib/components/ui/tabs/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
@@ -77,9 +75,6 @@
 	import { assignmentBadgeLabel, assignmentTrackName } from '#lib/worksheets/assignment-track.ts';
 
 	let { data }: { data: PageData } = $props();
-
-	/** Ouverte depuis l'aperçu d'un modèle de chapitre : retour à l'aperçu */
-	const previewReturn = $derived(templatePreviewReturn(page.url.searchParams));
 
 	// Loading states
 	let publishing = $state(false);
@@ -533,10 +528,7 @@
 
 <div class="container mx-auto max-w-5xl py-6">
 	<!-- Header -->
-	<BackLink
-		href={previewReturn?.href ?? '/dashboard/teacher/contenu/worksheets'}
-		label={previewReturn?.label ?? 'Retour aux fiches'}
-	/>
+	<BackLink href="/dashboard/teacher/contenu/worksheets" label="Retour aux fiches" />
 	<div class="mb-6 flex items-start justify-between">
 		<div class="flex items-start gap-4">
 			<div>
