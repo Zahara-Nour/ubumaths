@@ -146,6 +146,12 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   (écart connu) qui échoue comme prévu est **vert**. Les fichiers qui partagent des élèves se
   passent un verrou rangé pour toute la machine (`~/.local/state/verifs/verrous/`) : une session
   qui joue `test:verifs` dans un autre worktree au même moment attend son tour, et la nuit aussi.
+- **Navigateurs de Playwright** : avant la suite, `playwright install` (chromium, webkit, firefox) ;
+  déjà là, rien n'est téléchargé. Sans lui, une montée de Playwright laissait la nuit sans
+  vérifications jusqu'à une installation à la main (nuit du 2026-12-27). Les navigateurs des autres
+  versions restent (`PLAYWRIGHT_SKIP_BROWSER_GC=1`), des worktrees s'en servent : à effacer à la
+  main si le disque se remplit (`~/Library/Caches/ms-playwright`). Installation en échec : la suite
+  est lancée quand même, et si elle ne peut pas tourner le bilan dit les deux causes.
 - **Second essai des rouges** : après la suite, ses seuls rouges sont rejoués une fois, deux à la
   fois (`--last-failed --workers=2`, délai de 2 h). Un test vert au second essai est **instable** :
   listé à part dans le bilan, il ne compte pas comme rouge et ne notifie pas (la suite sur six
@@ -202,8 +208,11 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   et mineures joue s'il est vert. Une PR rouge d'une cause corrigée depuis sur `main` ne reste donc
   plus bloquée. Le bilan nomme les PR de mise à jour ouvertes depuis plus de 7 jours (failles
   comprises), avec leur état. Une majeure reste à relire. `--essai` : dit lesquelles, n'écrit rien.
-  Relance refusée par GitHub : dite au bilan, pas une panne. 15 s entre deux relances : envoyées
-  à la même seconde, Dependabot n'en a lu qu'une sur quatre (2026-12-26).
+  Relance refusée par GitHub : dite au bilan, pas une panne. **Une relance n'est dite faite que si
+  Dependabot l'a lue** : il met un 👍 sur le commentaire. La nuit l'attend une minute, renvoie la
+  relance une fois, puis écrit « ⚠️ relance pas lue par Dependabot : #n » (`relaunchUntilRead`).
+  Les relances partent une par une : à la même seconde, il n'en a lu qu'une sur quatre
+  (2026-12-26) ; seule, une relance peut se perdre aussi (#4685, 2026-12-27, cause inconnue).
 - Une étape qui échoue n'arrête pas les suivantes.
 
 ## Le bilan
@@ -327,7 +336,7 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
 - **préparation** (les quatre étapes) : `.env.local` absent du dépôt principal (le serveur de dev
   parlerait à la base distante : la tâche n'y va pas), `git fetch` en échec après 1 h 30 d'essais
   (internet coupé : un essai de 2 minutes toutes les 5 minutes, 18 fois, puis la panne dit
-  « (18 essais) » ; un `.lock` laissé par un git tué arrête les essais aussitôt, la tâche ne l'efface pas ; chaque essai raté est écrit dans `launchd.log` ; défaut 12, nuit du 2026-12-02 tuée par une coupure d'une heure), `pnpm install` en
+  « (18 essais) » ; un `.lock` laissé par un git tué arrête les essais aussitôt, la panne nomme le fichier, la tâche ne l'efface pas ; chaque essai raté est écrit dans `launchd.log` ; défaut 12, nuit du 2026-12-02 tuée par une coupure d'une heure), `pnpm install` en
   échec, ou worktree de la nuit **pas propre** : la tâche ne fait jamais le ménage à l'aveugle,
   regarder `git -C ../ubumaths-wt-nuit status` ;
 - **vérifications à l'écran** : port 5190 déjà pris (un serveur déjà là serait réutilisé par

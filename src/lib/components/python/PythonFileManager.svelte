@@ -102,7 +102,7 @@
 			const response = await fetch('/api/python-files?includeAssigned=true&onlyMine=true');
 
 			if (!response.ok) {
-				throw new Error('Erreur lors du chargement des fichiers assignes');
+				throw new Error('Erreur lors du chargement des fichiers assignés');
 			}
 
 			const data = await response.json();
@@ -154,7 +154,7 @@
 			}
 			const data = await response.json();
 			pythonStore.loadCloudFile(data.file);
-			toaster.success(`Fichier "${file.title}" charge`);
+			toaster.success(`Fichier "${file.title}" chargé`);
 			open = false;
 			onFileOpened?.();
 		} catch (error) {
@@ -175,7 +175,7 @@
 			if (assignedFile.instructions) {
 				toaster.info(assignedFile.instructions);
 			} else {
-				toaster.success(`Fichier "${assignedFile.file.title}" charge`);
+				toaster.success(`Fichier "${assignedFile.file.title}" chargé`);
 			}
 			open = false;
 			onFileOpened?.();
@@ -193,7 +193,7 @@
 
 			if (success) {
 				myFiles = myFiles.filter((f) => f.id !== id);
-				toaster.success('Fichier supprime');
+				toaster.success('Fichier supprimé');
 				deleteConfirmId = null;
 			} else if (pythonStore.cloudError) {
 				toaster.error(pythonStore.cloudError);
@@ -381,7 +381,7 @@
 							<BookOpen class="mx-auto size-12 opacity-50" />
 							<p class="mt-4 font-medium">Aucun fichier assigne</p>
 							<p class="text-sm">
-								Les fichiers assignes par vos {lore.entities.teacher}s apparaitront ici
+								Les fichiers assignés par vos {lore.entities.teacher}s apparaîtront ici
 							</p>
 						</div>
 					{:else}
@@ -405,12 +405,12 @@
 										>
 											<span class="flex items-center gap-1">
 												<Clock class="size-3" />
-												Assigne le {formatDate(assignedFile.assigned_at)}
+												Assigné le {formatDate(assignedFile.assigned_at)}
 											</span>
 											{#if assignedFile.due_date}
 												<span class="flex items-center gap-1 text-warning">
 													<Clock class="size-3" />
-													Echeance : {formatDate(assignedFile.due_date)}
+													Échéance : {formatDate(assignedFile.due_date)}
 												</span>
 											{/if}
 										</div>

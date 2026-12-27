@@ -37,7 +37,7 @@
 	function addResource() {
 		// Enforce maximum limit
 		if (resources.length >= MAX_RESOURCES) {
-			toaster.warning(`Maximum ${MAX_RESOURCES} ressources autorisees`);
+			toaster.warning(`Maximum ${MAX_RESOURCES} ressources autorisées`);
 			return;
 		}
 

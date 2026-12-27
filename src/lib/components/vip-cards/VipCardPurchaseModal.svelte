@@ -84,7 +84,7 @@
 
 			if (result.success && result.instance) {
 				purchaseSuccess = true;
-				toaster.success(`${card.name} achetee !`);
+				toaster.success(`${card.name} achetée !`);
 
 				// 2. SYNC FROM SERVER - update cache with server data
 				onPurchaseComplete?.(result.instance);
@@ -95,7 +95,7 @@
 					purchaseSuccess = false;
 				}, SUCCESS_DISPLAY_MS);
 			} else {
-				throw new Error(result.error || 'Achat echoue');
+				throw new Error(result.error || 'Achat échoué');
 			}
 		} catch (err) {
 			// 3. ROLLBACK - revert optimistic update on error
@@ -133,9 +133,9 @@
 					<div class="rounded-full bg-green-100 p-3">
 						<Check class="h-8 w-8 text-green-600" />
 					</div>
-					<p class="text-lg font-semibold text-green-600">Achat reussi !</p>
+					<p class="text-lg font-semibold text-green-600">Achat réussi !</p>
 					<p class="text-sm text-muted-foreground">
-						{card.name} a ete ajoutee a ta collection
+						{card.name} a été ajoutée à ta collection
 					</p>
 				</div>
 			{:else}
@@ -182,7 +182,7 @@
 					</div>
 					<hr class="my-2" />
 					<div class="flex items-center justify-between">
-						<span class="text-sm font-medium">Solde apres achat</span>
+						<span class="text-sm font-medium">Solde après achat</span>
 						<span
 							class="flex items-center gap-1 font-semibold {canAfford
 								? 'text-green-600'

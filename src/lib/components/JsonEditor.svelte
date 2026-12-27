@@ -319,7 +319,7 @@
 
 				// Accessibility
 				EditorView.contentAttributes.of({
-					'aria-label': 'Editeur JSON pour scripts de construction'
+					'aria-label': 'Éditeur JSON pour scripts de construction'
 				}),
 
 				// Editable state
@@ -370,7 +370,7 @@
 			scheduleValidation(value);
 		} catch (error) {
 			console.error('[JsonEditor] Failed to load CodeMirror:', error);
-			loadError = error instanceof Error ? error.message : "Echec du chargement de l'editeur";
+			loadError = error instanceof Error ? error.message : "Échec du chargement de l'éditeur";
 			isLoading = false;
 		}
 	}
@@ -427,7 +427,7 @@
 					placeholder={'{\n  "version": 1,\n  "canvas": { "width": 800, "height": 600 },\n  "steps": []\n}'}
 					spellcheck="false"
 					autocomplete="off"
-					aria-label="Editeur JSON (mode degrade)"
+					aria-label="Éditeur JSON (mode dégradé)"
 					{disabled}></textarea>
 			</div>
 		{/if}

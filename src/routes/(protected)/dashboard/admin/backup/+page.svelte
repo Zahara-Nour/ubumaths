@@ -63,10 +63,10 @@
 			const response = await fetch('/api/admin/exercises/backup-stats');
 			if (response.ok) {
 				stats = await response.json();
-				toaster.success('Statistiques mises a jour');
+				toaster.success('Statistiques mises à jour');
 			}
 		} catch {
-			toaster.error('Erreur lors de la mise a jour');
+			toaster.error('Erreur lors de la mise à jour');
 		}
 	}
 
@@ -100,7 +100,7 @@
 			const blob = await response.blob();
 			downloadBlob(blob, filename);
 
-			toaster.success('Export JSON telecharge');
+			toaster.success('Export JSON téléchargé');
 		} catch {
 			toaster.error("Erreur lors de l'export JSON");
 		} finally {
@@ -126,7 +126,7 @@
 			const blob = await response.blob();
 			downloadBlob(blob, filename);
 
-			toaster.success('Export SQL telecharge');
+			toaster.success('Export SQL téléchargé');
 		} catch {
 			toaster.error("Erreur lors de l'export SQL");
 		} finally {
@@ -146,7 +146,7 @@
 				importFile = file;
 				restoreResult = null;
 			} else {
-				toaster.error('Seuls les fichiers JSON sont acceptes');
+				toaster.error('Seuls les fichiers JSON sont acceptés');
 			}
 		}
 	}
@@ -211,7 +211,7 @@
 			} else {
 				// Completed with per-record errors: surface them, don't treat as a
 				// hard failure (the dialog still resolves/closes).
-				toaster.warning('Restauration terminee avec des erreurs');
+				toaster.warning('Restauration terminée avec des erreurs');
 				await refreshStats();
 			}
 		} finally {
@@ -262,7 +262,7 @@
 		<div>
 			<h1 class="text-2xl font-bold">Backup & Restauration des {lore.learning.exercise}s</h1>
 			<p class="text-muted-foreground">
-				Sauvegardez et restaurez les donnees de {lore.learning.exercise}s
+				Sauvegardez et restaurez les données de {lore.learning.exercise}s
 			</p>
 		</div>
 		<Button variant="outline" size="sm" onclick={refreshStats}>
@@ -315,8 +315,8 @@
 				Exporter un backup
 			</Card.Title>
 			<Card.Description>
-				Telechargez une sauvegarde complete des {lore.learning.exercise}s. Le format JSON peut etre
-				restaure via cette interface, le SQL est pour backup technique.
+				Téléchargez une sauvegarde complète des {lore.learning.exercise}s. Le format JSON peut être
+				restauré via cette interface, le SQL est pour backup technique.
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
@@ -327,7 +327,7 @@
 					{:else}
 						<FileJson class="mr-2 h-4 w-4" />
 					{/if}
-					Telecharger JSON
+					Télécharger JSON
 				</Button>
 				<Button variant="outline" onclick={exportSql} disabled={exportingJson || exportingSql}>
 					{#if exportingSql}
@@ -335,7 +335,7 @@
 					{:else}
 						<FileCode class="mr-2 h-4 w-4" />
 					{/if}
-					Telecharger SQL
+					Télécharger SQL
 				</Button>
 			</div>
 			<p class="mt-4 text-sm text-muted-foreground">
@@ -370,7 +370,7 @@
 				ondrop={handleDrop}
 				role="button"
 				tabindex="0"
-				aria-label="Zone de depot pour fichier JSON de backup"
+				aria-label="Zone de dépôt pour fichier JSON de backup"
 				onkeydown={(e) => {
 					if (e.key === 'Enter' || e.key === ' ') {
 						document.getElementById('file-input')?.click();
@@ -412,18 +412,18 @@
 
 				<div class="space-y-4">
 					<div>
-						<Label>Strategie en cas de conflit d'ID</Label>
+						<Label>Stratégie en cas de conflit d'ID</Label>
 						<MySelect type="single" bind:value={conflictStrategy} items={conflictItems} />
 					</div>
 
 					<MyCheckbox
 						bind:checked={reassignOrphans}
-						label="Reassigner les {lore.learning.exercise}s orphelines a l'admin actuel"
+						label="Réassigner les {lore.learning.exercise}s orphelines à l'admin actuel"
 					/>
 
 					<p class="text-sm text-muted-foreground">
-						Les {lore.learning.exercise}s dont le createur n'existe plus seront reassignes a votre
-						compte si cette option est activee.
+						Les {lore.learning.exercise}s dont le créateur n'existe plus seront réassignées à votre
+						compte si cette option est activée.
 					</p>
 				</div>
 
@@ -431,10 +431,10 @@
 					expected={RESTORE_CONFIRM_KEYWORD}
 					onConfirm={restore}
 					title="Restaurer depuis le backup"
-					description="Cette operation va importer les {lore.learning
-						.exercise}s du fichier selon la strategie de conflit choisie. Selon la strategie « Remplacer », des donnees existantes peuvent etre ecrasees."
+					description="Cette opération va importer les {lore.learning
+						.exercise}s du fichier selon la stratégie de conflit choisie. Selon la stratégie « Remplacer », des données existantes peuvent être écrasées."
 					confirmLabel="Restaurer"
-					successMessage="Restauration terminee avec succes"
+					successMessage="Restauration terminée avec succès"
 				>
 					{#snippet trigger(props)}
 						<Button {...props} disabled={importing} class="w-full">
@@ -460,10 +460,10 @@
 				<Card.Title class="flex items-center gap-2">
 					{#if restoreResult.success}
 						<CheckCircle2 class="h-5 w-5 text-success" />
-						Restauration reussie
+						Restauration réussie
 					{:else}
 						<AlertCircle class="h-5 w-5 text-warning" />
-						Restauration terminee avec des erreurs
+						Restauration terminée avec des erreurs
 					{/if}
 				</Card.Title>
 			</Card.Header>
@@ -517,7 +517,7 @@
 						</span>
 					</div>
 				</div>
-				<p class="text-xs text-muted-foreground">Format: importes / ignores / remplaces / echecs</p>
+				<p class="text-xs text-muted-foreground">Format: importés / ignorés / remplacés / échecs</p>
 
 				<!-- Errors -->
 				{#if restoreResult.errors.length > 0}

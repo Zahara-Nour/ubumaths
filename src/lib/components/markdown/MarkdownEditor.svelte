@@ -76,7 +76,7 @@
 
 	let {
 		value = $bindable(''),
-		placeholder = 'Ecrivez votre contenu en markdown...',
+		placeholder = 'Écrivez votre contenu en markdown...',
 		showPreview = true,
 		showParameterization = false,
 		imageUpload,
@@ -220,7 +220,7 @@
 		{ label: 'Puissance', latex: 'x^{n}', icon: 'x^n' },
 		{ label: 'Indice', latex: 'x_{i}', icon: 'xi' },
 		{ label: 'Somme', latex: '\\sum_{i=1}^{n}', icon: 'E' },
-		{ label: 'Integrale', latex: '\\int_{a}^{b}', icon: 'S' }
+		{ label: 'Intégrale', latex: '\\int_{a}^{b}', icon: 'S' }
 	];
 
 	function insertMathTemplate(latex: string) {
@@ -379,14 +379,14 @@
 				variant="ghost"
 				size="sm"
 				onclick={() => (previewVisible = !previewVisible)}
-				title={previewVisible ? 'Masquer la previsualisation' : 'Afficher la previsualisation'}
+				title={previewVisible ? 'Masquer la prévisualisation' : 'Afficher la prévisualisation'}
 			>
 				{#if previewVisible}
 					<Eye class="mr-1 h-4 w-4" />
-					Apercu
+					Aperçu
 				{:else}
 					<EyeOff class="mr-1 h-4 w-4" />
-					Apercu
+					Aperçu
 				{/if}
 			</Button>
 		</div>
@@ -467,17 +467,17 @@
 
 				<div class="mx-1 h-6 w-px bg-border"></div>
 
-				<Button variant="ghost" size="sm" onclick={actions.bulletList} title="Liste a puces">
+				<Button variant="ghost" size="sm" onclick={actions.bulletList} title="Liste à puces">
 					<List class="h-4 w-4" />
 				</Button>
 
-				<Button variant="ghost" size="sm" onclick={actions.orderedList} title="Liste numerotee">
+				<Button variant="ghost" size="sm" onclick={actions.orderedList} title="Liste numérotée">
 					<ListOrdered class="h-4 w-4" />
 				</Button>
 
 				<div class="mx-1 h-6 w-px bg-border"></div>
 
-				<Button variant="ghost" size="sm" onclick={actions.table} title="Inserer un tableau">
+				<Button variant="ghost" size="sm" onclick={actions.table} title="Insérer un tableau">
 					<Table class="h-4 w-4" />
 				</Button>
 
@@ -488,7 +488,7 @@
 						size="sm"
 						onclick={handleImageButtonClick}
 						disabled={uploadingImage}
-						title="Telecharger une image"
+						title="Télécharger une image"
 					>
 						{#if uploadingImage}
 							<Loader2 class="h-4 w-4 animate-spin" />
@@ -497,7 +497,7 @@
 						{/if}
 					</Button>
 				{:else}
-					<Button variant="ghost" size="sm" onclick={actions.image} title="Inserer une image">
+					<Button variant="ghost" size="sm" onclick={actions.image} title="Insérer une image">
 						<Image class="h-4 w-4" />
 					</Button>
 				{/if}
@@ -515,7 +515,7 @@
 					variant="ghost"
 					size="sm"
 					onclick={actions.varReference}
-					title="Reference a une variable"
+					title="Référence à une variable"
 					class="font-mono"
 				>
 					&#123;&#123;var&#125;&#125;
@@ -525,7 +525,7 @@
 					variant="ghost"
 					size="sm"
 					onclick={actions.randomInt}
-					title="Nombre aleatoire"
+					title="Nombre aléatoire"
 					class="font-mono"
 				>
 					&#123;&#123;random:1-10&#125;&#125;
@@ -535,7 +535,7 @@
 					variant="ghost"
 					size="sm"
 					onclick={actions.evalExpression}
-					title="Expression evaluee"
+					title="Expression évaluée"
 					class="font-mono"
 				>
 					&#123;&#123;eval:...&#125;&#125;
@@ -544,7 +544,7 @@
 				<div class="mx-1 h-6 w-px bg-border"></div>
 
 				<span class="text-xs text-muted-foreground">
-					Utilisez ces syntaxes pour inserer des variables dans votre texte
+					Utilisez ces syntaxes pour insérer des variables dans votre texte
 				</span>
 			</div>
 		{/if}

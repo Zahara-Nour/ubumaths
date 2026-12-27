@@ -72,7 +72,7 @@
 					sellSuccess = false;
 				}, SUCCESS_DISPLAY_MS);
 			} else {
-				throw new Error(result.error || 'Vente echouee');
+				throw new Error(result.error || 'Vente échouée');
 			}
 		} catch (err) {
 			onSellError?.();
@@ -111,7 +111,7 @@
 					</div>
 					<p class="text-lg font-semibold text-green-600">Carte vendue !</p>
 					<p class="text-sm text-muted-foreground">
-						+{fmt(confirmedPrice)} gidouilles ajoutees a ton solde
+						+{fmt(confirmedPrice)} gidouilles ajoutées à ton solde
 					</p>
 				</div>
 			{:else}
@@ -153,7 +153,7 @@
 					</div>
 					<hr class="my-2" />
 					<div class="flex items-center justify-between">
-						<span class="text-sm font-medium">Solde apres vente</span>
+						<span class="text-sm font-medium">Solde après vente</span>
 						<span class="flex items-center gap-1 font-semibold text-green-600">
 							{fmt(newBalance)}
 							<img src={gidouilleImage} alt="Gidouille" class="h-4 w-4" />

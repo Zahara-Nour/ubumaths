@@ -261,7 +261,7 @@
 	</div>
 
 	<p class="text-sm text-muted-foreground">
-		Tests de regression deterministes pour cette question.
+		Tests de régression déterministes pour cette question.
 	</p>
 
 	<!-- Spec list -->
@@ -294,7 +294,7 @@
 								<Play class="h-3 w-3" />
 							{/if}
 						</Button>
-						<Button variant="ghost" size="sm" onclick={() => startEdit(i)}>Editer</Button>
+						<Button variant="ghost" size="sm" onclick={() => startEdit(i)}>Éditer</Button>
 						<Button
 							variant="ghost"
 							size="sm"
@@ -335,7 +335,7 @@
 			{/each}
 		</div>
 	{:else}
-		<p class="py-4 text-center text-sm text-muted-foreground">Aucun test defini.</p>
+		<p class="py-4 text-center text-sm text-muted-foreground">Aucun test défini.</p>
 	{/if}
 
 	<!-- Edit form -->
@@ -388,7 +388,7 @@
 				<!-- Answers (fill-in-blanks) -->
 				{#if blankCount > 0}
 					<div>
-						<Label>Reponses (LaTeX)</Label>
+						<Label>Réponses (LaTeX)</Label>
 						<div class="space-y-1">
 							{#each Array(blankCount) as _, i (i)}
 								{@const choices = choiceCases[i]}
@@ -488,7 +488,7 @@
 					Annuler
 				</Button>
 				<Button size="sm" onclick={saveSpec} disabled={!editSpec.description.trim()}>
-					{editingIndex !== null ? 'Mettre a jour' : 'Ajouter'}
+					{editingIndex !== null ? 'Mettre à jour' : 'Ajouter'}
 				</Button>
 			</div>
 		</div>

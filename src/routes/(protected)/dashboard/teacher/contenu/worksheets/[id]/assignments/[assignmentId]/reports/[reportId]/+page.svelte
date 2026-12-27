@@ -140,8 +140,8 @@
 	// Get variation display label
 	function getVariationDisplayLabel(variation: ExerciseVariation): string {
 		const labelMap: Record<string, string> = {
-			guided: 'Guidee',
-			intermediate: 'Intermediaire',
+			guided: 'Guidée',
+			intermediate: 'Intermédiaire',
 			autonomous: 'Autonome'
 		};
 		return labelMap[variation.label] ?? variation.label;
@@ -274,9 +274,9 @@
 			}
 
 			if (status === 'fixed') {
-				toaster.success(`Signalement valide et ${lore.learning.exercise} mise a jour`);
+				toaster.success(`Signalement validé et ${lore.learning.exercise} mise à jour`);
 			} else {
-				toaster.info('Signalement rejete');
+				toaster.info('Signalement rejeté');
 			}
 
 			navigateToNextOrList();
@@ -350,7 +350,7 @@
 		<Card.Header class="pb-3">
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
 				<span>
-					<span class="font-medium text-foreground">Eleve :</span>
+					<span class="font-medium text-foreground">Élève :</span>
 					{context.student_name}
 				</span>
 				<span>
@@ -378,7 +378,7 @@
 							? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
 							: 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300'}"
 					>
-						{report.status === 'fixed' ? 'Valide' : 'Rejete'}
+						{report.status === 'fixed' ? 'Validé' : 'Rejeté'}
 					</span>
 				{/if}
 			</div>
@@ -397,7 +397,7 @@
 			<Card.Header class="pb-2">
 				<Card.Title class="flex items-center gap-2 text-base">
 					<AlertTriangle class="h-4 w-4" />
-					Ce que l'eleve a vu
+					Ce que l'élève a vu
 				</Card.Title>
 				<Card.Description>
 					Variation "{getVariationDisplayLabel(reportedVariation)}"
@@ -466,7 +466,7 @@
 	{:else if responseContent}
 		<Card.Root class="mb-6 border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950">
 			<Card.Header class="pb-2">
-				<Card.Title class="text-base">Reponse du {lore.entities.teacher}</Card.Title>
+				<Card.Title class="text-base">Réponse du {lore.entities.teacher}</Card.Title>
 			</Card.Header>
 			<Card.Content>
 				<RichTextDisplay
@@ -482,7 +482,7 @@
 		<Card.Header>
 			<Card.Title>Variations de la {lore.learning.exercise}</Card.Title>
 			<Card.Description>
-				Modifiez les variations de la {lore.learning.exercise}. La variation signalee est marquee.
+				Modifiez les variations de la {lore.learning.exercise}. La variation signalée est marquée.
 			</Card.Description>
 		</Card.Header>
 		<Card.Content>
@@ -500,7 +500,7 @@
 								{#if index === reportedVariationIndex}
 									<span
 										class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-[10px] text-white"
-										title="Variation signalee"
+										title="Variation signalée"
 									>
 										!
 									</span>

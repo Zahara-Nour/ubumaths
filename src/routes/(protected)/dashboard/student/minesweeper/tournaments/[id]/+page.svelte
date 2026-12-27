@@ -54,7 +54,7 @@
 		const now = new Date();
 		const seconds = Math.max(0, Math.floor((endDate.getTime() - now.getTime()) / 1000));
 
-		if (seconds <= 0) return 'Termine';
+		if (seconds <= 0) return 'Terminé';
 
 		const days = Math.floor(seconds / 86400);
 		const hours = Math.floor((seconds % 86400) / 3600);
@@ -180,7 +180,7 @@
 </script>
 
 <svelte:head>
-	<title>{tournament.name} - Tournoi Demineur | Chiphre</title>
+	<title>{tournament.name} - Tournoi Démineur | Chiphre</title>
 	<meta name="description" content="Participez au tournoi {tournament.name}" />
 </svelte:head>
 
@@ -212,7 +212,7 @@
 					<div class="flex items-center gap-2 text-sm">
 						<span aria-hidden="true">⏳</span>
 						<span class={cn(isTournamentEnded && 'font-semibold text-destructive')}>
-							{isTournamentEnded ? 'Tournoi termine' : `Temps restant : ${timeRemaining}`}
+							{isTournamentEnded ? 'Tournoi terminé' : `Temps restant : ${timeRemaining}`}
 						</span>
 					</div>
 					<div class="flex items-center gap-2 text-sm text-muted-foreground">
@@ -291,7 +291,7 @@
 
 				{#if isCompletingGame}
 					<div class="text-center">
-						<p class="animate-pulse text-muted-foreground">Enregistrement de votre resultat...</p>
+						<p class="animate-pulse text-muted-foreground">Enregistrement de votre résultat...</p>
 					</div>
 				{/if}
 			</div>
@@ -319,7 +319,7 @@
 					<Button onclick={startNewGame} disabled={isStartingGame} size="lg">
 						{#if isStartingGame}
 							<span class="mr-2 animate-spin">⏳</span>
-							Demarrage...
+							Démarrage...
 						{:else}
 							Jouer
 						{/if}

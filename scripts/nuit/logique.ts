@@ -92,6 +92,8 @@ export interface DependenciesData {
 	relaunched: number[];
 	/** Relance refusée par GitHub. */
 	refused: number[];
+	/** Relance écrite deux fois, jamais lue par Dependabot. Absent des bilans d'avant le 2026-12-27. */
+	unread?: number[];
 	/** Essai : rien n'a été écrit sur GitHub. */
 	trial?: boolean;
 }
@@ -351,6 +353,7 @@ function isDependenciesData(data: unknown): boolean {
 		) &&
 		isNumbers(data.relaunched) &&
 		isNumbers(data.refused) &&
+		(data.unread === undefined || isNumbers(data.unread)) &&
 		(data.trial === undefined || typeof data.trial === 'boolean')
 	);
 }
@@ -820,8 +823,8 @@ function faillesBlock(current: Night): string | null {
 function dependenciesBlock(current: Night): string | null {
 	const step = current.failles;
 	if (step === undefined || !step.ok || step.data.dependencies === undefined) return null;
-	const { waiting, relaunched, refused, trial } = step.data.dependencies;
-	if (waiting.length + relaunched.length + refused.length === 0) return null;
+	const { waiting, relaunched, refused, unread = [], trial } = step.data.dependencies;
+	if (waiting.length + relaunched.length + refused.length + unread.length === 0) return null;
 	const numbers = (list: number[]): string => list.map((n) => `#${n}`).join(', ');
 	const lines = [
 		`Mises à jour ouvertes depuis plus de ${DEPENDENCY_WAIT_DAYS} jours : ${waiting.length}`
@@ -833,6 +836,9 @@ function dependenciesBlock(current: Night): string | null {
 		lines.push(`  ${trial ? 'à relancer (essai)' : 'relancées'} : ${numbers(relaunched)}`);
 	}
 	if (refused.length > 0) lines.push(`  ⚠️ relance refusée : ${numbers(refused)}`);
+	if (unread.length > 0) {
+		lines.push(`  ⚠️ relance pas lue par Dependabot : ${numbers(unread)}`);
+	}
 	return lines.join('\n');
 }
 
@@ -945,6 +951,21 @@ export function webkitHold(start: number | null, now: number | null): string | n
 export function webkitRunaway(start: number, now: number | null): string | null {
 	if (now === null || now - start <= SURFACES_DURING_WEBKIT) return null;
 	return `arrêté : WindowServer a gardé ${now - start} images pendant WebKit (au plus ${SURFACES_DURING_WEBKIT})`;
+}
+
+/**
+ * La ligne qui dit pourquoi une commande a échoué : la dernière, hors pile d'appels et hors la
+ * ligne que pnpm ajoute. Nuit du 2026-12-27 : le bilan disait « Command failed with exit code 1 »
+ * pour un navigateur absent. Un `.lock` laissé par un git tué passe devant : git le dit d'abord,
+ * puis finit par un conseil (« Another git process seems to be running… »).
+ */
+export function failureLine(output: string): string {
+	const lines = output
+		.split('\n')
+		.map((line) => line.trimEnd())
+		.filter((line) => line !== '');
+	const telling = lines.filter((line) => !/^\s+at |^\s*\[?ELIFECYCLE\]?/.test(line));
+	return telling.find(gitLockLeft) ?? telling.at(-1) ?? lines.at(-1) ?? '';
 }
 
 /**
@@ -1096,6 +1117,41 @@ export function toRelaunch(prs: DependencyPr[]): DependencyPr[] {
 				pr.state === 'conflict' ||
 				(pr.state === 'green' && (pr.checkedDays ?? 0) > DEPENDENCY_WAIT_DAYS))
 	);
+}
+
+/** Regards sur le 👍 après chaque relance, et la pause avant chacun : une minute en tout. */
+const RELAUNCH_CHECKS = 4;
+const RELAUNCH_PAUSE_MS = 15_000;
+const RELAUNCH_SENDS = 2;
+
+/** Le numéro du commentaire dans la réponse de `gh pr comment` (son adresse), ou `null`. */
+export function commentId(output: string): string | null {
+	return /#issuecomment-(\d+)/.exec(output)?.[1] ?? null;
+}
+
+/**
+ * Relance une PR de Dependabot et attend qu'il l'ait lue : il met un 👍 sur le commentaire en
+ * quelques secondes. Pas lue en une minute, elle est renvoyée une fois. Nuit du 2026-12-27 : une
+ * relance envoyée seule s'est perdue, et le bilan la disait faite.
+ */
+export async function relaunchUntilRead(effects: {
+	/** Écrit la relance ; rend le numéro du commentaire, `null` si GitHub la refuse. */
+	send: () => Promise<string | null>;
+	isRead: (id: string) => Promise<boolean>;
+	sleep: (ms: number) => Promise<void>;
+}): Promise<'read' | 'unread' | 'refused'> {
+	const sent: string[] = [];
+	while (sent.length < RELAUNCH_SENDS) {
+		const id = await effects.send();
+		if (id === null) return sent.length === 0 ? 'refused' : 'unread';
+		sent.push(id);
+		for (let check = 0; check < RELAUNCH_CHECKS; check++) {
+			await effects.sleep(RELAUNCH_PAUSE_MS);
+			// La première peut être lue en retard, pendant l'attente de la seconde.
+			for (const comment of sent) if (await effects.isRead(comment)) return 'read';
+		}
+	}
+	return 'unread';
 }
 
 /** Les failles de `pnpm audit --json` ; `null` si la forme est inattendue. */

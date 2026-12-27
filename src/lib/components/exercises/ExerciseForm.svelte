@@ -553,15 +553,15 @@
 
 			if (errorCount > 0) {
 				toaster.warning(
-					`Contenu importe avec ${errorCount} erreur${errorCount > 1 ? 's' : ''} et ${warningCount} avertissement${warningCount > 1 ? 's' : ''}. Verifiez le contenu.`
+					`Contenu importé avec ${errorCount} erreur${errorCount > 1 ? 's' : ''} et ${warningCount} avertissement${warningCount > 1 ? 's' : ''}. Vérifiez le contenu.`
 				);
 			} else if (warningCount > 0) {
 				toaster.info(
-					`Contenu importe avec ${warningCount} avertissement${warningCount > 1 ? 's' : ''}. Verifiez le contenu.`
+					`Contenu importé avec ${warningCount} avertissement${warningCount > 1 ? 's' : ''}. Vérifiez le contenu.`
 				);
 			}
 		} else {
-			toaster.success('Contenu LaTeX importe avec succes');
+			toaster.success('Contenu LaTeX importé avec succès');
 		}
 	}
 </script>
@@ -654,7 +654,7 @@
 								<Input
 									id="source"
 									type="text"
-									placeholder="Ex: Livre de 3eme, p. 42"
+									placeholder="Ex: Livre de 3ème, p. 42"
 									bind:value={source}
 								/>
 							</div>
@@ -943,7 +943,7 @@
 					</div>
 
 					<p class="text-xs text-muted-foreground">
-						Ces variables sont resolues avant celles des variations. Les variations peuvent les
+						Ces variables sont résolues avant celles des variations. Les variations peuvent les
 						surcharger.
 					</p>
 				</Card.Content>
@@ -960,7 +960,7 @@
 						<div class="flex items-center justify-between">
 							<div>
 								<Card.Title>
-									Ressources complementaires
+									Ressources complémentaires
 									{#if resources.length > 0}
 										<span class="ml-2 text-sm font-normal text-muted-foreground">
 											({resources.length})
@@ -1054,7 +1054,7 @@
 		if (form) form.requestSubmit();
 	}}
 	disabled={submitting}
-	title={isDirty ? 'Modifications non sauvegardees - Ctrl+S' : 'Enregistrer - Ctrl+S'}
+	title={isDirty ? 'Modifications non sauvegardées - Ctrl+S' : 'Enregistrer - Ctrl+S'}
 	class="fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-all hover:bg-primary/90 hover:shadow-xl focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none disabled:opacity-50"
 >
 	{#if submitting}

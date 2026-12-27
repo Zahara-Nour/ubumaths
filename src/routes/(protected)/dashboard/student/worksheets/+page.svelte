@@ -106,7 +106,7 @@
 						<MySelect
 							bind:value={selectedClass}
 							items={classItems}
-							placeholder="Selectionner un {lore.entities.class}"
+							placeholder="Sélectionner un {lore.entities.class}"
 							triggerClass="w-full h-10 rounded-md border border-input bg-background px-3 text-sm inline-flex items-center justify-between"
 						/>
 					</div>
@@ -155,12 +155,12 @@
 				<div class="text-center">
 					<FileText class="mx-auto mb-4 h-16 w-16 text-muted-foreground/50" />
 					<h2 class="text-xl font-semibold text-muted-foreground">
-						{hasFilters ? 'Aucune fiche trouvee avec ces filtres' : 'Aucune fiche disponible'}
+						{hasFilters ? 'Aucune fiche trouvée avec ces filtres' : 'Aucune fiche disponible'}
 					</h2>
 					<p class="mt-2 text-sm text-muted-foreground">
 						{hasFilters
 							? 'Essayez de modifier les filtres pour voir plus de fiches'
-							: `Vos ${lore.entities.teacher}s n'ont pas encore partage de fiches de travail`}
+							: `Vos ${lore.entities.teacher}s n'ont pas encore partagé de fiches de travail`}
 					</p>
 					{#if hasFilters}
 						<Button variant="outline" class="mt-4" onclick={clearFilters}>
@@ -188,7 +188,7 @@
 					onclick={() => goToPage(currentPage - 1)}
 				>
 					<ChevronLeft class="h-4 w-4" />
-					<span class="sr-only sm:not-sr-only sm:ml-1">Precedent</span>
+					<span class="sr-only sm:not-sr-only sm:ml-1">Précédent</span>
 				</Button>
 
 				<div class="flex items-center gap-2 px-4 text-sm">

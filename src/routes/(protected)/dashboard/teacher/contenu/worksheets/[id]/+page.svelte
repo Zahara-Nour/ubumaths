@@ -193,7 +193,7 @@
 				status: 'published',
 				setLoading: () => (publishing = true),
 				resetLoading: () => (publishing = false),
-				success: 'Feuille publiee',
+				success: 'Feuille publiée',
 				error: 'Erreur lors de la publication'
 			},
 			unpublish: {
@@ -201,20 +201,20 @@
 				setLoading: () => (unpublishing = true),
 				resetLoading: () => (unpublishing = false),
 				success: 'Feuille depubliee',
-				error: 'Erreur lors de la depublication'
+				error: 'Erreur lors de la dépublication'
 			},
 			archive: {
 				status: 'archived',
 				setLoading: () => (archiving = true),
 				resetLoading: () => (archiving = false),
-				success: 'Feuille archivee',
+				success: 'Feuille archivée',
 				error: "Erreur lors de l'archivage"
 			},
 			unarchive: {
 				status: 'draft',
 				setLoading: () => (unarchiving = true),
 				resetLoading: () => (unarchiving = false),
-				success: 'Feuille restauree en brouillon',
+				success: 'Feuille restaurée en brouillon',
 				error: 'Erreur lors de la restauration'
 			}
 		};
@@ -287,7 +287,7 @@
 			}
 
 			if (addedCount < exercises.length) {
-				toaster.warning(`${exercises.length - addedCount} exercice(s) n'ont pas pu etre ajoutes`);
+				toaster.warning(`${exercises.length - addedCount} exercice(s) n'ont pas pu être ajoutés`);
 			}
 		} catch (err) {
 			console.error('Error adding exercises:', err);
@@ -511,7 +511,7 @@
 		// Nouveau style : la fiche d'un style du prof se relit pour le PDF
 		if (styleChanged) await refreshAll();
 
-		toaster.success('Modifications enregistrees');
+		toaster.success('Modifications enregistrées');
 	}
 
 	/**
@@ -745,7 +745,7 @@
 					<Card.Root>
 						<Card.Content class="py-8 text-center">
 							<p class="text-muted-foreground">
-								Publiez la feuille pour pouvoir creer des assignations.
+								Publiez la feuille pour pouvoir créer des assignations.
 							</p>
 						</Card.Content>
 					</Card.Root>
@@ -788,7 +788,7 @@
 									{/if}
 									{#if selectedStudents.length > 0}
 										<span class="text-muted-foreground">
-											+ {selectedStudents.length} eleve(s) individuel(s)
+											+ {selectedStudents.length} élève(s) individuel(s)
 										</span>
 									{/if}
 								</div>
@@ -800,7 +800,7 @@
 									href="/dashboard/teacher/contenu/worksheets/{worksheet.id}/assignments/{selectedAssignment.id}/preview"
 								>
 									<Eye class="mr-2 h-4 w-4" />
-									Previsualiser
+									Prévisualiser
 								</Button>
 								<Button
 									variant="outline"
@@ -866,7 +866,7 @@
 									<Users class="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
 									<p class="text-muted-foreground">Aucune assignation pour cette feuille.</p>
 									<p class="mt-1 text-sm text-muted-foreground">
-										Cliquez sur "Nouvelle assignation" pour distribuer cette feuille a une classe.
+										Cliquez sur "Nouvelle assignation" pour distribuer cette feuille à une classe.
 									</p>
 								</Card.Content>
 							</Card.Root>
@@ -947,7 +947,7 @@
 														<div class="flex items-center gap-1.5">
 															<UserPlus class="h-4 w-4 text-muted-foreground" />
 															<span class="text-sm text-muted-foreground">
-																{assignedStudents.length} eleve(s) individuel(s)
+																{assignedStudents.length} élève(s) individuel(s)
 															</span>
 														</div>
 													{/if}
@@ -969,10 +969,10 @@
 															{assignment.correction_release_mode === 'manual'
 																? 'Manuel'
 																: assignment.correction_release_mode === 'immediate'
-																	? 'Immediat'
+																	? 'Immédiat'
 																	: assignment.correction_release_mode === 'scheduled'
-																		? 'Programme'
-																		: 'Apres date limite'}
+																		? 'Programmé'
+																		: 'Après date limite'}
 														</Badge>
 													</div>
 													<div class="flex gap-1">
@@ -981,10 +981,10 @@
 															size="sm"
 															href="/dashboard/teacher/contenu/worksheets/{worksheet.id}/assignments/{assignment.id}/preview"
 															onclick={(e) => e.stopPropagation()}
-															title="Previsualiser comme eleve"
+															title="Prévisualiser comme élève"
 														>
 															<Eye class="h-4 w-4" />
-															<span class="sr-only">Previsualiser</span>
+															<span class="sr-only">Prévisualiser</span>
 														</Button>
 														<Button
 															variant="ghost"

@@ -60,7 +60,7 @@
 
 	const BACKGROUND_STYLES: { value: BackgroundStyle; label: string }[] = [
 		{ value: 'plain', label: 'Uni' },
-		{ value: 'grid', label: 'Quadrille' },
+		{ value: 'grid', label: 'Quadrillé' },
 		{ value: 'ruled', label: 'Lignes' },
 		{ value: 'dotted', label: 'Points' },
 		{ value: 'triangular', label: 'Triangulaire' },
@@ -627,7 +627,7 @@
 					>
 						{#if isCreating}
 							<Loader2 class="mr-2 h-4 w-4 animate-spin" />
-							Creation...
+							Création...
 						{:else}
 							Créer le modèle
 						{/if}

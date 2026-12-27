@@ -30,10 +30,10 @@ function last(...lines: string[]): string {
 
 describe('V151 — `avec` compte pour la valeur absolue', () => {
 	it.each([
-		['.simplifier sqrt(x^2) avec x ≥ 0', 'Simplified: x'],
-		['.simplifier sqrt(x^2) avec x > 0', 'Simplified: x'],
-		['.simplifier 3sqrt(x^2) avec x > 0', 'Simplified: 3x'],
-		['.simplifier 3abs(x) avec x < 0', 'Simplified: -3x']
+		['.simplifier sqrt(x^2) avec x ≥ 0', 'x'],
+		['.simplifier sqrt(x^2) avec x > 0', 'x'],
+		['.simplifier 3sqrt(x^2) avec x > 0', '3x'],
+		['.simplifier 3abs(x) avec x < 0', '-3x']
 	])('%s → %s', (line, expected) => {
 		expect(last(line)).toBe(expected);
 	});
@@ -65,7 +65,7 @@ describe('V151 — `avec` compte pour la valeur absolue', () => {
 	});
 
 	it('sans hypothèse, rien ne change', () => {
-		expect(last('.simplifier sqrt(x^2)')).toBe('Simplified: |x|');
+		expect(last('.simplifier sqrt(x^2)')).toBe('|x|');
 	});
 });
 

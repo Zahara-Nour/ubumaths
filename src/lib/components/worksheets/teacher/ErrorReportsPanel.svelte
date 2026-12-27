@@ -57,8 +57,8 @@
 	let filterButtons = $derived([
 		{ label: 'Tous', value: 'all' as const, count: counts.total },
 		{ label: 'En attente', value: 'pending' as const, count: counts.pending },
-		{ label: 'Corriges', value: 'fixed' as const, count: counts.fixed },
-		{ label: 'Rejetes', value: 'rejected' as const, count: counts.rejected }
+		{ label: 'Corrigés', value: 'fixed' as const, count: counts.fixed },
+		{ label: 'Rejetés', value: 'rejected' as const, count: counts.rejected }
 	]);
 
 	/**
@@ -256,7 +256,7 @@
 					disabled={currentPage === 1}
 					onclick={() => handlePageChange(currentPage - 1)}
 				>
-					Precedent
+					Précédent
 				</Button>
 
 				<div class="flex items-center gap-2">

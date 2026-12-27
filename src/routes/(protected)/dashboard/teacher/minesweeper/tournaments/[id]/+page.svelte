@@ -32,7 +32,7 @@
 				(s) => s.position !== null && s.position <= data.tournament.podium_places
 			).length;
 			toaster.success(
-				`Tournoi finalise ! ${podiumCount} recompense${podiumCount > 1 ? 's' : ''} distribuee${podiumCount > 1 ? 's' : ''}`
+				`Tournoi finalisé ! ${podiumCount} récompense${podiumCount > 1 ? 's' : ''} distribuée${podiumCount > 1 ? 's' : ''}`
 			);
 		}
 	});
@@ -62,7 +62,7 @@
 				throw new Error(errorData.message || "Erreur lors de l'annulation");
 			}
 
-			toaster.success('Tournoi annule');
+			toaster.success('Tournoi annulé');
 			showCancelDialog = false;
 			await refreshAll();
 		} catch (err) {
@@ -91,13 +91,13 @@
 	function getStatusLabel(status: TournamentStatus): string {
 		switch (status) {
 			case 'scheduled':
-				return 'Planifie';
+				return 'Planifié';
 			case 'active':
 				return 'En cours';
 			case 'completed':
-				return 'Termine';
+				return 'Terminé';
 			case 'cancelled':
-				return 'Annule';
+				return 'Annulé';
 			default:
 				return status;
 		}
@@ -223,7 +223,7 @@
 					{#if isEnded}
 						<span class="font-semibold text-muted-foreground">Tournoi termine</span>
 					{:else if !isStarted}
-						<span>Debut dans : <strong>{timeUntilStart}</strong></span>
+						<span>Début dans : <strong>{timeUntilStart}</strong></span>
 					{:else}
 						<span>Temps restant : <strong>{timeRemaining}</strong></span>
 					{/if}
@@ -287,7 +287,7 @@
 					<div class="py-12 text-center text-muted-foreground">
 						<Users class="mx-auto mb-4 h-12 w-12 opacity-50" />
 						<p>Aucun participant pour le moment</p>
-						<p class="mt-2 text-sm">Les resultats apparaitront ici des que des eleves joueront</p>
+						<p class="mt-2 text-sm">Les résultats apparaîtront ici dès que des élèves joueront</p>
 					</div>
 				{:else}
 					<Table.Root>
@@ -297,7 +297,7 @@
 								<Table.Head>Joueur</Table.Head>
 								<Table.Head class="text-right">Score moyen</Table.Head>
 								{#if isEnded}
-									<Table.Head class="text-right">Recompense</Table.Head>
+									<Table.Head class="text-right">Récompense</Table.Head>
 								{/if}
 							</Table.Row>
 						</Table.Header>
@@ -352,7 +352,7 @@
 		<Dialog.Header>
 			<Dialog.Title>Annuler le tournoi</Dialog.Title>
 			<Dialog.Description>
-				Etes-vous sur de vouloir annuler ce tournoi ? Cette action est irreversible.
+				Êtes-vous sûr de vouloir annuler ce tournoi ? Cette action est irréversible.
 			</Dialog.Description>
 		</Dialog.Header>
 
@@ -360,7 +360,7 @@
 			<AlertTriangle class="h-4 w-4" />
 			<Alert.Title>Attention</Alert.Title>
 			<Alert.Description>
-				Les parties deja jouees seront conservees mais aucune recompense ne sera distribuee.
+				Les parties déjà jouées seront conservées mais aucune récompense ne sera distribuée.
 			</Alert.Description>
 		</Alert.Root>
 

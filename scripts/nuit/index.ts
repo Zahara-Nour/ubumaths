@@ -67,12 +67,15 @@ import {
 	LOAD_ERROR,
 	deadNight,
 	deadNightLine,
+	commentId,
 	countAlerts,
 	deliveredNotice,
+	failureLine,
 	formatSummary,
 	DEPENDENCY_WAIT_DAYS,
 	faillesPrBody,
 	parseDependencyPrs,
+	relaunchUntilRead,
 	toRelaunch,
 	type DependenciesData,
 	type DependencyPr,
@@ -187,9 +190,8 @@ const REVERIFY_SHOWN = 10;
 /** Le plus de temps que prend un audit ou une installation (réseau compris). */
 const FAILLES_MINUTES = 20;
 const FAILLES_BRANCH = 'chore/failles-';
-
-/** Entre deux `@dependabot rebase` : lus en ~6 s un par un, perdus s'ils arrivent ensemble. */
-const RELAUNCH_PAUSE_MS = 15_000;
+/** Téléchargement de navigateurs après une montée de Playwright (~100 Mo chacun). */
+const BROWSERS_MINUTES = 15;
 const USAGE = 'Usage : pnpm nuit [--lancer [--essai]]';
 
 // ============================================================================
@@ -300,10 +302,10 @@ function lastLines(text: string, count: number): string {
 		.join('\n');
 }
 
-/** La cause d'un échec, en une ligne : délai dépassé, ou la dernière ligne dite. */
+/** La cause d'un échec, en une ligne : délai dépassé, ou la ligne qui le dit. */
 function cause(result: Run): string {
 	if (result.status === null) return 'arrêtée (délai dépassé)';
-	return lastLines(result.output, 1) || `sortie ${result.status}`;
+	return failureLine(result.output) || `sortie ${result.status}`;
 }
 
 function portBusy(port: number): Promise<boolean> {
@@ -517,17 +519,39 @@ async function startServer(worktree: string): Promise<{ stop: () => void } | str
 		await new Promise((resolve) => setTimeout(resolve, 1_000));
 	}
 	stop();
-	const said = existsSync(logFile) ? lastLines(readFileSync(logFile, 'utf8'), 1) : '';
+	const said = existsSync(logFile) ? failureLine(readFileSync(logFile, 'utf8')) : '';
 	return `le serveur de dev ne démarre pas${said === '' ? '' : ` (${said})`}`;
+}
+
+/**
+ * Installe les navigateurs de la version de Playwright de `main` ; déjà là, rien n'est téléchargé.
+ * Nuit du 2026-12-27 : Playwright monté la veille (#4670), son Firefox absent, aucune vérification
+ * jouée. Ceux des autres versions restent (`PLAYWRIGHT_SKIP_BROWSER_GC`) : des worktrees s'en
+ * servent. Rend la cause d'un échec, ou `null`.
+ */
+async function installBrowsers(worktree: string): Promise<string | null> {
+	const engines = [...new Set(VERIFS_PROJECTS.map((project) => project.engine))];
+	const installed = await run('pnpm', ['exec', 'playwright', 'install', ...engines], worktree, {
+		minutes: BROWSERS_MINUTES,
+		env: { PLAYWRIGHT_SKIP_BROWSER_GC: '1' }
+	});
+	return installed.status === 0 ? null : cause(installed);
 }
 
 async function verifsStep(worktree: string): Promise<Step<VerifsData>> {
 	// Un serveur déjà là ne serait pas le code de `main`.
 	if (await portBusy(PORT)) return { ok: false, failure: `le port ${PORT} est déjà pris` };
+	// Un échec n'arrête rien : si un navigateur manque vraiment, la suite refuse et le nomme.
+	const notInstalled = await installBrowsers(worktree);
 	const server = await startServer(worktree);
 	if (typeof server === 'string') return { ok: false, failure: server };
 	try {
-		return await playVerifs(worktree);
+		const played = await playVerifs(worktree);
+		if (played.ok || notInstalled === null) return played;
+		return {
+			ok: false,
+			failure: `${played.failure} (installation des navigateurs : ${notInstalled})`
+		};
 	} finally {
 		server.stop();
 		// Le temps que le port se libère avant la fin de la tâche (SIGKILL à 5 s).
@@ -856,10 +880,23 @@ async function proposeFailles(
 	};
 }
 
+/** Le commentaire a-t-il son 👍 ? Numéro inconnu ou GitHub muet : non. */
+async function commentRead(id: string, worktree: string): Promise<boolean> {
+	if (id === '') return false;
+	const thumbs = await run(
+		'gh',
+		['api', `repos/{owner}/{repo}/issues/comments/${id}`, '--jq', '.reactions."+1"'],
+		worktree,
+		{ minutes: 1 }
+	);
+	return thumbs.status === 0 && Number(thumbs.output.trim()) > 0;
+}
+
 /**
  * Relance les PR de Dependabot rouges, en conflit ou périmées (David, 2026-12-26) : le commentaire
  * `@dependabot rebase` les remet sur `main`, ce qui rejoue leur CI ; l'auto-merge des patch et
- * mineures fait le reste. Essai : rien n'est écrit. Un refus se dit au bilan, sans panne.
+ * mineures fait le reste. Essai : rien n'est écrit. Un refus, ou une relance que Dependabot n'a
+ * pas lue (`relaunchUntilRead`), se dit au bilan, sans panne.
  */
 async function relaunchDependencies(
 	prs: DependencyPr[],
@@ -868,23 +905,31 @@ async function relaunchDependencies(
 ): Promise<DependenciesData> {
 	const relaunched: number[] = [];
 	const refused: number[] = [];
-	for (const [index, { number }] of toRelaunch(prs).entries()) {
-		// Quatre commentaires à la même seconde : Dependabot n'en a lu qu'un (2026-12-26).
-		if (!trial && index > 0) await new Promise((done) => setTimeout(done, RELAUNCH_PAUSE_MS));
-		const sent = trial
-			? null
-			: await run(
-					'gh',
-					['pr', 'comment', String(number), '--body', '@dependabot rebase'],
-					worktree,
-					{ minutes: 2 }
-				);
-		(sent === null || sent.status === 0 ? relaunched : refused).push(number);
+	const unread: number[] = [];
+	const lists = { read: relaunched, refused, unread };
+	// Une par une, chacune attendue : à la même seconde, Dependabot n'en lit qu'une (2026-12-26).
+	for (const { number } of toRelaunch(prs)) {
+		const outcome = trial
+			? 'read'
+			: await relaunchUntilRead({
+					send: async () => {
+						const sent = await run(
+							'gh',
+							['pr', 'comment', String(number), '--body', '@dependabot rebase'],
+							worktree,
+							{ minutes: 2 }
+						);
+						return sent.status === 0 ? (commentId(sent.output) ?? '') : null;
+					},
+					isRead: (id) => commentRead(id, worktree),
+					sleep: (ms) => new Promise((done) => setTimeout(done, ms))
+				});
+		lists[outcome].push(number);
 	}
 	const waiting = prs
 		.filter((pr) => pr.days > DEPENDENCY_WAIT_DAYS)
 		.map(({ number, title, state, days }) => ({ number, title, state, days }));
-	return { waiting, relaunched, refused, ...(trial ? { trial } : {}) };
+	return { waiting, relaunched, refused, unread, ...(trial ? { trial } : {}) };
 }
 
 /**

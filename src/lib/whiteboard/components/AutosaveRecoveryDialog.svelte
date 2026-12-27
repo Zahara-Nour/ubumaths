@@ -88,21 +88,21 @@
 		<DialogHeader>
 			<DialogTitle class="flex items-center gap-2">
 				<History class="h-5 w-5 text-amber-500" />
-				Modifications non sauvegardees detectees
+				Modifications non sauvegardées détectées
 			</DialogTitle>
 			<DialogDescription class="space-y-3 pt-2">
 				<p>
-					Une version automatiquement sauvegardee de <strong>{originalFileName}</strong> a ete
-					trouvee. Elle est plus recente de
+					Une version automatiquement sauvegardée de <strong>{originalFileName}</strong> a été
+					trouvée. Elle est plus récente de
 					<strong class="text-amber-600">
 						{getTimeDifference(originalModifiedTime, autosaveModifiedTime)}
 					</strong>
-					par rapport a la version sauvegardee manuellement.
+					par rapport à la version sauvegardée manuellement.
 				</p>
 
 				<div class="space-y-2 rounded-lg border bg-muted/30 p-3 text-sm">
 					<div class="flex items-center justify-between">
-						<span class="text-muted-foreground">Version sauvegardee:</span>
+						<span class="text-muted-foreground">Version sauvegardée:</span>
 						<span class="font-medium">{formatDateTime(originalModifiedTime)}</span>
 					</div>
 					<div class="flex items-center justify-between">
@@ -122,7 +122,7 @@
 				{:else}
 					<FileText class="h-4 w-4" />
 				{/if}
-				Version sauvegardee
+				Version sauvegardée
 			</Button>
 			<Button
 				variant="default"
@@ -135,7 +135,7 @@
 				{:else}
 					<History class="h-4 w-4" />
 				{/if}
-				Recuperer l'autosave
+				Récupérer l'autosave
 			</Button>
 		</DialogFooter>
 	</DialogContent>

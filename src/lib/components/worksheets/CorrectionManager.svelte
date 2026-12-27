@@ -75,7 +75,7 @@
 	let audienceText = $derived.by(() => {
 		if (classes.length === 1) return classes[0].name;
 		if (classes.length > 1) return `${classes.length} classes`;
-		if (students.length > 0) return `${students.length} eleve(s)`;
+		if (students.length > 0) return `${students.length} élève(s)`;
 		return '';
 	});
 
@@ -132,8 +132,8 @@
 
 	const releaseModeItems = [
 		{ value: 'manual', label: 'Manuel' },
-		{ value: 'scheduled', label: 'Programme' },
-		{ value: 'immediate', label: 'Immediat' }
+		{ value: 'scheduled', label: 'Programmé' },
+		{ value: 'immediate', label: 'Immédiat' }
 	];
 
 	onMount(() => {
@@ -229,7 +229,7 @@
 				ex.id === exerciseId ? { ...ex, show_correction: newValue } : ex
 			);
 		} catch (_err) {
-			toaster.error('Erreur lors de la mise a jour');
+			toaster.error('Erreur lors de la mise à jour');
 		} finally {
 			isTogglingExercise = null;
 		}
@@ -275,7 +275,7 @@
 				})
 			});
 			if (!response.ok) throw new Error('Erreur');
-			toaster.success('Enregistre');
+			toaster.success('Enregistré');
 			onUpdate?.();
 		} catch (_err) {
 			toaster.error('Erreur');
@@ -295,7 +295,7 @@
 			const data = await response.json();
 			if (!response.ok) throw new Error(data.message);
 			toaster.success(
-				data.affectedStudents ? `Publie pour ${data.affectedStudents} eleve(s)` : 'Publie'
+				data.affectedStudents ? `Publié pour ${data.affectedStudents} élève(s)` : 'Publié'
 			);
 			onUpdate?.();
 		} catch (_err) {
@@ -314,7 +314,7 @@
 				body: JSON.stringify({ action: 'revoke_corrections' })
 			});
 			if (!response.ok) throw new Error('Erreur');
-			toaster.success('Masque');
+			toaster.success('Masqué');
 			onUpdate?.();
 		} catch (_err) {
 			toaster.error('Erreur');
@@ -393,7 +393,7 @@
 			});
 			window.open(URL.createObjectURL(blob), '_blank');
 		} catch (_err) {
-			toaster.error('Erreur apercu');
+			toaster.error("Erreur d'aperçu");
 		} finally {
 			isPreviewing = false;
 		}
@@ -413,7 +413,7 @@
 				</span>
 			{:else}
 				<EyeOff class="h-4 w-4 text-muted-foreground" />
-				<span class="text-sm font-medium">Masquees</span>
+				<span class="text-sm font-medium">Masquées</span>
 			{/if}
 			{#if audienceText}
 				<span class="text-xs text-muted-foreground">· {audienceText}</span>
@@ -474,7 +474,7 @@
 		{#if releaseMode === 'immediate'}
 			<Badge variant="destructive" class="gap-1 text-xs">
 				<AlertTriangle class="h-3 w-3" />
-				Visible immediatement
+				Visible immédiatement
 			</Badge>
 		{/if}
 

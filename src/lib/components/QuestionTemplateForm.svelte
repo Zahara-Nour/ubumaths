@@ -1853,7 +1853,7 @@
 													bind:value={variation.statement}
 													showParameterization={true}
 													variables={variation.variables}
-													placeholder="Ecrivez l'enonce de la question en markdown..."
+													placeholder="Écrivez l'énoncé de la question en markdown..."
 													rows={6}
 												/>
 											</Card.Content>
@@ -2060,7 +2060,7 @@
 														<Input
 															type="text"
 															bind:value={variationExtras[index].requiredFormPattern}
-															placeholder="Pattern personnalise (ex: a:integer * b:integer)"
+															placeholder="Pattern personnalisé (ex: a:integer * b:integer)"
 														/>
 														<Input
 															type="text"
@@ -2091,7 +2091,7 @@
 														rows={3}
 														placeholder="[]"></textarea>
 													<p class="text-xs text-muted-foreground">
-														Format JSON (tableau de regles)
+														Format JSON (tableau de règles)
 													</p>
 												</div>
 
@@ -2104,7 +2104,7 @@
 														rows={3}
 														placeholder={'{}'}></textarea>
 													<p class="text-xs text-muted-foreground">
-														Format JSON (cle = nom de variable, valeur = format)
+														Format JSON (clé = nom de variable, valeur = format)
 													</p>
 												</div>
 											</Card.Content>

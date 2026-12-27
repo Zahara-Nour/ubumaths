@@ -62,10 +62,10 @@
 		if (score >= 200)
 			return { label: 'Performance exceptionnelle !', emoji: '⚡', color: 'text-yellow-500' };
 		if (score >= 150)
-			return { label: 'Excellente efficacite !', emoji: '🚀', color: 'text-green-500' };
+			return { label: 'Excellente efficacité !', emoji: '🚀', color: 'text-green-500' };
 		if (score >= 100) return { label: 'Bonne performance !', emoji: '👍', color: 'text-blue-500' };
-		if (score >= 50) return { label: 'Continue comme ca !', emoji: '💪', color: 'text-cyan-500' };
-		return { label: 'Partie terminee !', emoji: '✓', color: 'text-muted-foreground' };
+		if (score >= 50) return { label: 'Continue comme ça !', emoji: '💪', color: 'text-cyan-500' };
+		return { label: 'Partie terminée !', emoji: '✓', color: 'text-muted-foreground' };
 	});
 </script>
 

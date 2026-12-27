@@ -224,7 +224,7 @@
 			const result = await response.json();
 
 			if (!response.ok) {
-				throw new Error(result.message || "Echec de l'approbation");
+				throw new Error(result.message || "Échec de l'approbation");
 			}
 
 			toaster.success(`Carte ${card.name} approuvee`);

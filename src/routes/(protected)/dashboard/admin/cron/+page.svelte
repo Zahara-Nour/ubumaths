@@ -201,7 +201,7 @@
 		}
 
 		if (response.status === 429) {
-			throw new Error(result.message || 'Rate limit atteint. Attendez avant de reessayer.');
+			throw new Error(result.message || 'Rate limit atteint. Attendez avant de réessayer.');
 		}
 		throw new Error(result.message || 'Échec du lancement de la tâche');
 	}

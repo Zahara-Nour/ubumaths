@@ -1074,7 +1074,7 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 	test('#2986 : Récompenses › Demandes d’activation VIP — 1 demande de l’élève étoile', async () => {
 		await check(
 			'/dashboard/teacher/gamification/rewards',
-			['Gestion des Recompenses', /Demandes d'activation VIP\s*1/],
+			['Gestion des Récompenses', /Demandes d'activation VIP\s*1/],
 			'récompenses'
 		);
 		await openTab(session.page, /Demandes d'activation VIP/, /Demandes en attente/);

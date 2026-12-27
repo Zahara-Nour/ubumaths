@@ -40,7 +40,7 @@ const any =
 		picks.some((p) => p(i, n, t));
 
 function stepButton(page: Page): Locator {
-	return page.getByTitle('Etape suivante (instantane)');
+	return page.getByTitle('Étape suivante (instantané)');
 }
 
 function player(page: Page): Locator {
@@ -57,7 +57,7 @@ async function typeScript(page: Page, lines: string[]): Promise<void> {
 	await expect(editor).toContainText(lines.at(-1) ?? '');
 	// La validation est différée (300 ms) ; le lecteur recharge ensuite le script :
 	// attendre que son nombre d'étapes ne bouge plus
-	const total = page.getByText(/Etape \d+ \/ \d+/);
+	const total = page.getByText(/Étape \d+ \/ \d+/);
 	let previous = '';
 	await expect(async () => {
 		await page.waitForTimeout(400);
@@ -97,7 +97,7 @@ async function playSteps(
 ): Promise<string[]> {
 	await typeScript(page, script);
 	await restart(page);
-	const total = Number((await page.getByText(/Etape \d+ \/ \d+/).innerText()).split('/')[1]);
+	const total = Number((await page.getByText(/Étape \d+ \/ \d+/).innerText()).split('/')[1]);
 	const texts: string[] = [];
 	let shots = 0;
 	for (let i = 1; i <= total; i++) {
@@ -489,7 +489,7 @@ test('#1623 — point sur la droite : arrêt, puis équerre sur (AB) verticale',
 		target: player(page)
 	});
 	// Reculer d'un pas : elle disparaît
-	await page.getByTitle('Etape precedente').click();
+	await page.getByTitle('Étape précédente').click();
 	await page.waitForTimeout(350);
 	await expect(arret).toHaveCount(0);
 	await shoot(page, line, 'P sur (AB) : un pas en arrière, plus de ligne rouge', {

@@ -27,7 +27,7 @@
 	let {
 		value = $bindable(''),
 		maxLength = 200,
-		placeholder = 'Ex: Figure 1 - Schema du theoreme de Pythagore',
+		placeholder = 'Ex: Figure 1 - Schéma du théorème de Pythagore',
 		onValueChange
 	}: Props = $props();
 
@@ -64,7 +64,7 @@
 
 <div class="flex flex-col gap-2">
 	<div class="flex items-center justify-between">
-		<Label for="image-caption" class="text-sm font-medium">Legende (optionnelle)</Label>
+		<Label for="image-caption" class="text-sm font-medium">Légende (optionnelle)</Label>
 		{#if maxLength > 0}
 			<span
 				id="caption-counter"
@@ -99,7 +99,7 @@
 				type="button"
 				class="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary"
 				onclick={clearCaption}
-				aria-label="Effacer la legende"
+				aria-label="Effacer la légende"
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -120,9 +120,9 @@
 	</div>
 
 	<p id="caption-hint" class="text-xs text-muted-foreground">
-		La legende apparaitra sous l'image dans tous les formats d'export. {#if isOverLimit}
+		La légende apparaîtra sous l'image dans tous les formats d'export. {#if isOverLimit}
 			<span class="mt-1 block text-destructive" role="alert"
-				>Avertissement: le nombre de caracteres a depasse la limite.</span
+				>Avertissement: le nombre de caractères a dépassé la limite.</span
 			>
 		{/if}
 	</p>
@@ -132,9 +132,9 @@
 		<div
 			class="mt-2 rounded-md border border-border bg-muted/20 p-3"
 			role="region"
-			aria-label="Apercu de la legende"
+			aria-label="Aperçu de la légende"
 		>
-			<p class="mb-1 text-xs font-medium text-muted-foreground" id="preview-label">Apercu :</p>
+			<p class="mb-1 text-xs font-medium text-muted-foreground" id="preview-label">Aperçu :</p>
 			<div class="flex flex-col items-center gap-2">
 				<div class="h-8 w-16 rounded bg-muted" aria-hidden="true"></div>
 				<p

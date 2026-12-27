@@ -115,7 +115,7 @@ Corvées ») :
    total », calculatrice, réponses sur le sujet et place des cadres (évaluation écrite) ; date de
    rendu (devoir maison) ; « Mélanger les Corvées ».
 4. Onglet « PDF » : choisir le document (Fiche, Réponses, Corrigé, Fiche + corrigé), le niveau de
-   guidage et la langue d'impression ; « Telecharger », ou tout d'un coup (« Tout télécharger
+   guidage et la langue d'impression ; « Télécharger », ou tout d'un coup (« Tout télécharger
    (.zip) » : les quatre documents en français puis en anglais).
 5. « Publier » : la rédaction est finie, et la fiche peut être distribuée. « Repasser en
    brouillon » la rouvre ; pour retoucher une fiche déjà donnée sans changer la copie des élèves,
@@ -158,7 +158,7 @@ du groupe n'est jamais montré aux élèves.
 
 **L'élève — sa fiche.** Il la trouve dans « Mon travail », ou sous « Toutes mes fiches ». Il ouvre
 chaque exercice à l'écran (énoncé, puis correction quand le prof l'a ouverte) et dit où il en est
-par trois boutons : « Non fait », « OK », « À revoir ». Le bouton de téléchargement (« Telecharger
+par trois boutons : « Non fait », « OK », « À revoir ». Le bouton de téléchargement (« Télécharger
 en PDF ») lui donne sa copie : « Sans corrections », « Avec réponses » ou « Avec corrigé », ces deux
 derniers pour les exercices dont la correction est ouverte. À côté, deux réglages valables pour
 toutes ses fiches : la **taille du texte** (Normale, Grande, Très grande ; « Fiche élève » passe
@@ -210,9 +210,7 @@ cahier ; un sujet d'évaluation n'y apparaît qu'une fois l'évaluation passée,
 ### Ce qu'on pourrait améliorer
 
 - Libellés : la page s'appelle « Feuilles de Corvées » et dit « feuille » quand le menu dit
-  « Fiches » ; « assignation » et « distribution » pour la même chose ; beaucoup de textes sans
-  accents (« Previsualiser comme eleve », « Telecharger », « Immediat », « Programme »,
-  « Instructions supplementaires », « Creez et gerez », « PDF genere avec succes ») ; le bouton des
+  « Fiches » ; « assignation » et « distribution » pour la même chose ; le bouton des
   styles s'appelle « Templates ».
 - Le moment où la correction devient visible ne se règle pas en distribuant : il faut revenir sur
   la carte de la distribution.

@@ -157,7 +157,7 @@
 
 			if (!response.ok) {
 				const err = await response.json();
-				throw new Error(err.message || 'Echec de la suppression');
+				throw new Error(err.message || 'Échec de la suppression');
 			}
 
 			const result = await response.json();
@@ -227,7 +227,7 @@
 	{:else if success}
 		<!-- Success State -->
 		<div class="flex flex-col items-center gap-4 py-8">
-			<p class="text-lg font-semibold">Avertissements supprimes !</p>
+			<p class="text-lg font-semibold">Avertissements supprimés !</p>
 		</div>
 	{:else}
 		<!-- Confirmation Summary -->
@@ -245,7 +245,7 @@
 							({warningTypeLabels[warningType]})
 						</span>
 					{/if}
-					{count > 1 ? ' seront supprimes' : ' sera supprime'}
+					{count > 1 ? ' seront supprimés' : ' sera supprimé'}
 				</p>
 			</div>
 		</div>

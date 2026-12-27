@@ -39,7 +39,7 @@
 				<Dialog.Title>Annuler le signalement ?</Dialog.Title>
 			</div>
 			<Dialog.Description class="pt-2">
-				Etes-vous sur de vouloir annuler ce signalement ? Cette action est irreversible.
+				Êtes-vous sûr de vouloir annuler ce signalement ? Cette action est irréversible.
 			</Dialog.Description>
 		</Dialog.Header>
 

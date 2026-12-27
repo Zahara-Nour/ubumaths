@@ -217,6 +217,13 @@ export interface ReplExecutionResult {
 	readonly answer?: string;
 
 	/**
+	 * La même réponse en TEXTE, seule (`{1/3}x^3 + C`, `≈ 0.7468`) : ce qu'écrit
+	 * `pnpm math`, sans formule composée (V326, V327). Seulement `.simplify`,
+	 * `.taylor`, `.integrate`, dont `output` porte un rappel ou d'autres écritures.
+	 */
+	readonly answerText?: string;
+
+	/**
 	 * La ligne DÉFINIT un objet (`f(x) = 2x+3`, `a = 2`) : ce qu'elle écrit, lu sans
 	 * rien ranger — l'outil le range dans sa mémoire des objets (PR C2, ADR 0048).
 	 * Présent seulement quand la porte a reçu un contexte de calcul.

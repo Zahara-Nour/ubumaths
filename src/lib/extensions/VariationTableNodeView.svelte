@@ -433,7 +433,7 @@
 	<Dialog.Content class="max-h-[90vh] max-w-3xl overflow-y-auto">
 		<Dialog.Header>
 			<Dialog.Title>Modifier le tableau de variation</Dialog.Title>
-			<Dialog.Description>Editez le code markdown du tableau de variation.</Dialog.Description>
+			<Dialog.Description>Éditez le code markdown du tableau de variation.</Dialog.Description>
 		</Dialog.Header>
 
 		<div class="dialog-content">
@@ -445,7 +445,7 @@
 				rows="15"></textarea>
 
 			<div class="dialog-preview">
-				<h4 class="preview-title">Apercu</h4>
+				<h4 class="preview-title">Aperçu</h4>
 				{#if dialogPreviewResult.node}
 					<VariationTable node={dialogPreviewResult.node} hiddenCells="filled" />
 				{:else}

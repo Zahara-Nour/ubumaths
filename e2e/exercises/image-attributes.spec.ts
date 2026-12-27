@@ -310,7 +310,7 @@ test.describe('Alignment Selection', () => {
 
 	test('should update visual preview when alignment changes', async ({ page }) => {
 		// Get alignment preview element
-		const preview = page.locator('[aria-label*="Apercu de l\'alignement"]');
+		const preview = page.locator('[aria-label*="Aperçu de l\'alignement"]');
 
 		// Select left
 		const leftButton = getAlignmentButton(page, 'left');
@@ -544,7 +544,7 @@ test.describe('Caption Input', () => {
 		await captionInput.fill(testCaption);
 
 		// Preview section should appear
-		const preview = page.locator('[aria-label*="Apercu de la legende"]');
+		const preview = page.locator('[aria-label*="Aperçu de la légende"]');
 		await expect(preview).toBeVisible();
 		await expect(preview).toContainText(testCaption);
 	});

@@ -51,11 +51,11 @@
 		class="fixed inset-x-0 bottom-0 z-50 flex h-[85vh] flex-col rounded-t-xl bg-background shadow-2xl transition-transform"
 		role="dialog"
 		aria-modal="true"
-		aria-label="Tuteur Pere Ubu"
+		aria-label="Tuteur Père Ubu"
 	>
 		<!-- Header with close button -->
 		<div class="flex items-center justify-between border-b border-border px-4 py-2">
-			<h2 class="text-lg font-semibold">Tuteur Pere Ubu</h2>
+			<h2 class="text-lg font-semibold">Tuteur Père Ubu</h2>
 			<Button variant="ghost" size="icon" onclick={onClose} aria-label="Fermer">
 				<X class="h-5 w-5" />
 			</Button>
