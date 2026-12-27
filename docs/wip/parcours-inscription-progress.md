@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-27, PR 3 en cours._
 
-- **État** : PR 1 (#4708) et PR 2 (#4714) mergées, migration `20261227094748` en prod ; code pas encore déployé (`deploy:prod` : David). **PR 3 (S4, adresse de l'élève) codée et testée sur sa branche**, migration `20261227102615` (additive) pas encore appliquée
-- **Prochaine action** : PR 3 : revues, écran, doc, PR, merge, `db:migrate` ; puis PR 4 = S3 (compte existant)
-- **En attente de David** : rien
+- **État** : PR 1 (#4708) et PR 2 (#4714) mergées, migration `20261227094748` en prod ; code pas encore déployé (`deploy:prod` : David). **PR 3 (S4) codée, relue (code et sécurité), corrigée, `main` intégré, PAS de PR ouverte.** Verts : unitaires, client, intégration 55/55, `test:definer-guard`, `check:incremental`, parcours complet à l'écran (`.captures/essai-s4.ts`, non suivi)
+- **Prochaine action** : (1) appliquer la réponse de David ; (2) preuve « rouge sans la migration » sur la pile de TEST, puis `db:test:reset` ; (3) `types:cliquet`, `db:types:verifier`, `docs:check-a-jour --depuis origin/main` ; (4) PR, `check:migrations --pr`, merge, `db:migrate` (`20261227102615`, additive ; lister avant) ; puis PR 4 = S3
+- **En attente de David** : adresse d'élève mal tapée, quel garde-fou ? (§ « Question ouverte »)
 - **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) ; ajouter un élève à un groupe existant active le carnet de tout le groupe, même coupé par le prof ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; écarts laissés hors lot : L280, E126
 - **Worktree / branche** : `ubumaths-wt-parcours-inscription` / `feat/parcours-inscription-adresse-eleve`
 
@@ -102,6 +102,25 @@ PR 2 à 4 : tests d'intégration, `code-reviewer` et `security-auditor`.
 - **Compte à vraie adresse** : la nouvelle remplace l'ancienne (`auth.users`, `profiles.email`) au clic.
 - La page du lien ne confirme rien à l'ouverture : il faut le bouton (antivirus de messagerie).
 - « Retirer » l'adresse est possible sur la fiche (elle est facultative, D5).
+
+### Revues (2026-12-27) : ce qui a changé
+
+- `search_path` des deux fonctions fini par `pg_temp` (garde `test:definer-guard`).
+- Compte ouvert **après coup** avec l'adresse confirmée d'un élève : confirmé, il l'emporte à la
+  connexion ; non confirmé, il ne change rien.
+- Limite de connexion comptée sur l'adresse **tapée** : un compteur commun reliait une adresse à un
+  identifiant.
+- Adresse prise, donnée par le parent : gardée sans lien (`pending_taken`), la fiche le dit.
+- « Annuler » une demande garde l'adresse déjà confirmée.
+- `profiles.email` compte comme « prise » ; profil en échec → l'ancienne adresse est remise.
+- Contrôles refaits au clic (adresse d'un parent), et avant l'envoi du lien de mot de passe.
+- Lien de mot de passe masqué dans la mesure d'audience (défaut antérieur).
+
+### Question ouverte (posée à David)
+
+**Adresse mal tapée** : un inconnu reçoit le courriel, clique, puis demande « mot de passe oublié » et
+entre dans le compte ; personne n'est prévenu. Remèdes possibles : prévenir le parent (ou l'ancienne
+adresse) à la confirmation ; faire taper l'identifiant sur la page de confirmation.
 
 ## Constats (code et prod lus le 2026-12-27)
 
