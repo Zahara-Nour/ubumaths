@@ -102,7 +102,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 
 		if (!canRead) {
 			// Generic error to avoid information disclosure (don't reveal if assignment exists)
-			throw error(404, 'Devoir non trouve');
+			throw error(404, 'Devoir non trouvé');
 		}
 
 		// Fetch assignment with worksheet details
@@ -137,14 +137,14 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 
 		if (assignmentError || !assignment) {
 			logger.error('[API] Error fetching assignment:', assignmentError);
-			throw error(404, 'Devoir non trouve');
+			throw error(404, 'Devoir non trouvé');
 		}
 
 		// La version et la déclinaison que CET élève lit : un ancien membre garde celles du jour de
 		// son départ (ADR 0050, Q30), jamais celles où l'affectation est passée ensuite
 		const view = await fetchStudentAssignmentView(locals.supabase, assignmentId);
 		if (!view) {
-			throw error(404, 'Devoir non trouve');
+			throw error(404, 'Devoir non trouvé');
 		}
 
 		// Helper to extract first element from join result (can be array or object)
@@ -204,7 +204,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 
 		if (exercisesError) {
 			logger.error('[API] Error fetching exercises:', exercisesError);
-			throw error(500, 'Erreur lors de la recuperation des exercices');
+			throw error(500, 'Erreur lors de la récupération des exercices');
 		}
 		// Les lignes de la version ET de la déclinaison de CETTE affectation, avec leur numéro
 		// (« 3+ », trous ; ADR 0050 point 10). La RLS montre à l'élève les lignes de toutes ses

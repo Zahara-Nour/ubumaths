@@ -53,7 +53,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		const errorMsg = queryValidation.error.issues
 			.map((e) => `${e.path.join('.')}: ${e.message}`)
 			.join('; ');
-		throw error(400, `Parametres invalides: ${errorMsg}`);
+		throw error(400, `Paramètres invalides: ${errorMsg}`);
 	}
 
 	const { page, limit, class_id, chapter_id } = queryValidation.data;
@@ -103,7 +103,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			// qui accuse la base plutôt que la lecture.
 			if (linksError) {
 				logger.error('[API] Classes des affectations illisibles :', linksError);
-				throw error(500, 'Erreur lors de la recuperation des fiches');
+				throw error(500, 'Erreur lors de la récupération des fiches');
 			}
 
 			query = query.in(
@@ -129,7 +129,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			// vide qui accuse le chapitre plutôt que la lecture.
 			if (liensError) {
 				logger.error('[API] Fiches du chapitre illisibles :', liensError);
-				throw error(500, 'Erreur lors de la recuperation des fiches');
+				throw error(500, 'Erreur lors de la récupération des fiches');
 			}
 
 			query = query.in(
@@ -147,7 +147,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 
 		if (dbError) {
 			logger.error('[API] Error fetching student worksheets:', dbError);
-			throw error(500, 'Erreur lors de la recuperation des fiches');
+			throw error(500, 'Erreur lors de la récupération des fiches');
 		}
 
 		// Helper to extract first element from join result (can be array or object)

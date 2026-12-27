@@ -17,17 +17,17 @@ L2 = lieu(P2, D, couleur="cyan")`;
 </script>
 
 <svelte:head>
-	<title>Conchoide de Nicomede — Sliders</title>
+	<title>Conchoïde de Nicomède — Sliders</title>
 </svelte:head>
 
 <div class="container mx-auto max-w-6xl space-y-6 p-4">
 	<div>
 		<BackLink href="/aide-ecriture/geometrie/sliders" label="Retour aux sliders" />
-		<h1 class="mt-2 text-2xl font-bold">Conchoide de Nicomede</h1>
+		<h1 class="mt-2 text-2xl font-bold">Conchoïde de Nicomède</h1>
 		<p class="text-muted-foreground">
 			Pour chaque D sur la droite, on trace (OD) et le cercle de centre D et rayon r. Les deux
 			intersections donnent les deux branches. Quand r &gt; distance(O, droite) = 3, la boucle
-			interieure (cyan) apparait.
+			intérieure (cyan) apparaît.
 		</p>
 	</div>
 

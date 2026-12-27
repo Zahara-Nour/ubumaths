@@ -97,7 +97,7 @@ a = mesure(u, v)`;
 	<section class="space-y-3">
 		<h2 class="text-xl font-bold">Vecteurs — vecteur()</h2>
 		<p class="text-muted-foreground">
-			Vecteurs lies (attaches a deux points) et libres (composantes fixes, deplacables en bloc).
+			Vecteurs liés (attachés à deux points) et libres (composantes fixes, déplaçables en bloc).
 			<br />
 			<strong>Rouge</strong> : vecteur u = AB |
 			<strong>Vert</strong> : vecteur v = CD |
@@ -105,7 +105,7 @@ a = mesure(u, v)`;
 			<strong>Violet</strong> : vecteur libre j = (0, 2) |
 			<strong>Orange</strong> : P et sa translation P' par le vecteur AB.
 			<br />
-			Deplacez A ou B pour voir les vecteurs lies et la translation se mettre a jour.
+			Déplacez A ou B pour voir les vecteurs liés et la translation se mettre à jour.
 		</p>
 
 		<GeometryCanvas
@@ -117,7 +117,7 @@ a = mesure(u, v)`;
 		/>
 
 		<p class="text-sm text-muted-foreground">
-			{vectorFig.size} elements | vecteurs lies + libres + translation
+			{vectorFig.size} éléments | vecteurs liés + libres + translation
 		</p>
 	</section>
 
@@ -127,7 +127,7 @@ a = mesure(u, v)`;
 	<DslDemo
 		dsl={vectorDsl}
 		title="Vecteurs via DSL"
-		description="Vecteurs crees via le DSL : vecteur(A, B) (lie) et vecteur(2, 3) (libre). Translation par vecteur : translation(P, vecteur=u)."
+		description="Vecteurs créés via le DSL : vecteur(A, B) (lié) et vecteur(2, 3) (libre). Translation par vecteur : translation(P, vecteur=u)."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={800}
@@ -139,8 +139,8 @@ a = mesure(u, v)`;
 	<!-- DSL section: vector operations -->
 	<DslDemo
 		dsl={vectorOpsDsl}
-		title="Operations vectorielles — u + v, 3 * u, -v"
-		description="Toutes les operations creent des vecteurs reactifs dans le graphe de dependances. Rouge : u = (3, 1) | Bleu : v = (1, 3) | Violet : w = u + v | Orange : d = u - v | Cyan : s = 2 * u | Gris : n = -v"
+		title="Opérations vectorielles — u + v, 3 * u, -v"
+		description="Toutes les opérations créent des vecteurs réactifs dans le graphe de dépendances. Rouge : u = (3, 1) | Bleu : v = (1, 3) | Violet : w = u + v | Orange : d = u - v | Cyan : s = 2 * u | Gris : n = -v"
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={800}
@@ -153,7 +153,7 @@ a = mesure(u, v)`;
 	<DslDemo
 		dsl={vectorScalarDsl}
 		title="Builtins scalaires — norme(), produit_scalaire(), mesure()"
-		description="Rouge : u = AB | Bleu : v = (1, 0). norme(u), produit_scalaire(u, v) et mesure(u, v) retournent des scalaires reactifs."
+		description="Rouge : u = AB | Bleu : v = (1, 0). norme(u), produit_scalaire(u, v) et mesure(u, v) retournent des scalaires réactifs."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={800}

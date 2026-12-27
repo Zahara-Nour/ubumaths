@@ -103,7 +103,7 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 				throw error(400, "Cette partie n'est pas en cours");
 			}
 			if (rpcError.message?.includes('Invalid time')) {
-				throw error(400, 'Temps de completion invalide');
+				throw error(400, 'Temps de complétion invalide');
 			}
 			if (rpcError.message?.includes('Grid state too large')) {
 				throw error(400, 'Grille trop volumineuse');
@@ -112,14 +112,14 @@ export const POST: RequestHandler = async ({ params, request, locals }) => {
 				rpcError.message?.includes('Invalid grid state') ||
 				rpcError.message?.includes('valid win')
 			) {
-				throw error(400, 'Etat de grille invalide - ne represente pas une victoire valide');
+				throw error(400, 'État de grille invalide - ne représente pas une victoire valide');
 			}
 
 			sanitizeRPCError(rpcError, 'complete_tournament_game');
 		}
 
 		if (!data) {
-			throw error(500, 'Erreur lors de la completion de la partie');
+			throw error(500, 'Erreur lors de la complétion de la partie');
 		}
 
 		// Type the response (matches CompleteTournamentGameResponse from types)

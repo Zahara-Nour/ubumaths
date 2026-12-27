@@ -70,7 +70,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		}
 
 		if (!canAccess) {
-			throw error(404, 'Devoir non trouve');
+			throw error(404, 'Devoir non trouvé');
 		}
 
 		// Step 2: Get the assignment's worksheet_id to join with worksheet_exercises
@@ -82,7 +82,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 
 		if (assignmentError || !assignment) {
 			logger.error('[API] Error fetching assignment:', assignmentError);
-			throw error(404, 'Devoir non trouve');
+			throw error(404, 'Devoir non trouvé');
 		}
 
 		// Step 3: Query reports for this student and assignment
@@ -105,7 +105,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 
 		if (reportsError) {
 			logger.error('[API] Error fetching error reports:', reportsError);
-			throw error(500, 'Erreur lors de la recuperation des signalements');
+			throw error(500, 'Erreur lors de la récupération des signalements');
 		}
 
 		// Step 4: le numéro de chaque exercice dans LA COPIE de cet élève (D6),

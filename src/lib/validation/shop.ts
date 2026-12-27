@@ -32,25 +32,25 @@ export const shopItemPropertiesSchema = z
 		stackable: z.boolean().optional(),
 		uses: z
 			.number()
-			.int("Le nombre d'utilisations doit etre un entier")
-			.positive("Le nombre d'utilisations doit etre positif")
+			.int("Le nombre d'utilisations doit être un entier")
+			.positive("Le nombre d'utilisations doit être positif")
 			.max(1000, 'Maximum 1000 utilisations')
 			.optional(),
 		game: z.string().max(50, 'Nom du jeu trop long').optional(),
 		effect: z.string().max(100, "Identifiant d'effet trop long").optional(),
 		duration_minutes: z
 			.number()
-			.int('La duree doit etre un entier')
-			.positive('La duree doit etre positive')
-			.max(10080, 'Duree maximum: 1 semaine (10080 minutes)')
+			.int('La durée doit être un entier')
+			.positive('La durée doit être positive')
+			.max(10080, 'Durée maximum: 1 semaine (10080 minutes)')
 			.optional(),
 		multiplier: z
 			.number()
-			.positive('Le multiplicateur doit etre positif')
+			.positive('Le multiplicateur doit être positif')
 			.max(10, 'Multiplicateur maximum: 10')
 			.optional(),
 		applicable_to: z.array(z.string().max(50)).max(20, 'Maximum 20 applications').optional(),
-		theme: z.string().max(50, 'Theme trop long').optional(),
+		theme: z.string().max(50, 'Thème trop long').optional(),
 		color: z.string().max(20, 'Couleur invalide').optional(),
 		animation: z.string().max(50, 'Animation trop longue').optional()
 	})
@@ -62,8 +62,8 @@ export const shopItemPropertiesSchema = z
 export const itemAcquisitionDataSchema = z
 	.object({
 		purchase_id: z.string().uuid("ID d'achat invalide").optional(),
-		trade_id: z.string().uuid("ID d'echange invalide").optional(),
-		achievement_id: z.string().uuid('ID de succes invalide').optional(),
+		trade_id: z.string().uuid("ID d'échange invalide").optional(),
+		achievement_id: z.string().uuid('ID de succès invalide').optional(),
 		gifted_by: z.string().uuid('ID du donneur invalide').optional(),
 		migrated_from: z.string().max(100).optional()
 	})
@@ -91,10 +91,10 @@ export const purchaseRequestSchema = z.object({
 	template_id: z.string().uuid("ID de l'article invalide"),
 	quantity: z
 		.number()
-		.int('La quantite doit etre un nombre entier')
-		.min(1, 'Quantite minimum: 1')
-		.max(100, 'Quantite maximum: 100')
-		.finite('La valeur doit etre un nombre fini')
+		.int('La quantité doit être un nombre entier')
+		.min(1, 'Quantité minimum: 1')
+		.max(100, 'Quantité maximum: 100')
+		.finite('La valeur doit être un nombre fini')
 		.default(1)
 });
 
@@ -105,10 +105,10 @@ export const purchaseQuerySchema = z.object({
 	template_id: z.string().uuid("ID de l'article invalide"),
 	quantity: z.coerce
 		.number()
-		.int('La quantite doit etre un nombre entier')
-		.min(1, 'Quantite minimum: 1')
-		.max(100, 'Quantite maximum: 100')
-		.finite('La valeur doit etre un nombre fini')
+		.int('La quantité doit être un nombre entier')
+		.min(1, 'Quantité minimum: 1')
+		.max(100, 'Quantité maximum: 100')
+		.finite('La valeur doit être un nombre fini')
 		.default(1)
 });
 
@@ -123,7 +123,7 @@ export const useItemRequestSchema = z.object({
 	context: z
 		.string()
 		.min(1, "Le contexte d'utilisation est requis")
-		.max(50, 'Contexte trop long (max 50 caracteres)'),
+		.max(50, 'Contexte trop long (max 50 caractères)'),
 	usage_data: z.record(z.string(), z.unknown()).optional().default({})
 });
 
@@ -149,7 +149,7 @@ export const usageContextSchema = z.enum([
  * Schema for equipping/unequipping an item.
  */
 export const equipItemRequestSchema = z.object({
-	equip: z.boolean({ message: "Le parametre 'equip' est requis" })
+	equip: z.boolean({ message: "Le paramètre 'equip' est requis" })
 });
 
 // ============================================================================
@@ -164,7 +164,7 @@ const shopItemBaseSchema = z.object({
 	internal_name: z
 		.string()
 		.min(1, 'Nom interne requis')
-		.max(100, 'Nom interne trop long (max 100 caracteres)')
+		.max(100, 'Nom interne trop long (max 100 caractères)')
 		.regex(
 			/^[a-z][a-z0-9_]*$/,
 			'Format invalide: snake_case requis, doit commencer par une lettre minuscule'
@@ -172,73 +172,73 @@ const shopItemBaseSchema = z.object({
 	display_name: z
 		.string()
 		.min(1, "Nom d'affichage requis")
-		.max(100, "Nom d'affichage trop long (max 100 caracteres)"),
-	description: z.string().max(500, 'Description trop longue (max 500 caracteres)').optional(),
+		.max(100, "Nom d'affichage trop long (max 100 caractères)"),
+	description: z.string().max(500, 'Description trop longue (max 500 caractères)').optional(),
 	category: shopItemCategorySchema,
 	item_type: z
 		.string()
 		.min(1, "Type d'article requis")
-		.max(50, "Type d'article trop long (max 50 caracteres)"),
+		.max(50, "Type d'article trop long (max 50 caractères)"),
 	rarity: shopItemRaritySchema.default('common'),
 	base_price: z
 		.number()
-		.int('Le prix doit etre un nombre entier')
+		.int('Le prix doit être un nombre entier')
 		.min(1, 'Prix minimum: 1 gidouille')
 		.max(100000, 'Prix maximum: 100000 gidouilles')
-		.finite('La valeur doit etre un nombre fini'),
+		.finite('La valeur doit être un nombre fini'),
 	discount_percentage: z
 		.number()
-		.int('La remise doit etre un nombre entier')
-		.min(0, 'La remise ne peut pas etre negative')
+		.int('La remise doit être un nombre entier')
+		.min(0, 'La remise ne peut pas être négative')
 		.max(99, 'Remise maximum: 99%')
-		.finite('La valeur doit etre un nombre fini')
+		.finite('La valeur doit être un nombre fini')
 		.default(0),
 	is_active: z.boolean().default(true),
 	available_from: z.string().datetime('Format de date invalide (ISO 8601 requis)').optional(),
 	available_until: z.string().datetime('Format de date invalide (ISO 8601 requis)').optional(),
 	max_owned_per_student: z
 		.number()
-		.int('La limite doit etre un nombre entier')
+		.int('La limite doit être un nombre entier')
 		.min(1, 'Minimum: 1')
 		.max(1000, 'Maximum: 1000')
-		.finite('La valeur doit etre un nombre fini')
+		.finite('La valeur doit être un nombre fini')
 		.optional(),
 	daily_purchase_limit: z
 		.number()
-		.int('La limite doit etre un nombre entier')
+		.int('La limite doit être un nombre entier')
 		.min(1, 'Minimum: 1')
 		.max(100, 'Maximum: 100 par jour')
-		.finite('La valeur doit etre un nombre fini')
+		.finite('La valeur doit être un nombre fini')
 		.optional(),
 	weekly_purchase_limit: z
 		.number()
-		.int('La limite doit etre un nombre entier')
+		.int('La limite doit être un nombre entier')
 		.min(1, 'Minimum: 1')
 		.max(500, 'Maximum: 500 par semaine')
-		.finite('La valeur doit etre un nombre fini')
+		.finite('La valeur doit être un nombre fini')
 		.optional(),
 	purchase_cooldown_hours: z
 		.number()
-		.int('Le delai doit etre un nombre entier')
+		.int('Le délai doit être un nombre entier')
 		.min(1, 'Minimum: 1 heure')
 		.max(168, 'Maximum: 168 heures (1 semaine)')
-		.finite('La valeur doit etre un nombre fini')
+		.finite('La valeur doit être un nombre fini')
 		.optional(),
 	properties: shopItemPropertiesSchema.default({}),
 	is_tradeable: z.boolean().default(true),
 	trade_cooldown_hours: z
 		.number()
-		.int('Le delai doit etre un nombre entier')
+		.int('Le délai doit être un nombre entier')
 		.min(0, 'Minimum: 0 heure')
 		.max(168, 'Maximum: 168 heures (1 semaine)')
-		.finite('La valeur doit etre un nombre fini')
+		.finite('La valeur doit être un nombre fini')
 		.default(24),
-	icon_url: z.string().url("URL de l'icone invalide").optional(),
+	icon_url: z.string().url("URL de l'icône invalide").optional(),
 	sort_order: z
 		.number()
-		.int("L'ordre doit etre un nombre entier")
+		.int("L'ordre doit être un nombre entier")
 		.min(0, 'Minimum: 0')
-		.finite('La valeur doit etre un nombre fini')
+		.finite('La valeur doit être un nombre fini')
 		.default(0)
 });
 
@@ -254,7 +254,7 @@ export const createShopItemSchema = shopItemBaseSchema
 			return true;
 		},
 		{
-			message: 'La date de debut doit preceder la date de fin',
+			message: 'La date de début doit précéder la date de fin',
 			path: ['available_until']
 		}
 	)
@@ -267,7 +267,7 @@ export const createShopItemSchema = shopItemBaseSchema
 			return true;
 		},
 		{
-			message: 'La limite hebdomadaire doit etre superieure ou egale a la limite journaliere',
+			message: 'La limite hebdomadaire doit être supérieure ou égale à la limite journalière',
 			path: ['weekly_purchase_limit']
 		}
 	);
@@ -287,8 +287,8 @@ export const refundPurchaseSchema = z.object({
 	purchase_id: z.string().uuid("ID de l'achat invalide"),
 	reason: z
 		.string()
-		.min(10, 'La raison du remboursement doit contenir au moins 10 caracteres')
-		.max(500, 'Raison trop longue (max 500 caracteres)')
+		.min(10, 'La raison du remboursement doit contenir au moins 10 caractères')
+		.max(500, 'Raison trop longue (max 500 caractères)')
 });
 
 // ============================================================================
@@ -310,25 +310,25 @@ export const shopItemsQuerySchema = z.object({
 	rarity: z.preprocess(nullToUndefined, shopItemRaritySchema.optional()),
 	search: z.preprocess(
 		nullToUndefined,
-		z.string().max(100, 'Recherche trop longue (max 100 caracteres)').optional()
+		z.string().max(100, 'Recherche trop longue (max 100 caractères)').optional()
 	),
 	page: z.preprocess(
 		nullToUndefined,
 		z.coerce
 			.number()
-			.int('Le numero de page doit etre un entier')
-			.min(1, 'Le numero de page doit etre au moins 1')
-			.finite('La valeur doit etre un nombre fini')
+			.int('Le numéro de page doit être un entier')
+			.min(1, 'Le numéro de page doit être au moins 1')
+			.finite('La valeur doit être un nombre fini')
 			.default(1)
 	),
 	limit: z.preprocess(
 		nullToUndefined,
 		z.coerce
 			.number()
-			.int('La limite doit etre un entier')
-			.min(1, 'La limite doit etre au moins 1')
-			.max(100, 'La limite ne peut pas depasser 100')
-			.finite('La valeur doit etre un nombre fini')
+			.int('La limite doit être un entier')
+			.min(1, 'La limite doit être au moins 1')
+			.max(100, 'La limite ne peut pas dépasser 100')
+			.finite('La valeur doit être un nombre fini')
 			.default(20)
 	),
 	active_only: z.preprocess(nullToUndefined, z.coerce.boolean().default(true)),
@@ -353,23 +353,23 @@ export const inventoryQuerySchema = z.object({
  * Schema for purchase history query parameters.
  */
 export const purchaseHistoryQuerySchema = z.object({
-	student_id: z.string().uuid("ID de l'eleve invalide").optional(),
+	student_id: z.string().uuid("ID de l'élève invalide").optional(),
 	template_id: z.string().uuid("ID de l'article invalide").optional(),
 	date_from: z.string().datetime('Format de date invalide').optional(),
 	date_to: z.string().datetime('Format de date invalide').optional(),
 	include_refunded: z.coerce.boolean().default(false),
 	page: z.coerce
 		.number()
-		.int('Le numero de page doit etre un entier')
-		.min(1, 'Le numero de page doit etre au moins 1')
-		.finite('La valeur doit etre un nombre fini')
+		.int('Le numéro de page doit être un entier')
+		.min(1, 'Le numéro de page doit être au moins 1')
+		.finite('La valeur doit être un nombre fini')
 		.default(1),
 	limit: z.coerce
 		.number()
-		.int('La limite doit etre un entier')
-		.min(1, 'La limite doit etre au moins 1')
-		.max(100, 'La limite ne peut pas depasser 100')
-		.finite('La valeur doit etre un nombre fini')
+		.int('La limite doit être un entier')
+		.min(1, 'La limite doit être au moins 1')
+		.max(100, 'La limite ne peut pas dépasser 100')
+		.finite('La valeur doit être un nombre fini')
 		.default(50)
 });
 
@@ -377,23 +377,23 @@ export const purchaseHistoryQuerySchema = z.object({
  * Schema for item usage log query parameters.
  */
 export const usageLogQuerySchema = z.object({
-	student_id: z.string().uuid("ID de l'eleve invalide").optional(),
+	student_id: z.string().uuid("ID de l'élève invalide").optional(),
 	template_id: z.string().uuid("ID de l'article invalide").optional(),
 	context: z.string().max(50).optional(),
 	date_from: z.string().datetime('Format de date invalide').optional(),
 	date_to: z.string().datetime('Format de date invalide').optional(),
 	page: z.coerce
 		.number()
-		.int('Le numero de page doit etre un entier')
-		.min(1, 'Le numero de page doit etre au moins 1')
-		.finite('La valeur doit etre un nombre fini')
+		.int('Le numéro de page doit être un entier')
+		.min(1, 'Le numéro de page doit être au moins 1')
+		.finite('La valeur doit être un nombre fini')
 		.default(1),
 	limit: z.coerce
 		.number()
-		.int('La limite doit etre un entier')
-		.min(1, 'La limite doit etre au moins 1')
-		.max(100, 'La limite ne peut pas depasser 100')
-		.finite('La valeur doit etre un nombre fini')
+		.int('La limite doit être un entier')
+		.min(1, 'La limite doit être au moins 1')
+		.max(100, 'La limite ne peut pas dépasser 100')
+		.finite('La valeur doit être un nombre fini')
 		.default(50)
 });
 
@@ -409,12 +409,12 @@ export const lockItemsRequestSchema = z
 		item_ids: z
 			.array(z.string().uuid("ID d'article invalide"))
 			.min(1, 'Au moins un article requis')
-			.max(50, 'Maximum 50 articles a la fois'),
+			.max(50, 'Maximum 50 articles à la fois'),
 		listing_id: z.string().uuid("ID d'annonce invalide").optional(),
-		trade_id: z.string().uuid("ID d'echange invalide").optional()
+		trade_id: z.string().uuid("ID d'échange invalide").optional()
 	})
 	.refine((data) => (data.listing_id && !data.trade_id) || (!data.listing_id && data.trade_id), {
-		message: 'Specifier listing_id OU trade_id, pas les deux (ni aucun)'
+		message: 'Spécifier listing_id OU trade_id, pas les deux (ni aucun)'
 	});
 
 /**
@@ -424,7 +424,7 @@ export const unlockItemsRequestSchema = z.object({
 	item_ids: z
 		.array(z.string().uuid("ID d'article invalide"))
 		.min(1, 'Au moins un article requis')
-		.max(50, 'Maximum 50 articles a la fois')
+		.max(50, 'Maximum 50 articles à la fois')
 });
 
 // ============================================================================
@@ -444,23 +444,23 @@ export const adminShopStatsQuerySchema = z.object({
  * Schema for admin inventory search.
  */
 export const adminInventorySearchSchema = z.object({
-	student_id: z.string().uuid("ID de l'eleve invalide").optional(),
+	student_id: z.string().uuid("ID de l'élève invalide").optional(),
 	class_id: z.string().uuid('ID de classe invalide').optional(),
 	template_id: z.string().uuid("ID de l'article invalide").optional(),
 	acquired_from: itemAcquisitionSourceSchema.optional(),
 	is_locked: z.coerce.boolean().optional(),
 	page: z.coerce
 		.number()
-		.int('Le numero de page doit etre un entier')
-		.min(1, 'Le numero de page doit etre au moins 1')
-		.finite('La valeur doit etre un nombre fini')
+		.int('Le numéro de page doit être un entier')
+		.min(1, 'Le numéro de page doit être au moins 1')
+		.finite('La valeur doit être un nombre fini')
 		.default(1),
 	limit: z.coerce
 		.number()
-		.int('La limite doit etre un entier')
-		.min(1, 'La limite doit etre au moins 1')
-		.max(100, 'La limite ne peut pas depasser 100')
-		.finite('La valeur doit etre un nombre fini')
+		.int('La limite doit être un entier')
+		.min(1, 'La limite doit être au moins 1')
+		.max(100, 'La limite ne peut pas dépasser 100')
+		.finite('La valeur doit être un nombre fini')
 		.default(50)
 });
 
@@ -468,20 +468,20 @@ export const adminInventorySearchSchema = z.object({
  * Schema for admin granting items to students.
  */
 export const adminGrantItemSchema = z.object({
-	student_id: z.string().uuid("ID de l'eleve invalide"),
+	student_id: z.string().uuid("ID de l'élève invalide"),
 	template_id: z.string().uuid("ID de l'article invalide"),
 	quantity: z
 		.number()
-		.int('La quantite doit etre un nombre entier')
-		.min(1, 'Quantite minimum: 1')
-		.max(100, 'Quantite maximum: 100')
-		.finite('La valeur doit etre un nombre fini')
+		.int('La quantité doit être un nombre entier')
+		.min(1, 'Quantité minimum: 1')
+		.max(100, 'Quantité maximum: 100')
+		.finite('La valeur doit être un nombre fini')
 		.default(1),
 	acquisition_source: itemAcquisitionSourceSchema.default('gift'),
 	reason: z
 		.string()
-		.min(5, 'La raison doit contenir au moins 5 caracteres')
-		.max(200, 'Raison trop longue (max 200 caracteres)')
+		.min(5, 'La raison doit contenir au moins 5 caractères')
+		.max(200, 'Raison trop longue (max 200 caractères)')
 });
 
 /**
@@ -491,8 +491,8 @@ export const adminRemoveItemSchema = z.object({
 	inventory_id: z.string().uuid("ID d'inventaire invalide"),
 	reason: z
 		.string()
-		.min(5, 'La raison doit contenir au moins 5 caracteres')
-		.max(200, 'Raison trop longue (max 200 caracteres)')
+		.min(5, 'La raison doit contenir au moins 5 caractères')
+		.max(200, 'Raison trop longue (max 200 caractères)')
 });
 
 // ============================================================================

@@ -253,7 +253,7 @@ export function getActionDescription(action: VipCardAction, templates: VipCardTe
 			return 'Tuile prend la valeur du plus grand voisin';
 
 		case 'vision':
-			return `Prevoir le prochain spawn pendant ${action.duration} coups`;
+			return `Prévoir le prochain spawn pendant ${action.duration} coups`;
 
 		case 'multiplier':
 			return `Score x${action.factor} pour toute la partie`;

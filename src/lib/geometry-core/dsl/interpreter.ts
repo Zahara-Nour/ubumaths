@@ -391,8 +391,8 @@ class Interpreter {
 					throw new DslRuntimeError(
 						{
 							summary: migrationHint
-								? `\`${rhs}()\` ne retourne plus un tuple — la destructuration n'est plus la bonne forme.`
-								: 'La destructuration nécessite une valeur de type tuple.',
+								? `\`${rhs}()\` ne retourne plus un tuple — la déstructuration n'est plus la bonne forme.`
+								: 'La déstructuration nécessite une valeur de type tuple.',
 							hint:
 								migrationHint ??
 								'Vérifier que le builtin appelé à droite retourne bien un tuple. Depuis 2026-05-18, les macros stdlib (`mediatrice`, `cercle_circonscrit`, `rectangle`…) retournent un objet unique — utiliser les accesseurs (`centre`, `milieu`, `sommet`, `extremite`) pour récupérer les sous-parties.'
@@ -403,7 +403,7 @@ class Interpreter {
 				if (value.elements.length !== stmt.names.length) {
 					throw new DslRuntimeError(
 						{
-							summary: `Destructuration : ${stmt.names.length} variable(s) à gauche, ${value.elements.length} valeur(s) à droite.`,
+							summary: `Déstructuration : ${stmt.names.length} variable(s) à gauche, ${value.elements.length} valeur(s) à droite.`,
 							hint: 'Les noms à gauche du `=` doivent correspondre exactement au nombre d’éléments retournés.'
 						},
 						stmt.line
@@ -442,7 +442,7 @@ class Interpreter {
 				let count = 0;
 				for (let i = from; i <= to; i++) {
 					if (++count > maxIter) {
-						throw new DslRuntimeError('Limite de 1000 iterations atteinte', stmt.line);
+						throw new DslRuntimeError('Limite de 1000 itérations atteinte', stmt.line);
 					}
 					this.consumeStep(stmt.line);
 					this.symbols.set(stmt.variable, { type: 'nombre', value: i });
@@ -455,13 +455,13 @@ class Interpreter {
 				assertNameNotReserved(stmt.variable, stmt.line, this.source);
 				const iterable = this.evaluateExpr(stmt.iterable, stmt.line);
 				if (iterable.type !== 'tuple') {
-					throw new DslRuntimeError("'pour...dans' necessite une liste", stmt.line);
+					throw new DslRuntimeError("'pour...dans' nécessite une liste", stmt.line);
 				}
 				const maxIter = 1000;
 				let count = 0;
 				for (const item of iterable.elements) {
 					if (++count > maxIter) {
-						throw new DslRuntimeError('Limite de 1000 iterations atteinte', stmt.line);
+						throw new DslRuntimeError('Limite de 1000 itérations atteinte', stmt.line);
 					}
 					this.consumeStep(stmt.line);
 					this.symbols.set(stmt.variable, this.toSymbolEntry(item));
@@ -694,7 +694,7 @@ class Interpreter {
 				const index = Math.round(this.evaluateToNumber(expr.index, expr.line));
 				const entry = this.symbols.getIndexed(expr.name, index);
 				if (!entry) {
-					throw new DslRuntimeError(`${expr.name}[${index}] n'est pas defini`, expr.line);
+					throw new DslRuntimeError(`${expr.name}[${index}] n'est pas défini`, expr.line);
 				}
 				return this.fromSymbolEntry(entry);
 			}
@@ -702,11 +702,11 @@ class Interpreter {
 			case 'propertyAccess': {
 				const entry = this.symbols.get(expr.object);
 				if (!entry || !entry.figureId) {
-					throw new DslRuntimeError(`"${expr.object}" n'est pas un element geometrique`, expr.line);
+					throw new DslRuntimeError(`"${expr.object}" n'est pas un élément géométrique`, expr.line);
 				}
 				if (expr.property !== 'x' && expr.property !== 'y') {
 					throw new DslRuntimeError(
-						`Propriete inconnue : "${expr.property}" (attendu x ou y)`,
+						`Propriété inconnue : "${expr.property}" (attendu x ou y)`,
 						expr.line
 					);
 				}
@@ -778,7 +778,7 @@ class Interpreter {
 					case 'ou':
 						return { type: 'nombre', value: left || right ? 1 : 0 };
 					default:
-						throw new DslRuntimeError(`Operateur inconnu : ${binaryOp}`, binaryLine);
+						throw new DslRuntimeError(`Opérateur inconnu : ${binaryOp}`, binaryLine);
 				}
 			}
 
@@ -799,7 +799,7 @@ class Interpreter {
 				const operand = coerceToNumber(operandVal, expr.line);
 				if (expr.op === '-') return { type: 'nombre', value: -operand };
 				if (expr.op === 'non') return { type: 'nombre', value: operand ? 0 : 1 };
-				throw new DslRuntimeError(`Operateur unaire inconnu : ${expr.op}`, expr.line);
+				throw new DslRuntimeError(`Opérateur unaire inconnu : ${expr.op}`, expr.line);
 			}
 
 			case 'call':
@@ -818,7 +818,7 @@ class Interpreter {
 				};
 
 			default:
-				throw new DslRuntimeError(`Expression non supportee : ${(expr as DslExpr).kind}`, line);
+				throw new DslRuntimeError(`Expression non supportée : ${(expr as DslExpr).kind}`, line);
 		}
 	}
 
@@ -898,7 +898,7 @@ class Interpreter {
 		}
 		const arg = expr.args[0];
 		if (arg.kind !== 'string') {
-			throw new DslRuntimeError('unite_angle() attend une chaine "degres" ou "radians"', expr.line);
+			throw new DslRuntimeError('unite_angle() attend une chaîne "degres" ou "radians"', expr.line);
 		}
 		if (arg.value === 'degres' || arg.value === 'degrees') {
 			this.angleMode = 'deg';
@@ -957,7 +957,7 @@ class Interpreter {
 					value = this.evaluateExpr(param.defaultValue, line);
 				} else {
 					throw new DslRuntimeError(
-						`Parametre "${param.name}" manquant pour la macro "${name}"`,
+						`Paramètre "${param.name}" manquant pour la macro "${name}"`,
 						line
 					);
 				}
@@ -1103,7 +1103,7 @@ class Interpreter {
 			return { type: 'element', figureId: id, elementType: 'vecteur' };
 		}
 		throw new DslRuntimeError(
-			`Operation "${op}" non supportee entre ${leftIsVec ? 'vecteur' : 'nombre'} et ${rightIsVec ? 'vecteur' : 'nombre'}`,
+			`Opération "${op}" non supportée entre ${leftIsVec ? 'vecteur' : 'nombre'} et ${rightIsVec ? 'vecteur' : 'nombre'}`,
 			line
 		);
 	}
@@ -1145,7 +1145,7 @@ class Interpreter {
 				case '%':
 					return r === 0 ? NaN : ((l % r) + r) % r;
 				default:
-					throw new DslRuntimeError(`Operateur "${op}" non supporte avec scalar`, line);
+					throw new DslRuntimeError(`Opérateur "${op}" non supporté avec scalar`, line);
 			}
 		};
 
@@ -1171,7 +1171,7 @@ class Interpreter {
 		// which parses back exactly via `extractRational` (5/2 for 2.5).
 		if (val.type === 'nombre') return exact(numericNode(val.value));
 		if (val.type === 'geoValue') return val.value;
-		throw new DslRuntimeError('Valeur numerique attendue', line);
+		throw new DslRuntimeError('Valeur numérique attendue', line);
 	}
 
 	private toGeoPoint(x: ResolvedValue, y: ResolvedValue, line: number): GeoPoint {

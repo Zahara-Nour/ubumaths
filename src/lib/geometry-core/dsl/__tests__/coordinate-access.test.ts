@@ -66,7 +66,7 @@ describe('DSL: coordinate access (A.x, A.y)', () => {
 
 	it('unknown property throws error', () => {
 		expect(() => run(['A = point(1, 2)', 'n = A.z'].join('\n'))).toThrow(DslRuntimeError);
-		expect(() => run(['A = point(1, 2)', 'n = A.z'].join('\n'))).toThrow(/Propriete inconnue/);
+		expect(() => run(['A = point(1, 2)', 'n = A.z'].join('\n'))).toThrow(/Propriété inconnue/);
 	});
 });
 

@@ -29,7 +29,7 @@ export const templateStatusSchema = z.enum(TEMPLATE_STATUS_VALUES);
  */
 export const gradesArraySchema = z
 	.array(gradeCodeSchema)
-	.max(18, 'Trop de niveaux selectionnes (max 18)');
+	.max(18, 'Trop de niveaux sélectionnés (max 18)');
 
 // ============================================================================
 // TEMPLATE CRUD SCHEMAS
@@ -43,11 +43,11 @@ export const createChapterTemplateSchema = z.object({
 		.string()
 		.trim()
 		.min(1, 'Le titre est requis')
-		.max(200, 'Le titre est trop long (max 200 caracteres)'),
+		.max(200, 'Le titre est trop long (max 200 caractères)'),
 	description: z
 		.string()
 		.trim()
-		.max(2000, 'La description est trop longue (max 2000 caracteres)')
+		.max(2000, 'La description est trop longue (max 2000 caractères)')
 		.optional()
 		.nullable(),
 	grades: gradesArraySchema.default([]),
@@ -66,11 +66,11 @@ export const createTemplateFromChapterSchema = z.object({
 		.string()
 		.trim()
 		.min(1, 'Le titre est requis')
-		.max(200, 'Le titre est trop long (max 200 caracteres)'),
+		.max(200, 'Le titre est trop long (max 200 caractères)'),
 	description: z
 		.string()
 		.trim()
-		.max(2000, 'La description est trop longue (max 2000 caracteres)')
+		.max(2000, 'La description est trop longue (max 2000 caractères)')
 		.optional()
 		.nullable(),
 	grades: gradesArraySchema.default([])
@@ -87,12 +87,12 @@ export const updateChapterTemplateSchema = z
 			.string()
 			.trim()
 			.min(1, 'Le titre est requis')
-			.max(200, 'Le titre est trop long (max 200 caracteres)')
+			.max(200, 'Le titre est trop long (max 200 caractères)')
 			.optional(),
 		description: z
 			.string()
 			.trim()
-			.max(2000, 'La description est trop longue (max 2000 caracteres)')
+			.max(2000, 'La description est trop longue (max 2000 caractères)')
 			.optional()
 			.nullable(),
 		grades: gradesArraySchema.optional(),
@@ -100,7 +100,7 @@ export const updateChapterTemplateSchema = z
 		icon: chapterIconSchema.optional().nullable()
 	})
 	.refine((data) => Object.keys(data).length > 0, {
-		message: 'Au moins un champ doit etre fourni pour la mise a jour'
+		message: 'Au moins un champ doit être fourni pour la mise à jour'
 	});
 
 export type UpdateChapterTemplateInput = z.infer<typeof updateChapterTemplateSchema>;
@@ -119,7 +119,7 @@ export const instantiateTemplateSchema = z.object({
 		.string()
 		.trim()
 		.min(1, 'Le titre est requis')
-		.max(200, 'Le titre est trop long (max 200 caracteres)')
+		.max(200, 'Le titre est trop long (max 200 caractères)')
 		.optional(),
 	isVisible: z.boolean().default(false)
 });

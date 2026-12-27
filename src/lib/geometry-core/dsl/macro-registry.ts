@@ -44,7 +44,7 @@ export class MacroRegistry {
 		this.callDepth++;
 		if (this.callDepth > MAX_CALL_DEPTH) {
 			throw new DslRuntimeError(
-				`Profondeur d'appel maximale atteinte (${MAX_CALL_DEPTH}). Recursion interdite pour "${name}"`,
+				`Profondeur d'appel maximale atteinte (${MAX_CALL_DEPTH}). Récursion interdite pour "${name}"`,
 				line
 			);
 		}

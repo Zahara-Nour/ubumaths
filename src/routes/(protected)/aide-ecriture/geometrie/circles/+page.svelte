@@ -8,7 +8,7 @@ C = point(-3, 0, couleur="bleu")
 c = cercle(A, B, C)
 style(c, couleur="violet")
 
-# Rayon reactif
+# Rayon réactif
 r = rayon(c)
 rtexte(-5, -4, "r = {r:.2f}")`;
 
@@ -32,13 +32,13 @@ B = point(0, 4, couleur="bleu")
 s = secteur(O, A, B)
 style(s, remplissage="bleu", opacite_fond=0.3)
 
-# Arc de reference
+# Arc de référence
 segment(O, A, couleur="gris", trait="tirets")
 segment(O, B, couleur="gris", trait="tirets")`;
 
 	const sectorByAnglesDsl = `O = point(0, 0, couleur="noir")
 
-# Trois secteurs colores
+# Trois secteurs colorés
 s1 = secteur(O, rayon=4, debut=0, fin=120)
 style(s1, remplissage="rouge", opacite_fond=0.3)
 
@@ -120,7 +120,7 @@ style(c, remplissage="bleu", opacite_fond=0.3)`;
 	<DslDemo
 		dsl={circle3PointsDsl}
 		title="Cercle par 3 points"
-		description="cercle(A, B, C) cree le cercle passant par les 3 points. Deplacez les points pour voir le cercle reagir."
+		description="cercle(A, B, C) crée le cercle passant par les 3 points. Déplacez les points pour voir le cercle réagir."
 		width={600}
 		height={450}
 	/>
@@ -140,7 +140,7 @@ style(c, remplissage="bleu", opacite_fond=0.3)`;
 	<DslDemo
 		dsl={sectorByPointsDsl}
 		title="Secteur circulaire (par points)"
-		description="secteur(O, A, B) cree un secteur du centre O, de la direction OA a OB (sens trigonometrique). Rempli par defaut."
+		description="secteur(O, A, B) crée un secteur du centre O, de la direction OA à OB (sens trigonométrique). Rempli par défaut."
 		width={600}
 		height={450}
 	/>
@@ -150,7 +150,7 @@ style(c, remplissage="bleu", opacite_fond=0.3)`;
 	<DslDemo
 		dsl={sectorByAnglesDsl}
 		title="Secteur circulaire (par angles)"
-		description="secteur(O, rayon=r, debut=a, fin=b) cree un secteur par angles en degres. Ici trois secteurs de 120 degres chacun."
+		description="secteur(O, rayon=r, debut=a, fin=b) crée un secteur par angles en degrés. Ici trois secteurs de 120 degrés chacun."
 		width={600}
 		height={450}
 	/>
@@ -160,7 +160,7 @@ style(c, remplissage="bleu", opacite_fond=0.3)`;
 	<DslDemo
 		dsl={annulusDsl}
 		title="Couronne (anneau)"
-		description="couronne(O, r1=2, r2=4) cree une couronne de centre O entre les rayons r1 et r2."
+		description="couronne(O, r1=2, r2=4) crée une couronne de centre O entre les rayons r1 et r2."
 		width={600}
 		height={450}
 	/>
@@ -170,7 +170,7 @@ style(c, remplissage="bleu", opacite_fond=0.3)`;
 	<DslDemo
 		dsl={annulusSliderDsl}
 		title="Couronne avec sliders"
-		description="Les rayons de la couronne peuvent etre controles par des sliders pour une exploration interactive."
+		description="Les rayons de la couronne peuvent être contrôlés par des sliders pour une exploration interactive."
 		width={600}
 		height={450}
 	/>
@@ -180,7 +180,7 @@ style(c, remplissage="bleu", opacite_fond=0.3)`;
 	<DslDemo
 		dsl={chordDsl}
 		title="Corde"
-		description="corde(c, d) cree le segment d'intersection entre un cercle et une droite ; ses extremites via extremite(s, 1) et extremite(s, 2)."
+		description="corde(c, d) crée le segment d'intersection entre un cercle et une droite ; ses extrémités via extremite(s, 1) et extremite(s, 2)."
 		width={700}
 		height={500}
 		pixelsPerUnit={35}
@@ -191,7 +191,7 @@ style(c, remplissage="bleu", opacite_fond=0.3)`;
 	<DslDemo
 		dsl={powerDsl}
 		title="Puissance d'un point"
-		description="puissance(P, c) calcule d(P, centre)^2 - r^2. Positif a l'exterieur, negatif a l'interieur, nul sur le cercle."
+		description="puissance(P, c) calcule d(P, centre)^2 - r^2. Positif à l'extérieur, négatif à l'intérieur, nul sur le cercle."
 		width={600}
 		height={450}
 	/>

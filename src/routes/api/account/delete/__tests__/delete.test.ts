@@ -208,7 +208,7 @@ describe('DELETE /api/account/delete', () => {
 
 			await expect(DELETE(event as never)).rejects.toMatchObject({
 				status: 400,
-				body: { message: 'Corps de requete JSON invalide' }
+				body: { message: 'Corps de requête JSON invalide' }
 			});
 		});
 
@@ -589,7 +589,7 @@ describe('DELETE /api/account/delete', () => {
 			const data = await response.json();
 
 			expect(data.success).toBe(true);
-			expect(data.message).toContain('supprime');
+			expect(data.message).toContain('supprimé');
 		});
 
 		test('handles auth deletion failure', async () => {

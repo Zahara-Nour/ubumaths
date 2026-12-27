@@ -24,7 +24,7 @@ segment(D, A, couleur="gris")`;
 		<BackLink href="/aide-ecriture/geometrie/sliders" label="Retour aux sliders" />
 		<h1 class="mt-2 text-2xl font-bold">Cercle dynamique</h1>
 		<p class="text-muted-foreground">
-			Le slider r controle le rayon du cercle. Les 4 points contraints et le carre inscrit suivent
+			Le slider r contrôle le rayon du cercle. Les 4 points contraints et le carré inscrit suivent
 			dynamiquement.
 		</p>
 	</div>

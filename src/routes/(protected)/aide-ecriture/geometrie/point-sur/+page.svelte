@@ -131,8 +131,8 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 	<h1 class="mt-4 mb-8 text-2xl font-bold">Points contraints — point_sur()</h1>
 
 	<p class="mb-6 text-muted-foreground">
-		Le builtin <code>point_sur(objet, param)</code> cree un point contraint a glisser le long d'un objet
-		geometrique. Deplacez les points rouges/verts/violets pour les voir glisser sur leur objet parent.
+		Le builtin <code>point_sur(objet, param)</code> crée un point contraint à glisser le long d'un objet
+		géométrique. Déplacez les points rouges/verts/violets pour les voir glisser sur leur objet parent.
 	</p>
 
 	<hr class="my-8" />
@@ -140,7 +140,7 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 	<DslDemo
 		dsl={segmentDsl}
 		title="point_sur(segment) — t ∈ [0, 1]"
-		description="5 points repartis sur le segment AB : t=0 (A), 0.25, 0.5 (milieu), 0.75, 1 (B). Deplacez-les — ils restent contraints au segment. Deplacez A ou B — tous les points suivent."
+		description="5 points répartis sur le segment AB : t=0 (A), 0.25, 0.5 (milieu), 0.75, 1 (B). Déplacez-les — ils restent contraints au segment. Déplacez A ou B — tous les points suivent."
 		center={{ x: 3, y: 2 }}
 		pixelsPerUnit={50}
 		width={700}
@@ -152,7 +152,7 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 	<DslDemo
 		dsl={lineDsl}
 		title="point_sur(droite) — t ∈ ]-∞ ; +∞["
-		description="Points sur une droite avec t = -0.5, 0, 0.5, 1, 1.5. Pas de clamping — les points peuvent aller au-dela des points definissants."
+		description="Points sur une droite avec t = -0.5, 0, 0.5, 1, 1.5. Pas de clamping — les points peuvent aller au-delà des points définissants."
 		center={{ x: 1, y: 1 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -164,7 +164,7 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 	<DslDemo
 		dsl={rayDsl}
 		title="point_sur(demidroite) — t ∈ [0, +∞["
-		description="Points sur une demi-droite. t=0 est l'origine, t=1 est le point directeur, t=2 est au-dela. Le clamping empeche d'aller en arriere de l'origine."
+		description="Points sur une demi-droite. t=0 est l'origine, t=1 est le point directeur, t=2 est au-delà. Le clamping empêche d'aller en arrière de l'origine."
 		center={{ x: 2, y: 1 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -175,8 +175,8 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 
 	<DslDemo
 		dsl={circleDsl}
-		title="point_sur(cercle) — angle en degres"
-		description="5 points sur un cercle de rayon 3 : 0° (droite), 45°, 90° (haut), 180° (gauche), 270° (bas). Deplacez-les — ils glissent le long du cercle. Deplacez le centre O — tous les points suivent."
+		title="point_sur(cercle) — angle en degrés"
+		description="5 points sur un cercle de rayon 3 : 0° (droite), 45°, 90° (haut), 180° (gauche), 270° (bas). Déplacez-les — ils glissent le long du cercle. Déplacez le centre O — tous les points suivent."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={50}
 		width={700}
@@ -188,7 +188,7 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 	<DslDemo
 		dsl={circleByPtDsl}
 		title="point_sur(cercle passant) — cercle par point"
-		description="Cercle defini par centre O et point passant A (rayon = OA). Deplacez A pour changer le rayon — les points contraints suivent."
+		description="Cercle défini par centre O et point passant A (rayon = OA). Déplacez A pour changer le rayon — les points contraints suivent."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -200,7 +200,7 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 	<DslDemo
 		dsl={arcAnglesDsl}
 		title="point_sur(arc par angles) — t ∈ [0, 1]"
-		description="Arc de 0° a 120°, rayon 3. Points a t=0, 0.25, 0.5, 0.75, 1. t interpole lineairement l'angle entre debut et fin de l'arc."
+		description="Arc de 0° à 120°, rayon 3. Points à t=0, 0.25, 0.5, 0.75, 1. t interpole linéairement l'angle entre début et fin de l'arc."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={50}
 		width={700}
@@ -212,7 +212,7 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 	<DslDemo
 		dsl={arcPointsDsl}
 		title="point_sur(arc par points) — arc(A, O, B)"
-		description="Arc defini par 3 points : debut A(4,0), centre O(0,0), fin B(0,4). Deplacez A ou B — l'arc et les points contraints se mettent a jour."
+		description="Arc défini par 3 points : début A(4,0), centre O(0,0), fin B(0,4). Déplacez A ou B — l'arc et les points contraints se mettent à jour."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={50}
 		width={700}
@@ -224,7 +224,7 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 	<DslDemo
 		dsl={curveDsl}
 		title="point_sur(courbe) — fonctions y=f(x)"
-		description="Points glissants sur des courbes de fonctions. Le parametre est la coordonnee x. Bleu : y = x² - 2 | Vert : y = sin(x) | Violet : y = 1/x. Deplacez les points rouges — ils glissent le long de leur courbe."
+		description="Points glissants sur des courbes de fonctions. Le paramètre est la coordonnée x. Bleu : y = x² - 2 | Vert : y = sin(x) | Violet : y = 1/x. Déplacez les points rouges — ils glissent le long de leur courbe."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -236,7 +236,7 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 	<DslDemo
 		dsl={conicDsl}
 		title="point_sur(conique) — cercle, ellipse, parabole"
-		description="Points glissants sur des coniques. Pour cercle/ellipse le parametre est en degres. Pour la parabole c'est un parametre brut t. Bleu : cercle x²+y²=9 | Vert : ellipse x²/4+y²/9=1 | Violet : parabole y²=4x."
+		description="Points glissants sur des coniques. Pour cercle/ellipse le paramètre est en degrés. Pour la parabole c'est un paramètre brut t. Bleu : cercle x²+y²=9 | Vert : ellipse x²/4+y²/9=1 | Violet : parabole y²=4x."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -247,8 +247,8 @@ R = point_sur(r, 1.5, couleur="rouge")`;
 
 	<DslDemo
 		dsl={combinedDsl}
-		title="Scene combinee"
-		description="Segment, droite, demi-droite et cercle ensemble. Tous les points rouges sont draggable et contraints a leur objet parent."
+		title="Scène combinée"
+		description="Segment, droite, demi-droite et cercle ensemble. Tous les points rouges sont draggable et contraints à leur objet parent."
 		center={{ x: 0, y: 1 }}
 		pixelsPerUnit={35}
 		width={700}

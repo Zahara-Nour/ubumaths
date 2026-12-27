@@ -77,14 +77,14 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 			if (rpcError.message?.includes('Only the tournament creator or an admin')) {
 				throw error(
 					403,
-					'Seul le createur du tournoi ou un administrateur peut finaliser ce tournoi'
+					'Seul le créateur du tournoi ou un administrateur peut finaliser ce tournoi'
 				);
 			}
 			if (rpcError.message?.includes('already been finalized')) {
-				throw error(400, 'Ce tournoi a deja ete finalise');
+				throw error(400, 'Ce tournoi a déjà été finalisé');
 			}
 			if (rpcError.message?.includes('cancelled')) {
-				throw error(400, 'Impossible de finaliser un tournoi annule');
+				throw error(400, 'Impossible de finaliser un tournoi annulé');
 			}
 
 			sanitizeRPCError(rpcError, 'finalize_tournament');

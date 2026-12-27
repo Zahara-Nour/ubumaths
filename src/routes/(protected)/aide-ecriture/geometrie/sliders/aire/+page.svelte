@@ -12,19 +12,19 @@ mtexte(2.5, 0.8, "A = {A:.3f}")`;
 </script>
 
 <svelte:head>
-	<title>Aire geometrique vs integrale signee — Sliders</title>
+	<title>Aire géométrique vs intégrale signée — Sliders</title>
 </svelte:head>
 
 <div class="container mx-auto max-w-6xl space-y-6 p-4">
 	<div>
 		<BackLink href="/aide-ecriture/geometrie/sliders" label="Retour aux sliders" />
-		<h1 class="mt-2 text-2xl font-bold">Aire geometrique vs integrale signee</h1>
+		<h1 class="mt-2 text-2xl font-bold">Aire géométrique vs intégrale signée</h1>
 		<p class="text-muted-foreground">
-			La meme fonction f(x) = x<sup>3</sup> &minus; x avec deux mesures distinctes :
-			<span class="font-semibold text-blue-700">integrale</span> (zone bleue, signee, peut etre
-			negative ou nulle) et <span class="font-semibold text-green-600">aire</span> (zone verte, toujours
-			positive, somme des aires absolues sur les sous-regions). Quand les bornes encadrent le zero x =
-			0, l'integrale s'annule mais l'aire vaut 0.5.
+			La même fonction f(x) = x<sup>3</sup> &minus; x avec deux mesures distinctes :
+			<span class="font-semibold text-blue-700">intégrale</span> (zone bleue, signée, peut être
+			négative ou nulle) et <span class="font-semibold text-green-600">aire</span> (zone verte, toujours
+			positive, somme des aires absolues sur les sous-régions). Quand les bornes encadrent le zéro x =
+			0, l'intégrale s'annule mais l'aire vaut 0.5.
 		</p>
 	</div>
 

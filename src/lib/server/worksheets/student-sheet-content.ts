@@ -118,7 +118,7 @@ export function buildStudentSheetContent<L extends SheetLine>(
 	// Sections illisibles : tout tomberait hors section, avec une autre graine.
 	// Mieux vaut une erreur qu'un ordre faux ; sans mélange, elles restent facultatives.
 	if (input.sectionsUnreadable && shuffledRows) {
-		throw error(500, 'Erreur lors de la recuperation des exercices');
+		throw error(500, 'Erreur lors de la récupération des exercices');
 	}
 
 	// Réponses sur le sujet (ADR 0030, lots 3 et 4) : les cadres sont résolus

@@ -169,7 +169,7 @@ describe('createJournalEntry', () => {
 		const result = await journal.createJournalEntry(mockSupabase, mockTeacherId, input);
 
 		expect(result.error).toBeDefined();
-		expect(result.error?.message).toContain('existe deja');
+		expect(result.error?.message).toContain('existe déjà');
 		expect(result.data).toBeNull();
 	});
 
@@ -313,7 +313,7 @@ describe('updateJournalEntry', () => {
 		);
 
 		expect(result.error).toBeDefined();
-		expect(result.error?.message).toContain('existe deja');
+		expect(result.error?.message).toContain('existe déjà');
 	});
 });
 

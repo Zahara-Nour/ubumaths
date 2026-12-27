@@ -70,17 +70,17 @@ T = trace(M, couleur="violet")`;
 <div class="container mx-auto max-w-6xl space-y-8 p-4">
 	<h1 class="text-2xl font-bold">Trace (lieu progressif)</h1>
 	<p class="text-muted-foreground">
-		<code>trace(P)</code> accumule les positions du point P au fil des interactions. Contrairement a
+		<code>trace(P)</code> accumule les positions du point P au fil des interactions. Contrairement à
 		<code>lieu()</code> qui calcule le locus complet analytiquement, <code>trace()</code> construit la
-		courbe progressivement — et fonctionne avec n'importe quel point, meme libre.
+		courbe progressivement — et fonctionne avec n'importe quel point, même libre.
 	</p>
 
 	<h2 class="mt-6 text-xl font-bold">Dessin libre</h2>
 
 	<DslDemo
 		dsl={dessinLibreDsl}
-		title="1. Main levee"
-		description="Deplacez le point A (rouge) librement — la trace dessine votre mouvement. Impossible avec lieu() qui exige un point_sur."
+		title="1. Main levée"
+		description="Déplacez le point A (rouge) librement — la trace dessine votre mouvement. Impossible avec lieu() qui exige un point_sur."
 		width={600}
 		height={400}
 	/>
@@ -89,8 +89,8 @@ T = trace(M, couleur="violet")`;
 
 	<DslDemo
 		dsl={spiraleDsl}
-		title="2. Spirale d'Archimede"
-		description="Glissez le slider t lentement de 0 a 1080. Le point C s'eloigne en tournant : la spirale se deroule sous vos yeux. Le rapport d'homothetie r = t/360 croit avec l'angle."
+		title="2. Spirale d'Archimède"
+		description="Glissez le slider t lentement de 0 à 1080. Le point C s'éloigne en tournant : la spirale se déroule sous vos yeux. Le rapport d'homothétie r = t/360 croît avec l'angle."
 		width={600}
 		height={500}
 		pixelsPerUnit={30}
@@ -110,7 +110,7 @@ T = trace(M, couleur="violet")`;
 	<DslDemo
 		dsl={rosaceDsl}
 		title="4. Rosace progressive"
-		description="Glissez t pour dessiner la rosace petale par petale. Changez n (nombre de petales) et rebalayez t pour voir une rosace differente se construire sur la precedente."
+		description="Glissez t pour dessiner la rosace pétale par pétale. Changez n (nombre de pétales) et rebalayez t pour voir une rosace différente se construire sur la précédente."
 		width={600}
 		height={500}
 		pixelsPerUnit={30}
@@ -118,8 +118,8 @@ T = trace(M, couleur="violet")`;
 
 	<DslDemo
 		dsl={explorationDsl}
-		title="5. Exploration 2 parametres"
-		description="Deux sliders : angle a et rayon r. Balayez a a rayon fixe (arc de cercle), puis changez r et rebalayez (nouvel arc). La trace montre votre parcours dans l'espace des parametres — impossible avec lieu() qui est 1D."
+		title="5. Exploration 2 paramètres"
+		description="Deux sliders : angle a et rayon r. Balayez a à rayon fixe (arc de cercle), puis changez r et rebalayez (nouvel arc). La trace montre votre parcours dans l'espace des paramètres — impossible avec lieu() qui est 1D."
 		width={600}
 		height={500}
 		pixelsPerUnit={30}
@@ -130,7 +130,7 @@ T = trace(M, couleur="violet")`;
 	<DslDemo
 		dsl={compareDsl}
 		title="6. lieu() (cyan) vs trace() (violet)"
-		description="Le lieu (cyan) affiche le cercle complet instantanément. La trace (violet) se construit au fur et a mesure que vous deplacez A sur le cercle. Deplacez P (vert) : le lieu se recalcule, mais la trace garde la memoire des anciennes positions."
+		description="Le lieu (cyan) affiche le cercle complet instantanément. La trace (violet) se construit au fur et à mesure que vous déplacez A sur le cercle. Déplacez P (vert) : le lieu se recalcule, mais la trace garde la mémoire des anciennes positions."
 		width={600}
 		height={400}
 	/>

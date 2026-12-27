@@ -40,7 +40,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 		.single();
 
 	if (fetchError || !trade) {
-		throw error(404, 'Echange non trouve');
+		throw error(404, 'Échange non trouvé');
 	}
 
 	// Check user is a participant
@@ -53,7 +53,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 
 	// Check trade is still negotiating
 	if (trade.status !== 'negotiating') {
-		throw error(400, 'Cet echange ne peut plus etre annule');
+		throw error(400, 'Cet échange ne peut plus être annulé');
 	}
 
 	// Cancel the trade - set status and cancelled_at (required by valid_completion constraint)
@@ -73,6 +73,6 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 
 	return Response.json({
 		success: true,
-		message: 'Echange annule'
+		message: 'Échange annulé'
 	});
 };

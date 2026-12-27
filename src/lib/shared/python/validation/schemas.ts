@@ -17,10 +17,10 @@ import { PYODIDE_CONFIG } from '../config';
  */
 export const pythonCodeSchema = z
 	.string()
-	.min(1, 'Le code ne peut pas etre vide')
+	.min(1, 'Le code ne peut pas être vide')
 	.max(
 		PYODIDE_CONFIG.MAX_CODE_LENGTH,
-		`Le code depasse la limite de ${PYODIDE_CONFIG.MAX_CODE_LENGTH} caracteres`
+		`Le code dépasse la limite de ${PYODIDE_CONFIG.MAX_CODE_LENGTH} caractères`
 	);
 
 /**
@@ -30,7 +30,7 @@ export const optionalPythonCodeSchema = z
 	.string()
 	.max(
 		PYODIDE_CONFIG.MAX_CODE_LENGTH,
-		`Le code depasse la limite de ${PYODIDE_CONFIG.MAX_CODE_LENGTH} caracteres`
+		`Le code dépasse la limite de ${PYODIDE_CONFIG.MAX_CODE_LENGTH} caractères`
 	);
 
 // =============================================================================
@@ -44,7 +44,7 @@ export const contextIdSchema = z
 	.string()
 	.min(1, 'Context ID requis')
 	.max(100, 'Context ID trop long')
-	.regex(/^[a-zA-Z0-9_-]+$/, 'Context ID doit etre alphanumerique');
+	.regex(/^[a-zA-Z0-9_-]+$/, 'Context ID doit être alphanumérique');
 
 /**
  * Context type schema
@@ -71,7 +71,7 @@ export const executionIdSchema = z
 	.string()
 	.min(1, 'Execution ID requis')
 	.max(100, 'Execution ID trop long')
-	.regex(/^[a-zA-Z0-9_-]+$/, 'Execution ID doit etre alphanumerique');
+	.regex(/^[a-zA-Z0-9_-]+$/, 'Execution ID doit être alphanumérique');
 
 /**
  * Execute code request schema
@@ -105,7 +105,7 @@ export const cellIdSchema = z
 	.string()
 	.min(1, 'Cell ID requis')
 	.max(100, 'Cell ID trop long')
-	.regex(/^[a-zA-Z0-9_-]+$/, 'Cell ID doit etre alphanumerique');
+	.regex(/^[a-zA-Z0-9_-]+$/, 'Cell ID doit être alphanumérique');
 
 /**
  * Cell type schema

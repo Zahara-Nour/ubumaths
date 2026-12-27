@@ -41,7 +41,7 @@ export class DslRuntimeError extends Error {
 					summary,
 					details.hint ? `\n${details.hint}` : '',
 					details.forms && details.forms.length > 0
-						? '\nFormes acceptees :\n' +
+						? '\nFormes acceptées :\n' +
 							details.forms.map((f) => `  • ${f.syntax}   ${f.description}`).join('\n')
 						: ''
 				].join('')

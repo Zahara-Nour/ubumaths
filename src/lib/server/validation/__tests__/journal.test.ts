@@ -97,7 +97,7 @@ describe('futureDateSchema', () => {
 		const result = futureDateSchema.safeParse(pastStr);
 		expect(result.success).toBe(false);
 		if (!result.success) {
-			expect(result.error.issues[0].message).toContain('ne peut pas etre dans le passe');
+			expect(result.error.issues[0].message).toContain('ne peut pas être dans le passé');
 		}
 	});
 });

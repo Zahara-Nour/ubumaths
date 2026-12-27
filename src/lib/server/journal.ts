@@ -149,7 +149,7 @@ export async function createJournalEntry(
 		if (error.code === '23505') {
 			return {
 				data: null,
-				error: new Error('Une entree existe deja pour cette classe a cette date')
+				error: new Error('Une entrée existe déjà pour cette classe à cette date')
 			};
 		}
 		return { data: null, error: new Error(error.message) };
@@ -201,7 +201,7 @@ export async function updateJournalEntry(
 		if (error.code === '23505') {
 			return {
 				data: null,
-				error: new Error('Une entree existe deja pour cette classe a cette date')
+				error: new Error('Une entrée existe déjà pour cette classe à cette date')
 			};
 		}
 		return { data: null, error: new Error(error.message) };
