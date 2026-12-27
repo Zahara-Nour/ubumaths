@@ -2703,7 +2703,13 @@ Garde : `simple-correction-figure-de-travail.test.ts`.
 Case « choix » : le bloc reste **à sa place** dans l'énoncé rempli ; la ligne `filled-statement`
 porte `choiceCases` (par case : ses choix, leurs statuts, ordre affiché). À l'écran,
 `SimpleCorrectionView` les pose par `ChoiceCasesScope` (contexte `choice-case-results`) et le bloc
-(`ChoiceBlock` → `ChoiceList`) les affiche. « Ta réponse » est
+(`ChoiceBlock` → `ChoiceList`) les affiche. Rendu du corrigé (David, 2026-12-27, façon TinyMath ;
+écart V431) : seuls les **bons choix** et ceux **cochés à tort** sont montrés, avec la lettre de leur
+position affichée ; **cadre vert** = bonne réponse (cochée ou oubliée), **pastille ✓ / ✕** dans le
+coin = ce que l'élève a coché ; ni rond, ni case, ni étiquette. Le statut en toutes lettres (« coché,
+juste », « coché à tort », « bonne réponse oubliée », « bonne réponse ») n'est que pour les lecteurs
+d'écran (`data-choice-label`). Un mauvais choix non coché reste dans les données (`status: 'neutral'`)
+et à l'énoncé du recto de la `FlashCard`. « Ta réponse » est
 écrite sans les blocs choix (`withoutChoiceCases`), et omise s'il ne reste aucune autre case :
 les choix ne sont jamais montrés deux fois. `CorrectionCard` pose aussi les bons choix de la
 réponse attendue seule (vue concise). Correction : `{{solution}}` d'une case choix = le texte de

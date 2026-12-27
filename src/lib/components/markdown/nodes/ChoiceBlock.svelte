@@ -25,12 +25,7 @@
 </script>
 
 {#if corrected}
-	<ChoiceList
-		corrected
-		onlyCorrect={corrected.onlyCorrect}
-		multiple={corrected.multiple}
-		items={corrected.choices}
-	/>
+	<ChoiceList corrected onlyCorrect={corrected.onlyCorrect} items={corrected.choices} />
 {:else}
-	<ChoiceList multiple={node.multiple} items={node.choices.map((content) => ({ content }))} />
+	<ChoiceList items={node.choices.map((content) => ({ content }))} />
 {/if}
