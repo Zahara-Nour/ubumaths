@@ -94,30 +94,29 @@ describe('corrigé (David, 2026-12-27) : cadre vert = attendu, pastille = coché
 				items: [
 					{ content: '$$(x+5)^2=x^2+10x+25$$', checked: true, status: 'correct' },
 					{ content: '$$(x+5)^2=x^2+5x+25$$', checked: true, status: 'incorrect' },
-					{ content: '$$(x-5)(x+5)=x^2-25$$', checked: false, status: 'unoptimal' }
+					{ content: '$$(x-5)(x+5)=x^2-25$$', checked: false, status: 'unoptimal' },
+					{ content: '$(x+5)^2=x^2+10x+25$', checked: true, status: 'incorrect' }
 				]
 			}
 		});
-		// Formules DESSINÉES (MathLive, polices) : avant, leur largeur ne veut rien dire
+		// Caractères DESSINÉS par MathLive, pas la boîte de `math-div` : elle rétrécit avec la
+		// ligne et ne chevauche jamais sa voisine, même quand la formule en déborde
+		const glyphs = (li: Element) =>
+			li
+				.querySelector('math-div, math-span')
+				?.shadowRoot?.querySelector('.ML__latex')
+				?.getBoundingClientRect();
 		await expect
-			.poll(() =>
-				Math.min(
-					...lines(container).map(
-						(li) =>
-							li
-								.querySelector('math-div')
-								?.shadowRoot?.querySelector('.ML__latex')
-								?.getBoundingClientRect().width ?? 0
-					)
-				)
-			)
+			.poll(() => Math.min(...lines(container).map((li) => glyphs(li)?.width ?? 0)))
 			.toBeGreaterThan(100);
 		await document.fonts.ready;
 		const list = container.querySelector('ul')!.getBoundingClientRect();
 		for (const li of lines(container)) {
-			const formula = li.querySelector('math-div')!.getBoundingClientRect();
+			const formula = glyphs(li)!;
 			expect(formula.right).toBeLessThanOrEqual(li.getBoundingClientRect().right);
-			const others = [...li.children].filter((child) => !child.querySelector('math-div'));
+			const others = [...li.children].filter(
+				(child) => !child.querySelector('math-div, math-span')
+			);
 			for (const other of others) {
 				const box = other.getBoundingClientRect();
 				const apart =

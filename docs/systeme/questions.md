@@ -2709,7 +2709,9 @@ position affichée ; **cadre vert** = bonne réponse (cochée ou oubliée), **pa
 coin = ce que l'élève a coché ; ni rond, ni case, ni étiquette. Le statut en toutes lettres (« coché,
 juste », « coché à tort », « bonne réponse oubliée », « bonne réponse ») n'est que pour les lecteurs
 d'écran (`data-choice-label`). Un mauvais choix non coché reste dans les données (`status: 'neutral'`)
-et à l'énoncé du recto de la `FlashCard`. « Ta réponse » est
+et à l'énoncé du recto de la `FlashCard` ; `CorrectionCard`, dont l'énoncé est écrit sans ses choix,
+ne le montre nulle part (accepté par David : elle laisse la place à la `FlashCard` à l'étape 3d de
+`corrections-modeles`). « Ta réponse » est
 écrite sans les blocs choix (`withoutChoiceCases`), et omise s'il ne reste aucune autre case :
 les choix ne sont jamais montrés deux fois. `CorrectionCard` pose aussi les bons choix de la
 réponse attendue seule (vue concise). Correction : `{{solution}}` d'une case choix = le texte de

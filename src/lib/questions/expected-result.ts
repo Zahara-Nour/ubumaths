@@ -35,7 +35,6 @@ export type ExpectedResultItem =
 	| {
 			kind: 'choices';
 			index: number;
-			multiple: boolean;
 			choices: { letter: string; content: string }[];
 	  }
 	| KeptLine;
@@ -81,7 +80,6 @@ function single(line: KeptLine): ExpectedResultItem {
 		return {
 			kind: 'choices',
 			index: choiceCase.index,
-			multiple: choiceCase.multiple,
 			choices: choiceCase.choices.flatMap((choice, position) =>
 				choice.isCorrect ? [{ letter: choiceLetter(position), content: choice.content }] : []
 			)
