@@ -9,18 +9,22 @@
  * AUTH: guaranteed by (protected)/+layout.server.ts (redirects to /login otherwise).
  *       The RPC is SECURITY DEFINER and ranks the CALLER (auth.uid()) — it is
  *       school-bounded server-side, so no scope/id is trusted from the client.
+ *
+ * Sans consentement parental valide, rien n'est lu : la page le dit à la place des classements
+ * (décision de David, 2026-12-27 ; les fonctions refusent aussi).
  */
 
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { gameLeaderboardQuerySchema } from '#lib/server/validation/games.ts';
 import type { GameLeaderboardRow, MinesweeperLeaderboardRow } from '#lib/types/database-helpers.ts';
+import { hasValidConsent } from '#lib/utils/consent.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/games/leaderboards/+page.server');
 
 export const load: PageServerLoad = async ({ url, locals, parent }) => {
-	const { supabase } = locals;
+	const { supabase, profile } = locals;
 
 	// ⚠️ `await parent()` n'est pas décoratif : SvelteKit exécute les `load` du
 	// layout et de la page EN PARALLÈLE. Sans cette attente, la page appelait la
@@ -41,6 +45,16 @@ export const load: PageServerLoad = async ({ url, locals, parent }) => {
 		scope: url.searchParams.get('scope') ?? undefined,
 		limit: url.searchParams.get('limit') ?? undefined
 	});
+
+	if (!profile || !hasValidConsent(profile)) {
+		return {
+			consentRequired: true,
+			game,
+			scope,
+			rows: [] as GameLeaderboardRow[],
+			minesweeperDetail: null
+		};
+	}
 
 	// Unified ranking (total_points for all games), school-bounded, ranked by auth.uid().
 	const { data, error: rpcError } = await supabase.rpc('game_leaderboard', {
@@ -72,6 +86,7 @@ export const load: PageServerLoad = async ({ url, locals, parent }) => {
 	}
 
 	return {
+		consentRequired: false,
 		game,
 		scope,
 		rows,

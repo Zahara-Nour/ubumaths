@@ -3,11 +3,11 @@
  * =================================================================================
  *
  * Question d'accès tranchée par David le 2026-12-27 : les classements des Comptes, des Épures, des
- * Péages et des énigmes rendent des prénoms ; seul un compte à l'accès complet (`has_full_access`, copie de
+ * Péages, des énigmes, de 2048, de Mathémo et du Démineur rendent des prénoms ; seul un compte à l'accès complet (`has_full_access`, copie de
  * `hasValidConsent`) les lit. Personne ne gagne d'accès.
  *
- * Sans les migrations `classements_ecole_consentement` et `classement_enigmes_consentement`, les cas « sans consentement » et « grâce
- * dépassée » sont rouges ; les autres sont des témoins, verts avant comme après.
+ * Sans les migrations `classements_ecole_consentement`, `classement_enigmes_consentement` et
+ * `classements_jeux_consentement`, les cas « sans consentement » et « grâce dépassée » sont rouges ; les autres sont des témoins, verts avant comme après.
  *
  * @vitest-environment node
  */
@@ -57,7 +57,24 @@ const LECTEURS = {
 } as const;
 type Lecteur = keyof typeof LECTEURS;
 
-const FONCTIONS = [...JEUX.map(([fonction]) => fonction), 'riddle_school_leaderboard'] as const;
+type Client = SupabaseClient<Database>;
+
+/** Chaque classement, appelé comme le ferait un élève sans passer par la page */
+const CLASSEMENTS: [
+	string,
+	(c: Client) => PromiseLike<{ data: unknown[] | null; error: unknown }>
+][] = [
+	...JEUX.map(([fonction]): (typeof CLASSEMENTS)[number] => [fonction, (c) => c.rpc(fonction, {})]),
+	['riddle_school_leaderboard', (c) => c.rpc('riddle_school_leaderboard', {})],
+	...(['2048', 'mathemo', 'minesweeper'] as const).map((jeu): (typeof CLASSEMENTS)[number] => [
+		`game_leaderboard, ${jeu}`,
+		(c) => c.rpc('game_leaderboard', { p_game: jeu, p_scope: 'school' })
+	]),
+	[
+		'minesweeper_scoped_leaderboard',
+		(c) => c.rpc('minesweeper_scoped_leaderboard', { p_scope: 'school' })
+	]
+];
 
 // ============================================================================
 // TESTS
@@ -110,6 +127,18 @@ describe('Classements d’école et consentement parental', () => {
 					 values ($1, $2, 1, '{}', true, 10)`,
 					[enigme, compte.id]
 				);
+				await pg.query('insert into game_2048_scores (user_id, best_score) values ($1, 100)', [
+					compte.id
+				]);
+				await pg.query('insert into mathemo_scores (user_id, total_score) values ($1, 100)', [
+					compte.id
+				]);
+				await pg.query(
+					`insert into minesweeper_games
+					   (student_id, status, points_earned, time_seconds, completed_at, difficulty, mines_count, grid_state)
+					 values ($1, 'won', 100, 60, now(), 'beginner', 10, '{}')`,
+					[compte.id]
+				);
 			}
 			const c = createClient<Database>(SUPABASE_URL, ANON_KEY, {
 				auth: { persistSession: false, autoRefreshToken: false }
@@ -131,7 +160,7 @@ describe('Classements d’école et consentement parental', () => {
 		await pg.query('delete from schools where id = $1', [ecole]);
 	});
 
-	describe.each(FONCTIONS)('%s', (fonction) => {
+	describe.each(CLASSEMENTS)('%s', (_nom, appeler) => {
 		it.each<[Lecteur, number]>([
 			['sansConsentement', 0],
 			['graceDepassee', 0],
@@ -140,7 +169,7 @@ describe('Classements d’école et consentement parental', () => {
 			['nonRequis', 1],
 			['prof', 1]
 		])('%s : %i ligne(s)', async (lecteur, attendu) => {
-			const { data, error } = await clients[lecteur].rpc(fonction, {});
+			const { data, error } = await appeler(clients[lecteur]);
 			expect(error).toBeNull();
 			expect(data).toHaveLength(attendu);
 		});

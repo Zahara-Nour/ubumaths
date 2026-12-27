@@ -906,7 +906,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	// ── Classements et annuaires bornés, voulus ───────────────────────────────
 	'game_leaderboard(p_game text, p_scope text, p_limit integer)': {
 		categorie: 'classement',
-		justification: 'auth.uid() requis, borné à my_school() (classe, niveau, école)'
+		justification:
+			'auth.uid() et has_full_access() requis, borné à my_school() (classe, niveau, école)'
 	},
 	'comptes_school_leaderboard(p_limit integer)': {
 		categorie: 'classement',
@@ -930,7 +931,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'minesweeper_scoped_leaderboard(p_scope text, p_limit integer)': {
 		categorie: 'classement',
-		justification: 'auth.uid() requis, borné à my_school() (classe, niveau, école)'
+		justification:
+			'auth.uid() et has_full_access() requis, borné à my_school() (classe, niveau, école)'
 	},
 	'resolve_marketplace_participants(p_user_ids uuid[])': {
 		categorie: 'classement',

@@ -343,9 +343,9 @@ _Vérifié le 2026-12-08._
 Migration `20261014110000_lecture_seule_garde_base` :
 
 - `has_full_access(uuid)` — copie exacte de `hasValidConsent` (non exposée : `service_role` seul).
-  Elle ferme aussi en lecture les classements d'école des Comptes, des Épures, des Péages et des
-  énigmes (migrations `20261227095315` et `20261227102045`, test `tests/integration/classements-ecole-consentement.test.ts`).
-  **Les deux doivent rester identiques** ; changer l'une, c'est changer l'autre.
+  Elle ferme aussi en lecture les classements : Comptes, Épures, Péages, énigmes, 2048, Mathémo et
+  Démineur (migrations `20261227095315`, `20261227102045` et `20261227105214`, test
+  `tests/integration/classements-ecole-consentement.test.ts`).
 - Trigger `guard_read_only_author_trg` (BEFORE INSERT, fonction `guard_read_only_author`) sur 11
   tables. Il regarde l'**auteur** de la ligne et lève `42501` « Consentement parental requis » :
   `messages`, `private_messages`, `marketplace_chat_messages` (`sender_id`) ;
