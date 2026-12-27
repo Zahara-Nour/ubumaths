@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 3 prête._
+_Mis à jour le 2026-12-27, après #4729._
 
-- **État** : PR 1 (#4719) en ligne depuis la v0.184.0. PR 2 (vacances, #4727) mergée, migration en prod, code pas encore déployé. PR 3 (vue de l'élève et du parent, fuseau) écrite et vérifiée à l'écran, à merger ; sa migration `20261227142337` (additive) passe au merge, **avant** tout `deploy:prod`
-- **Prochaine action** : après le merge de la PR 3, PR 4 (S5 : lien d'abonnement privé pour Calendrier d'Apple), nouveau worktree depuis `origin/main` ; relire S5, « Erreurs » et le constat 7
+- **État** : PR 1 (#4719) en ligne depuis la v0.184.0. PR 2 (vacances, #4727) et PR 3 (vue de l'élève et du parent, fuseau, #4729) mergées, leurs migrations en prod, leur code pas encore déployé
+- **Prochaine action** : PR 4 (S5 : lien d'abonnement privé pour Calendrier d'Apple), nouvelle branche et nouveau worktree depuis `origin/main` ; relire S5, « Erreurs » et le constat 7
 - **En attente de David** : rien pour avancer ; vacances et vue de l'élève seront en ligne à la prochaine mise en prod, à sa demande
 - **Pièges** : `skipped` est posé par la base seule ; l'élève et le parent ne lisent ni les cours sautés ni l'académie ; un cours reste à l'heure de Paris, converti à l'affichage seulement (`lesson-agenda.ts`)
-- **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers-vue-eleve`, `feat/horaires-cours-particuliers-vue-eleve` (retirés au merge)
+- **Worktree / branche** : aucun (ceux de la PR 3 retirés au merge)
 
 ## Demande de David (2026-12-27)
 
