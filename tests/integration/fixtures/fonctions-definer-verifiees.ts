@@ -932,11 +932,6 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		categorie: 'classement',
 		justification: 'auth.uid() requis, borné à my_school() (classe, niveau, école)'
 	},
-	'get_achievement_leaderboard(p_limit integer, p_context text)': {
-		categorie: 'classement',
-		justification:
-			'nom pseudonymisé « Marie D. » + avatar, voulu (2026-09-15, achievements/service.ts)'
-	},
 	'resolve_marketplace_participants(p_user_ids uuid[])': {
 		categorie: 'classement',
 		justification: 'nom pseudonymisé des seuls participants du marché (David, 2026-09-15)'
