@@ -1,0 +1,132 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-246"
+	},
+	"title": "Trouver la forme canonique, coefficient de x impair",
+	"description": "x² + bx + c, b impair : fractions.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La forme canonique de $P(x)={{eval:x^2+b*x+c}}$ est $P(x)=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "b",
+					"expression": "1|3|5|7|-1|-3|-5|-7"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c != b^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "(x{{eval:b/2;+}})^2{{eval:c-b^2/4;+}}",
+					"requiredForm": {
+						"pattern": "u*($x+v)^2+w"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:b;+}})^2{{eval:c-b^2;+}}",
+							"label": "Coefficient non divisé par 2",
+							"message": "Il faut la moitié du coefficient de $x$ dans la parenthèse."
+						},
+						{
+							"answer": "(x{{eval:-b/2;+}})^2{{eval:c-b^2/4;+}}",
+							"label": "Signe dans la parenthèse",
+							"message": "Attention au signe dans la parenthèse : développe pour vérifier le terme en $x$."
+						},
+						{
+							"answer": "(x{{eval:b/2;+}})^2{{eval:c;+}}",
+							"label": "Terme constant gardé",
+							"message": "Tu as gardé le terme constant de départ : il faut encore retirer le carré que tu as ajouté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On complète le carré : $\\left(x{{eval:b/2;+}}\\right)^2={{eval:x^2+b*x+b^2/4}}$, donc ${{eval:x^2+b*x}}=\\left(x{{eval:b/2;+}}\\right)^2-{{eval:b^2/4}}$.",
+					"$$\\begin{align}P(x) &= \\left(x{{eval:b/2;+}}\\right)^2-{{eval:b^2/4}}{{eval:c;+}} \\\\ &= \\left(x{{eval:b/2;+}}\\right)^2{{eval:c-b^2/4;+}}\\end{align}$$"
+				]
+			},
+			"hint": "La moitié du coefficient de $x$ va dans la parenthèse, même si ce n'est pas un entier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x²+3x+1",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["(x+\\frac{3}{2})^2-\\frac{5}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "décimaux",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["(x+1{,}5)^2-1{,}25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "non divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["(x+3)^2-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut la moitié du coefficient de $x$ dans la parenthèse."
+			}
+		},
+		{
+			"description": "signe dans la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["(x-\\frac{3}{2})^2-\\frac{5}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe dans la parenthèse : développe pour vérifier le terme en $x$."
+			}
+		},
+		{
+			"description": "terme constant gardé",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "1"
+			},
+			"answers": ["(x+\\frac{3}{2})^2+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le terme constant de départ : il faut encore retirer le carré que tu as ajouté."
+			}
+		}
+	]
+}

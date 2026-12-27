@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence > condition nécessaire, condition suffisante",
+		"point": "1SPE-201"
+	},
+	"title": "Condition nécessaire, suffisante : inégalités",
+	"description": "x < a et x < b.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{w}}"
+				}
+			],
+			"statement": "Soit $x$ un nombre réel. On note $P$ la condition « $x{{if:dp=1|<|>}}{{a}}$ » et $Q$ la condition « $x{{if:dq=1|<|>}}{{b}}$ ».\n\nPour que $Q$ soit vraie, la condition $P$ est :\n\n```choix\nmelanger: non\n- Nécessaire, mais pas suffisante.\n- Suffisante, mais pas nécessaire.\n- Nécessaire et suffisante.\n- Ni nécessaire, ni suffisante.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				},
+				{
+					"name": "dq",
+					"expression": "0..1"
+				},
+				{
+					"name": "o3",
+					"expression": "0..2"
+				},
+				{
+					"name": "o",
+					"expression": "{{eval:o3*(o3-1)/2}}"
+				},
+				{
+					"name": "dp",
+					"expression": "{{eval:dq+o*(1-2*dq)}}"
+				},
+				{
+					"name": "g",
+					"expression": "{{eval:(1+sign((a-b)*(1-2*dq)))/2}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{eval:(1-o)*g+3*o}}"
+				},
+				{
+					"name": "M",
+					"expression": "{{eval:max(a,b)+1}}"
+				},
+				{
+					"name": "N",
+					"expression": "{{eval:min(a,b)-1}}"
+				},
+				{
+					"name": "h",
+					"expression": "{{eval:(a+b)/2}}"
+				}
+			],
+			"conditions": ["a != b"],
+			"correction": {
+				"steps": [
+					"La condition $P$ est **suffisante** pour $Q$ si « $P\\Rightarrow Q$ » est vraie ($P$ suffit à garantir $Q$) ; elle est **nécessaire** si « $Q\\Rightarrow P$ » est vraie (on ne peut pas avoir $Q$ sans $P$).",
+					"$P$ correspond à l'intervalle ${{if:dp=1|]-\\infty;{{a}}[|]{{a}};+\\infty[}}$ et $Q$ à l'intervalle ${{if:dq=1|]-\\infty;{{b}}[|]{{b}};+\\infty[}}$.",
+					"{{if:w=1|${{if:dp=1|]-\\infty;{{a}}[|]{{a}};+\\infty[}}\\subset{{if:dq=1|]-\\infty;{{b}}[|]{{b}};+\\infty[}}$ : tout réel qui vérifie $P$ vérifie $Q$, donc $P$ est **suffisante**. Mais $x={{eval:(a+b)/2;d}}$ vérifie $Q$ sans vérifier $P$ : $P$ n'est **pas nécessaire**.}}{{if:w=0|${{if:dq=1|]-\\infty;{{b}}[|]{{b}};+\\infty[}}\\subset{{if:dp=1|]-\\infty;{{a}}[|]{{a}};+\\infty[}}$ : tout réel qui vérifie $Q$ vérifie $P$, donc $P$ est **nécessaire**. Mais $x={{eval:(a+b)/2;d}}$ vérifie $P$ sans vérifier $Q$ : $P$ n'est **pas suffisante**.}}{{if:w=3|Aucun des deux intervalles n'est inclus dans l'autre. $x={{if:dp=1|{{N}}|{{M}}}}$ vérifie $P$ mais pas $Q$ : $P$ n'est pas suffisante ; $x={{if:dp=1|{{M}}|{{N}}}}$ vérifie $Q$ mais pas $P$ : $P$ n'est pas nécessaire.}}",
+					"{{if:w=1|$P$ est une condition **suffisante, mais pas nécessaire** pour $Q$.}}{{if:w=0|$P$ est une condition **nécessaire, mais pas suffisante** pour $Q$.}}{{if:w=3|$P$ n'est **ni nécessaire, ni suffisante** pour $Q$.}}"
+				]
+			},
+			"hint": "Si la première est vraie, la seconde l'est-elle ? Et dans l'autre sens ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"dq": "0",
+				"o3": "0"
+			},
+			"description": "x>5 pour x>2 : suffisante : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"dq": "0",
+				"o3": "0"
+			},
+			"description": "x>5 pour x>2 : suffisante : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"dq": "0",
+				"o3": "1"
+			},
+			"description": "x>1 pour x>2 : nécessaire : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"dq": "0",
+				"o3": "1"
+			},
+			"description": "x>1 pour x>2 : nécessaire : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"dq": "1",
+				"o3": "0"
+			},
+			"description": "x<1 pour x<2 : suffisante : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"dq": "1",
+				"o3": "0"
+			},
+			"description": "x<1 pour x<2 : suffisante : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"dq": "0",
+				"o3": "2"
+			},
+			"description": "x<1 pour x>2 : ni : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"dq": "0",
+				"o3": "2"
+			},
+			"description": "x<1 pour x>2 : ni : autre choix refusé",
+			"variationIndex": 0
+		}
+	]
+}

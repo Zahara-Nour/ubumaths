@@ -1,0 +1,173 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-243"
+	},
+	"title": "Développer une forme factorisée, avec un facteur devant",
+	"description": "a(x − r)(x − s) avec a ≠ 1 → forme développée réduite.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$${{if:a==-1|-|{{a}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})=?$$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "-3..3!0,1"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*(r+s)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*r*s"
+				}
+			],
+			"conditions": ["r != s && r != -s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x^2+b*x+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x^2-(r+s)*x+r*s}}",
+							"label": "Facteur oublié",
+							"message": "Tu as oublié de multiplier par le facteur placé devant les parenthèses."
+						},
+						{
+							"answer": "{{eval:a^2*x^2-a^2*(r+s)*x+a^2*r*s}}",
+							"label": "Facteur distribué deux fois",
+							"message": "Le facteur ne multiplie qu'une seule des deux parenthèses, pas les deux."
+						},
+						{
+							"answer": "{{eval:a*x^2-b*x+c}}",
+							"label": "Signe du terme en x",
+							"message": "Attention au signe du terme en $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe d'abord le produit des deux parenthèses, puis on multiplie par ${{a}}$.",
+					"$$\\begin{align}{{if:a==-1|-|{{a}}}}(x{{eval:-r;+}})(x{{eval:-s;+}}) &= {{if:a==-1|-|{{a}}}}({{eval:x^2-(r+s)*x+r*s}}) \\\\ &= {{eval:a*x^2+b*x+c}}\\end{align}$$"
+				]
+			},
+			"hint": "Développe les deux parenthèses entre elles ; le facteur devant vient après."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2(x−3)(x+1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"s": "-1",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["2x^2-4x-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "développement partiel",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"s": "-1",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["2(x^2-2x-3)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"s": "-1",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["x^2-2x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier par le facteur placé devant les parenthèses."
+			}
+		},
+		{
+			"description": "facteur distribué deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"s": "-1",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["4x^2-8x-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur ne multiplie qu'une seule des deux parenthèses, pas les deux."
+			}
+		},
+		{
+			"description": "signe du terme en x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"s": "-1",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["2x^2+4x-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe du terme en $x$."
+			}
+		},
+		{
+			"description": "a = −2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "-4",
+				"s": "1",
+				"b": "-6",
+				"c": "8"
+			},
+			"answers": ["-2x^2-6x+8"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

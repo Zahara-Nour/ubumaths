@@ -1,0 +1,107 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-248"
+	},
+	"title": "Paramètre devant x² : une seule solution",
+	"description": "mx² + 2px + 1 = 0, cas m = 0 compris.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'ensemble des réels $m$ pour lesquels l'équation $mx^2+{{eval:2*p}}x+1=0$ a exactement une solution réelle est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ 0 ; {{eval:p^2}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:p^2}} \\}",
+							"message": "Pour $m=0$, l'équation devient ${{eval:2*p}}x+1=0$, du premier degré : elle a une seule solution. $m=0$ convient aussi.",
+							"label": "Cas m = 0 oublié"
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:4*p^2}} \\}",
+							"message": "$\\Delta={{eval:4*p^2}}-4m=0$ donne $m={{eval:p^2}}$ (divise par $4$).",
+							"label": "Division par 4 oubliée"
+						},
+						{
+							"answer": "\\{ 0 \\}",
+							"label": "Cas du second degré oublié",
+							"message": "Le cas où l'équation est du second degré peut aussi donner une seule solution."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si $m=0$ : l'équation ${{eval:2*p}}x+1=0$ est du premier degré, elle a une seule solution $x=-\\dfrac{1}{ {{eval:2*p}} }$. Donc $m=0$ convient.",
+					"Si $m\\neq0$ : l'équation est du second degré, $\\Delta={{eval:4*p^2}}-4m$, et une seule solution $\\iff \\Delta=0 \\iff m={{eval:p^2}}$.",
+					"L'ensemble cherché est $\\textcolor{{{color:primary.0}}}{\\{ 0 ; {{eval:p^2}} \\}}$."
+				]
+			},
+			"hint": "Attention au cas où le coefficient de $x^2$ est nul : l'équation n'est alors plus du second degré."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "mx² + 4x + 1 : {0 ; 4}",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{0;4\\}"]
+		},
+		{
+			"description": "m = 0 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $m = 0$, l'équation devient $4 x + 1 = 0$, du premier degré : elle a une seule solution. $m = 0$ convient aussi."
+			},
+			"answers": ["\\{4\\}"]
+		},
+		{
+			"description": "Oubli /4",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\Delta = 16 - 4 m = 0$ donne $m = 4$ (divise par $4$)."
+			},
+			"answers": ["\\{0;16\\}"]
+		},
+		{
+			"description": "second degré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2"
+			},
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cas où l'équation est du second degré peut aussi donner une seule solution."
+			}
+		}
+	]
+}

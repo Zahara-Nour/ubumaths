@@ -1,0 +1,120 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Résoudre ax² = bx",
+	"description": "Factoriser par x sans perdre la solution 0.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "${{eval:a*x^2}}={{eval:b*x}}$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != b", "a != -b"],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ 0 ; {{eval:b/a}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:b/a}} \\}",
+							"message": "En divisant par $x$, tu as perdu la solution $x = 0$ : factorise plutôt par $x$.",
+							"label": "Solution 0 perdue"
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:a/b}} \\}",
+							"message": "De ${{a}}x={{b}}$, on tire $x=\\dfrac{ {{b}} }{ {{a}} }$, pas l'inverse.",
+							"label": "Quotient inversé"
+						},
+						{
+							"answer": "\\{ 0 ; {{eval:-b/a}} \\}",
+							"label": "Signe",
+							"message": "Attention au signe de la solution non nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout à gauche et on factorise par $x$ : ${{eval:a*x^2-b*x}}=x({{eval:a*x-b}})=0$.",
+					"Un produit est nul si l'un de ses facteurs est nul : $x=0$ ou ${{eval:a*x-b}}=0$, soit $x={{eval:b/a}}$.",
+					"Donc $S=\\textcolor{{{color:primary.0}}}{\\{ 0 ; {{eval:b/a}} \\}}$."
+				]
+			},
+			"hint": "Ne divise pas par $x$ (il pourrait valoir $0$) : passe tout dans un membre et factorise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "3x² = 6x : {0 ; 2}",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{0;2\\}"]
+		},
+		{
+			"description": "Solution 0 perdue",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En divisant par $x$, tu as perdu la solution $x = 0$ : factorise plutôt par $x$."
+			},
+			"answers": ["\\{2\\}"]
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $3 x = 6$, on tire $x = \\dfrac{6}{3}$, pas l'inverse."
+			},
+			"answers": ["\\{0;\\frac{1}{2}\\}"]
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\{0;-\\frac{3}{2}\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de la solution non nulle."
+			}
+		}
+	]
+}

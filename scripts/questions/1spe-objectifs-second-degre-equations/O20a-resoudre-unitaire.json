@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Résoudre avec le discriminant, coefficient 1",
+	"description": "a = 1, deux solutions entières.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "${{eval:a*x^2+b*x+c}}=0$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1"
+				},
+				{
+					"name": "r",
+					"expression": "-6..6"
+				},
+				{
+					"name": "s",
+					"expression": "-6..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-(r+s)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:r*s"
+				}
+			],
+			"conditions": ["r < s", "r != -s", "r != 0", "s != 0"],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ {{r}} ; {{s}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-r}} ; {{eval:-s}} \\}",
+							"message": "Tu as changé le signe des solutions : dans $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$, n'oublie pas le signe « − » devant $b$.",
+							"label": "Signe de −b oublié"
+						},
+						{
+							"answer": "\\{ {{eval:2*r}} ; {{eval:2*s}} \\}",
+							"message": "Tu as oublié de diviser par $2 a = 2$.",
+							"label": "Division par 2a oubliée"
+						},
+						{
+							"answer": "\\{ {{s}} \\}",
+							"label": "Une solution oubliée",
+							"message": "Le discriminant est strictement positif : il y a deux solutions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On identifie $a=1$, $b={{b}}$ et $c={{c}}$, puis on calcule le discriminant.",
+					"$$\\begin{align}\\Delta &= b^2-4ac \\\\ &= {{eval:b;()}}^2-4\\times{{eval:a;()}}\\times{{eval:c;()}} \\\\ &= {{eval:b^2-4*a*c}}\\end{align}$$",
+					"$\\Delta>0$ : deux solutions, $x_1=\\dfrac{-b-\\sqrt{\\Delta}}{2a}={{r}}$ et $x_2=\\dfrac{-b+\\sqrt{\\Delta}}{2a}={{s}}$.",
+					"Donc $S=\\textcolor{{{color:primary.0}}}{\\{ {{r}} ; {{s}} \\}}$."
+				]
+			},
+			"hint": "Calcule le discriminant $\\Delta=b^2-4ac$ : son signe dit combien l'équation a de solutions."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x² − x − 6 : {−2 ; 3}",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-2",
+				"s": "3",
+				"b": "-1",
+				"c": "-6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-2;3\\}"]
+		},
+		{
+			"description": "x² − x − 6 : ordre inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-2",
+				"s": "3",
+				"b": "-1",
+				"c": "-6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{3;-2\\}"]
+		},
+		{
+			"description": "Signes changés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-2",
+				"s": "3",
+				"b": "-1",
+				"c": "-6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le signe des solutions : dans $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$, n'oublie pas le signe « − » devant $b$."
+			},
+			"answers": ["\\{2;-3\\}"]
+		},
+		{
+			"description": "Division par 2a oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-2",
+				"s": "3",
+				"b": "-1",
+				"c": "-6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de diviser par $2 a = 2$."
+			},
+			"answers": ["\\{-4;6\\}"]
+		},
+		{
+			"description": "Une seule solution donnée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-2",
+				"s": "3",
+				"b": "-1",
+				"c": "-6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\{3\\}"]
+		},
+		{
+			"description": "Ensemble vide",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-2",
+				"s": "3",
+				"b": "-1",
+				"c": "-6"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["\\varnothing"]
+		},
+		{
+			"description": "une solution oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "3",
+				"a": "1",
+				"b": "-1",
+				"c": "-6"
+			},
+			"answers": ["\\{3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le discriminant est strictement positif : il y a deux solutions."
+			}
+		}
+	]
+}

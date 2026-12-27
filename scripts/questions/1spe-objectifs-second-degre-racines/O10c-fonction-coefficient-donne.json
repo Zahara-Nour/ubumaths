@@ -1,0 +1,108 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > racines",
+		"point": "1SPE-252"
+	},
+	"title": "Trouver la fonction qui s'annule en deux nombres, coefficient donné",
+	"description": "Racines et a donnés → a(x − r)(x − s).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ du second degré s'annule en ${{r}}$ et en ${{s}}$, et son coefficient de $x^2$ est ${{a}}$.\n\nSa forme factorisée est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "r",
+					"expression": "-6..5"
+				},
+				{
+					"name": "s",
+					"expression": "-5..6"
+				}
+			],
+			"conditions": ["r < s", "r != 0", "s != 0", "r != -s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})",
+					"requiredForm": {
+						"pattern": "u*($x+v)*($x+w)"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:-r;+}})(x{{eval:-s;+}})",
+							"label": "Coefficient oublié",
+							"message": "Tu as oublié le coefficient de $x^2$ devant les parenthèses."
+						},
+						{
+							"answer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:r;+}})(x{{eval:s;+}})",
+							"label": "Signes des racines",
+							"message": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=a(x-x_1)(x-x_2)$ avec $a={{a}}$ : $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})$."
+				]
+			},
+			"hint": "Pense au coefficient de $x^2$, puis à un facteur par racine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2(x+1)(x−3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3"
+			},
+			"answers": ["2(x+1)(x-3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3"
+			},
+			"answers": ["(x+1)(x-3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient de $x^2$ devant les parenthèses."
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3"
+			},
+			"answers": ["2(x-1)(x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+			}
+		}
+	]
+}

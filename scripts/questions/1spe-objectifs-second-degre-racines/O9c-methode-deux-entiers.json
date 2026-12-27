@@ -1,0 +1,112 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Méthode la plus rapide pour factoriser : cas 3",
+	"description": "Quatre méthodes, les mêmes dans les quatre modèles.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La méthode la plus rapide pour factoriser $P(x)=x^2-{{eval:r+s}}x+{{eval:r*s}}$ est de :\n\n```choix\n- chercher deux entiers de somme et de produit connus\n- reconnaître une identité remarquable\n- mettre $x$ en facteur\n- calculer le discriminant\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "5..8"
+				}
+			],
+			"conditions": ["r*s != 16 || r+s != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Reconnaître une identité remarquable",
+							"message": "Regarde les termes : ils ne forment pas une identité remarquable."
+						},
+						{
+							"answer": "2",
+							"label": "Mettre x en facteur",
+							"message": "Il y a un terme constant : $x$ n'est pas un facteur commun."
+						},
+						{
+							"answer": "3",
+							"label": "Calculer le discriminant",
+							"message": "Le discriminant marcherait, mais une autre méthode va plus vite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux entiers de somme ${{eval:r+s}}$ et de produit ${{eval:r*s}}$ : ${{r}}$ et ${{s}}$. Donc $P(x)=(x-{{r}})(x-{{s}})$."
+				]
+			},
+			"hint": "Regarde quels termes sont présents, et si ce sont des carrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bonne méthode",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"s": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reconnaître une identité remarquable",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"s": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les termes : ils ne forment pas une identité remarquable."
+			}
+		},
+		{
+			"description": "Mettre x en facteur",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"s": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un terme constant : $x$ n'est pas un facteur commun."
+			}
+		},
+		{
+			"description": "Calculer le discriminant",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"s": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le discriminant marcherait, mais une autre méthode va plus vite."
+			}
+		}
+	]
+}

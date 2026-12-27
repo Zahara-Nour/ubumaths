@@ -1,0 +1,120 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Méthode la plus rapide pour factoriser : cas 4",
+	"description": "Quatre méthodes, les mêmes dans les quatre modèles.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La méthode la plus rapide pour factoriser $P(x)={{a}}x^2{{eval:b;+}}x-{{c}}$ est de :\n\n```choix\n- calculer le discriminant\n- reconnaître une identité remarquable\n- mettre $x$ en facteur\n- chercher deux entiers de somme et de produit connus\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7|-3|-5|-7"
+				},
+				{
+					"name": "c",
+					"expression": "1|3|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Reconnaître une identité remarquable",
+							"message": "Regarde les termes : ils ne forment pas une identité remarquable."
+						},
+						{
+							"answer": "2",
+							"label": "Mettre x en facteur",
+							"message": "Il y a un terme constant : $x$ n'est pas un facteur commun."
+						},
+						{
+							"answer": "3",
+							"label": "Chercher deux entiers de somme et de produit connus",
+							"message": "Le coefficient de $x^2$ n'est pas $1$, et les racines ne sont pas entières."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun terme ne manque, aucune identité n'apparaît : $\\Delta={{eval:b^2+4*a*c}}$, puis les formules."
+				]
+			},
+			"hint": "Regarde quels termes sont présents, et si ce sont des carrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bonne méthode",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reconnaître une identité remarquable",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les termes : ils ne forment pas une identité remarquable."
+			}
+		},
+		{
+			"description": "Mettre x en facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un terme constant : $x$ n'est pas un facteur commun."
+			}
+		},
+		{
+			"description": "Chercher deux entiers de somme et de produit connus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $x^2$ n'est pas $1$, et les racines ne sont pas entières."
+			}
+		}
+	]
+}

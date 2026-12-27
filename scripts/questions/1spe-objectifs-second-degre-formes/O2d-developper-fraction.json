@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-243"
+	},
+	"title": "Développer une forme canonique, avec une fraction devant",
+	"description": "a(x − h)² + k avec a = n/2 et h pair : coefficients entiers sauf le premier.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$${{if:n<0|-|}}\\dfrac{ {{eval:abs(n)}} }{2}(x{{eval:-h;+}})^2{{eval:k;+}}=?$$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "n",
+					"expression": "1|3|-1|-3"
+				},
+				{
+					"name": "h",
+					"expression": "2|4|6|-2|-4|-6"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-n*h"
+				},
+				{
+					"name": "c",
+					"expression": "eval:n*h^2/2+k"
+				}
+			],
+			"conditions": ["c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/2*x^2+b*x+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/2*x^2+c}}",
+							"label": "Double produit oublié",
+							"message": "Tu as oublié le double produit en développant le carré."
+						},
+						{
+							"answer": "{{eval:n/2*x^2-2*h*x+h^2+k}}",
+							"label": "Facteur appliqué au premier terme seulement",
+							"message": "Le facteur devant la parenthèse multiplie tous les termes du carré, pas seulement le premier."
+						},
+						{
+							"answer": "{{eval:n/2*x^2-b*x+c}}",
+							"label": "Signe du double produit",
+							"message": "Attention au signe du double produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré : $(x{{eval:-h;+}})^2={{eval:x^2-2*h*x+h^2}}$.",
+					"On multiplie chaque terme par ${{eval:n/2}}$, puis on réduit : ${{eval:n/2*x^2+b*x+c}}$."
+				]
+			},
+			"hint": "Développe d'abord le carré avec une identité remarquable ; le facteur devant vient après."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "1/2(x−4)²+3",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"h": "4",
+				"k": "3",
+				"b": "-4",
+				"c": "11"
+			},
+			"answers": ["\\frac{1}{2}x^2-4x+11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"h": "4",
+				"k": "3",
+				"b": "-4",
+				"c": "11"
+			},
+			"answers": ["\\frac{1}{2}x^2+11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit en développant le carré."
+			}
+		},
+		{
+			"description": "facteur au premier terme seulement",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"h": "4",
+				"k": "3",
+				"b": "-4",
+				"c": "11"
+			},
+			"answers": ["\\frac{1}{2}x^2-8x+19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur devant la parenthèse multiplie tous les termes du carré, pas seulement le premier."
+			}
+		},
+		{
+			"description": "signe du double produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"h": "4",
+				"k": "3",
+				"b": "-4",
+				"c": "11"
+			},
+			"answers": ["\\frac{1}{2}x^2+4x+11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe du double produit."
+			}
+		}
+	]
+}

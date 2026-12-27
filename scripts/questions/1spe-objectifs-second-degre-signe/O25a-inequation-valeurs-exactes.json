@@ -1,0 +1,176 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : second degré",
+		"point": "1SPE-250"
+	},
+	"title": "Résoudre une inéquation, valeurs exactes",
+	"description": "Racines avec une racine carrée.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "]{{p}}-sqrt({{r}});{{p}}+sqrt({{r}})[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}-\\sqrt{ {{r}} }[\\cup]{{p}}+\\sqrt{ {{r}} };+\\infty[",
+							"label": "Extérieur des racines",
+							"message": "Le trinôme est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+						},
+						{
+							"answer": "[{{p}}-\\sqrt{ {{r}} };{{p}}+\\sqrt{ {{r}} }]",
+							"label": "Racines incluses",
+							"message": "L'inégalité est stricte : les racines ne sont pas solutions."
+						},
+						{
+							"answer": "]{{eval:-p}}-\\sqrt{ {{r}} };{{eval:-p}}+\\sqrt{ {{r}} }[",
+							"label": "Signes des racines",
+							"message": "Attention au signe des racines."
+						}
+					]
+				}
+			],
+			"statement": "${{eval:a*x^2+b*x+c}}<0$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "r",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "a",
+					"expression": "1"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*p"
+				},
+				{
+					"name": "c",
+					"expression": "eval:p^2-r"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $P(x)$ le membre de gauche. On identifie $a={{a}}$, $b={{b}}$ et $c={{c}}$, puis on calcule le discriminant.",
+					"$$\\begin{align}\\Delta &= b^2-4ac \\\\ &= {{eval:b;()}}^2-4\\times{{eval:a;()}}\\times{{eval:c;()}} \\\\ &= {{eval:b^2-4*a*c}}\\end{align}$$",
+					"$\\Delta>0$ : deux racines, $x_1=\\dfrac{-b-\\sqrt{\\Delta}}{2a}={{p}}-\\sqrt{ {{r}} }$ et $x_2={{p}}+\\sqrt{ {{r}} }$. Ici $a=1>0$ : $P$ est négatif entre les racines.",
+					"```variation\nvariable: x\ndomain: -inf, x_1, x_2, +inf\n\nsign: P(x)\n  -inf,x_1: +\n  x_1: z\n  x_1,x_2: -\n  x_2: z\n  x_2,+inf: +\n```",
+					"On veut $P(x)<0$ (strictement), racines exclues : $S=\\left]{{p}}-\\sqrt{ {{r}} }\\,;{{p}}+\\sqrt{ {{r}} }\\right[$, valeurs exactes."
+				]
+			},
+			"hint": "Cherche les racines du trinôme, puis dresse son tableau de signes.",
+			"conditions": []
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["]1-\\sqrt{3};1+\\sqrt{3}["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"c": "-2",
+				"p": "1",
+				"r": "3"
+			},
+			"description": "22 — bornes exactes",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\sqrt3+1;\\sqrt3+1["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"c": "-2",
+				"p": "1",
+				"r": "3"
+			},
+			"description": "22 — bornes exactes écrites autrement",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-0{,}73;2{,}73["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"c": "-2",
+				"p": "1",
+				"r": "3"
+			},
+			"description": "22 — bornes arrondies",
+			"variationIndex": 0
+		},
+		{
+			"description": "extérieur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"c": "-2",
+				"p": "1",
+				"r": "3"
+			},
+			"answers": ["]-\\infty;1-\\sqrt{3}[\\cup]1+\\sqrt{3};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trinôme est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+			}
+		},
+		{
+			"description": "racines incluses",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"c": "-2",
+				"p": "1",
+				"r": "3"
+			},
+			"answers": ["[1-\\sqrt{3};1+\\sqrt{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les racines ne sont pas solutions."
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"c": "-2",
+				"p": "1",
+				"r": "3"
+			},
+			"answers": ["]-1-\\sqrt{3};-1+\\sqrt{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe des racines."
+			}
+		}
+	]
+}

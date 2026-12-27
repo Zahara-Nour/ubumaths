@@ -1,0 +1,312 @@
+{
+	"rangement": {
+		"noeud": "Logique > Raisonnements > par contraposée",
+		"point": "1SPE-205"
+	},
+	"title": "Conclure avec la contraposée",
+	"description": "Trois cas où elle conclut, un cas où rien ne se déduit.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que « si $x>{{a}}$, alors $x^2>{{eval:a^2}}$ ».\n\nUn réel $x$ vérifie $x^2={{b}}$. Avec cette seule phrase :\n\n```choix\n- $x\\leqslant{{a}}$\n- $x>{{a}}$\n- on ne peut rien en déduire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a^2-d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion inverse",
+							"message": "La phrase dit l'inverse : relis-la en partant de ce que l'on sait."
+						},
+						{
+							"answer": "2",
+							"label": "Rien",
+							"message": "La contraposée permet de conclure ici."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Contraposée : si $x^2\\leqslant{{eval:a^2}}$, alors $x\\leqslant{{a}}$.",
+					"Or ${{b}}\\leqslant{{eval:a^2}}$ : donc $x\\leqslant{{a}}$."
+				]
+			},
+			"hint": "La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ »."
+		},
+		{
+			"statement": "On sait que « si $n$ est un multiple de ${{eval:m*c}}$, alors $n$ est un multiple de ${{m}}$ ».\n\nUn entier $n$ n'est pas un multiple de ${{m}}$. Avec cette seule phrase :\n\n```choix\n- $n$ n'est pas un multiple de ${{eval:m*c}}$\n- $n$ est un multiple de ${{eval:m*c}}$\n- on ne peut rien en déduire\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion inverse",
+							"message": "La phrase dit l'inverse : relis-la en partant de ce que l'on sait."
+						},
+						{
+							"answer": "2",
+							"label": "Rien",
+							"message": "La contraposée permet de conclure ici."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Contraposée : si $n$ n'est pas un multiple de ${{m}}$, alors $n$ n'est pas un multiple de ${{eval:m*c}}$.",
+					"Donc $n$ n'est pas un multiple de ${{eval:m*c}}$."
+				]
+			},
+			"hint": "La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ »."
+		},
+		{
+			"statement": "On sait que « si $ac<0$, alors l'équation $ax^2+bx+c=0$ a deux solutions réelles ».\n\nUne équation $ax^2+bx+c=0$, avec $a\\neq0$, n'a aucune solution réelle. Avec cette seule phrase :\n\n```choix\n- $ac\\geqslant0$\n- $ac<0$\n- on ne peut rien en déduire\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion inverse",
+							"message": "La phrase dit l'inverse : relis-la en partant de ce que l'on sait."
+						},
+						{
+							"answer": "2",
+							"label": "Rien",
+							"message": "La contraposée permet de conclure ici."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Contraposée : si l'équation n'a pas deux solutions réelles, alors $ac\\geqslant0$.",
+					"Donc $ac\\geqslant0$."
+				]
+			},
+			"hint": "La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ »."
+		},
+		{
+			"statement": "On sait que « si $n$ est un multiple de ${{eval:m*c}}$, alors $n$ est un multiple de ${{m}}$ ».\n\nUn entier $n$ n'est pas un multiple de ${{eval:m*c}}$. Avec cette seule phrase :\n\n```choix\n- on ne peut rien en déduire\n- $n$ n'est pas un multiple de ${{m}}$\n- $n$ est un multiple de ${{m}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Négation sans échange",
+							"message": "La phrase ne dit rien dans ce cas : ne pas confondre avec la contraposée."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion inverse",
+							"message": "La phrase ne dit rien dans ce cas : ne pas confondre avec la contraposée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase part des multiples de ${{eval:m*c}}$, sa contraposée part des nombres qui ne sont pas multiples de ${{m}}$ : aucune ne s'applique.",
+					"En effet, ${{m}}$ et ${{eval:m+1}}$ ne sont pas des multiples de ${{eval:m*c}}$ ; le premier est un multiple de ${{m}}$, l'autre non."
+				]
+			},
+			"hint": "La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bonne conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"d": "4",
+				"b": "21"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "conclusion inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"d": "4",
+				"b": "21"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase dit l'inverse : relis-la en partant de ce que l'on sait."
+			}
+		},
+		{
+			"description": "rien",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"d": "4",
+				"b": "21"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La contraposée permet de conclure ici."
+			}
+		},
+		{
+			"description": "bonne conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "conclusion inverse",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase dit l'inverse : relis-la en partant de ce que l'on sait."
+			}
+		},
+		{
+			"description": "rien",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La contraposée permet de conclure ici."
+			}
+		},
+		{
+			"description": "bonne conclusion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "conclusion inverse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase dit l'inverse : relis-la en partant de ce que l'on sait."
+			}
+		},
+		{
+			"description": "rien",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La contraposée permet de conclure ici."
+			}
+		},
+		{
+			"description": "bonne conclusion",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "négation sans échange",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase ne dit rien dans ce cas : ne pas confondre avec la contraposée."
+			}
+		},
+		{
+			"description": "conclusion inverse",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase ne dit rien dans ce cas : ne pas confondre avec la contraposée."
+			}
+		}
+	]
+}

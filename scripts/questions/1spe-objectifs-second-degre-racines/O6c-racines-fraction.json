@@ -1,0 +1,109 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-244"
+	},
+	"title": "Lire les racines, avec une fraction",
+	"description": "(px − q)(x − s) : une racine est une fraction.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"orderIndependent": true
+	},
+	"variations": [
+		{
+			"statement": "Les racines de $P(x)=({{p}}x{{eval:-q;+}})(x{{eval:-s;+}})$ sont $?$ et $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["gcd(abs(q),p) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q/p}}",
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{s}}",
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p}}x{{eval:-q;+}}=0\\iff x={{eval:q/p}}$.",
+					"$x{{eval:-s;+}}=0\\iff x={{s}}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(3x−2)(x+4)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"s": "-4"
+			},
+			"answers": ["\\frac{2}{3}", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre libre",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"s": "-4"
+			},
+			"answers": ["-4", "\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "nombre lu dans la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"s": "-4"
+			},
+			"answers": ["2", "-4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "fraction inversée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"s": "-4"
+			},
+			"answers": ["\\frac{3}{2}", "-4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

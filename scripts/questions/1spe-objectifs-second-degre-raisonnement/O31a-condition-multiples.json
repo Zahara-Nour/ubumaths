@@ -1,0 +1,194 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence > condition nécessaire, condition suffisante",
+		"point": "1SPE-201"
+	},
+	"title": "Condition nécessaire, suffisante : multiples",
+	"description": "Multiples et diviseurs.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}"
+				}
+			],
+			"statement": "Soit $n$ un entier naturel. On note $P$ la condition « {{if:j=0|$n$ est un multiple de ${{m}}$}}{{if:j=1|$n$ est un multiple de ${{eval:m*c}}$}}{{if:j=2|$n$ est à la fois un multiple de ${{p}}$ et de ${{q}}$}}{{if:j=3|$n$ est un multiple de ${{m}}$}} » et $Q$ la condition « {{if:j=0|$n$ est un multiple de ${{eval:m*c}}$}}{{if:j=1|$n$ est un multiple de ${{m}}$}}{{if:j=2|$n$ est un multiple de ${{eval:p*q}}$}}{{if:j=3|$n$ est un multiple de ${{u}}$}} ».\n\nPour que $Q$ soit vraie, la condition $P$ est :\n\n```choix\nmelanger: non\n- Nécessaire, mais pas suffisante.\n- Suffisante, mais pas nécessaire.\n- Nécessaire et suffisante.\n- Ni nécessaire, ni suffisante.\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "0..3"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "u",
+					"expression": "2..12"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["u % m != 0", "m % u != 0", "gcd(p, q) = 1", "p < q"],
+			"correction": {
+				"steps": [
+					"La condition $P$ est **suffisante** pour $Q$ si « $P\\Rightarrow Q$ » est vraie ($P$ suffit à garantir $Q$) ; elle est **nécessaire** si « $Q\\Rightarrow P$ » est vraie (on ne peut pas avoir $Q$ sans $P$).",
+					"{{if:j=0|$Q\\Rightarrow P$ est vraie : si $n={{eval:m*c}}k$ avec $k$ entier, alors $n={{m}}\\times({{c}}k)$. Mais $P\\Rightarrow Q$ est fausse : $n={{m}}$ est un multiple de ${{m}}$, pas de ${{eval:m*c}}$. $P$ est **nécessaire, mais pas suffisante**.}}{{if:j=1|$P\\Rightarrow Q$ est vraie : si $n={{eval:m*c}}k$ avec $k$ entier, alors $n={{m}}\\times({{c}}k)$. Mais $Q\\Rightarrow P$ est fausse : $n={{m}}$ est un multiple de ${{m}}$, pas de ${{eval:m*c}}$. $P$ est **suffisante, mais pas nécessaire**.}}{{if:j=2|$Q\\Rightarrow P$ est vraie : ${{eval:p*q}}={{p}}\\times{{q}}$. $P\\Rightarrow Q$ est vraie aussi : ${{p}}$ et ${{q}}$ n'ont pas d'autre diviseur commun que $1$, donc un multiple de ${{p}}$ et de ${{q}}$ est un multiple de ${{p}}\\times{{q}}$. $P$ est **nécessaire et suffisante**.}}{{if:j=3|$P\\Rightarrow Q$ est fausse : $n={{m}}$ est un multiple de ${{m}}$, mais pas de ${{u}}$. $Q\\Rightarrow P$ est fausse : $n={{u}}$ est un multiple de ${{u}}$, mais pas de ${{m}}$. $P$ n'est **ni nécessaire, ni suffisante**.}}"
+				]
+			},
+			"hint": "Si la première est vraie, la seconde l'est-elle ? Et dans l'autre sens ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "2",
+				"j": "0",
+				"m": "3",
+				"p": "2",
+				"q": "5",
+				"u": "4"
+			},
+			"description": "entiers cas 0 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"j": "0",
+				"m": "3",
+				"p": "2",
+				"q": "5",
+				"u": "4"
+			},
+			"description": "entiers cas 0 : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "2",
+				"j": "1",
+				"m": "3",
+				"p": "2",
+				"q": "5",
+				"u": "4"
+			},
+			"description": "entiers cas 1 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"j": "1",
+				"m": "3",
+				"p": "2",
+				"q": "5",
+				"u": "4"
+			},
+			"description": "entiers cas 1 : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "2",
+				"j": "2",
+				"m": "3",
+				"p": "2",
+				"q": "5",
+				"u": "4"
+			},
+			"description": "entiers cas 2 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"j": "2",
+				"m": "3",
+				"p": "2",
+				"q": "5",
+				"u": "4"
+			},
+			"description": "entiers cas 2 : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "2",
+				"j": "3",
+				"m": "3",
+				"p": "2",
+				"q": "5",
+				"u": "4"
+			},
+			"description": "entiers cas 3 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"j": "3",
+				"m": "3",
+				"p": "2",
+				"q": "5",
+				"u": "4"
+			},
+			"description": "entiers cas 3 : autre choix refusé",
+			"variationIndex": 0
+		}
+	]
+}

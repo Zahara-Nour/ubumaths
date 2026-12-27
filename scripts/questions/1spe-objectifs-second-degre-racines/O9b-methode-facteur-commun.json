@@ -1,0 +1,110 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Méthode la plus rapide pour factoriser : cas 2",
+	"description": "Quatre méthodes, les mêmes dans les quatre modèles.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La méthode la plus rapide pour factoriser $P(x)={{a}}x^2-{{b}}x$ est de :\n\n```choix\n- mettre $x$ en facteur\n- reconnaître une identité remarquable\n- chercher deux entiers de somme et de produit connus\n- calculer le discriminant\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Reconnaître une identité remarquable",
+							"message": "Regarde les termes : ils ne forment pas une identité remarquable."
+						},
+						{
+							"answer": "2",
+							"label": "Chercher deux entiers de somme et de produit connus",
+							"message": "Le terme constant est nul : la factorisation est immédiate autrement."
+						},
+						{
+							"answer": "3",
+							"label": "Calculer le discriminant",
+							"message": "Le discriminant marcherait, mais une autre méthode va plus vite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$P(x)=x({{a}}x-{{b}})$ : le terme constant est nul."]
+			},
+			"hint": "Regarde quels termes sont présents, et si ce sont des carrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bonne méthode",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reconnaître une identité remarquable",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les termes : ils ne forment pas une identité remarquable."
+			}
+		},
+		{
+			"description": "Chercher deux entiers de somme et de produit connus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est nul : la factorisation est immédiate autrement."
+			}
+		},
+		{
+			"description": "Calculer le discriminant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le discriminant marcherait, mais une autre méthode va plus vite."
+			}
+		}
+	]
+}

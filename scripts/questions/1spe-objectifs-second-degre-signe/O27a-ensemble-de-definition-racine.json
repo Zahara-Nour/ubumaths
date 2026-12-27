@@ -1,0 +1,113 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : second degré",
+		"point": "1SPE-250"
+	},
+	"title": "Ensemble de définition d'une racine carrée",
+	"description": "√ d’un trinôme.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $g$ la fonction définie par $g(x)=\\sqrt{ {{eval:a*x^2-a*(r+s)*x+a*r*s}} }$.\n\nSon ensemble de définition est $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "r",
+					"expression": "-5..5"
+				},
+				{
+					"name": "s",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["r < s", "r != -s"],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "{{if:a>0|]-\\infty;{{r}}]\\cup[{{s}};+\\infty[|[{{r}};{{s}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|]-\\infty;{{r}}[\\cup]{{s}};+\\infty[|]{{r}};{{s}}[}}",
+							"message": "La racine carrée de $0$ existe : les valeurs où le trinôme s'annule sont dans l'ensemble.",
+							"label": "Racines exclues"
+						},
+						{
+							"answer": "{{if:a>0|[{{r}};{{s}}]|]-\\infty;{{r}}]\\cup[{{s}};+\\infty[}}",
+							"message": "Le trinôme est du signe de $a={{a}}$ à l'extérieur de ses racines : vérifie où il est positif.",
+							"label": "Signe du trinôme"
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:-s}}]\\cup[{{eval:-r}};+\\infty[|[{{eval:-s}};{{eval:-r}}]}}",
+							"label": "Signes des racines",
+							"message": "Attention au signe des racines."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g(x)$ existe quand ${{eval:a*x^2-a*(r+s)*x+a*r*s}}\\geqslant0$.",
+					"Ce trinôme vaut ${{if:a==-1|-|}}{{if:a*a>1|{{a}}|}}(x{{eval:-r;+}})(x{{eval:-s;+}})$ : racines ${{r}}$ et ${{s}}$, du signe de $a={{a}}$ à l'extérieur.",
+					"L'ensemble de définition est $\\textcolor{{{color:primary.0}}}{ {{if:a>0|\\left]-\\infty;{{r}}]\\cup[{{s}};+\\infty\\right[|[{{r}};{{s}}]}} }$."
+				]
+			},
+			"hint": "Une racine carrée n'existe que pour un nombre positif ou nul : écris l'inéquation à résoudre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "√(−x² + 4) : [−2 ; 2]",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"r": "-2",
+				"s": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["[-2;2]"]
+		},
+		{
+			"description": "Racines exclues",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"r": "-2",
+				"s": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée de $0$ existe : les valeurs où le trinôme s'annule sont dans l'ensemble."
+			},
+			"answers": ["]-2;2["]
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"r": "-2",
+				"s": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trinôme est du signe de $a = -1$ à l'extérieur de ses racines : vérifie où il est positif."
+			},
+			"answers": ["]-\\infty;-2]\\cup[2;+\\infty["]
+		}
+	]
+}

@@ -1,0 +1,140 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-244"
+	},
+	"title": "Lire les racines, coefficient dans une parenthèse",
+	"description": "(ax + ab)(x + c), dans les deux ordres : racines entières.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"orderIndependent": true
+	},
+	"variations": [
+		{
+			"statement": "Les racines de $P(x)=({{a}}x{{eval:a*b;+}})(x{{eval:c;+}})$ sont $?$ et $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["abs(b) != abs(c)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b}}"
+				},
+				{
+					"expectedAnswer": "{{eval:-c}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{eval:a*b;+}}=0\\iff x=\\dfrac{ {{eval:-a*b}} }{ {{a}} }={{eval:-b}}$.",
+					"$x{{eval:c;+}}=0\\iff x={{eval:-c}}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		},
+		{
+			"statement": "Les racines de $P(x)=(x{{eval:c;+}})({{a}}x{{eval:a*b;+}})$ sont $?$ et $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["abs(b) != abs(c)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-c}}"
+				},
+				{
+					"expectedAnswer": "{{eval:-b}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x{{eval:c;+}}=0\\iff x={{eval:-c}}$.",
+					"${{a}}x{{eval:a*b;+}}=0\\iff x=\\dfrac{ {{eval:-a*b}} }{ {{a}} }={{eval:-b}}$."
+				]
+			},
+			"hint": "Un produit est nul quand l'un de ses facteurs est nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(2x−6)(x+5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["3", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "nombre lu",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["6", "-5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "(x+5)(2x−6)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["-5", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["5", "-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

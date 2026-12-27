@@ -1,0 +1,392 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inéquations : second degré",
+		"point": "1SPE-250"
+	},
+	"title": "Résoudre une inéquation : cas 1",
+	"description": "Solutions à l'extérieur des racines.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "]-\\infty;{{r}}[\\cup]{{s}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};{{s}}[",
+							"label": "Entre les racines",
+							"message": "Le trinôme est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]\\cup[{{s}};+\\infty[",
+							"label": "Racines incluses",
+							"message": "L'inégalité est stricte : les racines ne sont pas solutions."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-s}}[\\cup]{{eval:-r}};+\\infty[",
+							"label": "Signes des racines",
+							"message": "Attention au signe des racines."
+						}
+					]
+				}
+			],
+			"statement": "${{eval:a*x^2+b*x+c}}>0$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "-6..5"
+				},
+				{
+					"name": "s",
+					"expression": "-5..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*(r+s)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*r*s"
+				}
+			],
+			"conditions": ["r < s", "r != -s"],
+			"correction": {
+				"steps": [
+					"On note $P(x)$ le membre de gauche. On identifie $a={{a}}$, $b={{b}}$ et $c={{c}}$, puis on calcule le discriminant.",
+					"$$\\begin{align}\\Delta &= b^2-4ac \\\\ &= {{eval:b;()}}^2-4\\times{{eval:a;()}}\\times{{eval:c;()}} \\\\ &= {{eval:b^2-4*a*c}}\\end{align}$$",
+					"$\\Delta>0$ : $P(x)={{eval:ax^2+bx+c}}$ a deux racines, $x_1={{r}}$ et $x_2={{s}}$. Un trinôme est **du signe de $a$ à l'extérieur des racines** et du signe contraire entre elles ; ici $a={{a}}$ est {{if:a>0|positif|négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, {{s}}, +inf\n\nsign: P(x)\n  -inf,{{r}}: +\n  {{r}}: z\n  {{r}},{{s}}: -\n  {{s}}: z\n  {{s}},+inf: +\n```",
+					"On veut $P(x)>0$ (strictement) : à l'extérieur des racines, racines exclues : $S=\\left]-\\infty\\,;{{r}}\\right[\\cup\\left]{{s}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Cherche les racines du trinôme, puis dresse son tableau de signes."
+		},
+		{
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "]-\\infty;{{r}}[\\cup]{{s}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};{{s}}[",
+							"label": "Entre les racines",
+							"message": "Le trinôme est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]\\cup[{{s}};+\\infty[",
+							"label": "Racines incluses",
+							"message": "L'inégalité est stricte : les racines ne sont pas solutions."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-s}}[\\cup]{{eval:-r}};+\\infty[",
+							"label": "Signes des racines",
+							"message": "Attention au signe des racines."
+						}
+					]
+				}
+			],
+			"statement": "${{eval:a*x^2+b*x+c}}<0$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "-3..-1"
+				},
+				{
+					"name": "r",
+					"expression": "-6..5"
+				},
+				{
+					"name": "s",
+					"expression": "-5..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*(r+s)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*r*s"
+				}
+			],
+			"conditions": ["r < s", "r != -s"],
+			"correction": {
+				"steps": [
+					"On note $P(x)$ le membre de gauche. On identifie $a={{a}}$, $b={{b}}$ et $c={{c}}$, puis on calcule le discriminant.",
+					"$$\\begin{align}\\Delta &= b^2-4ac \\\\ &= {{eval:b;()}}^2-4\\times{{eval:a;()}}\\times{{eval:c;()}} \\\\ &= {{eval:b^2-4*a*c}}\\end{align}$$",
+					"$\\Delta>0$ : $P(x)={{eval:ax^2+bx+c}}$ a deux racines, $x_1={{r}}$ et $x_2={{s}}$. Un trinôme est **du signe de $a$ à l'extérieur des racines** et du signe contraire entre elles ; ici $a={{a}}$ est {{if:a>0|positif|négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, {{s}}, +inf\n\nsign: P(x)\n  -inf,{{r}}: -\n  {{r}}: z\n  {{r}},{{s}}: +\n  {{s}}: z\n  {{s}},+inf: -\n```",
+					"On veut $P(x)<0$ (strictement) : $a<0$, donc à l'extérieur des racines, racines exclues : $S=\\left]-\\infty\\,;{{r}}\\right[\\cup\\left]{{s}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Cherche les racines du trinôme, puis dresse son tableau de signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["]-\\infty;-2[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "17 — réunion juste",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]3;+\\infty[\\cup]-\\infty;-2["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "17 — réunion dans l'ordre inverse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["S=]-\\infty;-2[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "17 — « S = » tapé en tête",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;-2]\\cup]3;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "23 — crochet fermé sur une racine exclue",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "réunion incomplète",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "intervalle complémentaire (sens de l'inégalité)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["x<-2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "26 — inégalité au lieu d'un ensemble",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty,-2[\\cup]3,+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "27 — virgule comme séparateur",
+			"variationIndex": 0
+		},
+		{
+			"answers": [""],
+			"expected": {
+				"status": "empty"
+			},
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "réponse vide",
+			"variationIndex": 0
+		},
+		{
+			"description": "entre les racines",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trinôme est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+			}
+		},
+		{
+			"description": "racines incluses",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les racines ne sont pas solutions."
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-1",
+				"c": "-6",
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["]-\\infty;-3[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe des racines."
+			}
+		},
+		{
+			"answers": ["]-\\infty;-2[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "6",
+				"r": "-2",
+				"s": "3"
+			},
+			"description": "a < 0 : à l'extérieur",
+			"variationIndex": 1
+		},
+		{
+			"description": "entre les racines",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "6",
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trinôme est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+			}
+		},
+		{
+			"description": "racines incluses",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "6",
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["]-\\infty;-2]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les racines ne sont pas solutions."
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"b": "1",
+				"c": "6",
+				"r": "-2",
+				"s": "3"
+			},
+			"answers": ["]-\\infty;-3[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe des racines."
+			}
+		}
+	]
+}

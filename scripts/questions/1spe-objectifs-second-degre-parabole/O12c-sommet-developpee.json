@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1SPE-247"
+	},
+	"title": "Trouver le sommet et l'axe : forme développée",
+	"description": "ax² + bx + c → −b/(2a), puis son image.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La parabole représentant la fonction $f(x)={{eval:a*x^2+b*x+c}}$ a pour sommet $S(?\\,;?)$ et pour axe de symétrie la droite d'équation $x=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "h",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*a*h"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*h^2+k"
+				}
+			],
+			"conditions": ["h != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-h}}",
+							"label": "Signe",
+							"message": "Attention au signe : l'abscisse du sommet est $-\\dfrac{b}{2a}$."
+						},
+						{
+							"answer": "{{eval:2*h}}",
+							"label": "2 oublié",
+							"message": "Tu as oublié le $2$ : l'abscisse du sommet est $-\\dfrac{b}{2a}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Image de 0",
+							"message": "L'ordonnée du sommet est l'image de son abscisse."
+						},
+						{
+							"answer": "{{eval:-k}}",
+							"label": "Signe",
+							"message": "L'ordonnée du sommet est l'image de son abscisse."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Ordonnée du sommet",
+							"message": "L'axe de symétrie est vertical et passe par le sommet : regarde son abscisse."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'abscisse du sommet est $-\\dfrac{b}{2a}=-\\dfrac{ {{b}} }{ {{eval:2*a}} }={{h}}$.",
+					"Son ordonnée est $f({{h}})={{k}}$ : $S({{h}}\\,;{{k}})$.",
+					"L'axe de symétrie est vertical et passe par $S$ : $x={{h}}$."
+				]
+			},
+			"hint": "L'abscisse du sommet se calcule avec les coefficients ; son ordonnée est une image."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "S(1 ; 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"k": "3",
+				"b": "-4",
+				"c": "5"
+			},
+			"answers": ["1", "3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"k": "3",
+				"b": "-4",
+				"c": "5"
+			},
+			"answers": ["-1", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : l'abscisse du sommet est $-\\dfrac{b}{2a}$."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"k": "3",
+				"b": "-4",
+				"c": "5"
+			},
+			"answers": ["2", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le $2$ : l'abscisse du sommet est $-\\dfrac{b}{2a}$."
+			}
+		},
+		{
+			"description": "image de 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"k": "3",
+				"b": "-4",
+				"c": "5"
+			},
+			"answers": ["1", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordonnée du sommet est l'image de son abscisse."
+			}
+		}
+	]
+}

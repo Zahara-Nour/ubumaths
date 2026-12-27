@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-246"
+	},
+	"title": "Trouver la forme canonique, x² seul",
+	"description": "x² + bx + c, b pair → (x − h)² + k.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La forme canonique de $P(x)={{eval:x^2+b*x+c}}$ est $P(x)=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "h",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*h"
+				},
+				{
+					"name": "c",
+					"expression": "eval:h^2+k"
+				}
+			],
+			"conditions": ["c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "(x{{eval:-h;+}})^2{{eval:k;+}}",
+					"requiredForm": {
+						"pattern": "u*($x+v)^2+w"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:h;+}})^2{{eval:k;+}}",
+							"label": "Signe dans la parenthèse",
+							"message": "Attention au signe dans la parenthèse : développe pour vérifier le terme en $x$."
+						},
+						{
+							"answer": "(x{{eval:-h;+}})^2{{eval:c;+}}",
+							"label": "Terme constant gardé",
+							"message": "Tu as gardé le terme constant de départ : il faut encore retirer le carré que tu as ajouté."
+						},
+						{
+							"answer": "(x{{eval:-h;+}})^2{{eval:c+h^2;+}}",
+							"label": "Carré ajouté au lieu de retiré",
+							"message": "Le carré ajouté pour compléter se retire ensuite, il ne se rajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On complète le carré : $(x{{eval:-h;+}})^2={{eval:x^2+b*x+h^2}}$, donc ${{eval:x^2+b*x}}=(x{{eval:-h;+}})^2-{{eval:h^2}}$.",
+					"$$\\begin{align}P(x) &= (x{{eval:-h;+}})^2-{{eval:h^2}}{{eval:c;+}} \\\\ &= (x{{eval:-h;+}})^2{{eval:k;+}}\\end{align}$$"
+				]
+			},
+			"hint": "Les deux premiers termes sont le début d'un carré : lequel ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "x²−6x+7",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"k": "-2",
+				"b": "-6",
+				"c": "7"
+			},
+			"answers": ["(x-3)^2-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ordre des termes",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"k": "-2",
+				"b": "-6",
+				"c": "7"
+			},
+			"answers": ["-2+(x-3)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"k": "-2",
+				"b": "-6",
+				"c": "7"
+			},
+			"answers": ["x^2-6x+7"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "signe dans la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"k": "-2",
+				"b": "-6",
+				"c": "7"
+			},
+			"answers": ["(x+3)^2-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe dans la parenthèse : développe pour vérifier le terme en $x$."
+			}
+		},
+		{
+			"description": "terme constant gardé",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"k": "-2",
+				"b": "-6",
+				"c": "7"
+			},
+			"answers": ["(x-3)^2+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé le terme constant de départ : il faut encore retirer le carré que tu as ajouté."
+			}
+		},
+		{
+			"description": "carré ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"k": "-2",
+				"b": "-6",
+				"c": "7"
+			},
+			"answers": ["(x-3)^2+16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré ajouté pour compléter se retire ensuite, il ne se rajoute pas."
+			}
+		}
+	]
+}

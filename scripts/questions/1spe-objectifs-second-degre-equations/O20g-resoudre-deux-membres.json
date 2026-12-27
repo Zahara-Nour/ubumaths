@@ -1,0 +1,144 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Résoudre une équation, termes des deux côtés",
+	"description": "Tout passer dans un membre, puis résoudre.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "${{eval:p*x^2+m*x+n}}={{eval:q*x^2+u*x+w}}$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+1"
+				},
+				{
+					"name": "u",
+					"expression": "-5..5"
+				},
+				{
+					"name": "w",
+					"expression": "-6..6"
+				},
+				{
+					"name": "r",
+					"expression": "-5..5"
+				},
+				{
+					"name": "s",
+					"expression": "-5..5"
+				},
+				{
+					"name": "m",
+					"expression": "eval:u-(r+s)"
+				},
+				{
+					"name": "n",
+					"expression": "eval:w+r*s"
+				}
+			],
+			"conditions": ["r < s", "r != -s"],
+			"blanks": [
+				{
+					"answerKind": "intervalles",
+					"expectedAnswer": "\\{ {{r}} ; {{s}} \\}",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-r}} ; {{eval:-s}} \\}",
+							"message": "Ces nombres sont les solutions avec le mauvais signe : réduis d'abord l'équation à la forme $a x^2 + b x + c = 0$, en changeant le signe des termes que tu passes de l'autre côté.",
+							"label": "Signes des racines changés"
+						},
+						{
+							"answer": "\\{ {{s}} \\}",
+							"label": "Une solution oubliée",
+							"message": "Le discriminant est strictement positif : il y a deux solutions."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe tout dans le membre de gauche : $({{eval:p*x^2+m*x+n}})-({{eval:q*x^2+u*x+w}})=0$, soit ${{eval:x^2-(r+s)*x+r*s}}=0$.",
+					"$\\Delta={{eval:(r+s)^2-4*r*s}}>0$ : deux solutions, $\\dfrac{ {{eval:r+s}}\\pm{{eval:s-r}} }{2}$, soit ${{r}}$ et ${{s}}$.",
+					"Donc $S=\\textcolor{{{color:primary.0}}}{\\{ {{r}} ; {{s}} \\}}$."
+				]
+			},
+			"hint": "Commence par tout passer dans un même membre pour te ramener à $ax^2+bx+c=0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2x² − 6 = x² + 3x − 2 : {−1 ; 4}",
+			"variationIndex": 0,
+			"variables": {
+				"q": "1",
+				"p": "2",
+				"u": "3",
+				"w": "-2",
+				"r": "-1",
+				"s": "4",
+				"m": "0",
+				"n": "-6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\{-1;4\\}"]
+		},
+		{
+			"description": "Signes changés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "1",
+				"p": "2",
+				"u": "3",
+				"w": "-2",
+				"r": "-1",
+				"s": "4",
+				"m": "0",
+				"n": "-6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces nombres sont les solutions avec le mauvais signe : réduis d'abord l'équation à la forme $a x^2 + b x + c = 0$, en changeant le signe des termes que tu passes de l'autre côté."
+			},
+			"answers": ["\\{1;-4\\}"]
+		},
+		{
+			"description": "une solution oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "1",
+				"p": "2",
+				"u": "3",
+				"w": "-2",
+				"r": "-1",
+				"s": "4",
+				"m": "0",
+				"n": "-6"
+			},
+			"answers": ["\\{4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le discriminant est strictement positif : il y a deux solutions."
+			}
+		}
+	]
+}

@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > signe",
+		"point": "1SPE-432"
+	},
+	"title": "Tableau de signes lu sur une droite",
+	"description": "Une seule valeur annule f.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"hint": "La valeur qui annule $f$ se lit là où la droite coupe l'axe des abscisses. De part et d'autre, regarde de quel côté de cet axe se trouve la droite.",
+			"statement": "La fonction $f$ est définie sur $\\left[{{eval:r-3}}\\,;{{eval:r+3}}\\right]$ ; sa courbe $\\mathcal{C}_f$ est la droite tracée ci-dessous.\n\n```courbe\nx: -6 ; 6\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = ({{a}})*(x-({{r}})) sur [{{eval:r-3}} ; {{eval:r+3}}]   bleu   nom=C_f\ntaille: moyenne\ndescription: Segment de droite qui {{if:a>0|monte|descend}} et coupe l'axe des abscisses en un point.\n```\n\nComplète le tableau de signes de $f(x)$.\n\n```variation\nvariable: x\ndomain: {{eval:r-3}}, ?{{r}}, {{eval:r+3}}\n\nsign: f(x)\n  {{eval:r-3}},{{r}}: ?{{if:a>0|-|+}}\n  {{r}}: ?z\n  {{r}},{{eval:r+3}}: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "r",
+					"expression": "-3..3"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est **positif** là où $\\mathcal{C}_f$ est au-dessus de l'axe des abscisses, **négatif** là où elle est au-dessous, et **nul** là où elle le coupe : en $x=\\textcolor{{{color:primary.1}}}{{{r}}}$.",
+					"La droite {{if:a>0|monte|descend}} : elle est {{if:a>0|au-dessous|au-dessus}} de l'axe avant ${{r}}$ et {{if:a>0|au-dessus|au-dessous}} après.",
+					"```variation\nvariable: x\ndomain: {{eval:r-3}}, {{r}}, {{eval:r+3}}\n\nsign: f(x)\n  {{eval:r-3}},{{r}}: {{if:a>0|-|+}}\n  {{r}}: z\n  {{r}},{{eval:r+3}}: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"blanks": [
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"message": "Attention au signe : lis l'abscisse du point où la courbe coupe l'axe des abscisses.",
+							"label": "Signe de la racine"
+						},
+						{
+							"answer": "{{if:((a)-1)*((a)+1)!=0|{{eval:-a*r}}|{{eval:-r}}}}",
+							"message": "Tu as lu l'ordonnée à l'origine : $f$ s'annule à l'abscisse du point où la droite coupe l'axe des abscisses.",
+							"label": "Ordonnée à l'origine"
+						}
+					]
+				},
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": ""
+				},
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": ""
+				},
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": ""
+				}
+			],
+			"conditions": []
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["1", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"description": "f(x) = 2(x − 1) : zéro en 1, − 0 +",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "-", "0", "+"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"description": "f(x) = 2(x − 1) : zéro écrit « 0 »",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-1",
+				"r": "-2"
+			},
+			"description": "f(x) = −(x + 2) : zéro en −2, + 0 −",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3", "+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-2",
+				"r": "3"
+			},
+			"description": "f(x) = −2(x − 3) : zéro en 3, + 0 −",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-1",
+				"r": "-2"
+			},
+			"description": "Erreur : signes inversés (− 0 + au lieu de + 0 −)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-2", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"description": "Erreur : racine lue sur l'axe des ordonnées (−2 au lieu de 1)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "+", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"description": "Erreur : signe de la pente pris pour celui de f (+ + )",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1", "-", "rien", "+"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"description": "Erreur : pas de zéro sous la valeur",
+			"variationIndex": 0
+		},
+		{
+			"description": "Erreur prévue : opposé de r",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"answers": ["-1", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : lis l'abscisse du point où la courbe coupe l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Erreur prévue : ordonnée à l'origine",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "1"
+			},
+			"answers": ["-2", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu l'ordonnée à l'origine : $f$ s'annule à l'abscisse du point où la droite coupe l'axe des abscisses."
+			}
+		}
+	]
+}

@@ -1,0 +1,131 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Factoriser si possible : cas 3",
+	"description": "Δ = 0, a ≠ 1.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise, si c'est possible, $P(x)={{eval:a*x^2+b*x+c}}$.\n\n$P(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*a*r"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*r^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})^2",
+					"impossibleLabel": "pas factorisable",
+					"requiredForm": {
+						"pattern": "u*($x+v)^2"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:-r;+}})^2",
+							"label": "Coefficient oublié",
+							"message": "Tu as oublié le coefficient de $x^2$ devant les parenthèses."
+						},
+						{
+							"answer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:r;+}})^2",
+							"label": "Signe de la racine",
+							"message": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta={{b;()}}^2-4\\times{{a;()}}\\times{{c;()}}={{eval:b^2-4*a*c}}$ : une racine double, $-\\dfrac{b}{2a}={{r}}$.",
+					"Donc $P(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})^2$."
+				]
+			},
+			"hint": "Combien de racines ? Le signe du discriminant le dit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "−3(x−2)²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"r": "2",
+				"b": "12",
+				"c": "-12"
+			},
+			"answers": ["-3(x-2)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"r": "2",
+				"b": "12",
+				"c": "-12"
+			},
+			"answers": ["(x-2)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient de $x^2$ devant les parenthèses."
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"r": "2",
+				"b": "12",
+				"c": "-12"
+			},
+			"answers": ["-3(x+2)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+			}
+		},
+		{
+			"description": "bouton",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"r": "2",
+				"b": "12",
+				"c": "-12"
+			},
+			"answers": ["\u001fimpossible"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

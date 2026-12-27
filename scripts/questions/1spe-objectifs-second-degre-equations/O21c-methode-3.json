@@ -1,0 +1,120 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Choisir la méthode la plus rapide : cas 3",
+	"description": "Déjà un produit nul.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La méthode la plus rapide pour résoudre $({{a}}x{{eval:-b;+}})(x{{eval:c;+}})=0$ est de :\n\n```choix\n- utiliser directement la règle du produit nul\n- isoler $x^2$\n- mettre $x$ en facteur\n- calculer le discriminant\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Méthode : isoler x^2",
+							"message": "On ne peut isoler $x^2$ que s'il n'y a pas de terme en $x$."
+						},
+						{
+							"answer": "2",
+							"label": "Méthode : mettre x en facteur",
+							"message": "On ne peut mettre $x$ en facteur que s'il n'y a pas de terme constant."
+						},
+						{
+							"answer": "3",
+							"label": "Méthode : calculer le discriminant",
+							"message": "Le discriminant marcherait, mais il y a plus rapide."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le membre de gauche est déjà un produit : ${{a}}x{{eval:-b;+}}=0$ ou $x{{eval:c;+}}=0$."
+				]
+			},
+			"hint": "Sous quelle forme est le membre de gauche ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bonne méthode",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "autre méthode",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut isoler $x^2$ que s'il n'y a pas de terme en $x$."
+			}
+		},
+		{
+			"description": "autre méthode",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne peut mettre $x$ en facteur que s'il n'y a pas de terme constant."
+			}
+		},
+		{
+			"description": "autre méthode",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le discriminant marcherait, mais il y a plus rapide."
+			}
+		}
+	]
+}

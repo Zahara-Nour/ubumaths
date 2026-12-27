@@ -1,0 +1,276 @@
+{
+	"rangement": {
+		"noeud": "Logique > Proposition mathématique > statut des lettres et des égalités",
+		"point": "1SPE-202"
+	},
+	"title": "Cocher les égalités vraies pour tout réel",
+	"description": "Quatre égalités : reconnaître les identités.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les égalités vraies pour tout réel $x$.\n\n```choix\nplusieurs: oui\n- $(x+{{a}})^2=x^2+{{eval:2*a}}x+{{eval:a^2}}$\n- $(x-{{b}})(x+{{b}})=x^2-{{eval:b^2}}$\n- $(x+{{b}})^2=x^2+{{eval:b^2}}$\n- $x^2-{{eval:2*a}}x+{{eval:a^2}}=0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit : essaie avec $x = 1$."
+						},
+						{
+							"answer": "3",
+							"label": "Équation",
+							"message": "Cette égalité n'est vraie que pour une valeur de $x$ : c'est une équation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+{{a}})^2=x^2+{{eval:2*a}}x+{{eval:a^2}}$ et $(x-{{b}})(x+{{b}})=x^2-{{eval:b^2}}$ : identités remarquables, vraies pour tout réel $x$.",
+					"$(x+{{b}})^2=x^2+{{eval:2*b}}x+{{eval:b^2}}$ : sans le double produit, l'égalité n'est vraie que pour $x=0$.",
+					"$x^2-{{eval:2*a}}x+{{eval:a^2}}=(x-{{a}})^2$ est nul seulement pour $x={{a}}$."
+				]
+			},
+			"hint": "Développe chaque membre ; pour écarter une égalité, un seul nombre qui la rend fausse suffit."
+		},
+		{
+			"statement": "Coche toutes les égalités vraies pour tout réel $x$.\n\n```choix\nplusieurs: oui\n- ${{a}}x(x-{{b}})={{a}}x^2-{{eval:a*b}}x$\n- ${{a}}(x+{{b}})={{a}}x+{{b}}$\n- $(x-{{a}})^2=x^2-{{eval:a^2}}$\n- $({{a}}x)^2={{a}}x^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Distributivité",
+							"message": "Il faut multiplier les deux termes de la parenthèse."
+						},
+						{
+							"answer": "2",
+							"label": "Carré d'une différence",
+							"message": "Le carré d'une différence n'est pas une différence de carrés : essaie avec $x = 0$."
+						},
+						{
+							"answer": "3",
+							"label": "Carré du nombre oublié",
+							"message": "Le carré porte aussi sur le nombre devant $x$ : essaie avec $x = 1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x(x-{{b}})={{a}}x^2-{{eval:a*b}}x$ : on a développé, c'est vrai pour tout réel $x$.",
+					"${{a}}(x+{{b}})={{a}}x+{{eval:a*b}}$, pas ${{a}}x+{{b}}$.",
+					"$(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$ : fausse par exemple pour $x=0$.",
+					"$({{a}}x)^2={{eval:a^2}}x^2$ : fausse par exemple pour $x=1$."
+				]
+			},
+			"hint": "Développe chaque membre ; pour écarter une égalité, un seul nombre qui la rend fausse suffit."
+		},
+		{
+			"statement": "Coche toutes les égalités vraies pour tout réel $x$.\n\n```choix\nplusieurs: oui\n- $(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$\n- $x^2+{{b}}x=x(x+{{b}})$\n- $x^2-{{eval:b^2}}=(x-{{b}})(x+{{b}})$\n- $x^2={{b}}x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Équation",
+							"message": "Une des égalités est une équation : essaie avec $x = 1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$ : identité remarquable.",
+					"$x^2+{{b}}x=x(x+{{b}})$ : $x$ mis en facteur.",
+					"$x^2-{{eval:b^2}}=(x-{{b}})(x+{{b}})$ : différence de deux carrés.",
+					"$x^2={{b}}x$ n'est vraie que pour $x=0$ et $x={{b}}$ : c'est une équation."
+				]
+			},
+			"hint": "Développe chaque membre ; pour écarter une égalité, un seul nombre qui la rend fausse suffit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les deux identités",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "double produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit : essaie avec $x = 1$."
+			}
+		},
+		{
+			"description": "équation",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette égalité n'est vraie que pour une valeur de $x$ : c'est une équation."
+			}
+		},
+		{
+			"description": "une seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "unoptimal_form"
+			}
+		},
+		{
+			"description": "la seule identité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "distributivité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut multiplier les deux termes de la parenthèse."
+			}
+		},
+		{
+			"description": "carré d'une différence",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'une différence n'est pas une différence de carrés : essaie avec $x = 0$."
+			}
+		},
+		{
+			"description": "carré du nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porte aussi sur le nombre devant $x$ : essaie avec $x = 1$."
+			}
+		},
+		{
+			"description": "les trois identités",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "une manque",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "unoptimal_form"
+			}
+		},
+		{
+			"description": "équation cochée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des égalités est une équation : essaie avec $x = 1$."
+			}
+		}
+	]
+}

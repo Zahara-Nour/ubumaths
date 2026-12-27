@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Méthode la plus rapide pour factoriser : cas 1",
+	"description": "Quatre méthodes, les mêmes dans les quatre modèles.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La méthode la plus rapide pour factoriser $P(x)=x^2-{{eval:k^2}}$ est de :\n\n```choix\n- reconnaître une identité remarquable\n- mettre $x$ en facteur\n- chercher deux entiers de somme et de produit connus\n- calculer le discriminant\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mettre x en facteur",
+							"message": "Il y a un terme constant : $x$ n'est pas un facteur commun."
+						},
+						{
+							"answer": "2",
+							"label": "Chercher deux entiers de somme et de produit connus",
+							"message": "Une identité remarquable donne le résultat sans rien chercher."
+						},
+						{
+							"answer": "3",
+							"label": "Calculer le discriminant",
+							"message": "Le discriminant marcherait, mais une autre méthode va plus vite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$x^2-{{eval:k^2}}=(x-{{k}})(x+{{k}})$, sans calcul."]
+			},
+			"hint": "Regarde quels termes sont présents, et si ce sont des carrés."
+		},
+		{
+			"statement": "La méthode la plus rapide pour factoriser $P(x)={{eval:p^2}}x^2-{{eval:q^2}}$ est de :\n\n```choix\n- reconnaître une identité remarquable\n- mettre $x$ en facteur\n- chercher deux entiers de somme et de produit connus\n- calculer le discriminant\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mettre x en facteur",
+							"message": "Il y a un terme constant : $x$ n'est pas un facteur commun."
+						},
+						{
+							"answer": "2",
+							"label": "Chercher deux entiers de somme et de produit connus",
+							"message": "Une identité remarquable donne le résultat sans rien chercher."
+						},
+						{
+							"answer": "3",
+							"label": "Calculer le discriminant",
+							"message": "Le discriminant marcherait, mais une autre méthode va plus vite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["${{eval:p^2}}x^2-{{eval:q^2}}=({{p}}x-{{q}})({{p}}x+{{q}})$, sans calcul."]
+			},
+			"hint": "Regarde quels termes sont présents, et si ce sont des carrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bonne méthode",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mettre x en facteur",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un terme constant : $x$ n'est pas un facteur commun."
+			}
+		},
+		{
+			"description": "Chercher deux entiers de somme et de produit connus",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une identité remarquable donne le résultat sans rien chercher."
+			}
+		},
+		{
+			"description": "Calculer le discriminant",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le discriminant marcherait, mais une autre méthode va plus vite."
+			}
+		},
+		{
+			"description": "bonne méthode",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mettre x en facteur",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un terme constant : $x$ n'est pas un facteur commun."
+			}
+		},
+		{
+			"description": "Chercher deux entiers de somme et de produit connus",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une identité remarquable donne le résultat sans rien chercher."
+			}
+		},
+		{
+			"description": "Calculer le discriminant",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le discriminant marcherait, mais une autre méthode va plus vite."
+			}
+		}
+	]
+}

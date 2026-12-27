@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-243"
+	},
+	"title": "Cocher les expressions du second degré",
+	"description": "Quatre expressions, sous des formes variées : cocher celles du second degré.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les expressions du second degré.\n\n```choix\nplusieurs: oui\n- ${{c}}-{{a}}x^2$\n- ${{a}}(x-{{r}})(x+{{b}})$\n- $x^3+{{a}}x^2-{{c}}$\n- $(x+{{b}})^2-x^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Degré 3",
+							"message": "Il y a un terme en $x^3$ : le degré est 3."
+						},
+						{
+							"answer": "3",
+							"label": "x² qui se simplifie",
+							"message": "Développe : les $x^2$ se simplifient, il reste une expression du premier degré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}-{{a}}x^2$ est de la forme $ax^2+bx+c$ avec $b=0$ : second degré.",
+					"${{a}}(x-{{r}})(x+{{b}})$ se développe en ${{a}}x^2+\\cdots$ : second degré.",
+					"$x^3+{{a}}x^2-{{c}}$ est de degré 3.",
+					"$(x+{{b}})^2-x^2=x^2+{{eval:2*b}}x+{{eval:b^2}}-x^2={{eval:2*b}}x+{{eval:b^2}}$ : premier degré."
+				]
+			},
+			"hint": "Imagine chaque expression développée et réduite : quelle est la plus grande puissance de $x$ ?"
+		},
+		{
+			"statement": "Coche toutes les expressions du second degré.\n\n```choix\nplusieurs: oui\n- $(x-{{r}})^2+{{c}}$\n- ${{b}}x-x^2$\n- $\\dfrac{ {{a}} }{x^2}+{{b}}$\n- $x(x^2+{{c}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Inverse de x²",
+							"message": "$x^2$ est au dénominateur : ce n'est pas un polynôme."
+						},
+						{
+							"answer": "3",
+							"label": "Degré 3 caché",
+							"message": "Développe : $x\\times x^2=x^3$, le degré est 3."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x-{{r}})^2+{{c}}$ est une forme canonique : second degré.",
+					"${{b}}x-x^2$ est de la forme $ax^2+bx+c$ avec $a=-1$ et $c=0$ : second degré.",
+					"$\\dfrac{ {{a}} }{x^2}+{{b}}$ a $x^2$ au dénominateur : ce n'est pas un polynôme.",
+					"$x(x^2+{{c}})=x^3+{{c}}x$ est de degré 3."
+				]
+			},
+			"hint": "Imagine chaque expression développée et réduite : quelle est la plus grande puissance de $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les deux bonnes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"r": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "degré 3 coché",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"r": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "x² qui se simplifie coché",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"r": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "les deux bonnes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"r": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "inverse de x² coché",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"r": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "degré 3 caché coché",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5",
+				"r": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

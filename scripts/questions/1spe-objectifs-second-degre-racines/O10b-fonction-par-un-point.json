@@ -1,0 +1,140 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > racines",
+		"point": "1SPE-252"
+	},
+	"title": "Trouver la fonction qui s'annule en deux nombres et passe par un point",
+	"description": "Racines et un point donnés → a(x − r)(x − s).",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ du second degré s'annule en ${{r}}$ et en ${{s}}$, et sa courbe passe par $A({{t}}\\,;{{y}})$.\n\nSa forme factorisée est $f(x)=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "r",
+					"expression": "-4..3"
+				},
+				{
+					"name": "s",
+					"expression": "-3..4"
+				},
+				{
+					"name": "t",
+					"expression": "-5..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*(t-r)*(t-s)"
+				}
+			],
+			"conditions": ["r < s", "r != 0", "s != 0", "r != -s", "t != r", "t != s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})",
+					"requiredForm": {
+						"pattern": "u*($x+v)*($x+w)"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:-r;+}})(x{{eval:-s;+}})",
+							"label": "Coefficient non cherché",
+							"message": "Il manque le coefficient de $x^2$ : utilise le point donné pour le trouver."
+						},
+						{
+							"answer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:r;+}})(x{{eval:s;+}})",
+							"label": "Signes des racines",
+							"message": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=a(x{{eval:-r;+}})(x{{eval:-s;+}})$, avec $a$ à trouver.",
+					"$f({{t}})={{y}}$ : $a\\times{{eval:t-r;()}}\\times{{eval:t-s;()}}={{y}}$, donc $a={{a}}$.",
+					"Donc $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})$."
+				]
+			},
+			"hint": "Écris $f(x)=a(x-x_1)(x-x_2)$, puis remplace $x$ par l'abscisse du point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2(x+1)(x−3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3",
+				"t": "1",
+				"y": "-8"
+			},
+			"answers": ["2(x+1)(x-3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "coefficient non cherché",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3",
+				"t": "1",
+				"y": "-8"
+			},
+			"answers": ["(x+1)(x-3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le coefficient de $x^2$ : utilise le point donné pour le trouver."
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3",
+				"t": "1",
+				"y": "-8"
+			},
+			"answers": ["2(x-1)(x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+			}
+		},
+		{
+			"description": "développée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3",
+				"t": "1",
+				"y": "-8"
+			},
+			"answers": ["2x^2-4x-6"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	]
+}

@@ -1,0 +1,129 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1SPE-403"
+	},
+	"title": "Choisir l'expression d'une parabole",
+	"description": "Courbe → forme factorisée.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{a}}*(x-({{r}}))*(x-({{s}}))   bleu\ntaille: moyenne\ndescription: Parabole tournée vers {{if:a>0|le haut|le bas}}, qui coupe l'axe des abscisses en {{r}} et {{s}}.\n```\n\nCette parabole représente la fonction :\n\n```choix\n- $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})$\n- $f(x)={{if:a==1|-|}}(x{{eval:-r;+}})(x{{eval:-s;+}})$\n- $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:r;+}})(x{{eval:s;+}})$\n- $f(x)={{if:a==1|-|}}(x{{eval:r;+}})(x{{eval:s;+}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-4..2"
+				},
+				{
+					"name": "d",
+					"expression": "2|4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:r+d"
+				}
+			],
+			"conditions": ["s <= 4", "r + s != 0", "r != 0", "s != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de la parabole",
+							"message": "Regarde le signe du coefficient de $x^2$ : il donne le sens de la parabole."
+						},
+						{
+							"answer": "2",
+							"label": "Signe dans la parenthèse",
+							"message": "Attention au signe dans les parenthèses."
+						},
+						{
+							"answer": "3",
+							"label": "Sens et signe",
+							"message": "Vérifie le sens de la parabole et les signes dans les parenthèses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe coupe l'axe des abscisses en ${{r}}$ et ${{s}}$ : $f(x)=a(x{{eval:-r;+}})(x{{eval:-s;+}})$.",
+					"La parabole est tournée {{if:a>0|vers le haut|vers le bas}} : $a={{a}}$."
+				]
+			},
+			"hint": "Lis d'abord les racines sur l'axe des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-1",
+				"d": "4",
+				"s": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de la parabole",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-1",
+				"d": "4",
+				"s": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du coefficient de $x^2$ : il donne le sens de la parabole."
+			}
+		},
+		{
+			"description": "Signe dans la parenthèse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-1",
+				"d": "4",
+				"s": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe dans les parenthèses."
+			}
+		},
+		{
+			"description": "Sens et signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "-1",
+				"d": "4",
+				"s": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de la parabole et les signes dans les parenthèses."
+			}
+		}
+	]
+}

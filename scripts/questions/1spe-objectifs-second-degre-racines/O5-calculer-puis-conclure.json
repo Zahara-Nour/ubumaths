@@ -1,0 +1,275 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Vérifier qu'un nombre est une racine, par le calcul",
+	"description": "Calculer P(t), puis dire si t est une racine.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $P(x)={{eval:a*x^2+b*x+c}}$.\n\n$P({{t}})=?$\n\nDonc ${{t}}$ :\n\n```choix\n- est une racine de $P$\n- n'est pas une racine de $P$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "0"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*(t+s)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*t*s+k"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*t^2+b*t+c"
+				}
+			],
+			"conditions": ["t + s != 0", "c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*t^2-b*t+c}}",
+							"label": "Signe du terme en x",
+							"message": "Attention au signe du terme en $x$."
+						},
+						{
+							"answer": "{{eval:-a*t^2+b*t+c}}",
+							"label": "Signe du terme en x²",
+							"message": "Vérifie le terme en $x^2$ : le carré de ${{t;()}}$ est ${{eval:t^2}}$."
+						},
+						{
+							"answer": "{{eval:2*a*t+b*t+c}}",
+							"label": "Double au lieu du carré",
+							"message": "Vérifie le terme en $x^2$ : le carré de ${{t;()}}$ est ${{eval:t^2}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion inversée",
+							"message": "Un nombre est une racine quand son image est nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P({{t}})={{if:a==1||{{if:a==-1|-|{{a}}\\times}}}}{{t;()}}^2{{eval:b;+}}\\times{{t;()}}{{eval:c;+}}={{eval:a*t^2}}{{eval:b*t;+}}{{eval:c;+}}={{y}}$.",
+					"L'image est nulle : ${{t}}$ est une racine de $P$."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$, avec des parenthèses si le nombre est négatif."
+		},
+		{
+			"statement": "Soit $P(x)={{eval:a*x^2+b*x+c}}$.\n\n$P({{t}})=?$\n\nDonc ${{t}}$ :\n\n```choix\n- est une racine de $P$\n- n'est pas une racine de $P$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "t",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*(t+s)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*t*s+k"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a*t^2+b*t+c"
+				}
+			],
+			"conditions": ["t + s != 0", "c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*t^2-b*t+c}}",
+							"label": "Signe du terme en x",
+							"message": "Attention au signe du terme en $x$."
+						},
+						{
+							"answer": "{{eval:-a*t^2+b*t+c}}",
+							"label": "Signe du terme en x²",
+							"message": "Vérifie le terme en $x^2$ : le carré de ${{t;()}}$ est ${{eval:t^2}}$."
+						},
+						{
+							"answer": "{{eval:2*a*t+b*t+c}}",
+							"label": "Double au lieu du carré",
+							"message": "Vérifie le terme en $x^2$ : le carré de ${{t;()}}$ est ${{eval:t^2}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion inversée",
+							"message": "Un nombre est une racine seulement quand son image est nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P({{t}})={{if:a==1||{{if:a==-1|-|{{a}}\\times}}}}{{t;()}}^2{{eval:b;+}}\\times{{t;()}}{{eval:c;+}}={{eval:a*t^2}}{{eval:b*t;+}}{{eval:c;+}}={{y}}$.",
+					"L'image n'est pas nulle : ${{t}}$ n'est pas une racine de $P$."
+				]
+			},
+			"hint": "Remplace $x$ par ${{t}}$, avec des parenthèses si le nombre est négatif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "racine",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"t": "3",
+				"s": "-1",
+				"k": "0",
+				"b": "-4",
+				"c": "-6",
+				"y": "0"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "conclusion inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"t": "3",
+				"s": "-1",
+				"k": "0",
+				"b": "-4",
+				"c": "-6",
+				"y": "0"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe du terme en x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"t": "3",
+				"s": "-1",
+				"k": "0",
+				"b": "-4",
+				"c": "-6",
+				"y": "0"
+			},
+			"answers": ["24", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pas racine",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"t": "3",
+				"s": "-1",
+				"k": "2",
+				"b": "-4",
+				"c": "-4",
+				"y": "2"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "conclusion inversée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"t": "3",
+				"s": "-1",
+				"k": "2",
+				"b": "-4",
+				"c": "-4",
+				"y": "2"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe du terme en x²",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"t": "3",
+				"s": "-1",
+				"k": "2",
+				"b": "-4",
+				"c": "-4",
+				"y": "2"
+			},
+			"answers": ["-34", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

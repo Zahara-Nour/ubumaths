@@ -1,0 +1,134 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-243"
+	},
+	"title": "Développer une forme canonique simple",
+	"description": "(x − h)² + k → forme développée réduite.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Développe et réduis.",
+	"variations": [
+		{
+			"statement": "$$(x{{eval:-h;+}})^2{{eval:k;+}}=?$$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "h",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*h"
+				},
+				{
+					"name": "c",
+					"expression": "eval:h^2+k"
+				}
+			],
+			"conditions": ["c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x^2+b*x+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x^2+c}}",
+							"label": "Double produit oublié",
+							"message": "Tu as oublié le double produit en développant le carré."
+						},
+						{
+							"answer": "{{eval:x^2-b*x+c}}",
+							"label": "Signe du double produit",
+							"message": "Attention au signe du double produit."
+						},
+						{
+							"answer": "{{eval:x^2+b*x-h^2+k}}",
+							"label": "Carré compté négatif",
+							"message": "Le carré d'un nombre est positif, même après un signe moins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré, puis on réduit.",
+					"$$\\begin{align}(x{{eval:-h;+}})^2{{eval:k;+}} &= {{eval:x^2-2*h*x+h^2}}{{eval:k;+}} \\\\ &= {{eval:x^2+b*x+c}}\\end{align}$$"
+				]
+			},
+			"hint": "$(a+b)^2=a^2+2ab+b^2$ et $(a-b)^2=a^2-2ab+b^2$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "(x−4)²−5",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4",
+				"k": "-5",
+				"b": "-8",
+				"c": "11"
+			},
+			"answers": ["x^2-8x+11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4",
+				"k": "-5",
+				"b": "-8",
+				"c": "11"
+			},
+			"answers": ["x^2+11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le double produit en développant le carré."
+			}
+		},
+		{
+			"description": "signe du double produit",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4",
+				"k": "-5",
+				"b": "-8",
+				"c": "11"
+			},
+			"answers": ["x^2+8x+11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe du double produit."
+			}
+		},
+		{
+			"description": "carré compté négatif",
+			"variationIndex": 0,
+			"variables": {
+				"h": "4",
+				"k": "-5",
+				"b": "-8",
+				"c": "11"
+			},
+			"answers": ["x^2-8x-21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre est positif, même après un signe moins."
+			}
+		}
+	]
+}

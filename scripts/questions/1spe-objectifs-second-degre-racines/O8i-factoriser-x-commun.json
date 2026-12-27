@@ -1,0 +1,96 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Factoriser avec x en facteur commun",
+	"description": "kx² + kmx = kx(x + m).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Factorise.",
+	"variations": [
+		{
+			"statement": "$${{k}}x^2{{eval:k*m;+}}x=?$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}x(x{{eval:m;+}})",
+					"expectedErrors": [
+						{
+							"answer": "x(x{{eval:m;+}})",
+							"label": "Coefficient oublié",
+							"message": "Tu as oublié une partie du facteur commun."
+						},
+						{
+							"answer": "{{k}}x(x{{eval:-m;+}})",
+							"label": "Signe",
+							"message": "Attention au signe dans la parenthèse : développe pour vérifier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}x$ est un facteur commun aux deux termes.",
+					"${{k}}x^2{{eval:k*m;+}}x={{k}}x(x{{eval:m;+}})$."
+				]
+			},
+			"hint": "Quel facteur les deux termes ont-ils en commun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2x(x−3)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "-3"
+			},
+			"answers": ["2x(x-3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "-3"
+			},
+			"answers": ["x(x-3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié une partie du facteur commun."
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"m": "-3"
+			},
+			"answers": ["2x(x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe dans la parenthèse : développe pour vérifier."
+			}
+		}
+	]
+}

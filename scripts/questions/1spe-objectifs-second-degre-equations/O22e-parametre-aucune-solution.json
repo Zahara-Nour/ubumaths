@@ -1,0 +1,107 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-248"
+	},
+	"title": "Paramètre : aucune solution",
+	"description": "x² + 2px + m = 0, Δ < 0.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'ensemble des réels $m$ pour lesquels l'équation $x^2{{eval:2*p;+}}x+m=0$ n'a aucune solution réelle est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:p^2}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:p^2}}[",
+							"label": "Sens de l'inégalité",
+							"message": "Pour ces valeurs, le discriminant est strictement positif : il y a deux solutions."
+						},
+						{
+							"answer": "[{{eval:p^2}};+\\infty[",
+							"label": "Borne incluse",
+							"message": "Pour la borne, le discriminant est nul : il y a une solution, la borne est exclue."
+						},
+						{
+							"answer": "]{{eval:4*p^2}};+\\infty[",
+							"label": "Division par 4 oubliée",
+							"message": "Pense à diviser aussi par $4$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a=1$, $b={{eval:2*p}}$, $c=m$ : $\\Delta={{eval:2*p;()}}^2-4\\times1\\times m={{eval:4*p^2}}-4m$.",
+					"Aucune solution $\\iff\\Delta<0\\iff{{eval:4*p^2}}-4m<0\\iff m>{{eval:p^2}}$.",
+					"L'ensemble cherché est $\\textcolor{{{color:primary.0}}}{\\left]{{eval:p^2}}\\,;+\\infty\\right[}$."
+				]
+			},
+			"hint": "Exprime le discriminant en fonction de $m$, puis étudie son signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "p = 3",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["]9;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "sens",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["]-\\infty;9["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ces valeurs, le discriminant est strictement positif : il y a deux solutions."
+			}
+		},
+		{
+			"description": "borne incluse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["[9;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la borne, le discriminant est nul : il y a une solution, la borne est exclue."
+			}
+		},
+		{
+			"description": "division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["]36;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense à diviser aussi par $4$."
+			}
+		}
+	]
+}

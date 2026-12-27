@@ -1,0 +1,202 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > formes",
+		"point": "1SPE-246"
+	},
+	"title": "Compléter le début d'un carré",
+	"description": "x² ± 2hx = (x ± h)² − h² : deux cases.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Complète.",
+	"variations": [
+		{
+			"statement": "$$x^2-{{eval:2*h}}x=(x-?)^2-?$$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*h}}",
+							"label": "Coefficient non divisé par 2",
+							"message": "C'est le double produit : prends la moitié du coefficient de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*h}}",
+							"label": "Double au lieu du carré",
+							"message": "Le nombre à retirer est le carré de celui de la parenthèse."
+						},
+						{
+							"answer": "{{h}}",
+							"label": "Carré oublié",
+							"message": "Le nombre à retirer est le carré de celui de la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x-{{h}})^2=x^2-{{eval:2*h}}x+{{eval:h^2}}$.",
+					"Donc $x^2-{{eval:2*h}}x=(x-{{h}})^2-{{eval:h^2}}$."
+				]
+			},
+			"hint": "Développe le carré de droite : son double produit doit donner le terme en $x$."
+		},
+		{
+			"statement": "$$x^2+{{eval:2*h}}x=(x+?)^2-?$$",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*h}}",
+							"label": "Coefficient non divisé par 2",
+							"message": "C'est le double produit : prends la moitié du coefficient de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*h}}",
+							"label": "Double au lieu du carré",
+							"message": "Le nombre à retirer est le carré de celui de la parenthèse."
+						},
+						{
+							"answer": "{{h}}",
+							"label": "Carré oublié",
+							"message": "Le nombre à retirer est le carré de celui de la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(x+{{h}})^2=x^2+{{eval:2*h}}x+{{eval:h^2}}$.",
+					"Donc $x^2+{{eval:2*h}}x=(x+{{h}})^2-{{eval:h^2}}$."
+				]
+			},
+			"hint": "Développe le carré de droite : son double produit doit donner le terme en $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "h = 3",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3"
+			},
+			"answers": ["3", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "non divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3"
+			},
+			"answers": ["6", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le double produit : prends la moitié du coefficient de $x$."
+			}
+		},
+		{
+			"description": "double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3"
+			},
+			"answers": ["3", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre à retirer est le carré de celui de la parenthèse."
+			}
+		},
+		{
+			"description": "carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre à retirer est le carré de celui de la parenthèse."
+			}
+		},
+		{
+			"description": "h = 3",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3"
+			},
+			"answers": ["3", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "non divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3"
+			},
+			"answers": ["6", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le double produit : prends la moitié du coefficient de $x$."
+			}
+		},
+		{
+			"description": "double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3"
+			},
+			"answers": ["3", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre à retirer est le carré de celui de la parenthèse."
+			}
+		},
+		{
+			"description": "carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre à retirer est le carré de celui de la parenthèse."
+			}
+		}
+	]
+}

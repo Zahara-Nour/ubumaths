@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Nombre de solutions, discriminant donné",
+	"description": "Δ positif, négatif ou nul est donné.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 20,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le discriminant d'une équation du second degré vaut $\\Delta={{d}}$. Cette équation :\n\n```choix\nmelanger: non\n- n'a aucune solution réelle\n- a une seule solution réelle\n- a deux solutions réelles\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "1..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe du discriminant",
+							"message": "Il n'y a aucune solution seulement quand le discriminant est strictement négatif."
+						},
+						{
+							"answer": "1",
+							"label": "Signe du discriminant",
+							"message": "Il y a une seule solution seulement quand le discriminant est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Comme $\\Delta>0$, l'équation a **deux solutions**."]
+			},
+			"hint": "Le nombre de solutions dépend du signe du discriminant."
+		},
+		{
+			"statement": "Le discriminant d'une équation du second degré vaut $\\Delta={{d}}$. Cette équation :\n\n```choix\nmelanger: non\n- n'a aucune solution réelle\n- a une seule solution réelle\n- a deux solutions réelles\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "-60..-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe du discriminant",
+							"message": "Il y a une seule solution seulement quand le discriminant est nul."
+						},
+						{
+							"answer": "2",
+							"label": "Signe du discriminant",
+							"message": "Il y a deux solutions seulement quand le discriminant est strictement positif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Comme $\\Delta<0$, l'équation n'a **aucune solution** réelle."]
+			},
+			"hint": "Le nombre de solutions dépend du signe du discriminant."
+		},
+		{
+			"statement": "Le discriminant d'une équation du second degré vaut $\\Delta=0$. Cette équation :\n\n```choix\nmelanger: non\n- n'a aucune solution réelle\n- a une seule solution réelle\n- a deux solutions réelles\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe du discriminant",
+							"message": "Il n'y a aucune solution seulement quand le discriminant est strictement négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Signe du discriminant",
+							"message": "Il y a deux solutions seulement quand le discriminant est strictement positif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Comme $\\Delta=0$, l'équation a **une seule solution**."]
+			},
+			"hint": "Le nombre de solutions dépend du signe du discriminant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Δ = 12",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "une seule",
+			"variationIndex": 0,
+			"variables": {
+				"d": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une seule solution seulement quand le discriminant est nul."
+			}
+		},
+		{
+			"description": "Δ = −7",
+			"variationIndex": 1,
+			"variables": {
+				"d": "-7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux",
+			"variationIndex": 1,
+			"variables": {
+				"d": "-7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux solutions seulement quand le discriminant est strictement positif."
+			}
+		},
+		{
+			"description": "Δ = 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "aucune",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a aucune solution seulement quand le discriminant est strictement négatif."
+			}
+		}
+	]
+}

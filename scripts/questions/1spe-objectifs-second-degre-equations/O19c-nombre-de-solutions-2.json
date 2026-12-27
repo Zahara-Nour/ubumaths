@@ -1,0 +1,114 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Nombre de solutions : cas 2",
+	"description": "Δ = 0 : une seule solution.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'équation ${{eval:a*x^2+b*x+c}}=0$ :\n\n```choix\nmelanger: non\n- n'a aucune solution réelle\n- a une seule solution réelle\n- a deux solutions réelles\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*a*r"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*r^2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule le discriminant, avec $a={{a}}$, $b={{b}}$ et $c={{c}}$.",
+					"$$\\begin{align}\\Delta &= b^2-4ac \\\\ &= {{eval:b;()}}^2-4\\times{{eval:a;()}}\\times{{eval:c;()}} \\\\ &= {{eval:b^2-4*a*c}}\\end{align}$$",
+					"Comme $\\Delta=0$, l'équation a **une seule solution**."
+				]
+			},
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe du discriminant",
+							"message": "Il n'y a aucune solution seulement quand le discriminant est strictement négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Signe du discriminant",
+							"message": "Il y a deux solutions seulement quand le discriminant est strictement positif."
+						}
+					]
+				}
+			],
+			"hint": "Le nombre de solutions dépend du signe du discriminant.",
+			"conditions": []
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "-12",
+				"c": "18"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe du discriminant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "-12",
+				"c": "18"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a aucune solution seulement quand le discriminant est strictement négatif."
+			}
+		},
+		{
+			"description": "signe du discriminant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "-12",
+				"c": "18"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux solutions seulement quand le discriminant est strictement positif."
+			}
+		}
+	]
+}

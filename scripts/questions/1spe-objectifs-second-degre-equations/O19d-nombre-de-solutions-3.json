@@ -1,0 +1,107 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Équations : second degré > discriminant",
+		"point": "1SPE-386"
+	},
+	"title": "Nombre de solutions : cas 3",
+	"description": "Δ < 0 : aucune solution.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'équation ${{eval:a*x^2+b*x+c}}=0$ :\n\n```choix\nmelanger: non\n- n'a aucune solution réelle\n- a une seule solution réelle\n- a deux solutions réelles\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["b^2-4*a*c < 0"],
+			"correction": {
+				"steps": [
+					"On calcule le discriminant, avec $a={{a}}$, $b={{b}}$ et $c={{c}}$.",
+					"$$\\begin{align}\\Delta &= b^2-4ac \\\\ &= {{eval:b;()}}^2-4\\times{{eval:a;()}}\\times{{eval:c;()}} \\\\ &= {{eval:b^2-4*a*c}}\\end{align}$$",
+					"Comme $\\Delta<0$, l'équation n'a **aucune solution** réelle."
+				]
+			},
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe du discriminant",
+							"message": "Il y a une seule solution seulement quand le discriminant est nul."
+						},
+						{
+							"answer": "2",
+							"label": "Signe du discriminant",
+							"message": "Il y a deux solutions seulement quand le discriminant est strictement positif."
+						}
+					]
+				}
+			],
+			"hint": "Le nombre de solutions dépend du signe du discriminant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe du discriminant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une seule solution seulement quand le discriminant est nul."
+			}
+		},
+		{
+			"description": "signe du discriminant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux solutions seulement quand le discriminant est strictement positif."
+			}
+		}
+	]
+}

@@ -1,0 +1,155 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré",
+		"point": "1SPE-253"
+	},
+	"title": "Factoriser si possible : cas 2",
+	"description": "a ≠ 1, racines entières.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise, si c'est possible, $P(x)={{eval:a*x^2+b*x+c}}$.\n\n$P(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				},
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "r",
+					"expression": "-6..6"
+				},
+				{
+					"name": "s",
+					"expression": "-6..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-a*(r+s)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*r*s"
+				}
+			],
+			"conditions": ["r < s", "r != 0", "s != 0", "r != -s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})",
+					"impossibleLabel": "pas factorisable",
+					"requiredForm": {
+						"pattern": "u*($x+v)*($x+w)"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(x{{eval:-r;+}})(x{{eval:-s;+}})",
+							"label": "Coefficient oublié",
+							"message": "Tu as oublié le coefficient de $x^2$ devant les parenthèses."
+						},
+						{
+							"answer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:r;+}})(x{{eval:s;+}})",
+							"label": "Signes des racines",
+							"message": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta={{b;()}}^2-4\\times{{a;()}}\\times{{c;()}}={{eval:b^2-4*a*c}}$ : deux racines, ${{r}}$ et ${{s}}$.",
+					"Donc $P(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})$."
+				]
+			},
+			"hint": "Combien de racines ? Le signe du discriminant le dit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2(x+1)(x−3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["2(x+1)(x-3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["(x+1)(x-3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coefficient de $x^2$ devant les parenthèses."
+			}
+		},
+		{
+			"description": "signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["2(x-1)(x+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention aux signes : le facteur qui s'annule en un nombre est $x$ moins ce nombre."
+			}
+		},
+		{
+			"description": "bouton",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["\u001fimpossible"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "factorisation partielle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3",
+				"b": "-4",
+				"c": "-6"
+			},
+			"answers": ["2(x^2-2x-3)"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	]
+}

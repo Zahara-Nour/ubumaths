@@ -1,0 +1,221 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1SPE-403"
+	},
+	"title": "Choisir la parabole : ax² et ax² + c",
+	"description": "Sens, ouverture, terme constant.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe qui représente la fonction $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}x^2$ est :\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{a}}*x^2   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a>0|le haut|le bas}}, passant par le point (1 ; {{a}}).\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -({{a}})*x^2   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a<0|le haut|le bas}}, passant par le point (1 ; {{eval:-a}}).\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{m}}*x^2   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a>0|le haut|le bas}}, passant par le point (1 ; {{m}}).\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -({{m}})*x^2   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a<0|le haut|le bas}}, passant par le point (1 ; {{eval:-m}}).\n  ```\n````",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "1|2"
+				},
+				{
+					"name": "a",
+					"expression": "eval:g*t"
+				},
+				{
+					"name": "m",
+					"expression": "eval:g*(3-t)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Regarde le sens de la parabole : le signe du coefficient de $x^2$ le donne."
+						},
+						{
+							"answer": "2",
+							"label": "Ouverture",
+							"message": "Calcule l'image de $1$ pour départager les courbes de même sens."
+						},
+						{
+							"answer": "3",
+							"label": "Sens et ouverture",
+							"message": "Le sens et l'ouverture de la parabole sont à revoir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La parabole est tournée {{if:a>0|vers le haut|vers le bas}} et passe par le point $(1\\,;{{a}})$."
+				]
+			},
+			"hint": "Regarde le sens, puis l'image de $1$."
+		},
+		{
+			"statement": "La courbe qui représente la fonction $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}x^2{{eval:c;+}}$ est :\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{a}}*x^2+({{c}})   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a>0|le haut|le bas}}, de sommet (0 ; {{c}}).\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -({{a}})*x^2+({{c}})   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a<0|le haut|le bas}}, de sommet (0 ; {{c}}).\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{a}}*x^2-({{c}})   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a>0|le haut|le bas}}, de sommet (0 ; {{eval:-c}}).\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -({{a}})*x^2-({{c}})   bleu\n  taille: petite\n  description: Parabole tournée vers {{if:a<0|le haut|le bas}}, de sommet (0 ; {{eval:-c}}).\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Regarde le sens de la parabole : le signe du coefficient de $x^2$ le donne."
+						},
+						{
+							"answer": "2",
+							"label": "Terme constant",
+							"message": "Le terme constant est l'image de $0$ : lis-le sur l'axe des ordonnées."
+						},
+						{
+							"answer": "3",
+							"label": "Sens et terme constant",
+							"message": "Le sens de la parabole et l'image de $0$ sont à revoir."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La parabole est tournée {{if:a>0|vers le haut|vers le bas}} et coupe l'axe des ordonnées en ${{c}}$, l'image de $0$."
+				]
+			},
+			"hint": "Regarde le sens, puis l'image de $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"t": "1",
+				"a": "1",
+				"m": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"t": "1",
+				"a": "1",
+				"m": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la parabole : le signe du coefficient de $x^2$ le donne."
+			}
+		},
+		{
+			"description": "Ouverture",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"t": "1",
+				"a": "1",
+				"m": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image de $1$ pour départager les courbes de même sens."
+			}
+		},
+		{
+			"description": "Sens et ouverture",
+			"variationIndex": 0,
+			"variables": {
+				"g": "1",
+				"t": "1",
+				"a": "1",
+				"m": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sens et l'ouverture de la parabole sont à revoir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de la parabole : le signe du coefficient de $x^2$ le donne."
+			}
+		},
+		{
+			"description": "Terme constant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est l'image de $0$ : lis-le sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Sens et terme constant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sens de la parabole et l'image de $0$ sont à revoir."
+			}
+		}
+	]
+}
