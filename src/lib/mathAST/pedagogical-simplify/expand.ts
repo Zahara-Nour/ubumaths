@@ -39,6 +39,7 @@ import { findNodes, mapNode } from '../transforms';
 import { tidy } from '../tidy';
 import { nodesEqual } from '../pattern/match';
 import { orderExpanded, sumOf } from './expand-order';
+import { isImaginaryPower, withImaginaryPowersReduced } from './imaginary-powers';
 
 // =============================================================================
 // Constantes
@@ -164,16 +165,34 @@ function withRootPowersResolved(node: MathNode): MathNode {
 }
 
 /**
+ * Les puissances de `i` en facteur calculées (`3i²x → 3 × (−1) × x`), les autres
+ * facteurs tels quels : un `√2√6` ou un `√(1+√5)²` calculé ici, dans un seul terme,
+ * ne se réduirait plus avec les autres termes (revue de V411).
+ */
+function withImaginaryFactorsReduced(product: MathNode): MathNode {
+	const factors = flattenProductShallow(product).map(({ factor }) => factor);
+	if (!factors.some(isImaginaryPower)) return product;
+	return factors
+		.map((f) => (isImaginaryPower(f) ? withImaginaryPowersReduced(f) : f))
+		.reduce((left, right) => multiply(left, right, 'cross'));
+}
+
+/**
  * Les valeurs d'un terme calculées : `√2·√3 → √6`, `i² → −1`, `π·π → π²`.
  * Sans lettre, `normalize` calcule (décision § 23 de simplify-carte), écrit
- * par `exactValueToShow` ; les nombres seuls restent à `tidy`.
+ * par `exactValueToShow` ; les nombres seuls restent à `tidy`. `tidy` écrit
+ * `¼i²` en `i²/4` : une puissance de `i` se calcule aussi au numérateur (V411).
  */
 function withValuesComputed(term: MathNode): MathNode {
-	const factors = flattenProductShallow(term).map(({ factor }) => factor);
+	if (term.type === 'division') {
+		return { ...term, numerator: withImaginaryFactorsReduced(term.numerator) };
+	}
+	const reduced = withImaginaryFactorsReduced(term);
+	const factors = flattenProductShallow(reduced).map(({ factor }) => factor);
 	const isValue = (f: MathNode) => isConstant(f) && f.type !== 'number';
 	const values = factors.filter(isValue);
 	const others = factors.filter((f) => !isValue(f));
-	if (values.length < 2 && !values.some((f) => f.type === 'superscript')) return term;
+	if (values.length < 2 && !values.some((f) => f.type === 'superscript')) return reduced;
 	const product = values.reduce((left, right) => multiply(left, right, 'cross'));
 	const value = exactValueToShow(product, { source: product });
 	return [value, ...others].reduce((left, right) => multiply(left, right, 'cross'));

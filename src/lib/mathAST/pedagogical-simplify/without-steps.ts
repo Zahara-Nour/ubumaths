@@ -24,13 +24,13 @@
 
 import type { MathNode } from '../types';
 import { getVariables } from '../eval/substitute';
-import { findNodes, mapNode } from '../transforms';
-import { isImaginaryUnit, isNumber, isOpposite } from '../guards';
-import { imaginaryUnit, number, opposite } from '../factory';
+import { findNodes } from '../transforms';
+import { isNumber, isOpposite } from '../guards';
 import { isTooLongToCompute } from '../cli/exact-size';
 import { evaluate } from '../eval/evaluate';
 import { exactValueToShow } from '../eval/exact-value';
 import { computeCost } from '../common/cost';
+import { isImaginaryPower, withImaginaryPowersReduced } from './imaginary-powers';
 import { MAX_COMPUTED_FACTORIAL } from './number-calculation';
 
 /** Les nœuds d'un nombre exact écrit, hors constantes et fonctions. */
@@ -65,45 +65,6 @@ function isComputable(input: MathNode): boolean {
 	if (findNodes(input, (node) => node.type === 'percentage').length > 0) return false;
 	if (findNodes(input, isLargeFactorial).length > 0) return false;
 	return !isTooLongToCompute(input);
-}
-
-/** Un exposant entier écrit, parenthèses comprises (`3`, `(3)`) ; `null` sinon. */
-function writtenExponent(node: MathNode): bigint | null {
-	let bare = node;
-	while (bare.type === 'delimiter') bare = bare.content;
-	return isNumber(bare) && /^\d+$/.test(bare.value) ? BigInt(bare.value) : null;
-}
-
-/** `iⁿ`, n entier écrit, n ≥ 2. */
-function isImaginaryPower(node: MathNode): boolean {
-	return (
-		node.type === 'superscript' &&
-		isImaginaryUnit(node.base) &&
-		(writtenExponent(node.superscript) ?? 0n) >= 2n
-	);
-}
-
-/**
- * `iⁿ`, n entier écrit : i^(n mod 4), soit 1, i, −1 ou −i. Le calcul exact
- * garde `i³` écrit, que le moteur de calcul d'avant rendait `−i` (revue du
- * retrait, chantier fusion-moteurs, § 3.15).
- */
-function withImaginaryPowersReduced(node: MathNode): MathNode {
-	return mapNode(node, (part) => {
-		if (part.type !== 'superscript' || !isImaginaryUnit(part.base)) return part;
-		const exponent = writtenExponent(part.superscript);
-		if (exponent === null) return part;
-		switch (exponent % 4n) {
-			case 0n:
-				return number('1');
-			case 1n:
-				return imaginaryUnit();
-			case 2n:
-				return opposite(number('1'));
-			default:
-				return opposite(imaginaryUnit());
-		}
-	});
 }
 
 /** La valeur exacte à afficher, `null` si le calcul exact échoue. */
