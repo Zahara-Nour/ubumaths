@@ -76,6 +76,37 @@ describe('redactSecretUrl', () => {
 		);
 	});
 
+	it('masque le code de classe du lien d’inscription, élève et parent (L280)', () => {
+		expect(redactSecretUrl('https://chiph.re/auth/register?code=8B237F')).toBe(
+			'https://chiph.re/auth/register?code=[code]'
+		);
+		expect(redactSecretUrl('/auth/register/parent?code=8B237F#haut')).toBe(
+			'/auth/register/parent?code=[code]#haut'
+		);
+		// L'adresse du formulaire après l'envoi, et un code encodé
+		expect(redactSecretUrl('/auth/register?code=1SPE%26A%20B&/register')).toBe(
+			'/auth/register?code=[code]&/register'
+		);
+		expect(redactSecretUrl('/auth/register?source=qr&code=8B237F')).toBe(
+			'/auth/register?source=qr&code=[code]'
+		);
+		// Un texte qui cite deux adresses
+		expect(
+			redactSecretUrl('de /auth/register?code=8B237F vers /auth/register/parent?code=8B237F')
+		).toBe('de /auth/register?code=[code] vers /auth/register/parent?code=[code]');
+	});
+
+	it('laisse lisibles les autres paramètres et les autres pages à `?code=`', () => {
+		for (const url of [
+			'https://chiph.re/auth/register',
+			'https://chiph.re/auth/register?/register',
+			'https://chiph.re/auth/register?postcode=75001',
+			'https://chiph.re/python?code=NoIgLg'
+		]) {
+			expect(redactSecretUrl(url)).toBe(url);
+		}
+	});
+
 	it('laisse les autres adresses intactes', () => {
 		expect(redactSecretUrl('https://chiph.re/parents')).toBe('https://chiph.re/parents');
 		expect(redactSecretUrl('https://chiph.re/dashboard/student/carnet')).toBe(

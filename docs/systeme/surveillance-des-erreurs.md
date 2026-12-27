@@ -684,7 +684,9 @@ _Vérifié le 2026-12-08._
   sous-pages comprises, depuis le 2026-12-20, L215). La pile (`stack_trace`) et le fichier
   (`file_path`) y passent aussi depuis le 2026-12-20 (L214) : une erreur d'un script inline les
   situe à l'adresse de la page. Un test lie chaque route de `TOKEN_ROUTE_IDS`
-  (`referrer-policy.ts`) à son masque. Toutes les sources y passent : navigateur (`/api/errors/log`), requête
+  (`referrer-policy.ts`) à son masque. Le code de classe du lien d'inscription
+  (`/auth/register?code=…`, `/auth/register/parent?code=…`) devient `[code]` depuis le 2026-12-27
+  (L280) ; le `code` des autres pages (`/python`) reste lisible. Toutes les sources y passent : navigateur (`/api/errors/log`), requête
   lente et exception de `hooks.server.ts`.
 - Les valeurs texte du `context` passent aussi par `redactSecretUrl` (`redactValue` dans
   `sanitizeObject`, depuis le 2026-11-25) : `freezeDetection` y range l'URL de la page
