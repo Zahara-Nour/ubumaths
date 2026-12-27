@@ -42,8 +42,7 @@
 	import { GOOGLE_CLASSROOM_ENABLED } from '#lib/config/google-classroom.ts';
 	import type { PageData } from './$types';
 	import type { Tables } from '#lib/types/database.ts';
-	import type { SchoolPeriod } from '#lib/utils/timetable.ts';
-	import { getOrderedSchoolDays, type WeekConfig } from '#lib/utils/week-config.ts';
+	import { getOrderedSchoolDays } from '#lib/utils/week-config.ts';
 	import type { ScheduleFormData } from '#lib/components/ScheduleEntryModal.svelte';
 
 	type ClassSchedule = Tables<'class_schedules'>;
@@ -56,6 +55,7 @@
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import ClassStatsCard from '#lib/components/ClassStatsCard.svelte';
 	import ClassGroupsCard from '#lib/components/classes/ClassGroupsCard.svelte';
+	import ClassLessonsCard from '#lib/components/classes/ClassLessonsCard.svelte';
 	import ClassScheduleGrid from '#lib/components/ClassScheduleGrid.svelte';
 	import ScheduleEntryModal from '#lib/components/ScheduleEntryModal.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
@@ -127,12 +127,6 @@
 		await refreshPageData();
 		toaster.success('Nouveau code créé');
 	}
-
-	// Semaine de l'école : la grille d'emploi du temps et le sélecteur de jour
-	// suivent ses jours de classe, au lieu d'un dimanche-jeudi écrit en dur.
-	const weekConfig = $derived(
-		(data.school?.timetable as unknown as { week_config?: WeekConfig } | null)?.week_config ?? null
-	);
 
 	// ============================================================================
 	// Cache Hydration
@@ -236,6 +230,12 @@
 	// Tracks which class the schedule entry belongs to
 	let currentClassId = $state<string>('');
 
+	// Heures et semaine de l'école DE LA CLASSE, pas de celle du prof.
+	function timetableOf(classId: string) {
+		return data.classes.find((c) => c.id === classId)?.timetable ?? null;
+	}
+	const currentTimetable = $derived(timetableOf(currentClassId));
+
 	// Default values for new entries (set when user clicks a grid cell)
 	let defaultDay = $state<number>(0); // jour de la semaine (0 = dimanche)
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -285,7 +285,7 @@
 		selectedEntry = undefined;
 		// Premier jour de classe de l'école, pas dimanche : présélectionner un jour
 		// hors semaine scolaire laisserait le sélecteur vide.
-		defaultDay = getOrderedSchoolDays(weekConfig)[0];
+		defaultDay = getOrderedSchoolDays(timetableOf(classId)?.week_config)[0];
 		defaultTime = undefined;
 		modalOpen = true;
 	}
@@ -327,9 +327,7 @@
 	 */
 	async function createMathsEntry(classId: string, day: number, time: string) {
 		// Find the period that starts at this time
-		const timetable = data.school?.timetable as
-			{ periods?: Array<{ start_time: string; end_time: string; number: number }> } | undefined;
-		const period = timetable?.periods?.find((p: { start_time: string }) => p.start_time === time);
+		const period = timetableOf(classId)?.periods?.find((p) => p.start_time === time);
 
 		if (!period) {
 			toaster.error('Période introuvable');
@@ -529,16 +527,6 @@
 		</Button>
 	</div>
 
-	<!-- Warning if no timetable configured -->
-	{#if !data.school?.timetable || (data.school.timetable as { periods?: unknown[] }).periods?.length === 0}
-		<div class="rounded-lg border border-yellow-200 bg-yellow-50 p-4 text-yellow-800">
-			<p class="text-sm">
-				<strong>Attention:</strong> Aucun emploi du temps n'est configuré pour votre école. Contactez
-				l'administrateur pour configurer les périodes avant de créer des créneaux.
-			</p>
-		</div>
-	{/if}
-
 	<!-- Classes Tabs -->
 	{#if data.classes && data.classes.length > 0}
 		<Tabs.Root
@@ -714,20 +702,39 @@
 					<!-- Stats Card -->
 					<ClassStatsCard
 						studentCount={classItem.student_count}
-						onEditSchedule={() => handleEditSchedule(classItem.id)}
+						onEditSchedule={classItem.is_private_lessons
+							? undefined
+							: () => handleEditSchedule(classItem.id)}
 					/>
 
-					<!-- Schedule Grid -->
-					<div>
-						<h3 class="mb-4 text-lg font-semibold text-foreground">Emploi du Temps</h3>
-						<ClassScheduleGrid
-							schedules={getMergedSchedules(classItem.id, classItem.schedules)}
-							periods={(data.school?.timetable as unknown as { periods?: SchoolPeriod[] })
-								?.periods || []}
-							{weekConfig}
-							onCellClick={(day, time, entry) => handleCellClick(classItem.id, day, time, entry)}
+					{#if classItem.is_private_lessons}
+						<!-- Cours particuliers : des cours datés, à heure libre -->
+						<ClassLessonsCard
+							classId={classItem.id}
+							lessons={data.classLessonsMap ? (data.classLessonsMap[classItem.id] ?? []) : null}
 						/>
-					</div>
+					{:else}
+						<!-- Schedule Grid -->
+						<div>
+							<h3 class="mb-4 text-lg font-semibold text-foreground">Emploi du Temps</h3>
+							{#if !classItem.timetable?.periods?.length}
+								<div
+									class="mb-4 rounded-lg border border-yellow-200 bg-yellow-50 p-4 text-yellow-800"
+								>
+									<p class="text-sm">
+										<strong>Attention :</strong> les heures de cours de cette école ne sont pas réglées.
+										Contactez l'administrateur avant de créer des créneaux.
+									</p>
+								</div>
+							{/if}
+							<ClassScheduleGrid
+								schedules={getMergedSchedules(classItem.id, classItem.schedules)}
+								periods={classItem.timetable?.periods ?? []}
+								weekConfig={classItem.timetable?.week_config}
+								onCellClick={(day, time, entry) => handleCellClick(classItem.id, day, time, entry)}
+							/>
+						</div>
+					{/if}
 
 					<!-- Student List -->
 					{@const students = data.classStudentsMap[classItem.id] || []}
@@ -913,29 +920,14 @@
 	onConfirm={confirmNewJoinCode}
 />
 
-{#if data.school?.timetable}
-	<ScheduleEntryModal
-		bind:open={modalOpen}
-		mode={modalMode}
-		entry={selectedEntry}
-		{defaultDay}
-		periods={(data.school.timetable as unknown as { periods: SchoolPeriod[] }).periods}
-		{weekConfig}
-		onClose={handleModalClose}
-		onSave={handleSave}
-		onDelete={modalMode === 'edit' ? handleDelete : undefined}
-	/>
-{:else}
-	<!-- Warning: No timetable configured -->
-	<ScheduleEntryModal
-		bind:open={modalOpen}
-		mode={modalMode}
-		entry={selectedEntry}
-		{defaultDay}
-		periods={[]}
-		{weekConfig}
-		onClose={handleModalClose}
-		onSave={handleSave}
-		onDelete={modalMode === 'edit' ? handleDelete : undefined}
-	/>
-{/if}
+<ScheduleEntryModal
+	bind:open={modalOpen}
+	mode={modalMode}
+	entry={selectedEntry}
+	{defaultDay}
+	periods={currentTimetable?.periods ?? []}
+	weekConfig={currentTimetable?.week_config}
+	onClose={handleModalClose}
+	onSave={handleSave}
+	onDelete={modalMode === 'edit' ? handleDelete : undefined}
+/>
