@@ -4,9 +4,9 @@
 
 - **État** : conception avec David, rien de codé, rien en prod. Aucun des 111 modèles de chapitre
   (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
-- **Prochaine action** : faire valider la liste du second degré (étape 1). Proposé à David : ajouter
-  « Dresser le tableau de variations », couper en deux les n° 28, 29 et 30.
-- **En attente de David** : la liste du second degré (1re spé).
+- **Prochaine action** : étape 2, les deux paquets de chaque objectif, groupe par groupe (d'abord
+  « Formes », n° 1 à 4), présentés à David.
+- **En attente de David** : rien.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
   sans lien avec les modèles de questions.
 - **Worktree** : aucun.
@@ -31,6 +31,8 @@
 - **Case cochée par l'élève** : retirée quand l'objectif a des questions, remplacée par un état calculé
   (gris, orange avec « 2 / 4 », vert, comme les séries). Gardée pour un objectif sans question, avec la
   mention « à cocher toi-même ».
+- **Un approfondissement du programme n'est jamais un objectif** (`exigence = approfondissement`) : les
+  séries « Pour aller plus loin » restent, sans compter.
 
 ## Ordre du chantier (validé le 2026-12-27)
 
@@ -42,12 +44,17 @@ Pilote : le second degré de 1re spé en entier, avant les 110 autres chapitres.
 4. Essai par quelques élèves (le modèle de chapitre est en brouillon : il faudra le rendre visible à une classe).
 5. Étape ajoutée à `/series-chapitre`, puis les autres chapitres.
 
-## Second degré (1re spé) : liste proposée
+## Second degré (1re spé) : les 31 objectifs (validés par David le 2026-12-27)
+
+**Formes**
 
 1. Reconnaître une fonction du second degré et dire sous quelle forme elle est écrite
 2. Développer une forme factorisée ou canonique
 3. Mettre une expression du second degré sous forme canonique
 4. Choisir la forme la plus pratique pour répondre à une question
+
+**Racines et factorisation**
+
 5. Vérifier qu'un nombre est une racine
 6. Donner les racines d'une expression factorisée
 7. Trouver l'autre racine quand j'en connais une
@@ -55,28 +62,41 @@ Pilote : le second degré de 1re spé en entier, avant les 110 autres chapitres.
 9. Choisir la méthode la plus rapide pour factoriser
 10. Écrire les fonctions du second degré qui s'annulent en deux nombres donnés
 11. Donner la somme et le produit des racines
-12. Retrouver deux nombres dont je connais la somme et le produit
-13. Trouver le sommet et l'axe de symétrie d'une parabole
-14. Dire si une fonction du second degré a un maximum ou un minimum
+
+**Parabole et variations**
+
+12. Trouver le sommet et l'axe de symétrie d'une parabole
+13. Dire si une fonction du second degré a un maximum ou un minimum
+14. Dresser le tableau de variations d'une fonction du second degré
 15. Comparer deux images par une fonction du second degré
 16. Associer une parabole à son expression
 17. Retrouver l'expression d'une fonction à partir de sa parabole
 18. Lire sur une parabole les racines, le signe de a et celui du discriminant
+
+**Équations**
+
 19. Dire combien de solutions a une équation du second degré
 20. Résoudre une équation du second degré
 21. Choisir la méthode la plus rapide pour résoudre une équation du second degré
 22. Trouver pour quelles valeurs de m une équation a deux solutions, une seule ou aucune
+
+**Signe et inéquations**
+
 23. Étudier le signe d'une expression du second degré
 24. Lire le signe d'une fonction sur sa courbe
 25. Résoudre une inéquation du second degré
 26. Utiliser une inéquation pour comparer une parabole et une droite, ou trouver un ensemble de définition
-27. Résoudre un problème concret avec une fonction du second degré
-28. Distinguer une identité d'une équation, et une inconnue d'un paramètre
-29. Reconnaître une condition nécessaire ou suffisante, et utiliser une contraposée
-30. Factoriser un polynôme de degré 3 dont je connais une racine, puis résoudre l'équation
-31. Factoriser xⁿ − 1 et xⁿ − aⁿ
 
-À ajouter peut-être : « Dresser le tableau de variations » (aucun modèle dans les séries du chapitre).
+**Problèmes et raisonnement**
+
+27. Résoudre un problème concret avec une fonction du second degré
+28. Distinguer une identité d'une équation
+29. Dire si une lettre est une variable, une inconnue ou un paramètre
+30. Reconnaître une condition nécessaire, une condition suffisante
+31. Utiliser une contraposée
+
+N° 14 (tableau de variations) : aucun modèle dans les séries du chapitre ; chercher ailleurs, sinon créer.
+N° 8 : trouver deux entiers de somme et de produit donnés va dans « m'entraîner ».
 
 ## Modèles à revoir
 
