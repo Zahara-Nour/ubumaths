@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 2 en cours._
+_Mis à jour le 2026-12-27, PR 2 mergée._
 
-- **État** : PR 1 (#4708) mergée ; **PR 2 codée, revues corrigées, écrans vérifiés** (branche `feat/parcours-inscription-accord`) · **Prochaine action** : CI, merge, `db:migrate` (4 conditions remplies ; lister les migrations en attente avant), puis PR 3 (S4, adresse de l'élève) · **En attente de David** : rien · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) ; ajouter un élève à un groupe existant active le carnet de tout le groupe, même coupé par le prof (les autres parents reçoivent leur lien la nuit suivante) ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; écarts laissés hors lot : L280, E126 · **Worktree / branche** : `../ubumaths-wt-parcours-inscription`
+- **État** : PR 1 (#4708) mergée ; **PR 2 (#4714) mergée, migration `20261227094748` appliquée et vérifiée en prod** ; code pas encore déployé (`deploy:prod` : David) · **Prochaine action** : PR 3 = S4 (adresse de l'élève : confirmation, connexion, mot de passe oublié) et son champ dans S2 ; nouveau worktree · **En attente de David** : rien · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) ; ajouter un élève à un groupe existant active le carnet de tout le groupe, même coupé par le prof (les autres parents reçoivent leur lien la nuit suivante) ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; écarts laissés hors lot : L280, E126 · **Worktree / branche** : aucun (retiré au merge)
 
 ## Demande de David (2026-12-27)
 
