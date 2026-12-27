@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-- **État** (2026-12-27) : #4660 mergée (relance de nuit, bilan, fausse majeure). Mergées aussi : #3534 `chalk`, #4376 failles, #4466 `es-toolkit`, #3531 `@eslint/compat`, #3533 `dotenv`. Bilan du 27 lu : deux défauts (§ « Nuit du 27 »), corrigés avec l'accord de David dans la PR `fix/nuit-dependances-relance`.
+- **État** (2026-12-27) : #4660 mergée (relance de nuit, bilan, fausse majeure). Mergées aussi : #3534 `chalk`, #4376 failles, #4466 `es-toolkit`, #3531 `@eslint/compat`, #3533 `dotenv`. Bilan du 27 lu : deux défauts (§ « Nuit du 27 »), corrigés avec l'accord de David dans #4702, mergée le 2026-12-27.
 - **Prochaine action** : lire le bilan de la nuit du 28 (`pnpm nuit`), pas avant le 28 au matin : vérifications à l'écran jouées, et #4685 dite « relancée » avec un 👍, ou « pas lue » ; s'il est bon, archiver ce journal.
 - **Hors de ce chantier** : #4670 a repris 25 paquets de #4201 ; Dependabot l'a fermée et remplacée par #4685 (2026-12-26), `prettier` et `prettier-plugin-svelte` seulement. #4685 restera rouge au lint jusqu'au reformatage (`futurs-chantiers.md`), et la relève de nuit la nommera en attendant.
 - **En attente de David** : rien.
