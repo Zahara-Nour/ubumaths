@@ -95,25 +95,26 @@ export function seriesMastery(
  * Maîtrise de l'élève sur ces modèles, ou `null` si ses réponses ne se lisent
  * pas (« Progression indisponible », M5). Les traces grossissent sans borne :
  * lues par lots de modèles et par pages, triées sur une colonne unique.
+ * `ignoreHelped` : comme `readClassMastery`.
  */
 export async function readStudentMastery(
 	supabase: SupabaseClient<Database>,
 	studentId: string,
-	templateIds: readonly string[]
+	templateIds: readonly string[],
+	{ ignoreHelped = false }: { ignoreHelped?: boolean } = {}
 ): Promise<TemplateMastery | null> {
 	const ids = [...new Set(templateIds)];
 	if (ids.length === 0) return { answered: new Set(), mastered: new Set() };
 	try {
-		const rows = await readInBatches<TraceRow>('Réponses', ids, (batch, from, to) =>
-			supabase
+		const rows = await readInBatches<TraceRow>('Réponses', ids, (batch, from, to) => {
+			const answers = supabase
 				.from('skill_attempts')
 				.select('template_id, created_at, success')
 				.eq('student_id', studentId)
 				.in('template_id', batch)
-				.not('success', 'is', null)
-				.order('id')
-				.range(from, to)
-		);
+				.not('success', 'is', null);
+			return (ignoreHelped ? answers.eq('with_help', false) : answers).order('id').range(from, to);
+		});
 		const traces: MasteryTrace[] = [];
 		for (const r of rows) {
 			if (r.template_id === null || r.success === null) continue;

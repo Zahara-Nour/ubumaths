@@ -75,19 +75,32 @@ export function notionReturn(searchParams: ReadonlyURLSearchParams): ReturnLink 
 // ============================================================================
 
 const CHAPTER_PARAM = 'chapitre';
+const STUDENT_CHAPTER_FROM = 'cours';
 
 export function studentExerciseHref(exerciseId: string, fromChapterId?: string): string {
 	const href = `/dashboard/student/exercises/${exerciseId}`;
 	if (!fromChapterId) return href;
-	return `${href}?${FROM_PARAM}=cours&${CHAPTER_PARAM}=${encodeURIComponent(fromChapterId)}`;
+	return `${href}?${FROM_PARAM}=${STUDENT_CHAPTER_FROM}&${CHAPTER_PARAM}=${encodeURIComponent(fromChapterId)}`;
 }
 
 export function studentExerciseReturnHref(searchParams: ReadonlyURLSearchParams): string {
+	return studentChapterOf(searchParams) ?? '/dashboard/student/work';
+}
+
+/** Le chapitre de l'élève d'où il vient (`?depuis=cours&chapitre=<uuid>`), `null` sinon. */
+function studentChapterOf(searchParams: ReadonlyURLSearchParams): string | null {
 	const chapterId = searchParams.get(CHAPTER_PARAM);
-	if (searchParams.get(FROM_PARAM) === 'cours' && chapterId && UUID_PATTERN.test(chapterId)) {
-		return `/dashboard/student/cours/${chapterId}`;
-	}
-	return '/dashboard/student/work';
+	if (searchParams.get(FROM_PARAM) !== STUDENT_CHAPTER_FROM) return null;
+	if (!chapterId || !UUID_PATTERN.test(chapterId)) return null;
+	return `/dashboard/student/cours/${chapterId}`;
+}
+
+/** Objectif lancé par l'élève depuis son chapitre : « Quitter » y ramène. */
+export function fromStudentChapter(launchHref: string, chapterId: string): string {
+	return withParams(launchHref, {
+		[FROM_PARAM]: STUDENT_CHAPTER_FROM,
+		[CHAPTER_PARAM]: chapterId
+	});
 }
 
 // ============================================================================
@@ -265,7 +278,8 @@ export function seriesAssignmentOf(searchParams: ReadonlyURLSearchParams): strin
  * Retour d'un entraînement : la page de travail libre s'il en vient (chantier
  * `travail-libre`), « Mes séries » si le prof l'y a lancée (chantier
  * `series-tuiles`), l'aperçu ou la page d'un modèle de chapitre, ou le chapitre
- * d'une classe, si le prof l'y teste (chantier `tester-series`), « Mon travail » pour les automatismes du jour (chantier
+ * d'une classe, si le prof l'y teste (chantier `tester-series`), le chapitre de
+ * l'élève pour un objectif (chantier `objectifs-chapitre`), « Mon travail » pour les automatismes du jour (chantier
  * `aujourd-hui`), le panier sinon (série composée dans le catalogue).
  */
 export function practiceReturn(searchParams: ReadonlyURLSearchParams): ReturnLink {
@@ -275,6 +289,8 @@ export function practiceReturn(searchParams: ReadonlyURLSearchParams): ReturnLin
 		templateEditorReturn(searchParams) ??
 		classChapterReturn(searchParams);
 	if (chapterReturn) return chapterReturn;
+	const studentChapter = studentChapterOf(searchParams);
+	if (studentChapter) return { href: studentChapter, label: 'Retour au chapitre' };
 	if (from === FROM_FREE_PRACTICE) return FREE_PRACTICE_RETURN;
 	if (from === FROM_SERIES) return SERIES_RETURN;
 	if (from === FROM_STUDENT_WORK) return STUDENT_WORK_RETURN;

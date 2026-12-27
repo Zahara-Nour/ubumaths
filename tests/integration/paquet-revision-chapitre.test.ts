@@ -39,6 +39,7 @@ vi.mock('#lib/server/serviceRoleClient.ts', async () => {
 import { GET as dueRoute } from '../../src/routes/api/srs/chapters/[chapterId]/due/+server';
 import { POST as submitRoute } from '../../src/routes/api/srs/chapters/[chapterId]/submit/+server';
 import { summarizeChapterDecks } from '#lib/server/srs/chapter-deck.ts';
+import { loadStudentObjectives } from '#lib/server/objective-mastery.ts';
 
 // Types
 type Person = { id: string; client: SupabaseClient<Database> };
@@ -525,6 +526,65 @@ describe('paquet de révision calculé du chapitre', () => {
 			expect(
 				(await submit(student, chapterVisible, { templateId: T.course, grade: 3 })).status
 			).toBe(403);
+		});
+
+		it('objectifs : seuls les PUBLIÉS nourrissent le paquet ; l’élève lit son état, sans brouillon', async () => {
+			const objective = await insertRow('chapter_checklist_items', {
+				chapter_id: chapterVisible,
+				content: 'Objectif PRC',
+				practice_template_ids: [T.outside],
+				test_template_ids: [T.regular, T.draft]
+			});
+			expect(await dueTemplateIds(student, chapterVisible)).not.toContain(T.outside);
+
+			const { error } = await service
+				.from('chapter_checklist_items')
+				.update({ published_at: PAST })
+				.eq('id', objective);
+			expect(error).toBeNull();
+			const ids = await dueTemplateIds(student, chapterVisible);
+			expect(ids).toContain(T.outside);
+			expect(ids).not.toContain(T.draft);
+			expect(
+				(await submit(student, chapterVisible, { templateId: T.outside, grade: 3 })).status
+			).toBe(200);
+
+			// Deux jours justes sans aide, puis une fausse coup de pouce ouvert : elle ne compte pas
+			await service
+				.from('skill_attempts')
+				.delete()
+				.eq('student_id', student.id)
+				.eq('template_id', T.regular);
+			const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
+			for (const [ago, success, help] of [
+				[3, true, false],
+				[2, true, false],
+				[1, false, true]
+			] as const) {
+				await insertRow('skill_attempts', {
+					student_id: student.id,
+					template_id: T.regular,
+					success,
+					with_help: help,
+					source: 'auto',
+					created_at: day(ago)
+				});
+			}
+			const [read] = await loadStudentObjectives(student.client, {
+				items: [
+					{
+						id: objective,
+						practiceTemplateIds: [T.outside],
+						testTemplateIds: [T.regular, T.draft]
+					}
+				],
+				studentId: student.id,
+				chapterId: chapterVisible
+			});
+			expect(read.study.mastery).toEqual({ mastered: 1, total: 1, started: true });
+			expect(JSON.stringify(read)).not.toContain(T.draft);
+
+			await service.from('chapter_checklist_items').delete().eq('id', objective);
 		});
 
 		it('L1 : chapitre masqué → plus d’entrée, plus de paquet, la mémoire reste', async () => {

@@ -45,15 +45,15 @@ la même sorte de question, pas la même question.
 
 Les questions à revoir sont rangées en **paquets** :
 
-| Paquet                   | D'où viennent les cartes                                                                                      | Où l'élève le trouve                                                      |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| **Programme**            | Toute seule : chaque question rattachée à un point du programme, dès que l'élève y répond une fois.           | Par « Réveiller » sur un Mathou de la Chatterie qui a une carte à revoir. |
-| **Paquet d'un chapitre** | Les questions des séries publiées dans les chapitres visibles de sa classe, recalculées à chaque ouverture.   | Bouton « Réviser ce chapitre (N à revoir) » sur la page du chapitre.      |
-| **Paquet du prof**       | Le prof le compose (questions de la banque, cartes écrites à la main) et l'attribue ; l'élève en a une copie. | Page « Mes Révisions », ouverte depuis « Mon travail ».                   |
-| **Paquet personnel**     | L'élève l'écrit lui-même, carte par carte (recto, verso).                                                     | Même page.                                                                |
+| Paquet                   | D'où viennent les cartes                                                                                                    | Où l'élève le trouve                                                      |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Programme**            | Toute seule : chaque question rattachée à un point du programme, dès que l'élève y répond une fois.                         | Par « Réveiller » sur un Mathou de la Chatterie qui a une carte à revoir. |
+| **Paquet d'un chapitre** | Les questions des séries et des objectifs publiés dans les chapitres visibles de sa classe, recalculées à chaque ouverture. | Bouton « Réviser ce chapitre (N à revoir) » sur la page du chapitre.      |
+| **Paquet du prof**       | Le prof le compose (questions de la banque, cartes écrites à la main) et l'attribue ; l'élève en a une copie.               | Page « Mes Révisions », ouverte depuis « Mon travail ».                   |
+| **Paquet personnel**     | L'élève l'écrit lui-même, carte par carte (recto, verso).                                                                   | Même page.                                                                |
 
 Les **questions de cours** (cartes de cours) n'entrent jamais au Programme. Elles reviennent par le
-paquet de leur chapitre, si une série publiée du chapitre les contient.
+paquet de leur chapitre, si une série ou un objectif publié du chapitre les contient.
 
 Le **Programme** range ses cartes en quatre groupes : **À remédier** (ratée la dernière fois, à
 revoir aujourd'hui), **À renforcer** (réussie, mais l'échéance est passée), **En apprentissage**
@@ -225,12 +225,12 @@ Termes ([CONTEXT.md](../../CONTEXT.md)) : **SRS / révision**, **Deck** (paquet)
 
 Quatre sortes de paquets :
 
-| Paquet                   | Où il vit                                                         | Qui le remplit                                             |
-| ------------------------ | ----------------------------------------------------------------- | ---------------------------------------------------------- |
-| **Personnel**            | `srs_decks` (`is_assigned = false`, `is_auto_managed = false`)    | l'élève (ou le prof pour ses paquets sources)              |
-| **Assigné**              | `srs_decks.is_assigned = true`, `source_deck_id` = paquet du prof | le serveur, en COPIANT le paquet du prof pour chaque élève |
-| **Programme**            | `srs_decks.is_auto_managed = true`, un seul par élève             | le serveur seul, à chaque réponse sur un modèle tagué      |
-| **Paquet d'un chapitre** | rien en base : **calculé** à chaque usage                         | personne — dérivé des séries publiées du chapitre          |
+| Paquet                   | Où il vit                                                         | Qui le remplit                                                |
+| ------------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Personnel**            | `srs_decks` (`is_assigned = false`, `is_auto_managed = false`)    | l'élève (ou le prof pour ses paquets sources)                 |
+| **Assigné**              | `srs_decks.is_assigned = true`, `source_deck_id` = paquet du prof | le serveur, en COPIANT le paquet du prof pour chaque élève    |
+| **Programme**            | `srs_decks.is_auto_managed = true`, un seul par élève             | le serveur seul, à chaque réponse sur un modèle tagué         |
+| **Paquet d'un chapitre** | rien en base : **calculé** à chaque usage                         | personne — dérivé des séries et objectifs publiés du chapitre |
 
 ## Carte du code
 
@@ -490,7 +490,8 @@ cartes) ; chaque élève y résout sa copie par `source_deck_id`.
 
 Calculé à chaque appel (`loadChapterDeck`), pas de copie par élève (Q112) : chapitres visibles
 de l'élève → séries publiées → leurs modèles, s'ils sont publiés (composition relue par
-`readStoredSeriesMany`, ADR 0035). Séance = toutes les questions dues + au plus 10 jamais vues (Q166).
+`readStoredSeriesMany`, ADR 0035), puis les modèles « m'entraîner » et « me tester » des objectifs
+publiés (2026-12-27). Un chapitre sans série mais avec de tels objectifs a son entrée. Séance = toutes les questions dues + au plus 10 jamais vues (Q166).
 Toutes les lectures passent par le client de l'élève, sous RLS, et reposent aussi les filtres
 dans la requête.
 

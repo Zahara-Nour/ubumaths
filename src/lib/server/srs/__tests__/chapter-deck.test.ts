@@ -21,6 +21,7 @@ import {
 	loadDeckStats,
 	resolveDeckTemplateIds,
 	selectChapterSession,
+	summarizeChapterDecks,
 	type DeckTemplateRow
 } from '../chapter-deck';
 import { IN_CHUNK_SIZE } from '#lib/server/utils/chunked-in.ts';
@@ -209,6 +210,48 @@ describe('loadChapterDecks — lecture aux droits de l’élève', () => {
 		expect(has('chapter_series', 'not', ['published_at', 'is', null])).toBe(true);
 		expect(has('chapter_series', 'lte', ['published_at', NOW.toISOString()])).toBe(true);
 		expect(has('question_templates', 'eq', ['status', 'published'])).toBe(true);
+	});
+
+	it('objectifs publiés : leurs modèles « m’entraîner » et « me tester » après ceux des séries', async () => {
+		const calls: Call[] = [];
+		const tables = {
+			...decor(),
+			question_templates: [template(A1), template(A2), template(B1), template(X1)],
+			chapter_checklist_items: [
+				{ chapter_id: 'c1', practice_template_ids: [X1, A1], test_template_ids: [A2, A3] },
+				{ chapter_id: 'c2', practice_template_ids: [], test_template_ids: [X1] }
+			]
+		};
+		const decks = await loadChapterDecks(fakeClient(tables, calls), { now: NOW });
+		expect(decks[0].templateIds).toEqual([A1, B1, X1, A2]);
+		expect(decks[1]).toMatchObject({ seriesCount: 0, templateIds: [X1] });
+		const filters = calls.filter((c) => c.table === 'chapter_checklist_items');
+		expect(filters).toContainEqual({
+			table: 'chapter_checklist_items',
+			method: 'not',
+			args: ['published_at', 'is', null]
+		});
+		expect(filters).toContainEqual({
+			table: 'chapter_checklist_items',
+			method: 'lte',
+			args: ['published_at', NOW.toISOString()]
+		});
+	});
+
+	it('un chapitre sans série mais avec des objectifs a son entrée ; sans rien, non', async () => {
+		const tables = {
+			class_chapters: [
+				{ id: 'c1', title: 'Fonctions' },
+				{ id: 'c2', title: 'Vide' }
+			],
+			question_templates: [template(X1)],
+			chapter_checklist_items: [
+				{ chapter_id: 'c1', practice_template_ids: [], test_template_ids: [X1] },
+				{ chapter_id: 'c2', practice_template_ids: [], test_template_ids: [] }
+			]
+		};
+		const decks = await summarizeChapterDecks(fakeClient(tables, []), 'u1', { now: NOW });
+		expect(decks).toEqual([{ chapterId: 'c1', title: 'Fonctions', deckSize: 1, toReview: 1 }]);
 	});
 
 	it('un seul chapitre demandé : filtre par identifiant', async () => {

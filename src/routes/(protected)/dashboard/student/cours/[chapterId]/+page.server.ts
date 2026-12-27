@@ -22,7 +22,9 @@ import { listStudentChapterBlockly } from '#lib/server/chapter-blockly.ts';
 import { buildCheckBlock, splitCheckSeries } from '#lib/server/chapter-check-block.ts';
 import { summarizeChapterDecks, type ChapterDeckSummary } from '#lib/server/srs/chapter-deck.ts';
 import { readStudentMastery, seriesMastery } from '#lib/server/series-mastery.ts';
-import type { ChapterSeries, SeriesMastery } from '#lib/types/chapters.ts';
+import { loadStudentObjectives } from '#lib/server/objective-mastery.ts';
+import { objectivesProgress } from '#lib/utils/objective-progress.ts';
+import type { ChapterProgress, ChapterSeries, SeriesMastery } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/dashboard/student/cours/[chapterId]/+page.server');
@@ -161,7 +163,7 @@ export const load: PageServerLoad = async ({ locals, params, fetch }) => {
 	// tous types. Les deux lectures passent par `locals.supabase`, donc aux
 	// droits de l'élève — une section d'un chapitre qui n'est pas le sien, ou
 	// une fiche non distribuée, ne remontent pas.
-	const [sectionsResult, placementsResult, seriesResult, revisionDeck, blocklyResult] =
+	const [sectionsResult, placementsResult, seriesResult, revisionDeck, blocklyResult, objectives] =
 		await Promise.all([
 			locals.supabase
 				.from('chapter_sections')
@@ -178,7 +180,13 @@ export const load: PageServerLoad = async ({ locals, params, fetch }) => {
 			// Le paquet de révision calculé du chapitre (Q167 a)
 			loadRevisionDeck(locals.supabase, user.id, chapter.id),
 			// Les exercices Blocs publiés qu'il peut ouvrir (mon-travail PR 5), avec « Réussi »
-			listStudentChapterBlockly(locals.supabase, chapter.id, user.id)
+			listStudentChapterBlockly(locals.supabase, chapter.id, user.id),
+			// Les objectifs : boutons et état calculé (chantier `objectifs-chapitre`)
+			loadStudentObjectives(locals.supabase, {
+				items: chapter.checklistItemsWithProgress,
+				studentId: user.id,
+				chapterId: chapter.id
+			})
 		]);
 
 	// Même règle que pour les fiches : une panne ne se lit pas « aucune série ».
@@ -218,7 +226,7 @@ export const load: PageServerLoad = async ({ locals, params, fetch }) => {
 		})),
 		documents: chapter.documents,
 		exercises: chapter.exercises,
-		checklistItems: chapter.checklistItemsWithProgress,
+		checklistItems: objectives,
 		worksheets: worksheetsData.worksheets || [],
 		exerciseTitles: exerciseDetails,
 		worksheetPlacements,
@@ -231,8 +239,24 @@ export const load: PageServerLoad = async ({ locals, params, fetch }) => {
 	const checkBlock = buildCheckBlock(checkSeries);
 	const checkMastery = await loadCheckMastery(locals.supabase, user.id, checkSeries);
 
+	// Objectifs verts et cases cochées ; un état illisible → pas d'avancement
+	const counted = objectivesProgress(objectives);
+	const progress: ChapterProgress | null = counted && {
+		...chapter.progress,
+		totalChecklistItems: counted.total,
+		completedChecklistItems: counted.done,
+		checklistProgress: counted.percent
+	};
+
 	return {
-		chapter,
+		// Seulement ce que la page montre : les objectifs bruts citent des brouillons
+		chapter: {
+			id: chapter.id,
+			title: chapter.title,
+			description: chapter.description,
+			color: chapter.color
+		},
+		progress,
 		plan,
 		checkBlock,
 		checkMastery,

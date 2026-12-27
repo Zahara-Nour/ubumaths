@@ -10,6 +10,13 @@ import type { PageData } from '../$types';
 
 const MODELE = '11111111-1111-4111-8111-111111111111';
 
+/** Un objectif sans modèle de questions : une case. */
+const A_COCHER = {
+	groupName: null,
+	isCompleted: false,
+	study: { practiceHref: null, testHref: null, mastery: null }
+};
+
 function donnees(preview: Partial<PageData['preview']> = {}): PageData {
 	return {
 		template: { id: MODELE, title: 'Continuité', description: null, color: null },
@@ -49,7 +56,7 @@ describe('aperçu d’un modèle de chapitre', () => {
 										content: 'Savoir calculer',
 										description: null,
 										displayOrder: 0,
-										isCompleted: false
+										...A_COCHER
 									}
 								]
 							}
@@ -80,7 +87,7 @@ describe('aperçu d’un modèle de chapitre', () => {
 										content: 'Savoir calculer',
 										description: null,
 										displayOrder: 0,
-										isCompleted: false
+										...A_COCHER
 									}
 								]
 							}
@@ -89,9 +96,9 @@ describe('aperçu d’un modèle de chapitre', () => {
 				]
 			})
 		});
-		await expect.element(page.getByText('0/1 complete')).toBeVisible();
+		await expect.element(page.getByText('0/1 atteint')).toBeVisible();
 		await page.getByRole('checkbox').click();
-		await expect.element(page.getByText('1/1 complete')).toBeVisible();
+		await expect.element(page.getByText('1/1 atteint')).toBeVisible();
 		await expect.element(page.getByText('Tous les objectifs sont atteints !')).toBeVisible();
 		expect(document.querySelector('form')).toBeNull();
 		expect(fetchMock).not.toHaveBeenCalled();

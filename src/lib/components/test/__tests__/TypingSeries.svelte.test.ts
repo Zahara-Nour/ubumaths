@@ -287,6 +287,26 @@ describe('TypingSeries — coup de pouce (idée 5)', () => {
 		await answerAndNext(container, '4');
 		expect(record.mock.calls[1][0]).not.toHaveProperty('with_help');
 	});
+
+	it('« Me tester » d’un objectif (`allowHint` faux) : aucun coup de pouce proposé', async () => {
+		const main = document.body.appendChild(document.createElement('main'));
+		mains.push(main);
+		const { container } = await render(TypingSeries, {
+			target: main,
+			props: {
+				instances: [{ ...question(0), hint: resolvedMarkdown('Indice 1') }],
+				isLoggedIn: true,
+				allowHint: false,
+				onComplete: vi.fn(),
+				onRestart: vi.fn(),
+				onBack: vi.fn()
+			}
+		});
+		flushSync();
+		await tick();
+		expect(container.textContent).toContain('Question 1');
+		expect(findButton(container, 'Coup de pouce')).toBeUndefined();
+	});
 });
 
 describe('TypingSeries — fin de série', () => {

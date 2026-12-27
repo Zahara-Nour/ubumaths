@@ -8,7 +8,8 @@
  *   s'il est abîmé ou d'une ancienne version.
  * - `modeles=<…>&mode=<…>` : démarrage direct sous cette forme ; `graine=<n>`
  *   (« Mêmes nombres pour tous ») : les mêmes questions pour tous. Une graine
- *   abîmée est ignorée : nombres au hasard, sans message.
+ *   abîmée est ignorée : nombres au hasard, sans message. `aide=non` : Saisie sans
+ *   coup de pouce (« Me tester » d'un objectif).
  *
  * La composition est validée (mêmes bornes que l'enregistrement d'une série) :
  * un lien abîmé, ou un ancien lien `categories=` (plus relu), donne un message,
@@ -19,7 +20,9 @@ import { MAX_QUESTION_SEED } from '#lib/questions/series-limits.ts';
 import type { TestMode } from '#lib/types/test.ts';
 import {
 	ANCIEN_LIEN_PARAM,
+	SERIES_HINT_PARAM,
 	SERIES_LINK_PARAM,
+	SERIES_NO_HINT,
 	SERIES_SEED_PARAM,
 	hasSeriesLink,
 	parseSeriesLink,
@@ -29,7 +32,14 @@ import {
 export type TestLaunch =
 	| { kind: 'assignment'; assignmentId: string }
 	| { kind: 'cart'; href: string }
-	| { kind: 'start'; mode: TestMode; lines: SeriesItem[]; timeLimit?: number; seed?: number }
+	| {
+			kind: 'start';
+			mode: TestMode;
+			lines: SeriesItem[];
+			timeLimit?: number;
+			seed?: number;
+			noHint?: true;
+	  }
 	| { kind: 'error'; message: string };
 
 const TEST_MODES: readonly TestMode[] = ['display', 'interactive', 'course', 'flash', 'typing'];
@@ -85,6 +95,7 @@ export function resolveTestLaunch(searchParams: URLSearchParams): TestLaunch {
 		mode: modeParam,
 		lines: series.lines,
 		timeLimit,
-		seed: parseSeriesSeed(searchParams.get(SERIES_SEED_PARAM))
+		seed: parseSeriesSeed(searchParams.get(SERIES_SEED_PARAM)),
+		noHint: searchParams.get(SERIES_HINT_PARAM) === SERIES_NO_HINT ? true : undefined
 	};
 }

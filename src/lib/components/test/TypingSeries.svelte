@@ -30,6 +30,7 @@
 	  `typing` (ADR 0038) ; `null` → rien.
 	  Coup de pouce ouvert (idée 5 du chantier `idees-format`) : la trace dit
 	  « avec indice » (demi-réussite pour la révision espacée).
+	- allowHint?: boolean - false : aucun coup de pouce proposé (« Me tester » d'un objectif)
 	- buddyGain, mathouNews : affichés sur le bilan (`null` → rien)
 -->
 
@@ -70,6 +71,7 @@
 		onBack: () => void;
 		practice?: ReturnLink;
 		traceRecorder?: TraceRecorder | null;
+		allowHint?: boolean;
 		buddyGain?: BuddyGainView | null;
 		mathouNews?: MathouNews | null;
 	}
@@ -85,6 +87,7 @@
 		onBack,
 		practice = CART_RETURN,
 		traceRecorder = null,
+		allowHint = true,
 		buddyGain = null,
 		mathouNews = null
 	}: Props = $props();
@@ -334,7 +337,7 @@
 						flipOnSubmit
 						flippable={currentAnswer !== null}
 						size="lg"
-						showHint
+						showHint={allowHint}
 						showCalculator
 						centerBlanks
 						onHintOpen={() => (helped = true)}
