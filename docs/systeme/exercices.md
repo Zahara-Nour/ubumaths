@@ -26,6 +26,8 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/contenu/{+layout.svelte,+page.server.ts}'
   - 'src/lib/components/{TagBadgeSelector,GradeBadgeSelector}.svelte'
   - 'src/routes/(protected)/dashboard/student/exercises/**'
+  - 'src/lib/components/student/exercises/**'
+  - 'src/lib/server/student-exercise.ts'
   - 'src/routes/(public)/exercice/**'
   - 'scripts/annales/**'
 verifie: 2026-12-08
@@ -572,7 +574,7 @@ sinon 403 (message du jeton) ou 404. Le 403 tombe **avant** la lecture du conten
 graine.
 `noindex` partout **sauf** exercice public coché « Afficher sur Google » ouvert **sans** jeton.
 
-**Page élève** `dashboard/student/exercises/[id]` : il n'y a plus de liste « Mes exercices »
+**Page élève** `dashboard/student/exercises/[id]` (écran `StudentExerciseScreen.svelte`, chargement `server/student-exercise.ts`, partagés avec l'aperçu d'un modèle de chapitre, qui n'enregistre rien : [cours-et-chapitres.md](cours-et-chapitres.md)) : il n'y a plus de liste « Mes exercices »
 (retirée le 2026-11-26 avec ses entrées, puis la route `/api/exercises/assigned` et sa fonction
 de lecture). L'élève arrive sur un exercice par « Mon travail » ou par un chapitre
 de cours (`?depuis=cours&chapitre=<uuid>`, `studentExerciseHref`), et « Quitter » l'y ramène
