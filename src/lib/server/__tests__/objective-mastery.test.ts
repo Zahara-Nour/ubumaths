@@ -13,6 +13,7 @@ import { loadObjectiveMastery } from '../objective-mastery';
 // Données fictives
 const T1 = '11111111-1111-4111-8111-111111111111';
 const T2 = '22222222-2222-4222-8222-222222222222';
+const COURSE_CARD = '55555555-5555-4555-8555-555555555555';
 const DRAFT = '33333333-3333-4333-8333-333333333333';
 
 type Row = Record<string, unknown>;
@@ -53,18 +54,27 @@ const TEMPLATES: Result = {
 	data: [
 		{ id: T1, status: 'published' },
 		{ id: T2, status: 'published' },
-		{ id: DRAFT, status: 'draft' }
+		{ id: DRAFT, status: 'draft' },
+		{ id: COURSE_CARD, status: 'published', options: { courseCard: true } }
 	],
 	error: null
 };
 
-function answer(student: string, template: string, day: string, success: boolean, help = false) {
+function answer(
+	student: string,
+	template: string,
+	day: string,
+	success: boolean,
+	help = false,
+	source = 'auto'
+) {
 	return {
 		student_id: student,
 		template_id: template,
 		created_at: `2026-12-${day}T09:00:00Z`,
 		success,
-		with_help: help
+		with_help: help,
+		source
 	};
 }
 
@@ -125,6 +135,27 @@ describe('loadObjectiveMastery', () => {
 		expect(m.byStudent['e-2']['o-1'].mastered).toBe(1);
 	});
 
+	it('ignore les réponses auto-évaluées', async () => {
+		const { result } = load(
+			{
+				question_templates: TEMPLATES,
+				skill_attempts: {
+					data: [
+						answer('e-1', T1, '20', true, false, 'student_self'),
+						answer('e-1', T1, '21', true, false, 'student_self')
+					],
+					error: null
+				}
+			},
+			[{ id: 'o-1', testTemplateIds: [T1] }]
+		);
+		expect((await result).byStudent['e-1']['o-1']).toEqual({
+			mastered: 0,
+			total: 1,
+			started: false
+		});
+	});
+
 	it('un brouillon ne compte pas ; tout en brouillon ou supprimé → case à cocher', async () => {
 		const { result } = load(
 			{ question_templates: TEMPLATES, skill_attempts: { data: [], error: null } },
@@ -132,7 +163,9 @@ describe('loadObjectiveMastery', () => {
 				{ id: 'o-1', testTemplateIds: [T1, DRAFT] },
 				{ id: 'o-2', testTemplateIds: [DRAFT] },
 				{ id: 'o-3', testTemplateIds: ['44444444-4444-4444-8444-444444444444'] },
-				{ id: 'o-4', testTemplateIds: [] }
+				{ id: 'o-4', testTemplateIds: [] },
+				// Une carte de cours s'auto-évalue : elle ne compte pas non plus
+				{ id: 'o-5', testTemplateIds: [COURSE_CARD] }
 			]
 		);
 		const m = await result;

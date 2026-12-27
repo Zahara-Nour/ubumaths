@@ -22,7 +22,12 @@ const OPTIONS = [
 ];
 
 async function show(
-	props: Partial<{ ids: string[]; options: TemplateOption[] | null; failed: boolean }>
+	props: Partial<{
+		ids: string[];
+		options: TemplateOption[] | null;
+		failed: boolean;
+		excludeCourseCards: boolean;
+	}>
 ) {
 	const onRetry = vi.fn();
 	await render(ObjectiveTemplateList, {
@@ -50,6 +55,14 @@ describe('ObjectiveTemplateList', () => {
 		expect(chosen()[1]).toContain('Résoudre');
 		// Déjà choisi : il ne se propose plus
 		await expect.element(page.getByText('Aucun modèle à ajouter.')).toBeVisible();
+	});
+
+	it('« Me tester » ne propose pas les cartes de cours', async () => {
+		const options = [option('d', 'Équation : le cours', { courseCard: true }), ...OPTIONS];
+		await show({ options, excludeCourseCards: true });
+		await page.getByRole('searchbox').fill('equation');
+		await expect.element(page.getByRole('button', { name: /Résoudre/ })).toBeVisible();
+		expect(document.body.textContent).not.toContain('le cours');
 	});
 
 	it('monte, descend et retire', async () => {

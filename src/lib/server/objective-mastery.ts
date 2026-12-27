@@ -5,8 +5,8 @@
  * Chantier `objectifs-chapitre`, étape 3 (phase 0 validée par David le
  * 2026-12-27). Un objectif qui a au moins un modèle « me tester » PUBLIÉ n'a
  * plus de case : son état se calcule, avec la règle des séries
- * (`server/series-mastery`), moins les réponses données coup de pouce ouvert.
- * Un modèle en brouillon ou disparu ne compte pas ; s'il n'en reste aucun,
+ * (`server/series-mastery`), moins les réponses données coup de pouce ouvert et les auto-évaluées (flash-cards, révisions).
+ * Un modèle en brouillon ou disparu, une carte de cours ne comptent pas ; s'il n'en reste aucun,
  * l'objectif garde sa case.
  *
  * Accès : aucun nouveau. Le prof lit le statut des modèles et les réponses de
@@ -32,11 +32,18 @@ import {
 } from '#lib/server/series-mastery.ts';
 import { fromStudentChapter } from '#lib/navigation/return-links.ts';
 import { buildSeriesLink } from '#lib/validation/series.ts';
+import { isCourseCard } from '#lib/questions/course-card.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // Types
 type ObjectiveTests = Pick<ChapterChecklistItem, 'id' | 'testTemplateIds'>;
 type ObjectiveLists = Pick<ChapterChecklistItem, 'practiceTemplateIds' | 'testTemplateIds'>;
+
+/** Modèles publiés ; `testable` = sans les cartes de cours, que l'élève évalue lui-même. */
+export type UsableTemplates = {
+	published: ReadonlySet<string>;
+	testable: ReadonlySet<string>;
+};
 
 // Constantes
 const logger = createServerLogger('server/objective-mastery');
@@ -44,25 +51,28 @@ const logger = createServerLogger('server/objective-mastery');
 const MIN_PRACTICE_QUESTIONS = 5;
 
 // Functions
-/** Ceux de ces modèles qui sont publiés, ou `null` si la lecture échoue. */
-export async function readPublishedIds(
+/** Ceux de ces modèles qui servent, ou `null` si la lecture échoue. */
+export async function readUsableTemplates(
 	supabase: SupabaseClient<Database>,
 	templateIds: readonly string[]
-): Promise<Set<string> | null> {
+): Promise<UsableTemplates | null> {
 	try {
-		const rows = await readInBatches<{ id: string }>(
+		const rows = await readInBatches<{ id: string; options: unknown }>(
 			'Modèles des objectifs',
 			templateIds,
 			(batch, from, to) =>
 				supabase
 					.from('question_templates')
-					.select('id')
+					.select('id, options')
 					.eq('status', 'published')
 					.in('id', batch)
 					.order('id')
 					.range(from, to)
 		);
-		return new Set(rows.map((r) => r.id));
+		return {
+			published: new Set(rows.map((r) => r.id)),
+			testable: new Set(rows.filter((r) => !isCourseCard(r)).map((r) => r.id))
+		};
 	} catch (err) {
 		logger.error('Modèles des objectifs illisibles', err);
 		return null;
@@ -77,18 +87,18 @@ export async function loadObjectiveMastery(
 	const withTests = input.items.filter((item) => item.testTemplateIds.length > 0);
 	if (withTests.length === 0) return { computedIds: [], byStudent: {}, unavailable: false };
 
-	const published = await readPublishedIds(supabase, [
+	const usable = await readUsableTemplates(supabase, [
 		...new Set(withTests.flatMap((item) => item.testTemplateIds))
 	]);
 	// Statuts illisibles : « indisponible », jamais « case non cochée »
-	if (published === null) {
+	if (usable === null) {
 		return { computedIds: withTests.map((i) => i.id), byStudent: {}, unavailable: true };
 	}
 
 	const computed = withTests
 		.map((item) => ({
 			id: item.id,
-			templateIds: item.testTemplateIds.filter((id) => published.has(id))
+			templateIds: item.testTemplateIds.filter((id) => usable.testable.has(id))
 		}))
 		.filter((item) => item.templateIds.length > 0);
 	const computedIds = computed.map((item) => item.id);
@@ -97,7 +107,7 @@ export async function loadObjectiveMastery(
 		supabase,
 		input.studentIds,
 		computed.flatMap((item) => item.templateIds),
-		{ ignoreHelped: true }
+		{ provenOnly: true }
 	);
 	if (mastery === null) return { computedIds, byStudent: {}, unavailable: true };
 
@@ -125,19 +135,18 @@ function typingLink(
 }
 
 /**
- * Boutons et état d'un objectif. `published` ou `mastery` à `null` = illisible :
+ * Boutons et état d'un objectif. `usable` ou `mastery` à `null` = illisible :
  * l'état est indisponible, les boutons restent (un brouillon ne se lance pas,
  * la page de la série ne lit que les modèles publiés).
  */
 export function objectiveStudy(
 	lists: ObjectiveLists,
-	published: ReadonlySet<string> | null,
+	usable: UsableTemplates | null,
 	mastery: TemplateMastery | null,
 	withReturn: (launchHref: string) => string
 ): ObjectiveStudy {
-	const visible = (ids: readonly string[]) => ids.filter((id) => !published || published.has(id));
-	const practice = visible(lists.practiceTemplateIds);
-	const test = visible(lists.testTemplateIds);
+	const practice = lists.practiceTemplateIds.filter((id) => !usable || usable.published.has(id));
+	const test = lists.testTemplateIds.filter((id) => !usable || usable.testable.has(id));
 	const practiceHref = typingLink(
 		practice,
 		Math.ceil(MIN_PRACTICE_QUESTIONS / Math.max(1, practice.length)),
@@ -147,7 +156,7 @@ export function objectiveStudy(
 
 	let state: ObjectiveStudy['mastery'] = null;
 	if (test.length > 0) {
-		state = published && mastery ? seriesMastery(test, mastery) : 'unavailable';
+		state = usable && mastery ? seriesMastery(test, mastery) : 'unavailable';
 	}
 	return {
 		practiceHref: practiceHref && withReturn(practiceHref),
@@ -164,23 +173,21 @@ export async function loadStudentObjectives<T extends ObjectiveLists>(
 	supabase: SupabaseClient<Database>,
 	input: { items: readonly T[]; studentId: string; chapterId: string }
 ): Promise<(T & { study: ObjectiveStudy })[]> {
-	const published = await readPublishedIds(supabase, [
+	const usable = await readUsableTemplates(supabase, [
 		...new Set(input.items.flatMap((i) => [...i.practiceTemplateIds, ...i.testTemplateIds]))
 	]);
-	const visible = (ids: string[]) => ids.filter((id) => published?.has(id));
-	const mastery = published
-		? await readStudentMastery(
-				supabase,
-				input.studentId,
-				input.items.flatMap((i) => visible(i.testTemplateIds)),
-				{ ignoreHelped: true }
-			)
+	const practice = (item: T) => item.practiceTemplateIds.filter((id) => usable?.published.has(id));
+	const test = (item: T) => item.testTemplateIds.filter((id) => usable?.testable.has(id));
+	const mastery = usable
+		? await readStudentMastery(supabase, input.studentId, input.items.flatMap(test), {
+				provenOnly: true
+			})
 		: null;
 	return input.items.map((item) => ({
 		...item,
-		practiceTemplateIds: visible(item.practiceTemplateIds),
-		testTemplateIds: visible(item.testTemplateIds),
-		study: objectiveStudy(item, published, mastery, (href) =>
+		practiceTemplateIds: practice(item),
+		testTemplateIds: test(item),
+		study: objectiveStudy(item, usable, mastery, (href) =>
 			fromStudentChapter(href, input.chapterId)
 		)
 	}));
