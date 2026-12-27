@@ -65,6 +65,37 @@ describe('addChecklistItem', () => {
 		);
 	});
 
+	it('transmet le groupe et les deux listes de modèles', async () => {
+		addChecklistItem.mockResolvedValue({ data: { id: 'o1' }, error: null });
+		await actions.addChecklistItem!(
+			evenement({
+				content: 'Je sais factoriser',
+				description: '',
+				groupName: ' Formes ',
+				practiceTemplateIds: `["${CHAPITRE}"]`,
+				testTemplateIds: '[]'
+			})
+		);
+		expect(addChecklistItem).toHaveBeenCalledWith(
+			CHAPITRE,
+			expect.objectContaining({
+				description: null,
+				groupName: 'Formes',
+				practiceTemplateIds: [CHAPITRE],
+				testTemplateIds: []
+			}),
+			expect.anything()
+		);
+	});
+
+	it('refuse une liste de modèles illisible, sans écrire', async () => {
+		const r = await actions.addChecklistItem!(
+			evenement({ content: 'Je sais factoriser', testTemplateIds: 'cassé' })
+		);
+		expect(statut(r)).toBe(400);
+		expect(addChecklistItem).not.toHaveBeenCalled();
+	});
+
 	it('refuse un objectif vide, sans écrire', async () => {
 		const r = await actions.addChecklistItem!(evenement({ content: '   ' }));
 		expect(statut(r)).toBe(400);

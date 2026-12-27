@@ -42,6 +42,7 @@ import {
 } from '#lib/server/chapter-series.ts';
 import {
 	createChecklistItemSchema,
+	objectiveFormFields,
 	updateChecklistItemSchema
 } from '#lib/server/validation/chapters.ts';
 import { linkSeriesSchema, setSeriesFormSchema } from '#lib/server/validation/chapter-series.ts';
@@ -726,10 +727,7 @@ export const actions: Actions = {
 		const templateId = await requireOwnedTemplate(params.templateId, user.id, locals.supabase);
 
 		const formData = await request.formData();
-		const validation = createTemplateChecklistItemSchema.safeParse({
-			content: formData.get('content'),
-			description: (formData.get('description') as string | null) || undefined
-		});
+		const validation = createTemplateChecklistItemSchema.safeParse(objectiveFormFields(formData));
 		if (!validation.success) {
 			return fail(400, { error: validation.error.issues[0].message, action: 'addChecklistItem' });
 		}
@@ -759,14 +757,7 @@ export const actions: Actions = {
 
 		const formData = await request.formData();
 		const itemId = uuidSchema.safeParse(formData.get('itemId'));
-		const validation = updateChecklistItemSchema.safeParse(
-			Object.fromEntries(
-				Object.entries({
-					content: formData.get('content') ?? undefined,
-					description: formData.get('description') ?? undefined
-				}).filter(([, v]) => v !== undefined)
-			)
-		);
+		const validation = updateChecklistItemSchema.safeParse(objectiveFormFields(formData));
 		if (!itemId.success || !validation.success) {
 			return fail(400, { error: 'Objectif invalide', action: 'updateChecklistItem' });
 		}

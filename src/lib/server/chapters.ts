@@ -139,6 +139,9 @@ function convertChecklistItem(db: DbChapterChecklistItem): ChapterChecklistItem 
 		chapterId: chapterIdOf(db),
 		content: db.content,
 		description: db.description,
+		groupName: db.group_name,
+		practiceTemplateIds: db.practice_template_ids,
+		testTemplateIds: db.test_template_ids,
 		displayOrder: db.display_order,
 		sectionId: db.section_id,
 		sectionOrder: db.section_order,
@@ -663,6 +666,9 @@ export async function insertChecklistItem(
 			...ownerInsert(proprietaire),
 			content: data.content,
 			description: data.description ?? null,
+			group_name: data.groupName ?? null,
+			practice_template_ids: data.practiceTemplateIds ?? [],
+			test_template_ids: data.testTemplateIds ?? [],
 			display_order: displayOrder,
 			...placementColumns(placement)
 		})
@@ -714,6 +720,11 @@ export async function updateChecklistItem(
 	if (data.content !== undefined) updateData.content = data.content;
 	if (data.description !== undefined) updateData.description = data.description;
 	if (data.displayOrder !== undefined) updateData.display_order = data.displayOrder;
+	if (data.groupName !== undefined) updateData.group_name = data.groupName;
+	if (data.practiceTemplateIds !== undefined) {
+		updateData.practice_template_ids = data.practiceTemplateIds;
+	}
+	if (data.testTemplateIds !== undefined) updateData.test_template_ids = data.testTemplateIds;
 
 	const { data: item, error } = await supabase
 		.from('chapter_checklist_items')

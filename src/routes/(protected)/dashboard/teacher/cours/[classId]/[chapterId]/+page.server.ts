@@ -64,6 +64,7 @@ import {
 import { createTemplateFromChapterSchema } from '#lib/server/validation/chapter-templates.ts';
 import {
 	createChecklistItemSchema,
+	objectiveFormFields,
 	updateChecklistItemSchema
 } from '#lib/server/validation/chapters.ts';
 import type {
@@ -84,6 +85,7 @@ import {
 } from '#lib/server/chapter-blockly.ts';
 import { getTeacherTestMode } from '#lib/server/test-mode.ts';
 import { loadCheckTable } from '#lib/server/chapter-check-table.ts';
+import { loadObjectiveMastery } from '#lib/server/objective-mastery.ts';
 import { UnreleasedAssessmentError } from '#lib/server/journal-assessments.ts';
 
 const logger = createServerLogger(
@@ -248,6 +250,9 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		chapterId,
 		content: c.content,
 		description: c.description,
+		groupName: c.group_name,
+		practiceTemplateIds: c.practice_template_ids,
+		testTemplateIds: c.test_template_ids,
 		displayOrder: c.display_order,
 		sectionId: c.section_id,
 		sectionOrder: c.section_order,
@@ -443,11 +448,18 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 
 	// Le tableau du bloc « Je vérifie que j'ai compris » : élèves × séries
 	// publiées (bilan-chapitre, PR 4). `null` = aucune série publiée dans le bloc.
-	const checkTable = await loadCheckTable(locals.supabase, {
-		series: chapterSeriesResult.data ?? [],
-		sections,
-		students: studentList
-	});
+	// Et l'état calculé des objectifs qui ont des modèles « me tester ».
+	const [checkTable, objectiveMastery] = await Promise.all([
+		loadCheckTable(locals.supabase, {
+			series: chapterSeriesResult.data ?? [],
+			sections,
+			students: studentList
+		}),
+		loadObjectiveMastery(locals.supabase, {
+			items: checklistItems,
+			studentIds: studentList.map((s) => s.id)
+		})
+	]);
 
 	// Le modèle dont ce chapitre est issu — `null` s'il n'en a aucun.
 	//
@@ -497,6 +509,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		checklistProgress: checklistProgress || [],
 		students: studentList,
 		checkTable,
+		objectiveMastery,
 		templateInstantiation
 	};
 };
@@ -602,13 +615,10 @@ export const actions: Actions = {
 		const formData = await request.formData();
 		// Le chapitre vient de l'adresse, pas du formulaire : sans lui, le schéma
 		// refusait chaque ajout (400, 2026-10-14).
-		const data = {
-			chapterId,
-			content: formData.get('content') as string,
-			description: (formData.get('description') as string) || undefined
-		};
-
-		const validation = createChecklistItemSchema.safeParse(data);
+		const validation = createChecklistItemSchema.safeParse({
+			...objectiveFormFields(formData),
+			chapterId
+		});
 		if (!validation.success) {
 			return fail(400, { error: validation.error.issues[0].message, action: 'addChecklistItem' });
 		}
@@ -658,14 +668,7 @@ export const actions: Actions = {
 			return fail(403, { error: 'Accès refusé', action: 'updateChecklistItem' });
 		}
 
-		const data = {
-			content: formData.get('content') as string | undefined,
-			description: formData.get('description') as string | undefined
-		};
-
-		const cleanData = Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined));
-
-		const validation = updateChecklistItemSchema.safeParse(cleanData);
+		const validation = updateChecklistItemSchema.safeParse(objectiveFormFields(formData));
 		if (!validation.success) {
 			return fail(400, {
 				error: validation.error.issues[0].message,

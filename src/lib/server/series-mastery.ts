@@ -134,11 +134,15 @@ export async function readStudentMastery(
  * Accès : aucun nouveau. Le prof lit les réponses de ses élèves
  * (`skill_attempts_select_teacher`, `is_my_student`) ; un élève qui n'est pas le
  * sien ne rend aucune ligne (case grise), jamais une erreur.
+ *
+ * `ignoreHelped` (objectifs, David 2026-12-27) : écarte toute réponse donnée
+ * coup de pouce ouvert, juste ou fausse. Les séries, elles, les comptent.
  */
 export async function readClassMastery(
 	supabase: SupabaseClient<Database>,
 	studentIds: readonly string[],
-	templateIds: readonly string[]
+	templateIds: readonly string[],
+	{ ignoreHelped = false }: { ignoreHelped?: boolean } = {}
 ): Promise<Map<string, TemplateMastery> | null> {
 	const students = [...new Set(studentIds)];
 	const ids = [...new Set(templateIds)];
@@ -148,15 +152,17 @@ export async function readClassMastery(
 		const rows = await readInBatches<ClassTraceRow>(
 			'Réponses de la classe',
 			ids,
-			(batch, from, to) =>
-				supabase
+			(batch, from, to) => {
+				const answers = supabase
 					.from('skill_attempts')
 					.select('student_id, template_id, created_at, success')
 					.in('student_id', students)
 					.in('template_id', batch)
-					.not('success', 'is', null)
+					.not('success', 'is', null);
+				return (ignoreHelped ? answers.eq('with_help', false) : answers)
 					.order('id')
-					.range(from, to)
+					.range(from, to);
+			}
 		);
 		const byStudent = new Map<string, MasteryTrace[]>(students.map((id) => [id, []]));
 		for (const r of rows) {

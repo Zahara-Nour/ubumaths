@@ -431,6 +431,7 @@
 	takenWorksheetIds={data.content.worksheets.map((w) => w.worksheetId)}
 	takenSeriesIds={data.content.series.map((s) => s.seriesId)}
 	availableBlockly={data.availableBlockly}
+	objectiveGroupNames={data.content.checklistItems.flatMap((c) => c.groupName ?? [])}
 	takenBlocklyIds={data.blockly.map((b) => b.blocklyExerciseId)}
 	onDocumentAdded={() => refreshAll()}
 />
