@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-27 : conception en cours, rien n'est codé._
 
-- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : trancher Q8, puis les questions restantes, puis écrire les comportements (nominal / limite / erreur) et les faire valider **avant de coder** · **En attente de David** : Q8 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
+- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : trancher Q9 (la dernière), puis écrire les comportements (nominal / limite / erreur) et les faire valider **avant de coder** · **En attente de David** : Q9 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-27)
 
@@ -35,6 +35,9 @@ comptes. L'âge compte aussi, mais après cette première distinction.
 - **D9** (Q6) : cours particulier = **la même case d'accord du parent à tout âge**, avec un texte qui
   convient à tous (« Je suis le parent ou le responsable légal de <prénom>. J'accepte qu'il ou elle
   utilise Chiphre pour ses cours particuliers. », à affiner). Aucune question d'âge, même en Seconde.
+- **D10** (Q8) : en cours particulier, le **carnet de liaison est activé d'office** ; le parent reçoit
+  son lien dès que le compte est créé ou validé. Le mot du prof après chaque séance n'est pas retenu
+  dans ce chantier.
 
 ## Constats (code et prod lus le 2026-12-27)
 
@@ -53,8 +56,7 @@ comptes. L'âge compte aussi, mais après cette première distinction.
 
 ## Questions
 
-- **Q8 (posée)** : rendre des comptes aux parents : carnet activé d'office ? suffit-il ?
-- Q9 : élèves en classe : l'écran d'inscription doit-il mieux séparer élève et parent ?
+- **Q9 (posée)** : élèves en classe : l'écran d'inscription doit-il mieux séparer élève et parent ?
 
 ⚠️ Question d'accès à poser avant tout SQL : qui pourra lire l'adresse personnelle de l'élève et celle
 du parent ?
