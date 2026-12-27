@@ -911,17 +911,17 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'comptes_school_leaderboard(p_limit integer)': {
 		categorie: 'classement',
 		justification:
-			'auth.uid() requis, borné à my_school() ; rang, prénom, nombre du mois et is_me, sans identifiant'
+			'auth.uid() et has_full_access() requis, borné à my_school() ; rang, prénom, nombre du mois et is_me, sans identifiant'
 	},
 	'epures_school_leaderboard(p_limit integer)': {
 		categorie: 'classement',
 		justification:
-			'auth.uid() requis, borné à my_school() ; rang, prénom, nombre du mois et is_me, sans identifiant'
+			'auth.uid() et has_full_access() requis, borné à my_school() ; rang, prénom, nombre du mois et is_me, sans identifiant'
 	},
 	'peages_school_leaderboard(p_limit integer)': {
 		categorie: 'classement',
 		justification:
-			'auth.uid() requis, borné à my_school() ; rang, prénom, nombre du mois et is_me, sans identifiant'
+			'auth.uid() et has_full_access() requis, borné à my_school() ; rang, prénom, nombre du mois et is_me, sans identifiant'
 	},
 	'riddle_school_leaderboard(p_limit integer)': {
 		categorie: 'classement',

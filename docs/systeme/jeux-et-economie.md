@@ -533,6 +533,9 @@ _Vérifié le 2026-12-08._
 | Énigmes                                           | `src/routes/(protected)/dashboard/student/riddles/leaderboard/+page.server.ts` (`riddle_school_leaderboard`)                                                    | voir Doutes                                                           |
 | Succès                                            | `src/routes/api/achievements/leaderboard/+server.ts` → `get_achievement_leaderboard`                                                                            | —                                                                     |
 
+Les classements des Comptes, des Épures et des Péages refusent aussi en base un élève sans consentement
+parental valide (`has_full_access`, migration `20261227095315`) : aucune ligne, comme sur la page.
+
 Les scores qui nourrissent ces classements s'écrivent **par le serveur** : `upsert_2048_score`
 (lot 3, Q141) et `upsert_mathemo_score` (client service depuis `20261016100400` ; garde : client
 service seul : EXECUTE retiré à `authenticated` par `20261016100700` — la fonction
