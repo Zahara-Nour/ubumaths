@@ -16,6 +16,7 @@ import { practiceReturn } from '#lib/navigation/return-links.ts';
 const T1 = '11111111-1111-4111-8111-111111111111';
 const T2 = '22222222-2222-4222-8222-222222222222';
 const DRAFT = '33333333-3333-4333-8333-333333333333';
+const COURSE_CARD = '55555555-5555-4555-8555-555555555555';
 const CHAPTER = '99999999-9999-4999-8999-999999999999';
 
 type Row = Record<string, unknown>;
@@ -51,19 +52,28 @@ const TEMPLATES: Result = {
 	data: [
 		{ id: T1, status: 'published' },
 		{ id: T2, status: 'published' },
-		{ id: DRAFT, status: 'draft' }
+		{ id: DRAFT, status: 'draft' },
+		{ id: COURSE_CARD, status: 'published', options: { courseCard: true } }
 	],
 	error: null
 };
 const PANNE: Result = { data: null, error: { message: 'boom' } };
 
-function answer(template: string, day: string, success: boolean, help = false, student = 'e-1') {
+function answer(
+	template: string,
+	day: string,
+	success: boolean,
+	help = false,
+	student = 'e-1',
+	source = 'auto'
+) {
 	return {
 		student_id: student,
 		template_id: template,
 		created_at: `2026-12-${day}T09:00:00Z`,
 		success,
-		with_help: help
+		with_help: help,
+		source
 	};
 }
 
@@ -106,6 +116,26 @@ describe('loadStudentObjectives', () => {
 		expect(o.study.mastery).toEqual({ mastered: 1, total: 2, started: true });
 	});
 
+	it('réponses auto-évaluées (flash-cards, révision) ignorées, réussies ou ratées', async () => {
+		const self = (template: string, day: string, success: boolean, source = 'student_self') =>
+			answer(template, day, success, false, 'e-1', source);
+		const [o, vert] = await load(
+			{
+				data: [
+					self(T2, '20', true),
+					self(T2, '21', true, 'srs'),
+					answer(T1, '20', true),
+					answer(T1, '21', true),
+					self(T1, '22', false)
+				],
+				error: null
+			},
+			[objective('o-1', [], [T2]), objective('o-2', [], [T1])]
+		);
+		expect(o.study.mastery).toEqual({ mastered: 0, total: 1, started: false });
+		expect(vert.study.mastery).toEqual({ mastered: 1, total: 1, started: true });
+	});
+
 	it('« Me tester » : Saisie, une question par modèle publié, sans coup de pouce, retour au chapitre', async () => {
 		const [o] = await load({ data: [], error: null }, [objective('o-1', [], [T1, DRAFT, T2])]);
 		const { launch, params } = launchOf(o.study.testHref);
@@ -142,6 +172,18 @@ describe('loadStudentObjectives', () => {
 		expect(items.map((o) => o.study.mastery)).toEqual([null, null]);
 		expect(items.map((o) => o.study.testHref)).toEqual([null, null]);
 		expect(items[1].study.practiceHref).toBeNull();
+	});
+
+	it('carte de cours (auto-évaluée) : jamais dans « me tester », gardée dans « m’entraîner »', async () => {
+		const [seule, mixte] = await load({ data: [], error: null }, [
+			objective('o-1', [COURSE_CARD], [COURSE_CARD]),
+			objective('o-2', [], [T1, COURSE_CARD])
+		]);
+		expect(seule.study.mastery).toBeNull();
+		expect(seule.study.testHref).toBeNull();
+		expect(seule.study.practiceHref).toContain(COURSE_CARD);
+		expect(mixte.study.mastery).toEqual({ mastered: 0, total: 1, started: false });
+		expect(mixte.study.testHref).not.toContain(COURSE_CARD);
 	});
 
 	it('aucun brouillon ni disparu ne part vers l’élève', async () => {

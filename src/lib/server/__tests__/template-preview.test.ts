@@ -74,7 +74,7 @@ function entree(content: Partial<TemplatePreviewInput['content']> = {}): Templat
 			[BLOCS_ARCHIVE, { title: 'Ancien', archived: true }]
 		]),
 		notions: new Map([[NOTION, { id: NOTION, name: 'Continuité', part: null }]]),
-		publishedTemplateIds: new Set([MODELE])
+		usableTemplates: { published: new Set([MODELE]), testable: new Set([MODELE]) }
 	};
 }
 
@@ -210,7 +210,7 @@ describe('buildTemplatePreview', () => {
 		expect(lu.study.testHref).toContain(`depuis=apercu-modele&modele=${MODELE}`);
 		expect(lu.study.testHref).not.toContain(SERIE);
 
-		input.publishedTemplateIds = null;
+		input.usableTemplates = null;
 		expect(objectif(buildTemplatePreview(input)).study.mastery).toBe('unavailable');
 	});
 

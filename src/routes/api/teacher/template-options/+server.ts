@@ -27,7 +27,9 @@ export const GET: RequestHandler = async ({ locals, setHeaders }) => {
 				(from, to) =>
 					locals.supabase
 						.from('question_templates')
-						.select('id, title, grades, level, status, classification_node_id')
+						.select(
+							'id, title, grades, level, status, classification_node_id, course_card:options->courseCard'
+						)
 						.order('id')
 						.range(from, to),
 				'des modèles de questions'
@@ -51,6 +53,7 @@ export const GET: RequestHandler = async ({ locals, setHeaders }) => {
 				grades: r.grades ?? [],
 				level: r.level,
 				draft: r.status !== 'published',
+				courseCard: r.course_card === true,
 				notion: r.classification_node_id ? (nodeNames.get(r.classification_node_id) ?? null) : null
 			}))
 			.sort((a, b) => collator.compare(a.title, b.title) || (a.level ?? 0) - (b.level ?? 0));

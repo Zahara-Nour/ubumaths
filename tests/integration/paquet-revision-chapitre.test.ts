@@ -549,24 +549,25 @@ describe('paquet de révision calculé du chapitre', () => {
 				(await submit(student, chapterVisible, { templateId: T.outside, grade: 3 })).status
 			).toBe(200);
 
-			// Deux jours justes sans aide, puis une fausse coup de pouce ouvert : elle ne compte pas
+			// Deux jours justes sans aide, puis une fausse coup de pouce ouvert et une auto-évaluée : aucune ne compte
 			await service
 				.from('skill_attempts')
 				.delete()
 				.eq('student_id', student.id)
 				.eq('template_id', T.regular);
 			const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
-			for (const [ago, success, help] of [
-				[3, true, false],
-				[2, true, false],
-				[1, false, true]
+			for (const [ago, success, help, source] of [
+				[4, true, false, 'auto'],
+				[3, true, false, 'auto'],
+				[2, false, true, 'auto'],
+				[1, false, false, 'student_self']
 			] as const) {
 				await insertRow('skill_attempts', {
 					student_id: student.id,
 					template_id: T.regular,
 					success,
 					with_help: help,
-					source: 'auto',
+					source,
 					created_at: day(ago)
 				});
 			}
