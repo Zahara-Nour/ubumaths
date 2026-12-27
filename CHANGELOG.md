@@ -2,6 +2,58 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.186.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.185.0...v0.186.0) (2026-12-27)
+
+### ✨ Features
+
+- **cours-particuliers:** heures prises dans l'agenda du prof en ajoutant un cours ([4e21624](https://github.com/Zahara-Nour/ubumaths/commit/4e216241befb634d6b811837d6cbad0796520547))
+- **cours:** objectifs du second degré rangés dans « Les exercices » ([a668ab2](https://github.com/Zahara-Nour/ubumaths/commit/a668ab20fcefa999a07bad2d8a757e362880c34e))
+- **cours:** retirer d'un modèle de chapitre les séries remplacées par ses objectifs ([a206f0f](https://github.com/Zahara-Nour/ubumaths/commit/a206f0f43b373a5acaf6c5196d19d8b5defb1d82))
+- **cours:** script des objectifs d'un chapitre, fichier du second degré ([690944c](https://github.com/Zahara-Nour/ubumaths/commit/690944c60cdd85bf88b27cbbd5df61b39021d719))
+- **questions:** choix visibles au lieu de mots à deviner, journal à jour ([89e9f42](https://github.com/Zahara-Nour/ubumaths/commit/89e9f42de3a796c738e6790326ab0df2e8787b84))
+- **questions:** modèles des objectifs « Équations » et « Signe et inéquations » ([08ad603](https://github.com/Zahara-Nour/ubumaths/commit/08ad6032dbc25f28b7067d7049fc5639a888332a))
+- **questions:** modèles des objectifs « Formes » du second degré de 1re spé ([7cc02bd](https://github.com/Zahara-Nour/ubumaths/commit/7cc02bdbc57edf42656e917816f6dcd7f739a61f))
+- **questions:** modèles des objectifs « Parabole et variations » du second degré ([6cb5c42](https://github.com/Zahara-Nour/ubumaths/commit/6cb5c426013be402b41557adc70352ec1eadb47f))
+- **questions:** modèles des objectifs « Problèmes et raisonnement » du second degré ([0b49b13](https://github.com/Zahara-Nour/ubumaths/commit/0b49b13ddc0779c9a542db36863031ee2a68b082))
+- **questions:** modèles des objectifs « Racines et factorisation » du second degré ([acb9917](https://github.com/Zahara-Nour/ubumaths/commit/acb9917e534d7aabd5196626e7943ea2951967ca))
+- **questions:** rangement des 103 modèles du second degré (1re spé) ([2867633](https://github.com/Zahara-Nour/ubumaths/commit/2867633b54421f287683c0a6566e86c5b0fa2e3a))
+
+### 🐛 Bug Fixes
+
+- **correction:** cadre vert et pastille au lieu des étiquettes d'un choix corrigé (V431) ([473f62a](https://github.com/Zahara-Nour/ubumaths/commit/473f62aa5ae0843014a7a1070b40ffae16d682ea))
+- **cours-particuliers:** lecture d'agenda bornée, lien absent des journaux, dates listées ([86264d9](https://github.com/Zahara-Nour/ubumaths/commit/86264d9aaf61c1eb387aee63402ae7ee860cd95c))
+- **cours:** progression des élèves sur les seuls objectifs publiés, « le Galopin » (D66 D67) ([9288ab6](https://github.com/Zahara-Nour/ubumaths/commit/9288ab63fc71d0b86f2c818a68cb221fc9d09e23))
+- **cours:** retrait des séries, id inconnu refusé et copie publiée signalée ([7b9ecb0](https://github.com/Zahara-Nour/ubumaths/commit/7b9ecb07d400337304c1b21b5a0d2b5f038e3274))
+- **cours:** script des objectifs, doublons, ordre et rang des exercices Blocs ([40db48c](https://github.com/Zahara-Nour/ubumaths/commit/40db48c8aee0db93208157c31e620080cca55f0f))
+- **mathast:** accents des textes du solveur, limites, variations, signes et matrices (L278) ([64d53a5](https://github.com/Zahara-Nour/ubumaths/commit/64d53a56fbd0c635bda1487d58a85117f7142488))
+- **questions:** 0113c53d, choix à cocher au lieu de mots à deviner (V430) ([e183f2e](https://github.com/Zahara-Nour/ubumaths/commit/e183f2e7dc545a35c8ffc45b3e416bc3e4419744))
+
+### 📚 Documentation
+
+- **cours-particuliers:** chantier clos après la PR 5, journal archivé, écart M85 ([0898efd](https://github.com/Zahara-Nour/ubumaths/commit/0898efd426a1a083df1629e31673f6c3a802efb5))
+- **ecarts:** lot mathast-accents fini, L278 clos ([#4738](https://github.com/Zahara-Nour/ubumaths/issues/4738)) ([86853cc](https://github.com/Zahara-Nour/ubumaths/commit/86853cce08102b203de70de8cae86e48d51aaa35))
+- **ecarts:** lot series-correction-telephone clos, V431 barré ([#4740](https://github.com/Zahara-Nour/ubumaths/issues/4740)) ([742cb20](https://github.com/Zahara-Nour/ubumaths/commit/742cb2001839c768a8e68cf0d590c60628f5fd17))
+- **ecarts:** lot succes-code-mort clos, M84 barré ([#4736](https://github.com/Zahara-Nour/ubumaths/issues/4736)) ([9a77ec2](https://github.com/Zahara-Nour/ubumaths/commit/9a77ec2468f0d90873768c49bdea6fc5b6f6a6fb))
+- **ecarts:** mots d'une case jamais montrés, étiquette sur une formule (V430, V431) ([0366f47](https://github.com/Zahara-Nour/ubumaths/commit/0366f479c5cef545858197bf63c5bc04c9ca7d51))
+- **serveur:** accès service_role de l'agenda du professeur ([8fd1aaa](https://github.com/Zahara-Nour/ubumaths/commit/8fd1aaa6f26dffbb20bb24167738202241d81d04))
+- **skills:** objectifs-chapitre, donner ses objectifs à un chapitre ([3d0affd](https://github.com/Zahara-Nour/ubumaths/commit/3d0affd43009dfcc1af0755a644cbe1fa32e9f7a))
+- **wip:** ecarts-lots, lots succes-code-mort, series-correction-telephone, modeles-pool, chapitre-prof, evaluation-dernier-cours, mathast-accents pris ([ddfe330](https://github.com/Zahara-Nour/ubumaths/commit/ddfe330f5e1cf82c1d1a1f8ab9ad746f8f75ffb9))
+- **wip:** ecarts-lots, sept écarts rangés ([f7ea9e3](https://github.com/Zahara-Nour/ubumaths/commit/f7ea9e35fd3d091c567bad8fa2d7e63764a54ac2))
+- **wip:** ecarts-modeles-pool mergé, publication en attente de David ([1d55796](https://github.com/Zahara-Nour/ubumaths/commit/1d5579692fc597130a2c383863bff672cc7a5b4a))
+- **wip:** ecarts-modeles-pool, le champ pool reste (décision de David) ([03ee14e](https://github.com/Zahara-Nour/ubumaths/commit/03ee14ede868889bc57caa3058bf24d6057ca1ea))
+- **wip:** journal du lot ecarts-modeles-pool, constat et phase 0 ([c53482f](https://github.com/Zahara-Nour/ubumaths/commit/c53482f2cc9061a70428abf13dcdf93f091714e0))
+- **wip:** journal du lot series-correction-telephone, V431 reproduit ([7317e27](https://github.com/Zahara-Nour/ubumaths/commit/7317e27d617ba2abe290b2282779b113f1b7b546))
+- **wip:** lot chapitre-prof clos ([#4741](https://github.com/Zahara-Nour/ubumaths/issues/4741)), en attente de mise en prod ([e86353a](https://github.com/Zahara-Nour/ubumaths/commit/e86353a399ac5b46c80a61c140e25411aa6ac375))
+- **wip:** lot chapitre-prof, corrigé ([d26724f](https://github.com/Zahara-Nour/ubumaths/commit/d26724f608d0f6664b15af0abf10048bae8d6d79))
+- **wip:** lot chapitre-prof, journal et phase 0 ([dde8cbe](https://github.com/Zahara-Nour/ubumaths/commit/dde8cbed780653951b7e6dd21afccd90c51f2c3f))
+- **wip:** objectifs-chapitre, 103 modèles publiés ([c391fa9](https://github.com/Zahara-Nour/ubumaths/commit/c391fa927181390e52cb842d900a337a0e3f79d5))
+- **wip:** objectifs-chapitre, 103 modèles rangés en prod, reste la relecture ([f638fa2](https://github.com/Zahara-Nour/ubumaths/commit/f638fa2d1e7726f1b0fe44cc367a2400d4361680))
+- **wip:** objectifs-chapitre, 103 modèles validés, publication à lancer ([bb0d073](https://github.com/Zahara-Nour/ubumaths/commit/bb0d073d13690cbda89f635b4057bb885774c2f4))
+- **wip:** objectifs-chapitre, 32 objectifs écrits en prod ([4e29258](https://github.com/Zahara-Nour/ubumaths/commit/4e292583dbebe6354a72b5f08294be868200ecdb))
+- **wip:** objectifs-chapitre, 7 séries en double retirées en prod ([9c39a07](https://github.com/Zahara-Nour/ubumaths/commit/9c39a078c4558f8220651e3885e54d30f72a0775))
+- **wip:** objectifs-chapitre, adresses de relecture des 103 brouillons ([db9305d](https://github.com/Zahara-Nour/ubumaths/commit/db9305dd6233e829dda7cb0061636b342ec5d762))
+- **wip:** pool reste au chantier à part, lot modeles-pool prêt ([270c3d6](https://github.com/Zahara-Nour/ubumaths/commit/270c3d696dd9f14bd79765774dba318f51c134f7))
+
 ## [0.185.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.184.0...v0.185.0) (2026-12-27)
 
 ### ✨ Features
