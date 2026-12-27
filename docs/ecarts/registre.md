@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V425 · L280 · M83 · C72 · D65 · T63 · E126
+Derniers numéros : V427 · L280 · M83 · C72 · D65 · T63 · E126
 
 ## Écarts
 
@@ -921,3 +921,5 @@ Derniers numéros : V425 · L280 · M83 · C72 · D65 · T63 · E126
 - L279 · bug latent · jeux · aux Comptes de Mère Ubu, « Réessayer » la gidouille passé minuit compte une seconde fois la réponse du Compte d'hier · preuve : à la main · à faire
 - L280 · bug latent · conformite · redactSecretUrl (src/lib/utils/analytics-redact.ts) ne masque pas le paramètre code de /auth/register et /auth/register/parent : le code d'une classe ouverte part en clair vers Vercel Analytics et le journal des erreurs ; vu à l'audit du chantier parcours-inscription (2026-12-27), antérieur · preuve : à la main · à faire
 - E126 · vérification à l'écran · interface · sur téléphone, le texte de la case « J'accepte les conditions générales… » des écrans /auth/register et /auth/register/parent se coupe en colonnes au lieu de se lire comme une phrase (les enfants de MyCheckbox sont disposés en ligne) ; vu sur la capture iPhone du 2026-12-27, antérieur · preuve : à la main · à faire
+- V426 · bug visible · mathAST · développer ((√6 + √2)/4)² écrit 1/2 + √2√6/8 au lieu de 1/2 + √3/4 : un produit de racines n'est pas calculé dans une fraction (cos(π/12) ; revue de V411) · preuve : à la main · à faire
+- V427 · bug visible · mathAST · développer ((e^(ix) − e^(−ix))/(2i))² (linéariser sin²) laisse i² au dénominateur et e^(−ix)e^(ix) non calculé (revue de V411) · preuve : à la main · à faire
