@@ -5,6 +5,9 @@
  * Endpoint: GET /api/achievements/leaderboard?context=minesweeper&limit=10
  * Purpose: Get top students ranked by achievement points
  *
+ * ⛔ Fermé (David, 2026-12-27) : la base refuse `get_achievement_leaderboard` à tout compte
+ * connecté, cette route répond donc 500. Aucune page ne l'appelle.
+ *
  * Query Parameters:
  * - context (required): Achievement context to filter by (minesweeper, questions, etc.)
  * - limit (optional): Maximum number of entries to return (default: 10, max: 100)

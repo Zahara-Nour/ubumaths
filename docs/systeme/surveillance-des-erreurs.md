@@ -686,8 +686,13 @@ _Vérifié le 2026-12-08._
   (`/auth/reset-password/parent`, paramètres retirés). La pile (`stack_trace`) et le fichier
   (`file_path`) y passent aussi depuis le 2026-12-20 (L214) : une erreur d'un script inline les
   situe à l'adresse de la page. Un test lie chaque route de `TOKEN_ROUTE_IDS`
-  (`referrer-policy.ts`) à son masque. Toutes les sources y passent : navigateur (`/api/errors/log`), requête
+  (`referrer-policy.ts`) à son masque. Le code de classe du lien d'inscription
+  (`/auth/register?code=…`, `/auth/register/parent?code=…`) devient `[code]` depuis le 2026-12-27
+  (L280) ; ce masque ne touche pas le `code` des autres pages (`/python`). Toutes les sources y passent : navigateur (`/api/errors/log`), requête
   lente et exception de `hooks.server.ts`.
+- L'exception de `hooks.server.ts` range les paramètres de l'adresse dans `context.search_params` :
+  leurs valeurs sont masquées (`maskedSearchParams`, `report-page-url.ts`), sauf les réglages
+  d'affichage connus (2026-12-27, L280).
 - Les valeurs texte du `context` passent aussi par `redactSecretUrl` (`redactValue` dans
   `sanitizeObject`, depuis le 2026-11-25) : `freezeDetection` y range l'URL de la page
   (`context.url` d'une tâche longue ou d'un gel), que le masquage de `url` ne voyait pas.

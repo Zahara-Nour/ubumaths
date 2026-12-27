@@ -38,6 +38,11 @@ const logger = createServerLogger('server/class-sessions');
 export interface ClassSessionCalendar {
 	/** Weekdays the class meets (JS convention, 0 = Sunday). */
 	weekdays: number[];
+	/**
+	 * Cours datés non annulés (cours particuliers, `class_lessons`), des 30 jours d'avant la
+	 * date de référence jusqu'au dernier prévu. Absent ou vide pour une classe du lycée.
+	 */
+	lessonDates?: string[];
 	/** Holiday periods of the school year covering the reference date. */
 	holidays: HolidayPeriod[];
 	/** Last date the calendar extends to — school year end, or a year out. */
@@ -64,6 +69,9 @@ export interface ClassSessionCalendar {
 // ============================================================================
 // CONSTANTS
 // ============================================================================
+
+/** Cours datés lus avant la date de référence (portée de `lastSessionOnOrBefore`). */
+const LESSON_LOOK_BACK_DAYS = 30;
 
 /** Fallback horizon when the class's school has no school year on record. */
 const FALLBACK_HORIZON_DAYS = 365;
@@ -95,11 +103,21 @@ export async function getClassSessionCalendar(
 	classId: string,
 	referenceDate: string
 ): Promise<ClassSessionCalendar> {
-	const [{ data: schedules, error: schedulesError }, { data: classData, error: classError }] =
-		await Promise.all([
-			supabase.from('class_schedules').select('day_of_week').eq('class_id', classId),
-			supabase.from('classes').select('school_id').eq('id', classId).single()
-		]);
+	const [
+		{ data: schedules, error: schedulesError },
+		{ data: classData, error: classError },
+		{ data: lessons, error: lessonsError }
+	] = await Promise.all([
+		supabase.from('class_schedules').select('day_of_week').eq('class_id', classId),
+		supabase.from('classes').select('school_id').eq('id', classId).single(),
+		supabase
+			.from('class_lessons')
+			.select('lesson_date')
+			.eq('class_id', classId)
+			.eq('status', 'planned')
+			.gte('lesson_date', addDays(referenceDate, -LESSON_LOOK_BACK_DAYS))
+			.order('lesson_date')
+	]);
 
 	if (schedulesError) {
 		logger.error('[class-sessions] Emploi du temps illisible :', schedulesError);
@@ -110,14 +128,28 @@ export async function getClassSessionCalendar(
 		throw new Error(classError.message);
 	}
 
+	if (lessonsError) {
+		logger.error('[class-sessions] Cours datés illisibles :', lessonsError);
+		throw new Error(lessonsError.message);
+	}
+
 	const weekdays = (schedules ?? []).map((row) => row.day_of_week);
+	const lessonDates = (lessons ?? []).map((row) => row.lesson_date);
 	const { holidays, until, betweenSchoolYears } = await getSchoolCalendar(
 		supabase,
 		classData?.school_id ?? null,
 		referenceDate
 	);
 
-	return { weekdays, holidays, until, hasSchedule: weekdays.length > 0, betweenSchoolYears };
+	return {
+		weekdays,
+		lessonDates,
+		holidays,
+		until,
+		// Plus aucun cours daté à venir : date libre, sinon le menu vide bloquerait la saisie.
+		hasSchedule: weekdays.length > 0 || lessonDates.some((date) => date > referenceDate),
+		betweenSchoolYears
+	};
 }
 
 /**
@@ -212,6 +244,7 @@ export function toSessionOptions(
 ): SessionDatesOptions {
 	return {
 		weekdays: calendar.weekdays,
+		dates: calendar.lessonDates,
 		after: entryDate,
 		until: calendar.until,
 		holidays: calendar.holidays,

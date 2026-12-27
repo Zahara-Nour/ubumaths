@@ -195,10 +195,13 @@ _Vérifié le 2026-12-08._
 <MyCheckbox checked={allVisibleSelected} onCheckedChange={toggleSelectAll} />
 
 <!-- Checkbox with custom label content (snippet) -->
-<MyCheckbox bind:checked={agree}>
-	J'accepte les <a href="/cgu">conditions</a>
+<MyCheckbox bind:checked={agree} labelClass="leading-snug">
+	<span>J'accepte les <a href="/cgu">conditions</a></span>
 </MyCheckbox>
 ```
+
+⚠️ **Une phrase qui contient un lien se met dans un seul `<span>`** : l'étiquette est en `flex`,
+chaque enfant direct (morceau de texte, lien) y devient une colonne, illisible au téléphone (E126).
 
 Exemples réels : `DisplayOptionsEditor.svelte` (série de checkboxes), `ChecklistSection.svelte` (onCheckedChange sans bind), `PomodoroSettings.svelte` (onchange alias).
 

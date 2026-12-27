@@ -472,6 +472,9 @@ export async function getAchievementLeaderboard(
 		// réduisait alors à soi, ses camarades et ses amis — avec des rangs et
 		// des totaux faux, sans erreur ni log.
 		//
+		// ⛔ Fermée aux comptes connectés (David, 2026-12-27) : avec le client d'un
+		// utilisateur, l'appel échoue (42501). Aucune page ne s'en sert.
+		//
 		// `get_achievement_leaderboard` est SECURITY DEFINER : elle voit tout le
 		// monde, et ne rend qu'un nom pseudonymisé (« Marie D. ») plus l'avatar.
 		//

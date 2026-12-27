@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-27, PR 3 en cours._
 
-- **État** : PR 1 (#4708) et PR 2 (#4714) mergées, migration `20261227094748` en prod ; code pas encore déployé (`deploy:prod` : David). **PR 3 (S4) codée, relue (code et sécurité), corrigée, `main` intégré, PAS de PR ouverte.** Verts : unitaires, client, intégration 55/55, `test:definer-guard`, `check:incremental`, parcours complet à l'écran (`.captures/essai-s4.ts`, non suivi)
-- **Prochaine action** : (1) coder « Adresse mal tapée » (tranché) ; (2) preuve « rouge sans la migration » sur la pile de TEST, puis `db:test:reset` ; (3) `types:cliquet`, `db:types:verifier`, `docs:check-a-jour --depuis origin/main` ; (4) PR, `check:migrations --pr`, merge, `db:migrate` (`20261227102615`, additive ; lister avant) ; puis PR 4 = S3
+- **État** : PR 1 (#4708) et PR 2 (#4714) mergées, migration `20261227094748` en prod ; code pas encore déployé (`deploy:prod` : David). **PR 3 (S4) terminée sur sa branche** : revues faites, relecture sans bloquant, intégration verte (et rouge sans la migration), écran vérifié ; PR ouverte, CI à suivre
+- **Prochaine action** : merge de la PR 3, puis `db:migrate` (`20261227102615`, additive ; lister avant, aucune autre en attente) ; ensuite PR 4 = S3 (compte existant)
 - **En attente de David** : rien
 - **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) ; ajouter un élève à un groupe existant active le carnet de tout le groupe, même coupé par le prof ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; écarts laissés hors lot : L280, E126
 - **Worktree / branche** : `ubumaths-wt-parcours-inscription` / `feat/parcours-inscription-adresse-eleve`
@@ -115,6 +115,9 @@ PR 2 à 4 : tests d'intégration, `code-reviewer` et `security-auditor`.
 - `profiles.email` compte comme « prise » ; profil en échec → l'ancienne adresse est remise.
 - Contrôles refaits au clic (adresse d'un parent), et avant l'envoi du lien de mot de passe.
 - Lien de mot de passe masqué dans la mesure d'audience (défaut antérieur).
+- `pending_taken`, `email_sent_at`, `confirm_attempts` fermés aux comptes connectés : le parent, qui a le
+  mot de passe de l'enfant, aurait appris qu'une adresse a déjà un compte.
+- Laissé : si un compte ouvert après coup prend l'adresse d'un élève, sa fiche ne le dit pas.
 
 ### Adresse mal tapée (décision de David, 2026-12-27)
 

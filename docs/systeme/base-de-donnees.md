@@ -231,6 +231,8 @@ Accès :
   `class_ids`, à ses cartes VIP ni aux champs de consentement
   (triggers `guard_profile_reserved_fields`, `guard_profile_consent_fields`, 42501). Il demande une amitié **dans son
   école seulement** (`same_school`).
+- **Cours datés** (`class_lessons`, cours particuliers) : l'élève lit ceux de ses classes
+  **actives** ; le professeur et l'admin lisent et écrivent ; personne d'autre.
 - **Calendrier de l'école** (`school_years`, `school_holidays`, `academic_periods`, `class_schedules`) :
   l'élève lit l'emploi du temps de ses classes et les années, périodes et **vacances** de **son**
   école (`profiles.school_id`) ; les vacances depuis `20261215170547` (« Aujourd'hui » de « Mon
@@ -1408,7 +1410,8 @@ ne rend de ligne à un élève sans consentement parental valide (`has_full_acce
 `20261227095315` et `20261227102045`).
 Une tentative d'énigme ne se crée que par le serveur (`submit_riddle_attempt` via le client
 service ; plus de policy d'insertion pour l'élève ; le prof la valide, l'admin garde tous les droits) et `riddle_progress` est fermée à anon et
-`authenticated` (migration `20261016090200`). Réponse attendue et correction d'une énigme :
+`authenticated` (migration `20261016090200`). Le classement des succès (`get_achievement_leaderboard`), lu par
+aucune page, est fermé à tout compte connecté (migration `20261227102509`). Réponse attendue et correction d'une énigme :
 `riddle_solutions`, lisible et modifiable par l'auteur de l'énigme et l'admin seulement
 (migration `20261016100500`, test `tests/integration/enigmes-solutions-a-part.test.ts`) ; le
 code ne lit et n'écrit plus qu'elle (`src/lib/server/riddle-solutions.ts`, client service pour

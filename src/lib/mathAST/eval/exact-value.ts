@@ -16,7 +16,16 @@ import { canonicalForm } from '../normal';
 import { tidy } from '../tidy';
 import { decimalString, hasDecimalLiteral } from '../tidy/decimal';
 import { computeCost } from '../common/cost';
-import { delimiter, divide, euler, func, multiply, opposite, superscript } from '../factory';
+import {
+	delimiter,
+	divide,
+	euler,
+	func,
+	multiply,
+	opposite,
+	superscript,
+	variable
+} from '../factory';
 import {
 	isDelimiter,
 	isDivision,
@@ -79,7 +88,8 @@ export interface ExactValueOptions {
  *   d'une somme (`(1+√2)^{100}` développée) —, puis la moins chère ;
  * - une somme de fractions de même dénominateur s'écrit en une seule (Q23 :
  *   `(1 + √5)/2`) ;
- * - le logarithme d'un décimal tapé le garde (`ln(0,1)`, L170) ;
+ * - le logarithme d'un décimal tapé le garde (`ln(0,1)`, L170 ; `log(0,02)`, V418), même à
+ *   côté d'un autre décimal, écrit lui en fraction (`ln(0,1)+0,5 → 1/2 + ln(0,1)`, V417) ;
  * - le logarithme d'une puissance d'un seul entier s'écrit `n ln p` (`ln 8 →
  *   3 ln 2`, `ln(1/2) → −ln 2`) ; sinon il reste tel quel (`ln 6`), aucune
  *   décomposition en facteurs premiers (décision de David, 2026-10-24).
@@ -117,9 +127,14 @@ export function exactValueToShow(value: MathNode, options: ExactValueOptions = {
 	}
 	// Chaque candidate est jugée sous sa forme finale, dénominateur commun compris
 	// (`1/2 + √3/2` se compare en `(1 + √3)/2`)
-	const tidied = candidates.map((candidate) =>
-		withCommonDenominator(tidySafe(withLogarithmsOfPowers(tidySafe(toEulerPowers(candidate)))))
-	);
+	const finished = (candidate: MathNode) =>
+		withCommonDenominator(tidySafe(withLogarithmsOfPowers(tidySafe(toEulerPowers(candidate)))));
+	const tidied = candidates.map(finished);
+	// Une candidate déjà réduite à un nombre (`0,25^{0,5} + log(0,1) → −0,5`) l'emporte
+	if (source !== undefined && !tidied.some((candidate) => rationalOf(candidate) !== null)) {
+		const logarithmsKept = withDecimalLogarithmsKept(source);
+		if (logarithmsKept !== null) tidied.push(finished(logarithmsKept));
+	}
 	// Un décimal n'est gardé que s'il écrit exactement la valeur (Q22), ou dans un
 	// logarithme : `ln(0,1)`, pas `−ln 2 − ln 5` (L170, David, 2026-12-26)
 	const withoutDecimals = tidied.filter((candidate) => !hasDecimalOutsideLogarithm(candidate));
@@ -396,13 +411,42 @@ function withLogarithmsOfPowers(node: MathNode): MathNode {
 	});
 }
 
-/** Un décimal écrit ailleurs que dans l'argument d'un `ln` : `0,5√2`, pas `ln(0,1)`. */
+/** `ln` ou `log` : le décimal de leur argument reste tel que tapé (L170, V418). */
+const LOGARITHMS = new Set(['ln', 'log']);
+
+/** Un décimal écrit ailleurs que dans un logarithme : `0,5√2`, pas `ln(0,1)`. */
 function hasDecimalOutsideLogarithm(node: MathNode): boolean {
 	return hasDecimalLiteral(
 		mapNode(node, (current) =>
-			isFunction(current) && current.name === 'ln' ? func('ln', [numericNode('2')]) : current
+			isFunction(current) && LOGARITHMS.has(current.name) ? func('ln', [numericNode('2')]) : current
 		)
 	);
+}
+
+/**
+ * La source calculée, sauf ses logarithmes de décimaux, gardés tels que tapés :
+ * `ln(0,1) + 0,5` → `1/2 + ln(0,1)` (V417), `log(0,02) + cos(π/3)` →
+ * `1/2 + log(0,02)`. Chacun tient lieu de lettre pendant le calcul ; `log(0,01)`,
+ * qui vaut −2, se calcule. `null` si aucun n'est à garder.
+ */
+function withDecimalLogarithmsKept(source: MathNode): MathNode | null {
+	const kept = new Map<string, MathNode>();
+	const lettered = mapNode(source, (current) => {
+		if (!isFunction(current) || !LOGARITHMS.has(current.name)) return current;
+		if (!hasDecimalLiteral(current)) return current;
+		const value = normalizeSafe(current);
+		if (value === null || rationalOf(value) !== null) return current;
+		const letter = `logarithme:${toLatex(current)}`;
+		kept.set(letter, current);
+		return variable(letter);
+	});
+	if (kept.size === 0) return null;
+	const computed = normalizeSafe(lettered);
+	if (computed === null) return null;
+	const restored = mapNode(computed, (current) =>
+		current.type === 'variable' ? (kept.get(current.name) ?? current) : current
+	);
+	return withAbsoluteValuesOpened(restored) ?? restored;
 }
 
 /** `ln a / ln b`, au signe près : la forme de la borne d'un seuil de suite. */

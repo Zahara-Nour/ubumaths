@@ -33,7 +33,11 @@ describe('racine d’indice impair d’un entier négatif', () => {
 		['\\sqrt[3]{-27}', '-3'],
 		['\\sqrt[3]{-1}', '-1'],
 		['\\sqrt[3]{-(-8)}', '2'],
-		['2\\sqrt[3]{-8}', '-4']
+		['2\\sqrt[3]{-8}', '-4'],
+		// Le radicande calculé (V419)
+		['\\sqrt[5]{(-1)^3}', '-1'],
+		['\\sqrt[3]{(-2)^3}', '-2'],
+		['\\sqrt[3]{3-11}', '-2']
 	])('forme canonique de %s = %s', (input, expected) => {
 		expect(simplified(input)).toBe(expected);
 	});
@@ -64,5 +68,6 @@ describe('aucun faux positif', () => {
 		expect(simplified('\\sqrt[4]{-16}')).not.toBe('-2');
 		expect(simplified('\\sqrt{-4}')).not.toBe('-2');
 		expect(areEquivalent(parseLatex('\\sqrt[4]{-16}'), parseLatex('-2'))).toBe(false);
+		expect(areEquivalent(parseLatex('\\sqrt[4]{(-2)^3}'), parseLatex('-\\sqrt[4]{8}'))).toBe(false);
 	});
 });

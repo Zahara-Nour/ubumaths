@@ -675,6 +675,8 @@ rien révéler ; plafond atteint ou panne → leur message, sans formulaire. Ré
 le code d'une classe **ouverte** lit, sans compte, le nom de la classe et celui de l'école.
 L'écran du parent (`/auth/register/parent?code=…`) lit le même lien, avec les mêmes règles
 (2026-12-27) : passer de l'un à l'autre garde la classe, le parent ne recopie pas le code.
+Le code ne part ni vers l'analytique de Vercel ni dans le journal des erreurs : `redactSecretUrl`
+le remplace par `[code]` (L280).
 
 ### Inscription par le parent (`/auth/register/parent`)
 

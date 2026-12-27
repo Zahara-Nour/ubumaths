@@ -411,7 +411,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   [fiches-et-pdf.md](fiches-et-pdf.md)).
   Le marché écrit les siennes via `src/lib/server/marketplace/notifications.ts`.
 - **Bilan quotidien** : écrit en base par `run_daily_summaries` (pg_cron, chaque heure), à 18 h
-  dans le fuseau de l'école, le lendemain d'un jour où la classe a cours (`class_schedules`).
+  dans le fuseau de l'école, le lendemain d'un jour où la classe a cours (`class_schedules`, ou
+  un cours daté non annulé de `class_lessons`).
   Seul l'élève actif, hors compte de test, dont les gidouilles, bonus, cartes VIP ou
   avertissements ont changé la veille le reçoit (un avertissement retiré le jour même ne compte pas) ; une ligne `daily_summaries` par élève, classe et
   jour, donc pas de doublon si la tâche est relancée. Les chiffres sont dans `metadata`, la page

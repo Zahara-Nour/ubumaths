@@ -214,21 +214,24 @@
 					     is submitted deterministically. -->
 						<div class="space-y-1">
 							<input type="hidden" name="acceptTerms" value={acceptTerms ? 'true' : 'false'} />
-							<MyCheckbox bind:checked={acceptTerms}>
-								J'accepte les
-								<a
-									href={resolve('legal/cgu')}
-									target="_blank"
-									rel="noopener"
-									class="text-primary hover:underline">conditions générales d'utilisation</a
+							<MyCheckbox bind:checked={acceptTerms} labelClass="leading-snug">
+								<!-- Un seul bloc : l'étiquette est en flex, chaque enfant direct y ferait une colonne -->
+								<span
+									>J'accepte les
+									<a
+										href={resolve('legal/cgu')}
+										target="_blank"
+										rel="noopener"
+										class="text-primary hover:underline">conditions générales d'utilisation</a
+									>
+									et la
+									<a
+										href={resolve('legal/confidentialite')}
+										target="_blank"
+										rel="noopener"
+										class="text-primary hover:underline">politique de confidentialité</a
+									>.</span
 								>
-								et la
-								<a
-									href={resolve('legal/confidentialite')}
-									target="_blank"
-									rel="noopener"
-									class="text-primary hover:underline">politique de confidentialité</a
-								>.
 							</MyCheckbox>
 							{#if fieldError('acceptTerms')}
 								<p class="text-sm text-destructive">{fieldError('acceptTerms')}</p>

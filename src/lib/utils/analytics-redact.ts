@@ -17,6 +17,10 @@
  * Et pour les liens de partage d'un cours (`/cours/<jeton>`) et d'un cahier
  * (`/cahier/<jeton>`) : ils ouvrent le contenu d'une classe sans compte (L215).
  * Les sous-pages (`/fiche/<id>`, `/document/<id>`) restent lisibles.
+ *
+ * Et pour le code de classe du lien d'inscription (`/auth/register?code=<code>`,
+ * `/auth/register/parent?code=<code>`) : il fait entrer dans une classe ouverte
+ * (L280). Lui est un paramètre, pas un morceau du chemin.
  */
 
 // Constantes
@@ -44,6 +48,12 @@ const CONSENT_PATH =
  */
 const SHARE_PATH = /\/(cours|cahier)\/[A-Za-z0-9]{16,}/g;
 
+/**
+ * `?code=<code>` de `/auth/register` et `/auth/register/parent`, où qu'il soit parmi les
+ * paramètres. Ces deux pages seulement : le `?code=` de `/python` porte un programme.
+ */
+const CLASS_CODE_PARAM = /(\/auth\/register(?:\/parent)?\/?\?(?:[^\s?#"'<>]*&)?code=)[^\s&#"'<>]+/g;
+
 // Functions
 
 export function redactSecretUrl(url: string): string {
@@ -55,7 +65,8 @@ export function redactSecretUrl(url: string): string {
 		.replace(CONFIRM_EMAIL_PATH, '/auth/confirm-email/[token]')
 		.replace(PASSWORD_LINK, '$1')
 		.replace(CONSENT_PATH, '/consent/[token]')
-		.replace(SHARE_PATH, (_m, page: string) => `/${page}/[token]`);
+		.replace(SHARE_PATH, (_m, page: string) => `/${page}/[token]`)
+		.replace(CLASS_CODE_PARAM, '$1[code]');
 }
 
 /** À passer en `beforeSend` à Analytics et à Speed Insights. */

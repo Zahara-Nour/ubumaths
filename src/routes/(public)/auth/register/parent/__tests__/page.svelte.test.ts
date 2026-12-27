@@ -34,6 +34,27 @@ describe('page « J’inscris mon enfant »', () => {
 			.toHaveAttribute('href', '/auth/register');
 	});
 
+	// Le <label> de MyCheckbox est en flex : chaque enfant direct y devient une colonne (E126)
+	it('la phrase des conditions est un seul bloc dans son étiquette', async () => {
+		const { container } = await renderParent(null);
+
+		const link = page.getByRole('link', { name: "conditions générales d'utilisation" });
+		await expect.element(link).toBeVisible();
+		const label = link.element().closest('label');
+		const parts = [...(label?.childNodes ?? [])].filter((n) => n.textContent?.trim());
+		expect(parts).toHaveLength(1);
+		expect(parts[0].textContent?.replace(/\s+/g, ' ').trim()).toBe(
+			"J'accepte les conditions générales d'utilisation et la politique de confidentialité."
+		);
+
+		// Cliquer la phrase coche toujours la case
+		label?.click();
+		await expect.element(page.getByRole('checkbox')).toBeChecked();
+		expect(container.querySelector<HTMLInputElement>('input[name="acceptTerms"]')?.value).toBe(
+			'true'
+		);
+	});
+
 	it('lien valable : classe et école affichées, code caché, gardé au retour vers l’élève', async () => {
 		const { container } = await renderParent(VALID);
 

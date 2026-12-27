@@ -177,17 +177,51 @@ function withImaginaryFactorsReduced(product: MathNode): MathNode {
 		.reduce((left, right) => multiply(left, right, 'cross'));
 }
 
+/** `√n`, n entier écrit non nul. */
+function isRootOfInteger(node: MathNode): boolean {
+	const argument = squareRootArgument(node);
+	return argument !== null && (integerExponent(unwrapGrouping(argument)) ?? 0) > 0;
+}
+
+/**
+ * Les racines d'entiers en facteur multipliées (`√2√6 → 2√3`), aussi au numérateur
+ * d'une fraction en facteur (`(√3√6/8)i`), les autres facteurs tels quels. Seulement elles : une racine d'une somme (`√(10 + 2√5)`) calculée dans
+ * un seul terme ne se réduirait plus avec les autres (revue de V411).
+ */
+function withIntegerRootsMultiplied(product: MathNode): MathNode {
+	const read = flattenProductShallow(product).map(({ factor }) => factor);
+	const factors = read.map((factor) => {
+		if (factor.type !== 'division') return factor;
+		const numerator = withIntegerRootsMultiplied(factor.numerator);
+		return numerator === factor.numerator ? factor : { ...factor, numerator };
+	});
+	const roots = factors.filter(isRootOfInteger);
+	if (roots.length < 2) {
+		if (factors.every((factor, index) => factor === read[index])) return product;
+		return factors.reduce((left, right) => multiply(left, right, 'cross'));
+	}
+	const written = roots.reduce((left, right) => multiply(left, right, 'cross'));
+	const value = exactValueToShow(written, { source: written });
+	const others = factors.filter((f) => !isRootOfInteger(f));
+	return [value, ...others].reduce((left, right) => multiply(left, right, 'cross'));
+}
+
 /**
  * Les valeurs d'un terme calculées : `√2·√3 → √6`, `i² → −1`, `π·π → π²`.
  * Sans lettre, `normalize` calcule (décision § 23 de simplify-carte), écrit
  * par `exactValueToShow` ; les nombres seuls restent à `tidy`. `tidy` écrit
- * `¼i²` en `i²/4` : une puissance de `i` se calcule aussi au numérateur (V411).
+ * `¼i²` en `i²/4` : dans une fraction, les puissances de `i` se calculent des deux
+ * côtés de la barre (V411, V427), les racines d'entiers au numérateur (V426).
  */
 function withValuesComputed(term: MathNode): MathNode {
 	if (term.type === 'division') {
-		return { ...term, numerator: withImaginaryFactorsReduced(term.numerator) };
+		return {
+			...term,
+			numerator: withIntegerRootsMultiplied(withImaginaryFactorsReduced(term.numerator)),
+			denominator: withImaginaryFactorsReduced(term.denominator)
+		};
 	}
-	const reduced = withImaginaryFactorsReduced(term);
+	const reduced = withIntegerRootsMultiplied(withImaginaryFactorsReduced(term));
 	const factors = flattenProductShallow(reduced).map(({ factor }) => factor);
 	const isValue = (f: MathNode) => isConstant(f) && f.type !== 'number';
 	const values = factors.filter(isValue);
@@ -217,9 +251,14 @@ function withPowerOfExponential(factor: MathNode): MathNode {
 
 /**
  * Les puissances de e d'un produit regroupées : `2eˣ·e^{−x} → 2`. `tidy` ne
- * regroupe que des exposants identiques (`eˣ·eˣ → e^{2x}`).
+ * regroupe que des exposants identiques (`eˣ·eˣ → e^{2x}`). Au numérateur d'une
+ * fraction aussi : `eˣe^{−x}/2 → 1/2` (V427).
  */
 function withExponentialsMerged(term: MathNode): MathNode {
+	if (term.type === 'division') {
+		const numerator = withExponentialsMerged(term.numerator);
+		return numerator === term.numerator ? term : { ...term, numerator };
+	}
 	const factors = flattenProductShallow(term).map(({ factor }) => withPowerOfExponential(factor));
 	const exponents = factors.map(eulerExponent);
 	const powers = exponents.filter((e): e is MathNode => e !== null);
