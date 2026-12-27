@@ -119,7 +119,7 @@
 
 <div class="container mx-auto max-w-4xl px-4 py-8">
 	<div class="mb-8">
-		<BackLink href={'/dashboard/teacher/series'} label={'Retour aux séries'} />
+		<BackLink href="/dashboard/teacher/series" label="Retour aux séries" />
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<h1 class="text-3xl font-bold tracking-tight">Modifier la série</h1>
 			<div class="flex flex-wrap gap-2">
