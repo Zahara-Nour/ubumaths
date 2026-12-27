@@ -10,6 +10,7 @@ describe('referrerPolicyFor (écart L148)', () => {
 		'/(public)/carnet/[token]',
 		'/(public)/carnet/confirmer/[token]',
 		'/(public)/auth/register/invitation/[token]',
+		'/(public)/auth/confirm-email/[token]',
 		'/(public)/cours/[token]',
 		'/(public)/cours/[token]/fiche/[id]',
 		'/(public)/cours/[token]/document/[id]',

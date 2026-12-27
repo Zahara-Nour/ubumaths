@@ -10,6 +10,7 @@
 	import { resolve } from '$app/paths';
 	import type { ActionData, PageData } from './$types';
 	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import * as Alert from '#lib/components/ui/alert/index.ts';
@@ -20,6 +21,7 @@
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
 	let isLoading = $state(false);
+	let studentEmail = $state('');
 	let acceptTerms = $state(false);
 	let consent = $state(false);
 
@@ -75,6 +77,12 @@
 					Pour se connecter : <span class="font-medium">chiph.re</span>, « Se connecter », puis
 					l'identifiant et le mot de passe.
 				</p>
+				{#if form.studentEmailGiven}
+					<p class="text-sm text-muted-foreground">
+						Si l'adresse de {form.childFirstname} peut être utilisée, un courriel vient de lui demander
+						de la confirmer, avec l'identifiant ci-dessus. D'ici là, seul l'identifiant sert à se connecter.
+					</p>
+				{/if}
 				{#if form.emailSent}
 					<p class="text-sm text-muted-foreground">
 						Un courriel vient de vous redire l'identifiant et l'adresse de connexion{form.carnetSent
@@ -134,8 +142,10 @@
 					use:enhance={() => {
 						isLoading = true;
 						return async ({ update }) => {
-							// Les mots de passe ne restent pas dans les champs après un refus.
+							// Les mots de passe ne restent pas dans les champs après un refus ; l'adresse, si.
+							const typedEmail = studentEmail;
 							await update({ reset: true });
+							studentEmail = typedEmail;
 							acceptTerms = false;
 							consent = false;
 							isLoading = false;
@@ -168,6 +178,25 @@
 						/>
 						{#if fieldError('confirmPassword')}
 							<p class="text-sm text-destructive">{fieldError('confirmPassword')}</p>
+						{/if}
+					</div>
+
+					<div class="space-y-2">
+						<Label for="studentEmail">Adresse email de {invitation.firstname} (facultatif)</Label>
+						<Input
+							id="studentEmail"
+							name="studentEmail"
+							type="email"
+							autocomplete="off"
+							maxlength={254}
+							bind:value={studentEmail}
+						/>
+						<p class="text-sm text-muted-foreground">
+							Pour se connecter sans retenir l'identifiant et retrouver un mot de passe oublié. Un
+							courriel lui demandera de la confirmer.
+						</p>
+						{#if fieldError('studentEmail')}
+							<p class="text-sm text-destructive">{fieldError('studentEmail')}</p>
 						{/if}
 					</div>
 

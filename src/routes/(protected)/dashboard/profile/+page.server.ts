@@ -6,7 +6,19 @@
  */
 import type { PageServerLoad } from './$types';
 import { hasPasswordLogin } from '#lib/server/child-password.ts';
+import { createServerLogger } from '#lib/utils/logger.ts';
+
+const logger = createServerLogger('(protected)/dashboard/profile/+page.server');
 
 export const load: PageServerLoad = async ({ locals }) => {
-	return { canChangePassword: !!locals.user && hasPasswordLogin(locals.user) };
+	if (!locals.user) return { canChangePassword: false, personalEmail: null };
+
+	// Adresse personnelle confirmée d'un compte à identifiant : l'élève voit la sienne (RLS).
+	const { data, error } = await locals.supabase
+		.from('student_emails')
+		.select('email')
+		.eq('student_id', locals.user.id)
+		.maybeSingle();
+	if (error) logger.error('Adresse personnelle illisible :', error.code);
+	return { canChangePassword: hasPasswordLogin(locals.user), personalEmail: data?.email ?? null };
 };

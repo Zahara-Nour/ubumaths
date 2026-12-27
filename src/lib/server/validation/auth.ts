@@ -127,6 +127,20 @@ export const parentContactEmailSchema = z
 	});
 
 /**
+ * Adresse personnelle d'un élève (chantier `parcours-inscription`, S4). Même forme que la
+ * contrainte de `student_emails` : une adresse que Zod accepte et que la base refuserait
+ * finirait en 500.
+ */
+export const studentEmailSchema = z
+	.string()
+	.trim()
+	.toLowerCase()
+	.max(254, 'Adresse trop longue')
+	.regex(/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/, 'Adresse email invalide')
+	.email('Adresse email invalide')
+	.refine((email) => !isChildAccountEmail(email), { message: 'Il faut une adresse email réelle' });
+
+/**
  * Inscription d'un enfant par son parent (page /auth/register/parent).
  *
  * Prénom seul (minimisation, décision 7) ; il doit garder au moins une lettre latine une
@@ -199,6 +213,8 @@ export const childResetLinkSchema = z.object({
  */
 export const parentSetChildPasswordSchema = childResetLinkSchema
 	.extend({
+		/** « eleve » : le lien est parti à l'élève ; ne change que les mots de la page. */
+		pour: z.literal('eleve').optional().catch(undefined),
 		password: z.string().max(128),
 		confirmPassword: z.string().min(1, 'Confirmation du mot de passe requise')
 	})

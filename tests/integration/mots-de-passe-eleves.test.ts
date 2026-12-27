@@ -136,7 +136,8 @@ describe('Mots de passe des élèves', () => {
 			userId: compte.userId,
 			firstname: PRENOM,
 			loginId: compte.loginId,
-			parentEmail: PARENT
+			recipient: 'parent',
+			email: PARENT
 		});
 	});
 

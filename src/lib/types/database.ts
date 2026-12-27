@@ -14026,6 +14026,68 @@ export type Database = {
 					}
 				];
 			};
+			student_emails: {
+				Row: {
+					confirm_attempts: number;
+					confirmed_at: string | null;
+					created_at: string;
+					email: string | null;
+					email_sent_at: string | null;
+					expires_at: string | null;
+					pending_email: string | null;
+					pending_taken: boolean;
+					student_id: string;
+					token_hash: string | null;
+				};
+				ComputedFields: never;
+				Insert: {
+					confirm_attempts?: number;
+					confirmed_at?: string | null;
+					created_at?: string;
+					email?: string | null;
+					email_sent_at?: string | null;
+					expires_at?: string | null;
+					pending_email?: string | null;
+					pending_taken?: boolean;
+					student_id: string;
+					token_hash?: string | null;
+				};
+				Update: {
+					confirm_attempts?: number;
+					confirmed_at?: string | null;
+					created_at?: string;
+					email?: string | null;
+					email_sent_at?: string | null;
+					expires_at?: string | null;
+					pending_email?: string | null;
+					pending_taken?: boolean;
+					student_id?: string;
+					token_hash?: string | null;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'student_emails_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: true;
+						referencedRelation: 'minesweeper_student_achievement_progress';
+						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'student_emails_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: true;
+						referencedRelation: 'profiles';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'student_emails_student_id_fkey';
+						columns: ['student_id'];
+						isOneToOne: true;
+						referencedRelation: 'riddle_progress';
+						referencedColumns: ['student_id'];
+					}
+				];
+			};
 			student_exercise_mastery: {
 				Row: {
 					exercise_id: string;
@@ -19338,6 +19400,7 @@ export type Database = {
 			};
 			resolve_open_class_by_code: { Args: { p_code: string }; Returns: string };
 			resolve_short_link: { Args: { p_code: string }; Returns: string };
+			resolve_student_login_email: { Args: { p_email: string }; Returns: string };
 			resolve_tag_ids: {
 				Args: { p_names: string[] };
 				Returns: {
@@ -19679,6 +19742,7 @@ export type Database = {
 				Args: { p_assignment_id: string; p_line_id: string };
 				Returns: boolean;
 			};
+			student_email_is_taken: { Args: { p_email: string; p_student_id: string }; Returns: boolean };
 			student_former_departures: {
 				Args: { p_assignment_id: string };
 				Returns: {

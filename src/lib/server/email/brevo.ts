@@ -30,6 +30,8 @@ import type { ChildRegistrationEmailData } from '#lib/email-templates/child-regi
 import type { ChildPasswordResetEmailData } from '#lib/email-templates/child-password-reset.ts';
 import type { PrivateLessonInvitationEmailData } from '#lib/email-templates/private-lesson-invitation.ts';
 import type { PrivateLessonWelcomeEmailData } from '#lib/email-templates/private-lesson-welcome.ts';
+import type { StudentEmailConfirmationData } from '#lib/email-templates/student-email-confirmation.ts';
+import type { StudentEmailReplacedData } from '#lib/email-templates/student-email-replaced.ts';
 import type {
 	CarnetConfirmationEmailData,
 	CarnetExceptionEmailData,
@@ -322,6 +324,44 @@ export async function sendPrivateLessonWelcomeEmail(
 		getPrivateLessonWelcomeSubject(data),
 		getPrivateLessonWelcomeEmailHtml(data),
 		getPrivateLessonWelcomeEmailText(data)
+	);
+}
+
+/** Adresse personnelle de l'élève : le clic qui la confirme (chantier `parcours-inscription`). */
+export async function sendStudentEmailConfirmation(
+	toEmail: string,
+	data: StudentEmailConfirmationData
+): Promise<EmailSendResult> {
+	const {
+		getStudentEmailConfirmationSubject,
+		getStudentEmailConfirmationEmailHtml,
+		getStudentEmailConfirmationEmailText
+	} = await import('#lib/email-templates/student-email-confirmation.ts');
+
+	return sendEmail(
+		toEmail,
+		getStudentEmailConfirmationSubject(),
+		getStudentEmailConfirmationEmailHtml(data),
+		getStudentEmailConfirmationEmailText(data)
+	);
+}
+
+/** Ancienne adresse d'un compte : elle vient d'être remplacée (chantier `parcours-inscription`). */
+export async function sendStudentEmailReplaced(
+	toEmail: string,
+	data: StudentEmailReplacedData
+): Promise<EmailSendResult> {
+	const {
+		getStudentEmailReplacedSubject,
+		getStudentEmailReplacedEmailHtml,
+		getStudentEmailReplacedEmailText
+	} = await import('#lib/email-templates/student-email-replaced.ts');
+
+	return sendEmail(
+		toEmail,
+		getStudentEmailReplacedSubject(),
+		getStudentEmailReplacedEmailHtml(data),
+		getStudentEmailReplacedEmailText(data)
 	);
 }
 

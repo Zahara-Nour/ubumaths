@@ -5,6 +5,7 @@
  * cas, la même phrase neutre.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { childAccountEmail } from '#lib/utils/child-account.ts';
 
 const {
 	findChildResetTarget,
@@ -25,6 +26,11 @@ const {
 	enFond: [] as Promise<unknown>[]
 }));
 
+// Pas d'adresse personnelle dans ce fichier : ce qui est tapé passe tel quel.
+vi.mock('#lib/server/student-email.ts', () => ({
+	resolveLoginEmail: vi.fn(async (_service: unknown, email: string) => email)
+}));
+
 vi.mock('#lib/server/rateLimiter.ts', () => ({
 	checkPasswordResetRateLimitByIP,
 	checkPasswordResetRateLimitByEmail: vi.fn(async () => ({ allowed: true }))
@@ -36,6 +42,7 @@ vi.mock('#lib/server/response-floor.ts', () => ({ waitForResponseFloor }));
 vi.mock('#lib/server/after-response.ts', () => ({ runAfterResponse }));
 
 const { actions } = await import('../+page.server');
+const { resolveLoginEmail } = await import('#lib/server/student-email.ts');
 
 const NEUTRE =
 	'Si un compte existe avec cette adresse ou cet identifiant, un lien pour choisir un nouveau mot de passe va être envoyé.';
@@ -73,7 +80,8 @@ describe('/auth/reset-password — identifiant d’un enfant', () => {
 			userId: 'u1',
 			firstname: 'Noélie',
 			loginId: 'noelie42',
-			parentEmail: 'parent@exemple.fr'
+			recipient: 'parent',
+			email: 'parent@exemple.fr'
 		});
 		const { res, resetPasswordForEmail } = await demander('Noélie42');
 
@@ -86,7 +94,8 @@ describe('/auth/reset-password — identifiant d’un enfant', () => {
 			childFirstname: 'Noélie',
 			loginId: 'noelie42',
 			userId: 'u1',
-			token: 'jeton-123'
+			token: 'jeton-123',
+			recipient: 'parent'
 		});
 		expect(resetPasswordForEmail).not.toHaveBeenCalled();
 		expect(res.message).toBe(NEUTRE);
@@ -114,13 +123,37 @@ describe('/auth/reset-password — identifiant d’un enfant', () => {
 		expect(resetPasswordForEmail).not.toHaveBeenCalled();
 	});
 
+	it('adresse personnelle tapée → lien à l’ÉLÈVE par Brevo, jamais par GoTrue (D4)', async () => {
+		vi.mocked(resolveLoginEmail).mockResolvedValueOnce(childAccountEmail('noelie42'));
+		findChildResetTarget.mockResolvedValue({
+			ok: true,
+			userId: 'u1',
+			firstname: 'Noélie',
+			loginId: 'noelie42',
+			recipient: 'student',
+			email: 'noelie@example.com'
+		});
+		const { res, resetPasswordForEmail } = await demander('Noelie@Example.com');
+		expect(findChildResetTarget).toHaveBeenCalledWith(
+			expect.anything(),
+			childAccountEmail('noelie42')
+		);
+		expect(sendChildPasswordResetEmail).toHaveBeenCalledWith(
+			'noelie@example.com',
+			expect.objectContaining({ recipient: 'student' })
+		);
+		expect(resetPasswordForEmail).not.toHaveBeenCalled();
+		expect(res.message).toBe(NEUTRE);
+	});
+
 	it('jeton non créé → aucun courriel, même phrase', async () => {
 		findChildResetTarget.mockResolvedValue({
 			ok: true,
 			userId: 'u1',
 			firstname: 'Noélie',
 			loginId: 'noelie42',
-			parentEmail: 'parent@exemple.fr'
+			recipient: 'parent',
+			email: 'parent@exemple.fr'
 		});
 		createChildResetToken.mockResolvedValue(null);
 		const { res } = await demander('noelie42');
@@ -173,7 +206,8 @@ describe('/auth/reset-password — même durée sur tous les chemins (F-a)', () 
 		userId: 'u1',
 		firstname: 'Noélie',
 		loginId: 'noelie42',
-		parentEmail: 'parent@exemple.fr'
+		recipient: 'parent',
+		email: 'parent@exemple.fr'
 	};
 
 	it.each([

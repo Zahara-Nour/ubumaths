@@ -3,7 +3,7 @@
  * ================================================
  *
  * Chantier `invitation-cours-particulier` (docs/wip/invitation-cours-particulier-progress.md),
- * PR 3. Le parent ouvre le lien reçu par courriel (`/auth/register/invitation/<jeton>`) : le
+ * PR 3 ; adresse de l'élève : chantier `parcours-inscription`, S4. Le parent ouvre le lien reçu par courriel (`/auth/register/invitation/<jeton>`) : le
  * prénom de l'enfant est déjà écrit ; il choisit le mot de passe, accepte les CGU, donne son
  * consentement → le serveur crée le compte, la classe, l'adhésion et le consentement
  * (`#lib/server/private-lessons/redeem.ts`).
@@ -26,7 +26,10 @@ import type { Actions, PageServerLoad } from './$types';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { checkSignupRateLimitByIP } from '#lib/server/rateLimiter.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
-import { sendPrivateLessonWelcomeEmail } from '#lib/server/email/brevo.ts';
+import {
+	sendPrivateLessonWelcomeEmail,
+	sendStudentEmailConfirmation
+} from '#lib/server/email/brevo.ts';
 import { redeemInvitation } from '#lib/server/private-lessons/redeem.ts';
 import { validateFormData } from '#lib/server/validation/index.ts';
 import {
@@ -46,6 +49,8 @@ const CURRENT_TERMS_VERSION = 'cgu-2026-08';
 const SERVER_ERROR = 'Une erreur est survenue. Réessayez dans un instant.';
 const IN_USE_ERROR =
 	"L'espace est déjà en cours de création. Patientez un instant, puis rechargez la page.";
+const PARENT_EMAIL_GIVEN =
+	"C'est votre adresse : donnez celle de votre enfant, ou laissez ce champ vide.";
 const WEAK_PASSWORD = 'Mot de passe trop faible ou trop courant : en choisir un autre.';
 
 /** Réponse de `get_private_lesson_invitation` : null si le lien n'est plus valable. */
@@ -107,10 +112,11 @@ export const actions = {
 
 		const outcome = await redeemInvitation(
 			createServiceRoleClient(),
-			sendPrivateLessonWelcomeEmail,
+			{ welcome: sendPrivateLessonWelcomeEmail, studentEmail: sendStudentEmailConfirmation },
 			{
 				token: token.data,
 				password: validation.data.password,
+				studentEmail: validation.data.studentEmail,
 				termsVersion: CURRENT_TERMS_VERSION,
 				ip,
 				userAgent: request.headers.get('user-agent')
@@ -126,6 +132,7 @@ export const actions = {
 				success: true as const,
 				loginId: outcome.loginId,
 				childFirstname: outcome.childFirstname,
+				studentEmailGiven: validation.data.studentEmail !== null,
 				emailSent: outcome.emailSent,
 				carnetSent: outcome.carnetSent
 			};
@@ -138,6 +145,10 @@ export const actions = {
 				return fail(409, { error: IN_USE_ERROR });
 			case 'weak_password': {
 				const errors: Record<string, string[]> = { password: [WEAK_PASSWORD] };
+				return fail(400, { errors });
+			}
+			case 'parent_email': {
+				const errors: Record<string, string[]> = { studentEmail: [PARENT_EMAIL_GIVEN] };
 				return fail(400, { errors });
 			}
 			default:

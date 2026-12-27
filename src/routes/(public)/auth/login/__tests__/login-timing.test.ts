@@ -26,6 +26,11 @@ import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { actions } from '../+page.server';
 
 // Mock dependencies
+// Pas d'adresse personnelle dans ce fichier : ce qui est tapé passe tel quel.
+vi.mock('#lib/server/student-email.ts', () => ({
+	resolveLoginEmail: vi.fn(async (_service: unknown, email: string) => email)
+}));
+
 vi.mock('#lib/utils/logger.ts', () => ({
 	createServerLogger: () => ({
 		info: vi.fn(),

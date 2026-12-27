@@ -5,6 +5,7 @@
  * est prouvée contre la base par tests/integration/invitations-cours-particuliers-parent.test.ts.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { childAccountEmail } from '#lib/utils/child-account.ts';
 
 const { rpcMock, redeemInvitation, checkSignupRateLimitByIP, sendPrivateLessonWelcomeEmail } =
 	vi.hoisted(() => ({
@@ -18,7 +19,10 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 	createServiceRoleClient: () => ({ rpc: rpcMock })
 }));
 vi.mock('#lib/server/private-lessons/redeem.ts', () => ({ redeemInvitation }));
-vi.mock('#lib/server/email/brevo.ts', () => ({ sendPrivateLessonWelcomeEmail }));
+vi.mock('#lib/server/email/brevo.ts', () => ({
+	sendPrivateLessonWelcomeEmail,
+	sendStudentEmailConfirmation: vi.fn()
+}));
 vi.mock('#lib/server/rateLimiter.ts', () => ({ checkSignupRateLimitByIP }));
 
 import { actions, load } from '../+page.server';
@@ -117,19 +121,48 @@ describe('action « create »', () => {
 			success: true,
 			loginId: 'jade123',
 			childFirstname: 'Jade',
+			studentEmailGiven: false,
 			emailSent: true
 		});
 		expect(redeemInvitation).toHaveBeenCalledWith(
 			expect.anything(),
-			sendPrivateLessonWelcomeEmail,
+			{ welcome: sendPrivateLessonWelcomeEmail, studentEmail: expect.any(Function) },
 			{
 				token: JETON,
 				password: 'Kangourou-Bleu-27',
+				studentEmail: null,
 				termsVersion: 'cgu-2026-08',
 				ip: '198.51.100.7',
 				userAgent: 'Navigateur de test'
 			}
 		);
+	});
+
+	it('adresse de l’élève : normalisée et transmise ; champ vide → aucune (S4)', async () => {
+		redeemInvitation.mockResolvedValue({ ok: true, loginId: 'jade123', childFirstname: 'Jade' });
+		const res = await actions.create(envoi({ ...CHAMPS, studentEmail: ' Jade@Example.com ' }));
+		expect(res).toMatchObject({ success: true, studentEmailGiven: true });
+		expect(redeemInvitation.mock.lastCall?.[2]).toMatchObject({ studentEmail: 'jade@example.com' });
+
+		await actions.create(envoi({ ...CHAMPS, studentEmail: '' }));
+		expect(redeemInvitation.mock.lastCall?.[2]).toMatchObject({ studentEmail: null });
+	});
+
+	it.each(['pas-une-adresse', childAccountEmail('jade123')])(
+		'adresse de l’élève refusée (%s) : erreur sur le champ, rien n’est créé',
+		async (studentEmail) => {
+			const res = await actions.create(envoi({ ...CHAMPS, studentEmail }));
+			expect(res).toMatchObject({ status: 400 });
+			expect(JSON.stringify(res)).toContain('studentEmail');
+			expect(redeemInvitation).not.toHaveBeenCalled();
+		}
+	);
+
+	it('adresse de l’élève = celle du parent : erreur sur le champ', async () => {
+		redeemInvitation.mockResolvedValue({ ok: false, reason: 'parent_email' });
+		const res = await actions.create(envoi({ ...CHAMPS, studentEmail: 'parent@exemple.fr' }));
+		expect(res).toMatchObject({ status: 400 });
+		expect(JSON.stringify(res)).toContain("C'est votre adresse");
 	});
 
 	it('consentement non coché : refus sur le champ, rien n’est créé', async () => {
