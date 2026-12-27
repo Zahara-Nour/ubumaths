@@ -37,6 +37,8 @@ import {
 } from '#lib/server/child-registration.ts';
 import { sendChildRegistrationEmail } from '#lib/server/email/brevo.ts';
 import { requiresParentalConsent } from '#lib/utils/consent.ts';
+import { lookupClassSignupLink } from '#lib/server/class-signup-link.ts';
+import { CLASS_SIGNUP_CODE_PARAM } from '#lib/utils/class-signup-link.ts';
 
 // Constantes
 
@@ -49,11 +51,28 @@ const SERVER_ERROR = 'Une erreur est survenue. Réessayer plus tard.';
 
 // Functions
 
-export const load: PageServerLoad = async ({ locals: { safeGetSession } }) => {
+/**
+ * Même lien d'inscription d'une classe (`?code=…`) que l'écran de l'élève : le parent voit la
+ * classe et ne recopie pas le code. La réponse dépend du code : jamais de cache partagé.
+ */
+export const load: PageServerLoad = async ({
+	locals: { safeGetSession },
+	url,
+	getClientAddress,
+	setHeaders
+}) => {
 	const { user } = await safeGetSession();
 	if (user) {
 		throw redirect(303, '/dashboard');
 	}
+
+	const rawCode = url.searchParams.get(CLASS_SIGNUP_CODE_PARAM);
+	if (rawCode === null) {
+		return { classLink: null };
+	}
+
+	setHeaders({ 'cache-control': 'private, no-store' });
+	return { classLink: await lookupClassSignupLink(rawCode, getClientAddress()) };
 };
 
 export const actions = {

@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27 : conception en cours, rien n'est codé._
+_Mis à jour le 2026-12-27 : phase 0 validée, PR 1 codée._
 
-- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : faire valider la phase 0 ci-dessous, **rien coder avant**, puis PR 1 · **En attente de David** : validation de la phase 0 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
+- **État** : phase 0 **validée par David le 2026-12-27**, question d'accès comprise ; PR 1 (S1) codée, PR à ouvrir · **Prochaine action** : merger la PR 1, puis PR 2 (S2) · **En attente de David** : rien · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : `../ubumaths-wt-parcours-inscription`, `feat/parcours-inscription`
 
 ## Demande de David (2026-12-27)
 
@@ -42,7 +42,7 @@ comptes. L'âge compte aussi, mais après cette première distinction.
   parents eux-mêmes ; jamais par l'élève, qui pourrait mettre la sienne et se donner l'accord. La
   « PR 4 / décision 10 » du chantier `inscription-parent`, reportée, est donc **abandonnée**.
 
-## Phase 0 : comportements (à valider par David)
+## Phase 0 : comportements (validés par David le 2026-12-27)
 
 **S1. Élève en classe.** Lien ou QR code de la classe → l'élève s'inscrit avec son adresse. Le parent
 qui choisit « J'inscris mon enfant » depuis ce lien garde la classe : plus de code à retaper.
@@ -77,7 +77,7 @@ l'identifiant s'il y en a un) et « mot de passe oublié » envoyé là. Avant :
 - Lien expiré, annulé ou déjà utilisé : « ce lien n'est plus valable », sans rien révéler.
 - Échec au milieu : tout est défait, le lien reste valable. Courriel non parti : affiché, à renvoyer.
 
-**Question d'accès (proposée)** : l'adresse personnelle de l'élève et celle du parent sont lues par
+**Question d'accès (tranchée le 2026-12-27)** : l'adresse personnelle de l'élève et celle du parent sont lues par
 David (prof et admin) seulement ; l'élève voit la sienne ; ni les autres élèves, ni le parent.
 
 ## Découpage proposé

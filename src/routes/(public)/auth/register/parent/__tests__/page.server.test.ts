@@ -16,7 +16,8 @@ const {
 	sendChildRegistrationEmail,
 	checkSignupRateLimitByIP,
 	checkChildSignupRateLimitByParentEmail,
-	checkChildSignupRateLimitByClass
+	checkChildSignupRateLimitByClass,
+	lookupClassSignupLink
 } = vi.hoisted(() => ({
 	rpcMock: vi.fn(),
 	createChildAccount: vi.fn(),
@@ -26,7 +27,8 @@ const {
 	sendChildRegistrationEmail: vi.fn(),
 	checkSignupRateLimitByIP: vi.fn(),
 	checkChildSignupRateLimitByParentEmail: vi.fn(),
-	checkChildSignupRateLimitByClass: vi.fn()
+	checkChildSignupRateLimitByClass: vi.fn(),
+	lookupClassSignupLink: vi.fn()
 }));
 
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({
@@ -54,7 +56,9 @@ vi.mock('#lib/server/rateLimiter.ts', () => ({
 	checkChildSignupRateLimitByClass
 }));
 
-import { actions } from '../+page.server';
+vi.mock('#lib/server/class-signup-link.ts', () => ({ lookupClassSignupLink }));
+
+import { actions, load } from '../+page.server';
 
 type RegisterEvent = Parameters<typeof actions.register>[0];
 
@@ -94,6 +98,43 @@ beforeEach(() => {
 	});
 	createParentRequest.mockResolvedValue({ token: 'jeton-1', expiresAt: EXPIRE });
 	sendChildRegistrationEmail.mockResolvedValue({ success: true });
+});
+
+describe('load de /auth/register/parent : lien d’inscription d’une classe', () => {
+	type LoadEvent = Parameters<typeof load>[0];
+
+	function chargement(adresse: string, user: unknown = null) {
+		const setHeaders = vi.fn();
+		const event = {
+			url: new URL(adresse),
+			locals: { safeGetSession: async () => ({ user, session: null }) },
+			getClientAddress: () => '198.51.100.7',
+			setHeaders
+		} as unknown as LoadEvent;
+		return { event, setHeaders };
+	}
+
+	it('sans code dans l’adresse : pas de lien de classe, rien n’est lu', async () => {
+		const { event } = chargement('http://localhost/auth/register/parent');
+		expect(await load(event)).toEqual({ classLink: null });
+		expect(lookupClassSignupLink).not.toHaveBeenCalled();
+	});
+
+	it('avec un code : rend la classe lue, sans cache partagé', async () => {
+		const classLink = { status: 'valid', code: '8B237F', className: '6e A', schoolName: null };
+		lookupClassSignupLink.mockResolvedValue(classLink);
+		const { event, setHeaders } = chargement('http://localhost/auth/register/parent?code=8B237F');
+
+		expect(await load(event)).toEqual({ classLink });
+		expect(lookupClassSignupLink).toHaveBeenCalledWith('8B237F', '198.51.100.7');
+		expect(setHeaders).toHaveBeenCalledWith({ 'cache-control': 'private, no-store' });
+	});
+
+	it('visiteur déjà connecté : renvoyé au tableau de bord, même avec un code', async () => {
+		const { event } = chargement('http://localhost/auth/register/parent?code=8B237F', { id: 'u1' });
+		await expect(load(event)).rejects.toMatchObject({ status: 303, location: '/dashboard' });
+		expect(lookupClassSignupLink).not.toHaveBeenCalled();
+	});
 });
 
 describe('action register (parent)', () => {
