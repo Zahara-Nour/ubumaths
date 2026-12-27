@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V429 · L281 · M84 · C72 · D67 · T63 · E126
+Derniers numéros : V431 · L281 · M84 · C72 · D67 · T63 · E126
 
 ## Écarts
 
@@ -929,3 +929,5 @@ Derniers numéros : V429 · L281 · M84 · C72 · D67 · T63 · E126
 - D66 · décision produit · cours · Page du chapitre côté prof (cours/[classId]/[chapterId]/+page.svelte) : « Progression des élèves » annonce les objectifs publiés, mais montre et compte aussi les objectifs préparés ou masqués, ce qui baisse les pourcentages · preuve : à la main · à faire
 - D67 · décision produit · cours · Boîte de l'objectif (ChapterAddDialogs.svelte) : « Ce que l'Galopin doit savoir faire », l'élision ne va pas avec le mot du lore · preuve : à la main · à faire
 - L281 · bug latent · cours · cours particuliers : si le dernier cours daté d'une classe est annulé ou saute pour vacances, et qu'aucun cours ne suit, le sujet d'évaluation écrit au cahier ce jour-là devient visible à minuit au lieu d'attendre (journal_session_end_at retombe sur la règle d'origine) ; vu à l'audit du chantier horaires-cours-particuliers (2026-12-27) · preuve : à la main · à faire
+- V430 · bug visible · modèles de questions · 0113c53d « Variations et extremum d'une fonction du second degré » (1re spé, publié) : les mots croissante, décroissante, minimum, maximum sont dans `pool`, que rien n'affiche ; l'élève voit une case vide et doit deviner le mot à taper. Remplacer chaque case [_] par un bloc choix ; chercher les autres modèles qui portent `pool`, et retirer ce champ ou l'afficher · preuve : à la main · à faire
+- V431 · bug visible · correction des séries · carte de correction d'un QCM sur téléphone (393 px) : l'étiquette « coché, juste » ou « coché à tort » recouvre la fin d'une formule longue, par exemple (x+5)^2 = x^2+10x+25 · preuve : à la main · à faire
