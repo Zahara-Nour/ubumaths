@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 tranchée), relecture des 6 brouillons attendue._
+_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 à Q19 tranchées), relecture des 6 brouillons attendue._
 
 - **État** : nouveau tirage en prod (0.183.0) ; 6 brouillons créés, rangés et tagués (#4693, migration appliquée).
 - **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les publier.
 - **Prochaine action** (possible sans attendre la relecture) : suite de la phase 0 de la PR 3, la récréation (questions
-  à partir de Q16, en bas du journal) ; puis un worktree neuf pour coder.
+  à partir de Q20, en bas du journal) ; puis un worktree neuf pour coder.
 - **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
   dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
   `'verifs/<fichier>\.spec'`, pas `peages`.
@@ -232,6 +232,17 @@ l'ouverture du jeu ; `traverser` est déjà dans `CHALLENGE_KINDS`.
 - **Q15** : une seule campagne, ou deux ? → **Deux (David, 2026-12-27)**, de 9 à 12 grilles, ouvertes toutes les deux
   dès le départ : « Les Péages » (relatifs, 5e et 4e) et « Les Écluses de Turingrad » (distances, 2de). Jeu, juge et
   gidouille du jour communs.
-- **Q16** : l'élève voit-il son nombre changer pendant qu'il avance (Q5, à reposer pour la récréation) ? → posée.
-- **À poser ensuite** : jouable sans compte ; grille du jour et classement (une, ou une par campagne) ; gains ; nombre
-  exact de grilles par campagne ; ligne du Compendium.
+- **Q16** : l'élève voit-il son nombre changer pendant qu'il avance ? → **Non, sauf dans les deux premières grilles de
+  chaque campagne (David, 2026-12-27)** ; ces grilles d'apprentissage ne comptent pas comme des réponses.
+- **Q17** : la grille du jour, une pour tous ou une par campagne ? → **Deux, « Péage du jour » et « Écluse du jour »,
+  un seul classement de l'école (David, 2026-12-27)** : réussir l'une ou l'autre compte pour 1 ce jour-là, faire les
+  deux ne rapporte pas plus.
+- **Q18** : jouable sans compte ? → **Oui (David, 2026-12-27)** ; avancement dans le navigateur, gidouilles, classement
+  et réponses comptées réservés à l'élève connecté.
+- **À valider avec les comportements** : écrire le niveau à côté du nom, « Péage du jour (collège) » et « Écluse du jour
+  (lycée) » (David a demandé la différence entre les deux).
+- **Q19** : les gains ? → **Validés (David, 2026-12-27)** : 1 gidouille à la première grille réussie du jour, toutes
+  campagnes confondues ; bonus de la semaine = valeur de la meilleure grille. Valeurs : 5e petite 1, grande 2 ; 4e
+  petite 3, grande 4 ; 2de petite 4, grande 6 ; Péage et Écluse du jour 4 ; grilles d'apprentissage : rien.
+- **Q20** : le nombre de grilles et leur ordre dans chaque campagne ? → posée.
+- **À poser ensuite** : ligne du Compendium ; question d'accès ; puis les comportements à valider.
