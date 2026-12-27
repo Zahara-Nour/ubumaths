@@ -134,6 +134,12 @@ export interface CommandResult {
 	 * écriture tapée pour un résultat exact trop long (`exactTooLong`).
 	 */
 	readonly answer?: string;
+	/**
+	 * La même réponse en TEXTE, seule (`{1/3}x^3 + C`, `≈ 0.7468`) : ce qu'écrit
+	 * `pnpm math`, sans formule composée (V326, V327). Seulement `.simplify`,
+	 * `.taylor`, `.integrate`, dont `output` porte un rappel ou d'autres écritures.
+	 */
+	readonly answerText?: string;
 	/** Les étapes que le calcul rend avec sa réponse (`.reciprocal` : résoudre, renommer, ensembles). */
 	readonly steps?: readonly RenderedStep[];
 	/**

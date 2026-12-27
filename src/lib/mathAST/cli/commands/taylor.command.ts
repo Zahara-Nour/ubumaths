@@ -251,7 +251,8 @@ export class TaylorCommand extends BaseCommand {
 				success: true,
 				output,
 				ast: taylor,
-				answer: taylorLatex
+				answer: taylorLatex,
+				answerText: taylorCustom
 			};
 		} catch (err) {
 			if (err instanceof TaylorError) {

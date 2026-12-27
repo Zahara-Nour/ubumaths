@@ -143,6 +143,7 @@ export class SimplifyCommand extends BaseCommand {
 				output: lines.join('\n'),
 				ast: result,
 				answer: latex,
+				answerText: custom,
 				...(underCondition !== undefined && { underCondition })
 			};
 		} catch (err) {

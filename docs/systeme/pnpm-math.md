@@ -115,9 +115,8 @@ Pas d'image ici : `pnpm math` n'a pas d'écran.
 
 ### Ce qu'on pourrait améliorer
 
-- **Quelques réponses sortent encore en anglais**, avec des accolades : développement limité
-  (« Taylor series of… »), intégrale (« Primitive: … »), simplification (« Simplified: 2x+1 »).
-  L'Atelier, lui, écrit la formule seule. Noté au registre des écarts.
+- **`.dériver` rappelle encore la question** : `d/dx(x^3/2) = {3x^2}/2`, là où l'Atelier affiche la
+  dérivée seule.
 
 ## Principe
 
@@ -182,6 +181,11 @@ argument est une ligne à rejouer.
    - **`.tabuler f de 0 à 3`** : sans grille, le tableau du registre, en texte.
    - **Une loi** (`.binomiale X 10 0,3`) : la phrase, puis E, V, σ sur les lignes suivantes (dans
      l'Atelier, ils sont sur la scène).
+   - **`.simplifier`, `.taylor`, `.intégrer`** écrivent la réponse seule, celle que l'Atelier compose
+     en formule (V326, V327) : `2x+1`, `1+x+{1/2}x^2`, `{1/3}x^3 + C`, `1/3` pour une intégrale
+     bornée (sans sa primitive), `≈ 0,7468`. C'est le champ `answerText` du registre, transporté par
+     la conduite ; `output` garde le texte du moteur. Les accolades sont voulues : `{1/4}x^2` lève
+     l'ambiguïté sans parenthèses inutiles une fois la formule composée.
    - Une commande de calcul n'écrit pas ses lignes « LaTeX: », « Custom: », « Hash: »
      (`withoutOtherWritings`) ; les commandes d'écriture (`parse`, `tree`, `latex`, `custom`,
      `normal`, `hash`) gardent tout.
@@ -209,6 +213,7 @@ Python) gardent « dans l'atelier ».
   l'écran seul refusé, `.aide`, les phrases sans lieu, l'écriture des points et des grandeurs.
 - `__tests__/commandes-hypotheses-et-refus.test.ts`, `commandes-tapees-seules.test.ts`, `evaluer-apres-une-expression.test.ts`, `valeur-absolue-par-la-conduite.test.ts` — les écarts du registre
   rejoués par la conduite.
+- `__tests__/reponse-seule.test.ts` — V326, V327 : la réponse seule de `.simplifier`, `.taylor`, `.intégrer`.
 - `__tests__/sans-ecran.test.ts` — aucun fichier du dossier ne charge Svelte ni un module à
   runes ; `pnpm math` lancé pour de bon sous `tsx` (rejeu, sous-commande à un coup). Ce second
   test a trouvé que la mémoire lisait `import.meta.env.DEV`, absent hors de Vite
