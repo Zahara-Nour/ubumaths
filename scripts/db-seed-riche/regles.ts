@@ -364,7 +364,8 @@ export const JAMAIS: readonly string[] = [
 	'class_holidays',
 	'class_holiday_settings',
 	// Lien secret de l'agenda du professeur : jamais copié
-	'lesson_calendar_links'
+	'lesson_calendar_links',
+	'busy_calendars'
 ];
 
 /**

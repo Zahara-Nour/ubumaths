@@ -11,7 +11,7 @@
  *
  * Domaine : R
  *
- * Zeros :
+ * Zéros :
  *   x = 2
  *
  * Tableau de signes :
@@ -68,7 +68,7 @@ export function formatSignAnalysis(result: SignAnalysisResult): string {
 	// Zeros
 	lines.push(
 		result.zerosUnresolved
-			? "Zeros : non déterminés — f(x) = 0 n'a pas pu être résolue"
+			? "Zéros : non déterminés — f(x) = 0 n'a pas pu être résolue"
 			: formatZeros(result.zeros, v)
 	);
 	lines.push('');
@@ -112,7 +112,7 @@ export function formatSignTable(result: SignAnalysisResult): string {
 	const v = result.variable;
 
 	if (result.signedIntervals.length === 0) {
-		return `Signe de f(${v}) : indetermine`;
+		return `Signe de f(${v}) : indéterminé`;
 	}
 
 	const lines: string[] = [];
@@ -152,7 +152,7 @@ export function formatSignedIntervalsAsConditions(
 	variable: string
 ): string {
 	if (intervals.length === 0) {
-		return `Signe de f(${variable}) : indetermine`;
+		return `Signe de f(${variable}) : indéterminé`;
 	}
 
 	const lines: string[] = [];
@@ -190,15 +190,15 @@ export function formatSignedIntervalsAsConditions(
  *
  * @example
  * formatZeros([{value: node(2), exact: true}], 'x')
- * // "Zeros :\n  x = 2"
+ * // "Zéros :\n  x = 2"
  */
 export function formatZeros(zeros: readonly ZeroInfo[], variable: string): string {
 	if (zeros.length === 0) {
-		return 'Zeros : aucun';
+		return 'Zéros : aucun';
 	}
 
 	const lines: string[] = [];
-	lines.push('Zeros :');
+	lines.push('Zéros :');
 
 	for (const zero of zeros) {
 		const valueStr = toCustom(zero.value);
@@ -243,11 +243,11 @@ export function getSignDescription(sign: Sign): string {
 		case 'positive':
 			return 'positif';
 		case 'negative':
-			return 'negatif';
+			return 'négatif';
 		case 'zero':
 			return 'nul';
 		case 'unknown':
-			return 'indetermine';
+			return 'indéterminé';
 	}
 }
 
@@ -267,7 +267,7 @@ export function signToCondition(sign: Sign, variable: string): string {
 		case 'zero':
 			return `f(${variable}) = 0`;
 		case 'unknown':
-			return `signe de f(${variable}) indetermine`;
+			return `signe de f(${variable}) indéterminé`;
 	}
 }
 
@@ -283,7 +283,7 @@ function formatDomain(domain: Domain): string {
 		case 'empty':
 			return 'ensemble vide';
 		case 'universal':
-			return 'R (tous les reels)';
+			return 'R (tous les réels)';
 		case 'interval_set':
 		case 'condition_domain':
 		case 'periodic_exclusion':

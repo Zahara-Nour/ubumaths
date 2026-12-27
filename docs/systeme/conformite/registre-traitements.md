@@ -188,6 +188,12 @@ compte personnel de l'enseignant ; **stockage hors UE possible**, garanties [À 
 en disparaît à l'actualisation suivante, mais si le lien est remplacé, la dernière copie peut rester
 jusqu'à ce que l'enseignant supprime l'abonnement.
 
+**Heures prises de l'enseignant (2026-12-27)** : à l'inverse, le serveur lit le « Calendrier public »
+iCloud dont l'enseignant a collé le lien, pour lui montrer ses heures déjà prises quand il ajoute un
+cours. Données de l'enseignant seul ; les titres traversent le serveur sans être enregistrés,
+journalisés ni affichés. Aucune donnée d'élève ne part chez Apple par cette voie. Le lien est gardé
+en base, lisible par le serveur seul, jusqu'à ce que l'enseignant le retire.
+
 _Vérifié le 2026-12-08._
 
 ### T2 — Suivi pédagogique et progression

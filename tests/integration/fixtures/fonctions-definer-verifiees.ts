@@ -462,6 +462,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'refus 42501 si auth.uid() est NULL ou sans is_teacher_or_admin ; n’écrit que la ligne teacher_id = auth.uid()'
 	},
+	'add_busy_calendar(p_name text, p_url text)': {
+		categorie: 'prof',
+		justification:
+			'refus 42501 si auth.uid() est NULL ou sans is_teacher_or_admin ; n’ajoute qu’une ligne teacher_id = auth.uid(), adresse iCloud vérifiée avant écriture'
+	},
 	'get_pending_reports_count()': {
 		categorie: 'prof',
 		justification: 'is_teacher_or_admin'

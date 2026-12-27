@@ -920,7 +920,7 @@ function bindingsOf(memory: ObjectMemory, exclude: string, root?: MathNode) {
  *
  * ⚠️ **C'est la règle du §6 bis, et elle vient d'une mesure.** Une commande à
  * qui on passe `f(x)` au lieu de l'expression rend un résultat **faux sans
- * erreur** : `.variations f(x)` affiche « Derivee : f'(x) = f'(x) » et
+ * erreur** : `.variations f(x)` affiche « Dérivée : f'(x) = f'(x) » et
  * « Points critiques : aucun », soit un tableau de variations d'apparence
  * normale qui ne dit rien de la fonction. Avec `x^2-3x+1`, le même appel trouve
  * le point critique 3/2.

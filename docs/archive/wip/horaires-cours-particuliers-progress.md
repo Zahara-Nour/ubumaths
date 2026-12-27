@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, après #4733._
+_Mis à jour le 2026-12-27, après #4734._
 
-- **État** : PR 1 en ligne depuis la v0.184.0. PR 2 (#4727), PR 3 (#4729) et PR 4 (#4733, abonnement d'agenda) mergées, migrations en prod, code pas encore déployé
-- **Prochaine action** : PR 5, la dernière (S6 : heures prises dans l'agenda Apple, lues par le lien « Calendrier public » ; constats 5 et 6 ; cours de Chiphre reconnus à `LESSON_UID_SUFFIX`). Question d'accès à poser avant le SQL
-- **En attente de David** : rien pour avancer ; vacances, vue de l'élève et lien d'agenda seront en ligne à la prochaine mise en prod, à sa demande
-- **Pièges** : `skipped` est posé par la base seule ; l'élève et le parent ne lisent ni les cours sautés ni l'académie ; un cours reste à l'heure de Paris, converti à l'affichage seulement (`lesson-agenda.ts`)
-- **Worktree / branche** : aucun ; en ouvrir un depuis `origin/main` pour la PR 5
+- **État** : chantier **clos**. PR 1 à 4 en ligne (v0.184.0, v0.185.0) ; PR 5 (#4734) mergée, sa
+  migration en prod. Le durable est dans `docs/systeme/comptes-classes-ecoles.md`
+- **En attente de David** : `pnpm deploy:prod`, à sa demande, pour la PR 5 ; puis l'essai avec son vrai
+  agenda iCloud (`docs/wip/verifications-manuelles.md`)
+- **Pièges** : l'adresse iCloud est un secret, ni affichée ni journalisée, et les erreurs d'`ical.js`
+  recopient les titres ; un cours reste à l'heure de Paris, converti à l'affichage seulement
+- **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-27)
 
@@ -37,6 +39,9 @@ veut l'articuler avec les cours du site.
 - **D8** (question posée en PR 4) : l'agenda d'Apple affiche le **nom de la classe tel quel**, prénom de
   l'élève compris (« Jade 4e ») : les classes neuves portent ce prénom depuis `parcours-inscription`.
   Remplace « sans nom d'élève » de S5.
+
+- **D9** (question d'accès de la PR 5) : le lien iCloud est gardé en base, lu par le serveur seul et
+  jamais réaffiché, pas même au prof ; le prof seul voit les heures « occupé ».
 
 ## Phase 0 : comportements (validés par David le 2026-12-27)
 
@@ -167,3 +172,15 @@ Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
   fermée : ses cours passés restent, ceux à venir disparaissent.
 - Lien copié en `https://`, pas `webcal://` : le jeton ne part jamais en clair.
 - Politique de confidentialité (1.13), registre (T1) et analyse d'impact : le prénom part chez Apple.
+
+## Choix faits en PR 5
+
+- `ical.js` (sans dépendance) lit les répétitions, les exceptions et les fuseaux.
+- Rien n'est gardé des agendas : ils sont relus à chaque jour choisi.
+- Un lien est lu une fois avant d'être ajouté : s'il ne marche pas, il est refusé.
+- Rendez-vous marqué « disponible » dans Apple : pas occupé, sauf s'il dure la journée (signalé à part).
+- « Chaque semaine » : seul le premier jour est regardé.
+- Lecture d'un agenda arrêtée de force à 2 s (`node:vm`) : `ical.js` tourne sans fin sur « chaque
+  30 février », et une invitation reçue peut porter une telle règle (audit).
+- `add_busy_calendar` vérifie tout avant d'écrire : une contrainte violée recopierait le lien dans les
+  journaux de PostgreSQL (audit).
