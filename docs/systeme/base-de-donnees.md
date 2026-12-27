@@ -1395,11 +1395,13 @@ seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800
 `comptes_school_leaderboard` : rang, prénom, nombre de Comptes du jour réussis dans le mois de
 Paris et `is_me`, sans identifiant, des élèves de l'école hors comptes de test, migration
 `20261219210445` ; épures du jour : `epures_school_leaderboard`, même forme, migration `20261224015157` ; jours réussis aux Péages :
-`peages_school_leaderboard`, même forme, migration `20261227083736`). Ces trois derniers ne rendent aucune
-ligne à un élève sans consentement parental valide (`has_full_access`, migration `20261227095315`).
+`peages_school_leaderboard`, même forme, migration `20261227083736`). Aucun de ces quatre classements d'école
+ne rend de ligne à un élève sans consentement parental valide (`has_full_access`, migrations
+`20261227095315` et `20261227102045`).
 Une tentative d'énigme ne se crée que par le serveur (`submit_riddle_attempt` via le client
 service ; plus de policy d'insertion pour l'élève ; le prof la valide, l'admin garde tous les droits) et `riddle_progress` est fermée à anon et
-`authenticated` (migration `20261016090200`). Réponse attendue et correction d'une énigme :
+`authenticated` (migration `20261016090200`). Le classement des succès (`get_achievement_leaderboard`), lu par
+aucune page, est fermé à tout compte connecté (migration `20261227102509`). Réponse attendue et correction d'une énigme :
 `riddle_solutions`, lisible et modifiable par l'auteur de l'énigme et l'admin seulement
 (migration `20261016100500`, test `tests/integration/enigmes-solutions-a-part.test.ts`) ; le
 code ne lit et n'écrit plus qu'elle (`src/lib/server/riddle-solutions.ts`, client service pour

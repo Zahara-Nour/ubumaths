@@ -925,16 +925,12 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'riddle_school_leaderboard(p_limit integer)': {
 		categorie: 'classement',
-		justification: 'auth.uid() requis, borné à my_school() ; prénom et score seulement'
+		justification:
+			'auth.uid() et has_full_access() requis, borné à my_school() ; prénom et score seulement'
 	},
 	'minesweeper_scoped_leaderboard(p_scope text, p_limit integer)': {
 		categorie: 'classement',
 		justification: 'auth.uid() requis, borné à my_school() (classe, niveau, école)'
-	},
-	'get_achievement_leaderboard(p_limit integer, p_context text)': {
-		categorie: 'classement',
-		justification:
-			'nom pseudonymisé « Marie D. » + avatar, voulu (2026-09-15, achievements/service.ts)'
 	},
 	'resolve_marketplace_participants(p_user_ids uuid[])': {
 		categorie: 'classement',
