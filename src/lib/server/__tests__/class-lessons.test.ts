@@ -59,20 +59,22 @@ const input = {
 	startTime: '17:20',
 	minutes: 60,
 	weekly: false,
-	until: ''
+	until: '',
+	duringHolidays: false
 };
 
 describe('ajouter', () => {
 	it('un cours le samedi à 17 h 20 : une ligne, sans série', async () => {
 		const { client, insert } = createSupabase(privateClass);
-		expect(await addLessons(client, input, NOW)).toEqual({ ok: true, count: 1 });
+		expect(await addLessons(client, input, NOW)).toEqual({ ok: true, count: 1, skipped: 0 });
 		expect(insert).toHaveBeenCalledWith([
 			{
 				class_id: CLASS_ID,
 				series_id: null,
 				lesson_date: '2027-01-16',
 				start_time: '17:20',
-				end_time: '18:20'
+				end_time: '18:20',
+				during_holidays: false
 			}
 		]);
 	});
@@ -80,11 +82,22 @@ describe('ajouter', () => {
 	it('chaque semaine : une ligne par semaine, reliées', async () => {
 		const { client, insert } = createSupabase(privateClass);
 		const result = await addLessons(client, { ...input, weekly: true, until: '2027-01-31' }, NOW);
-		expect(result).toEqual({ ok: true, count: 3 });
+		expect(result).toMatchObject({ ok: true, count: 3 });
 		const rows = insert.mock.calls[0][0] as { series_id: string; lesson_date: string }[];
 		expect(rows.map((r) => r.lesson_date)).toEqual(['2027-01-16', '2027-01-23', '2027-01-30']);
 		expect(new Set(rows.map((r) => r.series_id)).size).toBe(1);
 		expect(rows[0].series_id).not.toBeNull();
+	});
+
+	it('« aussi pendant les vacances » : retenu pour une série, jamais pour un cours seul', async () => {
+		const { client, insert } = createSupabase(privateClass);
+		const keep = { ...input, duringHolidays: true };
+		await addLessons(client, { ...keep, weekly: true, until: '2027-01-23' }, NOW);
+		await addLessons(client, keep, NOW);
+		const kept = insert.mock.calls.map(([rows]) =>
+			(rows as { during_holidays: boolean }[]).map((r) => r.during_holidays)
+		);
+		expect(kept).toEqual([[true, true], [false]]);
 	});
 
 	it('chaque semaine sans date de fin : jusqu’à la fin de l’année scolaire', async () => {
@@ -92,7 +105,7 @@ describe('ajouter', () => {
 			...privateClass,
 			school_years: { data: { end_date: '2027-02-06' }, error: null }
 		});
-		expect(await addLessons(client, { ...input, weekly: true }, NOW)).toEqual({
+		expect(await addLessons(client, { ...input, weekly: true }, NOW)).toMatchObject({
 			ok: true,
 			count: 4
 		});
@@ -143,7 +156,8 @@ describe('ajouter', () => {
 			startTime: '17:20',
 			minutes: '60',
 			weekly: 'true',
-			until: ''
+			until: '',
+			duringHolidays: 'false'
 		};
 		expect(addLessonsSchema.safeParse(form).success).toBe(true);
 		for (const bad of [

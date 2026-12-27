@@ -13,6 +13,7 @@ export const CRON_JOB_TRIGGER_PATHS: Readonly<Record<string, string>> = {
 	carnet_de_liaison: '/api/cron/carnet-de-liaison',
 	private_lesson_invitations_purge: '/api/cron/invitations-cours-particulier',
 	bug_reports_retention: '/api/cron/bug-reports-retention',
+	private_lesson_holidays: '/api/cron/vacances-cours-particuliers',
 	// Tâches pg_cron (déclenchées par RPC, pas par HTTP)
 	cleanup_all: 'rpc:run_cleanup_all',
 	cleanup_stale_trades: 'rpc:cleanup_stale_trades',
@@ -30,6 +31,7 @@ const CRON_JOB_LABELS: Readonly<Record<string, string>> = {
 	carnet_de_liaison: 'Carnet de liaison',
 	private_lesson_invitations_purge: 'Purge des invitations aux cours particuliers',
 	bug_reports_retention: 'Purge des anciens signalements de bugs',
+	private_lesson_holidays: 'Vacances officielles des cours particuliers',
 	cleanup_all: 'Nettoyage général',
 	cleanup_stale_trades: 'Nettoyage des échanges abandonnés',
 	recalculate_minesweeper_ref_times: 'Temps de référence du démineur',

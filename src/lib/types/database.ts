@@ -2126,6 +2126,78 @@ export type Database = {
 					}
 				];
 			};
+			class_holiday_settings: {
+				Row: {
+					academy: string | null;
+					class_id: string;
+					imported_years: string[];
+					mode: string;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					academy?: string | null;
+					class_id: string;
+					imported_years?: string[];
+					mode?: string;
+					updated_at?: string;
+				};
+				Update: {
+					academy?: string | null;
+					class_id?: string;
+					imported_years?: string[];
+					mode?: string;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'class_holiday_settings_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: true;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			class_holidays: {
+				Row: {
+					class_id: string;
+					created_at: string;
+					end_date: string;
+					id: string;
+					name: string;
+					start_date: string;
+					updated_at: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					class_id: string;
+					created_at?: string;
+					end_date: string;
+					id?: string;
+					name: string;
+					start_date: string;
+					updated_at?: string;
+				};
+				Update: {
+					class_id?: string;
+					created_at?: string;
+					end_date?: string;
+					id?: string;
+					name?: string;
+					start_date?: string;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'class_holidays_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: false;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			class_journal_entries: {
 				Row: {
 					assessment_worksheet_ids: string[];
@@ -2238,6 +2310,7 @@ export type Database = {
 				Row: {
 					class_id: string;
 					created_at: string;
+					during_holidays: boolean;
 					end_time: string;
 					id: string;
 					lesson_date: string;
@@ -2252,6 +2325,7 @@ export type Database = {
 				Insert: {
 					class_id: string;
 					created_at?: string;
+					during_holidays?: boolean;
 					end_time: string;
 					id?: string;
 					lesson_date: string;
@@ -2265,6 +2339,7 @@ export type Database = {
 				Update: {
 					class_id?: string;
 					created_at?: string;
+					during_holidays?: boolean;
 					end_time?: string;
 					id?: string;
 					lesson_date?: string;
@@ -17649,6 +17724,10 @@ export type Database = {
 				Args: { p_is_milestone?: boolean; p_student_id: string; p_xp: number };
 				Returns: Json;
 			};
+			add_class_holiday_year: {
+				Args: { p_academy: string; p_class_id: string; p_holidays: Json; p_year: string };
+				Returns: boolean;
+			};
 			add_student_gidouilles: { Args: { p_amount: number; p_student_id: string }; Returns: number };
 			add_warning: {
 				Args: {
@@ -19567,6 +19646,16 @@ export type Database = {
 					moved_student_id: string;
 					previous_group_name: string;
 				}[];
+			};
+			set_class_holidays: {
+				Args: {
+					p_academy?: string;
+					p_class_id: string;
+					p_holidays?: Json;
+					p_mode: string;
+					p_years?: string[];
+				};
+				Returns: undefined;
 			};
 			set_journal_entry_homework: {
 				Args: { p_entry_id: string; p_items: Json };

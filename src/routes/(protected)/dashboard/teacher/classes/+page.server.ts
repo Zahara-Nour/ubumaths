@@ -22,6 +22,7 @@ import { error, fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
 import type { SchoolTimetable } from '#lib/utils/timetable.ts';
 import type { ClassLesson } from '#lib/utils/class-lessons.ts';
+import type { ClassHolidaySettings } from '#lib/utils/class-holidays.ts';
 import { getTeacherClassesWithCounts, getUnassignedStudents } from '#lib/server/students.ts';
 import { getTeacherTestMode } from '#lib/server/test-mode.ts';
 
@@ -72,6 +73,17 @@ import {
 	settleCancelledLesson,
 	type LessonWriteResult
 } from '#lib/server/class-lessons.ts';
+import {
+	deleteHoliday,
+	holidayIdSchema,
+	keepSeriesDuringHolidays,
+	keepSeriesSchema,
+	loadClassHolidays,
+	saveHoliday,
+	saveHolidaySchema,
+	setHolidayMode,
+	setHolidayModeSchema
+} from '#lib/server/class-holidays.ts';
 
 const logger = createServerLogger('(protected)/dashboard/teacher/classes/+page.server');
 
@@ -273,14 +285,22 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 	// Prochains cours des cours particuliers. Illisibles : null, la carte le dit, au lieu de
 	// montrer une liste vide.
+	const privateClassIds = allClassIds.filter(
+		(id) => registrationById.get(id)?.school?.is_private_lessons
+	);
 	let classLessonsMap: Record<string, ClassLesson[]> | null = null;
 	try {
-		classLessonsMap = await loadUpcomingLessons(
-			supabase,
-			allClassIds.filter((id) => registrationById.get(id)?.school?.is_private_lessons)
-		);
+		classLessonsMap = await loadUpcomingLessons(supabase, privateClassIds);
 	} catch (lessonsError) {
 		logger.error('Lecture des cours impossible :', lessonsError);
+	}
+
+	// Leurs vacances : même règle, une panne n'est pas « aucune ».
+	let classHolidaysMap: Record<string, ClassHolidaySettings> | null = null;
+	try {
+		classHolidaysMap = await loadClassHolidays(supabase, privateClassIds);
+	} catch (holidaysError) {
+		logger.error('Lecture des vacances impossible :', holidaysError);
 	}
 
 	return {
@@ -293,6 +313,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		})),
 		unassignedStudents,
 		classLessonsMap,
+		classHolidaysMap,
 		classStudentsMap,
 		classGroupsMap,
 		googleCourses: googleCourses || [],
@@ -320,7 +341,7 @@ const toggleRegistrationSchema = z.object({
 /** Verdict d'une écriture de cours, au format des actions de la page. */
 function lessonVerdict(result: LessonWriteResult) {
 	if (!result.ok) return fail(result.status, { message: result.message });
-	return { success: true, count: result.count };
+	return { success: true, count: result.count, skipped: result.skipped ?? 0 };
 }
 
 /**
@@ -368,6 +389,35 @@ export const actions: Actions = {
 		return lessonVerdict(
 			await settleCancelledLesson(locals.supabase, validation.data.lessonId, 'delete')
 		);
+	},
+
+	/** Cours particuliers : vacances d'une académie, à la main ou aucune. */
+	setHolidayMode: async ({ request, locals, fetch }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(setHolidayModeSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(await setHolidayMode(locals.supabase, validation.data, fetch));
+	},
+
+	saveHoliday: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(saveHolidaySchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(await saveHoliday(locals.supabase, validation.data));
+	},
+
+	deleteHoliday: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(holidayIdSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(await deleteHoliday(locals.supabase, validation.data.holidayId));
+	},
+
+	keepSeries: async ({ request, locals }) => {
+		await requireRoles(locals, ['teacher', 'admin']);
+		const validation = validateFormData(keepSeriesSchema, await request.formData());
+		if (!validation.success) return fail(400, { errors: validation.errors });
+		return lessonVerdict(await keepSeriesDuringHolidays(locals.supabase, validation.data));
 	},
 
 	/**

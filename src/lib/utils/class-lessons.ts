@@ -29,6 +29,7 @@ export type ClassLesson = Pick<
 	| 'status'
 	| 'original_date'
 	| 'original_start_time'
+	| 'during_holidays'
 >;
 
 // ============================================================================

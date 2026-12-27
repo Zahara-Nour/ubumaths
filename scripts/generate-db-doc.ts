@@ -72,6 +72,8 @@ export const DOMAINS: Domain[] = [
 			'class_group_members',
 			'class_schedules',
 			'class_lessons',
+			'class_holidays',
+			'class_holiday_settings',
 			'profiles',
 			'pending_students',
 			'user_preferences',

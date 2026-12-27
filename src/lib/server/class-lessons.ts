@@ -29,8 +29,13 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 
 type SB = SupabaseClient<Database>;
 
-export type LessonWriteResult =
-	{ ok: true; count: number } | { ok: false; status: 400 | 403 | 404 | 500; message: string };
+export type LessonWriteResult = { ok: true; count: number; skipped?: number } | LessonRefusal;
+
+export interface LessonRefusal {
+	ok: false;
+	status: 400 | 403 | 404 | 500 | 502;
+	message: string;
+}
 
 // ============================================================================
 // CONSTANTS
@@ -39,7 +44,7 @@ export type LessonWriteResult =
 const logger = createServerLogger('server/class-lessons');
 
 const COLUMNS =
-	'id, class_id, series_id, lesson_date, start_time, end_time, status, original_date, original_start_time';
+	'id, class_id, series_id, lesson_date, start_time, end_time, status, original_date, original_start_time, during_holidays';
 
 /** Plafond de lignes d'une réponse PostgREST (`max_rows`). */
 const PAGE_SIZE = 1000;
@@ -58,14 +63,14 @@ const DATABASE_REFUSALS: Record<string, string> = {
 // SCHEMAS
 // ============================================================================
 
-const dateSchema = z
+export const dateSchema = z
 	.string()
 	.refine((value) => parseIsoDate(value) !== null, { message: 'Date invalide' });
 const timeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Heure invalide');
 const minutesSchema = formDataTransforms.int.pipe(
 	z.number().int().min(15, 'Durée trop courte').max(300, 'Durée trop longue')
 );
-const flagSchema = z.enum(['true', 'false']).transform((value) => value === 'true');
+export const flagSchema = z.enum(['true', 'false']).transform((value) => value === 'true');
 
 export const addLessonsSchema = z.object({
 	classId: formDataTransforms.uuid,
@@ -74,7 +79,9 @@ export const addLessonsSchema = z.object({
 	minutes: minutesSchema,
 	weekly: flagSchema,
 	/** Dernier jour d'un cours hebdomadaire ; vide : fin de l'année scolaire. */
-	until: z.union([z.literal(''), dateSchema])
+	until: z.union([z.literal(''), dateSchema]),
+	/** « Cours aussi pendant les vacances » ; sans effet sur un cours ajouté une seule fois. */
+	duringHolidays: flagSchema
 });
 
 export const moveLessonSchema = z.object({
@@ -96,12 +103,35 @@ export const lessonIdSchema = z.object({ lessonId: formDataTransforms.uuid });
 // FUNCTIONS
 // ============================================================================
 
-function refuse(status: 400 | 403 | 404 | 500, message: string): LessonWriteResult {
+export function refuse(status: LessonRefusal['status'], message: string): LessonRefusal {
 	return { ok: false, status, message };
 }
 
 function addDays(date: string, days: number): string {
 	return toIsoDate((parseIsoDate(date) ?? 0) + days * 86_400_000);
+}
+
+/** École d'une classe active de cours particuliers, ou le refus à rendre. */
+export async function readPrivateClass(
+	supabase: SB,
+	classId: string,
+	failure: string
+): Promise<{ ok: true; schoolId: string } | LessonRefusal> {
+	const { data: classe, error } = await supabase
+		.from('classes')
+		.select('id, school_id, school:schools(is_private_lessons)')
+		.eq('id', classId)
+		.eq('is_active', true)
+		.maybeSingle();
+	if (error) {
+		logger.error('Classe illisible :', error.message);
+		return refuse(500, failure);
+	}
+	if (!classe) return refuse(404, 'Classe introuvable');
+	if (!classe.school_id || !classe.school?.is_private_lessons) {
+		return refuse(400, 'Cette classe a un emploi du temps : ce n’est pas un cours particulier.');
+	}
+	return { ok: true, schoolId: classe.school_id };
 }
 
 /** Cours à venir ou en cours de ces classes, par classe, dans l'ordre. Panne : exception. */
@@ -147,20 +177,8 @@ export async function addLessons(
 		return refuse(400, 'Ce jour est à plus d’un an.');
 	}
 
-	const { data: classe, error: classError } = await supabase
-		.from('classes')
-		.select('id, school_id, school:schools(is_private_lessons)')
-		.eq('id', input.classId)
-		.eq('is_active', true)
-		.maybeSingle();
-	if (classError) {
-		logger.error('Classe illisible :', classError.message);
-		return refuse(500, 'Impossible d’ajouter le cours.');
-	}
-	if (!classe) return refuse(404, 'Classe introuvable');
-	if (!classe.school_id || !classe.school?.is_private_lessons) {
-		return refuse(400, 'Cette classe a un emploi du temps : ajoutez un créneau.');
-	}
+	const classe = await readPrivateClass(supabase, input.classId, 'Impossible d’ajouter le cours.');
+	if (!classe.ok) return classe;
 
 	let dates = [input.date];
 	if (input.weekly) {
@@ -169,7 +187,7 @@ export async function addLessons(
 			const { data: year, error: yearError } = await supabase
 				.from('school_years')
 				.select('end_date')
-				.eq('school_id', classe.school_id)
+				.eq('school_id', classe.schoolId)
 				.lte('start_date', input.date)
 				.gte('end_date', input.date)
 				.order('start_date', { ascending: false })
@@ -200,15 +218,20 @@ export async function addLessons(
 				series_id: seriesId,
 				lesson_date: date,
 				start_time: input.startTime,
-				end_time: end
+				end_time: end,
+				during_holidays: input.weekly && input.duringHolidays
 			}))
 		)
-		.select('id');
+		.select('id, status');
 	if (error) {
 		logger.error('Ajout de cours refusé :', error.message);
 		return refuse(500, 'Impossible d’ajouter le cours.');
 	}
-	return { ok: true, count: data.length };
+	return {
+		ok: true,
+		count: data.length,
+		skipped: data.filter((lesson) => lesson.status === 'skipped').length
+	};
 }
 
 /** Verdict commun des deux fonctions SQL : compte des cours touchés ou refus nommé. */
