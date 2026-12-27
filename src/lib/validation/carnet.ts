@@ -8,6 +8,7 @@
  */
 
 import { z } from 'zod';
+import type { LessonAgenda } from '#lib/utils/lesson-agenda.ts';
 
 // Types
 
@@ -22,6 +23,26 @@ export type CarnetLevel = CarnetWeek['level'];
 
 /** Palier de jours de travail dans la semaine, jamais le nombre exact (Q25). */
 export const CARNET_LEVELS = ['0', '1', '2-3', '4+'] as const;
+
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const hourMinute = z.string().regex(/^\d{2}:\d{2}$/);
+
+/** Prochains cours d'un cours particulier : date, heures de Paris, annulé ou déplacé, vacances. */
+const lessonAgendaSchema: z.ZodType<LessonAgenda> = z.object({
+	time_zone: z.string().max(60),
+	lessons: z
+		.array(
+			z.object({
+				date: isoDate,
+				start: hourMinute,
+				end: hourMinute,
+				status: z.enum(['planned', 'cancelled']),
+				moved: z.boolean()
+			})
+		)
+		.max(200),
+	holidays: z.array(z.object({ name: z.string(), start_date: isoDate, end_date: isoDate })).max(50)
+});
 
 export const carnetSchema = z.object({
 	firstname: z.string().nullable(),
@@ -55,7 +76,9 @@ export const carnetSchema = z.object({
 			z.object({
 				name: z.string(),
 				journal_token: z.string().nullable(),
-				course_token: z.string().nullable()
+				course_token: z.string().nullable(),
+				/** Absent ou null : pas une classe de cours particuliers */
+				private_lessons: lessonAgendaSchema.nullish()
 			})
 		)
 		.max(20)

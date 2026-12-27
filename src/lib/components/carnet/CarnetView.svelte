@@ -15,6 +15,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import * as Card from '#lib/components/ui/card/index.ts';
+	import LessonAgendaCard from '#lib/components/lessons/LessonAgendaCard.svelte';
 	import RegularityTable from '#lib/components/teacher/analytics/RegularityTable.svelte';
 	import { BookOpen, CalendarCheck, NotebookText, RotateCcw } from '@lucide/svelte';
 	import type { Carnet, CarnetEvaluation, CarnetLevel } from '#lib/validation/carnet.ts';
@@ -53,6 +54,13 @@
 	const upcoming = $derived(carnet.evaluations.filter((e) => isUpcoming(e)));
 	const past = $derived(carnet.evaluations.filter((e) => !isUpcoming(e)));
 
+	/** Cours particuliers seulement */
+	const agendas = $derived(
+		carnet.classes.flatMap((c) =>
+			c.private_lessons ? [{ name: c.name, agenda: c.private_lessons }] : []
+		)
+	);
+
 	const links = $derived(
 		carnet.classes.flatMap((c) => [
 			...(c.journal_token
@@ -83,6 +91,10 @@
 </script>
 
 <div class="space-y-4">
+	{#each agendas as { name, agenda }, i (i)}
+		<LessonAgendaCard {agenda} className={agendas.length > 1 ? name : undefined} />
+	{/each}
+
 	<Card.Root>
 		<Card.Header>
 			<Card.Title class="flex items-center gap-2 text-lg">
