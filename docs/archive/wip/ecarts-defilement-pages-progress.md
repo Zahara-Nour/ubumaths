@@ -1,21 +1,18 @@
 ---
 title: Lot defilement-pages — une page neuve s'ouvre en haut (V423)
 date: 2026-12-27
-status: PR ouverte
+status: lot fini (#4712)
 ---
 
 # Lot `defilement-pages` (V423)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, avant la PR._
+_Mis à jour le 2026-12-27, après #4712 : lot fini, journal archivé._
 
-- **État** : codé, relu, tests verts (unitaires et à l'écran), PR ouverte.
-- **Prochaine action** : merger quand la CI est verte (`pnpm pr:merger`), puis clore le lot (étape 7 de
-  `/prendre-lot`).
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-defilement-pages`, `fix/ecarts-defilement-pages`.
+- **État** : lot fini. V423 corrigé par #4712 et barré au registre.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien (visible en prod après le prochain `deploy:prod`).
 
 ## Mesures (Chromium, 393 × 852, base locale)
 
