@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR ouverte._
+_Mis à jour le 2026-12-27, lot clos (#4715)._
 
-- **État** : V428 corrigé et vérifié à l'écran (390, 700, 1000, 1440 px) ; accord de David reçu.
-- **Prochaine action** : merger la PR, barrer V428 au registre, clore le lot, archiver ce journal.
+- **État** : lot clos. V428 corrigé et barré au registre ; visible en ligne à la prochaine mise en prod.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges** : aucun.
-- **Worktree / branche** : `ubumaths-wt-ecarts-modeles-mise-en-page` / `fix/ecarts-modeles-mise-en-page`
 
 ## Journal
 
