@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Logique > Implication et équivalence > condition nécessaire, condition suffisante",
+		"point": "1SPE-201"
+	},
+	"title": "Condition nécessaire, suffisante : carrés",
+	"description": "x et x².",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:mod(k,4)}}"
+				}
+			],
+			"statement": "Soit $x$ un nombre réel. On note $P$ la condition « {{if:k=0|$x^2={{eval:a^2}}$}}{{if:k=1|$x={{a}}$}}{{if:k=2|$x^2={{eval:a^2}}$}}{{if:k=3|$x>0$}}{{if:k=4|$x^2>{{eval:a^2}}$}}{{if:k=5|$x>{{a}}$}}{{if:k=6|$x^2\\leqslant{{eval:a^2}}$}} » et $Q$ la condition « {{if:k=0|$x={{a}}$}}{{if:k=1|$x^2={{eval:a^2}}$}}{{if:k=2|$x={{a}}$ ou $x=-{{a}}$}}{{if:k=3|$x^2>{{eval:a^2}}$}}{{if:k=4|$x>{{a}}$}}{{if:k=5|$x^2>{{eval:a^2}}$}}{{if:k=6|$-{{a}}\\leqslant x\\leqslant{{a}}$}} ».\n\nPour que $Q$ soit vraie, la condition $P$ est :\n\n```choix\nmelanger: non\n- Nécessaire, mais pas suffisante.\n- Suffisante, mais pas nécessaire.\n- Nécessaire et suffisante.\n- Ni nécessaire, ni suffisante.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "0..6"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition $P$ est **suffisante** pour $Q$ si « $P\\Rightarrow Q$ » est vraie ($P$ suffit à garantir $Q$) ; elle est **nécessaire** si « $Q\\Rightarrow P$ » est vraie (on ne peut pas avoir $Q$ sans $P$).",
+					"{{if:k=0|$Q\\Rightarrow P$ est vraie : si $x={{a}}$, alors $x^2={{eval:a^2}}$. Mais $P\\Rightarrow Q$ est fausse : $x=-{{a}}$ vérifie $x^2={{eval:a^2}}$ sans vérifier $x={{a}}$. $P$ est **nécessaire, mais pas suffisante**.}}{{if:k=1|$P\\Rightarrow Q$ est vraie : si $x={{a}}$, alors $x^2={{eval:a^2}}$. Mais $Q\\Rightarrow P$ est fausse : $x=-{{a}}$ vérifie $x^2={{eval:a^2}}$ sans vérifier $x={{a}}$. $P$ est **suffisante, mais pas nécessaire**.}}{{if:k=2|$x^2={{eval:a^2}}\\iff x^2-{{eval:a^2}}=0\\iff(x-{{a}})(x+{{a}})=0\\iff x={{a}}$ ou $x=-{{a}}$. Les deux implications sont vraies : $P$ est **nécessaire et suffisante**.}}{{if:k=3|$P\\Rightarrow Q$ est fausse : $x=\\dfrac{1}{2}$ vérifie $x>0$ mais $x^2=\\dfrac{1}{4}\\leqslant{{eval:a^2}}$. $Q\\Rightarrow P$ est fausse : $x=-{{eval:a+1}}$ vérifie $x^2={{eval:(a+1)^2}}>{{eval:a^2}}$ mais pas $x>0$. $P$ n'est **ni nécessaire, ni suffisante**.}}{{if:k=4|$Q\\Rightarrow P$ est vraie : si $x>{{a}}$, alors $x>0$ et, la fonction carré étant croissante sur $[0;+\\infty[$, $x^2>{{eval:a^2}}$. Mais $P\\Rightarrow Q$ est fausse : $x=-{{eval:a+1}}$ vérifie $x^2>{{eval:a^2}}$ sans vérifier $x>{{a}}$. $P$ est **nécessaire, mais pas suffisante**.}}{{if:k=5|$P\\Rightarrow Q$ est vraie : si $x>{{a}}$, alors $x>0$ et, la fonction carré étant croissante sur $[0;+\\infty[$, $x^2>{{eval:a^2}}$. Mais $Q\\Rightarrow P$ est fausse : $x=-{{eval:a+1}}$ vérifie $x^2>{{eval:a^2}}$ sans vérifier $x>{{a}}$. $P$ est **suffisante, mais pas nécessaire**.}}{{if:k=6|$x^2\\leqslant{{eval:a^2}}\\iff(x-{{a}})(x+{{a}})\\leqslant0\\iff-{{a}}\\leqslant x\\leqslant{{a}}$ (un produit est négatif entre les racines). Les deux implications sont vraies : $P$ est **nécessaire et suffisante**.}}"
+				]
+			},
+			"hint": "Si la première est vraie, la seconde l'est-elle ? Et dans l'autre sens ?",
+			"conditions": []
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "0"
+			},
+			"description": "famille 0 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "0"
+			},
+			"description": "famille 0 : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "1"
+			},
+			"description": "famille 1 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "1"
+			},
+			"description": "famille 1 : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"description": "famille 2 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"description": "famille 2 : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "3"
+			},
+			"description": "famille 3 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "3"
+			},
+			"description": "famille 3 : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"description": "famille 4 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"description": "famille 4 : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "5"
+			},
+			"description": "famille 5 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "5"
+			},
+			"description": "famille 5 : autre choix refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"k": "6"
+			},
+			"description": "famille 6 : bonne réponse",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "3",
+				"k": "6"
+			},
+			"description": "famille 6 : autre choix refusé",
+			"variationIndex": 0
+		}
+	]
+}

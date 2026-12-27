@@ -1,0 +1,272 @@
+{
+	"rangement": {
+		"noeud": "Logique > Raisonnements > par contraposée",
+		"point": "1SPE-205"
+	},
+	"title": "Trouver la contraposée d'une phrase",
+	"description": "Trois phrases différentes, avec leurs pièges.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La contraposée de « si $x>{{a}}$, alors $x^2>{{eval:a^2}}$ » est :\n\n```choix\n- si $x^2\\leqslant{{eval:a^2}}$, alors $x\\leqslant{{a}}$\n- si $x^2>{{eval:a^2}}$, alors $x>{{a}}$\n- si $x\\leqslant{{a}}$, alors $x^2\\leqslant{{eval:a^2}}$\n- si $x^2<{{eval:a^2}}$, alors $x<{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "C'est la réciproque : elle peut être fausse."
+						},
+						{
+							"answer": "2",
+							"label": "Négation sans échange",
+							"message": "On a nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Contraire mal écrit",
+							"message": "Le contraire d'une des deux parties est mal écrit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On échange les deux parties, et on prend le contraire de chacune.",
+					"Le contraire de $x^2>{{eval:a^2}}$ est $x^2\\leqslant{{eval:a^2}}$ ; celui de $x>{{a}}$ est $x\\leqslant{{a}}$."
+				]
+			},
+			"hint": "La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ »."
+		},
+		{
+			"statement": "La contraposée de « si $n$ est un multiple de ${{eval:m*c}}$, alors $n$ est un multiple de ${{m}}$ » est :\n\n```choix\n- si $n$ n'est pas un multiple de ${{m}}$, alors $n$ n'est pas un multiple de ${{eval:m*c}}$\n- si $n$ est un multiple de ${{m}}$, alors $n$ est un multiple de ${{eval:m*c}}$\n- si $n$ n'est pas un multiple de ${{eval:m*c}}$, alors $n$ n'est pas un multiple de ${{m}}$\n- si $n$ n'est pas un multiple de ${{m}}$, alors $n$ est un multiple de ${{eval:m*c}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "C'est la réciproque : elle peut être fausse."
+						},
+						{
+							"answer": "2",
+							"label": "Négation sans échange",
+							"message": "On a nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Contraire mal écrit",
+							"message": "Le contraire d'une des deux parties est mal écrit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On échange les deux parties, et on prend le contraire de chacune.",
+					"Le contraire de « est un multiple » est « n'est pas un multiple »."
+				]
+			},
+			"hint": "La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ »."
+		},
+		{
+			"statement": "La contraposée de « si $ac<0$, alors l'équation $ax^2+bx+c=0$ a deux solutions réelles » est :\n\n```choix\n- si l'équation $ax^2+bx+c=0$ n'a pas deux solutions réelles, alors $ac\\geqslant0$\n- si l'équation $ax^2+bx+c=0$ a deux solutions réelles, alors $ac<0$\n- si $ac\\geqslant0$, alors l'équation $ax^2+bx+c=0$ n'a pas deux solutions réelles\n- si l'équation $ax^2+bx+c=0$ n'a pas deux solutions réelles, alors $ac>0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Réciproque",
+							"message": "C'est la réciproque : elle peut être fausse."
+						},
+						{
+							"answer": "2",
+							"label": "Négation sans échange",
+							"message": "On a nié les deux parties sans les échanger."
+						},
+						{
+							"answer": "3",
+							"label": "Contraire mal écrit",
+							"message": "Le contraire d'une des deux parties est mal écrit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On échange les deux parties, et on prend le contraire de chacune.",
+					"Le contraire de $ac<0$ est $ac\\geqslant0$ : ne pas oublier le cas où le produit est nul."
+				]
+			},
+			"hint": "La contraposée de « si $P$, alors $Q$ » est « si non $Q$, alors non $P$ »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "contraposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "réciproque",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la réciproque : elle peut être fausse."
+			}
+		},
+		{
+			"description": "négation sans échange",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire d'une des deux parties est mal écrit."
+			}
+		},
+		{
+			"description": "contraposée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "réciproque",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la réciproque : elle peut être fausse."
+			}
+		},
+		{
+			"description": "négation sans échange",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "contraire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire d'une des deux parties est mal écrit."
+			}
+		},
+		{
+			"description": "contraposée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "réciproque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la réciproque : elle peut être fausse."
+			}
+		},
+		{
+			"description": "négation sans échange",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On a nié les deux parties sans les échanger."
+			}
+		},
+		{
+			"description": "contraire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire d'une des deux parties est mal écrit."
+			}
+		}
+	]
+}
