@@ -6,7 +6,8 @@
   (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
 - **Prochaine action** : étape 2, les deux paquets de chaque objectif, groupe par groupe. Validés :
   « Formes » (n° 1 à 4), « Racines et factorisation » (n° 5 à 11), « Parabole et variations »
-  (n° 12 à 18), « Équations » (n° 19 à 22) ; le suivant : « Signe et inéquations » (n° 23 à 26).
+  (n° 12 à 18), « Équations » (n° 19 à 22), « Signe et inéquations » (n° 23 à 27) ;
+  le dernier : « Problèmes et raisonnement » (n° 28 à 32).
 - **En attente de David** : rien.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
   sans lien avec les modèles de questions.
@@ -45,7 +46,7 @@ Pilote : le second degré de 1re spé en entier, avant les 110 autres chapitres.
 4. Essai par quelques élèves (le modèle de chapitre est en brouillon : il faudra le rendre visible à une classe).
 5. Étape ajoutée à `/series-chapitre`, puis les autres chapitres.
 
-## Second degré (1re spé) : les 31 objectifs (validés par David le 2026-12-27)
+## Second degré (1re spé) : les 32 objectifs (validés par David le 2026-12-27)
 
 **Formes**
 
@@ -86,15 +87,16 @@ Pilote : le second degré de 1re spé en entier, avant les 110 autres chapitres.
 23. Étudier le signe d'une expression du second degré
 24. Lire le signe d'une fonction sur sa courbe
 25. Résoudre une inéquation du second degré
-26. Utiliser une inéquation pour comparer une parabole et une droite, ou trouver un ensemble de définition
+26. Dire où une parabole est au-dessus ou en dessous d'une droite
+27. Trouver l'ensemble de définition d'une fonction avec une racine carrée ou un quotient
 
 **Problèmes et raisonnement**
 
-27. Résoudre un problème concret avec une fonction du second degré
-28. Distinguer une identité d'une équation
-29. Dire si une lettre est une variable, une inconnue ou un paramètre
-30. Reconnaître une condition nécessaire, une condition suffisante
-31. Utiliser une contraposée
+28. Résoudre un problème concret avec une fonction du second degré
+29. Distinguer une identité d'une équation
+30. Dire si une lettre est une variable, une inconnue ou un paramètre
+31. Reconnaître une condition nécessaire, une condition suffisante
+32. Utiliser une contraposée
 
 N° 14 (tableau de variations) : aucun modèle dans les séries du chapitre ; regarder `0113c53d`
 « Variations et extremum d'une fonction du second degré » (1re spé, publié).
@@ -194,6 +196,24 @@ ce chapitre-ci. `604f83b7`, `a9aece33`, `56b1803f`, `87140df3`, `aab8e41c` : aus
 22. Valeurs de m — **découper `29f4ca68`**
     - M'entraîner : m devant x (v3), mx² (v4).
     - Me tester : deux solutions (v1), une seule (v2) ; **à créer** aucune.
+
+**Signe et inéquations : validé par David le 2026-12-27.** Partagés avec la 1re générale, donc nouveaux
+modèles à côté : `afe51ac4`, `568c7bee`, `82e40d16`, `33dffa7a`, `5397c20f`, `389d8354`.
+
+23. Étudier le signe
+    - M'entraîner : `568c7bee`, `afe51ac4`, tableau avec (u − x) (v3 de `82e40d16`).
+    - Me tester : tableau de signes, forme factorisée (v2 de `82e40d16`) ; **à créer** tableau, forme
+      développée ; signe constant ou racine double, cinq choix (`b48d72dd`).
+24. Lire le signe sur une courbe
+    - M'entraîner : v1 et v3 de `33dffa7a`, tableau d'une droite (v3 de `5397c20f`).
+    - Me tester : tableau de signes (v1, v2 de `5397c20f`) ; ensemble où f(x) ≥ 0 (v2 de `33dffa7a`).
+25. Résoudre une inéquation — tirer de `9e1d084e` (aussi dans une série hors chapitre : créer à côté)
+    - M'entraîner : `4392675d`, `389d8354`, racines avec √ (v9), termes des deux côtés (v10).
+    - Me tester : extérieur des racines (v1, v4), entre les racines (v2, v3), Δ < 0 (v5, v6), racine
+      double (v7, v8).
+26. Parabole et droite : v1 de `878d57c5`, dans les deux paquets.
+27. Ensemble de définition : v2 (racine carrée) et v3 (quotient) de `878d57c5`, dans les deux paquets.
+    **Découper `878d57c5`** (ne sert qu'ici).
 
 ## Modèles à revoir
 
