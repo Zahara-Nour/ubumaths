@@ -26,6 +26,7 @@ vi.mock('#lib/server/private-lessons/invitations.ts', () => ({
 	INVITATION_MAX_SENDS: 5,
 	getPrivateLessonsSchool: vi.fn(async () => SCHOOL),
 	listOpenInvitations: vi.fn(async () => []),
+	listPrivateLessonClasses: vi.fn(async () => []),
 	createInvitation,
 	resendInvitation,
 	cancelInvitation
@@ -102,6 +103,36 @@ describe('cours particuliers : garde des actions', () => {
 		expect(createInvitation).not.toHaveBeenCalled();
 		expect(resendInvitation).not.toHaveBeenCalled();
 		expect(checkPrivateLessonInvitationRateLimit).toHaveBeenCalledWith(USER_ID);
+	});
+
+	it.each([
+		['absente', undefined, null],
+		['nouvelle', 'new', null],
+		['existante', '44444444-4444-4444-8444-444444444444', '44444444-4444-4444-8444-444444444444']
+	])('invite : classe %s → transmise', async (_nom, choix, attendu) => {
+		checkPrivateLessonInvitationRateLimit.mockResolvedValue({ allowed: true });
+		const { actions } = await import('../+page.server');
+		const champs = choix ? { ...FIELDS.invite, targetClassId: choix } : FIELDS.invite;
+		const result = await actions.invite({
+			request: formRequest(champs),
+			locals: { user: { id: USER_ID }, profile: { id: USER_ID, role: 'admin' } }
+		} as never);
+		expect(result).toMatchObject({ success: true });
+		expect(createInvitation).toHaveBeenCalledWith(
+			expect.anything(),
+			expect.anything(),
+			expect.objectContaining({ targetClassId: attendu })
+		);
+	});
+
+	it('invite : classe mal formée → 400, rien n’est envoyé', async () => {
+		const { actions } = await import('../+page.server');
+		const result = await actions.invite({
+			request: formRequest({ ...FIELDS.invite, targetClassId: 'groupe' }),
+			locals: { user: { id: USER_ID }, profile: { id: USER_ID, role: 'admin' } }
+		} as never);
+		expect(result).toMatchObject({ status: 400, data: { message: 'Classe invalide' } });
+		expect(createInvitation).not.toHaveBeenCalled();
 	});
 
 	it('invite : champ absent → 400 en français', async () => {

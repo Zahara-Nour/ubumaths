@@ -34,11 +34,14 @@ function formRequest(fields: Record<string, string>): Request {
 	return new Request('http://localhost', { method: 'POST', body });
 }
 
-function createFake(classesRows: unknown[]) {
+function createFake(classesRows: unknown[], isPrivateLessons = false) {
 	return createWriteVerdictSupabase(
 		{
 			profiles: { single: { data: { id: TEACHER_ID, role: 'teacher' }, error: null } },
-			classes: { awaited: { data: classesRows, error: null } }
+			classes: {
+				awaited: { data: classesRows, error: null },
+				single: { data: { school: { is_private_lessons: isPrivateLessons } }, error: null }
+			}
 		},
 		{ data: 'NEWCODE1', error: null }
 	);
@@ -111,6 +114,19 @@ describe('actions de classe : le serveur vérifie ce qu’il a écrit', () => {
 
 		expect(result).toMatchObject({ status: 404 });
 		expect(result).not.toHaveProperty('success');
+	});
+
+	it('toggleRegistration : ouvrir une classe de cours particuliers → 409, rien d’écrit', async () => {
+		const { actions } = await import('../+page.server');
+		const { client, chains } = createFake([{ id: CLASS_ID }], true);
+
+		const result = await actions.toggleRegistration({
+			request: formRequest({ classId: CLASS_ID, open: 'true' }),
+			locals: teacherLocals(client)
+		} as never);
+
+		expect(result).toMatchObject({ status: 409 });
+		expect(chains.classes.update).not.toHaveBeenCalled();
 	});
 
 	it('toggleRegistration : une ligne modifiée est un succès', async () => {

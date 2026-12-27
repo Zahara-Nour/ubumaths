@@ -23,6 +23,7 @@ import type { Database } from '#lib/types/database.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import type { EmailSendResult } from '#lib/server/email/brevo.ts';
 import type { PrivateLessonInvitationEmailData } from '#lib/email-templates/private-lesson-invitation.ts';
+import { childLoginIdOf } from '#lib/utils/child-account.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 // Types
@@ -40,6 +41,8 @@ export interface PrivateLessonInvitation {
 	firstname: string;
 	parent_email: string;
 	grade: string;
+	/** Classe existante choisie par l'admin ; null = une classe neuve au nom de l'enfant. */
+	target_class_id: string | null;
 	expires_at: string;
 	email_sent_at: string | null;
 	sent_count: number;
@@ -47,6 +50,13 @@ export interface PrivateLessonInvitation {
 	claimed_at: string | null;
 	used_at: string | null;
 	created_at: string;
+}
+
+/** Une classe proposée dans « Inviter un élève ». */
+export interface PrivateLessonClass {
+	id: string;
+	name: string;
+	grade: string | null;
 }
 
 export interface PrivateLessonsSchool {
@@ -63,9 +73,12 @@ export type SendOutcome =
 /**
  * - `ended` : utilisée ou annulée ; `in_use` : le parent crée le compte (réservation de moins
  *   de 5 min) ; `busy` : changée entre la lecture et l'écriture (autre clic) ; `cap` :
- *   5 courriels ; `duplicate` : une invitation ouverte existe pour cet enfant et cette adresse.
+ *   5 courriels ; `duplicate` : une invitation ouverte existe pour cet enfant et cette adresse ;
+ *   `class_unavailable` : classe choisie inconnue, archivée, d'une autre école, ou nommée
+ *   d'après l'identifiant d'un de ses élèves.
  */
-export type RefusalReason = 'not_found' | 'ended' | 'in_use' | 'busy' | 'cap' | 'duplicate';
+export type RefusalReason =
+	'not_found' | 'ended' | 'in_use' | 'busy' | 'cap' | 'duplicate' | 'class_unavailable';
 
 export type CancelOutcome =
 	{ ok: true } | { ok: false; reason: Extract<RefusalReason, 'not_found' | 'ended' | 'in_use'> };
@@ -89,7 +102,7 @@ const CLAIM_WINDOW_MS = 5 * 60_000;
 const DAY_MS = 86_400_000;
 
 export const INVITATION_COLUMNS =
-	'id, firstname, parent_email, grade, expires_at, email_sent_at, sent_count, cancelled_at, claimed_at, used_at, created_at';
+	'id, firstname, parent_email, grade, target_class_id, expires_at, email_sent_at, sent_count, cancelled_at, claimed_at, used_at, created_at';
 
 const logger = createServerLogger('server/private-lessons/invitations');
 
@@ -167,6 +180,40 @@ export async function getPrivateLessonsSchool(
 }
 
 /**
+ * Les classes actives de l'école où l'élève invité peut entrer (D8). Client SERVICE : la RLS
+ * masquerait le salon ou les élèves sans erreur, et la règle ci-dessous passerait à tort.
+ *
+ * Écartée : une classe nommée d'après l'identifiant de connexion d'un de ses élèves
+ * (`JADE123`, classe née d'une invitation). Un camarade y lirait cet identifiant, dans le nom
+ * de la classe ou dans celui de son salon, que renommer la classe ne change pas.
+ */
+export async function listPrivateLessonClasses(
+	service: Client,
+	schoolId: string
+): Promise<PrivateLessonClass[]> {
+	const { data, error } = await service
+		.from('classes')
+		.select(
+			'id, name, grade, conversations(name), class_members(profiles!class_members_student_id_fkey(email))'
+		)
+		.eq('school_id', schoolId)
+		.eq('is_active', true)
+		.order('name');
+	if (error) throw new Error(`Classes illisibles : ${error.code ?? 'sans code'}`);
+	return (data ?? [])
+		.filter((cls) => {
+			const words = [cls.name, ...cls.conversations.map((c) => c.name ?? '')].flatMap((name) =>
+				name.toLowerCase().split(/\s+/)
+			);
+			return !cls.class_members.some((m) => {
+				const loginId = childLoginIdOf(m.profiles?.email);
+				return loginId !== null && words.includes(loginId);
+			});
+		})
+		.map(({ id, name, grade }) => ({ id, name, grade }));
+}
+
+/**
  * Invitations encore ouvertes de l'école : ni utilisées ni annulées. Une expirée reste
  * jusqu'à sa purge et peut être renvoyée (décision 8).
  */
@@ -233,10 +280,19 @@ export async function createInvitation(
 		firstname: string;
 		parentEmail: string;
 		grade: GradeCode;
+		/** null = une classe neuve au nom de l'enfant. */
+		targetClassId: string | null;
 		createdBy: string;
 	},
 	now: Date = new Date()
 ): Promise<SendOutcome> {
+	if (input.targetClassId !== null) {
+		const classes = await listPrivateLessonClasses(service, input.school.id);
+		if (!classes.some((c) => c.id === input.targetClassId)) {
+			return { ok: false, reason: 'class_unavailable' };
+		}
+	}
+
 	// Une seule invitation ouverte par enfant et par adresse : la suivante se fait par
 	// « Renvoyer » (plafond de 5 courriels), jamais par une nouvelle ligne.
 	const { data: open, error: openError } = await service
@@ -259,6 +315,7 @@ export async function createInvitation(
 			firstname: input.firstname,
 			parent_email: input.parentEmail,
 			grade: input.grade,
+			target_class_id: input.targetClassId,
 			token_hash: sha256Hex(token),
 			expires_at: inDays(INVITATION_VALIDITY_DAYS, now),
 			created_by: input.createdBy

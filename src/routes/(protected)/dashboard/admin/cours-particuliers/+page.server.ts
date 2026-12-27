@@ -3,7 +3,8 @@
  * ==========================
  *
  * Chantier `invitation-cours-particulier` (docs/wip/invitation-cours-particulier-progress.md),
- * PR 2. L'admin invite un élève de moins de 15 ans (prénom, adresse du parent, niveau) ;
+ * PR 2 ; chantier `parcours-inscription` : tous les âges, choix de la classe. L'admin invite un
+ * élève (prénom, adresse du parent, niveau, classe neuve ou existante) ;
  * le parent reçoit un lien de 7 jours qui crée l'espace de l'enfant (page du lien : PR 3).
  *
  * SÉCURITÉ : `requireAdmin` d'abord, à chaque chargement et chaque action. Lecture avec le
@@ -18,6 +19,7 @@ import { requireAdmin } from '#lib/server/middleware/auth.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import { sendPrivateLessonInvitationEmail } from '#lib/server/email/brevo.ts';
 import {
+	NEW_CLASS_CHOICE,
 	privateLessonInvitationCreateSchema,
 	privateLessonInvitationIdSchema
 } from '#lib/server/validation/private-lessons.ts';
@@ -27,6 +29,7 @@ import {
 	getPrivateLessonsSchool,
 	INVITATION_MAX_SENDS,
 	listOpenInvitations,
+	listPrivateLessonClasses,
 	resendInvitation,
 	type RefusalReason
 } from '#lib/server/private-lessons/invitations.ts';
@@ -47,6 +50,7 @@ const REFUSALS: Record<RefusalReason, string> = {
 	in_use: 'Le parent est en train de créer le compte : réessayez dans quelques minutes.',
 	busy: 'L’invitation vient de changer : réessayez.',
 	cap: `Déjà ${INVITATION_MAX_SENDS} courriels pour cette invitation : annulez-la et créez-en une nouvelle.`,
+	class_unavailable: 'Cette classe n’est plus disponible : rechargez la page.',
 	duplicate:
 		'Une invitation est déjà en attente pour cet élève à cette adresse : utilisez « Renvoyer ».'
 };
@@ -74,8 +78,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 	try {
 		const school = await getPrivateLessonsSchool(supabase);
-		const invitations = school ? await listOpenInvitations(supabase, school.id) : [];
-		return { school, invitations, maxSends: INVITATION_MAX_SENDS };
+		const [invitations, classes] = school
+			? await Promise.all([
+					listOpenInvitations(supabase, school.id),
+					listPrivateLessonClasses(createServiceRoleClient(), school.id)
+				])
+			: [[], []];
+		return { school, invitations, classes, maxSends: INVITATION_MAX_SENDS };
 	} catch (err) {
 		logger.error('Chargement des invitations :', err);
 		throw error(500, 'Invitations illisibles');
@@ -91,7 +100,8 @@ export const actions: Actions = {
 			// Champ absent → chaîne vide : message en français de Zod, pas « Invalid input ».
 			firstname: formData.get('firstname') ?? '',
 			parentEmail: formData.get('parentEmail') ?? '',
-			grade: formData.get('grade') ?? ''
+			grade: formData.get('grade') ?? '',
+			targetClassId: formData.get('targetClassId') ?? NEW_CLASS_CHOICE
 		});
 		if (!parsed.success) {
 			return fail(400, { message: parsed.error.issues[0].message });
@@ -111,6 +121,7 @@ export const actions: Actions = {
 				firstname: parsed.data.firstname,
 				parentEmail: parsed.data.parentEmail,
 				grade: parsed.data.grade,
+				targetClassId: parsed.data.targetClassId,
 				createdBy: adminUserId
 			});
 			if (!outcome.ok) return fail(409, { message: REFUSALS[outcome.reason] });

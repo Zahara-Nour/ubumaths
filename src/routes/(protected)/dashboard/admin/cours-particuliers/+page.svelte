@@ -3,7 +3,7 @@
 	==========================
 
 	Chantier `invitation-cours-particulier` (PR 2) : « Inviter un élève » (prénom, adresse
-	du parent, niveau) et la liste des invitations ouvertes, avec « Renvoyer » (nouveau lien
+	du parent, niveau, classe neuve ou existante) et la liste des invitations ouvertes, avec « Renvoyer » (nouveau lien
 	de 7 jours, l'ancien ne marche plus) et « Annuler ». Une invitation utilisée ou annulée
 	quitte la liste ; une expirée y reste jusqu'à sa purge (30 jours) et peut être renvoyée.
 	Garde, école et écritures : `+page.server.ts`.
@@ -28,6 +28,8 @@
 	// Constantes
 
 	const GRADE_ITEMS = getGradeSelectItems();
+	/** Même valeur que `NEW_CLASS_CHOICE` (`validation/private-lessons.ts`). */
+	const NEW_CLASS = 'new';
 
 	// Variables
 
@@ -36,10 +38,15 @@
 	let firstname = $state('');
 	let parentEmail = $state('');
 	let grade = $state('');
+	let targetClassId = $state(NEW_CLASS);
 	let sending = $state(false);
 	let busyId = $state<string | null>(null);
 
 	let canSend = $derived(data.school !== null && data.school.hasSchoolYear);
+	let classItems = $derived([
+		{ value: NEW_CLASS, label: 'Nouvelle classe' },
+		...data.classes.map((c) => ({ value: c.id, label: c.name }))
+	]);
 	let formReady = $derived(firstname.trim() !== '' && parentEmail.trim() !== '' && grade !== '');
 
 	// Functions
@@ -56,6 +63,10 @@
 		return (GRADE_CODES as readonly string[]).includes(code)
 			? formatGradeForDisplay(code as GradeCode)
 			: code;
+	}
+
+	function className(id: string): string | undefined {
+		return data.classes.find((c) => c.id === id)?.name;
 	}
 
 	function isExpired(invitation: Invitation): boolean {
@@ -85,6 +96,7 @@
 				firstname = '';
 				parentEmail = '';
 				grade = '';
+				targetClassId = NEW_CLASS;
 				await update({ reset: false });
 			} else if (result.type === 'failure') {
 				showResult(result.data as ActionResultData, false);
@@ -123,7 +135,7 @@
 		{#if data.school}
 			<p class="mt-1 text-muted-foreground">
 				École : {data.school.name}. Le parent reçoit un lien valable 7 jours qui crée l’espace de
-				l’enfant et sa classe.
+				l’élève, dans une nouvelle classe ou dans celle que vous choisissez.
 			</p>
 		{/if}
 	</header>
@@ -145,12 +157,13 @@
 		<div class="rounded-lg border border-border bg-card p-6">
 			<h2 class="text-lg font-semibold">Inviter un élève</h2>
 			<p class="mt-1 text-sm text-muted-foreground">
-				Pour un élève de moins de 15 ans : le parent donnera son consentement en créant l’espace.
+				À tout âge, le parent donne son accord en créant l’espace. Le carnet de liaison de la classe
+				est activé, et le parent en reçoit le lien.
 			</p>
 			<form
 				method="POST"
 				action="?/invite"
-				class="mt-4 grid gap-4 sm:grid-cols-3"
+				class="mt-4 grid gap-4 sm:grid-cols-2"
 				use:enhance={submitInvite}
 			>
 				<div class="space-y-1.5">
@@ -187,7 +200,27 @@
 						bind:value={grade}
 					/>
 				</div>
-				<div class="sm:col-span-3">
+				<div class="space-y-1.5">
+					<span class="block text-sm leading-none font-medium" aria-hidden="true">Classe</span>
+					<MySelect
+						type="single"
+						name="targetClassId"
+						items={classItems}
+						triggerAriaLabel={`Classe : ${className(targetClassId) ?? 'Nouvelle classe'}`}
+						bind:value={targetClassId}
+					/>
+					<p class="text-sm text-muted-foreground">
+						Une classe qui porte l’identifiant d’un élève n’est pas proposée : ses camarades le
+						liraient.
+					</p>
+					{#if targetClassId !== NEW_CLASS}
+						<p class="text-sm text-muted-foreground">
+							Si le carnet de ce groupe n’était pas activé, les autres parents qui ont donné leur
+							accord recevront aussi leur lien.
+						</p>
+					{/if}
+				</div>
+				<div class="sm:col-span-2">
 					<Button type="submit" disabled={!canSend || !formReady || sending}>
 						{sending ? 'Envoi…' : 'Envoyer l’invitation'}
 					</Button>
@@ -207,7 +240,11 @@
 								<p class="font-medium">
 									{invitation.firstname}
 									<span class="text-sm font-normal text-muted-foreground">
-										· {gradeLabel(invitation.grade)}</span
+										· {gradeLabel(invitation.grade)}
+										{#if invitation.target_class_id}
+											· {className(invitation.target_class_id) ??
+												'classe indisponible : une nouvelle sera créée'}
+										{/if}</span
 									>
 								</p>
 								<p class="truncate text-sm text-muted-foreground">{invitation.parent_email}</p>

@@ -568,79 +568,86 @@
 								{#if classItem.description}
 									<p class="mt-1 text-sm text-muted-foreground">{classItem.description}</p>
 								{/if}
-								<div class="mt-2 space-y-2">
-									<div class="flex flex-wrap items-center gap-2">
-										<span class="text-sm text-muted-foreground"
-											>Code de {lore.entities.class} :</span
-										>
-										<span class="rounded bg-background px-2 py-0.5 font-mono font-semibold"
-											>{classItem.join_code}</span
-										>
-										<Button
-											variant="ghost"
-											size="sm"
-											onclick={() => copyJoinCode(classItem.join_code)}
-										>
-											<Copy class="mr-1 h-3.5 w-3.5" /> Copier
-										</Button>
-										<Button
-											variant="ghost"
-											size="sm"
-											onclick={() => copySignupLink(classItem.join_code)}
-										>
-											<Link class="mr-1 h-3.5 w-3.5" /> Copier le lien
-										</Button>
-										<QrCodeButton
-											url={classSignupPath(classItem.join_code)}
-											label={`l’inscription en ${classItem.name}`}
-										/>
-										<Button variant="ghost" size="sm" onclick={() => askNewJoinCode(classItem)}>
-											<RefreshCw class="mr-1 h-3.5 w-3.5" /> Nouveau code
-										</Button>
-									</div>
-
-									<div class="flex flex-wrap items-center gap-2">
-										<form
-											method="POST"
-											action="?/toggleRegistration"
-											use:enhance={() => {
-												const wasOpen = classItem.registration_open;
-												return async ({ result, update }) => {
-													await update();
-													if (result.type === 'success') {
-														toaster.success(
-															wasOpen ? 'Inscriptions fermées' : 'Inscriptions ouvertes'
-														);
-													}
-												};
-											}}
-										>
-											<input type="hidden" name="classId" value={classItem.id} />
-											<input
-												type="hidden"
-												name="open"
-												value={classItem.registration_open ? 'false' : 'true'}
-											/>
-											<Button
-												variant={classItem.registration_open ? 'default' : 'outline'}
-												size="sm"
-												type="submit"
+								{#if classItem.is_private_lessons}
+									<!-- D8 : aucune inscription par code en cours particulier. -->
+									<p class="mt-2 text-sm text-muted-foreground">
+										Cours particuliers : l’inscription passe par l’invitation envoyée au parent.
+									</p>
+								{:else}
+									<div class="mt-2 space-y-2">
+										<div class="flex flex-wrap items-center gap-2">
+											<span class="text-sm text-muted-foreground"
+												>Code de {lore.entities.class} :</span
 											>
-												{classItem.registration_open
-													? 'Fermer les inscriptions'
-													: 'Ouvrir les inscriptions'}
+											<span class="rounded bg-background px-2 py-0.5 font-mono font-semibold"
+												>{classItem.join_code}</span
+											>
+											<Button
+												variant="ghost"
+												size="sm"
+												onclick={() => copyJoinCode(classItem.join_code)}
+											>
+												<Copy class="mr-1 h-3.5 w-3.5" /> Copier
 											</Button>
-										</form>
-										{#if classItem.registration_open}
-											<span class="text-xs text-green-600">
-												Inscription ouverte — tes {lore.entities.student}s peuvent créer leur compte
-												avec ce code.
-											</span>
-										{:else}
-											<span class="text-xs text-muted-foreground">Inscription fermée.</span>
-										{/if}
+											<Button
+												variant="ghost"
+												size="sm"
+												onclick={() => copySignupLink(classItem.join_code)}
+											>
+												<Link class="mr-1 h-3.5 w-3.5" /> Copier le lien
+											</Button>
+											<QrCodeButton
+												url={classSignupPath(classItem.join_code)}
+												label={`l’inscription en ${classItem.name}`}
+											/>
+											<Button variant="ghost" size="sm" onclick={() => askNewJoinCode(classItem)}>
+												<RefreshCw class="mr-1 h-3.5 w-3.5" /> Nouveau code
+											</Button>
+										</div>
+
+										<div class="flex flex-wrap items-center gap-2">
+											<form
+												method="POST"
+												action="?/toggleRegistration"
+												use:enhance={() => {
+													const wasOpen = classItem.registration_open;
+													return async ({ result, update }) => {
+														await update();
+														if (result.type === 'success') {
+															toaster.success(
+																wasOpen ? 'Inscriptions fermées' : 'Inscriptions ouvertes'
+															);
+														}
+													};
+												}}
+											>
+												<input type="hidden" name="classId" value={classItem.id} />
+												<input
+													type="hidden"
+													name="open"
+													value={classItem.registration_open ? 'false' : 'true'}
+												/>
+												<Button
+													variant={classItem.registration_open ? 'default' : 'outline'}
+													size="sm"
+													type="submit"
+												>
+													{classItem.registration_open
+														? 'Fermer les inscriptions'
+														: 'Ouvrir les inscriptions'}
+												</Button>
+											</form>
+											{#if classItem.registration_open}
+												<span class="text-xs text-green-600">
+													Inscription ouverte — tes {lore.entities.student}s peuvent créer leur
+													compte avec ce code.
+												</span>
+											{:else}
+												<span class="text-xs text-muted-foreground">Inscription fermée.</span>
+											{/if}
+										</div>
 									</div>
-								</div>
+								{/if}
 							</div>
 							<div class="flex flex-wrap gap-2">
 								<Button

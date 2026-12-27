@@ -25,11 +25,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 		throw error(500, 'Failed to load schools');
 	}
 
-	// Fetch all classes for code mapping
-	const { data: classes, error: classesError } = await supabase
+	// Classes et leurs codes, sauf celles des cours particuliers : on n'y entre que par
+	// l'invitation au parent (chantier `parcours-inscription`, D8).
+	const { data: allClasses, error: classesError } = await supabase
 		.from('classes')
-		.select('*')
+		.select('*, school:schools(is_private_lessons)')
 		.order('name');
+	const classes = allClasses?.filter((c) => !c.school?.is_private_lessons);
 
 	if (classesError) {
 		logger.error('Error fetching classes:', classesError);
@@ -101,16 +103,23 @@ export const actions: Actions = {
 		// Fetch all classes to map codes to IDs
 		const { data: classes, error: classesError } = await supabase
 			.from('classes')
-			.select('id, join_code');
+			.select('id, join_code, school:schools(is_private_lessons)');
 
 		if (classesError) {
 			logger.error('Error fetching classes:', classesError);
 			return fail(500, { message: 'Erreur lors de la récupération des classes' });
 		}
 
-		// Create a map of join_code -> class_id
+		// Create a map of join_code -> class_id (cours particuliers exclus, D8)
+		// Jointure vers une seule école : PostgREST rend un objet, le client déduit un tableau.
+		type ClassRow = {
+			id: string;
+			join_code: string;
+			school: { is_private_lessons: boolean } | null;
+		};
 		const classCodeMap = new Map<string, string>();
-		classes?.forEach((c) => {
+		((classes ?? []) as unknown as ClassRow[]).forEach((c) => {
+			if (c.school?.is_private_lessons) return;
 			classCodeMap.set(c.join_code.toUpperCase(), c.id);
 		});
 

@@ -272,7 +272,7 @@ d'année), les élèves hors-classe et les élèves de test. `security invoker`,
 `schools.is_private_lessons` marque l'école des cours particuliers (Akadada), une seule au plus
 (index unique partiel). `private_lesson_invitations` : invitation d'un élève par un lien envoyé au
 parent (prénom, adresse du parent, niveau — même liste que `classes_grade_check` —, échéance de
-7 jours, envoi du lien actuel, au plus 5 envois, annulation, réservation `claimed_at` pendant la
+7 jours, classe existante choisie ou null — `target_class_id`, migration `20261227094748` —, envoi du lien actuel, au plus 5 envois, annulation, réservation `claimed_at` pendant la
 création du compte, utilisation, compte et classe créés, posés seulement une fois utilisée). Compte
 de l'élève effacé : l'invitation part avec lui (`on delete cascade`). Lue par le prof et l'admin (`is_teacher_or_admin`), jamais l'empreinte du
 lien (droits par colonne) ; **aucune écriture par un compte connecté** : le serveur l'écrit en

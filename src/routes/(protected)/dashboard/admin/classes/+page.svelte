@@ -235,25 +235,30 @@
 								</div>
 							</td>
 							<td class="px-6 py-4 whitespace-nowrap">
-								<div class="flex items-center gap-2">
-									<code
-										class="rounded border border-border bg-muted px-2 py-1 font-mono text-sm text-foreground"
-									>
-										{classItem.join_code}
-									</code>
-									<button
-										type="button"
-										onclick={() => copyJoinCode(classItem.join_code)}
-										class="text-muted-foreground transition-colors hover:text-foreground"
-										title="Copier le code"
-									>
-										{#if copiedCode === classItem.join_code}
-											<Check class="h-4 w-4 text-success" />
-										{:else}
-											<Copy class="h-4 w-4" />
-										{/if}
-									</button>
-								</div>
+								{#if classItem.school?.is_private_lessons}
+									<!-- D8 : aucune inscription par code en cours particulier. -->
+									<span class="text-sm text-muted-foreground">Sur invitation</span>
+								{:else}
+									<div class="flex items-center gap-2">
+										<code
+											class="rounded border border-border bg-muted px-2 py-1 font-mono text-sm text-foreground"
+										>
+											{classItem.join_code}
+										</code>
+										<button
+											type="button"
+											onclick={() => copyJoinCode(classItem.join_code)}
+											class="text-muted-foreground transition-colors hover:text-foreground"
+											title="Copier le code"
+										>
+											{#if copiedCode === classItem.join_code}
+												<Check class="h-4 w-4 text-success" />
+											{:else}
+												<Copy class="h-4 w-4" />
+											{/if}
+										</button>
+									</div>
+								{/if}
 							</td>
 							<td class="px-6 py-4 whitespace-nowrap">
 								<div class="text-sm text-muted-foreground">{classItem.student_count}</div>
@@ -490,46 +495,51 @@
 								/>
 							</div>
 
-							<!-- Join Code -->
-							<div>
-								<div class="mb-1 flex items-center justify-between">
-									<label for="join_code" class="block text-sm font-medium text-foreground">
-										Code d'Accès
-									</label>
-									{#if !editingClass}
-										<button
-											type="button"
-											onclick={toggleAutoGenerate}
-											class="text-xs text-primary hover:underline"
+							{#if editingClass?.school?.is_private_lessons}
+								<!-- D8 : aucune inscription par code en cours particulier ; le code ne change pas. -->
+								<input type="hidden" name="join_code" value={formData.join_code} />
+							{:else}
+								<!-- Join Code -->
+								<div>
+									<div class="mb-1 flex items-center justify-between">
+										<label for="join_code" class="block text-sm font-medium text-foreground">
+											Code d'Accès
+										</label>
+										{#if !editingClass}
+											<button
+												type="button"
+												onclick={toggleAutoGenerate}
+												class="text-xs text-primary hover:underline"
+											>
+												{autoGenerateCode ? 'Personnaliser le code' : 'Générer automatiquement'}
+											</button>
+										{/if}
+									</div>
+
+									{#if autoGenerateCode && !editingClass}
+										<div
+											class="rounded border border-border bg-muted px-3 py-2 text-sm text-muted-foreground"
 										>
-											{autoGenerateCode ? 'Personnaliser le code' : 'Générer automatiquement'}
-										</button>
+											Le code sera généré automatiquement
+										</div>
+									{:else}
+										<input
+											type="text"
+											name="join_code"
+											id="join_code"
+											bind:value={formData.join_code}
+											placeholder="Ex : 1SPE-A26"
+											maxlength="10"
+											class="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
+											required={!autoGenerateCode}
+										/>
+										<p class="mt-1 text-xs text-muted-foreground">
+											Le code doit être unique, de 8 à 10 caractères (un code plus ancien et plus
+											court reste valable tant qu'il ne change pas)
+										</p>
 									{/if}
 								</div>
-
-								{#if autoGenerateCode && !editingClass}
-									<div
-										class="rounded border border-border bg-muted px-3 py-2 text-sm text-muted-foreground"
-									>
-										Le code sera généré automatiquement
-									</div>
-								{:else}
-									<input
-										type="text"
-										name="join_code"
-										id="join_code"
-										bind:value={formData.join_code}
-										placeholder="Ex : 1SPE-A26"
-										maxlength="10"
-										class="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
-										required={!autoGenerateCode}
-									/>
-									<p class="mt-1 text-xs text-muted-foreground">
-										Le code doit être unique, de 8 à 10 caractères (un code plus ancien et plus
-										court reste valable tant qu'il ne change pas)
-									</p>
-								{/if}
-							</div>
+							{/if}
 
 							<!-- Active Status (only for editing) -->
 							{#if editingClass}

@@ -40,15 +40,26 @@ function importRequest(students: unknown): Request {
 	return new Request('http://localhost', { method: 'POST', body });
 }
 
-function createClient() {
+function createClient(isPrivateLessons = false) {
 	return createWriteVerdictSupabase({
-		classes: { awaited: { data: [{ id: CLASS_ID, join_code: 'MATH6A' }], error: null } },
+		classes: {
+			awaited: {
+				data: [
+					{
+						id: CLASS_ID,
+						join_code: 'MATH6A',
+						school: { is_private_lessons: isPrivateLessons }
+					}
+				],
+				error: null
+			}
+		},
 		pending_students: { awaited: { data: [{}], error: null } }
 	});
 }
 
-async function runImport(students: unknown) {
-	const fake = createClient();
+async function runImport(students: unknown, isPrivateLessons = false) {
+	const fake = createClient(isPrivateLessons);
 	const { actions } = await import('../+page.server');
 	const result = await actions.import({
 		request: importRequest(students),
@@ -60,6 +71,19 @@ async function runImport(students: unknown) {
 	} as never);
 	return { result, ...fake };
 }
+
+describe('admin/import-students : cours particuliers (D8)', () => {
+	it.each([
+		['classe ordinaire : le code place l’élève', false, [CLASS_ID]],
+		['classe de cours particuliers : code ignoré', true, []]
+	])('%s', async (_nom, isPrivateLessons, classIds) => {
+		vi.resetModules();
+		const { chains } = await runImport([ALICE], isPrivateLessons);
+		expect(chains.pending_students.insert).toHaveBeenCalledWith([
+			expect.objectContaining({ class_ids: classIds })
+		]);
+	});
+});
 
 describe('admin/import-students : élève invalide → 400, rien d’écrit', () => {
 	beforeEach(() => {

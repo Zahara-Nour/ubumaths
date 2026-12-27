@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, phase 0 écrite._
+_Mis à jour le 2026-12-27, phase 0 complétée (vacances, fuseaux)._
 
-- **État** : comportements écrits, rien de codé · **Prochaine action** : après validation, PR 1 (tests d'abord) · **En attente de David** : Q1 (vacances scolaires), puis validation de la phase 0 · **Pièges en cours** : la grille affichée au prof est celle de l'école de SON profil, pas de la classe ; `parcours-inscription` (PR 2) touche aussi Akadada et le carnet de liaison : relire son journal avant de coder · **Worktree / branche** : aucun
+- **État** : comportements écrits, rien de codé · **Prochaine action** : après validation, PR 1 (tests d'abord) · **En attente de David** : validation de la phase 0 · **Pièges en cours** : la grille affichée au prof est celle de l'école de SON profil, pas de la classe ; `parcours-inscription` (PR 2) touche aussi Akadada et le carnet de liaison : relire son journal avant de coder · **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-27)
 
@@ -20,9 +20,12 @@ veut l'articuler avec les cours du site.
 - **D3** : en ajoutant un cours, David voit les heures déjà prises dans son agenda Apple, lu par le
   lien « Calendrier public » d'iCloud (répondu « ok » à cette proposition).
 
-## Question ouverte
-
-- **Q1** : un cours régulier a-t-il lieu pendant les vacances scolaires ?
+- **D4** (Q1) : pendant les vacances de l'élève, ses cours réguliers sautent d'office ; une case « Cours
+  aussi pendant les vacances » les maintient. Un cours ponctuel a toujours lieu.
+- **D5** : les vacances se règlent par classe de cours particulier : une académie (dates officielles),
+  à la main (élève à l'étranger), ou aucune (réglage de départ).
+- **D6** : David saisit toujours l'heure de Paris ; l'élève et le parent d'un autre fuseau lisent aussi
+  l'heure de chez eux.
 
 ## Phase 0 : comportements (à valider)
 
@@ -47,16 +50,28 @@ le remplace : l'ancien lien cesse alors de marcher.
 un cours, il voit la journée : « occupé » de telle heure à telle heure, et ses autres cours. Les
 titres ne sont ni affichés ni enregistrés.
 
+**S7. Vacances.** Sur la page de la classe : « Académie » (liste), « À la main » (nom, du, au) ou
+« Aucune ». L'académie remplit les dates officielles, modifiables pour cette classe, et reprises
+chaque année ; celles écrites à la main sont à ressaisir. Effet : D4.
+
+**S8. Fuseau horaire.** Réglé sur la classe (Paris par défaut), pas deviné d'après l'appareil. S'il
+n'est pas celui de Paris, l'élève et le parent lisent d'abord l'heure de chez eux, puis celle de
+Paris : « 19 h 20 (17 h 20 à Paris) ». Le jour affiché est celui de chez eux, même s'il diffère.
+
 **Limites**
 
 - Heure déjà prise : avertissement, jamais un blocage.
 - Rendez-vous d'une journée entière : signalé à part, sans marquer toute la journée occupée.
-- Heures données à l'heure de Paris, changements d'heure compris.
+- Un cours régulier garde son heure de Paris toute l'année. Dans un pays sans changement d'heure,
+  l'heure locale bouge donc de 1 h deux fois par an (Doha : 19 h 20 l'hiver, 18 h 20 l'été).
+- Vacances modifiées après coup : les cours à venir sont recalculés, les cours passés ne bougent pas.
 - Les cours de Chiphre abonnés dans Apple ne doivent pas revenir en double comme « occupé ».
 - Les classes du lycée gardent leur grille et leurs créneaux.
 
 **Erreurs**
 
+- Dates officielles indisponibles : le site le dit et garde les dates déjà enregistrées ; la saisie à
+  la main reste possible.
 - Agenda Apple illisible : « Agenda indisponible », jamais une journée présentée comme libre ; le
   cours peut quand même être ajouté.
 - Lien collé qui n'est pas un calendrier iCloud : refusé, avec l'explication.
@@ -69,9 +84,10 @@ Quiconque a le lien d'abonnement lit les heures et les noms de classes.
 ## Découpage proposé
 
 - **PR 1** : cours ponctuels et réguliers, page du prof, cahier de texte (S1, S2, S4).
-- **PR 2** : vue de l'élève et du parent (S3).
-- **PR 3** : abonnement dans Apple (S5).
-- **PR 4** : heures prises dans l'agenda Apple (S6).
+- **PR 2** : vacances par classe (S7).
+- **PR 3** : vue de l'élève et du parent, avec le fuseau (S3, S8).
+- **PR 4** : abonnement dans Apple (S5).
+- **PR 5** : heures prises dans l'agenda Apple (S6).
 
 Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
 
@@ -87,3 +103,11 @@ Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
 5. S6 fait lire au serveur une adresse saisie : n'accepter que les hôtes iCloud, redirections
    comprises, avec une taille et une durée limitées. Le délai de mise à jour d'iCloud reste à mesurer.
 6. Le lien iCloud est un secret : illisible par l'élève et le parent, absent des journaux.
+7. Dates et fuseaux : un cours ponctuel s'enregistre comme un instant (`timestamptz`) ; un cours
+   régulier comme jour + heure de Paris (`Europe/Paris`), converti en instant date par date, sinon il
+   glisse d'une heure au changement d'heure. Fuseau de la classe en nom IANA (`Asia/Qatar`), jamais un
+   décalage fixe. Tests : les deux changements d'heure, un pays sans changement, un jour qui diffère.
+8. Vacances : `school_holidays` dépend d'une année d'école, et Akadada n'en a aucune. Dates
+   officielles : jeu `fr-en-calendrier-scolaire` de data.education.gouv.fr, 2026-2027 présent pour 32
+   académies et territoires. Ses dates sont en UTC (`2026-12-18T23:00` = 19 décembre à Paris) et sa fin
+   est le jour de la reprise, alors que `school_holidays.end_date` est le dernier jour de congé.

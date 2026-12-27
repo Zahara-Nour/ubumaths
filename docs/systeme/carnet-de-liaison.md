@@ -209,6 +209,16 @@ membre actif de la classe, limite de débit). Courriels : `src/lib/email-templat
 - Chaque courriel, parti ou non, laisse une ligne `parent_notifications` (sans l'adresse) ;
   le professeur voit « dernier envoi en échec » (E6).
 
+### Cours particuliers : activé d'office
+
+En cours particulier (école `is_private_lessons`), le carnet n'attend pas le geste du professeur
+(décision D10 du 2026-12-27) : quand le parent crée l'espace de l'élève par son invitation,
+`redeemInvitation` active le carnet de la classe (`enableClassCarnet`), confirme l'adresse du parent
+par son accord et émet son lien **sans courriel** (`issueLinkForNewConsent`) : il voyage dans le
+courriel final de l'invitation, puis `recordLinkDelivery` note l'envoi, ou révoque le lien si le
+courriel n'est pas parti. Déroulé :
+[comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
+
 ### Limite connue (Q32, acceptée)
 
 Un lien neuf révoque l'ancien **avant** l'envoi du courriel (fonction SQL

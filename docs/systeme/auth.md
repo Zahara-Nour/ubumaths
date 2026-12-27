@@ -82,7 +82,7 @@ il faut retaper son mot de passe.
 | Il s'inscrit seul, avec le **code de sa classe** (ou le lien, le QR code)           | son adresse (ou celle d'un parent), après un clic de confirmation | sert tout de suite, il est dans la classe |
 | Un **parent l'inscrit** (« J'inscris mon enfant »), pour un enfant sans adresse     | un **identifiant** (`noelie042`) choisi par Chiphre               | sert tout de suite, il est dans la classe |
 | L'**admin l'importe** dans ses classes, puis l'élève s'inscrit avec la même adresse | son adresse                                                       | sert tout de suite, déjà dans ses classes |
-| L'**admin invite un parent** pour un cours particulier                              | un identifiant                                                    | sert tout de suite, dans une classe à lui |
+| L'**admin invite un parent** pour un cours particulier                              | un identifiant                                                    | sert tout de suite, dans sa classe        |
 
 Un compte créé sans code de classe valable (les écrans ne le permettent plus, mais la porte existe
 encore) reste **en attente** : l'élève voit « En attente d'approbation » tant que le prof ne l'a pas
@@ -220,14 +220,14 @@ Trois questions **indépendantes**, à ne pas mélanger :
 
 ### Comment naît un compte élève
 
-| Situation                                             | Écran                                                                                                                                                 | Connexion                                                                                  | Statut                                                |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| **A. Élève seul, code de classe valide**              | « Je m'inscris » `/auth/register`                                                                                                                     | son adresse + mot de passe (après le clic de confirmation reçu à cette adresse)            | **approuvé** d'office, inscrit dans la classe         |
-| **A′. Même chose avec l'adresse d'un parent**         | « Je m'inscris »                                                                                                                                      | l'adresse **du parent** sert d'adresse de connexion ; c'est lui qui reçoit la confirmation | approuvé d'office                                     |
-| **B. Parent pour un enfant sans adresse**             | « J'inscris mon enfant » `/auth/register/parent`                                                                                                      | **identifiant** (`noelie042`) + mot de passe choisi par le parent ; aucune confirmation    | approuvé d'office, inscrit dans la classe             |
-| **B′. Parent invité par l'admin (cours particulier)** | lien du courriel `/auth/register/invitation/[token]`                                                                                                  | **identifiant** + mot de passe choisi par le parent                                        | approuvé, dans sa propre classe, consentement accordé |
-| **C. Sans code de classe valide**                     | aucun : « Je m'inscris » refuse un code absent ou faux (400) ; reste un `signUp` GoTrue direct, ou un code fermé entre la vérification et la création | son adresse                                                                                | **en attente** : bloqué jusqu'à l'approbation         |
-| **D. Élève importé par l'admin**                      | import admin, puis inscription avec la même adresse                                                                                                   | son adresse                                                                                | approuvé, déjà dans ses classes                       |
+| Situation                                             | Écran                                                                                                                                                 | Connexion                                                                                  | Statut                                          |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| **A. Élève seul, code de classe valide**              | « Je m'inscris » `/auth/register`                                                                                                                     | son adresse + mot de passe (après le clic de confirmation reçu à cette adresse)            | **approuvé** d'office, inscrit dans la classe   |
+| **A′. Même chose avec l'adresse d'un parent**         | « Je m'inscris »                                                                                                                                      | l'adresse **du parent** sert d'adresse de connexion ; c'est lui qui reçoit la confirmation | approuvé d'office                               |
+| **B. Parent pour un enfant sans adresse**             | « J'inscris mon enfant » `/auth/register/parent`                                                                                                      | **identifiant** (`noelie042`) + mot de passe choisi par le parent ; aucune confirmation    | approuvé d'office, inscrit dans la classe       |
+| **B′. Parent invité par l'admin (cours particulier)** | lien du courriel `/auth/register/invitation/[token]`                                                                                                  | **identifiant** + mot de passe choisi par le parent                                        | approuvé, dans sa classe, accord du parent noté |
+| **C. Sans code de classe valide**                     | aucun : « Je m'inscris » refuse un code absent ou faux (400) ; reste un `signUp` GoTrue direct, ou un code fermé entre la vérification et la création | son adresse                                                                                | **en attente** : bloqué jusqu'à l'approbation   |
+| **D. Élève importé par l'admin**                      | import admin, puis inscription avec la même adresse                                                                                                   | son adresse                                                                                | approuvé, déjà dans ses classes                 |
 
 Google est coupé (`GOOGLE_LOGIN_ENABLED`). Derrière l'identifiant du cas B, une adresse fictive
 `…@eleves.chiph.re` qui ne reçoit rien : aucun courriel n'y part jamais (§ « Le domaine fictif »).
@@ -568,7 +568,7 @@ Trois branches, dans cet ordre :
 
 1. **Code de classe** dans les métadonnées (`class_code`) — l'inscription autonome :
    résolu **dans le trigger** par `resolve_open_class_by_code()` (classe active **et**
-   `registration_open`). Trouvé → profil `student` **`approved`**, école et niveau hérités de la
+   `registration_open`, hors de l'école de cours particuliers, où aucun code n'inscrit). Trouvé → profil `student` **`approved`**, école et niveau hérités de la
    classe, ligne `class_members`, acceptation des CGU dans `terms_acceptances`. Non trouvé →
    profil `student` **`pending`**, sans classe.
 2. **Élève pré-importé** (`pending_students` non activé, même e-mail) — import par l'admin
@@ -634,12 +634,13 @@ le lien. L'écran final affiche l'identifiant. Le parent n'a **aucun compte**.
 
 ### Invitation de cours particulier (`/auth/register/invitation/[token]`)
 
-Pour un élève de moins de 15 ans invité par l'admin (chantier `invitation-cours-particulier`) : le
+Pour un élève invité par l'admin, quel que soit son âge (chantiers `invitation-cours-particulier` et
+`parcours-inscription`) : le
 parent ouvre le lien reçu par courriel, voit le prénom de l'enfant déjà écrit, choisit le mot de
-passe, coche CGU et consentement. Le serveur crée en clé service le compte (`createChildAuthUser`,
+passe, coche CGU et accord du parent (même texte à tout âge). Le serveur crée en clé service le compte (`createChildAuthUser`,
 **sans** code de classe : la classe naît inscriptions fermées, que `handle_new_user` refuserait ;
 le profil, créé en attente par la branche « défaut », est passé `approved` par le serveur), la
-classe, l'adhésion, les CGU et le consentement accordé, puis marque l'invitation utilisée ; tout
+classe (ou l'adhésion à la classe choisie par l'admin), l'adhésion, les CGU et le consentement accordé, puis marque l'invitation utilisée ; tout
 est défait si une étape échoue. Le lien vaut **7 jours**, sert **une seule fois** (l'admin peut le
 renvoyer ou l'annuler tant qu'il n'a pas servi) ; une invitation finie est effacée 30 jours après,
 et un compte resté orphelin (création interrompue) est supprimé par le cron de nuit. Déroulé, garde contre la double validation et contre

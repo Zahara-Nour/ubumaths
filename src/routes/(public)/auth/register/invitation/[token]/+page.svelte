@@ -2,7 +2,7 @@
   Invitation de cours particulier — page du parent (/auth/register/invitation/[token])
 
   Le parent crée l'espace de son enfant : prénom déjà écrit (non modifiable), mot de passe
-  (deux fois), CGU, consentement → identifiant affiché, et redit par courriel.
+  (deux fois), CGU, accord du parent (même texte à tout âge) → identifiant affiché, et redit par courriel.
   Le jeton est dans l'adresse : aucun referer ne part de cette page (N3, audit de la PR 2).
 -->
 <script lang="ts">
@@ -77,7 +77,9 @@
 				</p>
 				{#if form.emailSent}
 					<p class="text-sm text-muted-foreground">
-						Un courriel vient de vous redire l'identifiant et l'adresse de connexion.
+						Un courriel vient de vous redire l'identifiant et l'adresse de connexion{form.carnetSent
+							? ', avec le lien de votre carnet de liaison. Gardez-le'
+							: ''}.
 					</p>
 				{:else}
 					<Alert.Root>
@@ -195,20 +197,20 @@
 					</div>
 
 					<div class="space-y-2">
-						<div class="border-l-4 border-amber-400 bg-amber-50 p-3 text-sm text-amber-900">
-							<strong>RGPD, article 8</strong> : {invitation.firstname} a moins de 15 ans, votre consentement
-							est nécessaire.
-						</div>
 						<input type="hidden" name="consent" value={consent ? 'true' : 'false'} />
 						<MyCheckbox bind:checked={consent} labelClass="leading-snug">
 							<span
-								>Je suis le parent ou le responsable légal de {invitation.firstname} et j'autorise son
-								inscription sur Chiphre.</span
+								>Je suis le parent ou le responsable légal de {invitation.firstname}. J'accepte
+								qu'il ou elle utilise Chiphre pour ses cours particuliers.</span
 							>
 						</MyCheckbox>
 						{#if fieldError('consent')}
 							<p class="text-sm text-destructive">{fieldError('consent')}</p>
 						{/if}
+						<p class="text-sm text-muted-foreground">
+							Vous recevrez le lien de votre carnet de liaison, pour suivre son travail (sans les
+							notes).
+						</p>
 					</div>
 
 					<Button
