@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-divers-3
 date: 2026-12-27
-status: PR ouverte
+status: terminé — #4720 mergée, lot clos le 2026-12-27
 ---
 
 # Lot d'écarts `mathast-divers-3`
@@ -10,14 +10,13 @@ status: PR ouverte
 
 _Mis à jour le 2026-12-27._
 
-- **État** : phase 0 validée par David (« oui », 2026-12-27) ; les cinq écarts corrigés, revue
-  Opus faite et suivie ; PR ouverte.
-- **Prochaine action** : merger la PR (`pnpm pr:merger`), puis clore le lot (registre, `ecarts-lots.md`,
-  archive de ce journal).
-- **En attente de David** : rien.
+- **État** : lot fini, #4720 mergée. Pas encore en prod.
+- **Prochaine action** : rien ici ; barrer V417 à V419, V426 et V427 au registre après `deploy:prod`.
+- **Question posée à David, sans réponse** : calculer écrit `0,5√2` en `√2/2` (Q22) et `0,5x+1/3` en
+  `x/2+1/3`, `.simplifier` garde le décimal. Garder cette différence, ou garder le décimal partout ?
 - **Pièges** : dans `expand.ts`, multiplier les racines d'entiers partout où elles se trouvent, fraction
   en facteur comprise (`(√3√6/8)·i`), sinon les termes ne se regroupent plus.
-- **Worktree** : `../ubumaths-wt-ecarts-mathast-divers-3`, branche `fix/ecarts-mathast-divers-3`.
+- **Worktree** : retiré.
 
 ## Revue Opus (2026-12-27)
 
