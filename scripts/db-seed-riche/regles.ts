@@ -360,7 +360,9 @@ export const JAMAIS: readonly string[] = [
 	// Adresses personnelles d'élèves (2026-12-27) : réelles, donc jamais copiées.
 	'student_emails',
 	// Horaires d'un élève seul avec le prof : une donnée d'élève, vide en local
-	'class_lessons'
+	'class_lessons',
+	'class_holidays',
+	'class_holiday_settings'
 ];
 
 /**

@@ -5,7 +5,8 @@
   Remplace la grille d'emploi du temps : chaque cours a sa date et ses heures (heure de Paris).
   Le professeur ajoute un cours une seule fois ou chaque semaine, en déplace ou en annule un
   seul, ou celui-ci et les suivants. Un cours annulé reste dans la liste (l'élève doit le voir)
-  jusqu'à ce qu'il soit rétabli ou effacé.
+  jusqu'à ce qu'il soit rétabli ou effacé. Un cours hebdomadaire qui tombe pendant les vacances de
+  la classe y figure barré, « Vacances » : le professeur peut maintenir toute la série.
 -->
 <script lang="ts">
 	import * as Card from '#lib/components/ui/card/index.ts';
@@ -14,6 +15,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
+	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { submitAction, refreshPageData } from '#lib/utils/form-action.ts';
@@ -26,6 +28,7 @@
 		parisNow,
 		type ClassLesson
 	} from '#lib/utils/class-lessons.ts';
+	import { isHolidayDate, type ClassHoliday } from '#lib/utils/class-holidays.ts';
 	import { formatTimeDisplay } from '#lib/utils/schedule.ts';
 	import { CalendarPlus } from '@lucide/svelte';
 
@@ -37,6 +40,8 @@
 		classId: string;
 		/** `null` : lecture en échec. */
 		lessons: ClassLesson[] | null;
+		/** Vacances en cours ou à venir de la classe. */
+		holidays?: ClassHoliday[];
 	}
 
 	type Mode = 'add' | 'move' | 'cancel';
@@ -61,7 +66,7 @@
 	// VARIABLES
 	// ==========================================================================
 
-	let { classId, lessons }: Props = $props();
+	let { classId, lessons, holidays = [] }: Props = $props();
 
 	const uid = $props.id();
 
@@ -76,6 +81,7 @@
 	let minutes = $state(String(DEFAULT_LESSON_MINUTES));
 	let repeat = $state('once');
 	let until = $state('');
+	let duringHolidays = $state(false);
 	let scope = $state('one');
 
 	const today = $derived(open ? parisNow().date : '');
@@ -118,6 +124,7 @@
 		minutes = String(DEFAULT_LESSON_MINUTES);
 		repeat = 'once';
 		until = '';
+		duringHolidays = false;
 		open = true;
 	}
 
@@ -132,18 +139,21 @@
 	}
 
 	/** Poste une action ; `null` : refusée, le message est déjà affiché. */
-	async function run(action: string, fields: Record<string, string>): Promise<number | null> {
+	async function run(
+		action: string,
+		fields: Record<string, string>
+	): Promise<{ count: number; skipped: number } | null> {
 		const body = new FormData();
 		for (const [key, value] of Object.entries(fields)) body.append(key, value);
 		busy = true;
 		try {
-			const outcome = await submitAction<{ count?: number }>(action, body);
+			const outcome = await submitAction<{ count?: number; skipped?: number }>(action, body);
 			if (!outcome.ok) {
 				toaster.error(outcome.message);
 				return null;
 			}
 			await refreshPageData();
-			return outcome.data?.count ?? 0;
+			return { count: outcome.data?.count ?? 0, skipped: outcome.data?.skipped ?? 0 };
 		} finally {
 			busy = false;
 		}
@@ -153,22 +163,25 @@
 		event.preventDefault();
 		if (busy) return;
 		const following = scope === 'following';
-		let count: number | null;
-		let message: (n: number) => string;
+		let done: Awaited<ReturnType<typeof run>>;
+		let message: (n: number, skipped: number) => string;
 
 		if (mode === 'add') {
 			const weekly = repeat === 'weekly';
-			count = await run('?/addLessons', {
+			done = await run('?/addLessons', {
 				classId,
 				date,
 				startTime,
 				minutes,
 				weekly: String(weekly),
-				until: weekly ? until : ''
+				until: weekly ? until : '',
+				duringHolidays: String(weekly && duringHolidays)
 			});
-			message = (n) => (n > 1 ? `${n} cours ajoutés` : 'Cours ajouté');
+			message = (n, skipped) =>
+				(n > 1 ? `${n} cours ajoutés` : 'Cours ajouté') +
+				(skipped > 0 ? `, dont ${skipped} pendant les vacances (sans cours)` : '');
 		} else if (target && mode === 'move') {
-			count = await run('?/moveLesson', {
+			done = await run('?/moveLesson', {
 				lessonId: target.id,
 				date,
 				startTime,
@@ -177,23 +190,46 @@
 			});
 			message = (n) => (n > 1 ? `${n} cours déplacés` : 'Cours déplacé');
 		} else if (target) {
-			count = await run('?/cancelLesson', {
+			done = await run('?/cancelLesson', {
 				lessonId: target.id,
 				following: String(following)
 			});
 			message = (n) => (following ? `${n} cours retirés` : 'Cours annulé');
 		} else return;
 
-		if (count === null) return;
+		if (done === null) return;
 		open = false;
-		toaster.success(message(count));
+		toaster.success(message(done.count, done.skipped));
 	}
 
 	async function settle(action: '?/restoreLesson' | '?/deleteLesson', lesson: ClassLesson) {
 		if (busy) return;
-		const count = await run(action, { lessonId: lesson.id });
-		if (count !== null) {
-			toaster.success(action === '?/restoreLesson' ? 'Cours rétabli' : 'Cours effacé');
+		const done = await run(action, { lessonId: lesson.id });
+		if (done !== null) {
+			const stillSkipped =
+				lesson.series_id &&
+				!lesson.original_date &&
+				!lesson.during_holidays &&
+				isHolidayDate(lesson.lesson_date, holidays);
+			toaster.success(
+				action === '?/deleteLesson'
+					? 'Cours effacé'
+					: stillSkipped
+						? 'Cours rétabli, mais il saute : ce sont les vacances'
+						: 'Cours rétabli'
+			);
+		}
+	}
+
+	/** Maintient, ou non, toute la série pendant les vacances. */
+	async function keepSeries(seriesId: string | null, keep: boolean) {
+		if (busy || !seriesId) return;
+		if ((await run('?/keepSeries', { seriesId, keep: String(keep) })) !== null) {
+			toaster.success(
+				keep
+					? 'Ces cours ont lieu aussi pendant les vacances'
+					: 'Ces cours n’ont pas lieu pendant les vacances'
+			);
 		}
 	}
 </script>
@@ -222,14 +258,17 @@
 			<ul class="divide-y divide-border">
 				{#each visible as lesson (lesson.id)}
 					{@const cancelled = lesson.status === 'cancelled'}
+					{@const skipped = lesson.status === 'skipped'}
 					<li class="flex flex-wrap items-center justify-between gap-2 py-3">
 						<div class="min-w-0">
 							<p class="font-medium text-foreground">
-								<span class={cancelled ? 'text-muted-foreground line-through' : ''}>
+								<span class={cancelled || skipped ? 'text-muted-foreground line-through' : ''}>
 									{capitalize(formatLessonDay(lesson.lesson_date))}, {formatLessonTimes(lesson)}
 								</span>
 								{#if cancelled}
 									<Badge variant="destructive" class="ml-1">Annulé</Badge>
+								{:else if skipped}
+									<Badge variant="secondary" class="ml-1">Vacances</Badge>
 								{:else if lesson.original_date}
 									<Badge variant="secondary" class="ml-1">Déplacé</Badge>
 								{/if}
@@ -241,10 +280,12 @@
 									)}
 								</p>
 							{:else if lesson.series_id}
-								<p class="text-sm text-muted-foreground">Chaque semaine</p>
+								<p class="text-sm text-muted-foreground">
+									Chaque semaine{lesson.during_holidays ? ', vacances comprises' : ''}
+								</p>
 							{/if}
 						</div>
-						<div class="flex gap-1">
+						<div class="flex flex-wrap gap-1">
 							{#if cancelled}
 								<Button
 									size="sm"
@@ -259,18 +300,36 @@
 									onclick={() => settle('?/deleteLesson', lesson)}>Effacer</Button
 								>
 							{:else}
+								{#if skipped}
+									<Button
+										size="sm"
+										variant="outline"
+										disabled={busy}
+										onclick={() => keepSeries(lesson.series_id, true)}>Maintenir la série</Button
+									>
+								{:else if lesson.during_holidays && !lesson.original_date && isHolidayDate(lesson.lesson_date, holidays)}
+									<Button
+										size="sm"
+										variant="ghost"
+										disabled={busy}
+										onclick={() => keepSeries(lesson.series_id, false)}>Sauter les vacances</Button
+									>
+								{/if}
 								<Button
 									size="sm"
 									variant="outline"
 									disabled={busy}
 									onclick={() => openFor('move', lesson)}>Déplacer</Button
 								>
-								<Button
-									size="sm"
-									variant="ghost"
-									disabled={busy}
-									onclick={() => openFor('cancel', lesson)}>Annuler</Button
-								>
+								<!-- Déjà sans cours : l'annuler le montrerait « annulé » à l'élève -->
+								{#if !skipped}
+									<Button
+										size="sm"
+										variant="ghost"
+										disabled={busy}
+										onclick={() => openFor('cancel', lesson)}>Annuler</Button
+									>
+								{/if}
 							{/if}
 						</div>
 					</li>
@@ -344,6 +403,9 @@
 						</div>
 					{/if}
 				</div>
+				{#if repeat === 'weekly'}
+					<MyCheckbox bind:checked={duringHolidays} label="Cours aussi pendant les vacances" />
+				{/if}
 			{:else if target?.series_id}
 				<div class="space-y-2">
 					<Label>Quels cours ?</Label>

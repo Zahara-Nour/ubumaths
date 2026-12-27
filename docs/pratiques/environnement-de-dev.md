@@ -765,11 +765,12 @@ _Vérifié le 2026-12-08 (chiffres de runs et de durées mesurés ailleurs : non
   Chiphre sous des adresses qui portent leur version (écart D59). Le bundle et les wasm viennent de
   `node_modules` par le plugin `typstAssets` de `vite.config.ts` (`scripts/typst-assets/plugin.ts`),
   qui arrête le serveur et le build si un paquet `@myriaddreamin/*` n'est pas en `TYPST_VERSION`.
-- `vercel.json` déclare **cinq crons** : `/api/cron/riddle-of-the-day`, chaque jour à 00:05 UTC
+- `vercel.json` déclare **six crons** : `/api/cron/riddle-of-the-day`, chaque jour à 00:05 UTC
   (énigme du jour), `/api/cron/deleted-account-files`, le dimanche à 04:00 UTC (fichiers des
   comptes supprimés), `/api/cron/bug-reports-retention`, le dimanche à 04:15 UTC (signalements
   expirés et leurs captures), `/api/cron/carnet-de-liaison`, chaque jour à 16:00 UTC (courriels du
-  carnet de liaison), et `/api/cron/invitations-cours-particulier`, chaque jour à 03:30 UTC
+  carnet de liaison), `/api/cron/vacances-cours-particuliers`, le dimanche à 04:45 UTC (vacances
+  officielles de l'année suivante), et `/api/cron/invitations-cours-particulier`, chaque jour à 03:30 UTC
   (invitations de cours particulier finies depuis 30 jours, et comptes orphelins d'une création interrompue) — voir [serveur.md](../systeme/serveur.md). Vercel les appelle en GET
   avec `Bearer CRON_SECRET` (variable définie en Production) ; ils ne tournent que sur le
   déploiement de production.

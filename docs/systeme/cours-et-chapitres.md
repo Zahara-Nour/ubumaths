@@ -932,7 +932,8 @@ avec le même retour en arrière. Même geste sur la page d'un exercice (`conten
 
 Les **jours de cours** = jours de `class_schedules` moins les `school_holidays` de l'année
 scolaire de l'école (`getClassSessionCalendar`), plus les cours datés non annulés des cours
-particuliers (`class_lessons`), que ni les vacances ni la fin de l'année ne retirent. Sans créneau
+particuliers (`class_lessons`), que ni les vacances de l'école ni la fin de l'année ne retirent ;
+ceux que sautent les vacances de leur classe (`skipped`) n'en sont pas. Sans créneau
 ni cours daté à venir, l'échéance se choisit librement. Un cours daté le week-end ouvre ce jour
 dans la semaine du cahier.
 

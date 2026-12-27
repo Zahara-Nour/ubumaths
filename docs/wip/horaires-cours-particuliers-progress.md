@@ -2,9 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, après #4719._
+_Mis à jour le 2026-12-27, PR 2 ouverte._
 
-- **État** : PR 1 (S1, S2, S4) mergée (#4719), migration `20261227102225` appliquée en prod, code pas encore en ligne · **Prochaine action** : PR 2, vacances par classe (S7) : académie, à la main ou aucune ; question d'accès et tests d'abord · **En attente de David** : la mise en prod de la PR 1 (`deploy:prod`, à sa demande) · **Pièges en cours** : une ligne par cours dans `class_lessons` (date et heures de Paris) ; la PR 2 devra retrouver les cours d'une série tombés en vacances et porter la case « Cours aussi pendant les vacances » par série ; `parcours-inscription` touche aussi Akadada et le carnet · **Worktree / branche** : aucun (retirés), en créer un pour la PR 2
+- **État** : PR 1 mergée (#4719), en ligne depuis la v0.184.0 (2026-12-27). PR 2 (vacances, S7) ouverte : revue de code et audit de sécurité faits, restes de l'audit traités, tests unitaires, d'intégration et à l'écran verts ; écart L281 inscrit
+- **Prochaine action**, dans l'ordre :
+  1. CI de la PR 2 verte → `pnpm pr:merger`
+  2. `db:migrate` de `20261227113212` (additive, accès tranché : D7) : lister avant ; plus ancienne que la dernière jouée, donc `--dry-run --include-all` d'abord
+  3. PR 3 (S3, S8, affichage des vacances), nouvelle branche
+- **En attente de David** : rien (la PR 2 aura besoin d'une nouvelle mise en prod, à sa demande)
+- **Pièges** : `skipped` est posé par la base seule ; l'élève ne lit ni les cours sautés ni l'académie ; `parcours-inscription` touche aussi Akadada et le carnet
+- **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers`, `feat/horaires-cours-particuliers-vacances`
 
 ## Demande de David (2026-12-27)
 
@@ -26,6 +33,9 @@ veut l'articuler avec les cours du site.
   à la main (élève à l'étranger), ou aucune (réglage de départ).
 - **D6** : David saisit toujours l'heure de Paris ; l'élève et le parent d'un autre fuseau lisent aussi
   l'heure de chez eux.
+- **D7** (question d'accès de la PR 2) : l'élève et le parent lisent le nom et les dates des vacances
+  de la classe (« Pas de cours du 13 au 28 février : vacances d'hiver »), jamais l'académie. Le prof
+  et l'admin seuls les modifient. Affichage en PR 3.
 
 ## Phase 0 : comportements (validés par David le 2026-12-27)
 
@@ -123,3 +133,18 @@ Chaque PR : tests d'intégration, `code-reviewer` et `security-auditor`.
 - Aucun cours daté à venir : l'échéance d'un devoir se choisit librement (sinon la saisie bloquerait).
 - « La classe en cours maintenant » (tableau de bord, tableau blanc) ne connaît pas encore les cours
   datés : elle lit les créneaux de la semaine.
+
+## Choix faits en PR 2
+
+- Un cours sauté garde sa ligne (`skipped`) : vacances corrigées ou effacées, il revient. Le prof le
+  voit barré dans la liste, avec « Maintenir la série ».
+- La case « Cours aussi pendant les vacances » se coche à l'ajout ; ensuite, « Maintenir la série » ou
+  « Sauter les vacances » sur un cours concerné change toute la suite.
+- Changer d'académie remplace les vacances à venir, dates corrigées comprises (la fenêtre le dit) ;
+  passer « à la main » garde la liste ; les vacances finies restent.
+- Calendrier officiel : les congés d'une partie d'un territoire (Saint-Martin, Saint-Barthélemy…) ne
+  sont pas repris, à ajouter à la main. Une correction officielle après la reprise n'est pas suivie :
+  choisir à nouveau l'académie.
+- L'été est souvent publié en deux temps (« Début des Vacances d'Été », sans reprise) : écarté tant
+  qu'il est incomplet, ajouté ensuite par la tâche du dimanche. D'ici là, les cours de cet été-là ne
+  sautent pas. Polynésie : dates du second degré.

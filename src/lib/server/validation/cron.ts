@@ -69,6 +69,8 @@ const ALLOWED_JOB_PATHS = [
 	'/api/cron/invitations-cours-particulier',
 	// Signalements expirés et leurs captures (cron Vercel hebdomadaire, écart D48)
 	'/api/cron/bug-reports-retention',
+	// Vacances officielles de l'année suivante, cours particuliers (cron Vercel hebdomadaire)
+	'/api/cron/vacances-cours-particuliers',
 	// pg_cron jobs (database RPC functions)
 	'rpc:cleanup_stale_trades',
 	'rpc:run_recalculate_minesweeper_ref_times',
