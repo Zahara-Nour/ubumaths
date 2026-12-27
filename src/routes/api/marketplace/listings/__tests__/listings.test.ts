@@ -35,7 +35,6 @@ vi.mock('#lib/server/marketplace/helpers.ts', async (importActual) => {
 	return {
 		...actual,
 		validateCardOwnership: vi.fn().mockResolvedValue(true),
-		checkCardsUnused: vi.fn().mockResolvedValue(true),
 		lockCardsForEntity: vi.fn().mockResolvedValue({ success: true }),
 		// Réservée au serveur (client service) : jamais de vrai client en test unitaire
 		resolveCardInstances: vi.fn().mockResolvedValue({ data: [], error: null }),
@@ -715,50 +714,6 @@ describe('/api/marketplace/listings', () => {
 				status: 403,
 				body: { message: 'Certaines des cartes spécifiées manquent dans la collection' }
 			});
-		});
-
-		test('does not block listing creation on the cards-unused check', async () => {
-			// The handler deliberately NO LONGER calls checkCardsUnused: it was
-			// removed in commit 8260972a3 ("remove incorrect checkCardsUnused
-			// blocking listings") because it wrongly blocked legitimate listings.
-			// So forcing checkCardsUnused -> false must NOT prevent creation.
-			const { checkCardsUnused } = await import('#lib/server/marketplace/helpers.ts');
-			(checkCardsUnused as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(false);
-
-			mockSupabase._mockChain.insert.mockImplementation((data) => {
-				mockSupabase._mockChain.select.mockImplementation(() => {
-					mockSupabase._mockChain.single.mockImplementation(() =>
-						Promise.resolve({
-							data: { id: 'new-listing-id', ...data },
-							error: null
-						})
-					);
-					return mockSupabase._mockChain;
-				});
-				return mockSupabase._mockChain;
-			});
-
-			const mockRequest = {
-				json: vi.fn().mockResolvedValue({
-					listing_type: 'sell',
-					offered_card_ids: ['550e8400-e29b-41d4-a716-446655440000'],
-					title: 'Test'
-				})
-			};
-
-			const mockLocals = {
-				supabase: mockSupabase,
-				user: { id: mockUser.id }
-			};
-
-			const response = await POST({
-				request: mockRequest,
-				locals: mockLocals
-				// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			} as any);
-
-			expect(response.status).toBe(201);
-			expect(checkCardsUnused).not.toHaveBeenCalled();
 		});
 
 		test('handles card locking failure with rollback', async () => {

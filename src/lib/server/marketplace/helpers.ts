@@ -192,28 +192,6 @@ export async function validateCardOwnership(
 	return !locks || locks.length === 0;
 }
 
-/**
- * Checks if cards are unused (not already used in activities)
- * @param supabase Supabase client
- * @param cardIds Array of card IDs to check
- * @returns true if all cards are unused, false otherwise
- */
-export async function checkCardsUnused(
-	supabase: SupabaseClient<Database>,
-	cardIds: string[]
-): Promise<boolean> {
-	if (cardIds.length === 0) return true;
-
-	const { data, error } = await supabase
-		.from('vip_cards_activity')
-		.select('id')
-		.in('vip_card_id', cardIds)
-		.limit(1);
-
-	// Cards are unused if no activities found
-	return !error && (!data || data.length === 0);
-}
-
 // ============================================================================
 // CARD LOCKING
 // ============================================================================
