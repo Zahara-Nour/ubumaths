@@ -97,6 +97,7 @@ async function inviter(sender: InvitationEmailSender = expediteurOk, firstname =
 		parentEmail: PARENT_EMAIL,
 		grade: '6',
 		targetClassId: null,
+		className: null,
 		createdBy: adminId
 	});
 	if (!outcome.ok) throw new Error(`invitation refusée : ${outcome.reason}`);
@@ -149,6 +150,8 @@ describe('invitations de cours particulier : écritures du serveur (base locale)
 		if (error) throw new Error(`schools : ${error.message}`);
 		ecole = data as { id: string; name: string };
 		adminId = (await TestData.profile().withRole('admin').create()).id;
+		// L'insertion d'une classe crée sa conversation, qui exige le prof.
+		await TestData.profile().withRole('teacher').create();
 	});
 
 	afterAll(async () => {
@@ -235,6 +238,63 @@ describe('invitations de cours particulier : écritures du serveur (base locale)
 		});
 	});
 
+	describe('nom de la classe neuve', () => {
+		function nommer(
+			firstname: string,
+			className: string | null,
+			targetClassId: string | null = null
+		) {
+			return createInvitation(service, expediteurOk, {
+				school: ecole,
+				firstname,
+				parentEmail: `zz.${crypto.randomUUID().slice(0, 8)}@example.test`,
+				grade: '4',
+				targetClassId,
+				className,
+				createdBy: adminId
+			});
+		}
+
+		it('« Prénom 4e » d’office ; pris par une invitation ouverte : refus, aucun courriel', async () => {
+			const premier = await nommer('zoltan', null);
+			expect(premier).toMatchObject({ ok: true, invitation: { class_name: 'Zoltan 4e' } });
+			envoyes = [];
+			for (const nom of [null, 'ZOLTAN  4E']) {
+				expect(await nommer('Zoltan', nom)).toEqual({ ok: false, reason: 'class_name_taken' });
+			}
+			expect(envoyes).toHaveLength(0);
+			expect(await nommer('Zoltan', 'Zoltan 4e mardi')).toMatchObject({
+				ok: true,
+				invitation: { class_name: 'Zoltan 4e mardi' }
+			});
+			// Annulée : le nom redevient libre.
+			if (!premier.ok) return;
+			await cancelInvitation(service, { id: premier.invitation.id, schoolId: ecole.id });
+			expect((await nommer('Zoltan', null)).ok).toBe(true);
+		});
+
+		it('pris par une classe active : refus ; archivée : libre ; groupe choisi : nom de secours', async () => {
+			const { data: code } = await service.rpc('generate_join_code');
+			const { data: prise, error } = await service
+				.from('classes')
+				.insert({ name: 'Zelda 4e', school_id: ecole.id, join_code: code!, is_active: true })
+				.select('id')
+				.single();
+			expect(error).toBeNull();
+			try {
+				expect(await nommer('Zelda', null)).toEqual({ ok: false, reason: 'class_name_taken' });
+				expect(await nommer('Zelda', null, prise!.id)).toMatchObject({
+					ok: true,
+					invitation: { target_class_id: prise!.id, class_name: 'Zelda 4e 2' }
+				});
+				await service.from('classes').update({ is_active: false }).eq('id', prise!.id).select('id');
+				expect((await nommer('Zelda', null)).ok).toBe(true);
+			} finally {
+				await service.from('classes').delete().eq('id', prise!.id).select('id');
+			}
+		});
+	});
+
 	describe('une seule invitation ouverte par enfant et par adresse', () => {
 		it('même prénom (casse comprise) et même adresse : refusée, aucun courriel ; autre prénom : acceptée', async () => {
 			await inviter(expediteurOk, 'Léon');
@@ -247,6 +307,7 @@ describe('invitations de cours particulier : écritures du serveur (base locale)
 						parentEmail: PARENT_EMAIL,
 						grade: '6',
 						targetClassId: null,
+						className: null,
 						createdBy: adminId
 					})
 				).toEqual({ ok: false, reason: 'duplicate' });
@@ -414,13 +475,12 @@ describe('invitations de cours particulier : écritures du serveur (base locale)
 				parentEmail: 'parent.groupe@example.test',
 				grade: '6',
 				targetClassId,
+				className: null,
 				createdBy: adminId
 			});
 		}
 
 		beforeAll(async () => {
-			// L'insertion d'une classe crée sa conversation, qui exige le prof.
-			await TestData.profile().withRole('teacher').create();
 			const { data, error } = await service
 				.from('schools')
 				.insert({ name: 'Lycée envoi test', city: 'Testville', country: 'France' })

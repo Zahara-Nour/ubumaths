@@ -127,6 +127,7 @@ interface ClaimedInvitation {
 	parent_email: string;
 	grade: string;
 	target_class_id: string | null;
+	class_name: string | null;
 }
 
 /** Ce qui a été créé, pour le défaire en cas d'échec. */
@@ -187,7 +188,7 @@ async function claim(
 		.is('cancelled_at', null)
 		.gt('expires_at', now.toISOString())
 		.or(`claimed_at.is.null,claimed_at.lt.${staleBefore}`)
-		.select('id, school_id, firstname, parent_email, grade, target_class_id');
+		.select('id, school_id, firstname, parent_email, grade, target_class_id, class_name');
 	if (error) throw new RedeemStepError('Réservation', 'server_error', error.code);
 	if (data && data.length === 1) return data[0];
 
@@ -271,7 +272,7 @@ async function targetClass(service: Client, invitation: ClaimedInvitation): Prom
 	return null;
 }
 
-/** Classe neuve au nom de l'enfant, inscriptions fermées. */
+/** Classe neuve au nom choisi par l'admin (« Jade 4e »), inscriptions fermées. */
 async function createOwnClass(
 	service: Client,
 	invitation: ClaimedInvitation,
@@ -286,7 +287,8 @@ async function createOwnClass(
 	const { data: cls, error: classError } = await service
 		.from('classes')
 		.insert({
-			name: loginId.toUpperCase(),
+			// Invitation d'avant `class_name` : l'identifiant, comme alors.
+			name: invitation.class_name ?? loginId.toUpperCase(),
 			school_id: invitation.school_id,
 			grade: invitation.grade,
 			join_code: joinCode,

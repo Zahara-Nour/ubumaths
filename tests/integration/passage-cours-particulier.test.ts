@@ -146,6 +146,7 @@ function demander(
 	studentId: string,
 	options: {
 		targetClassId?: string;
+		className?: string;
 		studentEmail?: string;
 		parentEmail?: string;
 		school?: { id: string; name: string };
@@ -161,6 +162,8 @@ function demander(
 			parentEmail: options.parentEmail ?? PARENT,
 			grade: '4',
 			targetClassId: options.targetClassId ?? null,
+			// Tous s'appellent Zadig : un repère, comme le ferait l'admin.
+			className: options.className ?? `Zadig 4e ${crypto.randomUUID().slice(0, 8)}`,
 			studentEmail: options.studentEmail ?? null,
 			createdBy: adminId
 		},
@@ -246,7 +249,7 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 	it('avant le clic, rien ne change ; au clic, tout change et le compte reste', async () => {
 		const e = await eleve();
 		const avant = await etat(e.id);
-		const { id, token } = await demande(e.id);
+		const { id, token } = await demande(e.id, { className: 'Zadig 4e mardi' });
 		expect(demandes).toEqual([{ token, isTransfer: true }]);
 		expect(await etat(e.id)).toEqual(avant);
 		expect((await getOpenTransfer(service, e.id, akadada.id))?.id).toBe(id);
@@ -279,7 +282,7 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 			.eq('id', outcome.classId)
 			.single();
 		expect(neuve).toEqual({
-			name: 'ZADIG L.',
+			name: 'Zadig 4e mardi',
 			school_id: akadada.id,
 			grade: '4',
 			school_year_id: anneeId,
@@ -299,6 +302,20 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 		expect(await accepter(token)).toEqual({ ok: false, reason: 'invalid' });
 		expect(await getOpenTransfer(service, e.id, akadada.id)).toBeNull();
 		expect(await demander(e.id)).toEqual({ ok: false, reason: 'already_private' });
+	});
+
+	it('demande d’avant le nom choisi : « ZADIG L. », comme alors', async () => {
+		const e = await eleve();
+		const { id, token } = await demande(e.id);
+		await service
+			.from('private_lesson_invitations')
+			.update({ class_name: null })
+			.eq('id', id)
+			.select('id');
+		const outcome = await accepter(token);
+		if (!outcome.ok) throw new Error(outcome.reason);
+		const { data } = await service.from('classes').select('name').eq('id', outcome.classId);
+		expect(data).toEqual([{ name: 'ZADIG L.' }]);
 	});
 
 	it('groupe d’un autre niveau : le niveau de la demande l’emporte', async () => {
@@ -447,6 +464,7 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 			parentEmail,
 			grade: '5',
 			targetClassId: null,
+			className: `Zadig 5e ${crypto.randomUUID().slice(0, 8)}`,
 			createdBy: adminId
 		});
 		expect(ouverte.ok).toBe(true);
@@ -519,6 +537,7 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 			parentEmail: PARENT,
 			grade: '5',
 			targetClassId: null,
+			className: `Zadig 5e ${crypto.randomUUID().slice(0, 8)}`,
 			createdBy: adminId
 		});
 		expect(ordinaire.ok).toBe(true);
@@ -599,13 +618,23 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 			password: DEFAULT_TEST_PASSWORD
 		});
 		expect(connexion).toBeNull();
-		const vues = await listOpenInvitations(admin, akadada.id);
+		const vues = await listOpenInvitations(service, akadada.id);
 		expect(vues.find((v) => v.id === id)?.transfer_student_id).toBe(e.id);
 		const { error: ferme } = await admin
 			.from('private_lesson_invitations')
 			.select('student_email')
 			.eq('id', id);
 		expect(ferme?.code).toBe('42501');
+		const { error: nomFerme } = await admin
+			.from('private_lesson_invitations')
+			.select('class_name')
+			.eq('id', id);
+		expect(nomFerme?.code).toBe('42501');
+		const { data: vue } = await admin
+			.from('private_lesson_invitations')
+			.select('transfer_student_id')
+			.eq('id', id);
+		expect(vue).toEqual([{ transfer_student_id: e.id }]);
 
 		const zadig = createTestSupabaseClient();
 		await zadig.auth.signInWithPassword({

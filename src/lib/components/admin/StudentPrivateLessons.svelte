@@ -16,13 +16,16 @@
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { formatGradeForDisplay, getGradeSelectItems } from '#lib/utils/grades.ts';
 	import { GRADE_CODES } from '#lib/types/grades.ts';
+	import { CLASS_NAME_MAX, defaultClassName } from '#lib/utils/private-lesson-class-name.ts';
 	import { Loader2 } from '@lucide/svelte';
 
 	let {
 		studentId,
+		firstname,
 		grade: currentGrade
 	}: {
 		studentId: string;
+		firstname: string | null;
 		/** Niveau actuel, proposé d'office. */
 		grade: string | null;
 	} = $props();
@@ -39,6 +42,7 @@
 				studentEmail: z.string().nullable(),
 				grade: z.string(),
 				targetClassId: z.string().nullable(),
+				className: z.string().nullable(),
 				expiresAt: z.string(),
 				emailSentAt: z.string().nullable(),
 				canResend: z.boolean()
@@ -64,12 +68,18 @@
 	let parentEmail = $state('');
 	let grade = $state('');
 	let targetClassId = $state(NEW_CLASS);
+	/** null = pas touché : le nom suit le niveau. */
+	let typedClassName = $state<string | null>(null);
 	let studentEmail = $state('');
 
 	const classItems = $derived([
 		{ value: NEW_CLASS, label: 'Nouvelle classe' },
 		...(current?.classes ?? []).map((c) => ({ value: c.id, label: c.name }))
 	]);
+	const newClassName = $derived(
+		typedClassName ??
+			defaultClassName(firstname ?? '', GRADE_CODES.find((g) => g === grade) ?? null)
+	);
 	const isExpired = $derived(
 		!!current?.pending && new Date(current.pending.expiresAt).getTime() < Date.now()
 	);
@@ -81,8 +91,8 @@
 		return known ? formatGradeForDisplay(known) : code;
 	}
 
-	function className(id: string | null): string {
-		if (!id) return 'nouvelle classe';
+	function className(id: string | null, newName: string | null): string {
+		if (!id) return newName ? `nouvelle classe « ${newName} »` : 'nouvelle classe';
 		return (
 			current?.classes.find((c) => c.id === id)?.name ??
 			'classe indisponible : une nouvelle sera créée'
@@ -129,6 +139,7 @@
 		parentEmail = '';
 		studentEmail = '';
 		targetClassId = NEW_CLASS;
+		typedClassName = null;
 		grade = GRADE_CODES.find((g) => g === currentGrade) ?? '';
 		isEditing = true;
 	}
@@ -163,6 +174,7 @@
 			parentEmail: parentEmail.trim(),
 			grade,
 			targetClassId,
+			...(targetClassId === NEW_CLASS && { className: newClassName.trim() }),
 			studentEmail: studentEmail.trim()
 		});
 	}
@@ -191,7 +203,10 @@
 				{/if}
 			</p>
 			<p class="text-sm break-words text-muted-foreground">
-				{pending.parentEmail} · {gradeLabel(pending.grade)} · {className(pending.targetClassId)}
+				{pending.parentEmail} · {gradeLabel(pending.grade)} · {className(
+					pending.targetClassId,
+					pending.className
+				)}
 			</p>
 			{#if pending.studentEmail}
 				<p class="text-sm break-words text-muted-foreground">
@@ -257,6 +272,22 @@
 						</p>
 					{/if}
 				</div>
+				{#if targetClassId === NEW_CLASS}
+					<div class="space-y-1.5">
+						<Label for="transfer-class-name">Nom de la classe</Label>
+						<Input
+							id="transfer-class-name"
+							autocomplete="off"
+							maxlength={CLASS_NAME_MAX}
+							aria-describedby="transfer-class-name-help"
+							bind:value={() => newClassName, (value) => (typedClassName = value)}
+						/>
+						<p id="transfer-class-name-help" class="text-sm text-muted-foreground">
+							Visible de l’élève et de ses camarades. Si le nom est déjà pris, ajouter un repère : «
+							Jade 4e mardi », « Jade 4e visio ». Ni nom de famille, ni difficulté scolaire.
+						</p>
+					</div>
+				{/if}
 				<div class="space-y-1.5">
 					<Label for="transfer-student-email">Nouvelle adresse de l’élève (facultatif)</Label>
 					<Input

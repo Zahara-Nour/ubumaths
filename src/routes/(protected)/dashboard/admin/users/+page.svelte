@@ -1320,6 +1320,7 @@
 										{#if data.canDeleteStudents}
 											<StudentPrivateLessons
 												studentId={selectedUser.id}
+												firstname={selectedUser.firstname}
 												grade={selectedUser.grade}
 											/>
 										{/if}

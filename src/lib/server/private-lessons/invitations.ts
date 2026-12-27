@@ -23,6 +23,7 @@ import type { Database } from '#lib/types/database.ts';
 import type { GradeCode } from '#lib/types/grades.ts';
 import type { EmailSendResult } from '#lib/server/email/brevo.ts';
 import type { PrivateLessonInvitationEmailData } from '#lib/email-templates/private-lesson-invitation.ts';
+import { CLASS_NAME_MAX, defaultClassName } from '#lib/utils/private-lesson-class-name.ts';
 import { childLoginIdOf } from '#lib/utils/child-account.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -43,6 +44,8 @@ export interface PrivateLessonInvitation {
 	grade: string;
 	/** Classe existante choisie par l'admin ; null = une classe neuve au nom de l'enfant. */
 	target_class_id: string | null;
+	/** Nom de la classe neuve ; null = invitation d'avant ce champ. Serveur seul. */
+	class_name: string | null;
 	/** Passage d'un élève qui a déjà un compte ; null = l'invitation crée le compte. */
 	transfer_student_id: string | null;
 	expires_at: string;
@@ -77,10 +80,18 @@ export type SendOutcome =
  *   de 5 min) ; `busy` : changée entre la lecture et l'écriture (autre clic) ; `cap` :
  *   5 courriels ; `duplicate` : une invitation ouverte existe pour cet enfant et cette adresse ;
  *   `class_unavailable` : classe choisie inconnue, archivée, d'une autre école, ou nommée
- *   d'après l'identifiant d'un de ses élèves.
+ *   d'après l'identifiant d'un de ses élèves ; `class_name_taken` : une classe active, ou une
+ *   invitation ouverte, porte déjà ce nom.
  */
 export type RefusalReason =
-	'not_found' | 'ended' | 'in_use' | 'busy' | 'cap' | 'duplicate' | 'class_unavailable';
+	| 'not_found'
+	| 'ended'
+	| 'in_use'
+	| 'busy'
+	| 'cap'
+	| 'duplicate'
+	| 'class_unavailable'
+	| 'class_name_taken';
 
 export type CancelOutcome =
 	{ ok: true } | { ok: false; reason: Extract<RefusalReason, 'not_found' | 'ended' | 'in_use'> };
@@ -104,7 +115,7 @@ const CLAIM_WINDOW_MS = 5 * 60_000;
 const DAY_MS = 86_400_000;
 
 export const INVITATION_COLUMNS =
-	'id, firstname, parent_email, grade, target_class_id, transfer_student_id, expires_at, email_sent_at, sent_count, cancelled_at, claimed_at, used_at, created_at';
+	'id, firstname, parent_email, grade, target_class_id, class_name, transfer_student_id, expires_at, email_sent_at, sent_count, cancelled_at, claimed_at, used_at, created_at';
 
 const logger = createServerLogger('server/private-lessons/invitations');
 
@@ -215,15 +226,71 @@ export async function listPrivateLessonClasses(
 		.map(({ id, name, grade }) => ({ id, name, grade }));
 }
 
+/** Noms déjà pris dans l'école : classes actives, et classes neuves des invitations ouvertes. */
+async function takenClassNames(service: Client, schoolId: string): Promise<Set<string>> {
+	const [classes, invitations] = await Promise.all([
+		service.from('classes').select('name').eq('school_id', schoolId).eq('is_active', true),
+		service
+			.from('private_lesson_invitations')
+			.select('class_name')
+			.eq('school_id', schoolId)
+			.is('target_class_id', null)
+			.is('used_at', null)
+			.is('cancelled_at', null)
+			.not('class_name', 'is', null)
+	]);
+	const error = classes.error ?? invitations.error;
+	if (error) throw new Error(`Noms de classes illisibles : ${error.code ?? 'sans code'}`);
+	return new Set(
+		[
+			...(classes.data ?? []).map((c) => c.name),
+			...(invitations.data ?? []).map((i) => i.class_name ?? '')
+		].map(nameKey)
+	);
+}
+
+/** Deux noms qui se lisent pareil : casse et espaces ignorés. */
+function nameKey(name: string): string {
+	return name.trim().replace(/\s+/g, ' ').toLocaleLowerCase('fr');
+}
+
+/**
+ * Le nom de la classe neuve, ou `null` s'il est pris (l'admin ajoute un repère). Un groupe
+ * choisi : nom de secours, numéroté au besoin (« Jade 4e 2 »), si ce groupe disparaît.
+ */
+async function resolveClassName(
+	service: Client,
+	input: {
+		school: { id: string };
+		firstname: string;
+		grade: GradeCode;
+		targetClassId: string | null;
+		className: string | null;
+	}
+): Promise<string | null> {
+	const taken = await takenClassNames(service, input.school.id);
+	const base = defaultClassName(input.firstname, input.grade)
+		.slice(0, CLASS_NAME_MAX - 4)
+		.trim();
+	if (input.targetClassId === null) {
+		const name = input.className ?? base;
+		return taken.has(nameKey(name)) ? null : name;
+	}
+	let name = base;
+	for (let n = 2; taken.has(nameKey(name)); n++) name = `${base} ${n}`;
+	return name;
+}
+
 /**
  * Invitations encore ouvertes de l'école : ni utilisées ni annulées. Une expirée reste
- * jusqu'à sa purge et peut être renvoyée (décision 8).
+ * jusqu'à sa purge et peut être renvoyée (décision 8). Client SERVICE, après la garde admin :
+ * `class_name` n'est ouverte à aucun compte connecté.
  */
 export async function listOpenInvitations(
-	client: Client,
+	service: Client,
 	schoolId: string
 ): Promise<PrivateLessonInvitation[]> {
-	const { data, error } = await client
+	const { data, error } = await service
 		.from('private_lesson_invitations')
 		.select(INVITATION_COLUMNS)
 		.eq('school_id', schoolId)
@@ -285,6 +352,8 @@ export async function createInvitation(
 		grade: GradeCode;
 		/** null = une classe neuve au nom de l'enfant. */
 		targetClassId: string | null;
+		/** Nom de la classe neuve ; null = « Jade 4e ». Sans effet si une classe est choisie. */
+		className: string | null;
 		/** Passage d'un compte existant (`transfers.ts` a vérifié l'élève et l'adresse). */
 		transfer?: { studentId: string; studentEmail: string | null };
 		createdBy: string;
@@ -314,6 +383,9 @@ export async function createInvitation(
 	if (openError) throw new Error(`Invitations illisibles : ${openError.code ?? 'sans code'}`);
 	if (open && open.length > 0) return { ok: false, reason: 'duplicate' };
 
+	const className = await resolveClassName(service, input);
+	if (className === null) return { ok: false, reason: 'class_name_taken' };
+
 	const token = newToken();
 	const { data, error } = await service
 		.from('private_lesson_invitations')
@@ -323,6 +395,7 @@ export async function createInvitation(
 			parent_email: input.parentEmail,
 			grade: input.grade,
 			target_class_id: input.targetClassId,
+			class_name: className,
 			transfer_student_id: input.transfer?.studentId ?? null,
 			student_email: input.transfer?.studentEmail ?? null,
 			token_hash: sha256Hex(token),

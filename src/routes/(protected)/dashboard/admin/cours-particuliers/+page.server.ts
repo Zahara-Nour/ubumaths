@@ -7,9 +7,9 @@
  * élève (prénom, adresse du parent, niveau, classe neuve ou existante) ;
  * le parent reçoit un lien de 7 jours qui crée l'espace de l'enfant (page du lien : PR 3).
  *
- * SÉCURITÉ : `requireAdmin` d'abord, à chaque chargement et chaque action. Lecture avec le
- * client de l'admin (RLS : prof et admin seulement, décision 7) ; écritures en service
- * role APRÈS la garde, car la base n'ouvre aucune écriture aux comptes connectés.
+ * SÉCURITÉ : `requireAdmin` d'abord, à chaque chargement et chaque action. Lectures
+ * et écritures des invitations en service role APRÈS la garde : la base n'ouvre aux comptes
+ * connectés ni l'écriture, ni le nom de la classe.
  * L'école visée est TOUJOURS celle du réglage `is_private_lessons` (décision 3), relue par
  * le serveur : le formulaire n'en envoie aucune.
  */
@@ -51,6 +51,8 @@ const REFUSALS: Record<RefusalReason, string> = {
 	busy: 'L’invitation vient de changer : réessayez.',
 	cap: `Déjà ${INVITATION_MAX_SENDS} courriels pour cette invitation : annulez-la et créez-en une nouvelle.`,
 	class_unavailable: 'Cette classe n’est plus disponible : rechargez la page.',
+	class_name_taken:
+		'Ce nom de classe est déjà pris : ajoutez un repère, par exemple « Jade 4e mardi ».',
 	duplicate:
 		'Une invitation est déjà en attente pour cet élève à cette adresse : utilisez « Renvoyer ».'
 };
@@ -75,13 +77,14 @@ function sentMessage(firstname: string, emailSent: boolean): string {
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const { supabase } = await requireAdmin(locals);
+	const service = createServiceRoleClient();
 
 	try {
 		const school = await getPrivateLessonsSchool(supabase);
 		const [invitations, classes] = school
 			? await Promise.all([
-					listOpenInvitations(supabase, school.id),
-					listPrivateLessonClasses(createServiceRoleClient(), school.id)
+					listOpenInvitations(service, school.id),
+					listPrivateLessonClasses(service, school.id)
 				])
 			: [[], []];
 		return { school, invitations, classes, maxSends: INVITATION_MAX_SENDS };
@@ -101,7 +104,8 @@ export const actions: Actions = {
 			firstname: formData.get('firstname') ?? '',
 			parentEmail: formData.get('parentEmail') ?? '',
 			grade: formData.get('grade') ?? '',
-			targetClassId: formData.get('targetClassId') ?? NEW_CLASS_CHOICE
+			targetClassId: formData.get('targetClassId') ?? NEW_CLASS_CHOICE,
+			className: formData.get('className') ?? undefined
 		});
 		if (!parsed.success) {
 			return fail(400, { message: parsed.error.issues[0].message });
@@ -122,6 +126,7 @@ export const actions: Actions = {
 				parentEmail: parsed.data.parentEmail,
 				grade: parsed.data.grade,
 				targetClassId: parsed.data.targetClassId,
+				className: parsed.data.className,
 				createdBy: adminUserId
 			});
 			if (!outcome.ok) return fail(409, { message: REFUSALS[outcome.reason] });

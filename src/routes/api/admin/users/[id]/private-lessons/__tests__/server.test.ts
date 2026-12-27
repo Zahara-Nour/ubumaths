@@ -42,13 +42,19 @@ import { DELETE, GET, PATCH, POST } from '../+server';
 
 const ELEVE = '22222222-2222-4222-8222-222222222222';
 const DEMANDE = '33333333-3333-4333-8333-333333333333';
-const CORPS = { parentEmail: ' Parent@Example.com ', grade: '4', targetClassId: 'new' };
+const CORPS = {
+	parentEmail: ' Parent@Example.com ',
+	grade: '4',
+	targetClassId: 'new',
+	className: ' Jade 4e  mardi '
+};
 const OUVERTE = {
 	id: DEMANDE,
 	parent_email: 'parent@example.com',
 	student_email: null,
 	grade: '4',
 	target_class_id: null,
+	class_name: 'Jade 4e',
 	expires_at: '2099-01-01T00:00:00Z',
 	email_sent_at: '2026-12-27T10:00:00Z',
 	sent_count: 5
@@ -100,6 +106,7 @@ describe('/api/admin/users/[id]/private-lessons', () => {
 				studentEmail: null,
 				grade: '4',
 				targetClassId: null,
+				className: 'Jade 4e',
 				expiresAt: OUVERTE.expires_at,
 				emailSentAt: OUVERTE.email_sent_at,
 				canResend: false
@@ -115,6 +122,7 @@ describe('/api/admin/users/[id]/private-lessons', () => {
 			parentEmail: 'parent@example.com',
 			grade: '4',
 			targetClassId: null,
+			className: 'Jade 4e mardi',
 			studentEmail: null,
 			createdBy: 'admin'
 		});

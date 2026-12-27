@@ -5,7 +5,7 @@
  * Endpoint: GET | POST | PATCH | DELETE /api/admin/users/[id]/private-lessons
  *
  * - GET : demande en attente, classes proposées, élève déjà en cours particulier ou non ;
- * - POST `{ parentEmail, grade, targetClassId, studentEmail? }` : envoie le lien au parent ;
+ * - POST `{ parentEmail, grade, targetClassId, className?, studentEmail? }` : envoie le lien au parent ;
  *   rien ne change pour l'élève avant son accord (D7) ;
  * - PATCH : renvoie le lien (l'ancien ne marche plus) ;
  * - DELETE : annule la demande.
@@ -59,6 +59,8 @@ const REFUSALS: Record<TransferRefusal, string> = {
 	busy: 'La demande vient de changer : réessayer.',
 	cap: `Déjà ${INVITATION_MAX_SENDS} courriels pour cette demande : l’annuler et en refaire une.`,
 	class_unavailable: 'Cette classe n’est plus disponible : recharger la page.',
+	class_name_taken:
+		'Ce nom de classe est déjà pris : ajouter un repère, par exemple « Jade 4e mardi ».',
 	duplicate: 'Une demande est déjà en attente pour cet élève.',
 	not_student: 'Réservé aux élèves validés.',
 	bad_firstname: 'Corriger d’abord le prénom sur la fiche : lettres, espaces, tirets, apostrophes.',
@@ -135,6 +137,7 @@ async function readState(service: Service, studentId: string) {
 			studentEmail: open.student_email,
 			grade: open.grade,
 			targetClassId: open.target_class_id,
+			className: open.class_name,
 			expiresAt: open.expires_at,
 			emailSentAt: open.email_sent_at,
 			canResend: open.sent_count < INVITATION_MAX_SENDS
