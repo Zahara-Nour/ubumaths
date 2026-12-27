@@ -430,8 +430,7 @@ describe('/api/marketplace/listings/[id]/proposals', () => {
 		});
 
 		// NOTE: the proposal handler no longer enforces a "cards already in use"
-		// guard (removed in commit 8260972a3)
-		// because vip_cards_activity logs power activations, not consumption, so
+		// guard: vip_cards_activity logs power activations, not consumption, so
 		// cards with activated powers were wrongly blocked from trading. Ownership
 		// (incl. usedAt + active locks) is enforced by validateCardOwnership.
 		// This test now documents that a validly-owned card is accepted without a
