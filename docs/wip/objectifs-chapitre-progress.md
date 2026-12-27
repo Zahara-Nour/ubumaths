@@ -5,16 +5,14 @@
 - **État** : étapes 1 et 2 validées ; étape 3 (le site) finie et **en prod** (0.185.0, 2026-12-27). Les 103 modèles
   neufs des 32 objectifs sont écrits, simulation verte, joués en base locale, vus à l'écran par sondage (12 modèles) :
   Formes 13, Racines 28, Parabole 18, Équations 20, Signe et inéquations 17, Problèmes et raisonnement 7.
-- **Prochaine action** : une fois les brouillons créés en prod par David, commiter les `id` écrits dans les fichiers,
-  générer la migration de rangement (`migration-rangement.ts`, un `--dir` par groupe), puis relecture dans `/dev/modeles`,
-  publication par David, remplissage des objectifs, retrait des 7 séries en double.
-- **En attente de David** : lancer `create-questions --publier` sur les six dossiers
-  `scripts/questions/1spe-objectifs-second-degre-<groupe>`, en **chemin absolu du worktree de la suite**.
+- **Prochaine action** : les 103 brouillons sont en prod (2026-12-27), `id` dans les fichiers ; migration de rangement
+  `20261227161638` (vérifier qu'elle est appliquée). Après la relecture et la publication par David : remplir les
+  32 objectifs (« M'entraîner » et « Me tester », listes plus bas), puis retirer les 7 séries en double.
+- **En attente de David** : relire les 103 modèles dans `/dev/modeles` et les publier.
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
   une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas) ; `pool` n'est jamais montré à
   l'élève : un choix de mots s'écrit en bloc `choix`.
-- **Worktree** : après la PR des modèles, `../ubumaths-wt-objectifs-chapitre-rangement`,
-  branche `feat/objectifs-chapitre-rangement`.
+- **Worktree** : aucun une fois la PR de rangement mergée ; en ouvrir un pour les corrections de relecture.
 
 ## Tranché par David (2026-12-27)
 
