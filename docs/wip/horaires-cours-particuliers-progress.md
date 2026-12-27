@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 1 en cours._
+_Mis à jour le 2026-12-27, après #4719._
 
-- **État** : phase 0 validée par David le 2026-12-27 ; PR 1 (S1, S2, S4) codée et vérifiée à l'écran · **Prochaine action** : merger la PR 1, `db:migrate`, puis PR 2 (vacances par classe, S7) · **En attente de David** : rien · **Pièges en cours** : une ligne par cours dans `class_lessons` (date et heures de Paris) ; la PR 2 devra retrouver les cours d'une série tombés en vacances et porter la case « Cours aussi pendant les vacances » par série · **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers`, `feat/horaires-cours-particuliers`
+- **État** : PR 1 (S1, S2, S4) mergée (#4719), migration `20261227102225` appliquée en prod, code pas encore en ligne · **Prochaine action** : PR 2, vacances par classe (S7) : académie, à la main ou aucune ; question d'accès et tests d'abord · **En attente de David** : la mise en prod de la PR 1 (`deploy:prod`, à sa demande) · **Pièges en cours** : une ligne par cours dans `class_lessons` (date et heures de Paris) ; la PR 2 devra retrouver les cours d'une série tombés en vacances et porter la case « Cours aussi pendant les vacances » par série ; `parcours-inscription` touche aussi Akadada et le carnet · **Worktree / branche** : aucun (retirés), en créer un pour la PR 2
 
 ## Demande de David (2026-12-27)
 
