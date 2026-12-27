@@ -57,7 +57,7 @@
  *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
  *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4,
  *          fonctions-erreurs-5, pourcentages-erreurs-4, volumes-erreurs-5,
- *          espace-erreurs-4
+ *          espace-erreurs-4, ecarts-modeles-pool
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1672,6 +1672,12 @@ const CALCUL_LITTERAL_ERREURS_5: readonly string[] = [
 	'1e68327e-c5eb-47ba-88b0-c3af2e9525ba' // 5 « Factoriser ax + bx »
 ];
 
+/** Lot d'écarts `ecarts-modeles-pool` (V430) : les mots à taper, jamais montrés à l'élève, deviennent deux
+ *  cases choix (sens de variation, nature de l'extremum) ; les cases nombres et le corrigé ne changent pas */
+const ECARTS_MODELES_POOL: readonly string[] = [
+	'0113c53d-ee4a-4da9-9327-537461ffdc85' // 1_SPE « Variations et extremum d'une fonction du second degré »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -2010,6 +2016,10 @@ const LOTS: Record<string, Lot> = {
 	'ecarts-modeles-contenu': {
 		dossier: 'scripts/questions/ecarts-modeles-contenu',
 		cibles: ECARTS_MODELES_CONTENU
+	},
+	'ecarts-modeles-pool': {
+		dossier: 'scripts/questions/ecarts-modeles-pool',
+		cibles: ECARTS_MODELES_POOL
 	},
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',

@@ -4,10 +4,11 @@
 
 _Mis à jour le 2026-12-27._
 
-- **État** : V430 vérifié en prod (lecture seule), rien de codé. Phase 0 posée à David.
-- **Prochaine action** : après sa réponse, écrire `scripts/questions/ecarts-modeles-pool/0113c53d.json` et son lot dans
-  `scripts/update-published-questions.ts` (simulation seulement), puis poser la question du champ `pool`.
-- **En attente de David** : la forme du nouvel énoncé de `0113c53d` (question 1 ci-dessous).
+- **État** : retouche de `0113c53d` écrite (lot `ecarts-modeles-pool` de `update-published-questions.ts`), simulation
+  verte (36 cas de test, 400 tirages), vue à l'écran sur petit iPhone. Pas encore de PR.
+- **Prochaine action** : après la réponse sur `pool`, le faire dans la même branche, puis revue, PR, merge ; ensuite David
+  lance la commande de publication.
+- **En attente de David** : question 2 ci-dessous (champ `pool` du code).
 - **Pièges** : `--publier` est lancé par David seul ; partir de la version **en base** du modèle, pas des anciens
   instantanés de `scripts/questions/` ; une case choix répond par des indices (« 0 », « 1 »), donc les `testSpecs`
   changent aussi.
@@ -24,6 +25,7 @@ _Mis à jour le 2026-12-27._
 
 ## Questions à David
 
-1. Forme du nouvel énoncé : deux choix (« décroissante puis croissante » / « croissante puis décroissante », puis
-   minimum / maximum), ou trois choix, un par mot. Recommandé : deux. _Sans réponse._
-2. Ensuite : retirer le champ `pool` du code, ou l'afficher. _Pas encore posée._
+1. Forme du nouvel énoncé. **Tranché le 2026-12-27** : deux choix, avec les intervalles. « f admet un extremum en
+   α = ? », puis « décroissante sur ]−∞ ; α], puis croissante sur [α ; +∞[ » ou l'inverse, puis minimum / maximum, puis
+   la valeur. Un message d'aide sur chaque choix faux ; corrigé et cases nombres inchangés.
+2. Retirer le champ `pool` du code, ou l'afficher. Recommandé : le retirer. _Sans réponse._
