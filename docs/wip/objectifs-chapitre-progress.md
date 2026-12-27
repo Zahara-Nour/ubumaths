@@ -3,15 +3,17 @@
 ## Reprendre ici
 
 - **État** : étapes 1 et 2 validées ; phase 0 du site validée par David le 2026-12-27. Étape 3 en trois PR :
-  (1) base de données, (2) côté prof, (3) côté élève. PR 1 en cours sur `feat/objectifs-chapitre`.
-- **Prochaine action** : merger la PR 1, `db:migrate`, puis PR 2 (saisie des deux listes et du groupe dans la
-  boîte de l'objectif, état calculé dans le tableau de la classe).
+  (1) base de données : #4723 mergée, migration `20261227124450` jouée en prod le 2026-12-27 ; (2) côté prof ;
+  (3) côté élève.
+- **Prochaine action** : PR 2, côté prof (section « Phase 0 du site ») : les deux listes et le groupe dans la
+  boîte de l'objectif (`ChapterAddDialogs.svelte`, chapitre et modèle), Zod compris (groupe rogné, 100
+  caractères ; listes de 50, sans doublon), puis l'état calculé dans le tableau de la classe.
 - **Ensuite** : les modèles (21 à créer, une vingtaine à découper ou à dédoubler), en brouillon, relus par
   David dans `/dev/modeles`.
 - **En attente de David** : rien.
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`), sans lien
   avec les modèles de questions. Un modèle partagé ne se découpe pas sur place (voir plus bas).
-- **Worktree** : `ubumaths-wt-objectifs-chapitre`.
+- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour la PR 2.
 
 ## Tranché par David (2026-12-27)
 
