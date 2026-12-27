@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 4 prête à ouvrir._
+_Mis à jour le 2026-12-27, PR 4 mergée._
 
-- **État** : PR 1 (#4708), PR 2 (#4714), PR 3 (#4722) mergées, migrées et **déployées** (0.184.0, 2026-12-27). PR 4 (S3, compte existant) codée, revue et testée, à déployer après son merge (`deploy:prod` : David)
-- **Prochaine action** : ouvrir la PR 4, `pnpm pr:merger`, puis `db:migrate` de `20261227123721` ; ensuite clore le chantier (versement dans `docs/systeme/`, journal archivé), découpage terminé
-- **En attente de David** : rien
+- **État** : découpage terminé. PR 1 (#4708), PR 2 (#4714), PR 3 (#4722) mergées et **déployées** (0.184.0) ; PR 4 (#4724, S3 : compte existant) mergée, migration `20261227123721` en prod, code à déployer (`deploy:prod` : David)
+- **Prochaine action** : appliquer la réponse de David sur le nom de la classe (petite migration si elle change), puis clore : verser le durable dans `docs/systeme/`, archiver ce journal
+- **En attente de David** : nom de la classe neuve d'un élève qui avait déjà un compte. « JADE L. » (choisi sans lui) convient-il, ou un autre, par exemple « Jade Lebrun » ?
 - **Pièges en cours** : ajouter un élève à un groupe existant active le carnet de tout le groupe ; une classe au nom d'un identifiant (`JADE123`) n'est pas proposée ; retour arrière de la PR 2 : la migration ferme les inscriptions de la classe `e6fe9732-254c-4e3d-a949-3691b9885499` ; retour arrière du code de la PR 4 : annuler d'abord les passages ouverts ; écarts laissés hors lot : L280, E126
-- **Worktree / branche** : `ubumaths-wt-parcours-inscription-compte-existant`, `feat/parcours-inscription-compte-existant`
+- **Worktree / branche** : aucun (celui de la PR 4 est retiré)
 
 ## Demande de David (2026-12-27)
 
