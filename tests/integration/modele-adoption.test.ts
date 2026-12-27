@@ -149,6 +149,9 @@ describe('ADR 0029 — adopter un élément du chapitre dans le modèle', () => 
 		objectifModele = await insertAs(prof, 'chapter_checklist_items', {
 			template_id: modele,
 			content: 'Je sais résoudre',
+			group_name: 'Équations',
+			practice_template_ids: ['00000000-0000-4000-8000-000000000001'],
+			test_template_ids: ['00000000-0000-4000-8000-000000000002'],
 			display_order: 0
 		});
 		documentModele = await insertAs(prof, 'chapter_documents', {
@@ -264,6 +267,12 @@ describe('ADR 0029 — adopter un élément du chapitre dans le modèle', () => 
 			.eq('checklist_item_id', objectifPropre)
 			.eq('student_id', eleveId);
 		expect(data).toEqual([{ is_completed: true }]);
+		// Son groupe et ses listes, vides jusque-là, deviennent ceux du modèle.
+		expect(await ligne('chapter_checklist_items', objectifPropre)).toMatchObject({
+			group_name: 'Équations',
+			practice_template_ids: ['00000000-0000-4000-8000-000000000001'],
+			test_template_ids: ['00000000-0000-4000-8000-000000000002']
+		});
 	});
 
 	it('une fois adopté, l’élément suit le modèle et ne se retouche plus', async () => {

@@ -22,7 +22,8 @@
 -- Additive : trois colonnes facultatives ou à valeur par défaut ; trois déclencheurs
 -- remplacés par les mêmes, avec ces colonnes en plus dans le contenu recopié et gardé.
 --
--- ROLLBACK (perd les listes et les groupes saisis) :
+-- ROLLBACK (perd les listes et les groupes saisis), APRÈS avoir retiré du site le code qui
+-- écrit ces colonnes (`chapter-template-copy.ts`) :
 --   begin;
 --   create or replace trigger modele_lien_remplir before insert on public.chapter_checklist_items
 --     for each row when (new.source_id is not null)
@@ -42,7 +43,7 @@ alter table public.chapter_checklist_items
 	add column practice_template_ids uuid[] not null default '{}',
 	add column test_template_ids uuid[] not null default '{}',
 	add constraint chapter_checklist_items_groupe_check
-		check (group_name is null or char_length(btrim(group_name)) between 1 and 100),
+		check (group_name is null or (group_name ~ '\S' and char_length(group_name) <= 100)),
 	add constraint chapter_checklist_items_entrainer_check
 		check (
 			cardinality(practice_template_ids) <= 50

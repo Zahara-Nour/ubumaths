@@ -192,7 +192,9 @@ describe('Objectif de chapitre et ses modèles de questions', () => {
 			{ test_template_ids: Array.from({ length: 51 }, () => randomUUID()) },
 			{ practice_template_ids: [q1, null] },
 			{ test_template_ids: [null] },
-			{ group_name: '  ' }
+			{ group_name: '  ' },
+			{ group_name: '\n\t' },
+			{ group_name: `A${' '.repeat(100)}` }
 		]) {
 			const { error } = await prof
 				.from(TABLE)
@@ -200,6 +202,19 @@ describe('Objectif de chapitre et ses modèles de questions', () => {
 				.select('id');
 			expect(error?.code, JSON.stringify(Object.keys(mauvais))).toBe('23514');
 		}
+	});
+
+	it('accepte 50 modèles et un groupe de 100 caractères', async () => {
+		const liste = Array.from({ length: 50 }, () => randomUUID());
+		const id = await insertAs(prof, TABLE, {
+			chapter_id: chapitre,
+			content: 'Aux limites',
+			group_name: 'g'.repeat(100),
+			practice_template_ids: liste,
+			test_template_ids: liste
+		});
+		const { data } = await prof.from(TABLE).select(LISTES).eq('id', id).single();
+		expect(data).toMatchObject({ practice_template_ids: liste, test_template_ids: liste });
 	});
 
 	it("l'élève ne lit la liste qu'une fois l'objectif publié, dans un chapitre visible", async () => {
@@ -233,7 +248,8 @@ describe('Objectif de chapitre et ses modèles de questions', () => {
 	});
 
 	it('le visiteur sans compte ne lit rien', async () => {
-		const { data } = await client().from(TABLE).select(LISTES);
-		expect(data ?? []).toEqual([]);
+		const { data, error } = await client().from(TABLE).select(LISTES);
+		expect(error?.code).toBe('42501');
+		expect(data).toBeNull();
 	});
 });
