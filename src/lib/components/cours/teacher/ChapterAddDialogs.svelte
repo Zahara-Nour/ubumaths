@@ -498,7 +498,7 @@
 				{checklistItemId ? 'Modifier l’objectif' : 'Ajouter un objectif'}
 			</Dialog.Title>
 			<Dialog.Description>
-				Ce que l’{lore.entities.student} doit savoir faire à la fin du chapitre.
+				Ce que le {lore.entities.student} doit savoir faire à la fin du chapitre.
 				{#if isTemplate}
 					Corrigé ici, il l’est aussitôt dans chaque chapitre lié.
 				{:else}

@@ -38,10 +38,10 @@ const STUDENTS = [
 	{ id: 'e2', name: 'Bruno Fictif' }
 ];
 
-async function show(mastery: ObjectiveMastery) {
+async function show(mastery: ObjectiveMastery, checklistItems = [CALCULE, COCHE]) {
 	await render(StudentProgressTable, {
 		students: STUDENTS,
-		checklistItems: [CALCULE, COCHE],
+		checklistItems,
 		progress: [
 			{
 				studentId: 'e1',
@@ -91,5 +91,31 @@ describe('StudentProgressTable', () => {
 		await show({ computedIds: [], byStudent: {}, unavailable: false });
 		await expect.element(page.getByText('50% global')).toBeVisible();
 		expect(row('Alice Fictive')).toContain('100%');
+	});
+
+	it('ne montre et ne compte que les objectifs publiés (D66)', async () => {
+		const prepare = { ...item('prepare', 2), publishedAt: null };
+		const masque = { ...item('masque', 3), publishedAt: null, hidden: true };
+		await show({ computedIds: ['prepare'], byStudent: {}, unavailable: false }, [
+			COCHE,
+			prepare,
+			masque
+		]);
+		await expect.element(page.getByText('50% global')).toBeVisible();
+		expect(row('Alice Fictive')).toContain('100%');
+		expect(document.querySelectorAll('thead th')).toHaveLength(3); // élève, objectif publié, total
+		await expect.element(page.getByText('Objectif prepare')).not.toBeInTheDocument();
+		await expect.element(page.getByText('Objectif masque')).not.toBeInTheDocument();
+		// Pas de légende « 2/4 » pour un objectif calculé qui n'est pas publié
+		await expect.element(page.getByText('Questions réussies')).not.toBeInTheDocument();
+	});
+
+	it('aucun objectif publié : une phrase, ni tableau ni pourcentage', async () => {
+		await show({ computedIds: [], byStudent: {}, unavailable: false }, [
+			{ ...COCHE, publishedAt: null }
+		]);
+		await expect.element(page.getByText('Aucun objectif publié dans ce chapitre.')).toBeVisible();
+		await expect.element(page.getByRole('table')).not.toBeInTheDocument();
+		await expect.element(page.getByText('global')).not.toBeInTheDocument();
 	});
 });
