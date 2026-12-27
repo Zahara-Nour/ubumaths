@@ -1,20 +1,20 @@
 ---
 title: Écarts, lot succes-code-mort (M84)
 date: 2026-12-27
-status: PR à ouvrir
+status: clos
 ---
 
 # Lot `succes-code-mort` : classement des succès, code mort
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27._
+_Mis à jour le 2026-12-27, lot clos (#4736)._
 
-- **État** : code retiré sur la branche `fix/ecarts-succes-code-mort`, PR à ouvrir.
-- **Prochaine action** : CI verte, merge, puis clore le lot (registre, `ecarts-lots.md`, archivage).
+- **État** : clos. Code retiré par #4736, M84 barré au registre.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges** : aucun.
-- **Worktree** : `../ubumaths-wt-ecarts-succes-code-mort`.
+- **Worktree** : retiré.
 
 ## Ce qui est retiré
 
