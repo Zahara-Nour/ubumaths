@@ -73,9 +73,10 @@ relit depuis la tuile « Gidouilles » de son accueil (« Journal des Gidouilles
 fiche de l'élève.
 
 **Les jeux.** Le menu public « Jeux » mène au catalogue : Trio (trouver a × b ± c), Mathémo (un mot
-de maths à deviner), Démineur, 2048, Cache-cache, les Comptes de Mère Ubu, les Épures d'Achras, et le Grand Prix
-(la course lancée par le prof en classe, qui ne rapporte pas de gidouilles et a sa propre doc). Les
-six jeux se jouent **sans compte** ; il faut être connecté pour gagner des gidouilles, entrer au classement et garder
+de maths à deviner), Démineur, 2048, Cache-cache, les Comptes de Mère Ubu, les Épures d'Achras,
+les Péages d'Empoche-les-Bains, et le Grand Prix
+(la course lancée par le prof en classe, qui ne rapporte pas de gidouilles et a sa propre doc). Tous
+les autres se jouent **sans compte** ; il faut être connecté pour gagner des gidouilles, entrer au classement et garder
 ses statistiques.
 
 **Cache-cache** (ex-« Polonais masqué », renommé le 2026-12-20) : une carte cachée se trouve parmi 24 cartes. L'élève choisit
@@ -135,6 +136,17 @@ longues : hexagone, triangle et carrés), et la même revient deux semaines plus
 classement de l'école compte les épures du jour gagnées dans le mois (prénom seul) ; juste mais trop longue, elle n'y
 compte pas, mais on peut recommencer toute la journée. Celle de la veille rendue après minuit est refusée : « Cette
 épure était celle d'hier : voici celle du jour » ; la réponse compte quand même.
+
+**Les Péages d'Empoche-les-Bains** : un nombre entre dans une grille par la case en haut à gauche et sort en bas à
+droite. Chaque case le change (« + 5 », « × (−2) ») ou le contrôle (« passe si > 3 ») ; l'élève trouve le chemin qui
+donne la valeur demandée. Deux campagnes, ouvertes toutes les deux dès le départ : **Les Péages** (12 grilles, relatifs,
+5e et 4e) et **Les Écluses de Turingrad** (9 grilles, « passe si |x − 2| < 5 », 2de). Réussir une grille ouvre la
+suivante ; après la dernière, une grille libre, nouvelle à chaque partie. L'élève calcule seul : son nombre ne s'affiche
+que dans les deux premières grilles de chaque campagne, qui ne comptent ni comme réponse ni pour les gidouilles. À la
+sortie, « Vérifier » dit où le chemin casse ; le jeu ne montre jamais le corrigé. Chaque jour, un **Péage du jour**
+(collège) et une **Écluse du jour** (lycée), les mêmes pour tous et jouables sans compte : réussir l'une, l'autre ou les
+deux compte pour un jour au classement de l'école. Pour un élève connecté (avec consentement), chaque grille vérifiée
+compte comme une réponse, et la première réussie du jour rapporte une gidouille, une fois le calcul refait par le serveur.
 
 Trio ne rapporte rien. Le démineur a en plus des **tournois** (créés par le prof pour ses classes,
 avec un podium payé en gidouilles), des statistiques et des succès.
@@ -200,7 +212,9 @@ classe, à son niveau et à son école, jamais au-delà. Elle s'ouvre depuis le 
 
 1. Jouer depuis « Jeux » ; la première victoire du jour à chaque jeu rapporte sa gidouille.
    Comptes de Mère Ubu : « Campagne » ou « Compte du jour », toucher un nombre pour le rayer,
-   « Vérifier ». Épures d'Achras : « Campagne » ou « Épure du jour ».
+   « Vérifier ». Épures d'Achras : « Campagne » ou « Épure du jour ». Péages d'Empoche-les-Bains :
+   « Les Péages », « Les Écluses », « Péage du jour » ou « Écluse du jour », toucher les cases l'une après l'autre,
+   « Vérifier ».
 2. « Énigmes » (tuile de l'accueil) : « Énigme du jour », « Archives », « Classement », « Mon
    historique » (avec les badges). « Tenter l'énigme », puis « Réessayer » si c'est faux ou en
    attente du prof.
@@ -280,6 +294,10 @@ sont ouverts comme à tous.
   épure juste mais trop longue ouvre la suivante, pour ne bloquer personne. Épure du jour et classement ajoutés le
   2026-12-24 : toutes les constructions y tombent, même celles d'un niveau plus haut, pour que l'école joue la même ;
   seule une épure dans le nombre de gestes compte au classement, puisque chercher le chemin court est le jeu.
+- **Les Péages d'Empoche-les-Bains** (2026-12-27, chantier `peages`) : troisième défi, premier pour le lycée. Deux
+  campagnes pour que chacun commence à son niveau ; deux grilles du jour mais un seul classement, bien rempli, où faire
+  les deux ne rapporte pas plus. Le nombre reste caché : affiché, il laisserait gagner en essayant au hasard, et fausserait
+  la maîtrise, puisque chaque grille compte comme une réponse. La base garde le jour réussi, pas laquelle des deux grilles.
 
 ### Ce qu'on pourrait améliorer
 
@@ -327,16 +345,17 @@ Catalogue : `src/routes/(public)/games/+page.svelte` (Trio, Mathémo, Démineur,
 masqué ; Navadra commenté). Il mène aussi au Grand Prix (`/grand-prix?depuis=jeux`, connexion requise), course
 lancée par le prof en classe, sans gidouilles (cf. [grand-prix.md](grand-prix.md)).
 
-| Jeu                     | Page                                                            | API / logique                                                                                                                                                                                                                                                  | Gidouilles                                      |
-| ----------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| **Démineur**            | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                                          | oui, par `complete_minesweeper_game`            |
-| **2048**                | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                                    | oui, `src/lib/server/games/reward-2048.ts`      |
-| **Mathémo** (mot)       | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                                          | oui, `src/lib/server/games/reward-mathemo.ts`   |
-| **Cache-cache**         | `src/routes/(public)/games/cache-cache/+page.svelte`            | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                                    | oui, `src/lib/server/polonais-masque/reward.ts` |
-| **Comptes de Mère Ubu** | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée)            | oui, `record_game_reward` type `comptes`        |
-| **Épures d'Achras**     | `src/routes/(public)/games/epures/+page.svelte`                 | épures `src/lib/server/games/epures-modeles.ts`, juge `src/lib/games/epures/epures.ts`, avancement `progression.ts` ; partie `src/lib/components/game/epures/EpurePartie.svelte` ; `src/routes/api/games/epures/+server.ts` → `src/lib/server/games/epures.ts` | oui, `record_game_reward` type `epures`         |
-| **Trio** (a × b ± c)    | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                                         | non                                             |
-| **Énigmes**             | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                               | oui, par `submit_riddle_attempt`                |
+| Jeu                            | Page                                                            | API / logique                                                                                                                                                                                                                                                  | Gidouilles                                      |
+| ------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| **Démineur**                   | `src/routes/(public)/games/minesweeper/+page.svelte`            | `src/routes/api/games/minesweeper/` (start, `[id]/complete`, hint, detect, undo, loss) ; store `src/lib/stores/minesweeper.svelte.ts`                                                                                                                          | oui, par `complete_minesweeper_game`            |
+| **2048**                       | `src/routes/(public)/games/2048/+page.svelte`                   | logique pure `src/routes/(public)/games/2048/game-logic.ts` ; `src/routes/api/games/2048/scores/+server.ts`                                                                                                                                                    | oui, `src/lib/server/games/reward-2048.ts`      |
+| **Mathémo** (mot)              | `src/routes/(public)/games/mathemo/+page.svelte`                | `src/routes/(public)/games/mathemo/game.svelte.ts` ; `src/routes/api/games/mathemo/scores/+server.ts`                                                                                                                                                          | oui, `src/lib/server/games/reward-mathemo.ts`   |
+| **Cache-cache**                | `src/routes/(public)/games/cache-cache/+page.svelte`            | logique pure `src/lib/games/polonais-masque/` ; composants `src/lib/components/game/polonais-masque/` ; duel : `src/routes/api/games/polonais-masque/duel/`                                                                                                    | oui, `src/lib/server/polonais-masque/reward.ts` |
+| **Comptes de Mère Ubu**        | `src/routes/(public)/games/comptes/+page.svelte`                | grilles `src/lib/games/comptes/comptes.ts`, avancement `progression.ts` ; partie `src/lib/components/game/comptes/ComptesPartie.svelte` ; `src/routes/api/games/comptes/+server.ts` → `src/lib/server/games/comptes.ts` (grille retirée et rejugée)            | oui, `record_game_reward` type `comptes`        |
+| **Épures d'Achras**            | `src/routes/(public)/games/epures/+page.svelte`                 | épures `src/lib/server/games/epures-modeles.ts`, juge `src/lib/games/epures/epures.ts`, avancement `progression.ts` ; partie `src/lib/components/game/epures/EpurePartie.svelte` ; `src/routes/api/games/epures/+server.ts` → `src/lib/server/games/epures.ts` | oui, `record_game_reward` type `epures`         |
+| **Péages d'Empoche-les-Bains** | `src/routes/(public)/games/peages/+page.svelte`                 | grilles `src/lib/games/peages/peages.ts`, avancement `progression.ts` ; partie `src/lib/components/game/peages/PeagesPartie.svelte` ; `src/routes/api/games/peages/+server.ts` → `src/lib/server/games/peages.ts` (grille retirée, calcul refait)              | oui, `record_game_reward` type `peages`         |
+| **Trio** (a × b ± c)           | `src/routes/(public)/games/trio/+page.svelte`                   | tout dans `src/routes/(public)/games/trio/Trio.svelte`                                                                                                                                                                                                         | non                                             |
+| **Énigmes**                    | `src/routes/(protected)/dashboard/student/riddles/+page.svelte` | `src/routes/api/riddles/[id]/submit/+server.ts` ; validation `src/lib/utils/riddle-validator.ts`                                                                                                                                                               | oui, par `submit_riddle_attempt`                |
 
 Côté prof, les énigmes se gèrent sous `src/routes/(protected)/dashboard/teacher/contenu/enigmes/`
 (création, énigme du jour, validation des réponses libres, stats). L'énigme du jour, quand le prof n'en
@@ -510,6 +529,7 @@ _Vérifié le 2026-12-08._
 | Tournoi                                           | `src/routes/api/games/minesweeper/tournaments/[id]/standings/+server.ts`                                                                                        | classes du tournoi                                                    |
 | Comptes du jour                                   | `src/routes/(public)/games/comptes/+page.server.ts` (`comptes_school_leaderboard`)                                                                              | école (`my_school()`), mois de Paris                                  |
 | Épures du jour                                    | `src/routes/(public)/games/epures/+page.server.ts` (`epures_school_leaderboard`)                                                                                | école (`my_school()`), mois de Paris                                  |
+| Jours réussis aux Péages                          | `src/routes/(public)/games/peages/+page.server.ts` (`peages_school_leaderboard`)                                                                                | école (`my_school()`), mois de Paris                                  |
 | Énigmes                                           | `src/routes/(protected)/dashboard/student/riddles/leaderboard/+page.server.ts` (`riddle_school_leaderboard`)                                                    | voir Doutes                                                           |
 | Succès                                            | `src/routes/api/achievements/leaderboard/+server.ts` → `get_achievement_leaderboard`                                                                            | —                                                                     |
 
@@ -536,7 +556,7 @@ _Vérifié le 2026-12-19._
    onglets), la seconde attend, puis échoue sur « Attempt not found or already validated » au lieu
    d'écraser le verdict (preuve `tests/integration/enigme-validee-a-la-main.test.ts`).
    `record_game_reward` (baseline) n'accepte que
-   `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`, `cache_cache` depuis `20261220112436`, `epures` depuis `20261223215719`), et verse `1` à la première victoire du jour **de ce
+   `minesweeper`, `riddle`, `2048`, `mathemo` (et `comptes` depuis `20261219210445`, `cache_cache` depuis `20261220112436`, `epures` depuis `20261223215719`, `peages` depuis `20261227083736`), et verse `1` à la première victoire du jour **de ce
    type de jeu** (`daily_game_rewards.is_first_win_of_day`), `0` ensuite. ⚠️ L'ancienne doc disait
    le cap « partagé entre jeux » : c'est faux depuis l'ajout de 2048 et Mathémo (commentaire de la
    fonction : « 1 gidouille/day PER GAME TYPE »). Elle n'accepte que le **serveur** (client
@@ -595,6 +615,16 @@ _Vérifié le 2026-12-19._
      **avant** la réponse et la gidouille : si l'écriture échoue (500), l'élève renvoie tout. Celle d'hier (409
      `epure_perimee`) compte comme réponse, sans gidouille ni classement ; une date future ou impossible rend 400. La page renvoie l'`empreinte` de la
      figure : changée entre-temps, 404 et rien n'est compté.
+   - **Péages d'Empoche-les-Bains** : `valeurDe` (`src/lib/games/peages/peages.ts`), fixe par grille. Péages : 1 et 2 → 0
+     (apprentissage), 3 → 1, 4 à 6 → 2, 7 à 9 → 3, 10 à 12 et libre → 4. Écluses : 1 et 2 → 0, 3 à 5 → 4, 6 à 9 et
+     libre → 6. Grilles du jour → 4. Une partie = une campagne et un numéro (graine fixe), une graine ou une date ;
+     `grilleDe` la retire à l'identique des deux côtés avec le moteur du bloc (`tirerTraverser`) : ⚠️ changer ce tirage
+     change toutes les grilles du jeu. `rendrePeage` (`src/lib/server/games/peages.ts`) refuse une grille d'apprentissage
+     et un chemin que l'écran ne permet pas (400), rejuge, garde le jour réussi (`peages_daily_wins`, **avant** la
+     réponse : si l'écriture échoue, l'élève renvoie tout), enregistre la réponse au modèle de même sorte
+     (`src/lib/server/games/peages-modele.ts`, lieu `recreation`), puis verse. Un modèle dépublié : la réponse n'est pas
+     enregistrée, le jeu continue. `renvoi`, limite de 20 par minute, grille d'hier (409 `grille_perimee`) et
+     avancement dans le navigateur : comme les Comptes.
    - **Cache-cache** : `soloRewardValue` / `duelRewardValue` (`src/lib/games/polonais-masque/reward.ts`) :
      solo contre le Galopin 1, contre le Czar 3, duel gagné 4 ; +1 pour les fractions, les figures et
      les courbes (au plus 5). Solo : la partie vit dans le navigateur, qui déclare la victoire

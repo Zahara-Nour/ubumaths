@@ -181,7 +181,8 @@ export async function rendrePeage(
 		const aujourdhui = dateDuJour(deps.maintenant);
 		if (partie.date !== aujourdhui) {
 			// Grille d'hier rendue après minuit : elle ne gagne plus rien, la réponse compte
-			if (partie.date === veilleDe(aujourdhui)) await enregistrerReponse(deps, grille, juste);
+			if (partie.date === veilleDe(aujourdhui) && !renvoi)
+				await enregistrerReponse(deps, grille, juste);
 			throw new PeagesRefus('grille_perimee');
 		}
 	}

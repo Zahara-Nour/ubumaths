@@ -57,19 +57,22 @@
 		{ kind: 'jour', campagne: 'ecluses', nom: 'Écluse du jour', niveau: 'lycée' }
 	];
 
-	const CAMPAGNE: Record<Campagne, { titre: string; une: string; decor: string }> = {
-		peages: {
-			titre: 'Les Péages',
-			une: 'Péage',
-			decor: 'Relatifs : additions, soustractions, multiplications et comparaisons.'
-		},
-		ecluses: {
-			titre: 'Les Écluses de Turingrad',
-			une: 'Écluse',
-			decor:
-				'Une écluse ne s’ouvre qu’aux nombres assez proches : |x − 2| < 5 se lit « x est à moins de 5 de 2 ».'
-		}
-	};
+	const CAMPAGNE: Record<Campagne, { titre: string; une: string; accord: string; decor: string }> =
+		{
+			peages: {
+				titre: 'Les Péages',
+				une: 'Péage',
+				accord: '',
+				decor: 'Relatifs : additions, soustractions, multiplications et comparaisons.'
+			},
+			ecluses: {
+				titre: 'Les Écluses de Turingrad',
+				une: 'Écluse',
+				accord: 'e',
+				decor:
+					'Une écluse ne s’ouvre qu’aux nombres assez proches : |x − 2| < 5 se lit « x est à moins de 5 de 2 ».'
+			}
+		};
 
 	// =========================================================================
 	// Variables
@@ -237,10 +240,10 @@
 								: undefined}
 							disabled={!ouverte}
 							aria-label="{CAMPAGNE[campagne].une} {numero}{reussie
-								? ', réussi'
+								? `, réussi${CAMPAGNE[campagne].accord}`
 								: ouverte
 									? ''
-									: ', fermé'}"
+									: `, fermé${CAMPAGNE[campagne].accord}`}"
 							onclick={() => choisir(numero)}
 						>
 							{numero}

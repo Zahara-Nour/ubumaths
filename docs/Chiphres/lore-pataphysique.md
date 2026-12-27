@@ -612,6 +612,7 @@ Dans Chiphre, **la pataphysique est l'art de chercher en se trompant**. C'est-à
 - **Motivation** : Faire fructifier les phynances en douce.
 - **Quand elle intervient** : marketplace, boutique, tutoriels d'achat, recommandations.
 - **Les Comptes de Mère Ubu** 🟡 (décision de David, 2026-12-19) : jeu de l'Arène des Polonais. Elle a trouvé des écritures falsifiées dans les registres d'Empoche-les-Bains ; l'élève raye les nombres en trop jusqu'à ce que chaque ligne et chaque colonne tombe juste.
+- **Les Péages d'Empoche-les-Bains** 🟡 (décision de David, 2026-12-27) : jeu de l'Arène des Polonais. Mère Ubu fait payer chaque passage à ses guichets : l'élève trouve le chemin qui mène son nombre à la valeur demandée. Au lycée, le jeu passe aux Écluses de Turingrad, qui ne s'ouvrent qu'aux nombres assez proches.
 
 #### ⚔️ Capitaine Bordure — _Sergent-Recruteur de l'Académie Pataphysique des Chiphres_
 

@@ -13,8 +13,8 @@
 	- Juste : la grille se fige. Si `envoyer` (élève avec consentement), la réussite part au
 	  serveur (`POST /api/games/peages`), qui refait le calcul avant de verser la gidouille.
 	- Faux : rien de perdu ; toucher une case efface le rouge. Si `envoyer`, la grille part aussi,
-	  sans rien changer à l'écran : elle compte comme une réponse (ADR 0060). Un même chemin,
-	  revérifié sans rien toucher, ne part qu'une fois.
+	  sans rien changer à l'écran : elle compte comme une réponse (ADR 0060). Un même chemin
+	  faux ne part qu'une fois, même retracé.
 	- Une grille d'apprentissage ne part jamais.
 
 	Le parent change de partie par un `{#key}` : l'état repart de zéro.
@@ -22,6 +22,7 @@
 	@module components/game/peages/PeagesPartie
 -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import TraverserGrille from '#lib/components/markdown/nodes/TraverserGrille.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import {
@@ -31,6 +32,7 @@
 		type Partie
 	} from '#lib/games/peages/peages.ts';
 	import type { Case } from '#lib/ubumark/types/traverser.ts';
+	import { ecrireChemin } from '#lib/ubumark/utils/labyrinthe-answer.ts';
 	import {
 		ecrireCase,
 		ecrireNombre,
@@ -93,6 +95,9 @@
 	let envoi = $state<Envoi>({ etat: 'aucun' });
 	/** Les envois partent l'un après l'autre : la révision garde l'ordre des réponses */
 	let dernierEnvoi: Promise<unknown> = Promise.resolve();
+	/** Chemins faux déjà envoyés : le même, retracé, ne compte pas deux fois */
+	const faussesEnvoyees: string[] = [];
+	let reussite = $state<HTMLParagraphElement>();
 
 	let juste = $derived(verdict?.juste === true);
 	let derniere = $derived(chemin.length > 0 ? chemin[chemin.length - 1] : null);
@@ -157,10 +162,16 @@
 		if (grille === null || !arrive || verdict !== null) return;
 		verdict = jugerPeages(grille, chemin);
 		if (!verdict.juste) {
-			if (compte) envoyerFausse();
+			const texte = ecrireChemin(chemin);
+			if (compte && !faussesEnvoyees.includes(texte)) {
+				faussesEnvoyees.push(texte);
+				envoyerFausse();
+			}
 			return;
 		}
 		onreussite?.();
+		// « Vérifier » disparaît : le focus passe au message, juste avant « Grille suivante »
+		void tick().then(() => reussite?.focus());
 		if (compte) void envoyerReussite();
 	}
 
@@ -253,7 +264,7 @@
 
 		<div aria-live="polite" class="space-y-1 text-center text-sm">
 			{#if juste}
-				<p class="font-medium text-foreground">
+				<p bind:this={reussite} tabindex="-1" class="font-medium text-foreground outline-none">
 					Tu sors avec {ecrireNombre(grille.cible)} : le compte est bon.
 				</p>
 				{#if envoi.etat === 'en-cours'}

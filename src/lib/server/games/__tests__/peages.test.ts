@@ -210,6 +210,10 @@ describe('rendrePeage : refus', () => {
 		expect(enregistrer).not.toHaveBeenCalled();
 		expect(await jour('2026-12-26')).toBe('grille_perimee');
 		expect(enregistrer).toHaveBeenCalledTimes(1);
+		// « Réessayer » passé minuit : la réponse est déjà enregistrée
+		const hier: Partie = { ...JOUR, date: '2026-12-26' };
+		expect(await refus(rendre(client, hier, undefined, { renvoi: true }))).toBe('grille_perimee');
+		expect(enregistrer).toHaveBeenCalledTimes(1);
 		expect(rpc).not.toHaveBeenCalled();
 		expect(from).not.toHaveBeenCalled();
 	});
