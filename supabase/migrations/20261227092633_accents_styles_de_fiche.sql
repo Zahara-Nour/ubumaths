@@ -15,13 +15,15 @@
 -- update public.worksheet_styles as s
 -- set description = v.old_description
 -- from (values
--- 	('00000000-0000-4000-8000-000000000001'::uuid, 'Mise en page basique avec titre, informations eleve et exercices'),
--- 	('00000000-0000-4000-8000-000000000003'::uuid, 'Mise en page officielle d''examen avec en-tete, consignes et ligne de signature'),
--- 	('00000000-0000-4000-8000-000000000004'::uuid, 'Mise en page simple pour devoirs a la maison'),
--- 	('00000000-0000-4000-8000-000000000005'::uuid, 'Format quiz rapide avec questions numerotees'),
--- 	('00000000-0000-4000-8000-000000000006'::uuid, 'Mise en page epuree et minimaliste')
--- ) as v (id, old_description)
--- where s.id = v.id and s.owner_id is null;
+-- 	('00000000-0000-4000-8000-000000000001'::uuid, 'Mise en page basique avec titre, informations eleve et exercices', 'Mise en page basique avec titre, informations élève et exercices'),
+-- 	('00000000-0000-4000-8000-000000000003'::uuid, 'Mise en page officielle d''examen avec en-tete, consignes et ligne de signature', 'Mise en page officielle d''examen avec en-tête, consignes et ligne de signature'),
+-- 	('00000000-0000-4000-8000-000000000004'::uuid, 'Mise en page simple pour devoirs a la maison', 'Mise en page simple pour devoirs à la maison'),
+-- 	('00000000-0000-4000-8000-000000000005'::uuid, 'Format quiz rapide avec questions numerotees', 'Format quiz rapide avec questions numérotées'),
+-- 	('00000000-0000-4000-8000-000000000006'::uuid, 'Mise en page epuree et minimaliste', 'Mise en page épurée et minimaliste')
+-- ) as v (id, old_description, new_description)
+-- where s.id = v.id
+-- 	and s.owner_id is null
+-- 	and s.description = v.new_description;
 -- ROLLBACK:END
 
 update public.worksheet_styles as s

@@ -16,12 +16,12 @@
 -- (regénérer ce fichier si la liste change). AUCUNE donnée personnelle.
 -- ==============================================================================
 
--- Standard — Mise en page basique avec titre, informations eleve et exercices
+-- Standard — Mise en page basique avec titre, informations élève et exercices
 INSERT INTO public.worksheet_templates (id, name, description, template_content, placeholders, created_by)
 VALUES (
   '00000000-0000-4000-8000-000000000001',
   'Standard',
-  'Mise en page basique avec titre, informations eleve et exercices',
+  'Mise en page basique avec titre, informations élève et exercices',
   '// Configuration de la page
 #set page(
   paper: "a4",
@@ -198,12 +198,12 @@ ON CONFLICT (id) DO UPDATE SET
   template_content = EXCLUDED.template_content,
   placeholders = EXCLUDED.placeholders;
 
--- Examen — Mise en page officielle d'examen avec en-tete, consignes et ligne de signature
+-- Examen — Mise en page officielle d'examen avec en-tête, consignes et ligne de signature
 INSERT INTO public.worksheet_templates (id, name, description, template_content, placeholders, created_by)
 VALUES (
   '00000000-0000-4000-8000-000000000003',
   'Examen',
-  'Mise en page officielle d''examen avec en-tete, consignes et ligne de signature',
+  'Mise en page officielle d''examen avec en-tête, consignes et ligne de signature',
   '// Configuration de la page
 #set page(
   paper: "a4",
@@ -329,12 +329,12 @@ ON CONFLICT (id) DO UPDATE SET
   template_content = EXCLUDED.template_content,
   placeholders = EXCLUDED.placeholders;
 
--- Devoirs — Mise en page simple pour devoirs a la maison
+-- Devoirs — Mise en page simple pour devoirs à la maison
 INSERT INTO public.worksheet_templates (id, name, description, template_content, placeholders, created_by)
 VALUES (
   '00000000-0000-4000-8000-000000000004',
   'Devoirs',
-  'Mise en page simple pour devoirs a la maison',
+  'Mise en page simple pour devoirs à la maison',
   '// Configuration de la page
 #set page(
   paper: "a4",
@@ -440,12 +440,12 @@ ON CONFLICT (id) DO UPDATE SET
   template_content = EXCLUDED.template_content,
   placeholders = EXCLUDED.placeholders;
 
--- Quiz — Format quiz rapide avec questions numerotees
+-- Quiz — Format quiz rapide avec questions numérotées
 INSERT INTO public.worksheet_templates (id, name, description, template_content, placeholders, created_by)
 VALUES (
   '00000000-0000-4000-8000-000000000005',
   'Quiz',
-  'Format quiz rapide avec questions numerotees',
+  'Format quiz rapide avec questions numérotées',
   '// Configuration de la page
 #set page(
   paper: "a4",
@@ -527,12 +527,12 @@ ON CONFLICT (id) DO UPDATE SET
   template_content = EXCLUDED.template_content,
   placeholders = EXCLUDED.placeholders;
 
--- Minimaliste — Mise en page epuree et minimaliste
+-- Minimaliste — Mise en page épurée et minimaliste
 INSERT INTO public.worksheet_templates (id, name, description, template_content, placeholders, created_by)
 VALUES (
   '00000000-0000-4000-8000-000000000006',
   'Minimaliste',
-  'Mise en page epuree et minimaliste',
+  'Mise en page épurée et minimaliste',
   '// Configuration de la page
 #set page(
   paper: "a4",
