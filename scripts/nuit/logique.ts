@@ -956,7 +956,8 @@ export function webkitRunaway(start: number, now: number | null): string | null 
 /**
  * La ligne qui dit pourquoi une commande a échoué : la dernière, hors pile d'appels et hors la
  * ligne que pnpm ajoute. Nuit du 2026-12-27 : le bilan disait « Command failed with exit code 1 »
- * pour un navigateur absent.
+ * pour un navigateur absent. Un `.lock` laissé par un git tué passe devant : git le dit d'abord,
+ * puis finit par un conseil (« Another git process seems to be running… »).
  */
 export function failureLine(output: string): string {
 	const lines = output
@@ -964,7 +965,7 @@ export function failureLine(output: string): string {
 		.map((line) => line.trimEnd())
 		.filter((line) => line !== '');
 	const telling = lines.filter((line) => !/^\s+at |^\s*\[?ELIFECYCLE\]?/.test(line));
-	return telling.at(-1) ?? lines.at(-1) ?? '';
+	return telling.find(gitLockLeft) ?? telling.at(-1) ?? lines.at(-1) ?? '';
 }
 
 /**

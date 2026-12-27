@@ -805,6 +805,15 @@ describe('réseau coupé à la préparation (défaut 12)', () => {
 		expect(seen).toEqual([1]);
 	});
 
+	it('la sortie entière de git fetch : la ligne du .lock est la cause, pas le conseil qui la suit (L277)', () => {
+		// Sortie de `git fetch --quiet origin main` (git 2.54), rejouée le 2026-12-27.
+		const line =
+			"error: cannot lock ref 'refs/remotes/origin/main': Unable to create '/depot/.git/refs/remotes/origin/main.lock': File exists.";
+		const output = `${line}\n\nAnother git process seems to be running in this repository, or the lock file may be stale\n`;
+		expect(failureLine(output)).toBe(line);
+		expect(gitLockLeft(failureLine(output))).toBe(true);
+	});
+
 	it('une coupure de réseau n’est pas un .lock laissé', () => {
 		expect(gitLockLeft('arrêtée (délai dépassé)')).toBe(false);
 		expect(

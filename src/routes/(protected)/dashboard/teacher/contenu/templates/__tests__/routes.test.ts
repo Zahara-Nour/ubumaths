@@ -8,7 +8,7 @@
  * @module routes/teacher/templates/routes.test
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import { createMockSupabase, createMockLocals } from '#tests/helpers/index.ts';
 
 // ============================================================================
@@ -46,6 +46,18 @@ const mockTemplate = {
 		full_name: 'Teacher One'
 	}
 };
+
+/**
+ * Charge les pages avant les tests : sinon le premier test qui importe une page paie tout son
+ * chargement, et dépasse 5 s sur une machine de CI chargée (#4703).
+ */
+beforeAll(async () => {
+	await Promise.all([
+		import('../+page.server'),
+		import('../new/+page.server'),
+		import('../[templateId]/+page.server')
+	]);
+}, 60_000);
 
 // ============================================================================
 // GALLERY PAGE TESTS - /templates/+page.server.ts

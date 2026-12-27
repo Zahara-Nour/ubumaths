@@ -26,6 +26,7 @@ import {
 	unlinkWorksheet,
 	getStudentChecklistProgress
 } from '#lib/server/chapters.ts';
+import { fromClassChapter } from '#lib/navigation/return-links.ts';
 import { uuidSchema } from '#lib/server/validation/common.ts';
 import { placeInSection } from '#lib/server/chapter-sections.ts';
 import {
@@ -485,7 +486,11 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		worksheets,
 		distributedWorksheetIds,
 		availableWorksheets: availableWorksheets || [],
-		chapterSeries: chapterSeriesResult.data ?? [],
+		// « Tester » une série : « Quitter » ramène à ce chapitre
+		chapterSeries: (chapterSeriesResult.data ?? []).map((cs) => ({
+			...cs,
+			launchHref: cs.launchHref ? fromClassChapter(cs.launchHref, classId, chapterId) : null
+		})),
 		availableSeries: availableSeriesResult.data ?? [],
 		chapterBlockly: chapterBlocklyResult.data,
 		availableBlockly: availableBlockly.data,

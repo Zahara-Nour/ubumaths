@@ -382,6 +382,11 @@ export type CalcResult =
 			readonly kind: 'commande';
 			readonly input: string;
 			readonly output: string;
+			/**
+			 * La réponse seule, en texte, quand `output` dit autre chose autour
+			 * (`.simplifier`, `.taylor`, `.intégrer`) : ce qu'écrit `pnpm math`.
+			 */
+			readonly answerText?: string;
 			readonly latex?: string;
 			/**
 			 * Les étapes pédagogiques, quand `pedagogical-solve` sait les
@@ -2202,6 +2207,7 @@ function runEngineCommand(
 				kind: 'commande',
 				input,
 				output: rendered.text,
+				...answerTextField(result),
 				latex: simplified.answer,
 				...(simplified.steps.length > 0 && { steps: simplified.steps }),
 				...summaryField(simplified),
@@ -2223,6 +2229,7 @@ function runEngineCommand(
 				kind: 'commande',
 				input,
 				output: rendered.text,
+				...answerTextField(result),
 				// `cos(20°)`, gardé en degrés depuis que `.simplifier` les lit lui-même
 				latex: answer,
 				...(guarded?.alternative !== undefined && { alternative: guarded.alternative }),
@@ -2385,6 +2392,7 @@ function runEngineCommand(
 			input,
 			output: rendered.text,
 			// La réponse du registre, qui fait foi (registre-reference, D1)
+			...answerTextField(result),
 			latex: answerShown(result.answer),
 			...noted
 		};
@@ -2434,6 +2442,7 @@ function runEngineCommand(
 			kind: 'commande',
 			input,
 			output: rendered.text,
+			...answerTextField(result),
 			latex: answerShown(result.answer),
 			...(integrated !== null && { steps: integrated.steps, ...summaryField(integrated) }),
 			...noted
@@ -2962,7 +2971,11 @@ function withHypotheses(
 	// Les étapes de la ligne mènent à l'écriture gardée : sans celles du bouton,
 	// aucune (revue : `.développer x(1/x−1) avec x ≠ 0` finissait sur `−x + x/x`)
 	const { alternative: _used, steps: _steps, ...kept } = echoed;
-	const rest = kept.kind === 'commande' ? (({ summary: _summary, ...r }) => r)(kept) : kept;
+	// Le texte de la réponse gardée ne vaut plus : `output` porte la simplifiée
+	const rest =
+		kept.kind === 'commande'
+			? (({ summary: _summary, answerText: _answerText, ...r }) => r)(kept)
+			: kept;
 	return {
 		...rest,
 		latex: facts.answer,
@@ -3009,6 +3022,8 @@ function withDomainMode(result: CalcResult, mode: DomainMode, assumed: boolean):
 		...(alternative.steps !== undefined && { steps: alternative.steps }),
 		...(alternative.summary !== undefined && { summary: alternative.summary }),
 		...(rest.kind === 'calcul' && { ast: facts.ast }),
+		...(rest.kind === 'commande' &&
+			rest.answerText !== undefined && { answerText: toCustom(facts.ast) }),
 		alternative: {
 			label: alternative.back ?? alternative.label,
 			back: alternative.label,
@@ -3031,6 +3046,8 @@ function resultWithDegreeSign(result: CalcResult): CalcResult {
 	return {
 		...result,
 		output: degreeSignWritten(result.output),
+		...(result.kind === 'commande' &&
+			result.answerText !== undefined && { answerText: degreeSignWritten(result.answerText) }),
 		...(result.latex !== undefined && { latex: degreeSignWritten(result.latex) }),
 		...(result.alternative !== undefined && {
 			alternative: {
@@ -3194,6 +3211,7 @@ function resultWithDecimalComma(session: LineSession, result: CalcResult): CalcR
 			return {
 				...result,
 				output: text(result.output),
+				...(result.answerText !== undefined && { answerText: text(result.answerText) }),
 				...(result.latex !== undefined && { latex: latex(result.latex) }),
 				...(result.steps !== undefined && { steps: result.steps.map(step) }),
 				...(result.summary !== undefined && { summary: result.summary.map(step) }),
@@ -3236,6 +3254,11 @@ function alternativeWithDecimalComma(
 					})
 				}
 			};
+}
+
+/** La réponse seule en texte, quand le registre la donne — sinon rien, pas de clé `undefined`. */
+function answerTextField(source: { readonly answerText?: string }): { answerText?: string } {
+	return source.answerText === undefined ? {} : { answerText: source.answerText };
 }
 
 /**

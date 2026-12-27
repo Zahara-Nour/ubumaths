@@ -6,6 +6,7 @@
  * compris » sortent. Ce que l'élève ne verrait pas n'y figure pas.
  */
 
+import { practiceReturn } from '#lib/navigation/return-links.ts';
 import { describe, it, expect } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
@@ -246,10 +247,29 @@ describe('buildTemplatePreview', () => {
 		if (item.kind === 'series') {
 			expect(item.series.title).toBe('Entraînement');
 			expect(item.series.questionCount).toBe(2);
-			expect(item.series.launchHref).toBe(
-				`/dashboard/teacher/series/${libre}/edit?depuis=apercu-modele&modele=${MODELE}`
-			);
+			// Comme chez l'élève : la série se LANCE, dans la forme choisie, puis revient à l'aperçu
+			const url = new URL(item.series.launchHref ?? '', 'http://x');
+			expect(url.pathname).toBe('/automaths/test');
+			expect(url.searchParams.get('mode')).toBe('typing');
+			expect(url.searchParams.get('modeles')).toContain(MODELE);
+			expect(practiceReturn(url.searchParams)).toEqual({
+				href: `/dashboard/teacher/contenu/templates/${MODELE}/apercu`,
+				label: 'Retour à l’aperçu'
+			});
 		}
+		// La carte montre un élève qui n'a rien fait
+		expect(preview.checkMastery.s2).toEqual({ mastered: 0, total: 1, started: false });
+	});
+
+	it('une série illisible ne se lance pas', () => {
+		const input = entree({
+			series: [{ id: 's1', seriesId: SERIE, form: 'flash', sectionId: null, sectionOrder: 0 }]
+		});
+		const source = input.series?.get(SERIE);
+		if (source) source.items = null;
+		const preview = buildTemplatePreview(input);
+		expect(preview.checkBlock[0].groups[0].series[0].launchHref).toBeNull();
+		expect(preview.checkMastery.s1.total).toBe(0);
 	});
 
 	it('une partie illisible ne tait pas le reste : elle est nommée', () => {

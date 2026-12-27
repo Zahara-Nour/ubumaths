@@ -769,7 +769,7 @@ export class WebReplEngine {
 		// L'hypothèse a déjà servi, au signe de |u| : « ne change rien » serait faux
 		if (signed !== null && verdict.kind === 'useless') return result;
 		if (verdict.kind !== 'applied') return { ...result, note: verdict.note };
-		const { underCondition: _used, ...rest } = result;
+		const { underCondition: _used, answerText: _kept, ...rest } = result;
 		return {
 			...rest,
 			output: toCustom(verdict.under.ast),
@@ -1967,6 +1967,7 @@ export class WebReplEngine {
 			ast?: MathNode;
 			latex?: string;
 			answer?: string;
+			answerText?: string;
 			approximateLatex?: string;
 			underCondition?: UnderCondition;
 			restriction?: UnderCondition;
@@ -2006,6 +2007,7 @@ export class WebReplEngine {
 			...(cmdResult.onRanks === true && { onRanks: true as const }),
 			...(cmdResult.latex !== undefined && { latex: cmdResult.latex }),
 			...(cmdResult.answer !== undefined && { answer: cmdResult.answer }),
+			...(cmdResult.answerText !== undefined && { answerText: cmdResult.answerText }),
 			...(cmdResult.approximateLatex !== undefined && {
 				approximateLatex: cmdResult.approximateLatex
 			}),

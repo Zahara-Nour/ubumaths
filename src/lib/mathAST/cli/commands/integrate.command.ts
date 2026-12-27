@@ -119,7 +119,9 @@ function writtenAnswer(result: CommandResult, writing: AnswerWriting): CommandRe
 		? withValueInRegister(exponents, integrand)
 		: withUniformCoefficients(exponents, integrand);
 	const conditions = introducedConditions(shown, integrand, variable, parameters, bounded);
-	const latex = collapseLnAbs(toLatex(writing.angles(shown)));
+	const written = writing.angles(shown);
+	const latex = collapseLnAbs(toLatex(written));
+	const text = toCustom(written);
 	// La valeur rangée (N3-2) : exacte, ou approchée à 4 décimales — celle que montre `answer`
 	const integral = bounded ? integralValue(shown, latex, writing.approximate) : null;
 	const value = !bounded
@@ -127,12 +129,19 @@ function writtenAnswer(result: CommandResult, writing: AnswerWriting): CommandRe
 		: writing.approximate
 			? `\\approx ${integral?.latex ?? latex}`
 			: latex;
+	const valueText = !bounded
+		? `${text} + C`
+		: writing.approximate
+			? `≈ ${integral?.text ?? text}`
+			: text;
 	const ranged = { ...result, ...(integral !== null && { integral }) };
-	if (conditions.length === 0) return { ...ranged, answer: value };
+	if (conditions.length === 0) return { ...ranged, answer: value, answerText: valueText };
+	const conditionsText = conditions.map((c) => c.text).join(', ');
 	return {
 		...ranged,
-		output: withConditionsText(result.output, conditions.map((c) => c.text).join(', ')),
-		answer: `${value} \\quad (${conditions.map((c) => c.latex).join(',\\ ')})`
+		output: withConditionsText(result.output, conditionsText),
+		answer: `${value} \\quad (${conditions.map((c) => c.latex).join(',\\ ')})`,
+		answerText: `${valueText} (${conditionsText})`
 	};
 }
 

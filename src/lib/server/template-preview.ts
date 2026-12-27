@@ -13,9 +13,11 @@
  * sans ressource. Un modèle n'a ni masquage ni publication : ce sont des notions
  * du chapitre (`hidden`, `publishedAt`).
  *
- * Lecture seule : aucune écriture, aucune classe, aucun élève. Chaque ressource
- * pointe vers la page que le professeur a DÉJÀ pour elle, avec de quoi revenir
- * ici (`?depuis=`, `navigation/return-links`).
+ * Lecture seule : aucune écriture, aucune classe, aucun élève. Une série se LANCE
+ * comme chez l'élève (même lien, même forme ; décision de David du 2026-12-27, qui
+ * remplace la page de modification) et sa carte montre la maîtrise d'un élève qui
+ * n'a rien fait. Un exercice ou une fiche pointe vers la page que le professeur a
+ * déjà. Tous ont de quoi revenir ici (`?depuis=`, `navigation/return-links`).
  *
  * Écart assumé avec le lien de consultation (`buildPublicCourseView`) : celui-ci
  * range la charge utile d'une fonction SQL publique, sans exercices, et ses
@@ -29,11 +31,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { TemplateContent } from '#lib/types/chapter-templates.ts';
-import type { CheckPart, CheckSeries } from '#lib/types/chapters.ts';
+import type { CheckPart, CheckSeries, SeriesMastery } from '#lib/types/chapters.ts';
 import { toSeriesType, type SeriesType } from '#lib/validation/series-type.ts';
-import { totalQuestions, type SeriesItem } from '#lib/validation/series.ts';
+import { buildSeriesLink, totalQuestions, type SeriesItem } from '#lib/validation/series.ts';
 import { buildCheckBlock } from '#lib/utils/chapter-check-block.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
+import { seriesMastery, templateMastery } from '#lib/server/series-mastery.ts';
 import { readSeriesNotions, type NotionRead } from '#lib/server/chapter-series.ts';
 import { safeExternalUrl } from '#lib/server/course-share-tokens.ts';
 import { fromTemplatePreview } from '#lib/navigation/return-links.ts';
@@ -117,6 +120,8 @@ export type UnavailablePart = 'fiches' | 'exercices' | 'séries' | 'exercices Bl
 export interface TemplatePreview {
 	plan: PreviewSection[];
 	checkBlock: CheckPart<CheckSeries>[];
+	/** Maîtrise d'un élève qui commence (« 0 / 6 »), par rattachement de série. */
+	checkMastery: Record<string, SeriesMastery>;
 	/** Rien à montrer ET aucune partie illisible : le modèle est vraiment vide. */
 	empty: boolean;
 	unavailable: UnavailablePart[];
@@ -126,7 +131,6 @@ export interface TemplatePreview {
 const UNASSIGNED_SECTION_ID = 'non-classe';
 const TEACHER_EXERCISE = '/dashboard/teacher/contenu/exercices';
 const TEACHER_WORKSHEET = '/dashboard/teacher/contenu/worksheets';
-const TEACHER_SERIES = '/dashboard/teacher/series';
 const BLOCKLY_EXERCISE = '/blocs/exercices';
 
 // Functions
@@ -169,9 +173,10 @@ function toPreviewSeries(
 		title: source?.title ?? null,
 		form: link.form,
 		questionCount: lisible ? totalQuestions(lisible) : 0,
-		// Q1 (b) : le titre ouvre la page de la série chez le professeur, pas la
-		// série jouée en élève (qui demanderait une classe).
-		launchHref: fromTemplatePreview(`${TEACHER_SERIES}/${link.seriesId}/edit`, input.templateId),
+		// Le lien de l'élève (`toChapterSeries`), plus de quoi revenir à l'aperçu.
+		launchHref: lisible
+			? fromTemplatePreview(buildSeriesLink('', lisible, { mode: link.form }), input.templateId)
+			: null,
 		seriesType: source?.seriesType ?? null,
 		notion: notion ? { id: notion.id, name: notion.name } : null,
 		notionPart: notion?.part ?? null,
@@ -317,9 +322,16 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 	}
 	const checkBlock = buildCheckBlock(checkSeries);
 
+	const checkMastery: Record<string, SeriesMastery> = {};
+	for (const link of content.series) {
+		const modeles = (input.series?.get(link.seriesId)?.items ?? []).map((i) => i.templateId);
+		checkMastery[link.id] = seriesMastery(modeles, templateMastery([]));
+	}
+
 	return {
 		plan,
 		checkBlock,
+		checkMastery,
 		empty: plan.length === 0 && checkBlock.length === 0 && unavailable.length === 0,
 		unavailable
 	};
