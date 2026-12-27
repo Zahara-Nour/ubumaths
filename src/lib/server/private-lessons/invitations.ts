@@ -43,6 +43,8 @@ export interface PrivateLessonInvitation {
 	grade: string;
 	/** Classe existante choisie par l'admin ; null = une classe neuve au nom de l'enfant. */
 	target_class_id: string | null;
+	/** Passage d'un élève qui a déjà un compte ; null = l'invitation crée le compte. */
+	transfer_student_id: string | null;
 	expires_at: string;
 	email_sent_at: string | null;
 	sent_count: number;
@@ -102,7 +104,7 @@ const CLAIM_WINDOW_MS = 5 * 60_000;
 const DAY_MS = 86_400_000;
 
 export const INVITATION_COLUMNS =
-	'id, firstname, parent_email, grade, target_class_id, expires_at, email_sent_at, sent_count, cancelled_at, claimed_at, used_at, created_at';
+	'id, firstname, parent_email, grade, target_class_id, transfer_student_id, expires_at, email_sent_at, sent_count, cancelled_at, claimed_at, used_at, created_at';
 
 const logger = createServerLogger('server/private-lessons/invitations');
 
@@ -247,6 +249,7 @@ async function sendAndRecord(
 	const result = await send(invitation.parent_email, {
 		childFirstname: invitation.firstname,
 		schoolName,
+		isTransfer: invitation.transfer_student_id !== null,
 		token,
 		expiresAt: new Date(invitation.expires_at)
 	});
@@ -282,6 +285,8 @@ export async function createInvitation(
 		grade: GradeCode;
 		/** null = une classe neuve au nom de l'enfant. */
 		targetClassId: string | null;
+		/** Passage d'un compte existant (`transfers.ts` a vérifié l'élève et l'adresse). */
+		transfer?: { studentId: string; studentEmail: string | null };
 		createdBy: string;
 	},
 	now: Date = new Date()
@@ -295,15 +300,17 @@ export async function createInvitation(
 
 	// Une seule invitation ouverte par enfant et par adresse : la suivante se fait par
 	// « Renvoyer » (plafond de 5 courriels), jamais par une nouvelle ligne.
-	const { data: open, error: openError } = await service
+	// Un passage : une seule par élève, quelle que soit l'adresse.
+	const openInvitations = service
 		.from('private_lesson_invitations')
 		.select('id')
 		.eq('school_id', input.school.id)
-		.eq('parent_email', input.parentEmail)
-		.ilike('firstname', input.firstname)
 		.is('used_at', null)
 		.is('cancelled_at', null)
 		.limit(1);
+	const { data: open, error: openError } = await (input.transfer
+		? openInvitations.eq('transfer_student_id', input.transfer.studentId)
+		: openInvitations.eq('parent_email', input.parentEmail).ilike('firstname', input.firstname));
 	if (openError) throw new Error(`Invitations illisibles : ${openError.code ?? 'sans code'}`);
 	if (open && open.length > 0) return { ok: false, reason: 'duplicate' };
 
@@ -316,13 +323,17 @@ export async function createInvitation(
 			parent_email: input.parentEmail,
 			grade: input.grade,
 			target_class_id: input.targetClassId,
+			transfer_student_id: input.transfer?.studentId ?? null,
+			student_email: input.transfer?.studentEmail ?? null,
 			token_hash: sha256Hex(token),
 			expires_at: inDays(INVITATION_VALIDITY_DAYS, now),
 			created_by: input.createdBy
 		})
 		.select(INVITATION_COLUMNS)
 		.single();
-	if (error || !data) throw new Error(`Invitation non créée : ${error?.message ?? 'aucune ligne'}`);
+	// Deux demandes simultanées pour le même élève (`idx_private_lesson_invitations_one_transfer`).
+	if (error?.code === '23505' && input.transfer) return { ok: false, reason: 'duplicate' };
+	if (error || !data) throw new Error(`Invitation non créée : ${error?.code ?? 'aucune ligne'}`);
 
 	return sendAndRecord(service, send, data, token, input.school.name);
 }

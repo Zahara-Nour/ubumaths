@@ -7,19 +7,27 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { childAccountEmail } from '#lib/utils/child-account.ts';
 
-const { rpcMock, redeemInvitation, checkSignupRateLimitByIP, sendPrivateLessonWelcomeEmail } =
-	vi.hoisted(() => ({
-		rpcMock: vi.fn(),
-		redeemInvitation: vi.fn(),
-		checkSignupRateLimitByIP: vi.fn(),
-		sendPrivateLessonWelcomeEmail: vi.fn()
-	}));
+const {
+	rpcMock,
+	acceptTransfer,
+	redeemInvitation,
+	checkSignupRateLimitByIP,
+	sendPrivateLessonWelcomeEmail
+} = vi.hoisted(() => ({
+	rpcMock: vi.fn(),
+	acceptTransfer: vi.fn(),
+	redeemInvitation: vi.fn(),
+	checkSignupRateLimitByIP: vi.fn(),
+	sendPrivateLessonWelcomeEmail: vi.fn()
+}));
 
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 	createServiceRoleClient: () => ({ rpc: rpcMock })
 }));
 vi.mock('#lib/server/private-lessons/redeem.ts', () => ({ redeemInvitation }));
+vi.mock('#lib/server/private-lessons/transfers.ts', () => ({ acceptTransfer }));
 vi.mock('#lib/server/email/brevo.ts', () => ({
+	sendPrivateLessonTransferDone: vi.fn(),
 	sendPrivateLessonWelcomeEmail,
 	sendStudentEmailConfirmation: vi.fn()
 }));
@@ -71,7 +79,8 @@ describe('lecture du lien', () => {
 				firstname: 'Jade',
 				grade: '5',
 				school_name: 'Akadada',
-				expires_at: '2099-01-01T00:00:00Z'
+				expires_at: '2099-01-01T00:00:00Z',
+				is_transfer: false
 			},
 			error: null
 		});
@@ -84,7 +93,8 @@ describe('lecture du lien', () => {
 				firstname: 'Jade',
 				gradeLabel: '5ème',
 				schoolName: 'Akadada',
-				expiresAt: '2099-01-01T00:00:00Z'
+				expiresAt: '2099-01-01T00:00:00Z',
+				isTransfer: false
 			}
 		});
 		expect(JSON.stringify(data)).not.toContain(JETON);
@@ -197,5 +207,46 @@ describe('action « create »', () => {
 	it('exception : erreur serveur, pas de 500 non géré', async () => {
 		redeemInvitation.mockRejectedValue(new Error('panne'));
 		expect(await actions.create(envoi())).toMatchObject({ status: 500 });
+	});
+});
+
+describe('action « accept » : élève qui a déjà un compte', () => {
+	const accepter = (champs: Record<string, string>, token = JETON) =>
+		actions.accept(envoi(champs, token) as never);
+
+	it('accord donné : merci, sans identifiant ni adresse', async () => {
+		acceptTransfer.mockResolvedValue({
+			ok: true,
+			childFirstname: 'Jade',
+			studentId: 'e',
+			classId: 'c',
+			carnetSent: true
+		});
+		expect(await accepter({ consent: 'true' })).toEqual({
+			transferred: true,
+			childFirstname: 'Jade',
+			carnetSent: true
+		});
+		expect(acceptTransfer.mock.calls[0][2]).toEqual({
+			token: JETON,
+			ip: '198.51.100.7',
+			userAgent: 'Navigateur de test'
+		});
+	});
+
+	it('case non cochée, jeton mal formé ou trop d’essais : rien n’est fait', async () => {
+		expect(await accepter({ consent: 'false' })).toMatchObject({ status: 400 });
+		expect(await accepter({ consent: 'true' }, 'court')).toMatchObject({ status: 410 });
+		checkSignupRateLimitByIP.mockResolvedValue({ allowed: false, message: 'Trop' });
+		expect(await accepter({ consent: 'true' })).toMatchObject({ status: 429 });
+		expect(acceptTransfer).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		['invalid', 410],
+		['server_error', 500]
+	])('%s → %i', async (reason, status) => {
+		acceptTransfer.mockResolvedValue({ ok: false, reason });
+		expect(await accepter({ consent: 'true' })).toMatchObject({ status });
 	});
 });

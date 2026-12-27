@@ -250,6 +250,50 @@ export async function getStudentEmailState(
 }
 
 /**
+ * L'adresse peut-elle devenir celle de l'élève ? `null` : oui. Sans écriture : sert aussi à
+ * répondre au prof AVANT une demande de passage en cours particulier (`private-lessons/transfers.ts`).
+ */
+export async function checkStudentEmail(
+	service: Client,
+	studentId: string,
+	email: string
+): Promise<StudentEmailRefusal | null> {
+	return emailRefusal(service, await readAccount(service, studentId), email);
+}
+
+async function emailRefusal(
+	service: Client,
+	user: Awaited<ReturnType<typeof readAccount>>,
+	email: string
+): Promise<StudentEmailRefusal | null> {
+	const { email: confirmed } = await getStudentEmailState(service, user.id);
+	const isAccountEmail =
+		user.email?.toLowerCase() === email &&
+		!!user.email_confirmed_at &&
+		(await readProfileEmail(service, user.id)) === email;
+	if (confirmed === email || isAccountEmail) return 'already';
+
+	const parents = await parentEmails(service, user.id);
+	if (parents.some((parent) => isSameMailbox(parent, email))) return 'parent';
+	return (await isTaken(service, email, user.id)) ? 'taken' : null;
+}
+
+/** Une adresse de l'élève (compte ou adresse confirmée) est-elle dans cette boîte ? */
+export async function isOwnMailbox(
+	service: Client,
+	studentId: string,
+	email: string
+): Promise<boolean> {
+	const [user, state] = await Promise.all([
+		readAccount(service, studentId),
+		getStudentEmailState(service, studentId)
+	]);
+	return [user.email, state.email, state.pendingEmail].some(
+		(own) => !!own && isSameMailbox(own, email)
+	);
+}
+
+/**
  * Enregistre l'adresse en attente et envoie le lien de confirmation. Sert aussi à renvoyer :
  * l'ancien lien ne marche plus. Courriel refusé : la demande reste, à renvoyer.
  * `recordTaken` (saisie du parent, à qui l'on ne dit rien) : une adresse prise est gardée sans
@@ -263,23 +307,13 @@ export async function requestStudentEmail(
 ): Promise<RequestStudentEmailOutcome> {
 	const { studentId, email } = input;
 	const user = await readAccount(service, studentId);
-	const { email: confirmed } = await getStudentEmailState(service, studentId);
-	const isAccountEmail =
-		user.email?.toLowerCase() === email &&
-		!!user.email_confirmed_at &&
-		(await readProfileEmail(service, studentId)) === email;
-	if (confirmed === email || isAccountEmail) return { ok: false, reason: 'already' };
-
-	const parents = await parentEmails(service, studentId);
-	if (parents.some((parent) => isSameMailbox(parent, email))) {
-		return { ok: false, reason: 'parent' };
-	}
 	const expiresAt = new Date(now.getTime() + STUDENT_EMAIL_VALIDITY_DAYS * DAY_MS);
-	if (await isTaken(service, email, studentId)) {
-		if (input.recordTaken) {
+	const refusal = await emailRefusal(service, user, email);
+	if (refusal) {
+		if (refusal === 'taken' && input.recordTaken) {
 			await savePending(service, studentId, email, expiresAt, { taken: true });
 		}
-		return { ok: false, reason: 'taken' };
+		return { ok: false, reason: refusal };
 	}
 
 	const token = randomBytes(32).toString('base64url');

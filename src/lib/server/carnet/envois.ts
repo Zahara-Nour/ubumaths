@@ -335,14 +335,52 @@ export async function enableClassCarnet(classId: string, service: SB): Promise<b
 /**
  * Cours particulier (chantier `parcours-inscription`, D10) : l'accord que le parent vient de
  * donner confirme son adresse (A1) ; son lien est émis pour voyager dans le courriel final,
- * le seul qu'il reçoive. Compte tout neuf : aucune adresse n'existe encore. `null` = pas de
- * lien (journalisé) ; le passage de nuit enverra le lien manquant.
+ * le seul qu'il reçoive. Compte déjà là (passage d'un élève) : son adresse, connue mais pas
+ * confirmée, le devient ; refusée par le parent, elle le reste (A5). `null` = pas de lien
+ * (journalisé) ; le passage de nuit enverra le lien manquant.
  */
 export async function issueLinkForNewConsent(
 	consent: GrantedConsent,
 	service: SB
 ): Promise<IssuedCarnetLink | null> {
 	const email = parentEmailSchema.parse(consent.parent_email);
+	const { data: known, error: knownError } = await service
+		.from('parent_contacts')
+		.select('id, status')
+		.eq('student_id', consent.student_id)
+		.eq('email_hash', hashParentEmail(email))
+		.maybeSingle();
+	if (knownError) {
+		logger.error('[parent_contacts] recherche', knownError.code);
+		return null;
+	}
+	if (known) {
+		if (known.status === 'refused') return null;
+		if (known.status !== 'confirmed') {
+			const { data: promoted, error: promoteError } = await service
+				.from('parent_contacts')
+				.update({
+					status: 'confirmed',
+					email,
+					consent_id: consent.id,
+					confirmed_at: new Date().toISOString(),
+					confirm_token_hash: null,
+					confirm_expires_at: null
+				})
+				.eq('id', known.id)
+				.neq('status', 'refused')
+				.select('id');
+			if (promoteError || promoted?.length !== 1) {
+				logger.error(
+					'[parent_contacts] adresse non confirmée',
+					promoteError?.code ?? 'aucune ligne'
+				);
+				return null;
+			}
+		}
+		return issueLink(known.id, consent.student_id, service);
+	}
+
 	const { data, error } = await service
 		.from('parent_contacts')
 		.insert({

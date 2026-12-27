@@ -28,6 +28,7 @@
 	import { Switch } from '#lib/components/ui/switch/index.ts';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import StudentEmail from '#lib/components/admin/StudentEmail.svelte';
+	import StudentPrivateLessons from '#lib/components/admin/StudentPrivateLessons.svelte';
 	import StudentPasswordReset from '#lib/components/admin/StudentPasswordReset.svelte';
 	import { isChildAccountEmail } from '#lib/utils/child-account.ts';
 	import StudentDeletion from '#lib/components/admin/StudentDeletion.svelte';
@@ -1313,6 +1314,13 @@
 											studentId={selectedUser.id}
 											studentName={getFullName(selectedUser)}
 										/>
+										<!-- Admin seulement, comme « Inviter un élève » -->
+										{#if data.canDeleteStudents}
+											<StudentPrivateLessons
+												studentId={selectedUser.id}
+												grade={selectedUser.grade}
+											/>
+										{/if}
 									{/key}
 								{/if}
 
