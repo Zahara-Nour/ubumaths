@@ -1,23 +1,18 @@
 ---
 title: Écarts, lot ecrans-inscription
 date: 2026-12-27
-status: en cours
+status: clos
 ---
 
 # Lot d'écarts `ecrans-inscription` (L280, E126)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27._
+_Mis à jour le 2026-12-27, lot clos (#4718)._
 
-- **État** : les deux écarts vérifiés dans le code, vrais tous les deux ; corrigés, revues
-  `code-reviewer` et `security-auditor` sans finding bloquant, écrans vus au format iPhone ; une PR.
-- **Prochaine action** : CI verte → merger, puis clore le lot (registre, `ecarts-lots.md`, archive).
-- **En attente de David** : rien.
-- **Pièges** : le chantier `parcours-inscription` (PR 2, branche `feat/parcours-inscription-accord`)
-  modifie aussi `docs/systeme/auth.md` et l'écran d'invitation ; il ne touche ni
-  `analytics-redact.ts` ni les deux écrans de ce lot.
-- **Worktree / branche** : `ubumaths-wt-ecarts-ecrans-inscription`, `fix/ecarts-ecrans-inscription`.
+- **État** : lot clos. L280 et E126 corrigés et mergés ; ils restent ouverts au registre jusqu'au
+  prochain `deploy:prod`.
+- **Prochaine action** : aucune.
 
 ## Les écarts
 
