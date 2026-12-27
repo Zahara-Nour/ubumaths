@@ -98,7 +98,7 @@
 			"hint": "Développe chaque membre ; pour écarter une égalité, un seul nombre qui la rend fausse suffit."
 		},
 		{
-			"statement": "Coche toutes les égalités vraies pour tout réel $x$.\n\n```choix\nplusieurs: oui\n- $(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$\n- $x^2+{{b}}x=x(x+{{b}})$\n- $(x-{{a}})^2-{{eval:b^2}}=(x-{{eval:a+b}})(x{{eval:b-a;+}})$\n- $x^2={{b}}x$\n```",
+			"statement": "Coche toutes les égalités vraies pour tout réel $x$.\n\n```choix\nplusieurs: oui\n- $(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$\n- $x^2+{{b}}x=x(x+{{b}})$\n- $x^2-{{eval:b^2}}=(x-{{b}})(x+{{b}})$\n- $x^2={{b}}x$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -126,7 +126,7 @@
 				"steps": [
 					"$(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$ : identité remarquable.",
 					"$x^2+{{b}}x=x(x+{{b}})$ : $x$ mis en facteur.",
-					"$(x-{{a}})^2-{{b}}^2=(x-{{a}}-{{b}})(x-{{a}}+{{b}})=(x-{{eval:a+b}})(x{{eval:b-a;+}})$ : différence de deux carrés.",
+					"$x^2-{{eval:b^2}}=(x-{{b}})(x+{{b}})$ : différence de deux carrés.",
 					"$x^2={{b}}x$ n'est vraie que pour $x=0$ et $x={{b}}$ : c'est une équation."
 				]
 			},

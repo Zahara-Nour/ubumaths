@@ -111,8 +111,11 @@ ecrire('O12d-sommet-lu-sur-la-courbe', 'Lire le sommet sur la parabole', 'Coordo
        [spec('S(2 ; −3)', 0, ['2', '-3'], 'correct', v), spec('échangées', 0, ['-3', '2'], 'incorrect', v, M_ECH[0])], delay=30)
 
 # --- Objectif 13 ------------------------------------------------------------------------------
-EXT = 'La fonction $f(x)=%s$ admet un [_] égal à $?$, atteint en $x=?$.'
-NAT = {'pool': ['minimum', 'maximum'], 'expectedAnswer': '{{if:a>0|minimum|maximum}}'}
+# Un choix, pas une case `[_]` : `pool` n'est jamais montré à l'élève.
+EXT = ('La fonction $f(x)=%s$ admet :\n\n```choix\nmelanger: non\n- un minimum\n- un maximum\n```\n\n'
+       'Il est égal à $?$ et il est atteint en $x=?$.')
+M_NAT = 'Regarde le signe du coefficient de $x^2$ : la parabole est-elle tournée vers le haut ou vers le bas ?'
+NAT = case('{{if:a>0|0|1}}', [err('{{if:a>0|1|0}}', 'Nature inversée', M_NAT)])
 M_INV = ["C'est la valeur de $x$ : ici on demande l'image du sommet.", "C'est l'image : ici on demande la valeur de $x$."]
 NATURE = "Le coefficient de $x^2$ est {{if:a>0|positif : la parabole est tournée vers le haut, $f$ a un minimum|négatif : la parabole est tournée vers le bas, $f$ a un maximum}}."
 HN = 'Le signe du coefficient de $x^2$ dit si la parabole est tournée vers le haut ou vers le bas.'
@@ -126,8 +129,8 @@ for nom, titre, f, vs, e_h, e_k, st, lvl, vals in [
            [variation(EXT % f, vs, [NAT, dec(case('{{k}}', [err('{{h}}', 'Valeur de x donnée', M_INV[0]), e_k])),
                                     dec(case('{{h}}', [err('{{k}}', 'Image donnée', M_INV[1]), e_h]))],
                       [NATURE, st], HN, ['h != k'])],
-           [spec('maximum 5 en 3', 0, ['maximum', '5', '3'], 'correct', vals), spec('nature', 0, ['minimum', '5', '3'], 'incorrect', vals),
-            spec('valeur et abscisse échangées', 0, ['maximum', '3', '5'], 'incorrect', vals, M_INV[0])],
+           [spec('maximum 5 en 3', 0, ['1', '5', '3'], 'correct', vals), spec('nature', 0, ['0', '5', '3'], 'incorrect', vals, M_NAT),
+            spec('valeur et abscisse échangées', 0, ['1', '3', '5'], 'incorrect', vals, M_INV[0])],
            noeud=SD, level=lvl, delay=45 if lvl == 1 else 90)
 
 # --- Objectif 14 ------------------------------------------------------------------------------

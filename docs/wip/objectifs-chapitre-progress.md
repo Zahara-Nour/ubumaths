@@ -2,19 +2,19 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées. Étape 3 (le site) finie et mergée le 2026-12-27 : base (#4723, en prod),
-  côté prof (#4728), côté élève (#4730), « seules comptent les réponses corrigées par le site » (#4731),
-  révisions en saisie et en QCM comptées comme corrigées (#4732, migration `20261227150032` appliquée en prod).
-  Code de #4728 à #4732 pas encore déployé.
-- **Prochaine action** : écrire les modèles, un script et un dossier par groupe
-  (`docs/wip/questions/objectifs-second-degre-<groupe>.py`, `scripts/questions/1spe-objectifs-second-degre-<groupe>/`).
-  « Formes » (13 modèles), « Racines et factorisation » (28), « Parabole et variations » (18) écrits, simulation verte. Reste :
-  Équations, Signe et inéquations, Problèmes et raisonnement. Puis essai en base locale, PR, brouillons en prod
-  (lancés par David), rangement par migration, relecture dans `/dev/modeles`.
-- **En attente de David** : rien (go pour déployer donné le 2026-12-27, `deploy:prod` 0.185.0 lancé ; vérifier sa fin).
+- **État** : étapes 1 et 2 validées ; étape 3 (le site) finie et **en prod** (0.185.0, 2026-12-27). Les 103 modèles
+  neufs des 32 objectifs sont écrits, simulation verte, joués en base locale, vus à l'écran par sondage (12 modèles) :
+  Formes 13, Racines 28, Parabole 18, Équations 20, Signe et inéquations 17, Problèmes et raisonnement 7.
+- **Prochaine action** : une fois les brouillons créés en prod par David, commiter les `id` écrits dans les fichiers,
+  générer la migration de rangement (`migration-rangement.ts`, un `--dir` par groupe), puis relecture dans `/dev/modeles`,
+  publication par David, remplissage des objectifs, retrait des 7 séries en double.
+- **En attente de David** : lancer `create-questions --publier` sur les six dossiers
+  `scripts/questions/1spe-objectifs-second-degre-<groupe>`, en **chemin absolu du worktree de la suite**.
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
-  une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas).
-- **Worktree** : `../ubumaths-wt-objectifs-chapitre-modeles`, branche `feat/objectifs-chapitre-modeles`.
+  une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas) ; `pool` n'est jamais montré à
+  l'élève : un choix de mots s'écrit en bloc `choix`.
+- **Worktree** : après la PR des modèles, `../ubumaths-wt-objectifs-chapitre-rangement`,
+  branche `feat/objectifs-chapitre-rangement`.
 
 ## Tranché par David (2026-12-27)
 

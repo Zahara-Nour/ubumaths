@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Soit $m$ un nombre réel. On cherche les réels $x$ tels que $x^2+mx-{{b}}=0$.\n\nIci, $m$ est [_] et $x$ est [_].",
+			"statement": "Soit $m$ un nombre réel. On cherche les réels $x$ tels que $x^2+mx-{{b}}=0$.\n\nIci, la lettre $m$ est :\n\n```choix\nmelanger: non\n- une variable\n- une inconnue\n- un paramètre\n```\n\nEt la lettre $x$ est :\n\n```choix\nmelanger: non\n- une variable\n- une inconnue\n- un paramètre\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -24,36 +24,34 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "un paramètre",
+					"expectedAnswer": "2",
 					"expectedErrors": [
 						{
-							"answer": "une variable",
+							"answer": "0",
 							"label": "Rôle : une variable",
 							"message": "Une variable prend toutes les valeurs d'un ensemble."
 						},
 						{
-							"answer": "une inconnue",
+							"answer": "1",
 							"label": "Rôle : une inconnue",
 							"message": "Une inconnue est un nombre que l'on cherche."
 						}
-					],
-					"pool": ["une variable", "une inconnue", "un paramètre"]
+					]
 				},
 				{
-					"expectedAnswer": "une inconnue",
+					"expectedAnswer": "1",
 					"expectedErrors": [
 						{
-							"answer": "une variable",
+							"answer": "0",
 							"label": "Rôle : une variable",
 							"message": "Une variable prend toutes les valeurs d'un ensemble."
 						},
 						{
-							"answer": "un paramètre",
+							"answer": "2",
 							"label": "Rôle : un paramètre",
 							"message": "Un paramètre est un nombre fixé, mais quelconque : on ne le cherche pas."
 						}
-					],
-					"pool": ["une variable", "une inconnue", "un paramètre"]
+					]
 				}
 			],
 			"correction": {
@@ -65,7 +63,7 @@
 			"hint": "Quelle lettre est fixée ? Laquelle cherche-t-on ? Laquelle prend toutes les valeurs ?"
 		},
 		{
-			"statement": "Soit $k$ un nombre réel. On note $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^2+k$.\n\nIci, $x$ est [_] et $k$ est [_].",
+			"statement": "Soit $k$ un nombre réel. On note $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^2+k$.\n\nIci, la lettre $x$ est :\n\n```choix\nmelanger: non\n- une variable\n- une inconnue\n- un paramètre\n```\n\nEt la lettre $k$ est :\n\n```choix\nmelanger: non\n- une variable\n- une inconnue\n- un paramètre\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -75,36 +73,34 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "une variable",
+					"expectedAnswer": "0",
 					"expectedErrors": [
 						{
-							"answer": "une inconnue",
+							"answer": "1",
 							"label": "Rôle : une inconnue",
 							"message": "Une inconnue est un nombre que l'on cherche."
 						},
 						{
-							"answer": "un paramètre",
+							"answer": "2",
 							"label": "Rôle : un paramètre",
 							"message": "Un paramètre est un nombre fixé, mais quelconque : on ne le cherche pas."
 						}
-					],
-					"pool": ["une variable", "une inconnue", "un paramètre"]
+					]
 				},
 				{
-					"expectedAnswer": "un paramètre",
+					"expectedAnswer": "2",
 					"expectedErrors": [
 						{
-							"answer": "une variable",
+							"answer": "0",
 							"label": "Rôle : une variable",
 							"message": "Une variable prend toutes les valeurs d'un ensemble."
 						},
 						{
-							"answer": "une inconnue",
+							"answer": "1",
 							"label": "Rôle : une inconnue",
 							"message": "Une inconnue est un nombre que l'on cherche."
 						}
-					],
-					"pool": ["une variable", "une inconnue", "un paramètre"]
+					]
 				}
 			],
 			"correction": {
@@ -116,7 +112,7 @@
 			"hint": "Quelle lettre est fixée ? Laquelle cherche-t-on ? Laquelle prend toutes les valeurs ?"
 		},
 		{
-			"statement": "On note $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^2+{{b}}x$. On cherche les réels $a$ tels que $f(a)={{c}}$.\n\nIci, $a$ est [_] et $x$ est [_].",
+			"statement": "On note $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^2+{{b}}x$. On cherche les réels $a$ tels que $f(a)={{c}}$.\n\nIci, la lettre $a$ est :\n\n```choix\nmelanger: non\n- une variable\n- une inconnue\n- un paramètre\n```\n\nEt la lettre $x$ est :\n\n```choix\nmelanger: non\n- une variable\n- une inconnue\n- un paramètre\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -130,36 +126,34 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "une inconnue",
+					"expectedAnswer": "1",
 					"expectedErrors": [
 						{
-							"answer": "une variable",
+							"answer": "0",
 							"label": "Rôle : une variable",
 							"message": "Une variable prend toutes les valeurs d'un ensemble."
 						},
 						{
-							"answer": "un paramètre",
+							"answer": "2",
 							"label": "Rôle : un paramètre",
 							"message": "Un paramètre est un nombre fixé, mais quelconque : on ne le cherche pas."
 						}
-					],
-					"pool": ["une variable", "une inconnue", "un paramètre"]
+					]
 				},
 				{
-					"expectedAnswer": "une variable",
+					"expectedAnswer": "0",
 					"expectedErrors": [
 						{
-							"answer": "une inconnue",
+							"answer": "1",
 							"label": "Rôle : une inconnue",
 							"message": "Une inconnue est un nombre que l'on cherche."
 						},
 						{
-							"answer": "un paramètre",
+							"answer": "2",
 							"label": "Rôle : un paramètre",
 							"message": "Un paramètre est un nombre fixé, mais quelconque : on ne le cherche pas."
 						}
-					],
-					"pool": ["une variable", "une inconnue", "un paramètre"]
+					]
 				}
 			],
 			"correction": {
@@ -171,7 +165,7 @@
 			"hint": "Quelle lettre est fixée ? Laquelle cherche-t-on ? Laquelle prend toutes les valeurs ?"
 		},
 		{
-			"statement": "On lance une balle avec une vitesse $v$ fixée. Sa hauteur, en mètres, est donnée à chaque instant $t$, en secondes, par $h(t)=-5t^2+vt+{{b}}$.\n\nIci, $t$ est [_] et $v$ est [_].",
+			"statement": "On lance une balle avec une vitesse $v$ fixée. Sa hauteur, en mètres, est donnée à chaque instant $t$, en secondes, par $h(t)=-5t^2+vt+{{b}}$.\n\nIci, la lettre $t$ est :\n\n```choix\nmelanger: non\n- une variable\n- une inconnue\n- un paramètre\n```\n\nEt la lettre $v$ est :\n\n```choix\nmelanger: non\n- une variable\n- une inconnue\n- un paramètre\n```",
 			"variables": [
 				{
 					"name": "b",
@@ -181,36 +175,34 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "une variable",
+					"expectedAnswer": "0",
 					"expectedErrors": [
 						{
-							"answer": "une inconnue",
+							"answer": "1",
 							"label": "Rôle : une inconnue",
 							"message": "Une inconnue est un nombre que l'on cherche."
 						},
 						{
-							"answer": "un paramètre",
+							"answer": "2",
 							"label": "Rôle : un paramètre",
 							"message": "Un paramètre est un nombre fixé, mais quelconque : on ne le cherche pas."
 						}
-					],
-					"pool": ["une variable", "une inconnue", "un paramètre"]
+					]
 				},
 				{
-					"expectedAnswer": "un paramètre",
+					"expectedAnswer": "2",
 					"expectedErrors": [
 						{
-							"answer": "une variable",
+							"answer": "0",
 							"label": "Rôle : une variable",
 							"message": "Une variable prend toutes les valeurs d'un ensemble."
 						},
 						{
-							"answer": "une inconnue",
+							"answer": "1",
 							"label": "Rôle : une inconnue",
 							"message": "Une inconnue est un nombre que l'on cherche."
 						}
-					],
-					"pool": ["une variable", "une inconnue", "un paramètre"]
+					]
 				}
 			],
 			"correction": {
@@ -229,7 +221,7 @@
 			"variables": {
 				"b": "3"
 			},
-			"answers": ["un paramètre", "une inconnue"],
+			"answers": ["2", "1"],
 			"expected": {
 				"status": "correct"
 			}
@@ -240,7 +232,7 @@
 			"variables": {
 				"b": "3"
 			},
-			"answers": ["une inconnue", "un paramètre"],
+			"answers": ["1", "2"],
 			"expected": {
 				"status": "incorrect"
 			}
@@ -251,7 +243,7 @@
 			"variables": {
 				"b": "3"
 			},
-			"answers": ["une variable", "une inconnue"],
+			"answers": ["0", "1"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Une variable prend toutes les valeurs d'un ensemble."
@@ -263,7 +255,7 @@
 			"variables": {
 				"a": "3"
 			},
-			"answers": ["une variable", "un paramètre"],
+			"answers": ["0", "2"],
 			"expected": {
 				"status": "correct"
 			}
@@ -274,7 +266,7 @@
 			"variables": {
 				"a": "3"
 			},
-			"answers": ["un paramètre", "une variable"],
+			"answers": ["2", "0"],
 			"expected": {
 				"status": "incorrect"
 			}
@@ -285,7 +277,7 @@
 			"variables": {
 				"a": "3"
 			},
-			"answers": ["une inconnue", "un paramètre"],
+			"answers": ["1", "2"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Une inconnue est un nombre que l'on cherche."
@@ -298,7 +290,7 @@
 				"b": "3",
 				"c": "4"
 			},
-			"answers": ["une inconnue", "une variable"],
+			"answers": ["1", "0"],
 			"expected": {
 				"status": "correct"
 			}
@@ -310,7 +302,7 @@
 				"b": "3",
 				"c": "4"
 			},
-			"answers": ["une variable", "une inconnue"],
+			"answers": ["0", "1"],
 			"expected": {
 				"status": "incorrect"
 			}
@@ -322,7 +314,7 @@
 				"b": "3",
 				"c": "4"
 			},
-			"answers": ["un paramètre", "une variable"],
+			"answers": ["2", "0"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Un paramètre est un nombre fixé, mais quelconque : on ne le cherche pas."
@@ -334,7 +326,7 @@
 			"variables": {
 				"b": "2"
 			},
-			"answers": ["une variable", "un paramètre"],
+			"answers": ["0", "2"],
 			"expected": {
 				"status": "correct"
 			}
@@ -345,7 +337,7 @@
 			"variables": {
 				"b": "2"
 			},
-			"answers": ["un paramètre", "une variable"],
+			"answers": ["2", "0"],
 			"expected": {
 				"status": "incorrect"
 			}
@@ -356,7 +348,7 @@
 			"variables": {
 				"b": "2"
 			},
-			"answers": ["une inconnue", "un paramètre"],
+			"answers": ["1", "2"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Une inconnue est un nombre que l'on cherche."

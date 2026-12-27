@@ -49,10 +49,10 @@ ecrire('O29-cocher-les-identites', 'Cocher les égalités vraies pour tout réel
                    '$(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$ : fausse par exemple pour $x=0$.',
                    '$({{a}}x)^2={{eval:a^2}}x^2$ : fausse par exemple pour $x=1$.'], H29),
         variation(cocher(['(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}', 'x^2+{{b}}x=x(x+{{b}})',
-                          '(x-{{a}})^2-{{eval:b^2}}=(x-{{eval:a+b}})(x{{eval:b-a;+}})', 'x^2={{b}}x']), AB,
+                          'x^2-{{eval:b^2}}=(x-{{b}})(x+{{b}})', 'x^2={{b}}x']), AB,
                   [case('0;1;2', [err('3', 'Équation', 'Une des égalités est une équation : essaie avec $x = 1$.')])],
                   ['$(x-{{a}})^2=x^2-{{eval:2*a}}x+{{eval:a^2}}$ : identité remarquable.', '$x^2+{{b}}x=x(x+{{b}})$ : $x$ mis en facteur.',
-                   '$(x-{{a}})^2-{{b}}^2=(x-{{a}}-{{b}})(x-{{a}}+{{b}})=(x-{{eval:a+b}})(x{{eval:b-a;+}})$ : différence de deux carrés.',
+                   '$x^2-{{eval:b^2}}=(x-{{b}})(x+{{b}})$ : différence de deux carrés.',
                    '$x^2={{b}}x$ n\'est vraie que pour $x=0$ et $x={{b}}$ : c\'est une équation.'], H29, ['a != b'])],
        [spec('les deux identités', 0, '0;1', 'correct', v), spec('double produit', 0, '0;1;2', 'incorrect', v, M_DOUBLE),
         spec('équation', 0, '0;1;3', 'incorrect', v, M_EQ), spec('une seule', 0, '0', 'unoptimal_form', v),
@@ -71,11 +71,12 @@ H30 = 'Quelle lettre est fixée ? Laquelle cherche-t-on ? Laquelle prend toutes 
 
 
 def role(i):
-    return dict(case(ROLES[i], [err(ROLES[j], 'Rôle : ' + ROLES[j], MR[j]) for j in range(3) if j != i]), pool=ROLES)
+    return case(str(i), [err(str(j), 'Rôle : ' + ROLES[j], MR[j]) for j in range(3) if j != i])
 
 
 def lettres(situation, l1, r1, l2, r2, variables, etapes):
-    return variation('%s\n\nIci, $%s$ est [_] et $%s$ est [_].' % (situation, l1, l2), variables, [role(r1), role(r2)], etapes, H30)
+    choix = '```choix\nmelanger: non\n' + ''.join('- %s\n' % r for r in ROLES) + '```'
+    return variation('%s\n\nIci, la lettre $%s$ est :\n\n%s\n\nEt la lettre $%s$ est :\n\n%s' % (situation, l1, choix, l2, choix), variables, [role(r1), role(r2)], etapes, H30)
 
 
 SITUATIONS = [
@@ -96,10 +97,10 @@ SITUATIONS = [
 variations, specs = [], []
 for i, (texte, l1, r1, l2, r2, variables, etapes, valeurs) in enumerate(SITUATIONS):
     variations.append(lettres(texte, l1, r1, l2, r2, variables, etapes))
-    specs.append(spec('bons rôles', i, [ROLES[r1], ROLES[r2]], 'correct', valeurs))
-    specs.append(spec('rôles échangés', i, [ROLES[r2], ROLES[r1]], 'incorrect', valeurs))
+    specs.append(spec('bons rôles', i, [str(r1), str(r2)], 'correct', valeurs))
+    specs.append(spec('rôles échangés', i, [str(r2), str(r1)], 'incorrect', valeurs))
     autre = 3 - r1 - r2
-    specs.append(spec('première lettre', i, [ROLES[autre], ROLES[r2]], 'incorrect', valeurs, MR[autre]))
+    specs.append(spec('première lettre', i, [str(autre), str(r2)], 'incorrect', valeurs, MR[autre]))
 ecrire('O30-role-de-deux-lettres', 'Donner le rôle de deux lettres', 'Variable, inconnue ou paramètre, dans une même situation.',
        '1SPE-366', variations, specs, noeud=STATUT, delay=45)
 
