@@ -5,7 +5,7 @@
 - **État** : conception avec David, rien de codé, rien en prod. Aucun des 111 modèles de chapitre
   (6e à Terminale) n'a d'objectif (relevé en prod du 2026-12-27).
 - **Prochaine action** : faire trancher les propositions restantes, une par une ; la suivante :
-  la case cochée par l'élève, puis le pilote.
+  le pilote, puis la liste du second degré.
 - **En attente de David** : les propositions non tranchées, puis la liste du second degré (1re spé).
 - **Pièges** : un objectif est aujourd'hui un texte coché par l'élève (`chapter_checklist_items`),
   sans lien avec les modèles de questions.
@@ -28,10 +28,12 @@
 - **Validation : la règle des séries, telle quelle** (`series-mastery.ts`, ADR 0060) : chaque modèle de
   « me tester » juste sur les deux derniers jours où l'élève y a répondu, la dernière réponse du jour
   comptant seule. Un objectif validé peut se perdre. Aucun indice dans « me tester ».
+- **Case cochée par l'élève** : retirée quand l'objectif a des questions, remplacée par un état calculé
+  (gris, orange avec « 2 / 4 », vert, comme les séries). Gardée pour un objectif sans question, avec la
+  mention « à cocher toi-même ».
 
 ## Proposé, pas tranché
 
-- La case que l'élève coche lui-même aujourd'hui : la garder ou la retirer.
 - Pilote : le second degré de 1re spé en entier, essayé par des élèves, avant les autres chapitres.
 
 ## Second degré (1re spé) : liste proposée
