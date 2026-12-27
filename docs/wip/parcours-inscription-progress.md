@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-27 : conception en cours, rien n'est codé._
 
-- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : trancher Q4, puis les questions restantes, puis écrire les comportements (nominal / limite / erreur) et les faire valider **avant de coder** · **En attente de David** : Q4 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
+- **État** : phase 0, les décisions se prennent une par une avec David (ci-dessous) · **Prochaine action** : trancher Q5, puis les questions restantes, puis écrire les comportements (nominal / limite / erreur) et les faire valider **avant de coder** · **En attente de David** : Q5 · **Pièges en cours** : ce chantier amende l'invitation de cours particulier (journal archivé `docs/archive/wip/invitation-cours-particulier-progress.md`, décisions 1, 5 et 6) · **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-27)
 
@@ -24,6 +24,8 @@ comptes. L'âge compte aussi, mais après cette première distinction.
 - **D5** (Q3) : D4 vaut à **tout âge**, une seule règle. Pour un élève de moins de 15 ans, c'est le parent
   qui décide de donner ou non l'adresse de l'enfant. L'adresse est facultative et ne sert qu'une fois
   confirmée par un clic (proposé à David avec Q3, sans objection).
+- **D6** (Q4) : l'adresse de l'élève est saisie par le **parent** à la création (champ facultatif), puis
+  ajoutée ou corrigée par **David** depuis la fiche de l'élève. L'élève ne peut pas le faire lui-même.
 
 ## Constats (code et prod lus le 2026-12-27)
 
@@ -42,8 +44,7 @@ comptes. L'âge compte aussi, mais après cette première distinction.
 
 ## Questions
 
-- **Q4 (posée)** : qui saisit l'adresse de l'élève, et quand (parent à la création, élève dans son profil) ?
-- Q5 : passage en cours particulier d'un élève qui a déjà un compte : déroulé, accord du parent.
+- **Q5 (posée)** : passage en cours particulier d'un élève qui a déjà un compte : déroulé, accord du parent.
 - Q6 : case d'accord du parent pour un élève de 15 ans et plus : quel texte ?
 - Q7 : codes de classe dans Akadada : les interdire ?
 - Q8 : rendre des comptes aux parents : carnet activé d'office ? suffit-il ?
