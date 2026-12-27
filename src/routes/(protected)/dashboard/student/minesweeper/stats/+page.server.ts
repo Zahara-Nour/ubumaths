@@ -9,6 +9,7 @@
 
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
+import { hasValidConsent } from '#lib/utils/consent.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('(protected)/dashboard/student/minesweeper/stats/+page.server');
@@ -185,10 +186,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 		// Classement de l'ÉCOLE (D16, 2026-10-10) : les parties des autres ne sont plus
 		// lisibles directement ; `minesweeper_scoped_leaderboard` (serveur, borné à l'école,
 		// comptes de test exclus) rend le classement et le rang de l'élève (`is_me`).
-		const { data: classement, error: classementError } = await supabase.rpc(
-			'minesweeper_scoped_leaderboard',
-			{ p_scope: 'school', p_limit: 100 }
-		);
+		// Sans consentement parental valide, il n'est pas lu (David, 2026-12-27) : l'élève garde
+		// ses propres statistiques.
+		const consentRequired = !hasValidConsent(profile);
+		const { data: classement, error: classementError } = consentRequired
+			? { data: null, error: null }
+			: await supabase.rpc('minesweeper_scoped_leaderboard', { p_scope: 'school', p_limit: 100 });
 
 		// Élément de contexte : le repli d'affichage existe déjà, mais son absence
 		// ne doit pas se confondre avec une donnée réellement vide.
@@ -400,6 +403,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 			statistics: Array.from(statsMap.values()),
 			effectivePeriods,
 			schoolTimezone,
+			consentRequired,
 			leaderboardRank: classifiedRank,
 			leaderboardScore: moi?.avg_top_10 ?? null,
 			// Prénom seul (ce que rend la fonction d'école) : plus de nom de famille des autres.

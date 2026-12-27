@@ -46,65 +46,71 @@
 		</p>
 	</div>
 
-	<!-- Game selector (segmented links) -->
-	<div class="mb-4 flex flex-wrap justify-center gap-2">
-		{#each LEADERBOARD_GAMES as g (g.value)}
-			<a
-				href="{resolve('games/leaderboards')}?game={g.value}&scope={data.scope}"
-				data-sveltekit-reset="false"
-				aria-current={data.game === g.value ? 'page' : undefined}
-				class="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors {data.game ===
-				g.value
-					? 'border-primary bg-primary/10 text-foreground'
-					: 'border-border text-muted-foreground hover:text-foreground'}"
-			>
-				<span aria-hidden="true">{g.emoji}</span>
-				<span>{g.label}</span>
-			</a>
-		{/each}
-	</div>
-
-	<!-- Scope tabs (segmented links) -->
-	<div class="mb-6 flex justify-center">
-		<div class="inline-flex rounded-lg border border-border bg-muted/30 p-1">
-			{#each LEADERBOARD_SCOPES as s (s.value)}
+	{#if data.consentRequired}
+		<p class="text-center text-muted-foreground">
+			Consentement parental requis pour voir le classement. Voir avec l’enseignant.
+		</p>
+	{:else}
+		<!-- Game selector (segmented links) -->
+		<div class="mb-4 flex flex-wrap justify-center gap-2">
+			{#each LEADERBOARD_GAMES as g (g.value)}
 				<a
-					href="{resolve('games/leaderboards')}?game={data.game}&scope={s.value}"
+					href="{resolve('games/leaderboards')}?game={g.value}&scope={data.scope}"
 					data-sveltekit-reset="false"
-					aria-current={data.scope === s.value ? 'page' : undefined}
-					class="rounded-md px-4 py-1.5 text-sm font-medium transition-colors {data.scope ===
-					s.value
-						? 'bg-background text-foreground shadow-sm'
-						: 'text-muted-foreground hover:text-foreground'}"
+					aria-current={data.game === g.value ? 'page' : undefined}
+					class="inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors {data.game ===
+					g.value
+						? 'border-primary bg-primary/10 text-foreground'
+						: 'border-border text-muted-foreground hover:text-foreground'}"
 				>
-					{s.label}
+					<span aria-hidden="true">{g.emoji}</span>
+					<span>{g.label}</span>
 				</a>
 			{/each}
 		</div>
-	</div>
 
-	<Separator class="mb-6" />
-
-	<!-- Unified ranking (total_points / best_score / total_score) -->
-	{#if hasStudents}
-		<UnifiedLeaderboardTable rows={data.rows} />
-	{:else}
-		<Card class="p-10 text-center">
-			<Trophy class="mx-auto mb-3 h-10 w-10 text-muted-foreground/40" />
-			<p class="text-muted-foreground">{emptyMessage}</p>
-		</Card>
-	{/if}
-
-	<!-- Minesweeper detailed view (avg of the 10 best games), same scope -->
-	{#if data.game === 'minesweeper' && data.minesweeperDetail && data.minesweeperDetail.length > 0}
-		<div class="mt-10">
-			<h2 class="mb-1 text-lg font-semibold text-foreground">
-				{gameLabel('minesweeper')} — vue détaillée
-			</h2>
-			<p class="mb-4 text-sm text-muted-foreground">
-				Classement par moyenne des 10 meilleures parties
-			</p>
-			<MinesweeperDetailTable rows={data.minesweeperDetail} />
+		<!-- Scope tabs (segmented links) -->
+		<div class="mb-6 flex justify-center">
+			<div class="inline-flex rounded-lg border border-border bg-muted/30 p-1">
+				{#each LEADERBOARD_SCOPES as s (s.value)}
+					<a
+						href="{resolve('games/leaderboards')}?game={data.game}&scope={s.value}"
+						data-sveltekit-reset="false"
+						aria-current={data.scope === s.value ? 'page' : undefined}
+						class="rounded-md px-4 py-1.5 text-sm font-medium transition-colors {data.scope ===
+						s.value
+							? 'bg-background text-foreground shadow-sm'
+							: 'text-muted-foreground hover:text-foreground'}"
+					>
+						{s.label}
+					</a>
+				{/each}
+			</div>
 		</div>
+
+		<Separator class="mb-6" />
+
+		<!-- Unified ranking (total_points / best_score / total_score) -->
+		{#if hasStudents}
+			<UnifiedLeaderboardTable rows={data.rows} />
+		{:else}
+			<Card class="p-10 text-center">
+				<Trophy class="mx-auto mb-3 h-10 w-10 text-muted-foreground/40" />
+				<p class="text-muted-foreground">{emptyMessage}</p>
+			</Card>
+		{/if}
+
+		<!-- Minesweeper detailed view (avg of the 10 best games), same scope -->
+		{#if data.game === 'minesweeper' && data.minesweeperDetail && data.minesweeperDetail.length > 0}
+			<div class="mt-10">
+				<h2 class="mb-1 text-lg font-semibold text-foreground">
+					{gameLabel('minesweeper')} — vue détaillée
+				</h2>
+				<p class="mb-4 text-sm text-muted-foreground">
+					Classement par moyenne des 10 meilleures parties
+				</p>
+				<MinesweeperDetailTable rows={data.minesweeperDetail} />
+			</div>
+		{/if}
 	{/if}
 </div>

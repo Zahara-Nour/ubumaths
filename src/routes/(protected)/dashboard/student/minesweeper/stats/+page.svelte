@@ -86,7 +86,11 @@
 		<h1 class="text-3xl font-bold text-foreground">Démineur - Mes statistiques</h1>
 	</div>
 
-	{#if data.leaderboardRank}
+	{#if data.consentRequired}
+		<p class="text-muted-foreground">
+			Consentement parental requis pour voir le classement. Voir avec l’enseignant.
+		</p>
+	{:else if data.leaderboardRank}
 		<Card class="p-4">
 			<div class="flex items-center justify-between">
 				<p class="text-lg text-muted-foreground">
