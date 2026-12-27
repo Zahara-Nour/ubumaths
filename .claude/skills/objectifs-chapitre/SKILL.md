@@ -42,13 +42,17 @@ Bilans. Le retrait vient **après** les objectifs écrits, avec l'accord de Davi
 
 ## 0. Prendre le chapitre
 
-Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/objectifs-lots.md) fait foi. Argument :
+Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/objectifs-lots.md) fait foi, **tel que
+`pnpm objectifs` le lit sur `origin/main`** : le fichier du dépôt principal est souvent en retard d'une réservation. Argument :
 
 - **un niveau** (`1spe`, `tspe`, `tcomp`, `1gen`, `2de`, `3e`… `6e`) → `pnpm objectifs reserver <niveau>` : il prend le
   prochain chapitre libre de l'année et le dit (« Réservé, poussé sur main : … ») ;
-- **un lot** (`1spe-derivation`) → le tableau le dit déjà pris par `objectifs-<lot>` **et** la session porte ce nom (ouverte
-  par `pnpm objectifs lancer`) : c'est le mien, continuer. Libre : `pnpm objectifs reserver <lot>`. Pris sinon : le dire à
-  David, s'arrêter ;
+- **un lot** (`1spe-derivation`) → lire son état par `pnpm objectifs <niveau>` :
+  - libre → `pnpm objectifs reserver <lot>` ;
+  - pris, et son worktree `../ubumaths-wt-objectifs-<lot>` absent ou sans aucun commit ni fichier modifié → réservé pour cette
+    session (par `lancer`, ou à la main ensuite) : continuer ;
+  - pris, et du travail existe → demander à David si c'est bien ici qu'on le continue (ou `/reprendre objectifs-<lot>`) ;
+  - fait → le dire, s'arrêter ;
 - **rien** → `pnpm objectifs`, puis demander le niveau.
 
 ⛔ Jamais de travail sans réservation poussée, ni un autre chapitre à la place de celui qu'on a refusé.

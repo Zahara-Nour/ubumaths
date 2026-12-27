@@ -52,8 +52,8 @@ function reserverSurMain(
 	essai: boolean
 ): LigneDeLot[] {
 	for (let essaiDePush = 1; essaiDePush <= ESSAIS_DE_PUSH; essaiDePush++) {
-		recupererMain(principal);
-		const texte = lireSurOrigine(principal, FICHIER);
+		const base = recupererMain(principal);
+		const texte = lireSurOrigine(principal, base, FICHIER);
 		const { pris, refus } = choisir(lireLots(texte), commande);
 		for (const r of refus) console.log(`- ${r.nom} : ${r.raison}`);
 		if (pris.length === 0) {
@@ -67,6 +67,7 @@ function reserverSurMain(
 		}
 		const commit = commitSurOrigine(
 			principal,
+			base,
 			FICHIER,
 			reserver(texte, pris, aujourdhui()),
 			messageDeCommit(pris)
@@ -81,8 +82,8 @@ function reserverSurMain(
 }
 
 function lister(principal: string, niveau: string | undefined): void {
-	recupererMain(principal);
-	const lots = lireLots(lireSurOrigine(principal, FICHIER)).filter(
+	const base = recupererMain(principal);
+	const lots = lireLots(lireSurOrigine(principal, base, FICHIER)).filter(
 		(l) => niveau === undefined || niveauDe(l.nom) === niveau
 	);
 	for (const lot of lots) {
@@ -108,7 +109,6 @@ function main(): void {
 		return;
 	}
 	if (pris.length === 0) return;
-	if (!commande.essai) recupererMain(principal);
 	const ratees = pris.filter(({ nom }) => {
 		const session = {
 			lot: nom,
