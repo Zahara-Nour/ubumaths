@@ -404,8 +404,10 @@ describe('loadTemplatePreview', () => {
 			worksheets: [
 				{ id: FICHE, title: 'Fiche de calculs', status: 'published', type: 'worksheet' }
 			],
-			worksheet_versions: [{ id: 'v1', worksheet_id: FICHE, number: 1 }],
-			worksheet_exercises: [{ worksheet_version_id: 'v1' }, { worksheet_version_id: 'v1' }],
+			worksheet_versions: [{ id: 'v1' }],
+			worksheet_tracks: [{ id: 'principale' }],
+			// Trois lignes dans la version, dont une réservée à une autre déclinaison
+			worksheet_exercises: [{ id: 'l1' }, { id: 'l2' }, { id: 'l3' }],
 			series: [],
 			blockly_exercises: [{ id: BLOCS, title: 'Le carré', archived_at: null }]
 		};
@@ -419,12 +421,33 @@ describe('loadTemplatePreview', () => {
 				select: () => requete,
 				in: () => requete,
 				eq: () => requete,
+				order: () => requete,
+				limit: () => requete,
+				maybeSingle: () => {
+					const { data, error } = reponse();
+					return Promise.resolve({ data: data?.[0] ?? null, error });
+				},
 				// oxlint-disable-next-line unicorn/no-thenable
 				then: (resolve: (value: unknown) => unknown) => Promise.resolve(reponse()).then(resolve)
 			};
 			return requete;
 		};
-		return { from } as unknown as SupabaseClient<Database>;
+		const rpc = (_name: string, args: { p_version_id: string; p_track_id: string }) =>
+			Promise.resolve(
+				enPanne.includes('numéros')
+					? { data: null, error: { message: 'panne' } }
+					: {
+							data:
+								args.p_version_id === 'v1' && args.p_track_id === 'principale'
+									? [
+											{ worksheet_exercise_id: 'l1', label: '1' },
+											{ worksheet_exercise_id: 'l3', label: '2' }
+										]
+									: [],
+							error: null
+						}
+			);
+		return { from, rpc } as unknown as SupabaseClient<Database>;
 	}
 
 	const contenu = {
@@ -461,17 +484,20 @@ describe('loadTemplatePreview', () => {
 		]);
 	});
 
-	it('tout lisible : rien n’est signalé, la carte compte les exercices de la version', async () => {
+	it('tout lisible : rien n’est signalé, la carte compte les exercices de la déclinaison principale', async () => {
 		const preview = await loadTemplatePreview(MODELE, contenu, client([]));
 		expect(preview.unavailable).toEqual([]);
 		const [carte] = preview.plan[0].items.flatMap((i) => (i.kind === 'worksheet' ? [i] : []));
 		expect(carte.worksheet.exercise_count).toBe(2);
 	});
 
-	it('versions de fiche illisibles : les fiches sont signalées', async () => {
-		const preview = await loadTemplatePreview(MODELE, contenu, client(['worksheet_versions']));
-		expect(preview.unavailable).toEqual(['fiches']);
-	});
+	it.each(['worksheet_versions', 'worksheet_tracks', 'numéros'])(
+		'comptage impossible (%s) : les fiches sont signalées',
+		async (panne) => {
+			const preview = await loadTemplatePreview(MODELE, contenu, client([panne]));
+			expect(preview.unavailable).toEqual(['fiches']);
+		}
+	);
 
 	it('exercices Blocs illisibles : idem', async () => {
 		const preview = await loadTemplatePreview(MODELE, contenu, client(['blockly_exercises']));

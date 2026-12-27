@@ -9,7 +9,8 @@
  * Graine : hors affectation (`assignmentId: null`), comme partout ailleurs (ADR 0023) — les
  * valeurs sont celles de la page de la fiche, et l'ordre reste celui des positions.
  *
- * Tout se lit aux droits du professeur (RLS) : ni client service, ni écriture.
+ * Tout se lit aux droits du professeur (RLS), sauf la mise en page du style de l'auteur
+ * (`loadAuthorStyleTemplate`, client service, après lecture de la fiche). Aucune écriture.
  *
  * @module server/worksheets/preview-worksheet
  */

@@ -38,6 +38,9 @@ import { buildCheckBlock } from '#lib/utils/chapter-check-block.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
 import { seriesMastery, templateMastery } from '#lib/server/series-mastery.ts';
 import { readSeriesNotions, type NotionRead } from '#lib/server/chapter-series.ts';
+import { fetchTrackLabels } from '#lib/server/worksheets/track-labels.ts';
+import { mainWorksheetTrackId } from '#lib/server/worksheets/worksheet-track.ts';
+import { readLatestReadyWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import { safeExternalUrl } from '#lib/server/course-share-tokens.ts';
 import {
 	fromTemplatePreview,
@@ -382,48 +385,33 @@ export function buildTemplatePreview(input: TemplatePreviewInput): TemplatePrevi
 }
 
 /**
- * Nombre d'exercices de la dernière version prête de chaque fiche (celle d'une distribution
- * neuve, comme la liste de l'élève la compte). Fiche sans version prête : absente. `null` :
- * lecture en échec.
+ * Nombre d'exercices de chaque fiche telle qu'une distribution neuve la donnerait : dernière version
+ * prête, déclinaison principale (comme la page d'aperçu de la fiche, `loadPreviewWorksheet`). Fiche
+ * sans version prête : absente. `null` : lecture en échec.
  */
-async function readReadyLineCounts(
+async function readDistributedLineCounts(
 	worksheetIds: readonly string[],
 	supabase: SupabaseClient<Database>
 ): Promise<Map<string, number> | null> {
-	if (worksheetIds.length === 0) return new Map();
-	const versions = await supabase
-		.from('worksheet_versions')
-		.select('id, worksheet_id, number')
-		.in('worksheet_id', worksheetIds)
-		.eq('status', 'ready');
-	if (versions.error) {
-		logger.error('[loadTemplatePreview] Versions de fiche illisibles :', versions.error);
-		return null;
-	}
-	const latest = new Map<string, { id: string; number: number }>();
-	for (const v of versions.data ?? []) {
-		const current = latest.get(v.worksheet_id);
-		if (!current || v.number > current.number) latest.set(v.worksheet_id, v);
-	}
-	if (latest.size === 0) return new Map();
-	const lines = await supabase
-		.from('worksheet_exercises')
-		.select('worksheet_version_id')
-		.in(
-			'worksheet_version_id',
-			[...latest.values()].map((v) => v.id)
+	try {
+		const counts = await Promise.all(
+			worksheetIds.map(async (worksheetId): Promise<[string, number] | null> => {
+				const versionId = await readLatestReadyWorksheetVersionId(supabase, worksheetId);
+				if (!versionId) return null;
+				const trackId = await mainWorksheetTrackId(supabase, worksheetId);
+				if (!trackId) throw new Error(`Déclinaison principale illisible : ${worksheetId}`);
+				const labels = await fetchTrackLabels(supabase, {
+					worksheet_version_id: versionId,
+					worksheet_track_id: trackId
+				});
+				return [worksheetId, labels.size];
+			})
 		);
-	if (lines.error) {
-		logger.error('[loadTemplatePreview] Exercices des fiches illisibles :', lines.error);
+		return new Map(counts.filter((entry) => entry !== null));
+	} catch (e) {
+		logger.error('[loadTemplatePreview] Exercices des fiches illisibles :', e);
 		return null;
 	}
-	const rows = lines.data ?? [];
-	return new Map(
-		[...latest].map(([worksheetId, version]) => [
-			worksheetId,
-			rows.filter((line) => line.worksheet_version_id === version.id).length
-		])
-	);
 }
 
 /**
@@ -466,7 +454,7 @@ export async function loadTemplatePreview(
 	if (blocs.error) logger.error('[loadTemplatePreview] Exercices Blocs illisibles :', blocs.error);
 
 	// La carte d'une fiche compte les exercices de la version qu'on distribuerait
-	const counts = fiches.error ? null : await readReadyLineCounts(worksheetIds, supabase);
+	const counts = fiches.error ? null : await readDistributedLineCounts(worksheetIds, supabase);
 
 	const seriesRows = series.error ? [] : (series.data ?? []);
 	const compositions = readStoredSeriesMany(seriesRows);
