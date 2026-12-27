@@ -354,12 +354,13 @@ _Vérifié le 2026-12-08._
   (`hiddenSection`, 409) — réordonner son contenu déjà masqué reste permis ; `setLinkedElementHidden`
   refuse de réafficher seul un élément d'une section masquée (`sectionHidden`, 409 « réaffichez la
   section d'abord »). Test : `tests/integration/sections-masquees-serveur.test.ts`.
-- **Points du programme d'un modèle** (ADR 0055) : bloc `TemplatePointsCard` de la page du modèle,
-  arbre branche > notion > point à cocher (compte « reliés / total » par branche et par notion,
+- **Points du programme d'un modèle** (ADR 0055) : bloc `TemplatePointsCard` de la page du modèle :
+  les seuls points reliés, sous leur branche et leur notion (repliée, avec son nombre de points) ; « Modifier les points » (« Choisir les
+  points » s'il n'y en a aucun) ouvre tout le programme des niveaux, arbre à cocher (compte « reliés / total » par branche et par notion,
   « Aussi dans : … » pour un point relié à un autre modèle du prof). Table `chapter_template_points`
   (auteur du modèle et admin seulement). Balisage : rien n'est coché dans le suivi du programme, et
   le chapitre de classe lié ne les affiche pas. Test :
-  `tests/integration/chapter-template-points.test.ts`.
+  `tests/integration/chapter-template-points.test.ts`, `TemplatePointsCard.svelte.test.ts`.
 - Un chapitre caché (`is_visible` faux) se dit « Invisible des élèves » ; « Masqué » est réservé
   à ce qu'une classe écarte de son plan.
 - API appelées par l'interface : `api/teacher/chapters/[id]/sections/**` (éditeur de sections),
