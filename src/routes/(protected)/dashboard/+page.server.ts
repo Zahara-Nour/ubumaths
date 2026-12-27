@@ -51,6 +51,7 @@ import {
 	type NotionsProgression,
 	type CompetencesProgression
 } from '#lib/server/progression/student-progression.ts';
+import { loadStudentAgendas, type StudentAgenda } from '#lib/server/lesson-agenda.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import {
 	WELCOME_PARAM,
@@ -184,31 +185,37 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
 	if (profile.role === 'student') {
 		// Execute queries in parallel for better performance
-		const [riddleCount, inbox, notionsProgression, competencesProgression] = await Promise.all([
-			// Get count of successfully solved riddles
-			supabase
-				.from('riddle_attempts')
-				.select('*', { count: 'exact', head: true })
-				.eq('student_id', profile.id)
-				.eq('is_correct', true),
-			// Fetch unified work inbox (aggregates all 4 assignment sources)
-			getStudentWorkInbox(supabase, profile.id),
-			// Tuile « Ma progression » — même source que la page dédiée.
-			//
-			// ⚠️ Repli explicite : ces deux fonctions LÈVENT en cas d'erreur, ce qui
-			// est le bon comportement sur la page dédiée (l'élève y vient pour ça).
-			// Ici, non : le tableau de bord porte aussi l'inbox, les exercices et les
-			// récompenses. Une VIEW renommée ou un timeout ne doit pas priver les 81
-			// élèves de leur page d'accueil pour une tuile de résumé.
-			getNotionsProgression(supabase, profile.id, profile.grade).catch((err) => {
-				logger.error('[dashboard] progression notions indisponible :', err);
-				return null;
-			}),
-			getCompetencesProgression(supabase, profile.id).catch((err) => {
-				logger.error('[dashboard] progression compétences indisponible :', err);
-				return null;
-			})
-		]);
+		const [riddleCount, inbox, notionsProgression, competencesProgression, agendas] =
+			await Promise.all([
+				// Get count of successfully solved riddles
+				supabase
+					.from('riddle_attempts')
+					.select('*', { count: 'exact', head: true })
+					.eq('student_id', profile.id)
+					.eq('is_correct', true),
+				// Fetch unified work inbox (aggregates all 4 assignment sources)
+				getStudentWorkInbox(supabase, profile.id),
+				// Tuile « Ma progression » — même source que la page dédiée.
+				//
+				// ⚠️ Repli explicite : ces deux fonctions LÈVENT en cas d'erreur, ce qui
+				// est le bon comportement sur la page dédiée (l'élève y vient pour ça).
+				// Ici, non : le tableau de bord porte aussi l'inbox, les exercices et les
+				// récompenses. Une VIEW renommée ou un timeout ne doit pas priver les 81
+				// élèves de leur page d'accueil pour une tuile de résumé.
+				getNotionsProgression(supabase, profile.id, profile.grade).catch((err) => {
+					logger.error('[dashboard] progression notions indisponible :', err);
+					return null;
+				}),
+				getCompetencesProgression(supabase, profile.id).catch((err) => {
+					logger.error('[dashboard] progression compétences indisponible :', err);
+					return null;
+				}),
+				// Cours particuliers. Classes illisibles : pas de carte (l'élève du lycée n'en a pas).
+				loadStudentAgendas(supabase, profile.id).catch((err) => {
+					logger.error('[dashboard] prochains cours illisibles :', err);
+					return [] as StudentAgenda[];
+				})
+			]);
 
 		// Sans les DEUX axes, pas de tuile — plutôt qu'une tuile à moitié vraie.
 		progression =
@@ -230,6 +237,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			academicPeriods,
 			weekConfig,
 			inbox,
+			agendas,
 			progression,
 			welcome
 		};
@@ -243,6 +251,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		academicPeriods,
 		weekConfig,
 		inbox: null as StudentWorkInbox | null,
+		agendas: [] as StudentAgenda[],
 		// Les autres rôles n'ont pas de progression d'élève : la tuile ne les concerne pas.
 		progression,
 		welcome

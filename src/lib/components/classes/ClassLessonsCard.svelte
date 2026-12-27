@@ -29,6 +29,7 @@
 		type ClassLesson
 	} from '#lib/utils/class-lessons.ts';
 	import { isHolidayDate, type ClassHoliday } from '#lib/utils/class-holidays.ts';
+	import { LESSON_TIME_ZONES, PARIS, timeZoneLabel } from '#lib/utils/lesson-agenda.ts';
 	import { formatTimeDisplay } from '#lib/utils/schedule.ts';
 	import { CalendarPlus } from '@lucide/svelte';
 
@@ -38,6 +39,8 @@
 
 	interface Props {
 		classId: string;
+		/** Fuseau de l'élève (nom IANA). */
+		timeZone: string;
 		/** `null` : lecture en échec. */
 		lessons: ClassLesson[] | null;
 		/** Vacances en cours ou à venir de la classe. */
@@ -66,7 +69,7 @@
 	// VARIABLES
 	// ==========================================================================
 
-	let { classId, lessons, holidays = [] }: Props = $props();
+	let { classId, timeZone, lessons, holidays = [] }: Props = $props();
 
 	const uid = $props.id();
 
@@ -75,6 +78,8 @@
 	let target = $state<ClassLesson | null>(null);
 	let busy = $state(false);
 	let showAll = $state(false);
+	/** Choix affiché ; revient au réglage enregistré si le serveur refuse. */
+	let zone = $derived(timeZone);
 
 	let date = $state('');
 	let startTime = $state('');
@@ -221,6 +226,12 @@
 		}
 	}
 
+	async function saveZone(next: string) {
+		if (busy || next === timeZone) return;
+		if ((await run('?/setTimeZone', { classId, timeZone: next })) === null) zone = timeZone;
+		else toaster.success('Fuseau enregistré');
+	}
+
 	/** Maintient, ou non, toute la série pendant les vacances. */
 	async function keepSeries(seriesId: string | null, keep: boolean) {
 		if (busy || !seriesId) return;
@@ -239,7 +250,12 @@
 		<div class="flex flex-wrap items-start justify-between gap-3">
 			<div class="space-y-1.5">
 				<Card.Title>Prochains cours</Card.Title>
-				<Card.Description>À l’heure de Paris.</Card.Description>
+				<Card.Description>
+					À l’heure de Paris.
+					{#if timeZone !== PARIS}
+						L’élève et le parent lisent aussi leur heure locale : {timeZoneLabel(timeZone)}.
+					{/if}
+				</Card.Description>
 			</div>
 			<Button onclick={openAdd} disabled={lessons === null}>
 				<CalendarPlus class="mr-2 h-4 w-4" />
@@ -341,6 +357,18 @@
 				</Button>
 			{/if}
 		{/if}
+		<div class="mt-4 space-y-2 border-t border-border pt-4 sm:max-w-xs">
+			<Label>Fuseau de l’élève</Label>
+			<MySelect
+				type="single"
+				bind:value={zone}
+				items={LESSON_TIME_ZONES}
+				disabled={busy}
+				onValueChange={saveZone}
+				triggerAriaLabel={`Fuseau de l’élève : ${timeZoneLabel(zone)}`}
+				class="w-full"
+			/>
+		</div>
 	</Card.Content>
 </Card.Root>
 

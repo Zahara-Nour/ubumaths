@@ -2490,6 +2490,7 @@ export type Database = {
 					registration_open: boolean;
 					school_id: string | null;
 					school_year_id: string | null;
+					time_zone: string;
 					tutor_config: Json | null;
 					updated_at: string;
 				};
@@ -2506,6 +2507,7 @@ export type Database = {
 					registration_open?: boolean;
 					school_id?: string | null;
 					school_year_id?: string | null;
+					time_zone?: string;
 					tutor_config?: Json | null;
 					updated_at?: string;
 				};
@@ -2521,6 +2523,7 @@ export type Database = {
 					registration_open?: boolean;
 					school_id?: string | null;
 					school_year_id?: string | null;
+					time_zone?: string;
 					tutor_config?: Json | null;
 					updated_at?: string;
 				};

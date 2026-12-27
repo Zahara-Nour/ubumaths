@@ -19,8 +19,9 @@ couvre:
   - src/routes/api/cron/vacances-cours-particuliers/**
   - 'src/routes/(protected)/dashboard/teacher/{classes,students,welcome-email,settings}/**'
   - 'src/routes/(protected)/dashboard/profile/**'
-  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons,class-holidays}.ts'
-  - 'src/lib/components/classes/**'
+  - 'src/lib/server/{students,staff-directory,school-year-errors,class-groups,class-lessons,class-holidays,lesson-agenda}.ts'
+  - 'src/lib/components/{classes,lessons}/**'
+  - src/lib/utils/lesson-agenda.ts
   - 'src/lib/server/validation/{classes,schools,school-config,admin,backup}.ts'
   - 'src/lib/components/admin/**'
   - 'src/lib/server/admin/**'
@@ -118,7 +119,9 @@ particulier. Les détails de l'inscription sont dans la doc de l'identification.
    « Ajouter un cours » demande le jour (week-end compris), l'heure de début et la durée, « une
    seule fois » ou « chaque semaine » (jusqu'à une date, sinon la fin de l'année scolaire). Un
    cours se déplace ou s'annule seul, ou avec les suivants ; annulé seul, il reste barré dans la
-   liste, à rétablir ou à effacer. Les heures sont celles de Paris.
+   liste, à rétablir ou à effacer. Les heures sont celles de Paris. **« Fuseau de l'élève »**, sous
+   la liste, sert à un élève qui vit à l'étranger : lui et son parent lisent d'abord l'heure de chez
+   eux, puis celle de Paris.
 5. **Liste des élèves** : le nom mène au suivi de l'élève, l'icône à côté à l'historique de ses
    récompenses ; « Envoyer email » envoie le courriel de bienvenue (une seule fois, ensuite
    « Envoyé le … »). Un enfant inscrit par son parent n'a pas d'adresse : on voit son identifiant et
@@ -618,6 +621,15 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `src/lib/utils/class-lessons.ts`. Déplacer et annuler passent par `move_class_lesson` et
   `cancel_class_lesson` (droits de l'appelant), qui refusent un cours passé. « Et les suivants »
   laisse en place les cours déjà déplacés ou annulés à part ; à l'annulation, la suite est effacée.
+- **Prochains cours vus par l'élève et le parent** (2026-12-27) : carte
+  `src/lib/components/lessons/LessonAgendaCard.svelte`, sur le tableau de bord de l'élève
+  (`loadStudentAgendas`, `src/lib/server/lesson-agenda.ts`, à ses droits) et dans le carnet de liaison
+  (`carnet_payload`). Fuseau : `classes.time_zone`, action `setTimeZone`, liste fermée
+  `LESSON_TIME_ZONES`. La conversion se fait à l'affichage seulement
+  (`src/lib/utils/lesson-agenda.ts`) : sans changement d'heure dans le pays, l'heure locale bouge
+  d'une heure deux fois par an. « Pas de cours du … » n'est écrit que si aucun cours n'a lieu pendant
+  ces vacances. Tests : `tests/integration/cours-particuliers-carnet.test.ts`,
+  `src/lib/utils/__tests__/lesson-agenda.test.ts`. _Vérifié le 2026-12-27._
 - **Vacances d'une classe de cours particuliers** (2026-12-27) : carte
   `src/lib/components/classes/ClassHolidaysCard.svelte`, serveur `src/lib/server/class-holidays.ts`,
   actions `setHolidayMode`, `saveHoliday`, `deleteHoliday`, `keepSeries`. Réglage dans

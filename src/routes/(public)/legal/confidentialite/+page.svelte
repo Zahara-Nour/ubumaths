@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 27 décembre 2026 | Version 1.11</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 27 décembre 2026 | Version 1.12</p>
 
 		<hr />
 
@@ -187,8 +187,8 @@
 			<p>
 				Le carnet montre au parent, pour son enfant seulement : les jours de travail de la semaine,
 				l'état des révisions et les évaluations faites ou non, <strong>jamais les notes</strong>, ni
-				les réponses, ni les messages. L'élève voit le même carnet que ses parents, mais pas leurs
-				adresses.
+				les réponses, ni les messages. En cours particulier, il montre aussi les prochains cours et
+				les vacances. L'élève voit le même carnet que ses parents, mais pas leurs adresses.
 			</p>
 			<p>
 				<strong>Base légale</strong> : intérêt légitime (art. 6.1.f RGPD), l'information des parents sur

@@ -11,6 +11,8 @@ import {
 	cancelLesson,
 	loadUpcomingLessons,
 	moveLesson,
+	setClassTimeZone,
+	setTimeZoneSchema,
 	settleCancelledLesson
 } from '../class-lessons.ts';
 
@@ -227,5 +229,26 @@ describe('lire', () => {
 	it('une panne n’est pas une liste vide', async () => {
 		const { client } = createSupabase({ class_lessons: { data: null, error: { message: 'x' } } });
 		await expect(loadUpcomingLessons(client, [CLASS_ID], NOW)).rejects.toThrow();
+	});
+});
+
+describe('fuseau de l’élève', () => {
+	it('accepte un fuseau de la liste, refuse tout autre texte', () => {
+		const parse = (timeZone: string) =>
+			setTimeZoneSchema.safeParse({ classId: CLASS_ID, timeZone }).success;
+		expect(parse('Asia/Qatar')).toBe(true);
+		expect(parse('Mars/Olympus')).toBe(false);
+		expect(parse('')).toBe(false);
+	});
+
+	it('refuse une classe du lycée', async () => {
+		const { client } = createSupabase({
+			classes: {
+				data: { id: CLASS_ID, school_id: 'lycee', school: { is_private_lessons: false } },
+				error: null
+			}
+		});
+		const result = await setClassTimeZone(client, { classId: CLASS_ID, timeZone: 'Asia/Qatar' });
+		expect(result).toMatchObject({ ok: false, status: 400 });
 	});
 });

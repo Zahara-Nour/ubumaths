@@ -5,6 +5,7 @@
 	Rendu par +page.svelte quand data.profile.role === 'student'.
 
 	CE QU'IL AFFICHE :
+	- prochains cours, en cours particulier seulement (LessonAgendaCard, data.agendas)
 	- boîte de réception (InboxWidget, data.inbox)
 	- carte de progression (notions du programme, compétences observées : data.progression)
 	- accès aux énigmes (data.riddlesSolved)
@@ -26,6 +27,7 @@
 	import type { PageData } from './$types';
 	import RewardsBlock from '#lib/components/RewardsBlock.svelte';
 	import PalotinChoiceReminder from '#lib/components/buddy/PalotinChoiceReminder.svelte';
+	import LessonAgendaCard from '#lib/components/lessons/LessonAgendaCard.svelte';
 	import InboxWidget from '#lib/components/student-inbox/InboxWidget.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
@@ -74,6 +76,11 @@
 <div class="space-y-6">
 	<!-- Palotin tiré au hasard à l'inscription : invitation à choisir le sien (refermable) -->
 	<PalotinChoiceReminder />
+
+	<!-- COURS PARTICULIERS : prochains cours ; rien pour un élève du lycée -->
+	{#each data.agendas as { class_id, name, agenda } (class_id)}
+		<LessonAgendaCard {agenda} className={data.agendas.length > 1 ? name : undefined} />
+	{/each}
 
 	<!-- WORK INBOX WIDGET: urgent assignments (late + this week) -->
 	{#if data.inbox}
