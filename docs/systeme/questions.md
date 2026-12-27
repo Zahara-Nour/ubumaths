@@ -685,7 +685,7 @@ _Vérifié le 2026-12-08._
   du modèle, lui, garde son code et ses raisons dans `errors`). Admin
   `src/routes/(protected)/dashboard/admin/questions/`
   (liste, `create`, `[id]/edit`, `[id]/preview`), Automaths `src/routes/(public)/automaths/`
-  (catalogue, `panier`, `test`), séries du prof `src/routes/(protected)/dashboard/teacher/series/` ; la page de modification de **sa** série porte « Ajouter au cahier de texte » (mon-travail PR 10, détail dans [cours-et-chapitres.md](cours-et-chapitres.md)).
+  (catalogue, `panier`, `test`), séries du prof `src/routes/(protected)/dashboard/teacher/series/` ; la page de modification de **sa** série porte « Ajouter au cahier de texte » (mon-travail PR 10, détail dans [cours-et-chapitres.md](cours-et-chapitres.md)) et « Tester » (même fenêtre de choix de forme ; la série telle qu'elle est à l'écran, dans un autre onglet).
 - Page « Mes séries » du prof (chantier `series-tuiles`) : recherche dans le titre (sans casse ni
   accents) et menu des niveaux présents (`src/lib/series/series-filters.ts`) ; sur chaque tuile,
   « Lancer » ouvre la fenêtre de choix de forme du panier (`TestModeDialog`) et lance la série dans
