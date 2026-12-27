@@ -262,7 +262,7 @@
 		style: { render: 'rough', dash: 'dashed' }
 	});
 
-	const dA3 = paramsFig.createFreePoint(pt(3, -3), { label: 'pointilles', color: 'rouge' });
+	const dA3 = paramsFig.createFreePoint(pt(3, -3), { label: 'pointillés', color: 'rouge' });
 	const dB3 = paramsFig.createFreePoint(pt(6, -3), { color: 'rouge' });
 	paramsFig.createSegment(dA3, dB3, {
 		color: 'rouge',
@@ -306,7 +306,7 @@
 		style: { render: 'rough', dash: 'dashed', strokeWidth: 5 }
 	});
 
-	const tA3 = paramsFig.createFreePoint(pt(3, -7), { label: 'pointilles ep=5', color: 'vert' });
+	const tA3 = paramsFig.createFreePoint(pt(3, -7), { label: 'pointillés ep=5', color: 'vert' });
 	const tB3 = paramsFig.createFreePoint(pt(6, -7), { color: 'vert' });
 	paramsFig.createSegment(tA3, tB3, {
 		color: 'vert',
@@ -415,12 +415,12 @@
 		<strong>Ligne 2</strong> : fillStyle (motif de remplissage) — hachuré, cross-hatch, zigzag,
 		dots. Cercle bleu : solid fill.
 		<br />
-		<strong>Ligne 3</strong> : styles de trait — solid, tirets (dashed), pointilles (dotted) en mode
+		<strong>Ligne 3</strong> : styles de trait — solid, tirets (dashed), pointillés (dotted) en mode
 		rough.
 		<br />
 		<strong>Ligne 4</strong> : épaisseur de trait — 1, 3, 6 en mode rough.
 		<br />
-		<strong>Ligne 5</strong> : tirets/pointilles épais — dashed ep=3, dashed ep=5, dotted ep=5.
+		<strong>Ligne 5</strong> : tirets/pointillés épais — dashed ep=3, dashed ep=5, dotted ep=5.
 		<br />
 		<strong>Ligne 6</strong> : preserveVertices — false (sommets décalés aléatoirement) vs true (sommets
 		précis).

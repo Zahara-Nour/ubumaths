@@ -77,9 +77,9 @@
 			href={resolve('aide-ecriture/geometrie/conics')}
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
-			<h2 class="font-bold">Coniques transformees</h2>
+			<h2 class="font-bold">Coniques transformées</h2>
 			<p class="text-sm text-muted-foreground">
-				Courbes et coniques transformees, similitude, implicites
+				Courbes et coniques transformées, similitude, implicites
 			</p>
 		</a>
 		<a
