@@ -8,6 +8,7 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
+import { lore } from '#lib/config/lore.ts';
 import ChapterAddDialogs from '../ChapterAddDialogs.svelte';
 
 const OBJECTIF = {
@@ -65,5 +66,12 @@ describe('ChapterAddDialogs — objectif', () => {
 		c.ouvrirAjout('checklistItem', null);
 		await expect.element(page.getByLabelText('Groupe (facultatif)')).toHaveValue('');
 		expect(envoi()).toMatchObject({ practiceTemplateIds: '[]', testTemplateIds: '[]' });
+	});
+
+	it('« Ce que le Galopin doit savoir faire », sans élision (D67)', async () => {
+		(await show()).modifierObjectif(OBJECTIF);
+		await expect
+			.element(page.getByText(`Ce que le ${lore.entities.student} doit savoir faire`))
+			.toBeVisible();
 	});
 });

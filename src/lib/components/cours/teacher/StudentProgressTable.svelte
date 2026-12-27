@@ -2,7 +2,8 @@
 	StudentProgressTable Component
 	==============================
 
-	Le tableau du prof : une ligne par élève, une colonne par objectif.
+	Le tableau du prof : une ligne par élève, une colonne par objectif PUBLIÉ. Un
+	objectif préparé ou masqué, que l'élève ne voit pas, n'est ni montré ni compté.
 
 	- Objectif qui a des modèles « me tester » publiés : état CALCULÉ (gris pas
 	  commencé, orange commencé, vert tous réussis) avec « 2/4 », mêmes couleurs
@@ -37,6 +38,7 @@
 
 	interface Props {
 		students: Student[];
+		/** Tous les objectifs du chapitre ; seuls les publiés sont montrés et comptés. */
 		checklistItems: ChapterChecklistItem[];
 		progress: StudentProgress[];
 		/** État calculé des objectifs qui ont des modèles « me tester ». */
@@ -60,10 +62,15 @@
 
 	let { students, checklistItems, progress, mastery }: Props = $props();
 
-	// Sort checklist items by display order
-	const sortedItems = $derived([...checklistItems].sort((a, b) => a.displayOrder - b.displayOrder));
+	/** Objectifs publiés, dans l'ordre d'affichage. */
+	const publishedItems = $derived(
+		checklistItems
+			.filter((item) => !item.hidden && item.publishedAt !== null)
+			.sort((a, b) => a.displayOrder - b.displayOrder)
+	);
 
 	const computedIds = $derived(new Set(mastery.computedIds));
+	const hasComputedItem = $derived(publishedItems.some((item) => computedIds.has(item.id)));
 
 	/** Cases cochées par les élèves, « élève-objectif ». */
 	const checkedKeys = $derived(
@@ -76,7 +83,7 @@
 
 	/** Réponses illisibles : aucun pourcentage qui compterait un objectif calculé. */
 	const overallCompletion = $derived(
-		percent(students.flatMap((s) => checklistItems.map((i) => isAcquired(s.id, i.id))))
+		percent(students.flatMap((s) => publishedItems.map((i) => isAcquired(s.id, i.id))))
 	);
 
 	// Functions
@@ -98,7 +105,7 @@
 	}
 
 	function getStudentCompletionPercent(studentId: string): number | null {
-		return percent(checklistItems.map((item) => isAcquired(studentId, item.id)));
+		return percent(publishedItems.map((item) => isAcquired(studentId, item.id)));
 	}
 
 	function getItemCompletionPercent(itemId: string): number | null {
@@ -137,9 +144,11 @@
 				<span class="text-muted-foreground">
 					{students.length} élève{students.length > 1 ? 's' : ''}
 				</span>
-				<span class={cn('font-medium', getPercentColor(overallCompletion))}>
-					{percentLabel(overallCompletion)} global
-				</span>
+				{#if publishedItems.length > 0}
+					<span class={cn('font-medium', getPercentColor(overallCompletion))}>
+						{percentLabel(overallCompletion)} global
+					</span>
+				{/if}
 			</div>
 		</div>
 	</Card.Header>
@@ -147,9 +156,9 @@
 	<Card.Content>
 		{#if students.length === 0}
 			<p class="py-6 text-center text-sm text-muted-foreground">Aucun élève dans cette classe.</p>
-		{:else if checklistItems.length === 0}
+		{:else if publishedItems.length === 0}
 			<p class="py-6 text-center text-sm text-muted-foreground">
-				Aucun objectif défini pour ce chapitre.
+				Aucun objectif publié dans ce chapitre.
 			</p>
 		{:else}
 			{#if mastery.unavailable}
@@ -160,7 +169,7 @@
 					<Table.Header>
 						<Table.Row>
 							<Table.Head class="sticky left-0 z-10 min-w-[150px] bg-card">Élève</Table.Head>
-							{#each sortedItems as item (item.id)}
+							{#each publishedItems as item (item.id)}
 								<Table.Head class="min-w-[80px] text-center">
 									<div class="flex flex-col items-center gap-1">
 										<span class="line-clamp-2 text-xs" title={item.content}>
@@ -188,7 +197,7 @@
 									{student.name}
 								</Table.Cell>
 
-								{#each sortedItems as item (item.id)}
+								{#each publishedItems as item (item.id)}
 									<Table.Cell class="text-center">
 										{#if computedIds.has(item.id)}
 											{@const m = masteryOf(student.id, item.id)}
@@ -245,7 +254,7 @@
 			<div
 				class="mt-4 flex flex-wrap items-center justify-center gap-6 border-t pt-4 text-sm text-muted-foreground"
 			>
-				{#if computedIds.size > 0}
+				{#if hasComputedItem}
 					<div class="flex items-center gap-2">
 						<span class={['rounded px-1 py-0.5 text-xs tabular-nums', CELL_BY_STATUS.started]}>
 							2/4
