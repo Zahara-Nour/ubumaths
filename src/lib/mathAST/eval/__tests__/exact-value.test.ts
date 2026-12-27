@@ -214,6 +214,24 @@ describe('logarithme d’un décimal tapé', () => {
 	});
 });
 
+// V417, V418 (David, 2026-12-27) : le choix A de L170 vaut aussi à côté d'un autre
+// décimal, et pour `log` ; hors du logarithme, le décimal s'écrit en fraction (Q22)
+describe('logarithme d’un décimal, à côté d’un autre décimal ou en base 10', () => {
+	it.each([
+		['\\ln(0.1)+0.5', '\\dfrac{1}{2} + \\ln\\left( 0.1 \\right)'],
+		['\\ln(0.5)+0.5', '\\dfrac{1}{2} + \\ln\\left( 0.5 \\right)'],
+		['0.5\\ln(0.1)', '\\dfrac{\\ln\\left( 0.1 \\right)}{2}'],
+		['\\log(0.02)', '\\log\\left( 0.02 \\right)'],
+		['\\log(0.5)', '\\log\\left( 0.5 \\right)'],
+		['\\log(0.02)+0.5', '\\dfrac{1}{2} + \\log\\left( 0.02 \\right)'],
+		['\\log(0.01)', '-2'],
+		['\\log(0.001)+0.5', '-2.5'],
+		['\\log(\\frac{1}{2})', '-\\log\\left( 2 \\right)']
+	])('%s → %s', (input, expected) => {
+		expect(shown(input)).toBe(expected);
+	});
+});
+
 it('laisse le logarithme d’un très grand entier tel quel, sans lever', () => {
 	expect(shown('\\ln\\left(2^{80}\\right)')).toContain('\\ln');
 });

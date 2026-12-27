@@ -28,7 +28,7 @@ import {
 	isSuperscript
 } from '../guards';
 import { findNodes, mapNode } from '../transforms';
-import { extractRational, numericNode } from '../common/numeric';
+import { extractRational, numericNode, rationalToNode } from '../common/numeric';
 import { divRational, negRational } from '../normal/rational';
 import { flattenSumShallow, flipSign, unflattenSum, type SignedTerm } from '../flatten';
 import { toLatex } from '../latex-generator';
@@ -79,7 +79,8 @@ export interface ExactValueOptions {
  *   d'une somme (`(1+√2)^{100}` développée) —, puis la moins chère ;
  * - une somme de fractions de même dénominateur s'écrit en une seule (Q23 :
  *   `(1 + √5)/2`) ;
- * - le logarithme d'un décimal tapé le garde (`ln(0,1)`, L170) ;
+ * - le logarithme d'un décimal tapé le garde (`ln(0,1)`, L170 ; `log(0,02)`, V418), même à
+ *   côté d'un autre décimal, écrit lui en fraction (`ln(0,1)+0,5 → 1/2 + ln(0,1)`, V417) ;
  * - le logarithme d'une puissance d'un seul entier s'écrit `n ln p` (`ln 8 →
  *   3 ln 2`, `ln(1/2) → −ln 2`) ; sinon il reste tel quel (`ln 6`), aucune
  *   décomposition en facteurs premiers (décision de David, 2026-10-24).
@@ -112,6 +113,8 @@ export function exactValueToShow(value: MathNode, options: ExactValueOptions = {
 		const normalized = normalizeSafe(source);
 		if (normalized !== null) candidates.push(normalized);
 		candidates.push(source);
+		const fractions = withFractionsOutsideLogarithms(source);
+		if (fractions !== null) candidates.push(fractions);
 		const opened = withAbsoluteValuesOpened(source);
 		if (opened !== null) candidates.push(opened);
 	}
@@ -396,13 +399,34 @@ function withLogarithmsOfPowers(node: MathNode): MathNode {
 	});
 }
 
-/** Un décimal écrit ailleurs que dans l'argument d'un `ln` : `0,5√2`, pas `ln(0,1)`. */
+/** `ln` ou `log` : le décimal de leur argument reste tel que tapé (L170, V418). */
+const LOGARITHMS = new Set(['ln', 'log']);
+
+/** Un décimal écrit ailleurs que dans un logarithme : `0,5√2`, pas `ln(0,1)`. */
 function hasDecimalOutsideLogarithm(node: MathNode): boolean {
 	return hasDecimalLiteral(
 		mapNode(node, (current) =>
-			isFunction(current) && current.name === 'ln' ? func('ln', [numericNode('2')]) : current
+			isFunction(current) && LOGARITHMS.has(current.name) ? func('ln', [numericNode('2')]) : current
 		)
 	);
+}
+
+/**
+ * La source, ses décimaux écrits en fractions sauf dans un logarithme :
+ * `ln(0,1) + 0,5` → `ln(0,1) + 1/2` (V417). `null` sans décimal des deux côtés :
+ * les autres candidates suffisent.
+ */
+function withFractionsOutsideLogarithms(source: MathNode): MathNode | null {
+	const isLogarithmOfDecimal = (n: MathNode) =>
+		isFunction(n) && LOGARITHMS.has(n.name) && hasDecimalLiteral(n);
+	const logarithms = findNodes(source, isLogarithmOfDecimal);
+	if (logarithms.length === 0 || !hasDecimalOutsideLogarithm(source)) return null;
+	const kept = new Set(logarithms.flatMap((logarithm) => findNodes(logarithm, isNumber)));
+	return mapNode(source, (current) => {
+		if (!isNumber(current) || kept.has(current) || !hasDecimalLiteral(current)) return current;
+		const value = extractRational(current);
+		return value === null ? current : delimiter('parentheses', rationalToNode(value));
+	});
 }
 
 /** `ln a / ln b`, au signe près : la forme de la borne d'un seuil de suite. */

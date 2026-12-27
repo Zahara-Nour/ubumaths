@@ -499,8 +499,10 @@ l'Atelier). `evaluate` reste inchangé pour les calculs internes.
   sinon il reste tel quel (`ln 6`, `ln 2 + ln 3`), aucune décomposition en facteurs premiers — avec
   une `source` : sans elle, la valeur d'`evaluate` est la seule candidate (`ln 6 → ln 2 + ln 3`,
   `ln 1000 → 3 ln 2 + 3 ln 5`, mesuré le 2026-12-08). Un décimal tapé reste (L170, choix A de David,
-  2026-12-26) : `ln(0,1)`, `ln(1,5)`, alors que `ln(1/10) → −ln 10` ; la règle Q22 ne vaut que hors
-  d'un `ln` (`hasDecimalOutsideLogarithm`). Un quotient de deux logarithmes — la borne d'un seuil — garde
+  2026-12-26) : `ln(0,1)`, `ln(1,5)`, alors que `ln(1/10) → −ln 10` ; de même pour `log` (`log(0,02)`,
+  V418 ; `log(0,01) → −2`). La règle Q22 ne vaut que hors d'un logarithme (`hasDecimalOutsideLogarithm`) :
+  à côté, un décimal s'écrit en fraction, `ln(0,1) + 0,5 → 1/2 + ln(0,1)` (`withFractionsOutsideLogarithms`,
+  V417, David, 2026-12-27). Un quotient de deux logarithmes — la borne d'un seuil — garde
   l'écriture de l'énoncé (« b » : `n > ln 1000 / ln 2`).
 - **Dénominateur commun** (Q23) : une somme dont tous les termes sont des fractions de même
   dénominateur s'écrit en une seule (`1/2 + √5/2 → (1 + √5)/2`).
@@ -1281,7 +1283,8 @@ tel quel, rangé par
 alphabétique, lettres indicées comprises — pour une somme de **monômes** seulement ; un terme sans
 degré, `eˣ`, `√x`, garde l'ordre du module ; avec `i`, les termes sans i d'abord : `(x+iy)²` →
 `x² − y² + 2ixy`, D64, David, 2026-12-26 ; i² est calculé au numérateur d'une fraction aussi :
-`(x+i/2)²` → `x² − 1/4 + ix`, V411) — et rédige le chemin jusqu'à elle.
+`(x+i/2)²` → `x² − 1/4 + ix`, V411 ; au dénominateur de même, V427, comme les racines d'entiers et
+les exponentielles d'un numérateur : `((√6+√2)/4)²` → `1/2 + √3/4`, V426) — et rédige le chemin jusqu'à elle.
 
 Chaque terme de la somme principale se lit comme un produit (`readChunk` : signe, facteurs simples,
 sommes entre parenthèses et leur puissance). Puis des phases, la première qui s'applique faisant la
