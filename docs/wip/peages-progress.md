@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 à Q20 tranchées), relecture des 6 brouillons attendue._
+_Mis à jour le 2026-12-27 : phase 0 de la récréation ouverte (Q15 à Q21 tranchées, comportements à valider), relecture des 6 brouillons attendue._
 
 - **État** : nouveau tirage en prod (0.183.0) ; 6 brouillons créés, rangés et tagués (#4693, migration appliquée).
 - **En attente de David** : jouer les 6 modèles dans `/dev/modeles`, dire ce qui ne va pas, puis les publier.
-- **Prochaine action** (possible sans attendre la relecture) : suite de la phase 0 de la PR 3, la récréation (questions
-  à partir de Q21, en bas du journal) ; puis un worktree neuf pour coder.
+- **Prochaine action** (possible sans attendre la relecture) : faire valider les comportements de la
+  récréation (PR 3, en bas du journal), puis ouvrir un worktree neuf et coder.
 - **Pièges** : une commande donnée à David avec `--dir` porte le **chemin absolu du worktree**, sinon les ids s'écrivent
   dans le dépôt principal et bloquent le `git pull` de tous (arrivé ici) ; `test:verifs` : écrire
   `'verifs/<fichier>\.spec'`, pas `peages`.
@@ -259,6 +259,44 @@ l'ouverture du jeu ; `traverser` est déjà dans `CHALLENGE_KINDS`.
   | Écluses  | 3 à 5   | + − ×, distances                           | 3 × 3, puis 4 × 3 |
   | Écluses  | 6 à 9   | + − × carré, distances                     | 4 × 3, puis 4 × 4 |
 
-- **Q21** : la question d'accès (classement de l'école, comme les Épures : `20261224015157_epures_du_jour.sql`) ? →
-  posée.
-- **À poser ensuite** : ligne du Compendium ; puis les comportements à valider.
+- **Q21** : la question d'accès ? → **Validée (David, 2026-12-27)**, comme les Épures. Un élève : les jours où il a
+  réussi, et le classement du mois de son école (rang, prénom, nombre). Prof et autres comptes rattachés à l'école : ce
+  classement seulement. Autre école, visiteur : rien. Table écrite par le serveur seul (élève, date), sans dire Péage ou
+  Écluse ; dans l'export RGPD, effacée avec le compte.
+
+### Comportements de la récréation (proposés le 2026-12-27, à valider par David)
+
+**Nominal**
+
+1. Carte « Les Péages d'Empoche-les-Bains » dans « Jeux », page publique `/games/peages`. Quatre entrées : les deux
+   campagnes, « Péage du jour (collège) », « Écluse du jour (lycée) ».
+2. Le geste, la grille et le juge sont ceux du bloc. L'énoncé n'est pas déguisé ; le décor reste autour.
+3. Grilles d'apprentissage (1 et 2 de chaque campagne) : le nombre s'affiche à chaque case, un contrôle bloque aussitôt.
+   Elles ouvrent la suite, mais ne comptent ni comme réponse ni pour les gidouilles.
+4. Ailleurs, le nombre reste caché ; « Vérifier » dit où le chemin casse. On corrige et on revérifie sans limite.
+5. Grille réussie : la suivante s'ouvre ; la grille libre s'ouvre après la dernière.
+6. Élève connecté : chaque grille vérifiée, juste ou fausse, compte comme une réponse au modèle de même sorte et de même
+   taille.
+7. Grilles du jour, les mêmes pour tous, tirées de la date (Paris) : Péage 4 × 3, + − × et comparaisons ; Écluse 4 × 3,
+   - − × carré et distances. Réussir l'une, l'autre ou les deux compte pour 1 au classement.
+8. Gains de Q19 ; le serveur retire la grille et refait le calcul avant de verser.
+
+**Limite**
+
+9. Sans compte, prof ou parent : tout se joue, rien n'est enregistré ni gagné ; le visiteur est invité à se connecter.
+10. Élève sans consentement parental : pareil, avec le message habituel. Sans école : la réponse compte, pas de gidouille.
+11. Grille déjà réussie : rejouable, sans seconde gidouille le même jour. Même chemin revérifié : une seule réponse.
+12. Autre appareil ou navigateur effacé : on repart du début.
+13. Grille du jour commencée hier, vérifiée après minuit : elle compte comme réponse, ni gain ni classement, et la grille
+    d'aujourd'hui est proposée.
+14. Pas de corrigé dans le jeu.
+
+**Erreur**
+
+15. Chemin faux : le message du bloc, rien d'effacé.
+16. Envoi forgé (grille inconnue, chemin impossible) : 400, rien d'enregistré ni versé.
+17. Serveur en panne : la grille reste réussie à l'écran, « Gidouille non enregistrée, réessaie plus tard ».
+
+**Compendium** (🟡, à la fiche de Mère Ubu, après les Comptes) : « **Les Péages d'Empoche-les-Bains** : jeu de l'Arène des
+Polonais. Mère Ubu fait payer chaque passage à ses guichets : l'élève trouve le chemin qui mène son nombre à la valeur
+demandée. Au lycée, le jeu passe aux Écluses de Turingrad, qui ne s'ouvrent qu'aux nombres assez proches. »
