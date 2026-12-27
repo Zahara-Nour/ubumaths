@@ -43,6 +43,12 @@ export const objectifsFichierSchema = z.strictObject({
 	modeleDeChapitre: z.strictObject({ titre: z.string().min(1).max(300), id: z.uuid() }),
 	/** Titre de la section qui range TOUS les objectifs ; `null` = pas encore choisie */
 	section: z.string().min(1).max(200).nullable(),
+	/** Séries que les objectifs remplacent : retirées du modèle par `retirer-series-remplacees.ts` */
+	seriesRemplacees: z
+		.array(z.strictObject({ id: z.uuid(), titre: z.string().min(1).max(300) }))
+		.max(50)
+		.refine((l) => new Set(l.map((x) => x.id)).size === l.length, 'série en double')
+		.default([]),
 	objectifs: z
 		.array(
 			z.strictObject({
@@ -151,4 +157,37 @@ export function ecartsObjectifs(
 		if (!textes.has(l.content)) ecarts.push(`« ${l.content} » : en base, pas dans le fichier`);
 	}
 	return ecarts;
+}
+
+export interface LigneSerieRattachee {
+	id: string;
+	series_id: string;
+	title: string;
+	retired_at: string | null;
+}
+
+/**
+ * Le plan de retrait des séries remplacées : rattachements à retirer, séries déjà parties, refus
+ * (id inconnu, ou titre de la base différent : l'id est sans doute mal recopié).
+ * `enBase` : les séries elles-mêmes, qui existent encore une fois leur rattachement supprimé.
+ */
+export function planRetrait(
+	series: ObjectifsFichier['seriesRemplacees'],
+	enBase: readonly { id: string; title: string }[],
+	rattachees: readonly LigneSerieRattachee[]
+): { aRetirer: LigneSerieRattachee[]; deja: string[]; refus: string[] } {
+	const titres = new Map(enBase.map((s) => [s.id, s.title]));
+	const parSerie = new Map(rattachees.map((r) => [r.series_id, r]));
+	const aRetirer: LigneSerieRattachee[] = [];
+	const deja: string[] = [];
+	const refus: string[] = [];
+	for (const s of series) {
+		const ligne = parSerie.get(s.id);
+		const titre = titres.get(s.id);
+		if (titre === undefined) refus.push(`« ${s.titre} » : série ${s.id} absente de la base`);
+		else if (titre !== s.titre) refus.push(`« ${s.titre} » : la base dit « ${titre} »`);
+		else if (!ligne || ligne.retired_at) deja.push(s.titre);
+		else aRetirer.push(ligne);
+	}
+	return { aRetirer, deja, refus };
 }
