@@ -108,6 +108,7 @@ beforeAll(async () => {
 		row(active, day(-400)),
 		row(active, day(4), { status: 'cancelled' }),
 		row(closed, day(5)),
+		row(closed, day(-14)),
 		row(lycee, day(6))
 	];
 	for (const lesson of lessons) {
@@ -123,9 +124,10 @@ afterAll(async () => {
 });
 
 describe('le détenteur du lien', () => {
-	it('lit les cours de l’année, passés compris ; ni annulé, ni classe fermée, ni lycée', async () => {
+	it('lit les cours de l’année, passés compris ; ni annulé, ni à venir d’une classe fermée, ni lycée', async () => {
 		const lessons = await read(await newLink());
 		expect(lessons?.map((l) => [l.class_name, l.date, l.start, l.end])).toEqual([
+			['ZZ fermée', day(-14), '17:20', '18:20'],
 			['ZZ Jade 4e', day(-7), '17:20', '18:20'],
 			['ZZ Jade 4e', day(3), '17:20', '18:20']
 		]);

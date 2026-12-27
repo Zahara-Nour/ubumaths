@@ -88,7 +88,8 @@ begin
 		join public.classes c on c.id = cl.class_id
 		join public.schools s on s.id = c.school_id
 		where s.is_private_lessons
-			and c.is_active
+			-- Classe fermée : ses cours passés restent dans l'agenda, pas ceux à venir
+			and (c.is_active or cl.lesson_date < (now() at time zone 'Europe/Paris')::date)
 			and cl.status = 'planned'
 			and cl.lesson_date >= (now() at time zone 'Europe/Paris')::date - 365
 	);

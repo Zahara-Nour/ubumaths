@@ -629,7 +629,7 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
   `src/lib/components/classes/CalendarLinkCard.svelte`, action `replaceCalendarLink`,
   `src/lib/server/lesson-calendar.ts`. `/agenda/[token]` rend, sans compte, les cours de toutes les
   classes actives de cours particuliers au format iCalendar (`src/lib/utils/lesson-calendar.ts`,
-  heures en UTC), un an en arrière compris, sans les cours annulés ou sautés. Le titre est le **nom de
+  heures en UTC), un an en arrière compris (ceux d'une classe fermée aussi), sans les cours annulés ou sautés. Le titre est le **nom de
   la classe**, prénom de l'élève compris s'il y figure (choix de David, 2026-12-27). Le jeton n'est
   montré qu'une fois, la base garde son empreinte ; lien faux ou remplacé : même 404 ; panne : 500,
   jamais un agenda vide, qui effacerait les cours chez l'abonné. Adresse en `https://`, pas

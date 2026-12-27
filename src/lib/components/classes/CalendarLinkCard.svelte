@@ -21,6 +21,8 @@
 	interface Props {
 		/** `null` : pas encore de lien ; `undefined` : lecture en échec. */
 		link: { created_at: string; last_read_at: string | null } | null | undefined;
+		/** Adresse complète, partagée par les cartes de toutes les classes : jamais un lien remplacé. */
+		address: string;
 	}
 
 	// ==========================================================================
@@ -39,14 +41,12 @@
 	// VARIABLES
 	// ==========================================================================
 
-	let { link }: Props = $props();
+	let { link, address = $bindable() }: Props = $props();
 
 	const uid = $props.id();
 
 	let busy = $state(false);
 	let confirmOpen = $state(false);
-	/** Adresse complète, gardée le temps de la page seulement. */
-	let address = $state('');
 
 	// ==========================================================================
 	// FUNCTIONS
@@ -128,7 +128,9 @@
 				</p>
 				<p class="text-sm text-muted-foreground">
 					Dans Calendrier, sur iPhone : Calendriers, puis Ajouter, puis Ajouter un calendrier avec
-					abonnement. Sur Mac : Fichier, puis Nouvel abonnement à un calendrier.
+					abonnement. Sur Mac : Fichier, puis Nouvel abonnement à un calendrier ; choisissez
+					l’emplacement iCloud pour le voir aussi sur l’iPhone, et l’actualisation la plus
+					fréquente. Un cours modifié peut mettre un moment à changer dans l’agenda.
 				</p>
 			</div>
 		{/if}
@@ -140,7 +142,8 @@
 		<Dialog.Header>
 			<Dialog.Title>Remplacer le lien ?</Dialog.Title>
 			<Dialog.Description>
-				L’ancien lien cessera de marcher : il faudra abonner à nouveau votre agenda.
+				L’ancien lien cessera de marcher. Dans Calendrier, supprimez l’ancien abonnement, puis
+				ajoutez le nouveau : sinon les cours y seront en double.
 			</Dialog.Description>
 		</Dialog.Header>
 		<Dialog.Footer>

@@ -262,7 +262,8 @@ Chargés côté navigateur par `src/routes/+layout.svelte` (`@vercel/analytics`,
 - **Jetons retirés** : `redactAnalyticsEvent` (`src/lib/utils/analytics-redact.ts`) remplace le
   jeton des liens du carnet de liaison, des invitations de cours particulier et du consentement
   parental (`/consent/<jeton>`), des cours et cahiers partagés (`/cours/<jeton>`,
-  `/cahier/<jeton>`) et de la confirmation de l'adresse d'un élève par `[token]` avant l'envoi ; le
+  `/cahier/<jeton>`), de la confirmation de l'adresse d'un élève et de l'agenda du professeur
+  (`/agenda/<jeton>`) par `[token]` avant l'envoi ; le
   lien qui choisit un mot de passe perd ses paramètres ; le code de classe du lien d'inscription
   (`/auth/register?code=…`, écran du parent compris) devient `[code]` (depuis le 2026-12-27, L280).
 - **Sans cookie** ni identifiant persistant : Vercel compte les visites par une empreinte

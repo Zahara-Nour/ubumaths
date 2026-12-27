@@ -18,6 +18,7 @@ const CLASS_NAME = `ZZ Abonnement ${process.pid}`;
 const TEACHER_LINK = `teacher_id = (select id from profiles where email = $1)`;
 
 let classId = '';
+let otherClassId = '';
 let saved: Record<string, unknown>[] = [];
 
 test.beforeAll(async () => {
@@ -33,6 +34,12 @@ test.beforeAll(async () => {
 		[CLASS_NAME, school.id, crypto.randomUUID().slice(0, 8).toUpperCase()]
 	);
 	classId = row.id;
+	const [other] = await sql<{ id: string }>(
+		`insert into classes (name, school_id, is_active, join_code)
+		 values ($1, $2, true, $3) returning id`,
+		[`${CLASS_NAME} bis`, school.id, crypto.randomUUID().slice(0, 8).toUpperCase()]
+	);
+	otherClassId = other.id;
 	await sql(
 		`insert into class_lessons (class_id, lesson_date, start_time, end_time)
 		 values ($1, current_date + 7, '17:20', '18:20')`,
@@ -47,7 +54,7 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => {
 	if (!classId) return;
-	await sql(`delete from classes where id = $1`, [classId]);
+	await sql(`delete from classes where id = any($1)`, [[classId, otherClassId].filter(Boolean)]);
 	await sql(`delete from lesson_calendar_links where ${TEACHER_LINK}`, [TEACHER.email]);
 	for (const link of saved) {
 		await sql(`insert into lesson_calendar_links values ($1, $2, $3, $4)`, [
@@ -81,11 +88,17 @@ test('créer le lien, le lire sans compte, le remplacer', async ({ page, playwri
 	expect(response.headers()['content-type']).toContain('text/calendar');
 	expect(await response.text()).toContain(`SUMMARY:${CLASS_NAME}`);
 
+	// Remplacé depuis l'onglet d'une autre classe : le premier onglet montre le nouveau lien
+	await page.getByRole('tab', { name: `${CLASS_NAME} bis`, exact: true }).click();
+	await expect(field).toHaveValue(first);
 	await panel.getByRole('button', { name: 'Remplacer le lien' }).click();
 	await page.getByRole('dialog').getByRole('button', { name: 'Remplacer', exact: true }).click();
 	await expect(field).not.toHaveValue(first);
+	const second = await field.inputValue();
+	await page.getByRole('tab', { name: CLASS_NAME, exact: true }).click();
+	await expect(field).toHaveValue(second);
 	expect((await calendar.get(first)).status()).toBe(404);
-	expect((await calendar.get(await field.inputValue())).status()).toBe(200);
+	expect((await calendar.get(second)).status()).toBe(200);
 	await calendar.dispose();
 
 	await page.setViewportSize(PHONE);

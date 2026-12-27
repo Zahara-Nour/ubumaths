@@ -683,7 +683,8 @@ _Vérifié le 2026-12-08._
   (`/consent/<jeton>`), d'un cours et d'un cahier partagés (`/cours/<jeton>`, `/cahier/<jeton>`,
   sous-pages comprises, depuis le 2026-12-20, L215), et, depuis le 2026-12-27, du lien qui confirme
   l'adresse d'un élève (`/auth/confirm-email/<jeton>`) et de celui qui choisit un mot de passe
-  (`/auth/reset-password/parent`, paramètres retirés). La pile (`stack_trace`) et le fichier
+  (`/auth/reset-password/parent`, paramètres retirés), et de l'abonnement d'agenda du professeur
+  (`/agenda/<jeton>`). La pile (`stack_trace`) et le fichier
   (`file_path`) y passent aussi depuis le 2026-12-20 (L214) : une erreur d'un script inline les
   situe à l'adresse de la page. Un test lie chaque route de `TOKEN_ROUTE_IDS`
   (`referrer-policy.ts`) à son masque. Le code de classe du lien d'inscription

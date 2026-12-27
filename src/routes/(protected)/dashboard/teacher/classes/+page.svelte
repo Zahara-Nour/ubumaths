@@ -111,6 +111,8 @@
 	// les liens et QR codes déjà distribués ne marcheront plus.
 	let classForNewCode = $state<{ id: string; name: string } | null>(null);
 	let newCodeDialogOpen = $state(false);
+	/** Lien d'agenda qui vient d'être créé, le même sur l'onglet de chaque classe. */
+	let calendarAddress = $state('');
 
 	function askNewJoinCode(classItem: { id: string; name: string }) {
 		classForNewCode = { id: classItem.id, name: classItem.name };
@@ -721,7 +723,7 @@
 							classId={classItem.id}
 							settings={data.classHolidaysMap?.[classItem.id] ?? null}
 						/>
-						<CalendarLinkCard link={data.calendarLink} />
+						<CalendarLinkCard link={data.calendarLink} bind:address={calendarAddress} />
 					{:else}
 						<!-- Schedule Grid -->
 						<div>
