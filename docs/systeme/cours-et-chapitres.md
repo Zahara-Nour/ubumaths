@@ -14,7 +14,7 @@ couvre:
   - 'src/lib/components/templates/{index.ts,__tests__/**}'
   - 'src/lib/components/{ClassScheduleGrid,ScheduleEntryModal}.svelte'
   - 'src/lib/types/{chapter*,chapters,journal}.ts'
-  - 'src/lib/utils/{academic-period,chapter-check-block,class-sessions,schedule,timetable,week-config,timeMatching,programme-tree,programme-map,template-select-items}.ts'
+  - 'src/lib/utils/{academic-period,chapter-check-block,objective-progress,class-sessions,schedule,timetable,week-config,timeMatching,programme-tree,programme-map,template-select-items}.ts'
   - 'src/routes/api/teacher/{chapter-templates,curriculum,periods,template-options}/**'
   - 'src/routes/api/teacher/journal/**'
   - src/routes/api/teacher/chapters/+server.ts
