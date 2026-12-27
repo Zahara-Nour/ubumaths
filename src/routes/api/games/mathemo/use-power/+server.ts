@@ -45,7 +45,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			throw error(400, 'Pas assez de gidouilles');
 		}
 		logger.error('[mathemo-use-power] RPC error:', rpcError);
-		throw error(500, 'Erreur lors du debit des gidouilles');
+		throw error(500, 'Erreur lors du débit des gidouilles');
 	}
 
 	return Response.json(data);

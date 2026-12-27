@@ -49,7 +49,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		const errorMsg = paramValidation.error.issues
 			.map((e) => `${e.path.join('.')}: ${e.message}`)
 			.join('; ');
-		throw error(400, `Parametre invalide: ${errorMsg}`);
+		throw error(400, `Paramètre invalide: ${errorMsg}`);
 	}
 
 	const { exerciseId } = paramValidation.data;
@@ -59,7 +59,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	try {
 		body = await request.json();
 	} catch {
-		throw error(400, 'Corps de requete invalide (JSON attendu)');
+		throw error(400, 'Corps de requête invalide (JSON attendu)');
 	}
 
 	const bodyValidation = validateUpdateMastery(body);
@@ -67,7 +67,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		const errorMsg = bodyValidation.error.issues
 			.map((e) => `${e.path.join('.')}: ${e.message}`)
 			.join('; ');
-		throw error(400, `Donnees invalides: ${errorMsg}`);
+		throw error(400, `Données invalides: ${errorMsg}`);
 	}
 
 	const { status } = bodyValidation.data;
@@ -82,11 +82,11 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 
 		if (exerciseError) {
 			logger.error('[API] Error checking exercise existence:', exerciseError);
-			throw error(500, "Erreur lors de la verification de l'exercice");
+			throw error(500, "Erreur lors de la vérification de l'exercice");
 		}
 
 		if (!exerciseExists) {
-			throw error(404, 'Exercice non trouve');
+			throw error(404, 'Exercice non trouvé');
 		}
 
 		// Upsert mastery record
@@ -108,7 +108,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 
 		if (upsertError) {
 			logger.error('[API] Error upserting mastery:', upsertError);
-			throw error(500, 'Erreur lors de la mise a jour du statut');
+			throw error(500, 'Erreur lors de la mise à jour du statut');
 		}
 
 		const response: ExerciseMasteryUpdateResponse = {

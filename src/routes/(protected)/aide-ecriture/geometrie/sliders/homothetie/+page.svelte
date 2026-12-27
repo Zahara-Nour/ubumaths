@@ -12,16 +12,16 @@ L = lieu(B, A, couleur="violet")`;
 </script>
 
 <svelte:head>
-	<title>Homothetie variable — Sliders</title>
+	<title>Homothétie variable — Sliders</title>
 </svelte:head>
 
 <div class="container mx-auto max-w-6xl space-y-6 p-4">
 	<div>
 		<BackLink href="/aide-ecriture/geometrie/sliders" label="Retour aux sliders" />
-		<h1 class="mt-2 text-2xl font-bold">Homothetie variable</h1>
+		<h1 class="mt-2 text-2xl font-bold">Homothétie variable</h1>
 		<p class="text-muted-foreground">
-			B = homothetie(P, centre=A, rapport=k). Le slider k controle le rapport. Deplacez P (vert)
-			pour changer la courbe. k&gt;0 : meme cote, k&lt;0 : oppose, k=1 : B=P, k=0 : B=A.
+			B = homothetie(P, centre=A, rapport=k). Le slider k contrôle le rapport. Déplacez P (vert)
+			pour changer la courbe. k&gt;0 : même côté, k&lt;0 : opposé, k=1 : B=P, k=0 : B=A.
 		</p>
 	</div>
 

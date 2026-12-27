@@ -193,7 +193,7 @@ P = point(1, 2)`);
 				})
 			).toThrow(
 				new DslRuntimeError(
-					`${name}(): la borne inferieure doit etre un nombre ou un curseur/scalaire`,
+					`${name}(): la borne inférieure doit être un nombre ou un curseur/scalaire`,
 					7
 				)
 			);
@@ -214,7 +214,7 @@ P = point(1, 2)`);
 			})
 		).toThrow(
 			new DslRuntimeError(
-				'aire(): la borne inferieure doit etre un nombre ou un curseur/scalaire',
+				'aire(): la borne inférieure doit être un nombre ou un curseur/scalaire',
 				3
 			)
 		);

@@ -183,7 +183,7 @@ export function canAccessCorrections(
 			// Corrections are always available immediately when assignment is active
 			return {
 				canAccess: true,
-				reason: 'Corrections disponibles immediatement',
+				reason: 'Corrections disponibles immédiatement',
 				releaseMode: correction_release_mode
 			};
 
@@ -192,7 +192,7 @@ export function canAccessCorrections(
 			if (!correction_release_at) {
 				return {
 					canAccess: false,
-					reason: 'Date de publication non definie',
+					reason: 'Date de publication non définie',
 					releaseMode: correction_release_mode
 				};
 			}
@@ -201,7 +201,7 @@ export function canAccessCorrections(
 			if (currentTime >= scheduledTime) {
 				return {
 					canAccess: true,
-					reason: 'Corrections publiees selon le calendrier',
+					reason: 'Corrections publiées selon le calendrier',
 					releaseMode: correction_release_mode,
 					releaseAt: scheduledTime
 				};
@@ -209,7 +209,7 @@ export function canAccessCorrections(
 
 			return {
 				canAccess: false,
-				reason: `Corrections disponibles le ${scheduledTime.toLocaleDateString('fr-FR')} a ${scheduledTime.toLocaleTimeString('fr-FR')}`,
+				reason: `Corrections disponibles le ${scheduledTime.toLocaleDateString('fr-FR')} à ${scheduledTime.toLocaleTimeString('fr-FR')}`,
 				releaseMode: correction_release_mode,
 				releaseAt: scheduledTime
 			};
@@ -223,7 +223,7 @@ export function canAccessCorrections(
 				if (currentTime >= releaseTime) {
 					return {
 						canAccess: true,
-						reason: "Corrections publiees manuellement par l'enseignant",
+						reason: "Corrections publiées manuellement par l'enseignant",
 						releaseMode: correction_release_mode,
 						releaseAt: releaseTime
 					};
@@ -232,7 +232,7 @@ export function canAccessCorrections(
 
 			return {
 				canAccess: false,
-				reason: "Corrections non encore publiees par l'enseignant",
+				reason: "Corrections non encore publiées par l'enseignant",
 				releaseMode: correction_release_mode
 			};
 	}
@@ -277,7 +277,7 @@ export async function releaseCorrections(
 	if (fetchError || !assignment) {
 		return {
 			success: false,
-			message: 'Assignation non trouvee'
+			message: 'Assignation non trouvée'
 		};
 	}
 
@@ -319,7 +319,7 @@ export async function releaseCorrections(
 
 	return {
 		success: true,
-		message: 'Corrections publiees avec succes',
+		message: 'Corrections publiées avec succès',
 		affectedStudents
 	};
 }
@@ -348,7 +348,7 @@ export async function revokeCorrections(
 	if (fetchError || !assignment) {
 		return {
 			success: false,
-			message: 'Assignation non trouvee'
+			message: 'Assignation non trouvée'
 		};
 	}
 
@@ -366,7 +366,7 @@ export async function revokeCorrections(
 	if (assignment.correction_release_mode !== 'manual') {
 		return {
 			success: false,
-			message: "La revocation n'est possible qu'en mode manuel"
+			message: "La révocation n'est possible qu'en mode manuel"
 		};
 	}
 
@@ -385,13 +385,13 @@ export async function revokeCorrections(
 	if (updateError || !updated?.length) {
 		return {
 			success: false,
-			message: 'Erreur lors de la revocation des corrections'
+			message: 'Erreur lors de la révocation des corrections'
 		};
 	}
 
 	return {
 		success: true,
-		message: 'Acces aux corrections revoque'
+		message: 'Accès aux corrections révoqué'
 	};
 }
 

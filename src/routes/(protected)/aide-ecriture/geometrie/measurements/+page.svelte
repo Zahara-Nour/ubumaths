@@ -71,8 +71,8 @@ rtexte(-5, 4, "**Distance** AB = $d = {d:.2f}$")`;
 		<BackLink href="/aide-ecriture/geometrie" label="Retour à la géométrie" />
 		<h1 class="mt-2 text-2xl font-bold">Mesures et texte</h1>
 		<p class="text-muted-foreground">
-			Affichage de mesures sur les figures : distances, angles, aires. Les valeurs se mettent a jour
-			quand on deplace les points.
+			Affichage de mesures sur les figures : distances, angles, aires. Les valeurs se mettent à jour
+			quand on déplace les points.
 		</p>
 	</div>
 
@@ -95,7 +95,7 @@ rtexte(-5, 4, "**Distance** AB = $d = {d:.2f}$")`;
 	<DslDemo
 		dsl={aireDsl}
 		title="Aire d'un polygone"
-		description="aire(A, B, C, D) calcule le scalaire, texte() l'affiche au centroide."
+		description="aire(A, B, C, D) calcule le scalaire, texte() l'affiche au centroïde."
 		width={600}
 		height={400}
 	/>
@@ -103,7 +103,7 @@ rtexte(-5, 4, "**Distance** AB = $d = {d:.2f}$")`;
 	<DslDemo
 		dsl={scalarComposeDsl}
 		title="Mesures multiples sur un triangle"
-		description="On peut combiner plusieurs distance/angle/aire sur la meme figure : cotes et angle au sommet."
+		description="On peut combiner plusieurs distance/angle/aire sur la même figure : côtés et angle au sommet."
 		width={600}
 		height={450}
 	/>
@@ -111,7 +111,7 @@ rtexte(-5, 4, "**Distance** AB = $d = {d:.2f}$")`;
 	<DslDemo
 		dsl={distancePointDroiteDsl}
 		title="Distance point-droite"
-		description="distance(P, d) calcule la distance perpendiculaire d'un point a une droite (scalar invisible)."
+		description="distance(P, d) calcule la distance perpendiculaire d'un point à une droite (scalar invisible)."
 		width={600}
 		height={400}
 	/>
@@ -119,7 +119,7 @@ rtexte(-5, 4, "**Distance** AB = $d = {d:.2f}$")`;
 	<DslDemo
 		dsl={aireScalarDsl}
 		title="Aire comme scalaire composable"
-		description="aire(A, B, C) cree un scalaire reutilisable — ici comme rayon d'un cercle."
+		description="aire(A, B, C) crée un scalaire réutilisable — ici comme rayon d'un cercle."
 		width={600}
 		height={400}
 	/>

@@ -220,7 +220,7 @@ function getTypeLabel(type: ChipType): string {
 		case 'variable':
 			return 'Variable';
 		case 'random':
-			return 'Valeur aleatoire';
+			return 'Valeur aléatoire';
 		case 'eval':
 			return 'Expression';
 	}

@@ -69,7 +69,7 @@ export interface InterpretAreaBuiltinResult {
 function resolveBoundParam(
 	figure: Figure,
 	arg: ResolvedValue,
-	boundName: 'inferieure' | 'superieure',
+	boundName: 'inférieure' | 'supérieure',
 	builtinName: AreaBuiltinName,
 	line: number
 ): { param: ScalarParam; numericValue: number } {
@@ -107,7 +107,7 @@ function resolveBoundParam(
 		const el = figure.getElementById(arg.figureId);
 		if (!el || (el.type !== 'scalar' && el.type !== 'slider')) {
 			throw new DslRuntimeError(
-				`${builtinName}(): la borne ${boundName} doit etre un nombre ou un curseur/scalaire`,
+				`${builtinName}(): la borne ${boundName} doit être un nombre ou un curseur/scalaire`,
 				line
 			);
 		}
@@ -118,7 +118,7 @@ function resolveBoundParam(
 		};
 	}
 	throw new DslRuntimeError(
-		`${builtinName}(): la borne ${boundName} doit etre un nombre ou un curseur/scalaire`,
+		`${builtinName}(): la borne ${boundName} doit être un nombre ou un curseur/scalaire`,
 		line
 	);
 }
@@ -130,8 +130,8 @@ export function interpretAreaBuiltin(opts: InterpretAreaBuiltinOpts): InterpretA
 		throw new Error('interpretAreaBuiltin: g + signed=true non supporté');
 	}
 
-	const lower = resolveBoundParam(figure, lowerArg, 'inferieure', name, line);
-	const upper = resolveBoundParam(figure, upperArg, 'superieure', name, line);
+	const lower = resolveBoundParam(figure, lowerArg, 'inférieure', name, line);
+	const upper = resolveBoundParam(figure, upperArg, 'supérieure', name, line);
 
 	const integrand: MathNode = g ? subtract(f.expression, g.expression) : f.expression;
 	const discontinuities: readonly Discontinuity[] | undefined =

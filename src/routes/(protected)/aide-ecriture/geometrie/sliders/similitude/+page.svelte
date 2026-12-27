@@ -19,10 +19,10 @@ L = lieu(B, A, couleur="violet")`;
 <div class="container mx-auto max-w-6xl space-y-6 p-4">
 	<div>
 		<BackLink href="/aide-ecriture/geometrie/sliders" label="Retour aux sliders" />
-		<h1 class="mt-2 text-2xl font-bold">Similitude (rotation + homothetie)</h1>
+		<h1 class="mt-2 text-2xl font-bold">Similitude (rotation + homothétie)</h1>
 		<p class="text-muted-foreground">
-			Combine rotation (angle a) et homothetie (rapport k). Deplacez P (vert) pour changer la
-			courbe. a=0,k=1 : B=P. a=180,k=1 : symetrie centrale.
+			Combine rotation (angle a) et homothétie (rapport k). Déplacez P (vert) pour changer la
+			courbe. a=0,k=1 : B=P. a=180,k=1 : symétrie centrale.
 		</p>
 	</div>
 

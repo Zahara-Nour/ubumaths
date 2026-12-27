@@ -82,9 +82,9 @@ export const documentSourceTypeSchema = z.enum(['upload', 'google_drive']);
  */
 export const displayOrderSchema = z
 	.number()
-	.int("L'ordre d'affichage doit etre un entier")
-	.min(0, "L'ordre d'affichage doit etre positif")
-	.max(1000, "L'ordre d'affichage est trop eleve (max 1000)");
+	.int("L'ordre d'affichage doit être un entier")
+	.min(0, "L'ordre d'affichage doit être positif")
+	.max(1000, "L'ordre d'affichage est trop élevé (max 1000)");
 
 // ============================================================================
 // CHAPTER SCHEMAS
@@ -99,11 +99,11 @@ export const createChapterSchema = z.object({
 		.string()
 		.trim()
 		.min(1, 'Le titre est requis')
-		.max(200, 'Le titre est trop long (max 200 caracteres)'),
+		.max(200, 'Le titre est trop long (max 200 caractères)'),
 	description: z
 		.string()
 		.trim()
-		.max(2000, 'La description est trop longue (max 2000 caracteres)')
+		.max(2000, 'La description est trop longue (max 2000 caractères)')
 		.optional()
 		.nullable(),
 	displayOrder: displayOrderSchema.optional(),
@@ -123,12 +123,12 @@ export const updateChapterSchema = z
 			.string()
 			.trim()
 			.min(1, 'Le titre est requis')
-			.max(200, 'Le titre est trop long (max 200 caracteres)')
+			.max(200, 'Le titre est trop long (max 200 caractères)')
 			.optional(),
 		description: z
 			.string()
 			.trim()
-			.max(2000, 'La description est trop longue (max 2000 caracteres)')
+			.max(2000, 'La description est trop longue (max 2000 caractères)')
 			.optional()
 			.nullable(),
 		displayOrder: displayOrderSchema.optional(),
@@ -137,7 +137,7 @@ export const updateChapterSchema = z
 		icon: chapterIconSchema.optional().nullable()
 	})
 	.refine((data) => Object.keys(data).length > 0, {
-		message: 'Au moins un champ doit etre fourni pour la mise a jour'
+		message: 'Au moins un champ doit être fourni pour la mise à jour'
 	});
 
 export type UpdateChapterInput = z.infer<typeof updateChapterSchema>;
@@ -169,11 +169,11 @@ export const createUploadDocumentSchema = z.object({
 		.string()
 		.trim()
 		.min(1, 'Le titre est requis')
-		.max(200, 'Le titre est trop long (max 200 caracteres)'),
+		.max(200, 'Le titre est trop long (max 200 caractères)'),
 	description: z
 		.string()
 		.trim()
-		.max(1000, 'La description est trop longue (max 1000 caracteres)')
+		.max(1000, 'La description est trop longue (max 1000 caractères)')
 		.optional()
 		.nullable(),
 	storagePath: z.string().min(1, 'Le chemin de stockage est requis'),
@@ -184,8 +184,8 @@ export const createUploadDocumentSchema = z.object({
 	mimeType: z.string().min(1, 'Le type MIME est requis').max(100, 'Le type MIME est trop long'),
 	fileSize: z
 		.number()
-		.int('La taille doit etre un entier')
-		.min(1, 'Le fichier ne peut pas etre vide')
+		.int('La taille doit être un entier')
+		.min(1, 'Le fichier ne peut pas être vide')
 		.max(100 * 1024 * 1024, 'Le fichier est trop volumineux (max 100 Mo)'),
 	displayOrder: displayOrderSchema.optional()
 });
@@ -201,11 +201,11 @@ export const createGoogleDriveDocumentSchema = z.object({
 		.string()
 		.trim()
 		.min(1, 'Le titre est requis')
-		.max(200, 'Le titre est trop long (max 200 caracteres)'),
+		.max(200, 'Le titre est trop long (max 200 caractères)'),
 	description: z
 		.string()
 		.trim()
-		.max(1000, 'La description est trop longue (max 1000 caracteres)')
+		.max(1000, 'La description est trop longue (max 1000 caractères)')
 		.optional()
 		.nullable(),
 	googleFileId: z.string().min(1, "L'ID du fichier Google est requis"),
@@ -241,11 +241,11 @@ export const createChecklistItemSchema = z.object({
 		.string()
 		.trim()
 		.min(1, 'Le contenu est requis')
-		.max(500, 'Le contenu est trop long (max 500 caracteres)'),
+		.max(500, 'Le contenu est trop long (max 500 caractères)'),
 	description: z
 		.string()
 		.trim()
-		.max(1000, 'La description est trop longue (max 1000 caracteres)')
+		.max(1000, 'La description est trop longue (max 1000 caractères)')
 		.optional()
 		.nullable(),
 	displayOrder: displayOrderSchema.optional()
@@ -262,18 +262,18 @@ export const updateChecklistItemSchema = z
 			.string()
 			.trim()
 			.min(1, 'Le contenu est requis')
-			.max(500, 'Le contenu est trop long (max 500 caracteres)')
+			.max(500, 'Le contenu est trop long (max 500 caractères)')
 			.optional(),
 		description: z
 			.string()
 			.trim()
-			.max(1000, 'La description est trop longue (max 1000 caracteres)')
+			.max(1000, 'La description est trop longue (max 1000 caractères)')
 			.optional()
 			.nullable(),
 		displayOrder: displayOrderSchema.optional()
 	})
 	.refine((data) => Object.keys(data).length > 0, {
-		message: 'Au moins un champ doit etre fourni pour la mise a jour'
+		message: 'Au moins un champ doit être fourni pour la mise à jour'
 	});
 
 export type UpdateChecklistItemInput = z.infer<typeof updateChecklistItemSchema>;
@@ -282,7 +282,7 @@ export type UpdateChecklistItemInput = z.infer<typeof updateChecklistItemSchema>
  * Schema for toggling a checklist item (student action)
  */
 export const toggleChecklistSchema = z.object({
-	checklistItemId: uuidSchema.describe("ID de l'element de la checklist"),
+	checklistItemId: uuidSchema.describe("ID de l'élément de la checklist"),
 	isCompleted: z.boolean()
 });
 
@@ -299,8 +299,8 @@ export const bulkToggleChecklistSchema = z.object({
 				isCompleted: z.boolean()
 			})
 		)
-		.min(1, 'Au moins un element requis')
-		.max(50, "Trop d'elements (max 50)")
+		.min(1, 'Au moins un élément requis')
+		.max(50, "Trop d'éléments (max 50)")
 });
 
 export type BulkToggleChecklistInput = z.infer<typeof bulkToggleChecklistSchema>;
@@ -360,7 +360,7 @@ export type ListChaptersQuery = z.infer<typeof listChaptersQuerySchema>;
  */
 export const chapterProgressQuerySchema = z.object({
 	chapterId: uuidSchema.describe('ID du chapitre'),
-	studentId: uuidSchema.describe("ID de l'eleve").optional()
+	studentId: uuidSchema.describe("ID de l'élève").optional()
 });
 
 export type ChapterProgressQuery = z.infer<typeof chapterProgressQuerySchema>;

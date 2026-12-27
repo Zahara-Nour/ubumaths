@@ -139,22 +139,22 @@ L = lieu(C, A, couleur="violet")`;
 </script>
 
 <svelte:head>
-	<title>Geometry Demo — Lieu geometrique</title>
+	<title>Geometry Demo — Lieu géométrique</title>
 </svelte:head>
 
 <div class="container mx-auto max-w-6xl space-y-8 p-4">
-	<h1 class="text-2xl font-bold">Lieu geometrique (Locus)</h1>
+	<h1 class="text-2xl font-bold">Lieu géométrique (Locus)</h1>
 	<p class="text-muted-foreground">
-		Le lieu geometrique trace la trajectoire d'un point B quand un point A (rouge) se deplace le
-		long de son chemin. Deplacez les points pour voir les lieux se mettre a jour.
+		Le lieu géométrique trace la trajectoire d'un point B quand un point A (rouge) se déplace le
+		long de son chemin. Déplacez les points pour voir les lieux se mettre à jour.
 	</p>
 
 	<h2 class="mt-6 text-xl font-bold">Cas simples</h2>
 
 	<DslDemo
 		dsl={circleDsl}
-		title="1. Symetrie centrale sur cercle"
-		description="A sur le cercle, B = symetrie(A, centre=O). Le lieu de B est le meme cercle."
+		title="1. Symétrie centrale sur cercle"
+		description="A sur le cercle, B = symetrie(A, centre=O). Le lieu de B est le même cercle."
 		width={500}
 		height={400}
 	/>
@@ -177,7 +177,7 @@ L = lieu(C, A, couleur="violet")`;
 
 	<DslDemo
 		dsl={parabolaDsl}
-		title="4. Symetrie de y=x²"
+		title="4. Symétrie de y=x²"
 		description="A sur y=x², B = symetrie(A, centre=O). Le lieu de B est y=-x²."
 		width={500}
 		height={400}
@@ -185,8 +185,8 @@ L = lieu(C, A, couleur="violet")`;
 
 	<DslDemo
 		dsl={identityDsl}
-		title="5. Identite : lieu(A, A)"
-		description="Le lieu de A lui-meme retrace le chemin du driver (cercle)."
+		title="5. Identité : lieu(A, A)"
+		description="Le lieu de A lui-même retrace le chemin du driver (cercle)."
 		width={500}
 		height={400}
 	/>
@@ -194,7 +194,7 @@ L = lieu(C, A, couleur="violet")`;
 	<DslDemo
 		dsl={arcDsl}
 		title="6. Driver sur arc"
-		description="A sur l'arc PQ, B = symetrie(A, centre=O). Le lieu est un arc symetrique."
+		description="A sur l'arc PQ, B = symetrie(A, centre=O). Le lieu est un arc symétrique."
 		width={500}
 		height={400}
 	/>
@@ -203,8 +203,8 @@ L = lieu(C, A, couleur="violet")`;
 
 	<DslDemo
 		dsl={ellipseMedDsl}
-		title="7. Ellipse via mediatrice"
-		description="F1, F2 foyers. A sur le cercle de rayon 2a centre sur F1. La mediatrice de [AF2] coupe la droite (F1A) en P. Le lieu de P est l'ellipse de foyers F1, F2."
+		title="7. Ellipse via médiatrice"
+		description="F1, F2 foyers. A sur le cercle de rayon 2a centré sur F1. La médiatrice de [AF2] coupe la droite (F1A) en P. Le lieu de P est l'ellipse de foyers F1, F2."
 		width={600}
 		height={400}
 	/>
@@ -219,16 +219,16 @@ L = lieu(C, A, couleur="violet")`;
 
 	<DslDemo
 		dsl={cissoidDsl}
-		title="9. Cissoide de Diocles"
-		description="Cercle C, droite d tangente. A sur C, (OA) coupe d en M. B = symetrie(M, centre=A). Le lieu de B est la cissoide."
+		title="9. Cissoïde de Diocles"
+		description="Cercle C, droite d tangente. A sur C, (OA) coupe d en M. B = symetrie(M, centre=A). Le lieu de B est la cissoïde."
 		width={600}
 		height={500}
 	/>
 
 	<DslDemo
 		dsl={conchoidDsl}
-		title="10. Conchoide de Nicomede"
-		description="Point fixe O, droite d. D glisse sur d. Deux points a distance fixe de D sur (OD). Deux branches : violette et cyan."
+		title="10. Conchoïde de Nicomède"
+		description="Point fixe O, droite d. D glisse sur d. Deux points à distance fixe de D sur (OD). Deux branches : violette et cyan."
 		width={600}
 		height={400}
 	/>
@@ -245,8 +245,8 @@ L = lieu(C, A, couleur="violet")`;
 
 	<DslDemo
 		dsl={homothethieDsl}
-		title="12. Homothetie variable"
-		description="A sur le cercle, P fixe. B = homothetie(P, centre=A, rapport=0.5). Deplacez P pour explorer."
+		title="12. Homothétie variable"
+		description="A sur le cercle, P fixe. B = homothetie(P, centre=A, rapport=0.5). Déplacez P pour explorer."
 		width={600}
 		height={400}
 	/>
@@ -255,8 +255,8 @@ L = lieu(C, A, couleur="violet")`;
 
 	<DslDemo
 		dsl={limaconDsl}
-		title="13. Limacon de Pascal"
-		description="Slider d controle la distance fixe. d=0 : point, d=4 (=2a) : cardioide, d>4 : convexe."
+		title="13. Limaçon de Pascal"
+		description="Slider d contrôle la distance fixe. d=0 : point, d=4 (=2a) : cardioïde, d>4 : convexe."
 		width={600}
 		height={400}
 		interactive={true}
@@ -271,19 +271,19 @@ L = lieu(C, A, couleur="violet")`;
 		interactive={true}
 	/>
 
-	<h2 class="mt-8 text-xl font-bold">Cas speciaux</h2>
+	<h2 class="mt-8 text-xl font-bold">Cas spéciaux</h2>
 
 	<DslDemo
 		dsl={asymptoteDsl}
-		title="16. Discontinuites (y=1/x)"
-		description="A sur y=1/x, B = symetrie(A, centre=O). Discontinuite a l'asymptote x=0."
+		title="16. Discontinuités (y=1/x)"
+		description="A sur y=1/x, B = symetrie(A, centre=O). Discontinuité à l'asymptote x=0."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={deepChainDsl}
-		title="17. Chaine profonde"
+		title="17. Chaîne profonde"
 		description="A sur le cercle, B = rotation(A, 60), C = symetrie(B, centre=(2,0)). Le lieu de C est un cercle translate."
 		width={600}
 		height={400}

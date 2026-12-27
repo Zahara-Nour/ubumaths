@@ -30,7 +30,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 	try {
 		body = await request.json();
 	} catch {
-		throw error(400, 'Corps de requete invalide (JSON attendu)');
+		throw error(400, 'Corps de requête invalide (JSON attendu)');
 	}
 
 	const validation = changeBuddySchema.safeParse(body);

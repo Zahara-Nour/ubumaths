@@ -182,7 +182,7 @@ function tokenizeLine(
 		if (ch === '@') {
 			pos++; // skip @
 			if (pos >= line.length || !isIdentStart(line[pos])) {
-				throw new DslTokenizerError("Identifiant attendu apres '@'", lineNum, col);
+				throw new DslTokenizerError("Identifiant attendu après '@'", lineNum, col);
 			}
 			const start = pos;
 			while (pos < line.length && isIdentPart(line[pos])) pos++;
@@ -202,7 +202,7 @@ function tokenizeLine(
 			pos++; // skip backslash
 			if (pos >= line.length || !isIdentStart(line[pos])) {
 				throw new DslTokenizerError(
-					'Sequence "\\" inconnue : un nom de constante doit suivre',
+					'Séquence "\\" inconnue : un nom de constante doit suivre',
 					lineNum,
 					col
 				);
@@ -212,7 +212,7 @@ function tokenizeLine(
 			const name = line.slice(nameStart, pos);
 			if (!BACKSLASH_WHITELIST.has(name)) {
 				throw new DslTokenizerError(
-					`Sequence "\\${name}" inconnue (lettres grecques minuscules supportees : \\alpha, \\beta, …, \\omega)`,
+					`Séquence "\\${name}" inconnue (lettres grecques minuscules supportées : \\alpha, \\beta, …, \\omega)`,
 					lineNum,
 					col
 				);
@@ -238,7 +238,7 @@ function tokenizeLine(
 			pos++; // skip opening quote
 			while (pos < line.length && line[pos] !== '"') pos++;
 			if (pos >= line.length) {
-				throw new DslTokenizerError('Chaine non fermee', lineNum, col);
+				throw new DslTokenizerError('Chaîne non fermée', lineNum, col);
 			}
 			pos++; // skip closing quote
 			tokens.push({
@@ -325,7 +325,7 @@ function tokenizeLine(
 			continue;
 		}
 
-		throw new DslTokenizerError(`Caractere inattendu : '${ch}'`, lineNum, col);
+		throw new DslTokenizerError(`Caractère inattendu : '${ch}'`, lineNum, col);
 	}
 }
 

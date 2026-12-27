@@ -1596,7 +1596,7 @@ class MinesweeperStore {
 
 			if (!response.ok) {
 				const errorData = await response.json();
-				throw new Error(errorData.message || 'Echec du Gel');
+				throw new Error(errorData.message || 'Échec du Gel');
 			}
 
 			const duration = FREEZE_DURATIONS[templateId] ?? 60;
@@ -1613,7 +1613,7 @@ class MinesweeperStore {
 			toaster.success(`Timer gele pendant ${duration}s !`);
 			logger.info('Freeze timer used successfully', { gameId: game.id, cardType, duration });
 		} catch (err) {
-			const message = err instanceof Error ? err.message : 'Echec du Gel';
+			const message = err instanceof Error ? err.message : 'Échec du Gel';
 			logger.error('Failed to use freeze timer:', err);
 			toaster.error(message);
 		} finally {

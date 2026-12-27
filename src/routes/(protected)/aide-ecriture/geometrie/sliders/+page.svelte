@@ -12,8 +12,8 @@
 		<BackLink href="/aide-ecriture/geometrie" label="Retour à la géométrie" />
 		<h1 class="mt-2 text-2xl font-bold">Sliders interactifs</h1>
 		<p class="text-muted-foreground">
-			Les sliders permettent de controler dynamiquement les parametres geometriques (rayon, angle,
-			rapport). Chaque figure a sa page dediee.
+			Les sliders permettent de contrôler dynamiquement les paramètres géométriques (rayon, angle,
+			rapport). Chaque figure a sa page dédiée.
 		</p>
 	</div>
 
@@ -22,9 +22,9 @@
 			href={resolve('aide-ecriture/geometrie/sliders/limacon')}
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
-			<h2 class="font-bold">Limacon de Pascal</h2>
+			<h2 class="font-bold">Limaçon de Pascal</h2>
 			<p class="text-sm text-muted-foreground">
-				6 constructions explorees : homothetie, double homothetie, conchoide, implicite, pole hors
+				6 constructions explorées : homothétie, double homothétie, conchoïde, implicite, pôle hors
 				cercle, cas particuliers.
 			</p>
 		</a>
@@ -41,9 +41,9 @@
 			href={resolve('aide-ecriture/geometrie/sliders/conchoide')}
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
-			<h2 class="font-bold">Conchoide de Nicomede</h2>
+			<h2 class="font-bold">Conchoïde de Nicomède</h2>
 			<p class="text-sm text-muted-foreground">
-				Deux branches via intersection droite/cercle. Boucle interieure.
+				Deux branches via intersection droite/cercle. Boucle intérieure.
 			</p>
 		</a>
 		<a
@@ -52,7 +52,7 @@
 		>
 			<h2 class="font-bold">Spirographe</h2>
 			<p class="text-sm text-muted-foreground">
-				Milieu de deux points lies par rotation. Pentagone, hexagone, etoile.
+				Milieu de deux points liés par rotation. Pentagone, hexagone, étoile.
 			</p>
 		</a>
 		<a
@@ -67,24 +67,24 @@
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
 			<h2 class="font-bold">Cercle dynamique</h2>
-			<p class="text-sm text-muted-foreground">Rayon variable avec carre inscrit.</p>
+			<p class="text-sm text-muted-foreground">Rayon variable avec carré inscrit.</p>
 		</a>
 		<a
 			href={resolve('aide-ecriture/geometrie/sliders/homothetie')}
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
-			<h2 class="font-bold">Homothetie variable</h2>
+			<h2 class="font-bold">Homothétie variable</h2>
 			<p class="text-sm text-muted-foreground">
-				Rapport k controlant la position relative. Locus avec k negatif.
+				Rapport k contrôlant la position relative. Locus avec k négatif.
 			</p>
 		</a>
 		<a
 			href={resolve('aide-ecriture/geometrie/sliders/similitude')}
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
-			<h2 class="font-bold">Similitude (rotation + homothetie)</h2>
+			<h2 class="font-bold">Similitude (rotation + homothétie)</h2>
 			<p class="text-sm text-muted-foreground">
-				Deux sliders : angle et rapport. Spirales et rosaces combinees.
+				Deux sliders : angle et rapport. Spirales et rosaces combinées.
 			</p>
 		</a>
 		<a
@@ -100,19 +100,19 @@
 			href={resolve('aide-ecriture/geometrie/sliders/integrale')}
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
-			<h2 class="font-bold">Integrale dynamique</h2>
+			<h2 class="font-bold">Intégrale dynamique</h2>
 			<p class="text-sm text-muted-foreground">
-				Aire signee sous une courbe avec bornes mobiles. Sous-regions teintees selon le signe de f.
+				Aire signée sous une courbe avec bornes mobiles. Sous-régions teintées selon le signe de f.
 			</p>
 		</a>
 		<a
 			href={resolve('aide-ecriture/geometrie/sliders/aire')}
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
-			<h2 class="font-bold">Aire geometrique vs integrale</h2>
+			<h2 class="font-bold">Aire géométrique vs intégrale</h2>
 			<p class="text-sm text-muted-foreground">
-				Difference visuelle entre l'aire geometrique (toujours positive) et l'integrale signee sur
-				la meme courbe.
+				Différence visuelle entre l'aire géométrique (toujours positive) et l'intégrale signée sur
+				la même courbe.
 			</p>
 		</a>
 		<a
@@ -121,7 +121,7 @@
 		>
 			<h2 class="font-bold">Aire entre deux courbes</h2>
 			<p class="text-sm text-muted-foreground">
-				Aire geometrique entre y = sin(x) et y = cos(x) sur un intervalle reactif. Cas pedagogique
+				Aire géométrique entre y = sin(x) et y = cos(x) sur un intervalle réactif. Cas pédagogique
 				classique de Terminale.
 			</p>
 		</a>
@@ -129,9 +129,9 @@
 			href={resolve('aide-ecriture/geometrie/sliders/integrale-improper')}
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
-			<h2 class="font-bold">Integrales generalisees (bornes infinies)</h2>
+			<h2 class="font-bold">Intégrales généralisées (bornes infinies)</h2>
 			<p class="text-sm text-muted-foreground">
-				Bornes <code>+inf</code> / <code>-inf</code> dans integrale, aire, aire_entre. 8 cas pedagogiques
+				Bornes <code>+inf</code> / <code>-inf</code> dans integrale, aire, aire_entre. 8 cas pédagogiques
 				: exp, gaussienne, Cauchy, divergent, oscillant.
 			</p>
 		</a>

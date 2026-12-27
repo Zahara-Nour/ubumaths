@@ -68,12 +68,12 @@ export const DELETE: RequestHandler = async ({ locals, params }) => {
 
 		if (fetchError || !report) {
 			// Report not found or not owned by this student
-			throw error(404, 'Signalement non trouve');
+			throw error(404, 'Signalement non trouvé');
 		}
 
 		// Step 2: Check if report is still pending
 		if (report.status !== 'pending') {
-			throw error(403, "Impossible d'annuler un signalement deja traite");
+			throw error(403, "Impossible d'annuler un signalement déjà traité");
 		}
 
 		// Step 3: Delete the report

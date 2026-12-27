@@ -380,7 +380,7 @@ export class GameState {
 						if (leveledUp) {
 							evolandStore.showDialog({
 								title: 'Niveau!',
-								message: `Vous etes maintenant niveau ${this.hero.inventory.level}!`
+								message: `Vous êtes maintenant niveau ${this.hero.inventory.level}!`
 							});
 						}
 					}

@@ -29,7 +29,7 @@ const logger = createServerLogger('(protected)/dashboard/teacher/welcome-email/+
 
 // Validate student_id query parameter
 const querySchema = z.object({
-	student_id: z.string().uuid('ID eleve invalide')
+	student_id: z.string().uuid('ID élève invalide')
 });
 
 export const load: PageServerLoad = async ({ url, locals }) => {

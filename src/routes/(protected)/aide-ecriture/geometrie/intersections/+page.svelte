@@ -225,7 +225,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionLCDsl}
 		title="Intersection droite-cercle — intersection(d, c, index)"
-		description="intersection(d, c, 1) et intersection(d, c, 2) retournent les 2 points d'intersection d'une droite et d'un cercle. Deplacez la droite (A, B) ou le centre du cercle (O)."
+		description="intersection(d, c, 1) et intersection(d, c, 2) retournent les 2 points d'intersection d'une droite et d'un cercle. Déplacez la droite (A, B) ou le centre du cercle (O)."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -236,8 +236,8 @@ style(U, couleur="rouge")`;
 
 	<DslDemo
 		dsl={intersectionCCDsl}
-		title="Intersection cercle-cercle — triangle equilateral au compas"
-		description="Construction classique a la regle et au compas : deux cercles de meme rayon centres en A et B s'intersectent en deux points P et Q formant deux triangles equilateraux."
+		title="Intersection cercle-cercle — triangle équilatéral au compas"
+		description="Construction classique à la règle et au compas : deux cercles de même rayon centrés en A et B s'intersectent en deux points P et Q formant deux triangles équilatéraux."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={50}
 		width={700}
@@ -248,8 +248,8 @@ style(U, couleur="rouge")`;
 
 	<DslDemo
 		dsl={compassBisectorDsl}
-		title="Mediatrice a la regle et au compas"
-		description="Construction de la mediatrice de AB par intersection de deux cercles : les points P et Q definissent la mediatrice, et M est le milieu. Deplacez A ou B pour voir la construction s'adapter."
+		title="Médiatrice à la règle et au compas"
+		description="Construction de la médiatrice de AB par intersection de deux cercles : les points P et Q définissent la médiatrice, et M est le milieu. Déplacez A ou B pour voir la construction s'adapter."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -260,8 +260,8 @@ style(U, couleur="rouge")`;
 
 	<DslDemo
 		dsl={intersectionMixedDsl}
-		title="Intersections combinees — droite + cercle + cercle"
-		description="Deux cercles secants avec leur axe radical (droite rouge tirets passant par P et Q). Une droite oblique coupe les deux cercles en 4 points supplementaires."
+		title="Intersections combinées — droite + cercle + cercle"
+		description="Deux cercles sécants avec leur axe radical (droite rouge tirets passant par P et Q). Une droite oblique coupe les deux cercles en 4 points supplémentaires."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -273,7 +273,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionLQDsl}
 		title="Intersection droite-conique (LQ)"
-		description="Droite coupant une ellipse (4x² + 9y² = 36). Deplacez les points A et B pour modifier la droite. Les 2 points d'intersection rouges suivent en temps reel."
+		description="Droite coupant une ellipse (4x² + 9y² = 36). Déplacez les points A et B pour modifier la droite. Les 2 points d'intersection rouges suivent en temps réel."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -285,7 +285,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionLQHyperbolaDsl}
 		title="Intersection droite-hyperbole (LQ)"
-		description="Droite coupant une hyperbole (x² - y² = 4). Deplacez A et B. Selon l'angle, la droite peut couper les deux branches, une seule, ou etre parallele a une asymptote."
+		description="Droite coupant une hyperbole (x² - y² = 4). Déplacez A et B. Selon l'angle, la droite peut couper les deux branches, une seule, ou être parallèle à une asymptote."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -297,7 +297,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionLQParabolaDsl}
 		title="Intersection droite-parabole (LQ)"
-		description="Droite coupant une parabole laterale (y² = x). Deplacez A et B pour varier le nombre d'intersections : 2 points (secante), 1 point (tangente), ou 0 (exterieure)."
+		description="Droite coupant une parabole latérale (y² = x). Déplacez A et B pour varier le nombre d'intersections : 2 points (sécante), 1 point (tangente), ou 0 (extérieure)."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -309,7 +309,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionQQDsl}
 		title="Intersection cercle-ellipse (QQ)"
-		description="Cercle (rayon 2) et ellipse (4x² + 9y² = 36). Deplacez le centre O du cercle pour voir les 4 points d'intersection rouges se deplacer."
+		description="Cercle (rayon 2) et ellipse (4x² + 9y² = 36). Déplacez le centre O du cercle pour voir les 4 points d'intersection rouges se déplacer."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -321,7 +321,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionQQEllipsesDsl}
 		title="Intersection deux ellipses (QQ)"
-		description="Deux ellipses perpendiculaires : x² + 4y² = 4 (horizontale) et 4x² + y² = 4 (verticale). 4 points d'intersection symetriques."
+		description="Deux ellipses perpendiculaires : x² + 4y² = 4 (horizontale) et 4x² + y² = 4 (verticale). 4 points d'intersection symétriques."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={60}
 		width={700}
@@ -333,7 +333,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionLFDsl}
 		title="Intersection droite-fonction (LF)"
-		description="Droite coupant une parabole y = x² - 2. Deplacez les points A et B pour modifier la droite. Les 2 points d'intersection rouges suivent en temps reel."
+		description="Droite coupant une parabole y = x² - 2. Déplacez les points A et B pour modifier la droite. Les 2 points d'intersection rouges suivent en temps réel."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -345,7 +345,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionFFDsl}
 		title="Intersection fonction-fonction (FF)"
-		description="y = sin(x) et y = x/3. Multiples points d'intersection detectes par resolution hybride (symbolique + numerique)."
+		description="y = sin(x) et y = x/3. Multiples points d'intersection détectés par résolution hybride (symbolique + numérique)."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -357,7 +357,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionLFCubicDsl}
 		title="Intersection droite-cubique (LF)"
-		description="Droite oblique coupant y = x³ - 3x. Deplacez A et B pour explorer les differentes configurations : 1, 2, ou 3 points d'intersection selon la pente de la droite."
+		description="Droite oblique coupant y = x³ - 3x. Déplacez A et B pour explorer les différentes configurations : 1, 2, ou 3 points d'intersection selon la pente de la droite."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -369,7 +369,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionLFExpDsl}
 		title="Intersection droite-exponentielle (LF)"
-		description="Droite coupant y = eˣ. Selon la position de la droite, il peut y avoir 0, 1 (tangente), ou 2 points d'intersection. Deplacez A et B pour explorer."
+		description="Droite coupant y = eˣ. Selon la position de la droite, il peut y avoir 0, 1 (tangente), ou 2 points d'intersection. Déplacez A et B pour explorer."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}
@@ -381,7 +381,7 @@ style(U, couleur="rouge")`;
 	<DslDemo
 		dsl={intersectionFFTrigDsl}
 		title="Intersection sin(x) et cos(x) (FF)"
-		description="y = sin(x) et y = cos(x) se croisent aux points ou tan(x) = 1, soit x = π/4 + kπ. 6 points d'intersection detectes dans [-10, 10]."
+		description="y = sin(x) et y = cos(x) se croisent aux points où tan(x) = 1, soit x = π/4 + kπ. 6 points d'intersection détectés dans [-10, 10]."
 		center={{ x: 0, y: 0 }}
 		pixelsPerUnit={40}
 		width={700}

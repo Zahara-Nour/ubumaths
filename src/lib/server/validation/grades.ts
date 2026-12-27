@@ -112,7 +112,7 @@ export const gradeAccessSchema = z
 		contentGrade: gradeFlexibleSchema
 	})
 	.refine((data) => hasAccessToGrade(data.userGrade, data.contentGrade), {
-		message: "L'utilisateur n'a pas acces a ce niveau"
+		message: "L'utilisateur n'a pas accès à ce niveau"
 	});
 
 /**
@@ -174,7 +174,7 @@ export const gradeUpdateSchema = z
 			);
 		},
 		{
-			message: 'Au moins une operation sur les niveaux doit etre specifiee'
+			message: 'Au moins une opération sur les niveaux doit être spécifiée'
 		}
 	)
 	.refine(

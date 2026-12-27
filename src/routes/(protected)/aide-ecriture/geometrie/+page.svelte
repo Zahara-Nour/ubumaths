@@ -20,7 +20,7 @@
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
 			<h2 class="font-bold">Modes de rendu</h2>
-			<p class="text-sm text-muted-foreground">Normal, rough, mixed, parametres rough.js</p>
+			<p class="text-sm text-muted-foreground">Normal, rough, mixed, paramètres rough.js</p>
 		</a>
 		<a
 			href={resolve('aide-ecriture/geometrie/curves')}
@@ -28,7 +28,7 @@
 		>
 			<h2 class="font-bold">Courbes et analyse</h2>
 			<p class="text-sm text-muted-foreground">
-				Droites, fonctions, tangentes, zeros/extrema, coniques, implicites
+				Droites, fonctions, tangentes, zéros/extrema, coniques, implicites
 			</p>
 		</a>
 		<a
@@ -61,7 +61,7 @@
 		>
 			<h2 class="font-bold">Vecteurs</h2>
 			<p class="text-sm text-muted-foreground">
-				Construction, operations, normes, produit scalaire
+				Construction, opérations, normes, produit scalaire
 			</p>
 		</a>
 		<a
@@ -70,16 +70,16 @@
 		>
 			<h2 class="font-bold">Transformations</h2>
 			<p class="text-sm text-muted-foreground">
-				Rotation, symetrie, translation, composition, projection, inversion
+				Rotation, symétrie, translation, composition, projection, inversion
 			</p>
 		</a>
 		<a
 			href={resolve('aide-ecriture/geometrie/conics')}
 			class="rounded-lg border p-4 hover:bg-muted"
 		>
-			<h2 class="font-bold">Coniques transformees</h2>
+			<h2 class="font-bold">Coniques transformées</h2>
 			<p class="text-sm text-muted-foreground">
-				Courbes et coniques transformees, similitude, implicites
+				Courbes et coniques transformées, similitude, implicites
 			</p>
 		</a>
 		<a
@@ -110,7 +110,7 @@
 			</p>
 		</a>
 		<a href={resolve('aide-ecriture/geometrie/lieu')} class="rounded-lg border p-4 hover:bg-muted">
-			<h2 class="font-bold">Lieu geometrique</h2>
+			<h2 class="font-bold">Lieu géométrique</h2>
 			<p class="text-sm text-muted-foreground">
 				Trajectoire d'un point quand un autre glisse sur son chemin
 			</p>
@@ -127,7 +127,7 @@
 		>
 			<h2 class="font-bold">Points remarquables du triangle</h2>
 			<p class="text-sm text-muted-foreground">
-				Centre de gravite, orthocentre, cercles inscrit/circonscrit, droite et cercle d'Euler
+				Centre de gravité, orthocentre, cercles inscrit/circonscrit, droite et cercle d'Euler
 			</p>
 		</a>
 		<a
@@ -136,7 +136,7 @@
 		>
 			<h2 class="font-bold">Sliders interactifs</h2>
 			<p class="text-sm text-muted-foreground">
-				Parametres dynamiques : rayon, angle, rapport controles par slider
+				Paramètres dynamiques : rayon, angle, rapport contrôlés par slider
 			</p>
 		</a>
 		<a
@@ -145,7 +145,7 @@
 		>
 			<h2 class="font-bold">Mesures et texte</h2>
 			<p class="text-sm text-muted-foreground">
-				Distances, angles, aires affichees sur la figure avec mesure() et texte()
+				Distances, angles, aires affichées sur la figure avec mesure() et texte()
 			</p>
 		</a>
 		<a
@@ -154,7 +154,7 @@
 		>
 			<h2 class="font-bold">Images</h2>
 			<p class="text-sm text-muted-foreground">
-				Placement d'images sur les figures : position libre, ancree a un point, deplacable
+				Placement d'images sur les figures : position libre, ancrée à un point, déplaçable
 			</p>
 		</a>
 	</div>

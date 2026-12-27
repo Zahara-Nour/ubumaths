@@ -71,7 +71,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	// Validate URL parameters
 	const paramValidation = validateStudentErrorReportParams(params);
 	if (!paramValidation.success) {
-		throw error(400, 'Parametres invalides');
+		throw error(400, 'Paramètres invalides');
 	}
 
 	const { assignmentId, exerciseId } = paramValidation.data;
@@ -81,7 +81,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	try {
 		body = await request.json();
 	} catch {
-		throw error(400, 'Corps de requete JSON invalide');
+		throw error(400, 'Corps de requête JSON invalide');
 	}
 
 	const bodyValidation = validateCreateErrorReport(body);
@@ -108,7 +108,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		}
 
 		if (!canAccess) {
-			throw error(404, 'Devoir non trouve');
+			throw error(404, 'Devoir non trouvé');
 		}
 
 		// Step 2: Get the worksheet_exercise_id by matching exercise_id and assignment's worksheet
@@ -132,7 +132,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 		if (assignmentError || !assignment) {
 			logger.error('[API] Error fetching assignment:', assignmentError);
-			throw error(404, 'Devoir non trouve');
+			throw error(404, 'Devoir non trouvé');
 		}
 
 		const worksheet = assignment.worksheets as unknown as {
@@ -143,7 +143,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 		const view = await fetchStudentAssignmentView(locals.supabase, assignmentId);
 		if (!view) {
-			throw error(404, 'Devoir non trouve');
+			throw error(404, 'Devoir non trouvé');
 		}
 
 		// Step 3: Find the worksheet_exercise by exercise_id within this worksheet
@@ -158,7 +158,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 		if (weError || !worksheetLine) {
 			logger.error('[API] Error fetching worksheet exercise:', weError);
-			throw error(404, 'Exercice non trouve dans ce devoir');
+			throw error(404, 'Exercice non trouvé dans ce devoir');
 		}
 		// Contenu : la version de la fiche (ADR 0044), celle que l'élève a vue
 		const [worksheetExercise] = await withLineContents([worksheetLine]);
@@ -194,7 +194,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 		if (countError) {
 			logger.error('[API] Error counting existing reports:', countError);
-			throw error(500, 'Erreur lors de la verification des signalements');
+			throw error(500, 'Erreur lors de la vérification des signalements');
 		}
 
 		if ((existingReportsCount ?? 0) >= MAX_REPORTS_PER_EXERCISE) {
@@ -223,11 +223,11 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		// Refus de la RLS : la ligne n'est pas dans la déclinaison de CETTE affectation (elle
 		// n'était lisible que par une autre affectation de l'élève)
 		if (insertError?.code === '42501') {
-			throw error(404, 'Exercice non trouve dans ce devoir');
+			throw error(404, 'Exercice non trouvé dans ce devoir');
 		}
 		if (insertError) {
 			logger.error('[API] Error inserting error report:', insertError);
-			throw error(500, 'Erreur lors de la creation du signalement');
+			throw error(500, 'Erreur lors de la création du signalement');
 		}
 
 		// Note: Notification is created automatically by database trigger

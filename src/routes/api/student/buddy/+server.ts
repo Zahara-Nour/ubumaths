@@ -26,7 +26,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 		return Response.json({ buddy });
 	} catch (err) {
 		logger.error('❌ [API] GET /api/student/buddy:', err);
-		throw error(500, 'Erreur lors de la recuperation du buddy');
+		throw error(500, 'Erreur lors de la récupération du buddy');
 	}
 };
 
@@ -38,7 +38,7 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 	try {
 		body = await request.json();
 	} catch {
-		throw error(400, 'Corps de requete invalide (JSON attendu)');
+		throw error(400, 'Corps de requête invalide (JSON attendu)');
 	}
 
 	const validation = chooseBuddySchema.safeParse(body);
@@ -52,8 +52,8 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 		// Écriture au client service, identité de la session. Un Palotin tiré au hasard et pas
 		// encore choisi est remplacé, gratuitement (chantier `palotin-par-defaut`).
 		const result = await chooseStudentPalotin(user.id, palotinType);
-		if (result.status === 'already') throw error(409, 'Un Palotin a deja ete choisi');
-		if (result.status === 'conflict') throw error(409, 'Choix en cours ailleurs, reessayer');
+		if (result.status === 'already') throw error(409, 'Un Palotin a déjà été choisi');
+		if (result.status === 'conflict') throw error(409, 'Choix en cours ailleurs, réessayer');
 		return Response.json(
 			{ buddy: result.buddy },
 			{ status: result.status === 'created' ? 201 : 200 }
@@ -61,6 +61,6 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 	} catch (err) {
 		if (err && typeof err === 'object' && 'status' in err) throw err;
 		logger.error('❌ [API] POST /api/student/buddy:', err);
-		throw error(500, 'Erreur lors de la creation du buddy');
+		throw error(500, 'Erreur lors de la création du buddy');
 	}
 };

@@ -484,7 +484,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 
 		// Step 4: Build export object
 		if (!profile) {
-			throw error(404, 'Profil non trouve');
+			throw error(404, 'Profil non trouvé');
 		}
 
 		// Remove sensitive fields from profile
@@ -525,7 +525,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 				exported_at: new Date().toISOString(),
 				user_id: userId,
 				format_version: '1.4',
-				gdpr_article: 'Article 20 - Droit a la portabilite',
+				gdpr_article: 'Article 20 - Droit à la portabilité',
 				categories: [
 					'profile',
 					'evaluation',
@@ -639,6 +639,6 @@ export const GET: RequestHandler = async ({ locals }) => {
 		}
 
 		logger.error('Data export failed', { userId, error: err });
-		throw error(500, "Erreur lors de l'export des donnees");
+		throw error(500, "Erreur lors de l'export des données");
 	}
 };

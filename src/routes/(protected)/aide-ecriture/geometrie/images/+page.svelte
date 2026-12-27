@@ -31,7 +31,7 @@ image("/game/monsters/hydre_tete.png", 0, 0.5, largeur=7, hauteur=4)`;
 	const draggableDsl = `image("/game/monsters/cyclope_tete.png", -1.5, 2.5, largeur=3)
 image("/game/monsters/jaguar_tete.png", 2.5, 2.5, largeur=3)
 A = point(0, -2, couleur="rouge")
-texte(A, "Deplacez les images !", dx=0.5, dy=0.5)`;
+texte(A, "Déplacez les images !", dx=0.5, dy=0.5)`;
 
 	const constructionDsl = `O = point(0, 0, couleur="bleu")
 r = slider(min=1, max=5, valeur=3, pas=0.5)
@@ -54,7 +54,7 @@ segment(B, C, couleur="jaune", epaisseur=3)`;
 B = point(3, 2, couleur="bleu")
 image("/game/monsters/dragon_tete.png", A, B)
 segment(A, B, couleur="gris", trait="tirets")
-texte(-4, 3, "Deplacez A et B !")`;
+texte(-4, 3, "Déplacez A et B !")`;
 
 	const rotationDsl = `A = point(2, -1, couleur="vert")
 B = point(4, 1, couleur="vert")
@@ -225,7 +225,7 @@ img2 = transforme(s, img)`;
 		<BackLink href="/aide-ecriture/geometrie" label="Retour à la géométrie" />
 		<h1 class="mt-2 text-2xl font-bold">Images dans les figures</h1>
 		<p class="text-muted-foreground">
-			Placement d'images sur les figures geometriques avec image(). Position libre ou ancree a un
+			Placement d'images sur les figures géométriques avec image(). Position libre ou ancrée à un
 			point, avec largeur et hauteur configurables.
 		</p>
 	</div>
@@ -233,15 +233,15 @@ img2 = transforme(s, img)`;
 	<DslDemo
 		dsl={freePositionDsl}
 		title="Image en position libre"
-		description="image(url, x, y, largeur=W) place une image centree aux coordonnees (x, y) avec une largeur en unites mathematiques."
+		description="image(url, x, y, largeur=W) place une image centrée aux coordonnées (x, y) avec une largeur en unités mathématiques."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={anchoredDsl}
-		title="Images ancrees a des points"
-		description="image(url, point, largeur=W, dx=D, dy=E) ancre l'image a un point. L'image suit le point quand on le deplace."
+		title="Images ancrées à des points"
+		description="image(url, point, largeur=W, dx=D, dy=E) ancre l'image à un point. L'image suit le point quand on le déplace."
 		width={600}
 		height={400}
 	/>
@@ -249,15 +249,15 @@ img2 = transforme(s, img)`;
 	<DslDemo
 		dsl={withHeightDsl}
 		title="Largeur et hauteur explicites"
-		description="Avec largeur et hauteur, l'image occupe exactement le rectangle specifie. Sans hauteur, le ratio naturel est preserve."
+		description="Avec largeur et hauteur, l'image occupe exactement le rectangle spécifié. Sans hauteur, le ratio naturel est préservé."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={draggableDsl}
-		title="Images deplacables"
-		description="Les images en position libre sont deplacables a la souris, comme les elements texte."
+		title="Images déplaçables"
+		description="Les images en position libre sont déplaçables à la souris, comme les éléments texte."
 		width={600}
 		height={400}
 	/>
@@ -273,7 +273,7 @@ img2 = transforme(s, img)`;
 	<DslDemo
 		dsl={fondDsl}
 		title="Image de fond (couche=&quot;fond&quot;)"
-		description="Avec couche=&quot;fond&quot;, l'image est rendue derriere toutes les constructions geometriques. Ideal pour les supports visuels."
+		description="Avec couche=&quot;fond&quot;, l'image est rendue derrière toutes les constructions géométriques. Idéal pour les supports visuels."
 		width={600}
 		height={400}
 	/>
@@ -281,7 +281,7 @@ img2 = transforme(s, img)`;
 	<DslDemo
 		dsl={twoPointDsl}
 		title="Image entre 2 points"
-		description="image(&quot;url&quot;, A, B) remplit le rectangle defini par les deux points. L'image se redimensionne quand les points bougent."
+		description="image(&quot;url&quot;, A, B) remplit le rectangle défini par les deux points. L'image se redimensionne quand les points bougent."
 		width={600}
 		height={400}
 	/>
@@ -291,15 +291,15 @@ img2 = transforme(s, img)`;
 	<DslDemo
 		dsl={rotationDsl}
 		title="Rotation — image 2 points"
-		description="Image definie par 2 coins draggables. Les rotations preservent les dimensions et l'orientation visuelle."
+		description="Image définie par 2 coins draggables. Les rotations préservent les dimensions et l'orientation visuelle."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={rotationAnchoredDsl}
-		title="Rotation — image ancree"
-		description="Image ancree au point A avec offset de centrage. Le point A tourne sur le cercle, l'image suit et tourne visuellement."
+		title="Rotation — image ancrée"
+		description="Image ancrée au point A avec offset de centrage. Le point A tourne sur le cercle, l'image suit et tourne visuellement."
 		width={600}
 		height={400}
 	/>
@@ -307,7 +307,7 @@ img2 = transforme(s, img)`;
 	<DslDemo
 		dsl={rotationFreeDsl}
 		title="Rotation — image libre"
-		description="Image en position libre (x, y). Le centre de l'image est transforme et l'image tourne visuellement."
+		description="Image en position libre (x, y). Le centre de l'image est transformé et l'image tourne visuellement."
 		width={600}
 		height={400}
 	/>
@@ -317,15 +317,15 @@ img2 = transforme(s, img)`;
 	<DslDemo
 		dsl={translation2PointDsl}
 		title="Translation — image 2 points"
-		description="Les deux coins sont translatees par le vecteur. Deplacez U ou V pour changer le vecteur."
+		description="Les deux coins sont translatés par le vecteur. Déplacez U ou V pour changer le vecteur."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={translationAnchoredDsl}
-		title="Translation — image ancree"
-		description="L'image ancree au point A est translatee. Deplacez A ou le vecteur."
+		title="Translation — image ancrée"
+		description="L'image ancrée au point A est translatée. Déplacez A ou le vecteur."
 		width={600}
 		height={400}
 	/>
@@ -333,85 +333,85 @@ img2 = transforme(s, img)`;
 	<DslDemo
 		dsl={translationFreeDsl}
 		title="Translation — image libre"
-		description="L'image libre est translatee. Deplacez l'image ou le vecteur."
+		description="L'image libre est translatée. Déplacez l'image ou le vecteur."
 		width={600}
 		height={400}
 	/>
 
-	<h2 class="mt-8 text-xl font-bold">Symetrie centrale</h2>
+	<h2 class="mt-8 text-xl font-bold">Symétrie centrale</h2>
 
 	<DslDemo
 		dsl={symCentrale2PointDsl}
-		title="Symetrie centrale — image 2 points"
-		description="Les deux coins sont reflechis par rapport au centre O. Equivalent a une rotation de 180°."
+		title="Symétrie centrale — image 2 points"
+		description="Les deux coins sont réfléchis par rapport au centre O. Équivalent à une rotation de 180°."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={symCentraleAnchoredDsl}
-		title="Symetrie centrale — image ancree"
-		description="L'image ancree est reflechie par rapport a O. Deplacez A ou O."
+		title="Symétrie centrale — image ancrée"
+		description="L'image ancrée est réfléchie par rapport à O. Déplacez A ou O."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={symCentraleFreeDsl}
-		title="Symetrie centrale — image libre"
-		description="L'image libre est reflechie par rapport a O."
+		title="Symétrie centrale — image libre"
+		description="L'image libre est réfléchie par rapport à O."
 		width={600}
 		height={400}
 	/>
 
-	<h2 class="mt-8 text-xl font-bold">Homothetie</h2>
+	<h2 class="mt-8 text-xl font-bold">Homothétie</h2>
 
 	<DslDemo
 		dsl={homothetie2PointDsl}
-		title="Homothetie — image 2 points"
-		description="Les deux coins sont dilates par rapport a O avec rapport 1.5. L'image grandit et s'eloigne."
+		title="Homothétie — image 2 points"
+		description="Les deux coins sont dilatés par rapport à O avec rapport 1.5. L'image grandit et s'éloigne."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={homothetieAnchoredDsl}
-		title="Homothetie — image ancree"
-		description="L'homothetie de rapport 2 deplace l'ancrage et double les dimensions de l'image."
+		title="Homothétie — image ancrée"
+		description="L'homothétie de rapport 2 déplace l'ancrage et double les dimensions de l'image."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={homothetieFreeDsl}
-		title="Homothetie — image libre"
-		description="L'image libre est agrandie par rapport a O avec rapport 2."
+		title="Homothétie — image libre"
+		description="L'image libre est agrandie par rapport à O avec rapport 2."
 		width={600}
 		height={400}
 	/>
 
-	<h2 class="mt-8 text-xl font-bold">Symetrie axiale</h2>
+	<h2 class="mt-8 text-xl font-bold">Symétrie axiale</h2>
 
 	<DslDemo
 		dsl={symetrie2PointDsl}
-		title="Symetrie axiale — image 2 points"
-		description="Les deux coins A et B sont reflechis par la symetrie. Deplacez A, B ou l'axe pour voir la mise a jour reactive."
+		title="Symétrie axiale — image 2 points"
+		description="Les deux coins A et B sont réfléchis par la symétrie. Déplacez A, B ou l'axe pour voir la mise à jour réactive."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={symetrieAnchoredDsl}
-		title="Symetrie axiale — image ancree"
-		description="L'image ancree au point A est reflechie. Deplacez A ou l'axe pour verifier la reactivite."
+		title="Symétrie axiale — image ancrée"
+		description="L'image ancrée au point A est réfléchie. Déplacez A ou l'axe pour vérifier la réactivité."
 		width={600}
 		height={400}
 	/>
 
 	<DslDemo
 		dsl={symetrieFreeDsl}
-		title="Symetrie axiale — image libre"
-		description="L'image en position libre est reflechie. Deplacez l'image ou l'axe."
+		title="Symétrie axiale — image libre"
+		description="L'image en position libre est réfléchie. Déplacez l'image ou l'axe."
 		width={600}
 		height={400}
 	/>

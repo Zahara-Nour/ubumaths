@@ -72,10 +72,10 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 				throw error(400, "Ce tournoi n'est pas actif");
 			}
 			if (rpcError.message?.includes('not started')) {
-				throw error(400, "Ce tournoi n'a pas encore commence");
+				throw error(400, "Ce tournoi n'a pas encore commencé");
 			}
 			if (rpcError.message?.includes('ended') || rpcError.message?.includes('termine')) {
-				throw error(400, 'Ce tournoi est termine');
+				throw error(400, 'Ce tournoi est terminé');
 			}
 			if (rpcError.message?.includes('not eligible') || rpcError.message?.includes('participer')) {
 				throw error(403, 'Non éligible pour participer à ce tournoi');
@@ -88,7 +88,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 		}
 
 		if (!data) {
-			throw error(500, 'Erreur lors du demarrage de la partie');
+			throw error(500, 'Erreur lors du démarrage de la partie');
 		}
 
 		// Type the response

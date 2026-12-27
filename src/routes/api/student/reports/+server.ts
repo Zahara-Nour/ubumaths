@@ -118,7 +118,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 
 		if (queryError) {
 			logger.error('[API] Error fetching student reports:', queryError);
-			throw error(500, 'Erreur lors de la recuperation des signalements');
+			throw error(500, 'Erreur lors de la récupération des signalements');
 		}
 
 		const allReports = (rawReports ?? []) as unknown[];
@@ -129,7 +129,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		const filtered = allReports.filter((row) => {
 			if (!isReportRow(row)) {
 				logger.error('[API] Ligne de signalement inattendue :', row);
-				throw error(500, 'Erreur de structure de donnees');
+				throw error(500, 'Erreur de structure de données');
 			}
 			if (status !== 'all' && row.status !== status) return false;
 			if (assignmentId && row.assignment_id !== assignmentId) return false;

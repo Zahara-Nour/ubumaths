@@ -254,7 +254,7 @@ describe('interpreter — loops', () => {
 
 	it('throws on too many iterations', () => {
 		expect(() => run(['pour i de 0 a 2000:', '    point(i, 0)'].join('\n'))).toThrow(
-			'1000 iterations'
+			'1000 itérations'
 		);
 	});
 });

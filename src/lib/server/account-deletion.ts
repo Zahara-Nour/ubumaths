@@ -129,7 +129,7 @@ export async function deleteStudentAccount(
 					.eq('id', auditId);
 			}
 
-			throw error(500, 'Erreur lors du nettoyage des donnees');
+			throw error(500, 'Erreur lors du nettoyage des données');
 		}
 
 		cleanupResult = data;

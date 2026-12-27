@@ -69,7 +69,7 @@ export const futureDateSchema = dateSchema.refine(
 		].join('-');
 		return date >= aujourdHui;
 	},
-	{ message: 'La date ne peut pas etre dans le passe' }
+	{ message: 'La date ne peut pas être dans le passé' }
 );
 
 /**
@@ -86,13 +86,13 @@ export const optionalDateSchema = dateSchema.nullable().optional();
  */
 export const createJournalEntrySchema = z.object({
 	classId: uuidSchema.describe('ID de la classe'),
-	entryDate: dateSchema.describe('Date de la seance'),
+	entryDate: dateSchema.describe('Date de la séance'),
 	lessonContent: z
 		.string()
 		.trim()
 		.max(
 			MAX_CONTENT_LENGTH,
-			`Le contenu du cours est trop long (max ${MAX_CONTENT_LENGTH} caracteres)`
+			`Le contenu du cours est trop long (max ${MAX_CONTENT_LENGTH} caractères)`
 		)
 		.optional()
 		.nullable(),
@@ -116,14 +116,14 @@ export const updateJournalEntrySchema = z
 			.trim()
 			.max(
 				MAX_CONTENT_LENGTH,
-				`Le contenu du cours est trop long (max ${MAX_CONTENT_LENGTH} caracteres)`
+				`Le contenu du cours est trop long (max ${MAX_CONTENT_LENGTH} caractères)`
 			)
 			.optional()
 			.nullable(),
 		isPublished: z.boolean().optional()
 	})
 	.refine((data) => Object.keys(data).length > 0, {
-		message: 'Au moins un champ doit etre fourni pour la mise a jour'
+		message: 'Au moins un champ doit être fourni pour la mise à jour'
 	});
 
 export type UpdateJournalEntryInput = z.infer<typeof updateJournalEntrySchema>;
@@ -153,7 +153,7 @@ export type ListJournalEntriesQuery = z.infer<typeof listJournalEntriesQuerySche
  */
 export const weekViewQuerySchema = z.object({
 	classId: uuidSchema.describe('ID de la classe'),
-	weekStart: dateSchema.describe('Debut de la semaine (lundi)'),
+	weekStart: dateSchema.describe('Début de la semaine (lundi)'),
 	weekEnd: dateSchema.describe('Fin de la semaine (dimanche)').optional()
 });
 
@@ -163,12 +163,12 @@ export type WeekViewQuery = z.infer<typeof weekViewQuerySchema>;
  * Schema for getting upcoming homework
  */
 export const upcomingHomeworkQuerySchema = z.object({
-	studentId: uuidSchema.describe("ID de l'eleve"),
+	studentId: uuidSchema.describe("ID de l'élève"),
 	daysAhead: z
 		.number()
-		.int('Le nombre de jours doit etre un entier')
-		.min(1, 'Le nombre de jours doit etre au moins 1')
-		.max(90, 'Le nombre de jours ne peut pas depasser 90')
+		.int('Le nombre de jours doit être un entier')
+		.min(1, 'Le nombre de jours doit être au moins 1')
+		.max(90, 'Le nombre de jours ne peut pas dépasser 90')
 		.default(14)
 });
 
@@ -306,7 +306,7 @@ export const homeworkItemSchema = z.object({
 		.string()
 		.max(
 			MAX_CONTENT_LENGTH,
-			`Le contenu d'un travail est trop long (max ${MAX_CONTENT_LENGTH} caracteres)`
+			`Le contenu d'un travail est trop long (max ${MAX_CONTENT_LENGTH} caractères)`
 		),
 	dueDate: homeworkDueDateSchema,
 	/**
@@ -317,14 +317,14 @@ export const homeworkItemSchema = z.object({
 	choices: z
 		.record(uuidSchema, uuidSchema)
 		.refine((r) => Object.keys(r).length <= MAX_CITED_WORKSHEETS, {
-			message: `Trop de fiches citees dans un travail (max ${MAX_CITED_WORKSHEETS})`
+			message: `Trop de fiches citées dans un travail (max ${MAX_CITED_WORKSHEETS})`
 		})
 		.optional()
 });
 
 export const homeworkItemsSchema = z
 	.array(homeworkItemSchema)
-	.max(MAX_HOMEWORK_ITEMS, `Trop de travaux pour une seance (maximum ${MAX_HOMEWORK_ITEMS})`);
+	.max(MAX_HOMEWORK_ITEMS, `Trop de travaux pour une séance (maximum ${MAX_HOMEWORK_ITEMS})`);
 
 export type HomeworkItemsInput = z.infer<typeof homeworkItemsSchema>;
 
@@ -465,7 +465,7 @@ export const addAssessmentSchema = z.object({
 	dueDate: homeworkDueDateSchema,
 	extraText: z
 		.string()
-		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caractères)`)
 		.default(''),
 	giveToClass: z.boolean().default(false)
 });
@@ -486,7 +486,7 @@ export const addExerciseSchema = z.object({
 	dueDate: homeworkDueDateSchema,
 	extraText: z
 		.string()
-		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caractères)`)
 		.default(''),
 	openToClass: z.boolean().default(false)
 });
@@ -505,7 +505,7 @@ export const addPythonExerciseSchema = z.object({
 	dueDate: homeworkDueDateSchema,
 	extraText: z
 		.string()
-		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caractères)`)
 		.default('')
 });
 
@@ -525,7 +525,7 @@ export const addSeriesSchema = z.object({
 	dueDate: homeworkDueDateSchema,
 	extraText: z
 		.string()
-		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caractères)`)
 		.default('')
 });
 
@@ -545,7 +545,7 @@ export const addConstructionSchema = z.object({
 	dueDate: homeworkDueDateSchema,
 	extraText: z
 		.string()
-		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caractères)`)
 		.default('')
 });
 
@@ -557,7 +557,7 @@ export const addBlocklySchema = z.object({
 	dueDate: homeworkDueDateSchema,
 	extraText: z
 		.string()
-		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caractères)`)
 		.default(''),
 	openToClass: z.boolean().default(false)
 });
@@ -570,7 +570,7 @@ export const addWorksheetSchema = z.object({
 	dueDate: homeworkDueDateSchema,
 	extraText: z
 		.string()
-		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caracteres)`)
+		.max(MAX_EXTRA_TEXT, `Texte trop long (max ${MAX_EXTRA_TEXT} caractères)`)
 		.default(''),
 	assignmentId: uuidSchema.nullable().default(null),
 	openToClass: z.boolean().default(false)

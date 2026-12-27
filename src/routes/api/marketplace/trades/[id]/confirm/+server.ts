@@ -42,7 +42,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 		.single();
 
 	if (tradeError || !trade) {
-		throw error(404, 'Echange non trouve');
+		throw error(404, 'Échange non trouvé');
 	}
 
 	// Verify user is a participant
@@ -60,7 +60,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 			success: true,
 			confirmed: true,
 			executed: trade.status === 'completed',
-			message: trade.status === 'completed' ? 'Echange deja complete' : 'Echange annule'
+			message: trade.status === 'completed' ? 'Échange déjà complété' : 'Échange annulé'
 		});
 	}
 
@@ -71,7 +71,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 
 	// Verify confirmation phase has started
 	if (!trade.confirmation_started_at) {
-		throw error(400, "La phase de confirmation n'a pas encore commence");
+		throw error(400, "La phase de confirmation n'a pas encore commencé");
 	}
 
 	// Verify confirmation hasn't expired
@@ -95,7 +95,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 			.select('id');
 
 		if (resetError || !resetRows || resetRows.length === 0) {
-			logger.error('Remise a zero de l echange expire impossible :', resetError ?? '0 ligne');
+			logger.error('Remise à zéro de l’échange expiré impossible :', resetError ?? '0 ligne');
 			throw error(
 				500,
 				"La confirmation a expiré, mais l'échange n'a pas pu être réinitialisé. Réessayer."
@@ -132,7 +132,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 		.single();
 
 	if (refetchError || !updatedTradeState) {
-		throw error(500, 'Erreur lors de la verification');
+		throw error(500, 'Erreur lors de la vérification');
 	}
 
 	// Trade may have been completed by the other user in a race condition
@@ -141,7 +141,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 			success: true,
 			confirmed: true,
 			executed: updatedTradeState.status === 'completed',
-			message: updatedTradeState.status === 'completed' ? 'Echange complete' : 'Echange annule'
+			message: updatedTradeState.status === 'completed' ? 'Échange complété' : 'Échange annulé'
 		});
 	}
 
@@ -167,7 +167,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 	// Check for RPC call error (HTTP/connection level)
 	if (rpcError) {
 		logger.error('RPC call error:', rpcError);
-		throw error(500, "Erreur lors de l'execution de l'echange");
+		throw error(500, "Erreur lors de l'exécution de l'échange");
 	}
 
 	// `execute_trade` renvoie du `jsonb` : on valide sa forme réelle plutôt que
@@ -184,7 +184,7 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 				success: true,
 				confirmed: true,
 				executed: true,
-				message: 'Echange deja complete'
+				message: 'Échange déjà complété'
 			});
 		}
 
@@ -215,12 +215,12 @@ export const POST: RequestHandler = async ({ params, locals }) => {
 	}
 
 	const initiatorName = initiatorProfile
-		? `${initiatorProfile.firstname || ''} ${initiatorProfile.lastname || ''}`.trim() || 'Un eleve'
-		: 'Un eleve';
+		? `${initiatorProfile.firstname || ''} ${initiatorProfile.lastname || ''}`.trim() || 'Un élève'
+		: 'Un élève';
 
 	const partnerName = partnerProfile
-		? `${partnerProfile.firstname || ''} ${partnerProfile.lastname || ''}`.trim() || 'Un eleve'
-		: 'Un eleve';
+		? `${partnerProfile.firstname || ''} ${partnerProfile.lastname || ''}`.trim() || 'Un élève'
+		: 'Un élève';
 
 	// Notify both participants
 	await notifyTradeCompleted(trade.initiator_id, trade.partner_id, partnerName, tradeId);
