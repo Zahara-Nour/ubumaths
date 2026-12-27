@@ -2,13 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, PR 5 en cours._
+_Mis à jour le 2026-12-27, après #4734._
 
-- **État** : PR 1 à 4 mergées, migrations en prod ; PR 2 à 4 livrées par la v0.185.0. PR 5 (S6, la dernière) codée, revue (code et sécurité, constats corrigés), PR ouverte
-- **Prochaine action** : CI verte → merge ; puis `db:migrate` (`20261227154225`) AVANT toute mise en prod, et versement du journal (chantier fini)
-- **En attente de David** : la preuve « tests rouges sans la migration » de la PR 5 demande de supprimer `busy_calendars` dans la base de TEST (refusé par le garde-fou) ; sans elle, pas de `db:migrate` autonome
-- **Pièges** : l'adresse iCloud est un secret, ni affichée ni journalisée, et les erreurs d'`ical.js` recopient les titres ; un cours reste à l'heure de Paris
-- **Worktree / branche** : `ubumaths-wt-horaires-cours-particuliers`, `feat/horaires-cours-particuliers-occupe`
+- **État** : chantier **clos**. PR 1 à 4 en ligne (v0.184.0, v0.185.0) ; PR 5 (#4734) mergée, sa
+  migration en prod. Le durable est dans `docs/systeme/comptes-classes-ecoles.md`
+- **En attente de David** : `pnpm deploy:prod`, à sa demande, pour la PR 5 ; puis l'essai avec son vrai
+  agenda iCloud (`docs/wip/verifications-manuelles.md`)
+- **Pièges** : l'adresse iCloud est un secret, ni affichée ni journalisée, et les erreurs d'`ical.js`
+  recopient les titres ; un cours reste à l'heure de Paris, converti à l'affichage seulement
+- **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-27)
 
