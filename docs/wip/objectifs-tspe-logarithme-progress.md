@@ -1,25 +1,25 @@
 ---
 title: Objectifs du chapitre « Logarithme » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 3 (brouillons créés en prod, rangement et relecture)
+status: en cours, étape 3 (brouillons rangés en prod, relecture par David)
 ---
 
 # Objectifs du chapitre « Ramener l'immense à l'échelle humaine : la fonction logarithme » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 27 objectifs et paquets validés par David le 2026-12-28 ; 71 modèles neufs créés en prod en brouillon le même jour
-  (`id` dans les fichiers), PR #4794. Migration de rangement `20261228212614`, audit de sécurité sans point bloquant. Tous vus en
-  photo ; pas de réponse tapée à l'écran (les specs vérifient).
-- **Prochaine action** : merge de la PR, `db:migrate` (lister avant), vérification en prod ; après la relecture, simuler puis
-  donner à David la publication (`publier-lot.ts --publier`) ; ensuite étape 4 (fichier d'objectifs) dans un worktree neuf.
-- **En attente de David** : relecture des 71 brouillons dans `/dev/modeles`, une fois la migration passée.
+- **État** : 27 objectifs et paquets validés par David le 2026-12-28 ; 71 modèles neufs en prod, en brouillon, rangés et tagués
+  (PR #4794 mergée, migration `20261228212614` appliquée, 71/71 vérifiés). Tous vus en photo ; pas de réponse tapée à l'écran.
+- **Prochaine action** : lire les verdicts dans `question_template_reviews`, corriger les « À revoir » (worktree neuf), simuler
+  `publier-lot.ts` sur les cinq dossiers, David lance `--publier` ; puis étape 4 (fichier d'objectifs).
+- **En attente de David** : relecture des 71 brouillons, tous à
+  `https://www.chiph.re/dev/modeles?noeud=T_SPE~b138aafc-ad8a-4c13-8865-46fa2684e888&statut=draft`.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Outils** : `docs/wip/questions/objectifs-tspe-logarithme/` ; un modèle se corrige dans `gN.py`, jamais dans le JSON ⚠️ `gN.py` efface les `id` : les remettre. Dans
   l'ordre : `python3 g1.py`, `specs.sh calculer`, `python3 msgs.py` (relancer les deux premiers s'il réécrit des messages),
   `node formules.mjs`, `python3 lire.py` ; `LOGS` = dossier des journaux.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-logarithme`, branche `feat/objectifs-tspe-logarithme`.
+- **Worktree** : retiré après le merge ; en recréer un sur `origin/main` pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
