@@ -1,18 +1,18 @@
 ---
 title: Objectifs du chapitre « Convexité » (Tle spé)
 date: 2026-12-28
-status: étape 2, les deux paquets de chaque objectif, groupe par groupe
+status: étape 3, les 54 modèles neufs à écrire
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste de 23 objectifs validée par David le 2026-12-28. Étape 2 : paquets des groupes 1 à 4 validés le même
-  jour (44 modèles à créer) ; groupe 5, le dernier, proposé.
-- **En attente de David** : la validation des paquets de « Inégalités et problèmes ».
-- **Prochaine action** : après son accord, l'étape 3, écrire les 54 modèles, un dossier par groupe
-  (`scripts/questions/tspe-objectifs-convexite-<groupe>/`).
+- **État** : la liste (23 objectifs) et les paquets des cinq groupes sont validés par David le 2026-12-28. Étape 3
+  commencée : 54 modèles neufs à écrire, aucun encore écrit.
+- **En attente de David** : rien.
+- **Prochaine action** : écrire les modèles groupe par groupe, dans `scripts/questions/tspe-objectifs-convexite-<groupe>/`,
+  par un générateur sur le modèle de `docs/wip/questions/objectifs-tspe-limites/`.
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
@@ -179,7 +179,7 @@ contient ln.
     - M'entraîner : `21840f6c`, `02253f0a`.
     - Me tester, à créer, quatre courbes proposées : tableau de f ; tableau de f′ ; tableau de f″.
 
-**Inégalités et problèmes : proposé, pas encore validé.** 10 modèles à créer, 54 en tout. `e814175b` écarté : ses v2 et
+**Inégalités et problèmes : validé par David le 2026-12-28.** 10 modèles à créer, 54 en tout. `e814175b` écarté : ses v2 et
 v7 contiennent ln.
 
 20. Courbe, tangente, sécante
