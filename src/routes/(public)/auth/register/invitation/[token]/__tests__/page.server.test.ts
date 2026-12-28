@@ -27,6 +27,7 @@ vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 vi.mock('#lib/server/private-lessons/redeem.ts', () => ({ redeemInvitation }));
 vi.mock('#lib/server/private-lessons/transfers.ts', () => ({ acceptTransfer }));
 vi.mock('#lib/server/email/brevo.ts', () => ({
+	sendLoginIdCreated: vi.fn(),
 	sendPrivateLessonTransferDone: vi.fn(),
 	sendPrivateLessonWelcomeEmail,
 	sendStudentEmailConfirmation: vi.fn()

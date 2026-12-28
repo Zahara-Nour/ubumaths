@@ -5,6 +5,13 @@ import { page, userEvent } from 'vitest/browser';
 import StudentPrivateLessons from '../StudentPrivateLessons.svelte';
 
 const ELEVE = '550e8400-e29b-41d4-a716-446655440001';
+const PROPS = {
+	studentId: ELEVE,
+	firstname: 'Jade',
+	grade: '4',
+	hasLoginId: true,
+	onloginid: () => {}
+};
 const LIBRE = {
 	school: { name: 'Akadada', hasSchoolYear: true },
 	alreadyIn: false,
@@ -47,7 +54,7 @@ describe('StudentPrivateLessons', () => {
 
 	it('demande envoyée avec le niveau actuel → « En attente du parent »', async () => {
 		repondre(LIBRE, { ...EN_ATTENTE, emailSent: true });
-		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
+		await render(StudentPrivateLessons, PROPS);
 		await userEvent.click(page.getByRole('button', { name: 'Passer en cours particulier' }));
 		await userEvent.fill(page.getByLabelText('Adresse du parent'), 'parent@exemple.fr');
 		await userEvent.click(page.getByRole('button', { name: 'Envoyer au parent' }));
@@ -68,7 +75,7 @@ describe('StudentPrivateLessons', () => {
 		repondre(LIBRE);
 		fetchMock.mockResolvedValueOnce(new Response('{"message":"Nom déjà pris"}', { status: 409 }));
 		repondre(LIBRE, { ...EN_ATTENTE, emailSent: true });
-		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
+		await render(StudentPrivateLessons, PROPS);
 		await userEvent.click(page.getByRole('button', { name: 'Passer en cours particulier' }));
 		await userEvent.fill(page.getByLabelText('Adresse du parent'), 'parent@exemple.fr');
 		await userEvent.click(page.getByRole('button', { name: 'Envoyer au parent' }));
@@ -82,7 +89,7 @@ describe('StudentPrivateLessons', () => {
 
 	it('annuler → de nouveau « Passer en cours particulier »', async () => {
 		repondre(EN_ATTENTE, LIBRE);
-		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
+		await render(StudentPrivateLessons, PROPS);
 		await userEvent.click(page.getByRole('button', { name: 'Annuler la demande' }));
 		await expect
 			.element(page.getByRole('button', { name: 'Passer en cours particulier' }))
@@ -94,7 +101,7 @@ describe('StudentPrivateLessons', () => {
 		repondre(EN_ATTENTE);
 		fetchMock.mockResolvedValueOnce(new Response('{"message":"Aucune demande"}', { status: 409 }));
 		repondre({ ...LIBRE, alreadyIn: true });
-		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
+		await render(StudentPrivateLessons, PROPS);
 		await userEvent.click(page.getByRole('button', { name: 'Renvoyer' }));
 		await expect.element(page.getByText(/En attente du parent/)).not.toBeInTheDocument();
 		expect(fetchMock).toHaveBeenCalledTimes(3);
@@ -102,8 +109,17 @@ describe('StudentPrivateLessons', () => {
 
 	it('déjà en cours particulier : rien à l’écran', async () => {
 		repondre({ ...LIBRE, alreadyIn: true });
-		await render(StudentPrivateLessons, { studentId: ELEVE, firstname: 'Jade', grade: '4' });
+		await render(StudentPrivateLessons, PROPS);
 		await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
 		await expect.element(page.getByText('Cours particuliers')).not.toBeInTheDocument();
+		await expect
+			.element(page.getByRole('button', { name: 'Créer un identifiant' }))
+			.not.toBeInTheDocument();
+	});
+
+	it('déjà en cours particulier, sans identifiant : le bouton le propose', async () => {
+		repondre({ ...LIBRE, alreadyIn: true });
+		await render(StudentPrivateLessons, { ...PROPS, hasLoginId: false });
+		await expect.element(page.getByRole('button', { name: 'Créer un identifiant' })).toBeVisible();
 	});
 });

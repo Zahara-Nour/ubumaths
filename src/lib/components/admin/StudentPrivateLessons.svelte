@@ -3,8 +3,9 @@
 	========================================================================================
 
 	Admin seulement. Le parent reçoit un lien ; rien ne change pour l'élève avant son accord (D7).
-	D'ici là : « En attente du parent », Renvoyer, Annuler. La rubrique se cache si l'élève est déjà
-	dans une classe de cours particuliers, ou si aucune école n'est réglée pour eux.
+	D'ici là : « En attente du parent », Renvoyer, Annuler. Élève déjà dans une classe de cours
+	particuliers : la rubrique ne propose qu'un identifiant, s'il n'en a pas. Elle se cache si aucune
+	école n'est réglée pour eux.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -12,6 +13,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
+	import StudentLoginId from '#lib/components/admin/StudentLoginId.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { formatGradeForDisplay, getGradeSelectItems } from '#lib/utils/grades.ts';
@@ -22,12 +24,17 @@
 	let {
 		studentId,
 		firstname,
-		grade: currentGrade
+		grade: currentGrade,
+		hasLoginId,
+		onloginid
 	}: {
 		studentId: string;
 		firstname: string | null;
 		/** Niveau actuel, proposé d'office. */
 		grade: string | null;
+		hasLoginId: boolean;
+		/** Un identifiant vient d'être créé : la fiche l'affiche. */
+		onloginid: (loginId: string) => void;
 	} = $props();
 
 	// Types
@@ -187,7 +194,11 @@
 		Cours particuliers : état illisible.
 		<Button variant="link" size="sm" class="h-auto p-0" onclick={load}>Réessayer</Button>
 	</p>
-{:else if current?.school && (current.pending || !current.alreadyIn)}
+{:else if current?.school && current.alreadyIn && !current.pending}
+	{#if !hasLoginId}
+		<StudentLoginId {studentId} oncreated={onloginid} />
+	{/if}
+{:else if current?.school}
 	<div class="space-y-2">
 		<p class="text-sm font-medium text-muted-foreground">Cours particuliers</p>
 

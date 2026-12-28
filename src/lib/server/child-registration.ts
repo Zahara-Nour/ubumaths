@@ -47,7 +47,10 @@ const MAX_CREATE_ATTEMPTS = 5;
 // Functions
 
 /** Identifiants déjà pris pour cette racine (`noelie` → {noelie042, noelie42…}). */
-async function takenLoginIds(service: ServiceClient, base: string): Promise<Set<string> | null> {
+export async function takenLoginIds(
+	service: ServiceClient,
+	base: string
+): Promise<Set<string> | null> {
 	const { data, error } = await service
 		.from('profiles')
 		.select('email')
