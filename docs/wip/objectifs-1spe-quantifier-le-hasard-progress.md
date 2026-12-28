@@ -3,11 +3,10 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
-- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe, en commençant par « Probabilités
-  conditionnelles ».
-- **En attente de David** : rien.
+- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; « Probabilités conditionnelles » est proposé.
+- **En attente de David** : valider les paquets du groupe « Probabilités conditionnelles » (n° 1 à 4).
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
-  (David les publie). Neuf modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
+  (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
   `feat/objectifs-1spe-quantifier-le-hasard`. Démarche : skill `/objectifs-chapitre`, gabarit
   [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
@@ -20,8 +19,9 @@
 - « Répéter une expérience : l'indépendance » (`2410d7cc`, brouillon) est le chapitre de 1re générale : il partage
   sans doute des modèles de questions avec celui-ci (à relever à l'étape 2).
 - 41 points du programme reliés : 33 attendus, 8 approfondissements.
-- `grades` sans `1_SPE` (2de et 1re générale seulement) : `f3e68e4b`, `4016b05c`, `cf548ea1`, `77d6fedc`, `289a085b`,
-  `94b22887`, `23b6bb77`, `406224a9`, `1317fe6f`.
+- `grades` sans `1_SPE` (2de et 1re générale seulement), liste non exhaustive : `f3e68e4b`, `4016b05c`, `cf548ea1`,
+  `77d6fedc`, `289a085b`, `94b22887`, `23b6bb77`, `406224a9`, `31096bae`, `2745226e`, `8513366b`, `462d5ee0`,
+  `1317fe6f`. Tous sont déjà dans les séries de ce chapitre.
 
 ## Les 33 objectifs (validés par David le 2026-12-28)
 
@@ -85,3 +85,28 @@
   (1SPE-345), marches aléatoires (1SPE-346), algorithmes de l'espérance, de la variance et de l'écart type (1SPE-359,
   431), fréquence des lettres (1SPE-360), fonction x ↦ E((X − x)²) (1SPE-361).
 - N° 9 n'est pas nommé par le programme de l'année ; il prolonge « distinguer P_A(B) et P_B(A) » et a déjà ses modèles.
+
+## Les deux paquets de chaque objectif (étape 2)
+
+(vN = variation N ; ids courts)
+
+**Probabilités conditionnelles : proposé le 2026-12-28, à valider.** Les 12 modèles existants de ce groupe servent aussi
+en 2de et en 1re générale, plusieurs en Terminale : aucun ne se découpe, les 11 nouveaux se créent à côté.
+
+1. Quelle probabilité décrit une phrase ou un pourcentage
+   - M'entraîner : `23b6bb77`, `406224a9`, `31096bae`.
+   - Me tester, **3 à créer**, même énoncé et mêmes quatre choix (A ; A et B ; B sachant A ; A sachant B) : la phrase donne
+     B sachant A ; A sachant B ; A et B.
+2. Probabilité conditionnelle dans un tableau croisé
+   - M'entraîner : `2745226e`, `4016b05c`, `77d6fedc`, `94b22887`.
+   - Me tester : sachant la colonne, `f3e68e4b` ; **2 à créer** : sachant la ligne ; « parmi les… », tableau sans totaux.
+3. P(A et B) quand je connais B sachant A
+   - M'entraîner : `8513366b` ; **à créer** décimaux et fractions, avec indice (d'après v1 et v3 de `289a085b`).
+   - Me tester, **2 à créer** : P(A), P(B) et une conditionnelle donnés, choisir le bon produit ; énoncé en pourcentages
+     (d'après v5 de `289a085b`).
+4. B sachant A quand je connais P(A et B)
+   - M'entraîner : `462d5ee0` ; **à créer** décimaux et fractions, avec indice (d'après v2 et v4 de `289a085b`).
+   - Me tester, **2 à créer** : P(A), P(B) et P(A et B) donnés, choisir le bon quotient ; énoncé en pourcentages.
+
+Dans aucun paquet : `289a085b` (mélange les n° 3 et 4 ; reste dans le Bilan) et `cf548ea1` (P(A) et P(A et B) dans un
+tableau, programme de 2de).
