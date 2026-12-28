@@ -1,0 +1,385 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > angles",
+		"point": "TSPE-354"
+	},
+	"title": "Calculer un angle dans l'espace : cas 2",
+	"description": "Dans un solide ; valeur arrondie.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BD), (BH)\n```\n\nEn degrés, arrondi à l'unité :\n\n$\\widehat{DBH}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "35",
+					"expectedErrors": [
+						{
+							"answer": "145",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "55",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BD}\\cdot\\overrightarrow{BH}=32$, $BD=4\\sqrt{2}$ et $BH=4\\sqrt{3}$.",
+					"$\\cos \\widehat{DBH}=\\dfrac{32}{4\\sqrt{2}\\times4\\sqrt{3}}$, donc $\\widehat{DBH}\\approx \\textcolor{{{color:primary.0}}}{ 35 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[CG]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu CG\ndroites: (IB), (IH)\n```\n\nEn degrés, arrondi à l'unité :\n\n$\\widehat{BIH}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "102",
+					"expectedErrors": [
+						{
+							"answer": "78",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "12",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IB}=-\\overrightarrow{AD}-\\dfrac{1}{2}\\overrightarrow{AE}$ et $\\overrightarrow{IH}=-\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{IB}\\cdot\\overrightarrow{IH}=-4$, $IB=2\\sqrt{5}$ et $IH=2\\sqrt{5}$.",
+					"$\\cos \\widehat{BIH}=\\dfrac{-4}{2\\sqrt{5}\\times2\\sqrt{5}}$, donc $\\widehat{BIH}\\approx \\textcolor{{{color:primary.0}}}{ 102 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=4$, $AD=3$ et $AE=2$.\n\n```solide\nforme: pave 4 3 2\nsommets: A B C D E F G H\ndroites: (CE), (CB)\n```\n\nEn degrés, arrondi à l'unité :\n\n$\\widehat{ECB}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "56",
+					"expectedErrors": [
+						{
+							"answer": "124",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "34",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CE}=-\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{CB}=-\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{CE}\\cdot\\overrightarrow{CB}=9$, $CE=\\sqrt{29}$ et $CB=3$.",
+					"$\\cos \\widehat{ECB}=\\dfrac{9}{\\sqrt{29}\\times3}$, donc $\\widehat{ECB}\\approx \\textcolor{{{color:primary.0}}}{ 56 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $2$. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[CG]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CG\ndroites: (IC), (IJ)\n```\n\nEn degrés, arrondi à l'unité :\n\n$\\widehat{CIJ}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "24",
+					"expectedErrors": [
+						{
+							"answer": "156",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "66",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IC}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{IC}\\cdot\\overrightarrow{IJ}=5$, $IC=\\sqrt{5}$ et $IJ=\\sqrt{6}$.",
+					"$\\cos \\widehat{CIJ}=\\dfrac{5}{\\sqrt{5}\\times\\sqrt{6}}$, donc $\\widehat{CIJ}\\approx \\textcolor{{{color:primary.0}}}{ 24 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $O$ est le centre du cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: O centre ABCDEFGH\ndroites: (OB), (OC)\n```\n\nEn degrés, arrondi à l'unité :\n\n$\\widehat{BOC}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "71",
+					"expectedErrors": [
+						{
+							"answer": "109",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "19",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{OB}=\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}-\\dfrac{1}{2}\\overrightarrow{AE}$ et $\\overrightarrow{OC}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}-\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{OB}\\cdot\\overrightarrow{OC}=4$, $OB=2\\sqrt{3}$ et $OC=2\\sqrt{3}$.",
+					"$\\cos \\widehat{BOC}=\\dfrac{4}{2\\sqrt{3}\\times2\\sqrt{3}}$, donc $\\widehat{BOC}\\approx \\textcolor{{{color:primary.0}}}{ 71 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[EF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu EF\ndroites: (IA), (IC)\n```\n\nEn degrés, arrondi à l'unité :\n\n$\\widehat{AIC}\\approx ?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "63",
+					"expectedErrors": [
+						{
+							"answer": "117",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "27",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IA}=-\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AE}$ et $\\overrightarrow{IC}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{IA}\\cdot\\overrightarrow{IC}=12$, $IA=2\\sqrt{5}$ et $IC=6$.",
+					"$\\cos \\widehat{AIC}=\\dfrac{12}{2\\sqrt{5}\\times6}$, donc $\\widehat{AIC}\\approx \\textcolor{{{color:primary.0}}}{ 63 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["102"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["78"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["124"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["156"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["71"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["109"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["117"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		}
+	]
+}

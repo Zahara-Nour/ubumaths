@@ -1,0 +1,384 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > angles",
+		"point": "TSPE-354"
+	},
+	"title": "Choisir la démarche pour un angle, une longueur, une distance ou une aire : cas 2",
+	"description": "Pour une distance ou une aire.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de tous les points. Pour calculer la distance du point $M$ au plan $(ABC)$, le plus direct est de :\n\n```choix\nmelanger: non\n- calculer un cosinus avec le produit scalaire\n- développer le carré d'une norme\n- chercher un projeté orthogonal\n- vérifier un angle droit par un produit scalaire nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cosinus",
+							"message": "On ne cherche pas la mesure d'un angle quelconque ici, ou il est déjà connu."
+						},
+						{
+							"answer": "1",
+							"label": "Carré d'une norme",
+							"message": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+						},
+						{
+							"answer": "3",
+							"label": "Angle droit",
+							"message": "Ici, il n'y a pas d'angle droit à démontrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance à un plan est la distance au projeté orthogonal sur ce plan.",
+					"On choisit de **chercher un projeté orthogonal**."
+				]
+			},
+			"hint": "Que cherche-t-on : un angle, une longueur, une distance ou un angle droit ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de tous les points. Pour calculer la distance du point $M$ à la droite $(AB)$, le plus direct est de :\n\n```choix\nmelanger: non\n- calculer un cosinus avec le produit scalaire\n- développer le carré d'une norme\n- chercher un projeté orthogonal\n- vérifier un angle droit par un produit scalaire nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cosinus",
+							"message": "On ne cherche pas la mesure d'un angle quelconque ici, ou il est déjà connu."
+						},
+						{
+							"answer": "1",
+							"label": "Carré d'une norme",
+							"message": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+						},
+						{
+							"answer": "3",
+							"label": "Angle droit",
+							"message": "Ici, il n'y a pas d'angle droit à démontrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance à une droite est la distance au projeté orthogonal sur cette droite.",
+					"On choisit de **chercher un projeté orthogonal**."
+				]
+			},
+			"hint": "Que cherche-t-on : un angle, une longueur, une distance ou un angle droit ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de tous les points. Pour savoir si l'aire du triangle $ABC$ est égale à la moitié de $AB\\times AC$, le plus direct est de :\n\n```choix\nmelanger: non\n- calculer un cosinus avec le produit scalaire\n- développer le carré d'une norme\n- chercher un projeté orthogonal\n- vérifier un angle droit par un produit scalaire nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cosinus",
+							"message": "On ne cherche pas la mesure d'un angle quelconque ici, ou il est déjà connu."
+						},
+						{
+							"answer": "1",
+							"label": "Carré d'une norme",
+							"message": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+						},
+						{
+							"answer": "2",
+							"label": "Projeté orthogonal",
+							"message": "Le projeté sert quand on cherche une distance à une droite ou à un plan, ou une hauteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Cette formule est vraie quand l'angle en $A$ est droit.",
+					"On choisit de **vérifier un angle droit par un produit scalaire nul**."
+				]
+			},
+			"hint": "Que cherche-t-on : un angle, une longueur, une distance ou un angle droit ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de tous les points. Pour calculer la hauteur issue de $D$ dans le tétraèdre $ABCD$, le plus direct est de :\n\n```choix\nmelanger: non\n- calculer un cosinus avec le produit scalaire\n- développer le carré d'une norme\n- chercher un projeté orthogonal\n- vérifier un angle droit par un produit scalaire nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cosinus",
+							"message": "On ne cherche pas la mesure d'un angle quelconque ici, ou il est déjà connu."
+						},
+						{
+							"answer": "1",
+							"label": "Carré d'une norme",
+							"message": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+						},
+						{
+							"answer": "3",
+							"label": "Angle droit",
+							"message": "Ici, il n'y a pas d'angle droit à démontrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La hauteur joint $D$ à son projeté orthogonal sur le plan $(ABC)$.",
+					"On choisit de **chercher un projeté orthogonal**."
+				]
+			},
+			"hint": "Que cherche-t-on : un angle, une longueur, une distance ou un angle droit ?"
+		},
+		{
+			"statement": "Dans l'espace, on connaît $AB$, $AC$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$. L'aire du triangle $ABC$ est la moitié de $AB\\times AC\\times\\sin\\widehat{BAC}$. Pour trouver l'angle $\\widehat{BAC}$, puis cette aire, le plus direct est de :\n\n```choix\nmelanger: non\n- calculer un cosinus avec le produit scalaire\n- développer le carré d'une norme\n- chercher un projeté orthogonal\n- vérifier un angle droit par un produit scalaire nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Carré d'une norme",
+							"message": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+						},
+						{
+							"answer": "2",
+							"label": "Projeté orthogonal",
+							"message": "Le projeté sert quand on cherche une distance à une droite ou à un plan, ou une hauteur."
+						},
+						{
+							"answer": "3",
+							"label": "Angle droit",
+							"message": "Ici, il n'y a pas d'angle droit à démontrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le cosinus donne l'angle, puis son sinus, donc l'aire.",
+					"On choisit de **calculer un cosinus avec le produit scalaire**."
+				]
+			},
+			"hint": "Que cherche-t-on : un angle, une longueur, une distance ou un angle droit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne cherche pas la mesure d'un angle quelconque ici, ou il est déjà connu."
+			}
+		},
+		{
+			"description": "Carré d'une norme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+			}
+		},
+		{
+			"description": "Angle droit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, il n'y a pas d'angle droit à démontrer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne cherche pas la mesure d'un angle quelconque ici, ou il est déjà connu."
+			}
+		},
+		{
+			"description": "Carré d'une norme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+			}
+		},
+		{
+			"description": "Angle droit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, il n'y a pas d'angle droit à démontrer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne cherche pas la mesure d'un angle quelconque ici, ou il est déjà connu."
+			}
+		},
+		{
+			"description": "Carré d'une norme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté sert quand on cherche une distance à une droite ou à un plan, ou une hauteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne cherche pas la mesure d'un angle quelconque ici, ou il est déjà connu."
+			}
+		},
+		{
+			"description": "Carré d'une norme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+			}
+		},
+		{
+			"description": "Angle droit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, il n'y a pas d'angle droit à démontrer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'une norme",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développer le carré d'une norme sert à trouver la longueur entre deux points ou la norme d'une somme."
+			}
+		},
+		{
+			"description": "Projeté orthogonal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté sert quand on cherche une distance à une droite ou à un plan, ou une hauteur."
+			}
+		},
+		{
+			"description": "Angle droit",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, il n'y a pas d'angle droit à démontrer."
+			}
+		}
+	]
+}

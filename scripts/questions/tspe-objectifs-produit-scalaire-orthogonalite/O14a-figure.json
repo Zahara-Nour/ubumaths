@@ -1,0 +1,443 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-563"
+	},
+	"title": "Dire si une droite est orthogonale à un plan : cas 1",
+	"description": "Sur une figure.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (EC)\nplans: (BDG)\n```\n\nOn étudie la droite $(EC)$ et le plan $(BDG)$.\n\nLa droite $(EC)$ est :\n\n```choix\nmelanger: non\n- orthogonale au plan\n- orthogonale à une seule des droites $(BD)$ et $(BG)$\n- orthogonale ni à $(BD)$, ni à $(BG)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule direction",
+							"message": "Vérifie les deux produits scalaires."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune direction",
+							"message": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EC}=\\overrightarrow{AB}+\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{BG}=\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $\\overrightarrow{EC}\\cdot\\overrightarrow{BD}=0$ et $\\overrightarrow{EC}\\cdot\\overrightarrow{BG}=0$.",
+					"$(EC)$ est orthogonale à deux droites sécantes du plan : elle est **orthogonale au plan**."
+				]
+			},
+			"hint": "Une droite est orthogonale à un plan quand elle est orthogonale à deux droites sécantes de ce plan. Fais les deux calculs."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BH)\nplans: (ACF)\n```\n\nOn étudie la droite $(BH)$ et le plan $(ACF)$.\n\nLa droite $(BH)$ est :\n\n```choix\nmelanger: non\n- orthogonale au plan\n- orthogonale à une seule des droites $(AC)$ et $(AF)$\n- orthogonale ni à $(AC)$, ni à $(AF)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule direction",
+							"message": "Vérifie les deux produits scalaires."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune direction",
+							"message": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $\\overrightarrow{BH}\\cdot\\overrightarrow{AC}=0$ et $\\overrightarrow{BH}\\cdot\\overrightarrow{AF}=0$.",
+					"$(BH)$ est orthogonale à deux droites sécantes du plan : elle est **orthogonale au plan**."
+				]
+			},
+			"hint": "Une droite est orthogonale à un plan quand elle est orthogonale à deux droites sécantes de ce plan. Fais les deux calculs."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BD)\nplans: (CAG)\n```\n\nOn étudie la droite $(BD)$ et le plan $(CAG)$.\n\nLa droite $(BD)$ est :\n\n```choix\nmelanger: non\n- orthogonale au plan\n- orthogonale à une seule des droites $(CA)$ et $(CG)$\n- orthogonale ni à $(CA)$, ni à $(CG)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule direction",
+							"message": "Vérifie les deux produits scalaires."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune direction",
+							"message": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{CA}=-\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"$\\overrightarrow{CG}=\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $\\overrightarrow{BD}\\cdot\\overrightarrow{CA}=0$ et $\\overrightarrow{BD}\\cdot\\overrightarrow{CG}=0$.",
+					"$(BD)$ est orthogonale à deux droites sécantes du plan : elle est **orthogonale au plan**."
+				]
+			},
+			"hint": "Une droite est orthogonale à un plan quand elle est orthogonale à deux droites sécantes de ce plan. Fais les deux calculs."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (CF)\nplans: (BAG)\n```\n\nOn étudie la droite $(CF)$ et le plan $(BAG)$.\n\nLa droite $(CF)$ est :\n\n```choix\nmelanger: non\n- orthogonale au plan\n- orthogonale à une seule des droites $(BA)$ et $(BG)$\n- orthogonale ni à $(BA)$, ni à $(BG)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule direction",
+							"message": "Vérifie les deux produits scalaires."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune direction",
+							"message": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CF}=-\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{BA}=-\\overrightarrow{AB}$.",
+					"$\\overrightarrow{BG}=\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $\\overrightarrow{CF}\\cdot\\overrightarrow{BA}=0$ et $\\overrightarrow{CF}\\cdot\\overrightarrow{BG}=0$.",
+					"$(CF)$ est orthogonale à deux droites sécantes du plan : elle est **orthogonale au plan**."
+				]
+			},
+			"hint": "Une droite est orthogonale à un plan quand elle est orthogonale à deux droites sécantes de ce plan. Fais les deux calculs."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=5$, $AD=3$ et $AE=2$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\ndroites: (BD)\nplans: (AEC)\n```\n\nOn étudie la droite $(BD)$ et le plan $(AEC)$.\n\nLa droite $(BD)$ est :\n\n```choix\nmelanger: non\n- orthogonale au plan\n- orthogonale à une seule des droites $(AE)$ et $(AC)$\n- orthogonale ni à $(AE)$, ni à $(AC)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonale au plan",
+							"message": "Fais les deux calculs : les deux produits scalaires doivent être nuls."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune direction",
+							"message": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $\\overrightarrow{BD}\\cdot\\overrightarrow{AE}=0$ et $\\overrightarrow{BD}\\cdot\\overrightarrow{AC}=-16$.",
+					"$(BD)$ est orthogonale à **une seule** des deux droites : elle n'est pas orthogonale au plan."
+				]
+			},
+			"hint": "Une droite est orthogonale à un plan quand elle est orthogonale à deux droites sécantes de ce plan. Fais les deux calculs."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (CE)\nplans: (ABD)\n```\n\nOn étudie la droite $(CE)$ et le plan $(ABD)$.\n\nLa droite $(CE)$ est :\n\n```choix\nmelanger: non\n- orthogonale au plan\n- orthogonale à une seule des droites $(AB)$ et $(AD)$\n- orthogonale ni à $(AB)$, ni à $(AD)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonale au plan",
+							"message": "Fais les deux calculs : les deux produits scalaires doivent être nuls."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule direction",
+							"message": "Vérifie les deux produits scalaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CE}=-\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $\\overrightarrow{CE}\\cdot\\overrightarrow{AB}=-16$ et $\\overrightarrow{CE}\\cdot\\overrightarrow{AD}=-16$.",
+					"$(CE)$ n'est orthogonale **ni à l'une, ni à l'autre**."
+				]
+			},
+			"hint": "Une droite est orthogonale à un plan quand elle est orthogonale à deux droites sécantes de ce plan. Fais les deux calculs."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BG)\nplans: (CDH)\n```\n\nOn étudie la droite $(BG)$ et le plan $(CDH)$.\n\nLa droite $(BG)$ est :\n\n```choix\nmelanger: non\n- orthogonale au plan\n- orthogonale à une seule des droites $(CD)$ et $(CH)$\n- orthogonale ni à $(CD)$, ni à $(CH)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonale au plan",
+							"message": "Fais les deux calculs : les deux produits scalaires doivent être nuls."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune direction",
+							"message": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BG}=\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{CD}=-\\overrightarrow{AB}$.",
+					"$\\overrightarrow{CH}=-\\overrightarrow{AB}+\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $\\overrightarrow{BG}\\cdot\\overrightarrow{CD}=0$ et $\\overrightarrow{BG}\\cdot\\overrightarrow{CH}=16$.",
+					"$(BG)$ est orthogonale à **une seule** des deux droites : elle n'est pas orthogonale au plan."
+				]
+			},
+			"hint": "Une droite est orthogonale à un plan quand elle est orthogonale à deux droites sécantes de ce plan. Fais les deux calculs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule direction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires."
+			}
+		},
+		{
+			"description": "Aucune direction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule direction",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires."
+			}
+		},
+		{
+			"description": "Aucune direction",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule direction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires."
+			}
+		},
+		{
+			"description": "Aucune direction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule direction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires."
+			}
+		},
+		{
+			"description": "Aucune direction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonale au plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais les deux calculs : les deux produits scalaires doivent être nuls."
+			}
+		},
+		{
+			"description": "Aucune direction",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonale au plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais les deux calculs : les deux produits scalaires doivent être nuls."
+			}
+		},
+		{
+			"description": "Une seule direction",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonale au plan",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais les deux calculs : les deux produits scalaires doivent être nuls."
+			}
+		},
+		{
+			"description": "Aucune direction",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux produits scalaires : l'un d'eux au moins est nul."
+			}
+		}
+	]
+}

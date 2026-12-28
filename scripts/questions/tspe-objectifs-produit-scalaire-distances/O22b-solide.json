@@ -1,0 +1,415 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-356"
+	},
+	"title": "Calculer la distance d'un point à une droite : cas 2",
+	"description": "Dans un solide.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BD)\n```\n\nDonne la valeur exacte. La distance de $A$ à la droite $(BD)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Distance à un point",
+							"message": "C'est la longueur $BA$ : elle ne se mesure pas perpendiculairement à la droite."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $K$ le projeté orthogonal de $A$ sur $(BD)$. $\\overrightarrow{BA}\\cdot\\overrightarrow{BD}=16$ et $BD^2=32$, donc $\\overrightarrow{BK}=\\dfrac{1}{2}\\overrightarrow{BD}$.",
+					"$BK^2=8$ et $BA^2=16$.",
+					"Le triangle $BKA$ est rectangle en $K$ : $AK^2=16-8=8$.",
+					"$AK=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{2} }$."
+				]
+			},
+			"hint": "Place le projeté orthogonal du point sur la droite, puis utilise le triangle rectangle obtenu."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $2$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BD)\n```\n\nDonne la valeur exacte. La distance de $E$ à la droite $(BD)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{6}",
+					"expectedErrors": [
+						{
+							"answer": "2\\sqrt{2}",
+							"label": "Distance à un point",
+							"message": "C'est la longueur $BE$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "\\sqrt{2}",
+							"label": "Longueur sur la droite",
+							"message": "C'est une longueur prise sur la droite, pas la distance à la droite."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $K$ le projeté orthogonal de $E$ sur $(BD)$. $\\overrightarrow{BE}\\cdot\\overrightarrow{BD}=4$ et $BD^2=8$, donc $\\overrightarrow{BK}=\\dfrac{1}{2}\\overrightarrow{BD}$.",
+					"$BK^2=2$ et $BE^2=8$.",
+					"Le triangle $BKE$ est rectangle en $K$ : $EK^2=8-2=6$.",
+					"$EK=\\textcolor{{{color:primary.0}}}{ \\sqrt{6} }$."
+				]
+			},
+			"hint": "Place le projeté orthogonal du point sur la droite, puis utilise le triangle rectangle obtenu."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $3$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BH)\n```\n\nDonne la valeur exacte. La distance de $A$ à la droite $(BH)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{6}",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Distance à un point",
+							"message": "C'est la longueur $BA$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "\\sqrt{3}",
+							"label": "Longueur sur la droite",
+							"message": "C'est une longueur prise sur la droite, pas la distance à la droite."
+						},
+						{
+							"answer": "3\\sqrt{2}",
+							"label": "Distance à un point",
+							"message": "C'est la longueur $HA$ : elle ne se mesure pas perpendiculairement à la droite."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $K$ le projeté orthogonal de $A$ sur $(BH)$. $\\overrightarrow{BA}\\cdot\\overrightarrow{BH}=9$ et $BH^2=27$, donc $\\overrightarrow{BK}=\\dfrac{1}{3}\\overrightarrow{BH}$.",
+					"$BK^2=3$ et $BA^2=9$.",
+					"Le triangle $BKA$ est rectangle en $K$ : $AK^2=9-3=6$.",
+					"$AK=\\textcolor{{{color:primary.0}}}{ \\sqrt{6} }$."
+				]
+			},
+			"hint": "Place le projeté orthogonal du point sur la droite, puis utilise le triangle rectangle obtenu."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $2$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (EB)\n```\n\nDonne la valeur exacte. La distance de $D$ à la droite $(EB)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{6}",
+					"expectedErrors": [
+						{
+							"answer": "2\\sqrt{2}",
+							"label": "Distance à un point",
+							"message": "C'est la longueur $ED$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "\\sqrt{2}",
+							"label": "Longueur sur la droite",
+							"message": "C'est une longueur prise sur la droite, pas la distance à la droite."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $K$ le projeté orthogonal de $D$ sur $(EB)$. $\\overrightarrow{ED}\\cdot\\overrightarrow{EB}=4$ et $EB^2=8$, donc $\\overrightarrow{EK}=\\dfrac{1}{2}\\overrightarrow{EB}$.",
+					"$EK^2=2$ et $ED^2=8$.",
+					"Le triangle $EKD$ est rectangle en $K$ : $DK^2=8-2=6$.",
+					"$DK=\\textcolor{{{color:primary.0}}}{ \\sqrt{6} }$."
+				]
+			},
+			"hint": "Place le projeté orthogonal du point sur la droite, puis utilise le triangle rectangle obtenu."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=2$, $AD=2$ et $AE=1$.\n\n```solide\nforme: pave 2 2 1\nsommets: A B C D E F G H\ndroites: (BH)\n```\n\nDonne la valeur exacte. La distance de $A$ à la droite $(BH)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{2\\sqrt{5}}{3}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Distance à un point",
+							"message": "C'est la longueur $BA$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "\\dfrac{4}{3}",
+							"label": "Longueur sur la droite",
+							"message": "C'est une longueur prise sur la droite, pas la distance à la droite."
+						},
+						{
+							"answer": "\\sqrt{5}",
+							"label": "Distance à un point",
+							"message": "C'est la longueur $HA$ : elle ne se mesure pas perpendiculairement à la droite."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $K$ le projeté orthogonal de $A$ sur $(BH)$. $\\overrightarrow{BA}\\cdot\\overrightarrow{BH}=4$ et $BH^2=9$, donc $\\overrightarrow{BK}=\\dfrac{4}{9}\\overrightarrow{BH}$.",
+					"$BK^2=\\dfrac{16}{9}$ et $BA^2=4$.",
+					"Le triangle $BKA$ est rectangle en $K$ : $AK^2=4-\\dfrac{16}{9}=\\dfrac{20}{9}$.",
+					"$AK=\\textcolor{{{color:primary.0}}}{ \\dfrac{2\\sqrt{5}}{3} }$."
+				]
+			},
+			"hint": "Place le projeté orthogonal du point sur la droite, puis utilise le triangle rectangle obtenu."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=4$, $AD=3$ et $AE=2$.\n\n```solide\nforme: pave 4 3 2\nsommets: A B C D E F G H\ndroites: (AC)\n```\n\nDonne la valeur exacte. La distance de $B$ à la droite $(AC)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{12}{5}",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Distance à un point",
+							"message": "C'est la longueur $AB$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "\\dfrac{16}{5}",
+							"label": "Longueur sur la droite",
+							"message": "C'est une longueur prise sur la droite, pas la distance à la droite."
+						},
+						{
+							"answer": "3",
+							"label": "Distance à un point",
+							"message": "C'est la longueur $CB$ : elle ne se mesure pas perpendiculairement à la droite."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $K$ le projeté orthogonal de $B$ sur $(AC)$. $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=16$ et $AC^2=25$, donc $\\overrightarrow{AK}=\\dfrac{16}{25}\\overrightarrow{AC}$.",
+					"$AK^2=\\dfrac{256}{25}$ et $AB^2=16$.",
+					"Le triangle $AKB$ est rectangle en $K$ : $BK^2=16-\\dfrac{256}{25}=\\dfrac{144}{25}$.",
+					"$BK=\\textcolor{{{color:primary.0}}}{ \\dfrac{12}{5} }$."
+				]
+			},
+			"hint": "Place le projeté orthogonal du point sur la droite, puis utilise le triangle rectangle obtenu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance à un point",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $BA$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance à un point",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $BE$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Longueur sur la droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une longueur prise sur la droite, pas la distance à la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance à un point",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $BA$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Longueur sur la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une longueur prise sur la droite, pas la distance à la droite."
+			}
+		},
+		{
+			"description": "Distance à un point",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $HA$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance à un point",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $ED$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Longueur sur la droite",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une longueur prise sur la droite, pas la distance à la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\dfrac{2\\sqrt{5}}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance à un point",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $BA$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Longueur sur la droite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\dfrac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une longueur prise sur la droite, pas la distance à la droite."
+			}
+		},
+		{
+			"description": "Distance à un point",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $HA$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\dfrac{12}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance à un point",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $AB$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Longueur sur la droite",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\dfrac{16}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une longueur prise sur la droite, pas la distance à la droite."
+			}
+		},
+		{
+			"description": "Distance à un point",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $CB$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		}
+	]
+}

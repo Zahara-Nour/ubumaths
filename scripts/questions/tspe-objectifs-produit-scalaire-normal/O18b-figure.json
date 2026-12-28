@@ -1,0 +1,334 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-560"
+	},
+	"title": "Dire si un point appartient à un plan donné par un vecteur normal : cas 2",
+	"description": "Sur une figure.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: EC\n```\n\n$\\mathcal{P}$ est le plan passant par $B$ et de vecteur normal $\\overrightarrow{EC}$.\n\nLe point $G$ :\n\n```choix\nmelanger: non\n- appartient au plan $\\mathcal{P}$\n- n'appartient pas au plan $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul à revoir",
+							"message": "Refais le produit scalaire : il est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BG}=\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{EC}=\\overrightarrow{AB}+\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BG}\\cdot\\overrightarrow{EC}=0$ : il est nul.",
+					"Donc $G$ $\\textcolor{{{color:primary.0}}}{ \\text{appartient} }$ au plan $\\mathcal{P}$."
+				]
+			},
+			"hint": "Le point $G$ est dans le plan quand $\\overrightarrow{BG}$ est orthogonal au vecteur normal."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BD\n```\n\n$\\mathcal{P}$ est le plan passant par $A$ et de vecteur normal $\\overrightarrow{BD}$.\n\nLe point $G$ :\n\n```choix\nmelanger: non\n- appartient au plan $\\mathcal{P}$\n- n'appartient pas au plan $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul à revoir",
+							"message": "Refais le produit scalaire : il est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{AG}\\cdot\\overrightarrow{BD}=0$ : il est nul.",
+					"Donc $G$ $\\textcolor{{{color:primary.0}}}{ \\text{appartient} }$ au plan $\\mathcal{P}$."
+				]
+			},
+			"hint": "Le point $G$ est dans le plan quand $\\overrightarrow{AG}$ est orthogonal au vecteur normal."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BH\n```\n\n$\\mathcal{P}$ est le plan passant par $C$ et de vecteur normal $\\overrightarrow{BH}$.\n\nLe point $D$ :\n\n```choix\nmelanger: non\n- appartient au plan $\\mathcal{P}$\n- n'appartient pas au plan $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Condition non vérifiée",
+							"message": "Refais le produit scalaire : il n'est pas nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CD}=-\\overrightarrow{AB}$ et $\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{CD}\\cdot\\overrightarrow{BH}=16$ : il n'est pas nul.",
+					"Donc $D$ $\\textcolor{{{color:primary.0}}}{ \\text{n'appartient pas} }$ au plan $\\mathcal{P}$."
+				]
+			},
+			"hint": "Le point $D$ est dans le plan quand $\\overrightarrow{CD}$ est orthogonal au vecteur normal."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: CF\n```\n\n$\\mathcal{P}$ est le plan passant par $E$ et de vecteur normal $\\overrightarrow{CF}$.\n\nLe point $B$ :\n\n```choix\nmelanger: non\n- appartient au plan $\\mathcal{P}$\n- n'appartient pas au plan $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Condition non vérifiée",
+							"message": "Refais le produit scalaire : il n'est pas nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EB}=\\overrightarrow{AB}-\\overrightarrow{AE}$ et $\\overrightarrow{CF}=-\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{EB}\\cdot\\overrightarrow{CF}=-16$ : il n'est pas nul.",
+					"Donc $B$ $\\textcolor{{{color:primary.0}}}{ \\text{n'appartient pas} }$ au plan $\\mathcal{P}$."
+				]
+			},
+			"hint": "Le point $B$ est dans le plan quand $\\overrightarrow{EB}$ est orthogonal au vecteur normal."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[FG]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu FG\nvecteurs: BD\n```\n\n$\\mathcal{P}$ est le plan passant par $I$ et de vecteur normal $\\overrightarrow{BD}$.\n\nLe point $J$ :\n\n```choix\nmelanger: non\n- appartient au plan $\\mathcal{P}$\n- n'appartient pas au plan $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul à revoir",
+							"message": "Refais le produit scalaire : il est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{IJ}\\cdot\\overrightarrow{BD}=0$ : il est nul.",
+					"Donc $J$ $\\textcolor{{{color:primary.0}}}{ \\text{appartient} }$ au plan $\\mathcal{P}$."
+				]
+			},
+			"hint": "Le point $J$ est dans le plan quand $\\overrightarrow{IJ}$ est orthogonal au vecteur normal."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[EH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu EH\nvecteurs: CF\n```\n\n$\\mathcal{P}$ est le plan passant par $B$ et de vecteur normal $\\overrightarrow{CF}$.\n\nLe point $I$ :\n\n```choix\nmelanger: non\n- appartient au plan $\\mathcal{P}$\n- n'appartient pas au plan $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Condition non vérifiée",
+							"message": "Refais le produit scalaire : il n'est pas nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BI}=-\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{CF}=-\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BI}\\cdot\\overrightarrow{CF}=8$ : il n'est pas nul.",
+					"Donc $I$ $\\textcolor{{{color:primary.0}}}{ \\text{n'appartient pas} }$ au plan $\\mathcal{P}$."
+				]
+			},
+			"hint": "Le point $I$ est dans le plan quand $\\overrightarrow{BI}$ est orthogonal au vecteur normal."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BC\nvecteurs: BD\n```\n\n$\\mathcal{P}$ est le plan passant par $A$ et de vecteur normal $\\overrightarrow{BD}$.\n\nLe point $I$ :\n\n```choix\nmelanger: non\n- appartient au plan $\\mathcal{P}$\n- n'appartient pas au plan $\\mathcal{P}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Condition non vérifiée",
+							"message": "Refais le produit scalaire : il n'est pas nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AI}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{AI}\\cdot\\overrightarrow{BD}=-8$ : il n'est pas nul.",
+					"Donc $I$ $\\textcolor{{{color:primary.0}}}{ \\text{n'appartient pas} }$ au plan $\\mathcal{P}$."
+				]
+			},
+			"hint": "Le point $I$ est dans le plan quand $\\overrightarrow{AI}$ est orthogonal au vecteur normal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire : il est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire : il est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition non vérifiée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition non vérifiée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire : il est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition non vérifiée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition non vérifiée",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais le produit scalaire : il n'est pas nul."
+			}
+		}
+	]
+}

@@ -1,0 +1,463 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-561"
+	},
+	"title": "Trouver un projeté orthogonal dans un solide : cas 1",
+	"description": "Sur un plan.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $O$ est le centre de la face $ABCD$ et $K$ est le centre du cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: O centre ABCD, K centre ABCDEFGH\nplans: (ACG)\n```\n\nLe projeté orthogonal de $B$ sur le plan $(ACG)$ est :\n\n```choix\n- $O$\n- $A$\n- $C$\n- $K$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est dans le plan.",
+					"$\\overrightarrow{BO}\\cdot\\overrightarrow{AC}=0$ et $\\overrightarrow{BO}\\cdot\\overrightarrow{AG}=0$ : $\\overrightarrow{BO}$ est orthogonal au plan.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ O }$."
+				]
+			},
+			"hint": "Cherche le point du plan qui forme un angle droit avec $B$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le centre de la face $BCGF$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I centre BCGF\nplans: (ABG)\n```\n\nLe projeté orthogonal de $C$ sur le plan $(ABG)$ est :\n\n```choix\n- $I$\n- $B$\n- $G$\n- $F$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Point extérieur",
+							"message": "Le projeté doit être dans le plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est dans le plan.",
+					"$\\overrightarrow{CI}\\cdot\\overrightarrow{AB}=0$ et $\\overrightarrow{CI}\\cdot\\overrightarrow{AG}=0$ : $\\overrightarrow{CI}$ est orthogonal au plan.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ I }$."
+				]
+			},
+			"hint": "Cherche le point du plan qui forme un angle droit avec $C$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $J$ est le milieu de $[BD]$ et $I$ est le point tel que $\\overrightarrow{GI}=\\dfrac{2}{3}\\overrightarrow{GJ}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: J milieu BD, I tel que GI = 2/3 GJ\nplans: (BDG)\n```\n\nLe projeté orthogonal de $E$ sur le plan $(BDG)$ est :\n\n```choix\n- $I$\n- $G$\n- $B$\n- $J$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est dans le plan.",
+					"$\\overrightarrow{EI}\\cdot\\overrightarrow{BD}=0$ et $\\overrightarrow{EI}\\cdot\\overrightarrow{BG}=0$ : $\\overrightarrow{EI}$ est orthogonal au plan.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ I }$."
+				]
+			},
+			"hint": "Cherche le point du plan qui forme un angle droit avec $E$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[AB]$ et $O$ est le centre de la face $ABCD$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, O centre ABCD\nplans: (ABC)\n```\n\nLe projeté orthogonal de $H$ sur le plan $(ABC)$ est :\n\n```choix\n- $D$\n- $A$\n- $O$\n- $E$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Point extérieur",
+							"message": "Le projeté doit être dans le plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D$ est dans le plan.",
+					"$\\overrightarrow{HD}\\cdot\\overrightarrow{AB}=0$ et $\\overrightarrow{HD}\\cdot\\overrightarrow{AC}=0$ : $\\overrightarrow{HD}$ est orthogonal au plan.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ D }$."
+				]
+			},
+			"hint": "Cherche le point du plan qui forme un angle droit avec $H$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le centre de la face $EFGH$ et $K$ est le centre du cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I centre EFGH, K centre ABCDEFGH\nplans: (ACG)\n```\n\nLe projeté orthogonal de $F$ sur le plan $(ACG)$ est :\n\n```choix\n- $I$\n- $E$\n- $G$\n- $K$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est dans le plan.",
+					"$\\overrightarrow{FI}\\cdot\\overrightarrow{AC}=0$ et $\\overrightarrow{FI}\\cdot\\overrightarrow{AG}=0$ : $\\overrightarrow{FI}$ est orthogonal au plan.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ I }$."
+				]
+			},
+			"hint": "Cherche le point du plan qui forme un angle droit avec $F$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[EF]$ et $J$ est le milieu de $[AB]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu EF, J milieu AB\nplans: (ABC)\n```\n\nLe projeté orthogonal de $I$ sur le plan $(ABC)$ est :\n\n```choix\n- $J$\n- $A$\n- $B$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Pas orthogonal",
+							"message": "Ce point est dans le plan, mais l'angle n'est pas droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$J$ est dans le plan.",
+					"$\\overrightarrow{IJ}\\cdot\\overrightarrow{AB}=0$ et $\\overrightarrow{IJ}\\cdot\\overrightarrow{AC}=0$ : $\\overrightarrow{IJ}$ est orthogonal au plan.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ J }$."
+				]
+			},
+			"hint": "Cherche le point du plan qui forme un angle droit avec $I$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Point extérieur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté doit être dans le plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Point extérieur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté doit être dans le plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est dans le plan, mais l'angle n'est pas droit."
+			}
+		}
+	]
+}

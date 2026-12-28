@@ -1,0 +1,289 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-349"
+	},
+	"title": "Dire si un vecteur est normal à un plan : cas 1",
+	"description": "Avec des coordonnées ; plan donné par trois points.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,0\\,;\\,2)$, $B(2\\,;\\,1\\,;\\,2)$, $C(1\\,;\\,2\\,;\\,3)$ et le vecteur $\\vec{n}\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}$.\n\nLe vecteur $\\vec{n}$ est :\n\n```choix\nmelanger: non\n- normal au plan $(ABC)$\n- non normal au plan $(ABC)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul à revoir",
+							"message": "Refais les deux produits scalaires : ils sont nuls."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}0\\\\2\\\\1\\end{pmatrix}$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AB}=1\\times1+(-1)\\times1+2\\times0=0$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AC}=1\\times0+(-1)\\times2+2\\times1=0$.",
+					"Il est orthogonal à deux vecteurs non colinéaires du plan : il est $\\textcolor{{{color:primary.0}}}{ \\text{normal au plan} }$."
+				]
+			},
+			"hint": "Compare ce vecteur à deux vecteurs non colinéaires du plan, par exemple $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(0\\,;\\,1\\,;\\,-1)$, $B(2\\,;\\,2\\,;\\,0)$, $C(1\\,;\\,1\\,;\\,2)$ et le vecteur $\\vec{n}\\begin{pmatrix}1\\\\-3\\\\1\\end{pmatrix}$.\n\nLe vecteur $\\vec{n}$ est :\n\n```choix\nmelanger: non\n- normal au plan $(ABC)$\n- non normal au plan $(ABC)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un seul calcul",
+							"message": "Il faut deux produits scalaires nuls : vérifie les deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}1\\\\0\\\\3\\end{pmatrix}$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AB}=1\\times2+(-3)\\times1+1\\times1=0$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AC}=1\\times1+(-3)\\times0+1\\times3=4$.",
+					"Les deux produits scalaires ne sont pas nuls tous les deux : il est $\\textcolor{{{color:primary.0}}}{ \\text{non normal au plan} }$."
+				]
+			},
+			"hint": "Compare ce vecteur à deux vecteurs non colinéaires du plan, par exemple $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(2\\,;\\,-1\\,;\\,0)$, $B(3\\,;\\,2\\,;\\,1)$, $C(4\\,;\\,-1\\,;\\,-1)$ et le vecteur $\\vec{n}\\begin{pmatrix}3\\\\-3\\\\6\\end{pmatrix}$.\n\nLe vecteur $\\vec{n}$ est :\n\n```choix\nmelanger: non\n- normal au plan $(ABC)$\n- non normal au plan $(ABC)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul à revoir",
+							"message": "Refais les deux produits scalaires : ils sont nuls."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\3\\\\1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}2\\\\0\\\\-1\\end{pmatrix}$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AB}=3\\times1+(-3)\\times3+6\\times1=0$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AC}=3\\times2+(-3)\\times0+6\\times(-1)=0$.",
+					"Il est orthogonal à deux vecteurs non colinéaires du plan : il est $\\textcolor{{{color:primary.0}}}{ \\text{normal au plan} }$."
+				]
+			},
+			"hint": "Compare ce vecteur à deux vecteurs non colinéaires du plan, par exemple $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(-1\\,;\\,2\\,;\\,1)$, $B(2\\,;\\,2\\,;\\,2)$, $C(0\\,;\\,3\\,;\\,2)$ et le vecteur $\\vec{n}\\begin{pmatrix}1\\\\2\\\\-3\\end{pmatrix}$.\n\nLe vecteur $\\vec{n}$ est :\n\n```choix\nmelanger: non\n- normal au plan $(ABC)$\n- non normal au plan $(ABC)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul à revoir",
+							"message": "Refais les deux produits scalaires : ils sont nuls."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}3\\\\0\\\\1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AB}=1\\times3+2\\times0+(-3)\\times1=0$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AC}=1\\times1+2\\times1+(-3)\\times1=0$.",
+					"Il est orthogonal à deux vecteurs non colinéaires du plan : il est $\\textcolor{{{color:primary.0}}}{ \\text{normal au plan} }$."
+				]
+			},
+			"hint": "Compare ce vecteur à deux vecteurs non colinéaires du plan, par exemple $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,1\\,;\\,1)$, $B(3\\,;\\,0\\,;\\,1)$, $C(1\\,;\\,4\\,;\\,2)$ et le vecteur $\\vec{n}\\begin{pmatrix}1\\\\2\\\\-6\\end{pmatrix}$.\n\nLe vecteur $\\vec{n}$ est :\n\n```choix\nmelanger: non\n- normal au plan $(ABC)$\n- non normal au plan $(ABC)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Calcul à revoir",
+							"message": "Refais les deux produits scalaires : ils sont nuls."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\-1\\\\0\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}0\\\\3\\\\1\\end{pmatrix}$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AB}=1\\times2+2\\times(-1)+(-6)\\times0=0$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AC}=1\\times0+2\\times3+(-6)\\times1=0$.",
+					"Il est orthogonal à deux vecteurs non colinéaires du plan : il est $\\textcolor{{{color:primary.0}}}{ \\text{normal au plan} }$."
+				]
+			},
+			"hint": "Compare ce vecteur à deux vecteurs non colinéaires du plan, par exemple $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(3\\,;\\,0\\,;\\,1)$, $B(4\\,;\\,1\\,;\\,0)$, $C(2\\,;\\,2\\,;\\,1)$ et le vecteur $\\vec{n}\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$.\n\nLe vecteur $\\vec{n}$ est :\n\n```choix\nmelanger: non\n- normal au plan $(ABC)$\n- non normal au plan $(ABC)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un seul calcul",
+							"message": "Il faut deux produits scalaires nuls : vérifie les deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\1\\\\-1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}-1\\\\2\\\\0\\end{pmatrix}$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AB}=1\\times1+1\\times1+1\\times(-1)=1$.",
+					"$\\vec{n}\\cdot\\overrightarrow{AC}=1\\times(-1)+1\\times2+1\\times0=1$.",
+					"Les deux produits scalaires ne sont pas nuls tous les deux : il est $\\textcolor{{{color:primary.0}}}{ \\text{non normal au plan} }$."
+				]
+			},
+			"hint": "Compare ce vecteur à deux vecteurs non colinéaires du plan, par exemple $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais les deux produits scalaires : ils sont nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul calcul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut deux produits scalaires nuls : vérifie les deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais les deux produits scalaires : ils sont nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais les deux produits scalaires : ils sont nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Refais les deux produits scalaires : ils sont nuls."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul calcul",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut deux produits scalaires nuls : vérifie les deux."
+			}
+		}
+	]
+}

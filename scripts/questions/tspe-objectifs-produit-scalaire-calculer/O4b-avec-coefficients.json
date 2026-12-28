@@ -1,0 +1,364 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-347"
+	},
+	"title": "Calculer la norme d'une somme ou d'une différence de vecteurs : cas 2",
+	"description": "Norme d'une combinaison linéaire de u et de v.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|=3$, $\\|\\vec{v}\\|=2$ et $\\vec{u}\\cdot\\vec{v}=1$. Donne la valeur exacte.\n\n$\\|2\\vec{u}+\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{11}",
+					"expectedErrors": [
+						{
+							"answer": "44",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "2\\sqrt{10}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit : ces vecteurs ne sont pas orthogonaux."
+						},
+						{
+							"answer": "8",
+							"label": "Normes ajoutées",
+							"message": "La norme d'une somme n'est pas la somme des normes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré : $\\|2\\vec{u}+\\vec{v}\\|^2=4\\|\\vec{u}\\|^2+4\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$\\|2\\vec{u}+\\vec{v}\\|^2=36+4+4=44$.",
+					"Une norme est positive : $\\|2\\vec{u}+\\vec{v}\\|=\\sqrt{44}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{11} }$."
+				]
+			},
+			"hint": "Calcule d'abord le carré de cette norme : développe comme une identité remarquable."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|=2$, $\\|\\vec{v}\\|=1$ et $\\vec{u}\\cdot\\vec{v}=-1$. Donne la valeur exacte.\n\n$\\|2\\vec{u}-3\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{37}",
+					"expectedErrors": [
+						{
+							"answer": "37",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "5",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit : ces vecteurs ne sont pas orthogonaux."
+						},
+						{
+							"answer": "7",
+							"label": "Normes ajoutées",
+							"message": "La norme d'une somme n'est pas la somme des normes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré : $\\|2\\vec{u}-3\\vec{v}\\|^2=4\\|\\vec{u}\\|^2-12\\,\\vec{u}\\cdot\\vec{v}+9\\|\\vec{v}\\|^2$.",
+					"$\\|2\\vec{u}-3\\vec{v}\\|^2=16+12+9=37$.",
+					"Une norme est positive : $\\|2\\vec{u}-3\\vec{v}\\|=\\textcolor{{{color:primary.0}}}{ \\sqrt{37} }$."
+				]
+			},
+			"hint": "Calcule d'abord le carré de cette norme : développe comme une identité remarquable."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|=1$, $\\|\\vec{v}\\|=3$ et $\\vec{u}\\cdot\\vec{v}=2$. Donne la valeur exacte.\n\n$\\|3\\vec{u}-\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{6}",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "3\\sqrt{2}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit : ces vecteurs ne sont pas orthogonaux."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré : $\\|3\\vec{u}-\\vec{v}\\|^2=9\\|\\vec{u}\\|^2-6\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"$\\|3\\vec{u}-\\vec{v}\\|^2=9-12+9=6$.",
+					"Une norme est positive : $\\|3\\vec{u}-\\vec{v}\\|=\\textcolor{{{color:primary.0}}}{ \\sqrt{6} }$."
+				]
+			},
+			"hint": "Calcule d'abord le carré de cette norme : développe comme une identité remarquable."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|=2$, $\\|\\vec{v}\\|=2$ et $\\vec{u}\\cdot\\vec{v}=3$. Donne la valeur exacte.\n\n$\\|\\vec{u}+2\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "32",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "2\\sqrt{5}",
+							"label": "Double produit oublié",
+							"message": "Il manque le double produit : ces vecteurs ne sont pas orthogonaux."
+						},
+						{
+							"answer": "6",
+							"label": "Normes ajoutées",
+							"message": "La norme d'une somme n'est pas la somme des normes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré : $\\|\\vec{u}+2\\vec{v}\\|^2=\\|\\vec{u}\\|^2+4\\,\\vec{u}\\cdot\\vec{v}+4\\|\\vec{v}\\|^2$.",
+					"$\\|\\vec{u}+2\\vec{v}\\|^2=4+12+16=32$.",
+					"Une norme est positive : $\\|\\vec{u}+2\\vec{v}\\|=\\sqrt{32}=\\textcolor{{{color:primary.0}}}{ 4\\sqrt{2} }$."
+				]
+			},
+			"hint": "Calcule d'abord le carré de cette norme : développe comme une identité remarquable."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|=2$, $\\|\\vec{v}\\|=1$ et $\\vec{u}$ et $\\vec{v}$ sont orthogonaux. Donne la valeur exacte.\n\n$\\|\\vec{u}-3\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{13}",
+					"expectedErrors": [
+						{
+							"answer": "13",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la norme : prends la racine carrée."
+						},
+						{
+							"answer": "5",
+							"label": "Normes ajoutées",
+							"message": "La norme d'une somme n'est pas la somme des normes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré : $\\|\\vec{u}-3\\vec{v}\\|^2=\\|\\vec{u}\\|^2-6\\,\\vec{u}\\cdot\\vec{v}+9\\|\\vec{v}\\|^2$.",
+					"$\\|\\vec{u}-3\\vec{v}\\|^2=4+9=13$.",
+					"Une norme est positive : $\\|\\vec{u}-3\\vec{v}\\|=\\textcolor{{{color:primary.0}}}{ \\sqrt{13} }$."
+				]
+			},
+			"hint": "Calcule d'abord le carré de cette norme : développe comme une identité remarquable."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2\\sqrt{11}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit : ces vecteurs ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "Normes ajoutées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La norme d'une somme n'est pas la somme des normes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{37}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit : ces vecteurs ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "Normes ajoutées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La norme d'une somme n'est pas la somme des normes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit : ces vecteurs ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le double produit : ces vecteurs ne sont pas orthogonaux."
+			}
+		},
+		{
+			"description": "Normes ajoutées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La norme d'une somme n'est pas la somme des normes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{13}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la norme : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Normes ajoutées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La norme d'une somme n'est pas la somme des normes."
+			}
+		}
+	]
+}

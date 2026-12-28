@@ -1,0 +1,427 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-351"
+	},
+	"title": "Dire si deux plans sont perpendiculaires : cas 1",
+	"description": "Avec les vecteurs normaux.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}1\\\\3\\\\5\\end{pmatrix}$.\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_1}\\cdot\\vec{n_2}=2\\times1+1\\times3+(-1)\\times5=0$.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{perpendiculaires} }$."
+				]
+			},
+			"hint": "Compare un vecteur normal de chaque plan : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}1\\\\-2\\\\3\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}-2\\\\4\\\\-6\\end{pmatrix}$.\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_2}=-2\\vec{n_1}$ : les vecteurs normaux sont colinéaires.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{parallèles} }$."
+				]
+			},
+			"hint": "Compare un vecteur normal de chaque plan : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}3\\\\-1\\\\1\\end{pmatrix}$.\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_1}\\cdot\\vec{n_2}=1\\times3+1\\times(-1)+2\\times1=4$.",
+					"Ils ne sont ni orthogonaux, ni colinéaires.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{sécants, mais pas perpendiculaires} }$."
+				]
+			},
+			"hint": "Compare un vecteur normal de chaque plan : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}4\\\\0\\\\-3\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}3\\\\5\\\\4\\end{pmatrix}$.\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_1}\\cdot\\vec{n_2}=4\\times3+0\\times5+(-3)\\times4=0$.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{perpendiculaires} }$."
+				]
+			},
+			"hint": "Compare un vecteur normal de chaque plan : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}3\\\\-6\\\\9\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}2\\\\-4\\\\6\\end{pmatrix}$.\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_2}=\\dfrac{2}{3}\\vec{n_1}$ : les vecteurs normaux sont colinéaires.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{parallèles} }$."
+				]
+			},
+			"hint": "Compare un vecteur normal de chaque plan : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}$.\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_1}\\cdot\\vec{n_2}=1\\times2+2\\times1+(-1)\\times1=3$.",
+					"Ils ne sont ni orthogonaux, ni colinéaires.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{sécants, mais pas perpendiculaires} }$."
+				]
+			},
+			"hint": "Compare un vecteur normal de chaque plan : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}-1\\\\2\\\\2\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}2\\\\3\\\\-2\\end{pmatrix}$.\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_1}\\cdot\\vec{n_2}=-1\\times2+2\\times3+2\\times(-2)=0$.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{perpendiculaires} }$."
+				]
+			},
+			"hint": "Compare un vecteur normal de chaque plan : orthogonaux, colinéaires, ou ni l'un ni l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		}
+	]
+}

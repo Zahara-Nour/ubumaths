@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-352"
+	},
+	"title": "Choisir la démarche pour démontrer une orthogonalité : cas 2",
+	"description": "Pour une droite et un plan.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de tous les points. Pour démontrer que la droite $(DE)$ est orthogonale au plan $(ABC)$, le plus direct est de montrer que :\n\n```choix\nmelanger: non\n- un seul produit scalaire est nul\n- deux produits scalaires sont nuls\n- l'une des droites est orthogonale à un plan qui contient l'autre\n- deux vecteurs sont colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un seul produit scalaire",
+							"message": "Un seul produit scalaire nul ne suffit pas : il faut deux directions du plan."
+						},
+						{
+							"answer": "2",
+							"label": "Passer par un plan",
+							"message": "On cherche une droite orthogonale à un plan, pas deux droites orthogonales."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteurs colinéaires",
+							"message": "Des vecteurs colinéaires donnent des droites parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On montre que $\\overrightarrow{DE}\\cdot\\overrightarrow{AB}=0$ et $\\overrightarrow{DE}\\cdot\\overrightarrow{AC}=0$.",
+					"On montre donc que **deux produits scalaires sont nuls**."
+				]
+			},
+			"hint": "Regarde les données, puis ce qu'on veut : deux droites, ou une droite et un plan ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé, on connaît les coordonnées de tous les points. Pour démontrer que la droite de vecteur directeur $\\vec{u}$ est orthogonale au plan $(BCD)$, le plus direct est de montrer que :\n\n```choix\nmelanger: non\n- un seul produit scalaire est nul\n- deux produits scalaires sont nuls\n- l'une des droites est orthogonale à un plan qui contient l'autre\n- deux vecteurs sont colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un seul produit scalaire",
+							"message": "Un seul produit scalaire nul ne suffit pas : il faut deux directions du plan."
+						},
+						{
+							"answer": "2",
+							"label": "Passer par un plan",
+							"message": "On cherche une droite orthogonale à un plan, pas deux droites orthogonales."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteurs colinéaires",
+							"message": "Des vecteurs colinéaires donnent des droites parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On montre que $\\vec{u}$ est orthogonal à $\\overrightarrow{BC}$ et à $\\overrightarrow{BD}$.",
+					"On montre donc que **deux produits scalaires sont nuls**."
+				]
+			},
+			"hint": "Regarde les données, puis ce qu'on veut : deux droites, ou une droite et un plan ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. Pour démontrer que la droite $(EC)$ est orthogonale au plan $(BDG)$, le plus direct est de montrer que :\n\n```choix\nmelanger: non\n- un seul produit scalaire est nul\n- deux produits scalaires sont nuls\n- l'une des droites est orthogonale à un plan qui contient l'autre\n- deux vecteurs sont colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Un seul produit scalaire",
+							"message": "Un seul produit scalaire nul ne suffit pas : il faut deux directions du plan."
+						},
+						{
+							"answer": "2",
+							"label": "Passer par un plan",
+							"message": "On cherche une droite orthogonale à un plan, pas deux droites orthogonales."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteurs colinéaires",
+							"message": "Des vecteurs colinéaires donnent des droites parallèles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On montre que $\\overrightarrow{EC}\\cdot\\overrightarrow{BD}=0$ et $\\overrightarrow{EC}\\cdot\\overrightarrow{BG}=0$.",
+					"On montre donc que **deux produits scalaires sont nuls**."
+				]
+			},
+			"hint": "Regarde les données, puis ce qu'on veut : deux droites, ou une droite et un plan ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul produit scalaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul produit scalaire nul ne suffit pas : il faut deux directions du plan."
+			}
+		},
+		{
+			"description": "Passer par un plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche une droite orthogonale à un plan, pas deux droites orthogonales."
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des vecteurs colinéaires donnent des droites parallèles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul produit scalaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul produit scalaire nul ne suffit pas : il faut deux directions du plan."
+			}
+		},
+		{
+			"description": "Passer par un plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche une droite orthogonale à un plan, pas deux droites orthogonales."
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des vecteurs colinéaires donnent des droites parallèles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul produit scalaire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul produit scalaire nul ne suffit pas : il faut deux directions du plan."
+			}
+		},
+		{
+			"description": "Passer par un plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche une droite orthogonale à un plan, pas deux droites orthogonales."
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des vecteurs colinéaires donnent des droites parallèles."
+			}
+		}
+	]
+}

@@ -501,8 +501,8 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
     L'adresse du compte est rangée dans `student_emails`, puis `auth.users` et `profiles` prennent
     l'adresse fictive ; un échec défait, le passage reste valable et l'élève garde son adresse. Il
     reçoit l'identifiant par `sendLoginIdCreated`. **Exception** : élève qui avait déjà un
-    identifiant et aucune adresse confirmée, le parent ne le lit pas (« Mot de passe oublié »
-    écrirait à ce parent, dont l'adresse a pu être mal tapée).
+    identifiant et aucune adresse confirmée, le parent ne le lit pas (l'adresse de ce
+    parent a pu être mal tapée ; « Mot de passe oublié » n'écrit qu'au parent qui a inscrit l'élève).
   - **Bouton « Créer un identifiant »** (`StudentLoginId.svelte`, admin seulement), sur la fiche d'un élève en
     cours particulier qui n'en a pas : `POST /api/admin/users/[id]/login-id`, 5 essais par heure ;
     prévient le parent (accord le plus récent) et l'élève. Adresse jamais confirmée : refus.

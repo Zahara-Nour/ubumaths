@@ -561,8 +561,12 @@ décisions R1-R4 du 2026-10-21), dans `src/lib/server/child-password.ts` :
 - **L'élève** à identifiant dont l'adresse personnelle est confirmée : le lien part à **lui**, à tout
   âge (`recipient: 'student'`, `&pour=eleve` : la page le tutoie), par le même chemin que ci-dessous.
 - **Le parent** d'un enfant à identifiant, sinon : « Mot de passe oublié » avec l'identifiant →
-  `findChildResetTarget` prend la demande `parental_consents` **la plus récente** ; le lien ne
-  part que si elle est `granted` (adresse confirmée, R1), sinon rien (réponse neutre, le prof
+  `findChildResetTarget` prend la demande `parental_consents` **la plus récente, hors passage en
+  cours particulier** : le lien reste au parent qui a inscrit l'élève (décision de David,
+  2026-12-28 ; s'il change d'adresse, mot de passe provisoire). L'accord d'un passage se reconnaît à
+  `created_at = consent_given_at` (une seule transaction, `apply_private_lesson_transfer`). Le lien ne
+  part que si la demande est `granted` (adresse confirmée, R1), ou si ce parent a accepté le passage
+  depuis la **même** adresse, sinon rien (réponse neutre, le prof
   reste le recours). Le jeton est **à nous**, jamais un jeton de GoTrue : celui de
   `auth.admin.generateLink`, présenté à `/auth/confirm` ou `/auth/v1/verify`, ouvrirait une
   session sur le compte de l'enfant (audit de la PR 3, B1). `createChildResetToken` tire 32
@@ -738,10 +742,11 @@ les données de la page. Pas de redirection d'un visiteur connecté : rien ne to
 
 **Élève qui a déjà un compte** (S3, 2026-12-27) : la même page ne demande que l'accord du parent
 (action `accept`), sans mot de passe ni CGU, et ne montre pas l'identifiant. Le compte et le mot de
-passe restent. Le parent devient le destinataire de « mot de passe oublié » d'un compte à identifiant
-sans adresse personnelle. Pour qu'un inconnu (adresse mal tapée) ne devine pas l'identifiant,
-`checkPasswordResetRateLimitByEmail` limite aussi à 10 demandes par jour tous les identifiants d'un
-même prénom, avec la même réponse neutre.
+passe restent. Ce parent ne devient **pas** le destinataire de « mot de passe oublié » : le lien reste au
+parent qui a inscrit l'élève (§ Mots de passe des élèves). Si celui-ci n'a pas confirmé son adresse
+avant le passage, le prof ne peut plus lui renvoyer de demande (un accord existe : 409) ; recours :
+mot de passe provisoire. Contre les essais d'identifiants, `checkPasswordResetRateLimitByEmail` limite
+aussi à 10 demandes par jour tous les identifiants d'un même prénom, avec la même réponse neutre.
 
 Côté prof : la page des classes affiche le code, le copie, copie le lien d'inscription
 (`classSignupPath`, `src/lib/utils/class-signup-link.ts`) ou l'ouvre en QR code

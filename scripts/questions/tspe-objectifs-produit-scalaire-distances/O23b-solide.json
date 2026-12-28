@@ -1,0 +1,394 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-562"
+	},
+	"title": "Calculer la distance d'un point à un plan : cas 2",
+	"description": "Dans un cube ; plan diagonal.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ACG)\n```\n\nDonne la valeur exacte. La distance de $B$ au plan $(ACG)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "4\\sqrt{2}",
+							"label": "Segment entier",
+							"message": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+						},
+						{
+							"answer": "4",
+							"label": "Longueur de l'arête",
+							"message": "L'arête n'est pas orthogonale à ce plan."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise partie du segment",
+							"message": "Vérifie la position du projeté sur la diagonale."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le projeté de $B$ est $O$, centre de la face $ABCD$ : $O$ est dans le plan, et $(BO)$ est orthogonale à $(AC)$ et à $(AG)$.",
+					"$BO=\\dfrac{1}{2}\\times BD$ et $BD=4\\sqrt{2}$.",
+					"La distance est $\\textcolor{{{color:primary.0}}}{ 2\\sqrt{2} }$."
+				]
+			},
+			"hint": "Cherche une diagonale issue de $B$ qui soit orthogonale au plan. Où coupe-t-elle ce plan ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $6$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABG)\n```\n\nDonne la valeur exacte. La distance de $C$ au plan $(ABG)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "6\\sqrt{2}",
+							"label": "Segment entier",
+							"message": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+						},
+						{
+							"answer": "6",
+							"label": "Longueur de l'arête",
+							"message": "L'arête n'est pas orthogonale à ce plan."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise partie du segment",
+							"message": "Vérifie la position du projeté sur la diagonale."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le projeté de $C$ est $O$, centre de la face $BCGF$ : $O$ est dans le plan, et $(CO)$ est orthogonale à $(AB)$ et à $(AG)$.",
+					"$CO=\\dfrac{1}{2}\\times CF$ et $CF=6\\sqrt{2}$.",
+					"La distance est $\\textcolor{{{color:primary.0}}}{ 3\\sqrt{2} }$."
+				]
+			},
+			"hint": "Cherche une diagonale issue de $C$ qui soit orthogonale au plan. Où coupe-t-elle ce plan ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $3$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (BDG)\n```\n\nDonne la valeur exacte. La distance de $E$ au plan $(BDG)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "3\\sqrt{3}",
+							"label": "Segment entier",
+							"message": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+						},
+						{
+							"answer": "3",
+							"label": "Longueur de l'arête",
+							"message": "L'arête n'est pas orthogonale à ce plan."
+						},
+						{
+							"answer": "\\sqrt{3}",
+							"label": "Mauvaise partie du segment",
+							"message": "Vérifie la position du projeté sur la diagonale."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le projeté de $E$ est $O$, centre de gravité du triangle $BDG$ : $O$ est dans le plan, et $(EO)$ est orthogonale à $(BD)$ et à $(BG)$.",
+					"$EO=\\dfrac{2}{3}\\times EC$ et $EC=3\\sqrt{3}$.",
+					"La distance est $\\textcolor{{{color:primary.0}}}{ 2\\sqrt{3} }$."
+				]
+			},
+			"hint": "Cherche une diagonale issue de $E$ qui soit orthogonale au plan. Où coupe-t-elle ce plan ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $6$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (BDE)\n```\n\nDonne la valeur exacte. La distance de $A$ au plan $(BDE)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "6\\sqrt{3}",
+							"label": "Segment entier",
+							"message": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+						},
+						{
+							"answer": "6",
+							"label": "Longueur de l'arête",
+							"message": "L'arête n'est pas orthogonale à ce plan."
+						},
+						{
+							"answer": "4\\sqrt{3}",
+							"label": "Mauvaise partie du segment",
+							"message": "Vérifie la position du projeté sur la diagonale."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le projeté de $A$ est $O$, centre de gravité du triangle $BDE$ : $O$ est dans le plan, et $(AO)$ est orthogonale à $(BD)$ et à $(BE)$.",
+					"$AO=\\dfrac{1}{3}\\times AG$ et $AG=6\\sqrt{3}$.",
+					"La distance est $\\textcolor{{{color:primary.0}}}{ 2\\sqrt{3} }$."
+				]
+			},
+			"hint": "Cherche une diagonale issue de $A$ qui soit orthogonale au plan. Où coupe-t-elle ce plan ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $5$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (BDH)\n```\n\nDonne la valeur exacte. La distance de $G$ au plan $(BDH)$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{5\\sqrt{2}}{2}",
+					"expectedErrors": [
+						{
+							"answer": "5\\sqrt{2}",
+							"label": "Segment entier",
+							"message": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+						},
+						{
+							"answer": "5",
+							"label": "Longueur de l'arête",
+							"message": "L'arête n'est pas orthogonale à ce plan."
+						},
+						{
+							"answer": "5/2",
+							"label": "Mauvaise partie du segment",
+							"message": "Vérifie la position du projeté sur la diagonale."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le projeté de $G$ est $O$, centre de la face $EFGH$ : $O$ est dans le plan, et $(GO)$ est orthogonale à $(BD)$ et à $(BH)$.",
+					"$GO=\\dfrac{1}{2}\\times GE$ et $GE=5\\sqrt{2}$.",
+					"La distance est $\\textcolor{{{color:primary.0}}}{ \\dfrac{5\\sqrt{2}}{2} }$."
+				]
+			},
+			"hint": "Cherche une diagonale issue de $G$ qui soit orthogonale au plan. Où coupe-t-elle ce plan ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+			}
+		},
+		{
+			"description": "Longueur de l'arête",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'arête n'est pas orthogonale à ce plan."
+			}
+		},
+		{
+			"description": "Mauvaise partie du segment",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la position du projeté sur la diagonale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+			}
+		},
+		{
+			"description": "Longueur de l'arête",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'arête n'est pas orthogonale à ce plan."
+			}
+		},
+		{
+			"description": "Mauvaise partie du segment",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la position du projeté sur la diagonale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+			}
+		},
+		{
+			"description": "Longueur de l'arête",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'arête n'est pas orthogonale à ce plan."
+			}
+		},
+		{
+			"description": "Mauvaise partie du segment",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la position du projeté sur la diagonale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+			}
+		},
+		{
+			"description": "Longueur de l'arête",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'arête n'est pas orthogonale à ce plan."
+			}
+		},
+		{
+			"description": "Mauvaise partie du segment",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la position du projeté sur la diagonale."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\dfrac{5\\sqrt{2}}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté n'est pas au bout de cette diagonale : repère où elle coupe le plan."
+			}
+		},
+		{
+			"description": "Longueur de l'arête",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'arête n'est pas orthogonale à ce plan."
+			}
+		},
+		{
+			"description": "Mauvaise partie du segment",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la position du projeté sur la diagonale."
+			}
+		}
+	]
+}

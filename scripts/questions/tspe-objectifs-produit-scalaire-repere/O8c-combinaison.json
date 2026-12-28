@@ -1,0 +1,604 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-345"
+	},
+	"title": "Calculer un produit scalaire avec des coordonnées : cas 3",
+	"description": "Produit scalaire avec une combinaison linéaire.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\\\{{u3}}\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\\\{{v3}}\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix}{{w1}}\\\\{{w2}}\\\\{{w3}}\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\left(\\vec{v}-{{k}}\\vec{w}\\right)=?$",
+			"variables": [
+				{
+					"name": "u1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["u1*w1+u2*w2+u3*w3 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u1*v1+u2*v2+u3*v3-k*(u1*w1+u2*w2+u3*w3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u1*v1+u2*v2+u3*v3-(u1*w1+u2*w2+u3*w3)}}",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient multiplie toutes les coordonnées de $\\vec{w}$."
+						},
+						{
+							"answer": "{{eval:u1*v1+u2*v2+u3*v3+k*(u1*w1+u2*w2+u3*w3)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe devant le second vecteur de la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{v}-{{k}}\\vec{w}$ a pour coordonnées $\\begin{pmatrix}{{eval:v1-k*w1}}\\\\{{eval:v2-k*w2}}\\\\{{eval:v3-k*w3}}\\end{pmatrix}$.",
+					"On ajoute les trois produits : ${{u1}}\\times{{eval:v1-k*w1;()}}$, ${{u2}}\\times{{eval:v2-k*w2;()}}$ et ${{u3}}\\times{{eval:v3-k*w3;()}}$.",
+					"$\\vec{u}\\cdot\\left(\\vec{v}-{{k}}\\vec{w}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3-k*(u1*w1+u2*w2+u3*w3)}} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de la combinaison entre parenthèses."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\\\{{u3}}\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\\\{{v3}}\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix}{{w1}}\\\\{{w2}}\\\\{{w3}}\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\left(\\vec{v}+{{k}}\\vec{w}\\right)=?$",
+			"variables": [
+				{
+					"name": "u1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["u1*w1+u2*w2+u3*w3 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u1*v1+u2*v2+u3*v3+k*(u1*w1+u2*w2+u3*w3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u1*v1+u2*v2+u3*v3+(u1*w1+u2*w2+u3*w3)}}",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient multiplie toutes les coordonnées de $\\vec{w}$."
+						},
+						{
+							"answer": "{{eval:u1*v1+u2*v2+u3*v3-k*(u1*w1+u2*w2+u3*w3)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe devant le second vecteur de la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{v}+{{k}}\\vec{w}$ a pour coordonnées $\\begin{pmatrix}{{eval:v1+k*w1}}\\\\{{eval:v2+k*w2}}\\\\{{eval:v3+k*w3}}\\end{pmatrix}$.",
+					"On ajoute les trois produits : ${{u1}}\\times{{eval:v1+k*w1;()}}$, ${{u2}}\\times{{eval:v2+k*w2;()}}$ et ${{u3}}\\times{{eval:v3+k*w3;()}}$.",
+					"$\\vec{u}\\cdot\\left(\\vec{v}+{{k}}\\vec{w}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3+k*(u1*w1+u2*w2+u3*w3)}} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de la combinaison entre parenthèses."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\\\{{u3}}\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\\\{{v3}}\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix}{{w1}}\\\\{{w2}}\\\\{{w3}}\\end{pmatrix}$.\n\n$\\left(\\vec{v}-{{k}}\\vec{w}\\right)\\cdot\\vec{u}=?$",
+			"variables": [
+				{
+					"name": "u1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["u1*w1+u2*w2+u3*w3 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u1*v1+u2*v2+u3*v3-k*(u1*w1+u2*w2+u3*w3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u1*v1+u2*v2+u3*v3-(u1*w1+u2*w2+u3*w3)}}",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient multiplie toutes les coordonnées de $\\vec{w}$."
+						},
+						{
+							"answer": "{{eval:u1*v1+u2*v2+u3*v3+k*(u1*w1+u2*w2+u3*w3)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe devant le second vecteur de la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{v}-{{k}}\\vec{w}$ a pour coordonnées $\\begin{pmatrix}{{eval:v1-k*w1}}\\\\{{eval:v2-k*w2}}\\\\{{eval:v3-k*w3}}\\end{pmatrix}$.",
+					"On ajoute les trois produits : ${{u1}}\\times{{eval:v1-k*w1;()}}$, ${{u2}}\\times{{eval:v2-k*w2;()}}$ et ${{u3}}\\times{{eval:v3-k*w3;()}}$.",
+					"$\\left(\\vec{v}-{{k}}\\vec{w}\\right)\\cdot\\vec{u}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3-k*(u1*w1+u2*w2+u3*w3)}} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de la combinaison entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "1",
+				"u2": "-2",
+				"u3": "3",
+				"v1": "4",
+				"v2": "1",
+				"v3": "-1",
+				"w1": "2",
+				"w2": "3",
+				"w3": "1",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "1",
+				"u2": "-2",
+				"u3": "3",
+				"v1": "4",
+				"v2": "1",
+				"v3": "-1",
+				"w1": "2",
+				"w2": "3",
+				"w3": "1",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient multiplie toutes les coordonnées de $\\vec{w}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "1",
+				"u2": "-2",
+				"u3": "3",
+				"v1": "4",
+				"v2": "1",
+				"v3": "-1",
+				"w1": "2",
+				"w2": "3",
+				"w3": "1",
+				"k": "2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe devant le second vecteur de la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "-3",
+				"u2": "2",
+				"u3": "1",
+				"v1": "1",
+				"v2": "-4",
+				"v3": "2",
+				"w1": "-1",
+				"w2": "2",
+				"w3": "4",
+				"k": "3"
+			},
+			"answers": ["-42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "-3",
+				"u2": "2",
+				"u3": "1",
+				"v1": "1",
+				"v2": "-4",
+				"v3": "2",
+				"w1": "-1",
+				"w2": "2",
+				"w3": "4",
+				"k": "3"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient multiplie toutes les coordonnées de $\\vec{w}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "-3",
+				"u2": "2",
+				"u3": "1",
+				"v1": "1",
+				"v2": "-4",
+				"v3": "2",
+				"w1": "-1",
+				"w2": "2",
+				"w3": "4",
+				"k": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe devant le second vecteur de la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "1",
+				"u2": "-2",
+				"u3": "3",
+				"v1": "4",
+				"v2": "1",
+				"v3": "-1",
+				"w1": "2",
+				"w2": "3",
+				"w3": "1",
+				"k": "2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "1",
+				"u2": "-2",
+				"u3": "3",
+				"v1": "4",
+				"v2": "1",
+				"v3": "-1",
+				"w1": "2",
+				"w2": "3",
+				"w3": "1",
+				"k": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient multiplie toutes les coordonnées de $\\vec{w}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "1",
+				"u2": "-2",
+				"u3": "3",
+				"v1": "4",
+				"v2": "1",
+				"v3": "-1",
+				"w1": "2",
+				"w2": "3",
+				"w3": "1",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe devant le second vecteur de la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "-3",
+				"u2": "2",
+				"u3": "1",
+				"v1": "1",
+				"v2": "-4",
+				"v3": "2",
+				"w1": "-1",
+				"w2": "2",
+				"w3": "4",
+				"k": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "-3",
+				"u2": "2",
+				"u3": "1",
+				"v1": "1",
+				"v2": "-4",
+				"v3": "2",
+				"w1": "-1",
+				"w2": "2",
+				"w3": "4",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient multiplie toutes les coordonnées de $\\vec{w}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "-3",
+				"u2": "2",
+				"u3": "1",
+				"v1": "1",
+				"v2": "-4",
+				"v3": "2",
+				"w1": "-1",
+				"w2": "2",
+				"w3": "4",
+				"k": "3"
+			},
+			"answers": ["-42"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe devant le second vecteur de la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u1": "1",
+				"u2": "-2",
+				"u3": "3",
+				"v1": "4",
+				"v2": "1",
+				"v3": "-1",
+				"w1": "2",
+				"w2": "3",
+				"w3": "1",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u1": "1",
+				"u2": "-2",
+				"u3": "3",
+				"v1": "4",
+				"v2": "1",
+				"v3": "-1",
+				"w1": "2",
+				"w2": "3",
+				"w3": "1",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient multiplie toutes les coordonnées de $\\vec{w}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"u1": "1",
+				"u2": "-2",
+				"u3": "3",
+				"v1": "4",
+				"v2": "1",
+				"v3": "-1",
+				"w1": "2",
+				"w2": "3",
+				"w3": "1",
+				"k": "2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe devant le second vecteur de la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u1": "-3",
+				"u2": "2",
+				"u3": "1",
+				"v1": "1",
+				"v2": "-4",
+				"v3": "2",
+				"w1": "-1",
+				"w2": "2",
+				"w3": "4",
+				"k": "3"
+			},
+			"answers": ["-42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u1": "-3",
+				"u2": "2",
+				"u3": "1",
+				"v1": "1",
+				"v2": "-4",
+				"v3": "2",
+				"w1": "-1",
+				"w2": "2",
+				"w3": "4",
+				"k": "3"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient multiplie toutes les coordonnées de $\\vec{w}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"u1": "-3",
+				"u2": "2",
+				"u3": "1",
+				"v1": "1",
+				"v2": "-4",
+				"v3": "2",
+				"w1": "-1",
+				"w2": "2",
+				"w3": "4",
+				"k": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe devant le second vecteur de la parenthèse."
+			}
+		}
+	]
+}
