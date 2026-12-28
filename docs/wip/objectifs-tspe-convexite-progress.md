@@ -8,10 +8,10 @@ status: étape 2, les deux paquets de chaque objectif, groupe par groupe
 
 ## Reprendre ici
 
-- **État** : liste de 23 objectifs validée par David le 2026-12-28. Étape 2 : paquets des groupes 1 et 2 validés le même
-  jour (22 modèles à créer) ; groupe 3 proposé ; groupes 4 et 5 préparés dans ce journal, pas encore montrés.
-- **En attente de David** : la validation des paquets de « Étudier la convexité par le calcul ».
-- **Prochaine action** : après son accord, lui proposer « Lire la convexité sur un graphique », puis « Inégalités et problèmes ».
+- **État** : liste de 23 objectifs validée par David le 2026-12-28. Étape 2 : paquets des groupes 1 à 3 validés le même
+  jour (34 modèles à créer) ; groupe 4 proposé ; groupe 5 préparé dans ce journal, pas encore montré.
+- **En attente de David** : la validation des paquets de « Lire la convexité sur un graphique ».
+- **Prochaine action** : après son accord, lui proposer « Inégalités et problèmes », puis l'étape 3 (écrire les modèles).
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
@@ -142,7 +142,7 @@ Tle complémentaires. Tous repris tels quels.
 
 Niveaux : `ba9f0b21` n'a que le niveau Tle complémentaires ; `9a04eb9f` et `f61ddbbb` n'ont que la 1re spé. Repris tels quels.
 
-**Étudier la convexité par le calcul : proposé, pas encore validé.** 12 modèles à créer, 34 en tout. `a3fa892a` écarté : sa v3
+**Étudier la convexité par le calcul : validé par David le 2026-12-28.** 12 modèles à créer, 34 en tout. `a3fa892a` écarté : sa v3
 contient ln.
 
 11. Calculer une dérivée seconde
@@ -160,7 +160,7 @@ contient ln.
     - Me tester, à créer : degré 3, abscisse et ordonnée (tiré de v1, v4 de `08f9ad7b`) ; f″ s'annule deux fois, mais ne change
       de signe qu'une fois (tiré de v2) ; avec une exponentielle (tiré de v3).
 
-**Lire la convexité sur un graphique : préparé, pas encore montré à David.** 10 modèles à créer, 44 en tout.
+**Lire la convexité sur un graphique : proposé, pas encore validé.** 10 modèles à créer, 44 en tout.
 
 15. Courbe de f
     - M'entraîner : `37ce7759`, `98f9d4b2`.
