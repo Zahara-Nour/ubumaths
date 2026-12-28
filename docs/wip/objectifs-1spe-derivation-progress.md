@@ -1,25 +1,26 @@
 ---
 title: Objectifs du chapitre « Dérivation » (1re spé)
 date: 2026-12-28
-status: 64 modèles neufs publiés ; fichier des 29 objectifs en PR
+status: 64 modèles neufs publiés ; fichier des 29 objectifs mergé, à écrire en prod
 ---
 
 # Objectifs du chapitre « Dérivation » (1re spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies. Les 64 modèles neufs sont validés et publiés en prod (2026-12-28). Étape 4 : fichier
-  `scripts/objectifs/chapitres/1_SPE-derivation.json` en PR (branche `feat/objectifs-1spe-derivation-fichier`).
-- **Prochaine action** : merger la PR une fois la section tranchée, faire lancer par David
-  `creer-objectifs-chapitre.ts --fichier … --publier` depuis le dépôt principal à jour, vérifier en base ; puis étape 5.
-- **En attente de David** : la section des objectifs (« Les exercices » proposée).
-- **À demander ensuite** : le retrait des 9 séries Applications et des 2 Problèmes.
+- **État** : étapes 1 à 3 finies, 64 modèles neufs publiés. Étape 4 : `scripts/objectifs/chapitres/1_SPE-derivation.json`
+  mergé (#4761), section « Les exercices » validée par David (2026-12-28).
+- **Prochaine action** : après l'écriture par David, vérifier en base (29 objectifs, 5 groupes, une section), puis étape 5.
+- **En attente de David** : lancer `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier
+scripts/objectifs/chapitres/1_SPE-derivation.json --publier`.
+- **À demander ensuite** : le retrait des 9 séries Applications et des 2 Problèmes (elles ne servent nulle part ailleurs :
+  ni autre chapitre, ni évaluation, ni devoir) ; les ôter aussi de `scripts/series/chapitres/1_SPE-derivation.json`.
   Trois de leurs modèles ne sont repris par aucun objectif : « Établir une inégalité par les variations » (V432), « Allure
   de la parabole selon le signe de a », « Déterminer la nature de l'extremum ».
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-derivation`.
+- **Worktree** : retiré au merge ; en rouvrir un du même nom pour l'étape 5.
 
 ## Relevé en prod (2026-12-28)
 
