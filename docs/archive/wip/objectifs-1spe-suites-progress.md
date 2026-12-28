@@ -2,24 +2,13 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 86 modèles neufs sont écrits
-  (`scripts/questions/1spe-objectifs-suites-<groupe>/`, produits par `docs/wip/questions/objectifs-suites-<groupe>.py`),
-  specs vertes, simulation contre la prod sans refus, 86 modèles vus à l'écran en base locale (172 variations, une
-  réponse juste jouée pour six types de saisie).
-- **Prochaine action** : PR #4756 mergée et migration de rangement en prod (2026-12-28, 86 modèles rangés, tagués, en
-  brouillon). Lire les verdicts dans `question_template_reviews`, corriger les « À revoir » (`--mettre-a-jour`), simuler
-  `publier-lot.ts` sur les six dossiers, puis étape 4 (fichier d'objectifs).
-- **En attente de David** : la relecture des 86 brouillons, trois adresses :
-  [Suites](https://www.chiph.re/dev/modeles?statut=draft&verdict=sans&noeud=1_SPE~bfe69202-e5bb-4f9b-9f5e-6ce92f176542) (77, plus un ancien brouillon),
-  [Logique](https://www.chiph.re/dev/modeles?statut=draft&verdict=sans&noeud=1_SPE~06ff2476-e4f4-4aab-9673-fc88c4f7aac1) (6),
-  [Listes Python](https://www.chiph.re/dev/modeles?statut=draft&verdict=sans&noeud=1_SPE~f104427e-c80c-4880-b58a-c7364d3eeaa2) (3).
-- **À dire à la relecture** : O32b coche les phrases qui veulent dire « pour tout » ou « il existe » au lieu de les
-  associer (le bloc `associer` exige trois étiquettes).
-- **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
-  Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
+- **État** : **terminé** le 2026-12-28 (#4756, #4760). En prod, vérifié en base : 36 objectifs en 6 groupes dans « Les
+  exercices », 189 modèles tous publiés (86 neufs) ; 12 séries retirées du modèle de chapitre, 24 restent.
+- **En attente de David** : publier les objectifs dans ses 2 classes. Les 12 séries retirées y sont encore publiées.
+- **Non vu à l'écran** : les objectifs sur la page du chapitre, une partie des corrigés détaillés, O14a et O14b après
+  leur dernière correction, une réponse juste dans les modèles à cases à cocher.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-28)
 

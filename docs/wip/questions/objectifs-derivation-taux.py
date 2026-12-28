@@ -1,6 +1,6 @@
 """Écrit les modèles neufs des objectifs « Taux de variation et nombre dérivé » (1 à 6) de la dérivation, 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-derivation-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-derivation-progress.md.
 Les titres « cas 1 » à « cas 3 » ne disent pas le cas : le titre ne doit pas aider.
 
 Usage : python3 docs/wip/questions/objectifs-derivation-taux.py scripts/questions/1spe-objectifs-derivation-taux

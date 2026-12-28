@@ -1,6 +1,6 @@
 """Écrit les modèles neufs des objectifs « Variations » (19 à 23) de la dérivation, 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-derivation-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-derivation-progress.md.
 - Objectif 19, signe constant : une phrase à choisir, pas un tableau à compléter. Un tableau vide à une seule case dirait déjà
   que le signe ne change pas.
 - Objectif 21 : la dérivée n'est jamais donnée.

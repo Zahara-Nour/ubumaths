@@ -1,6 +1,6 @@
 """Écrit les modèles neufs des objectifs « Tangente » (7 à 11) de la dérivation, 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-derivation-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-derivation-progress.md.
 
 Usage : python3 docs/wip/questions/objectifs-derivation-tangente.py scripts/questions/1spe-objectifs-derivation-tangente
 """

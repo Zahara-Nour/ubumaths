@@ -1,6 +1,6 @@
 """Écrit les 16 modèles neufs des objectifs « Suites arithmétiques » (14 à 20) des suites de 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
 
 Usage : python3 docs/wip/questions/objectifs-suites-arithmetiques.py scripts/questions/1spe-objectifs-suites-arithmetiques
 """

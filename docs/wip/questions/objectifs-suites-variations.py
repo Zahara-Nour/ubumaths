@@ -1,6 +1,6 @@
 """Écrit les 19 modèles neufs des objectifs « Graphique, variations et limite » (7 à 13) des suites de 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
 Même question et mêmes choix dans tous les cas d'un objectif ; le titre ne dit pas le cas, la description si.
 
 Usage : python3 docs/wip/questions/objectifs-suites-variations.py scripts/questions/1spe-objectifs-suites-variations

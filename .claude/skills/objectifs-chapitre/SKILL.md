@@ -97,6 +97,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Démarche, erreurs prévues, coups de pouce, sondes, essai local : couvrir-un-niveau.md § 5 à 8 et
   [enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md). `pool` n'est jamais montré à l'élève : un
   choix de mots s'écrit en bloc `choix`.
+- Pas de tableau dans une proposition de choix : il est coupé à droite sur téléphone. Le remplacer par une phrase.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
@@ -113,6 +114,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   sinon un groupe s'ouvre dans chacune et compte à part.
 - `seriesRemplacees` : id et titre des séries à retirer à l'étape 5. Les ôter **aussi** de
   `scripts/series/chapitres/<…>.json`, sinon une relance de `creer-series-chapitre.ts` les rattacherait.
+  Puis simuler ce script : le `titre` du modèle de chapitre y est parfois périmé.
 - `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier <f>` : 0 refus. PR (données seules : pas de
   revue), merge ; puis David lance la même commande avec `--publier`, depuis le dépôt principal à jour.
 - Vérifier en base : nombre, groupes, ordre, section, 0 modèle non publié. Relancer sans `--publier` : « conformes ».

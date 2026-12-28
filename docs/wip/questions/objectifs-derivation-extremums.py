@@ -1,6 +1,6 @@
 """Écrit les modèles neufs des objectifs « Extremums, inégalités et problèmes » (24 à 29) de la dérivation, 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-derivation-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-derivation-progress.md.
 Aucune fonction exponentielle : elle vient dans un chapitre suivant (3fa3af6c, variation 2, n'est pas repris).
 
 Usage : python3 docs/wip/questions/objectifs-derivation-extremums.py scripts/questions/1spe-objectifs-derivation-extremums
