@@ -1,0 +1,181 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques",
+		"point": "1SPE-372"
+	},
+	"title": "Passer d'une suite arithmétique à une droite",
+	"description": "u₀ ou u₁, et r → équation.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est arithmétique, avec $u_0={{b}}$ et de raison ${{r}}$.\n\nLes points qui la représentent sont sur la droite d'équation $y=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..12;±"
+				}
+			],
+			"conditions": ["b != r", "b+r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}x{{b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{b}}x{{r;+}}",
+							"label": "Nombres échangés",
+							"message": "La raison est le coefficient directeur de la droite."
+						},
+						{
+							"answer": "{{r}}x{{eval:b+r;+}}",
+							"label": "Décalage",
+							"message": "Le point d'abscisse $0$ a pour ordonnée $u_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n={{b}}{{r;+}}n$ : le point d'abscisse $n$ est sur la droite d'équation $y={{r}}x{{b;+}}$."
+				]
+			},
+			"hint": "La raison donne le coefficient directeur. Que donne $u_0$ ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est arithmétique, avec $u_1={{c}}$ et de raison ${{r}}$.\n\nLes points qui la représentent sont sur la droite d'équation $y=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..12;±"
+				}
+			],
+			"conditions": ["c != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}x{{eval:c-r;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{r}}x{{c;+}}",
+							"label": "u₁ pris pour u₀",
+							"message": "C'est $u_1$ qui est donné : trouve d'abord $u_0$."
+						},
+						{
+							"answer": "{{c}}x{{r;+}}",
+							"label": "Nombres échangés",
+							"message": "La raison est le coefficient directeur de la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_0=u_1-r={{eval:c-r}}$.",
+					"La droite a pour équation $y={{r}}x{{eval:c-r;+}}$."
+				]
+			},
+			"hint": "Trouve d'abord $u_0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"b": "7"
+			},
+			"answers": ["-3x+7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"b": "7"
+			},
+			"answers": ["7x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le coefficient directeur de la droite."
+			}
+		},
+		{
+			"description": "Décalage",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"b": "7"
+			},
+			"answers": ["-3x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point d'abscisse $0$ a pour ordonnée $u_0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"c": "9"
+			},
+			"answers": ["4x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u₁ pris pour u₀",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"c": "9"
+			},
+			"answers": ["4x+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_1$ qui est donné : trouve d'abord $u_0$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"c": "9"
+			},
+			"answers": ["9x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le coefficient directeur de la droite."
+			}
+		}
+	]
+}

@@ -1,0 +1,131 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > terme général",
+		"point": "1SPE-224"
+	},
+	"title": "Écrire le terme général d'une suite arithmétique : cas 3",
+	"description": "Deux termes.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est arithmétique, avec $u_{ {{p}} }={{c}}$ et $u_{ {{m}} }={{f}}$.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "c",
+					"expression": "1..20;±"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c+d*r"
+				}
+			],
+			"conditions": ["c-p*r != 0", "c-p*d*r != 0", "f != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c-p*r}}{{r;+}}n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}{{r;+}}n",
+							"label": "Rang oublié",
+							"message": "Vérifie ta formule avec le terme donné."
+						},
+						{
+							"answer": "{{eval:c-p*d*r}}{{eval:d*r;+}}n",
+							"label": "Écart pris pour la raison",
+							"message": "L'écart entre les deux termes compte ${{d}}$ fois la raison."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$r=\\dfrac{ {{f}}-{{c;()}} }{ {{m}}-{{p}} }={{r}}$.",
+					"$u_n={{c}}{{r;+}}(n-{{p}})={{eval:c-p*r}}{{r;+}}n$."
+				]
+			},
+			"hint": "Trouve d'abord la raison : combien de fois l'ajoute-t-on entre les deux termes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"d": "2",
+				"c": "5",
+				"m": "6",
+				"f": "-1"
+			},
+			"answers": ["17-3n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"d": "2",
+				"c": "5",
+				"m": "6",
+				"f": "-1"
+			},
+			"answers": ["5-3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le terme donné."
+			}
+		},
+		{
+			"description": "Écart pris pour la raison",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"d": "2",
+				"c": "5",
+				"m": "6",
+				"f": "-1"
+			},
+			"answers": ["29-6n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart entre les deux termes compte $2$ fois la raison."
+			}
+		}
+	]
+}

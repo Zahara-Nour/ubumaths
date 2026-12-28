@@ -1,0 +1,148 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > terme général",
+		"point": "1SPE-225"
+	},
+	"title": "Écrire le terme général d'une suite géométrique : cas 3",
+	"description": "Deux termes qui se suivent.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est géométrique, avec $u_{ {{p}} }={{c}}$ et $u_{ {{eval:p+1}} }={{f}}$.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times{{q}}^{n-{{p}}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times{{q}}^n",
+							"label": "Rang oublié",
+							"message": "Vérifie ta formule avec le terme donné."
+						},
+						{
+							"answer": "{{f}}\\times{{q}}^{n-{{p}}}",
+							"label": "Terme suivant",
+							"message": "Vérifie ta formule avec le terme donné."
+						},
+						{
+							"answer": "{{c}}{{eval:f-c;+}}(n-{{p}})",
+							"label": "Suite arithmétique",
+							"message": "La suite est géométrique : cherche par combien on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$q=\\dfrac{ {{f}} }{ {{c}} }={{q}}$.", "$u_n={{c}}\\times{{q}}^{n-{{p}}}$."]
+			},
+			"hint": "Trouve d'abord la raison."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"c": "-5",
+				"f": "-15"
+			},
+			"answers": ["-5\\times3^{n-4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"c": "-5",
+				"f": "-15"
+			},
+			"answers": ["-5\\times3^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le terme donné."
+			}
+		},
+		{
+			"description": "Terme suivant",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"c": "-5",
+				"f": "-15"
+			},
+			"answers": ["-15\\times3^{n-4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le terme donné."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"c": "-5",
+				"f": "-15"
+			},
+			"answers": ["-5-10(n-4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est géométrique : cherche par combien on multiplie."
+			}
+		},
+		{
+			"description": "avec l'autre terme",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"c": "-5",
+				"f": "-15"
+			},
+			"answers": ["-15\\times3^{n-5}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

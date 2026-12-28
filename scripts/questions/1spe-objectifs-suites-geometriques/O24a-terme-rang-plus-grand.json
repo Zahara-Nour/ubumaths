@@ -1,0 +1,143 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > terme général",
+		"point": "1SPE-225"
+	},
+	"title": "Calculer un terme d'une suite géométrique : cas 1",
+	"description": "Rang plus grand que celui du terme donné.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est géométrique de raison ${{q}}$, et $u_{ {{p}} }={{c}}$.\n\n$u_{ {{m}} }=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "3..12"
+				},
+				{
+					"name": "d",
+					"expression": "3..5"
+				},
+				{
+					"name": "m",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [
+				"(c*q^d) - (c*q*d) != 0",
+				"(c*q^d) - (c*q^(d-1)) != 0",
+				"(c*q^d) - (c+q*d) != 0",
+				"(c*q*d) - (c*q^(d-1)) != 0",
+				"(c*q*d) - (c+q*d) != 0",
+				"(c*q^(d-1)) - (c+q*d) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*q^d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*q*d}}",
+							"label": "Produit au lieu d'une puissance",
+							"message": "Multiplier ${{d}}$ fois par ${{q;()}}$, c'est une puissance."
+						},
+						{
+							"answer": "{{eval:c*q^(d-1)}}",
+							"label": "Un pas oublié",
+							"message": "Compte les pas : c'est la différence des deux rangs."
+						},
+						{
+							"answer": "{{eval:c+q*d}}",
+							"label": "Suite arithmétique",
+							"message": "On multiplie par la raison, on ne l'ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{ {{m}} }=u_{ {{p}} }\\times q^{ {{d}} }={{c}}\\times{{q;()}}^{ {{d}} }={{eval:c*q^d}}$."
+				]
+			},
+			"hint": "Combien de pas y a-t-il entre les deux rangs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "-3",
+				"p": "4",
+				"d": "3",
+				"c": "5",
+				"m": "7"
+			},
+			"answers": ["-135"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu d'une puissance",
+			"variationIndex": 0,
+			"variables": {
+				"q": "-3",
+				"p": "4",
+				"d": "3",
+				"c": "5",
+				"m": "7"
+			},
+			"answers": ["-45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier $3$ fois par $\\left( -3 \\right)$, c'est une puissance."
+			}
+		},
+		{
+			"description": "Un pas oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "-3",
+				"p": "4",
+				"d": "3",
+				"c": "5",
+				"m": "7"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les pas : c'est la différence des deux rangs."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"q": "-3",
+				"p": "4",
+				"d": "3",
+				"c": "5",
+				"m": "7"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par la raison, on ne l'ajoute pas."
+			}
+		}
+	]
+}

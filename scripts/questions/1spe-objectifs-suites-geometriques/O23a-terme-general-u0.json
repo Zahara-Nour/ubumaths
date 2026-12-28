@@ -1,0 +1,121 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > terme général",
+		"point": "1SPE-225"
+	},
+	"title": "Écrire le terme général d'une suite géométrique : cas 1",
+	"description": "Premier terme et récurrence.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}={{q}}u_n$.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a != q", "a+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{q;()}}^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}{{q;+}}n",
+							"label": "Suite arithmétique",
+							"message": "On multiplie par la raison, on ne l'ajoute pas."
+						},
+						{
+							"answer": "{{eval:a*q}}n",
+							"label": "Produit au lieu d'une puissance",
+							"message": "Multiplier $n$ fois par la raison, c'est une puissance."
+						},
+						{
+							"answer": "{{a}}\\times{{q;()}}^{n+1}",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule avec le terme donné."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est géométrique de premier terme $u_0={{a}}$ et de raison ${{q}}$.",
+					"$u_n=u_0\\times q^n={{a}}\\times{{q;()}}^n$."
+				]
+			},
+			"hint": "De $u_0$ à $u_n$, combien de fois multiplie-t-on par la raison ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "-3"
+			},
+			"answers": ["5\\times(-3)^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "-3"
+			},
+			"answers": ["5-3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par la raison, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une puissance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "-3"
+			},
+			"answers": ["-15n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier $n$ fois par la raison, c'est une puissance."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "-3"
+			},
+			"answers": ["5\\times(-3)^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le terme donné."
+			}
+		}
+	]
+}

@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques",
+		"point": "1SPE-229"
+	},
+	"title": "Trouver la raison d'une suite géométrique : cas 1",
+	"description": "Deux termes de rangs p et p + 2, signe donné.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est géométrique, de raison positive, avec $u_{ {{p}} }={{c}}$ et $u_{ {{eval:p+2}} }={{f}}$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..9"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c*q^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q^2}}",
+							"label": "Quotient pris pour la raison",
+							"message": "De $u_{ {{p}} }$ à $u_{ {{eval:p+2}} }$, on multiplie deux fois par la raison."
+						},
+						{
+							"answer": "{{eval:q^2/2}}",
+							"label": "Moitié au lieu de la racine",
+							"message": "On multiplie deux fois par la raison : cherche un nombre dont on connaît le carré."
+						},
+						{
+							"answer": "{{eval:-q}}",
+							"label": "Signe",
+							"message": "Relis l'énoncé : il donne le signe de la raison."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$q^2=\\dfrac{ {{f}} }{ {{c}} }={{eval:q^2}}$, donc $q={{eval:abs(q)}}$ ou $q=-{{eval:abs(q)}}$.",
+					"La raison est positive : $q={{q}}$."
+				]
+			},
+			"hint": "Combien de fois multiplie-t-on par la raison entre ces deux termes ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est géométrique, de raison négative, avec $u_{ {{p}} }={{c}}$ et $u_{ {{eval:p+2}} }={{f}}$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "-9|-8|-7|-6|-5|-4|-3"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c*q^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q^2}}",
+							"label": "Quotient pris pour la raison",
+							"message": "De $u_{ {{p}} }$ à $u_{ {{eval:p+2}} }$, on multiplie deux fois par la raison."
+						},
+						{
+							"answer": "{{eval:q^2/2}}",
+							"label": "Moitié au lieu de la racine",
+							"message": "On multiplie deux fois par la raison : cherche un nombre dont on connaît le carré."
+						},
+						{
+							"answer": "{{eval:-q}}",
+							"label": "Signe",
+							"message": "Relis l'énoncé : il donne le signe de la raison."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$q^2=\\dfrac{ {{f}} }{ {{c}} }={{eval:q^2}}$, donc $q={{eval:abs(q)}}$ ou $q=-{{eval:abs(q)}}$.",
+					"La raison est négative : $q={{q}}$."
+				]
+			},
+			"hint": "Combien de fois multiplie-t-on par la raison entre ces deux termes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"c": "-2",
+				"f": "-18"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient pris pour la raison",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"c": "-2",
+				"f": "-18"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $u_4$ à $u_6$, on multiplie deux fois par la raison."
+			}
+		},
+		{
+			"description": "Moitié au lieu de la racine",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"c": "-2",
+				"f": "-18"
+			},
+			"answers": ["\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie deux fois par la raison : cherche un nombre dont on connaît le carré."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"p": "4",
+				"c": "-2",
+				"f": "-18"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : il donne le signe de la raison."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "-3",
+				"p": "4",
+				"c": "2",
+				"f": "18"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient pris pour la raison",
+			"variationIndex": 1,
+			"variables": {
+				"q": "-3",
+				"p": "4",
+				"c": "2",
+				"f": "18"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $u_4$ à $u_6$, on multiplie deux fois par la raison."
+			}
+		},
+		{
+			"description": "Moitié au lieu de la racine",
+			"variationIndex": 1,
+			"variables": {
+				"q": "-3",
+				"p": "4",
+				"c": "2",
+				"f": "18"
+			},
+			"answers": ["\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie deux fois par la raison : cherche un nombre dont on connaît le carré."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"q": "-3",
+				"p": "4",
+				"c": "2",
+				"f": "18"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : il donne le signe de la raison."
+			}
+		}
+	]
+}

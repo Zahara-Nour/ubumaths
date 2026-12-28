@@ -1,0 +1,109 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > somme des termes",
+		"point": "1SPE-226"
+	},
+	"title": "Calculer une somme de termes d'une suite arithmétique : cas 1",
+	"description": "De u₀ à uₙ.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est arithmétique, de premier terme $u_0={{a}}$ et de raison ${{r}}$.\n\n$u_0+u_1+\\cdots+u_{ {{n}} }=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "9..20"
+				},
+				{
+					"name": "z",
+					"expression": "eval:a+n*r"
+				}
+			],
+			"conditions": ["a+z != 0", "z != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1)*(a+z)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(a+z)/2}}",
+							"label": "Un terme oublié",
+							"message": "De $u_0$ à $u_{ {{n}} }$, il y a ${{eval:n+1}}$ termes."
+						},
+						{
+							"answer": "{{eval:(n+1)*(a+z)}}",
+							"label": "Moitié oubliée",
+							"message": "N'oublie pas de diviser par $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{eval:n+1}}$ termes, et $u_{ {{n}} }={{a}}+{{n}}\\times{{r;()}}={{z}}$.",
+					"$S={{eval:n+1}}\\times\\dfrac{ {{a}}{{z;+}} }{2}={{eval:(n+1)*(a+z)/2}}$."
+				]
+			},
+			"hint": "Combien y a-t-il de termes ? Quels sont le premier et le dernier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"r": "3",
+				"n": "10",
+				"z": "35"
+			},
+			"answers": ["220"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"r": "3",
+				"n": "10",
+				"z": "35"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $u_0$ à $u_{10}$, il y a $11$ termes."
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"r": "3",
+				"n": "10",
+				"z": "35"
+			},
+			"answers": ["440"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser par $2$."
+			}
+		}
+	]
+}

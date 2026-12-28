@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > définition",
+		"point": "1SPE-216"
+	},
+	"title": "Reconnaître les suites géométriques : cas 1",
+	"description": "Formules explicites.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les suites géométriques.\n\n```choix\nplusieurs: oui\n- $u_n={{a}}\\times{{c}}^n$\n- $u_n=\\dfrac{ {{a}} }{ {{b}}^n}$\n- $u_n={{c}}^n+{{a}}$\n- $u_n={{a}}n^2$\n- $u_n={{a}}+{{b}}n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Ajout après la puissance",
+							"message": "Le nombre ajouté change tout : calcule trois termes."
+						},
+						{
+							"answer": "3",
+							"label": "n sous la puissance",
+							"message": "$n$ doit être en exposant."
+						},
+						{
+							"answer": "4",
+							"label": "Suite arithmétique",
+							"message": "Ici, on ajoute toujours le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n={{a}}\\times{{c}}^n$ : raison ${{c}}$. $u_n=\\dfrac{ {{a}} }{ {{b}}^n}$ : raison $\\dfrac{1}{ {{b}} }$.",
+					"Pour les autres, on ne multiplie pas toujours par le même nombre."
+				]
+			},
+			"hint": "Une suite est géométrique quand on multiplie toujours par le même nombre pour passer d'un terme au suivant."
+		},
+		{
+			"statement": "Coche les suites géométriques.\n\n```choix\nplusieurs: oui\n- $u_n=(-{{c}})^{n+1}$\n- $u_n=\\dfrac{ {{c}}^n}{ {{b}} }$\n- $u_n=n\\times{{c}}^n$\n- $u_n={{c}}^n-n$\n- $u_n=\\dfrac{ {{a}} }{n+1}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Facteur n",
+							"message": "Le facteur $n$ change à chaque rang : calcule trois termes."
+						},
+						{
+							"answer": "3",
+							"label": "Terme retranché",
+							"message": "On retranche $n$ : calcule trois termes."
+						},
+						{
+							"answer": "4",
+							"label": "n au dénominateur",
+							"message": "Ce n'est pas une puissance : calcule trois termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=(-{{c}})^{n+1}$ : raison $-{{c}}$. $u_n=\\dfrac{ {{c}}^n}{ {{b}} }$ : raison ${{c}}$.",
+					"Pour les autres, on ne multiplie pas toujours par le même nombre."
+				]
+			},
+			"hint": "Une suite est géométrique quand on multiplie toujours par le même nombre pour passer d'un terme au suivant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajout après la puissance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ajouté change tout : calcule trois termes."
+			}
+		},
+		{
+			"description": "n sous la puissance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$n$ doit être en exposant."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on ajoute toujours le même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur n",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $n$ change à chaque rang : calcule trois termes."
+			}
+		},
+		{
+			"description": "Terme retranché",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche $n$ : calcule trois termes."
+			}
+		},
+		{
+			"description": "n au dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "6",
+				"c": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas une puissance : calcule trois termes."
+			}
+		}
+	]
+}

@@ -1,0 +1,127 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > somme des termes",
+		"point": "1SPE-227"
+	},
+	"title": "Calculer une somme de termes d'une suite géométrique : cas 1",
+	"description": "De u₀ à uₙ.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est géométrique, de premier terme $u_0={{a}}$ et de raison ${{q}}$.\n\n$u_0+u_1+\\cdots+u_{ {{n}} }=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "n",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [
+				"a*(q^(n+1)-1)/(q-1) < 9999",
+				"a*(q^(n+1)-1)/(q-1) > -9999",
+				"(a*(q^n-1)) - (q^(n+1)-1) != 0",
+				"(a*(q^n-1)) - (a*q^n*(q-1)) != 0",
+				"(q^(n+1)-1) - (a*q^n*(q-1)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(q^(n+1)-1)/(q-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(q^n-1)/(q-1)}}",
+							"label": "Un terme oublié",
+							"message": "De $u_0$ à $u_{ {{n}} }$, il y a ${{eval:n+1}}$ termes."
+						},
+						{
+							"answer": "{{eval:a*q^n}}",
+							"label": "Dernier terme seul",
+							"message": "C'est le dernier terme : il faut additionner tous les termes."
+						},
+						{
+							"answer": "{{eval:(q^(n+1)-1)/(q-1)}}",
+							"label": "Premier terme oublié",
+							"message": "N'oublie pas de multiplier par le premier terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{eval:n+1}}$ termes.",
+					"$S={{a}}\\times\\dfrac{1-{{q}}^{ {{eval:n+1}} }}{1-{{q}}}={{eval:a*(q^(n+1)-1)/(q-1)}}$."
+				]
+			},
+			"hint": "Combien y a-t-il de termes ? C'est l'exposant à utiliser."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "2",
+				"n": "4"
+			},
+			"answers": ["155"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "2",
+				"n": "4"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $u_0$ à $u_4$, il y a $5$ termes."
+			}
+		},
+		{
+			"description": "Dernier terme seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "2",
+				"n": "4"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier terme : il faut additionner tous les termes."
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "2",
+				"n": "4"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de multiplier par le premier terme."
+			}
+		}
+	]
+}
