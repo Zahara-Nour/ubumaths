@@ -20,7 +20,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 ## Relevé en prod (2026-12-28, lecture seule)
 
 - Un seul modèle de chapitre de Tle spé, d'après les titres : `9af1f828-c0f4-4127-b89d-5efc607403e6`, brouillon, aucune
-  classe liée, aucun document, aucun objectif, 24 séries, 25 points du programme (20 attendus, 5 approfondissements).
+  classe liée, aucun document, aucun objectif, 24 séries, 26 points du programme (21 attendus, 5 approfondissements).
   Le modèle de même titre `3d30a181` est celui de la Terminale complémentaire.
 - Sections : Préparation, Le cours, Les exercices, Méthodes, Résumé, Bilan.
 - Aucun modèle vu dans les séries ne fait chercher un maximum, alors que TSPE-509 cite l'optimisation.
