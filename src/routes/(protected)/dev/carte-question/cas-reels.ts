@@ -121,12 +121,12 @@ export const REAL_CASES: RealCase[] = [
 	{
 		id: '0113c53d',
 		group: 'Cases',
-		kind: 'Cases mot et formule mêlées',
+		kind: 'Cases et choix mêlés',
 		seed: 7,
-		right: ['2', 'décroissante', 'croissante', 'minimum', '0'],
-		wrong: ['2', 'croissante', 'décroissante', 'maximum', '0'],
+		right: ['2', '0', '0', '0'],
+		wrong: ['2', '1', '1', '0'],
 		wrongNote: 'sens de variation inversés',
-		partial: ['2', 'décroissante', 'croissante', 'maximum', '']
+		partial: ['2', '0', '1', '']
 	},
 	{
 		id: 'f316dfa7',
