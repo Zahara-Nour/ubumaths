@@ -38,7 +38,10 @@ export type ChildResetTarget =
 			recipient: 'student' | 'parent';
 			email: string;
 	  }
-	| { ok: false; reason: 'unknown' | 'no_parent' | 'unconfirmed' | 'server_error' };
+	| {
+			ok: false;
+			reason: 'unknown' | 'no_parent' | 'unconfirmed' | 'student_only' | 'server_error';
+	  };
 
 export type SetChildPasswordResult =
 	| { ok: true; firstname: string; loginId: string }
@@ -53,6 +56,12 @@ const logger = createServerLogger('server/child-password');
 
 export const MUST_CHANGE_PASSWORD = 'must_change_password';
 export const PASSWORD_RESET = 'password_reset';
+/**
+ * Marque serveur : « mot de passe oublié » n'écrit JAMAIS au parent. Posée quand l'identifiant d'un
+ * compte ouvert par l'élève est dit à un parent (cours particulier) : si l'adresse du parent a été
+ * mal tapée et que celle de l'élève est retirée plus tard, un inconnu entrerait dans le compte.
+ */
+export const RESET_TO_STUDENT_ONLY = 'reset_to_student_only';
 
 /** Durée du lien envoyé au parent. */
 const RESET_TOKEN_TTL_SECONDS = 3600;
@@ -257,7 +266,7 @@ function sha256(value: string): Buffer {
 /**
  * À qui envoyer le lien pour l'enfant de cette adresse fictive : à l'élève s'il a confirmé une
  * adresse personnelle (D4) ; sinon au parent de la demande la plus récente, si son adresse est
- * confirmée (`granted`, R1). Sinon, rien. Le compte est
+ * confirmée (`granted`, R1) et si le compte ne porte pas `RESET_TO_STUDENT_ONLY`. Sinon, rien. Le compte est
  * relu dans GoTrue (adresse et marque) : `profiles.email` est modifiable par son propriétaire.
  */
 export async function findChildResetTarget(
@@ -305,6 +314,9 @@ export async function findChildResetTarget(
 		return { ok: false, reason: 'server_error' };
 	}
 	if (own?.email) return { ...account, recipient: 'student', email: own.email };
+	if (auth.user.app_metadata?.[RESET_TO_STUDENT_ONLY] === true) {
+		return { ok: false, reason: 'student_only' };
+	}
 
 	const { data: request, error: requestError } = await service
 		.from('parental_consents')

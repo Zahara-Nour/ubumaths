@@ -30,7 +30,7 @@
 	import StudentEmail from '#lib/components/admin/StudentEmail.svelte';
 	import StudentPrivateLessons from '#lib/components/admin/StudentPrivateLessons.svelte';
 	import StudentPasswordReset from '#lib/components/admin/StudentPasswordReset.svelte';
-	import { isChildAccountEmail } from '#lib/utils/child-account.ts';
+	import { childAccountEmail, childLoginIdOf } from '#lib/utils/child-account.ts';
 	import StudentDeletion from '#lib/components/admin/StudentDeletion.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
@@ -542,6 +542,21 @@
 	/**
 	 * Élève supprimé définitivement : retiré des listes, fiche refermée
 	 */
+	/** Ce qui ouvre le compte : « Identifiant : zoe042 », ou l'adresse. */
+	function loginLabel(user: ExtendedProfile): string | null {
+		const loginId = childLoginIdOf(user.email);
+		return loginId ? `Identifiant : ${loginId}` : user.email;
+	}
+
+	/** Un identifiant vient d'être créé : la fiche et les listes le montrent. */
+	function handleLoginId(studentId: string, loginId: string) {
+		const email = childAccountEmail(loginId);
+		const update = (u: ExtendedProfile) => (u.id === studentId ? { ...u, email } : u);
+		searchResults = searchResults.map(update);
+		classResults = classResults.map(update);
+		if (selectedUser?.id === studentId) selectedUser = { ...selectedUser, email };
+	}
+
 	function handleStudentDeleted(studentId: string) {
 		const wasPending = selectedUser?.id === studentId && selectedUser.status === 'pending';
 		searchResults = searchResults.filter((u) => u.id !== studentId);
@@ -956,7 +971,7 @@
 												<p class="truncate text-sm font-medium text-foreground">
 													{getFullName(user)}
 												</p>
-												<p class="truncate text-xs text-muted-foreground">{user.email}</p>
+												<p class="truncate text-xs text-muted-foreground">{loginLabel(user)}</p>
 											</div>
 											<div class="flex flex-wrap gap-1">
 												<Badge class={getRoleBadgeClass(user.role)}>{user.role}</Badge>
@@ -1023,7 +1038,7 @@
 										/>
 										<div class="flex-1">
 											<h3 class="text-xl font-semibold">{getFullName(selectedUser)}</h3>
-											<p class="text-sm text-muted-foreground">{selectedUser.email}</p>
+											<p class="text-sm text-muted-foreground">{loginLabel(selectedUser)}</p>
 										</div>
 									</div>
 									<!-- Test User -->
@@ -1188,11 +1203,13 @@
 									</div>
 								</div>
 
-								<!-- Email (Read-only) -->
+								<!-- Identifiant ou adresse (lecture seule) -->
 								<div class="space-y-2">
-									<Label class="text-sm font-medium text-muted-foreground">Email</Label>
+									<p class="text-sm font-medium text-muted-foreground">
+										{childLoginIdOf(selectedUser.email) ? 'Identifiant' : 'Email'}
+									</p>
 									<p class="text-base text-muted-foreground">
-										{selectedUser.email || '—'}
+										{childLoginIdOf(selectedUser.email) ?? (selectedUser.email || '—')}
 									</p>
 								</div>
 
@@ -1307,11 +1324,13 @@
 
 								<!-- Adresse personnelle et mot de passe provisoire : élèves approuvés seulement -->
 								{#if selectedUser.role === 'student' && selectedUser.status === 'approved'}
+									{@const student = selectedUser}
+									{@const hasLoginId = childLoginIdOf(student.email) !== null}
+									<!-- Relue quand un identifiant vient d'être créé : l'adresse y est rangée -->
+									{#key `${student.id} ${hasLoginId}`}
+										<StudentEmail studentId={student.id} {hasLoginId} />
+									{/key}
 									{#key selectedUser.id}
-										<StudentEmail
-											studentId={selectedUser.id}
-											hasLoginId={isChildAccountEmail(selectedUser.email ?? '')}
-										/>
 										<StudentPasswordReset
 											studentId={selectedUser.id}
 											studentName={getFullName(selectedUser)}
@@ -1322,6 +1341,8 @@
 												studentId={selectedUser.id}
 												firstname={selectedUser.firstname}
 												grade={selectedUser.grade}
+												{hasLoginId}
+												onloginid={(loginId) => handleLoginId(student.id, loginId)}
 											/>
 										{/if}
 									{/key}

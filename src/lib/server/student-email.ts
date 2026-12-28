@@ -15,7 +15,7 @@
  *   `profiles.email`), et la ligne disparaît. GoTrue fait le reste.
  *
  * Adresse mal tapée : un inconnu tient le lien. Un compte à identifiant doit donc taper son
- * identifiant pour confirmer (5 essais par lien) ; pour un compte à vraie adresse, l'ancienne est
+ * identifiant pour confirmer (5 essais par lien) ; et l'ancienne adresse, s'il y en a une, est
  * prévenue du remplacement.
  *
  * La table n'est écrite qu'ici, en service role : l'appelant a DÉJÀ passé sa garde. Le jeton
@@ -45,7 +45,7 @@ export type StudentEmailSender = (
 	data: StudentEmailConfirmationData
 ) => Promise<EmailSendResult>;
 
-/** Prévient l'ancienne adresse d'un compte à vraie adresse. */
+/** Prévient l'adresse remplacée. */
 export type StudentEmailReplacedSender = (
 	to: string,
 	data: StudentEmailReplacedData
@@ -508,7 +508,7 @@ export async function confirmStudentEmail(
 	try {
 		const { data: row, error } = await service
 			.from('student_emails')
-			.select('student_id, pending_email, confirm_attempts')
+			.select('student_id, email, pending_email, confirm_attempts')
 			.eq('token_hash', tokenHash)
 			.gt('expires_at', now.toISOString())
 			.maybeSingle();
@@ -538,8 +538,9 @@ export async function confirmStudentEmail(
 		}
 
 		// Un remplacement coupé en route a déjà changé l'auth : l'ancienne est alors au profil.
-		const previousEmail =
-			user.email?.toLowerCase() === pending.pending_email
+		const previousEmail = isChild
+			? row.email
+			: user.email?.toLowerCase() === pending.pending_email
 				? await readProfileEmail(service, row.student_id)
 				: user.email;
 		const done = isChild
@@ -548,7 +549,7 @@ export async function confirmStudentEmail(
 		if (!done) return { ok: false, reason: 'invalid' };
 
 		if (isChild) await dropResetToken(service, row.student_id);
-		else if (previousEmail && previousEmail !== pending.pending_email) {
+		if (previousEmail && previousEmail !== pending.pending_email) {
 			await notifyPreviousEmail(service, notifyReplaced, row.student_id, previousEmail);
 		}
 		return { ok: true, loginId: childLoginIdOf(user.email) };

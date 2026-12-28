@@ -32,6 +32,7 @@ import type { PrivateLessonInvitationEmailData } from '#lib/email-templates/priv
 import type { PrivateLessonWelcomeEmailData } from '#lib/email-templates/private-lesson-welcome.ts';
 import type { PrivateLessonTransferDoneData } from '#lib/email-templates/private-lesson-transfer.ts';
 import type { StudentEmailConfirmationData } from '#lib/email-templates/student-email-confirmation.ts';
+import type { LoginIdCreatedData } from '#lib/email-templates/login-id-created.ts';
 import type { StudentEmailReplacedData } from '#lib/email-templates/student-email-replaced.ts';
 import type {
 	CarnetConfirmationEmailData,
@@ -344,6 +345,22 @@ export async function sendPrivateLessonTransferDone(
 		getPrivateLessonTransferDoneSubject(data),
 		getPrivateLessonTransferDoneHtml(data),
 		getPrivateLessonTransferDoneText(data)
+	);
+}
+
+/** Identifiant donné à un élève inscrit avec son adresse ; à lui et à son parent. */
+export async function sendLoginIdCreated(
+	toEmail: string,
+	data: LoginIdCreatedData
+): Promise<EmailSendResult> {
+	const { getLoginIdCreatedSubject, getLoginIdCreatedHtml, getLoginIdCreatedText } =
+		await import('#lib/email-templates/login-id-created.ts');
+
+	return sendEmail(
+		toEmail,
+		getLoginIdCreatedSubject(data),
+		getLoginIdCreatedHtml(data),
+		getLoginIdCreatedText(data)
 	);
 }
 

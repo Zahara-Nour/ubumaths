@@ -102,8 +102,8 @@
 								</p>
 							{/if}
 							<p id="loginId-help" class="text-sm text-muted-foreground">
-								Il est dans le courriel que ton parent a reçu à la création de ton compte. Tu ne le
-								trouves pas ? Demande-le à ton professeur.
+								Il est dans un courriel de Chiphre reçu par ton parent, ou par toi. Tu ne le trouves
+								pas ? Demande-le à ton professeur.
 							</p>
 						</div>
 					{/if}

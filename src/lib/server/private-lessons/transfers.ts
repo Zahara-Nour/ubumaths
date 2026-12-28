@@ -10,7 +10,7 @@
  * - Le clic (`acceptTransfer`) : la fonction SQL `apply_private_lesson_transfer` change école,
  *   niveau et classe, archive les anciennes classes et enregistre l'accord, en une transaction ;
  *   un échec ne laisse rien et le lien reste valable. Puis, sans rien annuler s'ils échouent :
- *   carnet de liaison, adresse de l'élève (à confirmer, S4), courriel final.
+ *   identifiant (`login-id.ts`), carnet de liaison, adresse de l'élève (à confirmer, S4), courriels.
  *
  * Client SERVICE : l'appelant a DÉJÀ passé sa garde (`requireAdmin`, ou le jeton du lien).
  * Aucune adresse au journal.
@@ -36,6 +36,11 @@ import {
 	type RefusalReason,
 	type SendOutcome
 } from '#lib/server/private-lessons/invitations.ts';
+import {
+	giveLoginId,
+	sendLoginId,
+	type LoginIdSender
+} from '#lib/server/private-lessons/login-id.ts';
 import { openCarnet, requestChildEmail } from '#lib/server/private-lessons/redeem.ts';
 import {
 	checkStudentEmail,
@@ -356,7 +361,7 @@ async function apply(
 /** Le parent donne son accord. Voir l'en-tête du fichier. */
 export async function acceptTransfer(
 	service: Client,
-	senders: { done: TransferDoneSender; studentEmail: StudentEmailSender },
+	senders: { done: TransferDoneSender; studentEmail: StudentEmailSender; loginId: LoginIdSender },
 	input: { token: string; ip: string | null; userAgent: string | null }
 ): Promise<AcceptTransferOutcome> {
 	const tokenHash = createHash('sha256').update(input.token).digest('hex');
@@ -372,6 +377,11 @@ export async function acceptTransfer(
 	if (!applied) return { ok: false, reason: 'invalid' };
 
 	const { firstname, invitation_id: invitationId, student_id: studentId } = applied;
+	// Échec : l'élève garde sa connexion par adresse, la fiche propose « Créer un identifiant ».
+	const login = await giveLoginId(service, { studentId, firstname });
+	if (!login.ok) logger.warn(`[Élève ${studentId}] Sans identifiant : ${login.reason}`);
+	// Sans adresse d'élève, « mot de passe oublié » écrirait à ce parent : ne pas lui dire l'identifiant.
+	const loginIdForParent = login.ok && login.personalEmail ? login.loginId : null;
 	const carnet = await openCarnet(service, applied.class_id, {
 		id: applied.consent_id,
 		student_id: studentId,
@@ -391,10 +401,18 @@ export async function acceptTransfer(
 		);
 	}
 
+	if (login.ok && login.created && login.personalEmail) {
+		await sendLoginId(senders.loginId, studentId, login.personalEmail, {
+			firstname,
+			loginId: login.loginId
+		});
+	}
+
 	let emailSent = false;
 	try {
 		const sent = await senders.done(applied.parent_email, {
 			childFirstname: firstname,
+			loginId: loginIdForParent,
 			carnet: carnet && { token: carnet.token, expiresAt: carnet.expiresAt }
 		});
 		emailSent = sent.success;
