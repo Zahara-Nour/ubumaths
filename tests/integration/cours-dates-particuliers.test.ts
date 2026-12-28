@@ -41,6 +41,7 @@ let archived: SupabaseClient<Database>;
 let outsider: SupabaseClient<Database>;
 let classId: string;
 let studentId: string;
+let teacherId: string;
 let schoolId: string;
 
 // ============================================================================
@@ -108,6 +109,7 @@ beforeAll(async () => {
 		[0, 1, 2].map(() => TestData.profile().withRole('student').create())
 	);
 	studentId = a.id;
+	teacherId = prof.id;
 	classId = (await TestData.class().withName('ZZ cours datés').create()).id;
 
 	const { data: school, error: schoolError } = await service
@@ -135,8 +137,10 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-	const { error } = await service.from('class_lessons').delete().eq('class_id', classId);
-	if (error) throw new Error(error.message);
+	for (const table of ['class_holidays', 'class_lessons'] as const) {
+		const { error } = await service.from(table).delete().eq('class_id', classId);
+		if (error) throw new Error(error.message);
+	}
 });
 
 afterAll(async () => {
@@ -322,16 +326,92 @@ describe('ce qui dépend des jours de cours', () => {
 			if (error) throw new Error(error.message);
 			return new Date(data).toISOString();
 		};
-		const id = await lesson('2027-01-13');
-		await move(teacher, id, '2027-01-15', false, '17:20');
-		expect(await endAt('2027-01-13')).toBe('2027-01-15T18:00:00.000Z');
+		const id = await lesson('2099-01-13');
+		await move(teacher, id, '2099-01-15', false, '17:20');
+		expect(await endAt('2099-01-13')).toBe('2099-01-15T18:00:00.000Z');
 
-		await cancel(teacher, id);
-		await lesson('2027-01-20');
-		expect(await endAt('2027-01-13')).toBe('2027-01-20T17:20:00.000Z');
+		expect((await cancel(teacher, id)).error).toBeNull();
+		await lesson('2099-01-20');
+		expect(await endAt('2099-01-13')).toBe('2099-01-20T17:20:00.000Z');
 
 		// Séance d'avant la saisie des cours : règle d'origine, un sujet déjà ouvert le reste.
 		expect(await endAt('2026-01-14')).toBe('2026-01-14T23:00:00.000Z');
+	});
+
+	// Phase 0 validée par David le 2026-12-28 (L281). DOIT échouer sans la migration
+	// `…_sujet_evaluation_attend_prochain_cours.sql`.
+	it('dernier cours annulé ou sauté, aucun cours ne suit : la séance n’a pas de fin', async () => {
+		const endAt = async (date: string) => {
+			const { data, error } = await service.rpc('journal_session_end_at', {
+				p_class_id: classId,
+				p_date: date
+			});
+			if (error) throw new Error(error.message);
+			return data === 'infinity' ? data : new Date(data).toISOString();
+		};
+		// Dates lointaines : un cours passé ne s'annule plus, le test rougirait ce jour-là.
+		expect((await cancel(teacher, await lesson('2099-01-13'))).error).toBeNull();
+		expect(await endAt('2099-01-13')).toBe('infinity');
+
+		// Sauté pour vacances : ni le cours du jour, ni un suivant sauté lui aussi ne comptent.
+		const { error } = await service
+			.from('class_holidays')
+			.insert({ class_id: classId, name: 'ZZ', start_date: '2099-02-08', end_date: '2099-02-21' });
+		if (error) throw new Error(error.message);
+		await lesson('2099-02-10', { series_id: SERIES });
+		await lesson('2099-02-17', { series_id: SERIES });
+		expect((await rows()).map((r) => r.status)).toEqual(['cancelled', 'skipped', 'skipped']);
+		expect(await endAt('2099-02-10')).toBe('infinity');
+
+		// Un cours ajouté plus tard fixe de nouveau l'heure ; la séance d'avant la saisie ne bouge pas.
+		await lesson('2099-03-03');
+		expect(await endAt('2099-01-13')).toBe('2099-03-03T17:20:00.000Z');
+		expect(await endAt('2099-02-10')).toBe('2099-03-03T17:20:00.000Z');
+		expect(await endAt('2026-01-14')).toBe('2026-01-14T23:00:00.000Z');
+	});
+
+	it('le sujet du dernier cours annulé reste caché à l’élève, puis s’ouvre après le cours suivant', async () => {
+		const { data: sheet, error: sheetError } = await service
+			.from('worksheets')
+			.insert({ title: 'ZZ sujet', type: 'worksheet', status: 'published', created_by: teacherId })
+			.select('id')
+			.single();
+		if (sheetError) throw new Error(sheetError.message);
+		try {
+			const { error } = await service.from('class_journal_entries').insert({
+				class_id: classId,
+				entry_date: day(-3),
+				is_published: true,
+				lesson_content: `> [!évaluation]\n> [[worksheet:${sheet.id}|ZZ sujet]]`,
+				assessment_worksheet_ids: [sheet.id]
+			});
+			if (error) throw new Error(error.message);
+			const hidden = async () => {
+				const res = await student.rpc('hidden_assessment_worksheets', { p_ids: [sheet.id] });
+				if (res.error) throw new Error(res.error.message);
+				return res.data;
+			};
+			const read = async () => {
+				const res = await student.rpc('get_assessment_worksheet_for_student', {
+					p_worksheet_id: sheet.id
+				});
+				if (res.error) throw new Error(res.error.message);
+				return res.data;
+			};
+			const created_at = `${day(-10)}T08:00:00Z`;
+
+			await lesson(day(-3), { status: 'cancelled', created_at });
+			expect(await hidden()).toEqual([sheet.id]);
+			expect(await read()).toBeNull();
+
+			// L'évaluation a eu lieu au cours suivant, fini hier.
+			await lesson(day(-1), { created_at });
+			expect(await hidden()).toEqual([]);
+			expect(await read()).not.toBeNull();
+		} finally {
+			await service.from('class_journal_entries').delete().eq('class_id', classId);
+			await service.from('worksheets').delete().eq('id', sheet.id);
+		}
 	});
 
 	it('déplacer vers une heure déjà passée aujourd’hui est refusé', async () => {
