@@ -1,21 +1,18 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 4, objectifs à écrire en prod par David
+status: étape 5, retrait des séries en double, à valider par David
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 20 objectifs, leurs paquets et les 44 modèles neufs validés par David ; les 44 **publiés en prod le 2026-12-28**.
-  Fichier `scripts/objectifs/chapitres/T_SPE-denombrement.json` mergé (#4773) ; sa simulation : 0 refus, prêt à écrire.
-- **En attente de David** : (1) lancer, depuis le dépôt principal,
-  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-denombrement.json --publier` ;
-  (2) puis son accord pour retirer les sept séries en double, § « Étape 5 ».
-- **Prochaine action** : après (1), vérifier en base (20, quatre groupes, section « Les exercices ») et relancer sans
-  `--publier` (« conformes »). Après (2), remplir `seriesRemplacees`, ôter les séries de
-  `scripts/series/chapitres/T_SPE-denombrement.json`, simuler, PR.
+- **État** : les 44 modèles neufs sont publiés et les **20 objectifs écrits en prod le 2026-12-28**, vérifiés en base :
+  quatre groupes, section « Les exercices », 0 modèle non publié, « conformes » au fichier (#4773).
+- **En attente de David** : son accord pour retirer les sept séries en double, § « Étape 5 ».
+- **Prochaine action** : après son accord, remplir `seriesRemplacees`, ôter les sept séries de
+  `scripts/series/chapitres/T_SPE-denombrement.json`, simuler `retirer-series-remplacees.ts`, PR ; puis David lance `--publier`.
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
 - **Worktree** : aucun (retiré après #4773) ; en rouvrir un pour l'étape 5.
