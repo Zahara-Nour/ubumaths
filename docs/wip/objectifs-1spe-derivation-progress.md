@@ -9,9 +9,9 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 ## Reprendre ici
 
 - **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
-- **Prochaine action** : proposer les paquets de « Variations » (trois groupes validés)
+- **Prochaine action** : faire valider le dernier groupe (quatre validés), puis écrire les 64 modèles neufs
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : les paquets du groupe « Variations » (en bas), proposés le 2026-12-28.
+- **En attente de David** : les paquets du dernier groupe, « Extremums » (en bas), proposés le 2026-12-28.
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
@@ -164,7 +164,7 @@ objectifs 9, 10 et 11 demandent de dériver.
 
 « Ensemble de dérivabilité » (`d2bca2d8`) reste dans la série de cours : quatre questions fixes, une connaissance.
 
-**Variations : proposé le 2026-12-28, à valider.** 12 modèles neufs.
+**Variations : validé par David le 2026-12-28.** 12 modèles neufs.
 
 19. Signe d'une dérivée
     - M'entraîner : `51354292`, `2b382069`.
@@ -186,7 +186,7 @@ objectifs 9, 10 et 11 demandent de dériver.
     - Me tester : par le calcul, f(−x) puis conclusion (tiré de `655d06ff`) ; sur une courbe (tiré de v1 à v4 de
       `707aa89d`).
 
-**Extremums, inégalités et problèmes : ébauche, pas encore proposée.** Modèles lus le 2026-12-28.
+**Extremums, inégalités et problèmes : proposé le 2026-12-28, à valider.** 13 modèles neufs (64 en tout).
 
 24. Extremums locaux : entraînement `fafe3bc9`, `10d5dfa8`, `83b1f614`, `47843e39`. Tester : degré 3, maximum **et** minimum
     locaux (v3 de `83b1f614`) ; f′(a) = 0 sans extremum (v4 de `47843e39`, plusieurs formes).
