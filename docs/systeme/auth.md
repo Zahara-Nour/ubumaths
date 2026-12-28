@@ -967,7 +967,7 @@ Depuis le 2026-12-28 (décision de David), aucune photo `googleusercontent.com` 
 `displayedAvatarUrl` (`src/lib/utils/avatar.ts`), appelée par `src/lib/components/UserAvatar.svelte`, l'écarte,
 et l'élève a l'avatar de la boutique qu'il porte, sinon l'image de son rôle. Pourquoi : la connexion Google est
 coupée, ces photos ne suivent plus, et Google rend une silhouette barrée, en réponse 200, quand la photo
-n'existe plus. Les liens des élèves inscrits à cette date sont effacés de la base (profil, compte, audit) par la migration `20261228130154` ; si Google est réactivé, `/auth/callback` et `handle_new_user` en réécriront ; Chiphre n'a jamais eu copie des images. Tout avatar passe par
+n'existe plus. Les liens des élèves inscrits à cette date sont effacés de la base (profil, compte, audit) par la migration `20261228130154`, et ceux de l'audit des comptes supprimés par `20261228163946` ; si Google est réactivé, `/auth/callback` et `handle_new_user` en réécriront ; Chiphre n'a jamais eu copie des images. Tout avatar passe par
 `UserAvatar`, jamais par les primitives Shadcn.
 
 ## Glossaire technique
