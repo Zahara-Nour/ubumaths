@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 28 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (1 sur 6 validé).
-- **En attente de David** : validation des paquets de « Dans un repère orthonormé ».
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (2 sur 6 validés).
+- **En attente de David** : validation des paquets de « Droites et plans orthogonaux ».
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
@@ -114,7 +114,7 @@ ne servent qu'en Tle spé, dans ce chapitre.
    - Me tester, à créer, même question et mêmes quatre choix (coordonnées, normes, angle, relation de Chasles) : données
      sans figure ; dans un solide. Une seule expression doit utiliser directement les données.
 
-**Dans un repère orthonormé : proposé le 2026-12-28, en attente de validation.** 11 modèles à créer.
+**Dans un repère orthonormé : validé par David le 2026-12-28.** 11 modèles à créer.
 
 7. Base ou repère orthonormé ou non
    - M'entraîner : `49fc94d2`.
@@ -130,3 +130,30 @@ ne servent qu'en Tle spé, dans ce chapitre.
     - M'entraîner : `62e446cb`, et un modèle neuf guidé.
     - Me tester, à créer : distance entre deux points ; nature d'un triangle par ses trois longueurs ; coordonnée
       inconnue d'un point à une distance donnée, avec ses deux solutions.
+
+**Droites et plans orthogonaux : proposé le 2026-12-28, en attente de validation.** 15 modèles à créer.
+
+11. Deux vecteurs orthogonaux ou non
+    - M'entraîner, à créer : un modèle guidé.
+    - Me tester, à créer, même question et mêmes choix : avec des coordonnées ; sur une figure.
+12. Coordonnée inconnue pour obtenir une orthogonalité
+    - M'entraîner : `294206b9`.
+    - Me tester, à créer : l'inconnue dans les deux vecteurs ; un triangle à rendre rectangle en un sommet donné.
+13. Deux droites orthogonales ou non
+    - M'entraîner, à créer : un modèle guidé.
+    - Me tester, à créer, même question et mêmes trois choix (perpendiculaires ; orthogonales mais non sécantes ; pas
+      orthogonales) : sur une figure ; avec des coordonnées.
+14. Droite orthogonale à un plan ou non
+    - M'entraîner : `ea68e63e`, `3a324bb5`.
+    - Me tester, à créer, même question et mêmes choix : sur une figure ; avec des coordonnées, dont le cas où la droite
+      n'est orthogonale qu'à un seul des deux vecteurs du plan.
+15. Choisir la démarche
+    - M'entraîner : `6d817132`.
+    - Me tester, à créer, mêmes quatre choix partout (un produit scalaire nul ; deux produits scalaires nuls ; une droite
+      orthogonale à un plan qui contient l'autre ; deux vecteurs colinéaires) : deux droites ; une droite et un plan.
+16. Démonstration à remettre dans l'ordre
+    - M'entraîner, à créer : un modèle avec coup de pouce.
+    - Me tester, à créer, sur une figure : droite orthogonale à un plan ; deux droites orthogonales en passant par un plan.
+
+`dcabc409` n'est dans aucun paquet : une de ses deux variations utilise des représentations paramétriques (chapitre
+« équations »). `23644a9c` (équation d'un plan) : de même. `f727b567` reste dans la série Cours.
