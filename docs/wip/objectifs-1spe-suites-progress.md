@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 en cours.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 et 2 validés, « Suites arithmétiques » proposé, puis « Suites géométriques » (en miroir).
-- **En attente de David** : valider les paquets du groupe « Suites arithmétiques ».
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 à 3 validés, « Suites géométriques » proposé, puis « Modéliser une évolution ».
+- **En attente de David** : valider les paquets du groupe « Suites géométriques ».
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
@@ -152,7 +152,7 @@ Tle complémentaires). Donc rien n'est découpé sur place : les « Me tester »
 `97ef3367` (fonction associée) n'est dans aucun paquet : deux variations sur trois donnent f′, et la dérivation vient
 après les suites dans l'année. Il reste dans la préparation de Tle spé.
 
-**Suites arithmétiques : PROPOSÉ le 2026-12-28.** 16 modèles à créer.
+**Suites arithmétiques : validé par David le 2026-12-28.** 16 modèles à créer.
 
 14. Reconnaître
     - M'entraîner : `61e2ac1f`, `f63408c5`, `d2943133`, `55bb8507`, `86db3cc4`, `2e6b5733`.
@@ -176,3 +176,26 @@ après les suites dans l'année. Il reste dans la préparation de Tle spé.
 20. Somme
     - M'entraîner : `ef807ee9`, `252e85d9`, `d5f82a95`, `44b32cad`.
     - Me tester : `ef807ee9` (1 + 2 + … + n) ; à créer : de u₀ à uₙ ; de uₚ à uₘ ; somme écrite avec ses termes.
+
+**Suites géométriques : PROPOSÉ le 2026-12-28.** 17 modèles à créer.
+
+21. Reconnaître
+    - M'entraîner : `fcf1057e`, `cea65372`, `84114cb2`, `d1010214`, `a43de156`, `e5bcf304`.
+    - Me tester, à créer, « coche les suites géométriques » : parmi des formules explicites ; parmi des relations de
+      récurrence ; parmi des listes de premiers termes.
+22. Raison
+    - M'entraîner : `349e1be5`, `85afd455`.
+    - Me tester : `349e1be5` (deux termes qui se suivent) ; à créer : deux termes de rangs p et p + 2, signe de la
+      raison donné ; par la formule explicite.
+23. Terme général
+    - M'entraîner : `e67b1cbd`, `eca755e6`, `fc921674`, `95c38330`.
+    - Me tester, à créer : u₀ et la récurrence ; un terme de rang p ≥ 1 et la raison ; deux termes qui se suivent.
+24. N'importe quel terme
+    - M'entraîner : `ab4d55f7`, `279cf28f`, `727fb88a`, `cf51cb93`.
+    - Me tester, à créer : rang plus grand ; rang plus petit ; deux termes donnés, sans la raison.
+25. Sens de variation
+    - M'entraîner : `5042401b`, `2938b16b`, `97088e3d`.
+    - Me tester, à créer, même question partout : premier terme positif ; premier terme négatif ; raison négative.
+26. Somme
+    - M'entraîner : `e7cfe442`, `252e85d9`, `df2538e5`, `b72fae4a`.
+    - Me tester : `e7cfe442` (1 + q + … + qⁿ) ; à créer : de u₀ à uₙ ; de uₚ à uₘ ; somme écrite avec ses termes.
