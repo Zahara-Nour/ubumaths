@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 28 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (4 sur 6 validés).
-- **En attente de David** : validation des paquets de « Projeté orthogonal et distances ».
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (5 sur 6 validés).
+- **En attente de David** : validation des paquets de « Angles, longueurs, aires et volumes ».
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
@@ -179,7 +179,7 @@ ne servent qu'en Tle spé, dans ce chapitre.
 Dans aucun paquet : `536db399` et `8767110f` demandent des équations de plans (chapitre « équations ») ; `f81bbacb`
 commence par une question de cours, il reste dans les séries.
 
-**Projeté orthogonal et distances : proposé le 2026-12-28, en attente de validation.** 9 modèles à créer.
+**Projeté orthogonal et distances : validé par David le 2026-12-28.** 9 modèles à créer.
 
 21. Projeté orthogonal dans un solide
     - M'entraîner : `952dbc31`.
@@ -196,3 +196,25 @@ commence par une question de cours, il reste dans les séries.
 
 Dans aucun paquet : `4f056eb3` (une variation avec une représentation paramétrique) et `31b49cdf` (équation d'un plan),
 chapitre « équations ».
+
+**Angles, longueurs, aires et volumes : proposé le 2026-12-28, en attente de validation.** 9 modèles à créer.
+
+25. Angle dans l'espace
+    - M'entraîner : `ca36b9c4`.
+    - Me tester, à créer : avec les coordonnées de trois points, angle aigu ou obtus ; dans un solide.
+26. Longueur dans un solide
+    - M'entraîner : `2edf8213`.
+    - Me tester, à créer : pavé droit, avec un milieu ; tétraèdre dont on connaît deux arêtes et leur angle.
+27. Aire ou volume
+    - M'entraîner : `8cde36ca`.
+    - Me tester, à créer : aire d'un triangle rectangle, sans dire en quel sommet ; aire d'un triangle quelconque ;
+      volume d'un tétraèdre dont une arête est orthogonale à une face.
+28. Choisir la démarche
+    - M'entraîner : `4c1ddaa2`.
+    - Me tester, à créer, mêmes quatre choix partout (cosinus par le produit scalaire ; développer le carré d'une norme ;
+      chercher un projeté orthogonal ; vérifier un angle droit par un produit scalaire nul) : angle ou longueur ;
+      distance ou aire.
+
+Dans aucun paquet : `aaa16821`, une de ses trois variations donne l'équation d'un plan (chapitre « équations »).
+
+**Total : 71 modèles à créer** (17, 11, 15, 10, 9, 9).
