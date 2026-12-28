@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "À un jeu, on mise ${{m}}~\\unit{€}$ puis on tire une boule dans une urne. Une boule rouge rapporte ${{a}}~\\unit{€}$, une boule verte rapporte ${{b}}~\\unit{€}$ et une boule noire ne rapporte rien. On note $G$ le gain algébrique du joueur en euros, mise déduite.\n\nL'ensemble des valeurs possibles de $G$ est $?$ (écris-le entre accolades).",
+			"statement": "À un jeu, on mise ${{m}}~\\unit{€}$ puis on tire une boule dans une urne. Une boule rouge rapporte ${{a}}~\\unit{€}$, une boule verte rapporte ${{b}}~\\unit{€}$ et une boule noire ne rapporte rien. On note $G$ le gain algébrique du joueur en euros, mise déduite.\n\nÉcris un ensemble entre accolades.\n\nL'ensemble des valeurs possibles de $G$ est $?$.",
 			"variables": [
 				{
 					"name": "m",

@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies, liste des 33 objectifs et leurs paquets validés par David le 2026-12-28. Rien d'écrit
-  en prod.
-- **Prochaine action** : étape 3, écrire les 61 modèles à créer (11 + 11 + 15 + 13 + 4 + 7), un dossier par groupe
-  `scripts/questions/1spe-objectifs-hasard-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json`, en commençant par
-  « Probabilités conditionnelles » (n° 1 à 4).
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 finies (validées par David le 2026-12-28). Étape 3 : les 61 modèles sont écrits, simulation
+  verte, vus à l'écran en base locale (87 variations), 9 joués avec une réponse juste et une fausse. Rien d'écrit en prod.
+- **Prochaine action** : David crée les brouillons (6 commandes `create-questions --dir <chemin absolu> --publier`),
+  puis commiter les ids, migration de rangement, relecture dans `/dev/modeles`, publication ; ensuite étape 4.
+- **En attente de David** : lancer la création des 61 brouillons.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -228,3 +227,15 @@ quelle valeur, sinon une réponse juste écrite autrement serait refusée.
 33. Proportion d'échantillons dont la moyenne est proche de l'espérance
     - M'entraîner : `dacb796f`.
     - Me tester, **2 à créer** : à la main, sur une dizaine de moyennes données ; écrire la fonction Python.
+
+## Étape 3 : décisions d'écriture (2026-12-28)
+
+- Fichiers générés par `docs/wip/questions/objectifs-hasard-<groupe>.py` (outils communs : `objectifs_hasard_commun.py`).
+  ⚠️ Relancer un script réécrit les fichiers **sans leur `id`** : après la création, ne plus le relancer sans le remettre.
+- Objectif 16, quatre épreuves : l'arbre à 16 chemins n'est pas dessiné, l'élève le trace.
+- Objectif 18 : une seule réponse, l'ensemble des valeurs ; l'énoncé ne dit pas combien il y en a.
+- Objectif 30 : chaque essai Python repart de la même graine, donc `X()` seule serait toujours jugée sur un seul tirage.
+  L'élève complète `echantillon(n)`, où `u = random()` est déjà écrit.
+- Points de Seconde (2-390, 2-393, 2-395, 2-396) pour les objectifs 1 à 5 : aucun point de 1re spé sur ces notions ;
+  ces modèles ont les niveaux `2` et `1_SPE`.
+- Non joués à l'écran : 52 modèles (vus, et jugés par leurs réponses de contrôle, mais sans saisie dans la page).

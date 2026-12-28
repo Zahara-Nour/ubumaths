@@ -17,7 +17,7 @@ LOI = VA + ' > loi d\'une variable aléatoire'
 ecrire = dossier(sys.argv[1])
 
 # --- Objectif 18 : valeurs possibles ------------------------------------------------------------
-ENSEMBLE = 'L\'ensemble des valeurs possibles de $G$ est $?$ (écris-le entre accolades).'
+ENSEMBLE = 'Écris un ensemble entre accolades.\n\nL\'ensemble des valeurs possibles de $G$ est $?$.'
 
 
 def ensemble(*valeurs):
@@ -46,7 +46,7 @@ ecrire('O18b-valeurs-gain-cumule', 'Valeurs possibles d\'une variable aléatoire
        [variation(
            'On fait tourner deux fois une roue. À chaque tour, on gagne ${{a}}$ points ou on perd ${{b}}$ points. On note $G$ '
            'le total des points obtenus.\n\n' + ENSEMBLE,
-           [var('a', '3..9'), var('b', '1..6')],
+           [var('a', '3..9'), var('b', '2..6')],
            [case(ensemble('-2*b', 'a-b', '2*a'), [
                err(ensemble('-b', 'a'), 'Un seul tour', 'Ce sont les valeurs pour un seul tour : la roue tourne deux fois.'),
                err(ensemble('-2*b', '2*a'), 'Résultats différents oubliés', 'On peut aussi gagner à un tour et perdre à l\'autre.')],

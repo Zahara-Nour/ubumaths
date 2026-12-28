@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On fait tourner deux fois une roue. À chaque tour, on gagne ${{a}}$ points ou on perd ${{b}}$ points. On note $G$ le total des points obtenus.\n\nL'ensemble des valeurs possibles de $G$ est $?$ (écris-le entre accolades).",
+			"statement": "On fait tourner deux fois une roue. À chaque tour, on gagne ${{a}}$ points ou on perd ${{b}}$ points. On note $G$ le total des points obtenus.\n\nÉcris un ensemble entre accolades.\n\nL'ensemble des valeurs possibles de $G$ est $?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -29,7 +29,7 @@
 				},
 				{
 					"name": "b",
-					"expression": "1..6"
+					"expression": "2..6"
 				}
 			],
 			"conditions": ["a != b"],
@@ -60,7 +60,7 @@
 			"hint": "Fais la liste des résultats des deux tours, puis le total de chacun."
 		},
 		{
-			"statement": "On fait tourner deux fois une roue. À chaque tour, elle s'arrête sur $0$, ${{a}}$ ou ${{b}}$ points. On note $G$ le total des points obtenus.\n\nL'ensemble des valeurs possibles de $G$ est $?$ (écris-le entre accolades).",
+			"statement": "On fait tourner deux fois une roue. À chaque tour, elle s'arrête sur $0$, ${{a}}$ ou ${{b}}$ points. On note $G$ le total des points obtenus.\n\nÉcris un ensemble entre accolades.\n\nL'ensemble des valeurs possibles de $G$ est $?$.",
 			"variables": [
 				{
 					"name": "a",
