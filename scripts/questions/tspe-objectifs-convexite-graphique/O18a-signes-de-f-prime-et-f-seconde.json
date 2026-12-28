@@ -1,0 +1,424 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-419"
+	},
+	"title": "Lire les signes de f′(a) et de f″(a) sur la courbe de f",
+	"description": "Les deux signes au même point.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$, et sa tangente au point $A$ d'abscisse ${{a}}$.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{h}}))^3-12*(x-({{h}})))/8   bleu   nom=C_f\npoints: A({{a}} ; f({{a}}))\ntangente: f ; {{a}}\ntaille: moyenne\ndescription: Courbe avec deux sommets, et sa tangente au point A.\n```\n\nLe nombre $f'({{a}})$ est :\n\n```choix\n- strictement {{if:s*(t^2-4)>0|positif|négatif}}\n- strictement {{if:s*(t^2-4)>0|négatif|positif}}\n- nul\n```\n\nLe nombre $f''({{a}})$ est :\n\n```choix\n- strictement {{if:s*t>0|positif|négatif}}\n- strictement {{if:s*t>0|négatif|positif}}\n- nul\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				},
+				{
+					"name": "t",
+					"expression": "-3|-1|1|3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:h+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Regarde si la tangente en $A$ monte ou descend."
+						},
+						{
+							"answer": "2",
+							"label": "Tangente horizontale",
+							"message": "La tangente en $A$ n'est pas horizontale."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de sa tangente en $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Point d'inflexion",
+							"message": "La courbe ne traverse pas sa tangente en $A$ : ce n'est pas un point d'inflexion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente en $A$ {{if:s*(t^2-4)>0|monte|descend}} : $f'({{a}})$ est strictement {{if:s*(t^2-4)>0|positif|négatif}}.",
+					"Autour de $A$, la courbe est {{if:s*t>0|au-dessus|en dessous}} de sa tangente : $f$ y est {{if:s*t>0|convexe|concave}} et $f''({{a}})$ est strictement {{if:s*t>0|positif|négatif}}."
+				]
+			},
+			"hint": "Pour $f'$, regarde la pente de la tangente. Pour $f''$, regarde de quel côté de la tangente se trouve la courbe."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$, et sa tangente au point $A$ d'abscisse ${{a}}$.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{h}}))^3-12*(x-({{h}})))/8   bleu   nom=C_f\npoints: A({{a}} ; f({{a}}))\ntangente: f ; {{a}}\ntaille: moyenne\ndescription: Courbe avec deux sommets, et sa tangente au point A.\n```\n\nLe nombre $f'({{a}})$ est :\n\n```choix\n- nul\n- strictement positif\n- strictement négatif\n```\n\nLe nombre $f''({{a}})$ est :\n\n```choix\n- strictement {{if:s*t>0|positif|négatif}}\n- strictement {{if:s*t>0|négatif|positif}}\n- nul\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				},
+				{
+					"name": "t",
+					"expression": "-2|2"
+				},
+				{
+					"name": "a",
+					"expression": "eval:h+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Tangente horizontale",
+							"message": "La tangente en $A$ est horizontale : son coefficient directeur est nul."
+						},
+						{
+							"answer": "2",
+							"label": "Tangente horizontale",
+							"message": "La tangente en $A$ est horizontale : son coefficient directeur est nul."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Regarde si la courbe est au-dessus ou en dessous de sa tangente en $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Point d'inflexion",
+							"message": "La courbe ne traverse pas sa tangente en $A$ : ce n'est pas un point d'inflexion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente en $A$ est horizontale : $f'({{a}})=0$.",
+					"Autour de $A$, la courbe est {{if:s*t>0|au-dessus|en dessous}} de sa tangente : $f$ y est {{if:s*t>0|convexe|concave}} et $f''({{a}})$ est strictement {{if:s*t>0|positif|négatif}}."
+				]
+			},
+			"hint": "Pour $f'$, regarde la pente de la tangente. Pour $f''$, regarde de quel côté de la tangente se trouve la courbe."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$, et sa tangente au point $A$ d'abscisse ${{a}}$.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{h}}))^3-12*(x-({{h}})))/8   bleu   nom=C_f\npoints: A({{a}} ; f({{a}}))\ntangente: f ; {{a}}\ntaille: moyenne\ndescription: Courbe avec deux sommets, et sa tangente au point A.\n```\n\nLe nombre $f'({{a}})$ est :\n\n```choix\n- strictement {{if:-s>0|positif|négatif}}\n- strictement {{if:-s>0|négatif|positif}}\n- nul\n```\n\nLe nombre $f''({{a}})$ est :\n\n```choix\n- nul\n- strictement positif\n- strictement négatif\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				},
+				{
+					"name": "t",
+					"expression": "0"
+				},
+				{
+					"name": "a",
+					"expression": "eval:h+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Regarde si la tangente en $A$ monte ou descend."
+						},
+						{
+							"answer": "2",
+							"label": "Tangente horizontale",
+							"message": "La tangente en $A$ n'est pas horizontale."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Point d'inflexion",
+							"message": "La courbe traverse sa tangente en $A$ : c'est un point d'inflexion."
+						},
+						{
+							"answer": "2",
+							"label": "Point d'inflexion",
+							"message": "La courbe traverse sa tangente en $A$ : c'est un point d'inflexion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente en $A$ {{if:-s>0|monte|descend}} : $f'({{a}})$ est strictement {{if:-s>0|positif|négatif}}.",
+					"La courbe traverse sa tangente en $A$ : c'est un point d'inflexion, donc $f''({{a}})=0$."
+				]
+			},
+			"hint": "Pour $f'$, regarde la pente de la tangente. Pour $f''$, regarde de quel côté de la tangente se trouve la courbe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "-1",
+				"a": "0"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "-1",
+				"a": "0"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la tangente en $A$ monte ou descend."
+			}
+		},
+		{
+			"description": "Tangente horizontale (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "-1",
+				"a": "0"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente en $A$ n'est pas horizontale."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "-1",
+				"a": "0"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de sa tangente en $A$."
+			}
+		},
+		{
+			"description": "Point d'inflexion (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "-1",
+				"a": "0"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe ne traverse pas sa tangente en $A$ : ce n'est pas un point d'inflexion."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "2",
+				"a": "3"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tangente horizontale (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "2",
+				"a": "3"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente en $A$ est horizontale : son coefficient directeur est nul."
+			}
+		},
+		{
+			"description": "Tangente horizontale (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "2",
+				"a": "3"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente en $A$ est horizontale : son coefficient directeur est nul."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "2",
+				"a": "3"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe est au-dessus ou en dessous de sa tangente en $A$."
+			}
+		},
+		{
+			"description": "Point d'inflexion (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "2",
+				"a": "3"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe ne traverse pas sa tangente en $A$ : ce n'est pas un point d'inflexion."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "0",
+				"a": "1"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "0",
+				"a": "1"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la tangente en $A$ monte ou descend."
+			}
+		},
+		{
+			"description": "Tangente horizontale (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "0",
+				"a": "1"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La tangente en $A$ n'est pas horizontale."
+			}
+		},
+		{
+			"description": "Point d'inflexion (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "0",
+				"a": "1"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe traverse sa tangente en $A$ : c'est un point d'inflexion."
+			}
+		},
+		{
+			"description": "Point d'inflexion (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"t": "0",
+				"a": "1"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe traverse sa tangente en $A$ : c'est un point d'inflexion."
+			}
+		}
+	]
+}

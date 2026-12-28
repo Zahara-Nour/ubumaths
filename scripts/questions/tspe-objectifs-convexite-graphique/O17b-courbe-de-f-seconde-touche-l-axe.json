@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-591"
+	},
+	"title": "Lire la convexité sur la courbe de f″ : cas 2",
+	"description": "f″ s'annule sans changer de signe.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe de la **dérivée seconde $f''$** d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:min(p,q)-2}} ; {{eval:max(p,q)+2}}\ny: -5 ; 5\ngrille: 1 ; 1\ng(x) = {{s}}*(x-({{p}}))^2*(x-({{q}}))/2   violet   nom=C_{f''}\ntaille: moyenne\ndescription: Courbe qui touche l'axe des abscisses en un point et le traverse en un autre.\n```\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$\n\nLa courbe de $f$ a un point d'inflexion d'abscisse $x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-2..2"
+				},
+				{
+					"name": "t",
+					"expression": "3|-3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|[{{q}};+\\infty[|]-\\infty;{{q}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|]-\\infty;{{q}}]|[{{q}};+\\infty[}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:s>0|]-\\infty;{{q}}]|[{{q}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|[{{q}};+\\infty[|]-\\infty;{{q}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Zéro sans changement de signe",
+							"message": "En ${{p}}$, la courbe touche l'axe sans le traverser : $f''(x)$ ne change pas de signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{p}}$, la courbe touche l'axe sans le traverser : $f''(x)$ ne change pas de signe. En ${{q}}$, elle le traverse.",
+					"$f$ est convexe sur ${{if:s>0|[{{q}};+\\infty[|]-\\infty;{{q}}]}}$ et concave sur ${{if:s>0|]-\\infty;{{q}}]|[{{q}};+\\infty[}}$. La convexité change en ${{q}}$ : c'est l'abscisse du point d'inflexion."
+				]
+			},
+			"hint": "La convexité de $f$ se lit sur le signe de $f''(x)$ : regarde la position de la courbe par rapport à l'axe des abscisses."
+		},
+		{
+			"statement": "Voici la courbe de la **dérivée seconde $f''$** d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: {{if:s>0|-2|-7}} ; {{if:s>0|7|2}}\ngrille: 1 ; 1\ng(x) = {{s}}*(x-({{h}}))^2/2   violet   nom=C_{f''}\ntaille: moyenne\ndescription: Parabole tournée vers le {{if:s>0|haut|bas}}, qui touche l'axe des abscisses en son sommet.\n```\n\nLa fonction $f$ est :\n\n```choix\n- {{if:s>0|convexe|concave}} sur $\\mathbb{R}$\n- {{if:s>0|concave|convexe}} sur $\\mathbb{R}$\n- convexe d'un côté de ${{h}}$, concave de l'autre\n```\n\nLe nombre de points d'inflexion de la courbe de $f$ est $?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre sens",
+							"message": "$f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro sans changement de signe",
+							"message": "La courbe touche l'axe sans le traverser : $f''(x)$ ne change pas de signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Zéro sans changement de signe",
+							"message": "$f''$ s'annule en ${{h}}$, mais sans changer de signe : ce n'est pas un point d'inflexion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)$ est {{if:s>0|positif|négatif}} partout, et nul seulement en ${{h}}$ : $f$ est {{if:s>0|convexe|concave}} sur $\\mathbb{R}$.",
+					"$f''(x)$ ne change jamais de signe : il n'y a aucun point d'inflexion."
+				]
+			},
+			"hint": "La convexité de $f$ se lit sur le signe de $f''(x)$ : regarde la position de la courbe par rapport à l'axe des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"t": "3",
+				"q": "2"
+			},
+			"answers": ["[2;+\\infty[", "]-\\infty;2]", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"t": "3",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;2]", "]-\\infty;2]", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f''\\left( x \\right)$ est positif, concave quand $f''\\left( x \\right)$ est négatif."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"t": "3",
+				"q": "2"
+			},
+			"answers": ["[2;+\\infty[", "[2;+\\infty[", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f''\\left( x \\right)$ est positif, concave quand $f''\\left( x \\right)$ est négatif."
+			}
+		},
+		{
+			"description": "Zéro sans changement de signe (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"t": "3",
+				"q": "2"
+			},
+			"answers": ["[2;+\\infty[", "]-\\infty;2]", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-1$, la courbe touche l'axe sans le traverser : $f''\\left( x \\right)$ ne change pas de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre sens (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est convexe quand $f''\\left( x \\right)$ est positif, concave quand $f''\\left( x \\right)$ est négatif."
+			}
+		},
+		{
+			"description": "Zéro sans changement de signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe touche l'axe sans le traverser : $f''\\left( x \\right)$ ne change pas de signe."
+			}
+		},
+		{
+			"description": "Zéro sans changement de signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''$ s'annule en $1$, mais sans changer de signe : ce n'est pas un point d'inflexion."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}
