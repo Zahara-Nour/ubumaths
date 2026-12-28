@@ -10,14 +10,14 @@ status: étape 3, les 54 modèles sont écrits, à créer en prod par David
 
 - **État** : liste (23 objectifs) et paquets validés par David le 2026-12-28. Les 54 modèles neufs sont écrits et
   contrôlés (specs, formules, courbes, écran), dans `scripts/questions/tspe-objectifs-convexite-<groupe>/`
-  (`composer` 13, `etudier` 9, `calcul` 12, `graphique` 10, `inegalites` 10). Aucun n'a encore son `id` de prod.
-- **En attente de David** : après le merge, créer les brouillons en prod (`create-questions.ts --dir … --publier`,
-  un dossier à la fois).
+  (`composer` 13, `etudier` 9, `calcul` 12, `graphique` 10, `inegalites` 10). Mergés (#4781). Aucun n'a encore son `id` de prod.
+- **En attente de David** : créer les brouillons en prod depuis le worktree (`create-questions.ts --dir … --publier`, cinq
+  dossiers) : le script écrit les `id` dans les fichiers.
 - **Prochaine action** : commiter les `id`, migration de rangement, relecture dans `/dev/modeles`, publication ; puis
   étape 4 (fichier des objectifs) et étape 5 (séries en double).
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite-ids`.
 
 ## Étape 3 : ce qui a été contrôlé (2026-12-28)
 
