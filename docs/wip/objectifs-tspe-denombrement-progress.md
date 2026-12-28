@@ -9,8 +9,8 @@ status: étape 2, liste validée ; paquets du groupe « Principes » en cours
 ## Reprendre ici
 
 - **État** : liste de 20 objectifs **validée par David le 2026-12-28**.
-- **Prochaine action** : paquets (étape 2), groupe « Listes sans répétition et combinaisons ».
-- **En attente de David** : valider les paquets du groupe « Listes sans répétition et combinaisons ».
+- **Prochaine action** : paquets (étape 2), groupe « Coefficients binomiaux ».
+- **En attente de David** : valider les paquets du groupe « Coefficients binomiaux ».
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-denombrement`, branche `feat/objectifs-tspe-denombrement`.
@@ -113,7 +113,7 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
    - Me tester : toutes les parties, 2ⁿ, l'énoncé ne rappelant pas l'ensemble vide (tiré de v1, v2 de `dfb727cd`) ; au moins un
      élément, 2ⁿ − 1 (tiré de v3).
 
-**Listes sans répétition et combinaisons : proposé le 2026-12-28, à valider.** 9 modèles neufs.
+**Listes sans répétition et combinaisons : validé par David le 2026-12-28.** 9 modèles neufs.
 
 7. Factorielles
    - M'entraîner : `ecc7bf70`.
@@ -134,3 +134,22 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
     - M'entraîner : `a764137a`, `74604a26`, `0bde6091` (dont les chemins par un point imposé), `07ebdcbe` (aussi loi binomiale,
       `T_COMP` et `T_TECHNO` : pris tel quel).
     - Me tester : mots de deux lettres (tiré de `74604a26`) ; chemins, départ ailleurs qu'à l'origine (tiré de v1 de `0bde6091`).
+
+**Coefficients binomiaux : proposé le 2026-12-28, à valider.** 9 modèles neufs.
+
+12. Calculer un coefficient binomial
+    - M'entraîner : `4dcbae71` (aussi `T_COMP` : pris tel quel), `7d9d9b81`.
+    - Me tester : k = 2 ou 3, piège de la division oubliée (tiré de v1 et v2 de `7d9d9b81`) ; cas k = 0, 1, n − 1 et n, avec un
+      grand n (tiré de `4dcbae71`) ; « 2 parmi n » écrit en fonction de n (**à créer**).
+13. Symétrie
+    - M'entraîner : `cbe5b289`, `970dab52` (servent aussi en `T_COMP` : pris tels quels).
+    - Me tester, un seul modèle, **à créer** : compléter « 7 parmi 20 = … parmi 20 » par un autre nombre que 7.
+14. Triangle de Pascal
+    - M'entraîner : `9b11c40f`, `ef3c495c` (servent aussi en `T_COMP` : pris tels quels). `98ce1795` et `04e65a91` écartés : ni la
+      Terminale spé, ni une série du chapitre.
+    - Me tester, **3 à créer** : compléter une ligne à partir de la précédente ; retrouver une case manquante de la ligne du
+      dessus, par soustraction ; écrire la somme de deux coefficients voisins comme un seul coefficient (n et k à donner).
+15. Somme de coefficients
+    - M'entraîner : `2bae040c`.
+    - Me tester : somme complète, 2ⁿ (tiré de v1) ; somme où il manque des termes aux bouts, situations tirées au sort (tiré de
+      v2).
