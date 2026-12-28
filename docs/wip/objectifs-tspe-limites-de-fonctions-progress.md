@@ -1,17 +1,17 @@
 ---
 title: Objectifs de « Décrire le comportement aux bords » (Tle spé)
 date: 2026-12-28
-status: étape 1 validée ; étape 2, paquets validés pour 3 groupes sur 5
+status: étape 1 validée ; étape 2, paquets validés pour 4 groupes sur 5
 ---
 
 # Objectifs du chapitre « Décrire le comportement aux bords : les limites de fonctions » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (22 objectifs). Étape 2 : groupes 1 à 3 validés ; « Comparer et
-  encadrer » proposé, pas encore validé.
-- **Prochaine action** : après l'accord de David, proposer les paquets de « Étudier une fonction ».
-- **En attente de David** : valider les paquets du quatrième groupe.
+- **État** : étape 1 validée par David le 2026-12-28 (22 objectifs). Étape 2 : groupes 1 à 4 validés ; « Étudier une
+  fonction », le dernier, proposé, pas encore validé.
+- **Prochaine action** : après l'accord de David, étape 3 : écrire les 54 modèles neufs, un dossier par groupe.
+- **En attente de David** : valider les paquets du cinquième groupe.
 - **Pièges** : `6d611634`, `806c10f4`, `04ec9518` et `a4d8dc52` ont aussi le niveau Tle complémentaires : ne pas les
   découper sur place. `tspe-suites` est mené en parallèle : ses objectifs 8, 10, 16 et 17 portent sur les limites de suites.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions`.
@@ -161,7 +161,7 @@ quotients et exponentielles : repris tels quels à l'entraînement de plusieurs 
     - M'entraîner : `0fb97bb9`.
     - Me tester, à créer : quotient ou produit, dans un sens ou dans l'autre (tiré de v1, v2, v3) ; différence (tiré de v4).
 
-**Comparer et encadrer : proposé le 2026-12-28.** 10 modèles à créer. Les modèles repris n'ont que le niveau Tle spé.
+**Comparer et encadrer : validé par David le 2026-12-28.** 10 modèles à créer. Les modèles repris n'ont que le niveau Tle spé.
 
 15. Limite infinie par comparaison
     - M'entraîner : `ae70373c`, `5bf5b452`.
@@ -179,3 +179,22 @@ quotients et exponentielles : repris tels quels à l'entraînement de plusieurs 
     - M'entraîner : `13b56c66`, `94444aff`, `ec040806` (quantité conjuguée).
     - Me tester, **4 à créer**, mêmes quatre choix partout, plusieurs formes d'expression chacun : opérations directes ;
       factoriser par le terme prépondérant ; croissances comparées ; comparer ou encadrer.
+
+**Étudier une fonction : proposé le 2026-12-28.** 10 modèles à créer, 54 en tout. ⚠️ La dérivée d'une composée est vue plus tard,
+au chapitre « convexité » : aucun modèle de ce groupe ne doit la demander. `ba9f0b21` (Tle complémentaires seulement) n'est
+donc pas pris : sa v2 dérive e^(−(x − a)²).
+
+19. Toutes les asymptotes parallèles aux axes
+    - M'entraîner : `a4d8dc52`, et le modèle neuf « homographique ».
+    - Me tester, à créer : fonction homographique ; dénominateur x² − a², deux asymptotes verticales ; avec une exponentielle,
+      deux asymptotes horizontales différentes.
+20. Compléter un tableau de variations avec les limites
+    - M'entraîner : `d6eaa761`, et les deux modèles neufs.
+    - Me tester : `d6eaa761` tel quel ; à créer : fonction avec exponentielle sur ℝ ; ax + b/x sur ]0 ; +∞[.
+21. Tableau de variations complet : rien d'utilisable sans la dérivée d'une composée
+    - M'entraîner et me tester, à créer, dérivée jamais donnée : degré 3 ; quotient avec une valeur interdite ;
+      (ax + b)eˣ.
+22. Interpréter une limite
+    - M'entraîner : `c7aa6bcf` (Tle complémentaires seulement, déjà dans deux séries du chapitre), `2264c9b4`, `d5dc0cd2`.
+    - Me tester, à créer, limite puis signification, contextes différents de ceux de l'entraînement : grandeur qui se
+      stabilise ; quotient, comme un coût moyen ou une concentration, dont une limite nulle.
