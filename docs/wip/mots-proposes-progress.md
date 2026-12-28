@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-28, ouverture._
 
 - **État** : phase 0 commencée, rien de codé.
-- **Prochaine action** : réponse de David à Q3, puis les questions suivantes, une à la fois.
-- **En attente de David** : Q3 (affichage, téléphone et clavier).
+- **Prochaine action** : réponse de David à Q4, puis les questions suivantes, une à la fois.
+- **En attente de David** : Q4 (bonne réponse absente des mots proposés).
 - **Pièges en cours** : `pool` n'est lu par aucun composant ; la recopie dans l'instance ne résout pas les `{{…}}`.
 - **Worktree / branche** : `../ubumaths-wt-mots-proposes`, `feat/mots-proposes`.
 
@@ -33,5 +33,9 @@ _Mis à jour le 2026-12-28, ouverture._
   montrés, comme avec les choix à cocher) ; toujours visibles (déjà le bloc `trous`).
 - **Q2**, à partir de combien de lettres ? **Tranché par David le 2026-12-28 : 2 lettres**, accents et casse ignorés
   (« co » montre « cône »). Une lettre au hasard ne doit pas dévoiler la moitié de la liste.
-- **Q3** : où et comment les mots s'affichent (téléphone, clavier) ? _Posée._
-- À poser ensuite : éditeur de modèle, garde-fous (bonne réponse absente de la liste…), modèles à équiper.
+- **Q3**, où et comment ? **Tranché par David le 2026-12-28 : petite liste collée sous la case** (au-dessus s'il n'y a
+  pas la place), par-dessus le texte, la même sur téléphone, tablette et ordinateur. Toucher un mot remplit la case et
+  ferme la liste, sans valider. Flèches pour choisir, Entrée prend le mot choisi ; sans mot choisi, Entrée valide comme
+  aujourd'hui ; Échap ferme. Aucun mot ne correspond : rien ne s'affiche, aucun message.
+- **Q4** : le prof oublie la bonne réponse dans les mots proposés, que fait-on ? _Posée._
+- À poser ensuite : nombre minimal de mots, champ de l'éditeur de modèle, modèles à équiper.
