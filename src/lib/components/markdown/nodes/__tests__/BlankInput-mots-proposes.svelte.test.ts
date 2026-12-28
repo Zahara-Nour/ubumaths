@@ -130,6 +130,41 @@ describe('BlankInput — mots proposés', () => {
 		expect(above.bottom).toBeLessThanOrEqual(bottom.input.getBoundingClientRect().top);
 	});
 
+	it('case au bord droit : liste entière à l’écran, mots sur une ligne', async () => {
+		const { input } = await open({}, 'position:fixed;top:20px;right:0');
+		await userEvent.type(input, 'dr');
+		await expect.poll(options).toHaveLength(2);
+		const list = page.getByRole('listbox').element().getBoundingClientRect();
+		expect(list.right).toBeLessThanOrEqual(window.innerWidth);
+		for (const option of page.getByRole('option').elements()) {
+			expect(option.getBoundingClientRect().height).toBeLessThan(50);
+		}
+	});
+
+	it('navigateur sans popover (iOS 16) : la liste se place quand même', async () => {
+		const showPopover = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'showPopover')!;
+		// @ts-expect-error méthode retirée pour jouer un vieux navigateur
+		delete HTMLElement.prototype.showPopover;
+		try {
+			const { input } = await open({}, 'position:fixed;top:20px;left:20px');
+			await userEvent.type(input, 'dr');
+			// Sans prise en charge, l'attribut ne cache rien
+			const list = document.querySelector<HTMLElement>('[role="listbox"]')!;
+			await expect.poll(() => list.style.left).toBe('20px');
+			expect(Number.parseFloat(list.style.top)).toBeGreaterThan(20);
+		} finally {
+			Object.defineProperty(HTMLElement.prototype, 'showPopover', showPopover);
+		}
+	});
+
+	it('focus porté sur un mot (lecteur d’écran) : la liste reste ouverte', async () => {
+		const { input } = await open();
+		await userEvent.type(input, 'dr');
+		await expect.poll(options).toHaveLength(2);
+		(page.getByRole('option').first().element() as HTMLElement).focus();
+		expect(options()).toHaveLength(2);
+	});
+
 	it('jamais coupée par un parent qui défile ou se transforme', async () => {
 		const { input } = await open(
 			{},

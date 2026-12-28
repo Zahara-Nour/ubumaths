@@ -85,3 +85,11 @@ Publication par David, une fois l'outil en prod.
 - **Évaluation** : la version publique d'une question est une liste blanche ; `pool` y est ajouté (sinon rien ne
   s'afficherait en évaluation). Trié, sans marque de la bonne réponse.
 - Banc `/dev/carte-question` : cas « Un mot à écrire, mots proposés ».
+
+## Relectures (2026-12-28, code et sécurité : aucun bloquant)
+
+- Corrigé : l'écriture du prof est gardée (la casse de l'attendu le trahissait) ; les mots jugés justes comptent pour un
+  dans le minimum de 3 ; réponse tirée (`{{…}}`) : le formulaire demande d'écrire toutes les réponses possibles (deux
+  tirages comparés la désigneraient) ; iOS 16 sans `popover` ; case au bord droit ; focus d'un lecteur d'écran ; source
+  de hasard à part ; « ; » dans un `{{…}}` (vaut aussi pour « Autres réponses justes »).
+- Laissé : doublons nés de certains tirages seulement → le tirage échoue avec son message (comme `alsoAccepted`).

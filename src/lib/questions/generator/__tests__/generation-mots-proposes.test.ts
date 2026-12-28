@@ -70,6 +70,18 @@ describe('Mots proposés au tirage', () => {
 		expect(validateAnswer(['cube'], draw(template)).isCorrect).toBe(false);
 	});
 
+	it('un mot tiré au hasard ne déplace aucun autre tirage', () => {
+		const withPool = (pool?: string[]) =>
+			makeTemplate('Deux noms : [_] et [_]', [
+				{ expectedAnswer: 'cube', ...(pool && { pool }) },
+				{ expectedAnswer: 'boule', alsoAccepted: ['balle{{random:1..1000}}'] }
+			]);
+		const drawn = ['cône{{random:1..9}}', 'pyramide'];
+		for (let seed = 1; seed <= 10; seed++) {
+			expect(draw(withPool(drawn), seed).blanks?.[1]).toEqual(draw(withPool(), seed).blanks?.[1]);
+		}
+	});
+
 	it('sans mots proposés, pas de liste', () => {
 		const template = makeTemplate('Nom : [_]', [{ expectedAnswer: 'cube' }]);
 		expect(draw(template).blanks?.[0]?.pool).toBeUndefined();
@@ -134,5 +146,18 @@ describe('Mots proposés en évaluation (version publique)', () => {
 		const shown: InstanceBlank | undefined = toDisplayInstance(publicQuestion).blanks?.[0];
 		expect(shown?.pool).toEqual(['cône', 'cube', 'cylindre', 'pyramide']);
 		expect(shown?.expectedAnswer).toBe('');
+	});
+
+	it('ni autres réponses justes, ni erreurs prévues : la liste seule', () => {
+		const template = makeTemplate('Nom du solide : [_]', [
+			{
+				expectedAnswer: 'pavé droit',
+				alsoAccepted: ['parallélépipède'],
+				expectedErrors: [{ answer: 'prisme', message: 'Plus précis.' }],
+				pool: ['cube', 'cône']
+			}
+		]);
+		const { blanks } = toPublicQuestion(draw(template), { position: 0, delaySeconds: 0 });
+		expect(blanks).toEqual([{ type: 'text', pool: ['cône', 'cube', 'pavé droit'] }]);
 	});
 });

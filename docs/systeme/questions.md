@@ -1111,10 +1111,13 @@ Toucher un mot, ou flèches puis Entrée, remplit la case **sans valider** ; Éc
 ne correspond : rien ne s'affiche ; case jugée : jamais de liste. Elle ne restreint pas la
 correction. Au tirage, les `{{…}}` sont résolus, la bonne réponse est ajoutée d'office, les
 doublons (au sens du juge) retirés, le tout par ordre alphabétique (`buildWordPool`). Moins de
-3 mots différents, bonne réponse comprise : refusé à l'enregistrement (`refineWordPool`, sur les
+3 mots différents, bonne réponse comprise (les mots jugés justes comptent pour un) : refusé à l'enregistrement (`refineWordPool`, sur les
 textes écrits) et au tirage ; 30 mots au plus ; sur une autre case : refusé au tirage. Formulaire
 du modèle (`AnswerEditor.svelte`) : champ « Mots proposés », séparés par « ; ». En évaluation, la
-liste part au navigateur (`PublicBlank.pool`), sans rien qui désigne la bonne réponse. La liste est
+liste part au navigateur (`PublicBlank.pool`), sans rien qui désigne la bonne réponse. À mot égal,
+l'écriture du prof est gardée (la casse de l'attendu le trahirait) ; quand la réponse est tirée,
+écrire toutes les réponses possibles dans la liste, sinon deux tirages comparés la désignent (le
+formulaire le dit). La liste est
 un `popover` placé à la main : ni coupée par la carte, ni cachée par le clavier du téléphone.
 
 **Points de suspension : `\ldots` ou `\cdots`, jamais `\dots`.** MathLive ne connaît pas `\dots`

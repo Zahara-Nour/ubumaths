@@ -114,10 +114,25 @@
 		blanks = blanks.filter((_, i) => i !== index);
 	}
 
+	function splitOutsideMarkers(text: string): string[] {
+		const entries = [''];
+		let depth = 0;
+		for (let i = 0; i < text.length; i++) {
+			const pair = text.slice(i, i + 2);
+			if (pair === '{{' || (pair === '}}' && depth > 0)) {
+				depth += pair === '{{' ? 1 : -1;
+				entries[entries.length - 1] += pair;
+				i++;
+			} else if (text[i] === ';' && depth === 0) entries.push('');
+			else entries[entries.length - 1] += text[i];
+		}
+		return entries;
+	}
+
 	// Case texte : « pavé ; pavé droit » → ['pavé', 'pavé droit'] ; rien d'écrit → champ retiré
 	function parseWordList(text: string): string[] | undefined {
-		const entries = text
-			.split(';')
+		// « ; » dans un `{{…}}` : il n'y sépare pas deux entrées
+		const entries = splitOutsideMarkers(text)
 			.map((entry) => entry.trim())
 			.filter((entry) => entry !== '');
 		return entries.length > 0 ? entries : undefined;
@@ -302,7 +317,14 @@
 													La bonne réponse est toujours ajoutée aux mots proposés. Avec 5 mots ou
 													plus, l'élève ne la devine pas.
 												</p>
-												{#if !hasEnoughWords(blank.pool, blank.expectedAnswer)}
+												{#if [blank.expectedAnswer, ...blank.pool].some( (text) => text.includes('{{') )}
+													<p class="text-muted-foreground">
+														La réponse ou un mot change d'un tirage à l'autre : écris toutes les
+														réponses possibles, en toutes lettres. Sinon, en comparant deux tirages,
+														l'élève repère la bonne.
+													</p>
+												{/if}
+												{#if !hasEnoughWords(blank.pool, blank.expectedAnswer, blank.alsoAccepted)}
 													<p class="text-destructive">{NOT_ENOUGH_WORDS_MESSAGE}</p>
 												{/if}
 											{/if}

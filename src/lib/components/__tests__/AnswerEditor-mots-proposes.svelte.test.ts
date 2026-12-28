@@ -28,6 +28,15 @@ describe('AnswerEditor — mots proposés', () => {
 		expect(readPools()).toEqual([null]);
 	});
 
+	it('« ; » dans un {{…}} ne coupe pas le mot', async () => {
+		await render(AnswerEditorChoiceHarness, {
+			props: { initialStatement: 'Nom du solide : [_]', initialAnswers: ['boule'] }
+		});
+		await userEvent.fill(page.getByLabelText(LABEL), '{{if:s==1|{{random:a;b}}|c}} ; cube');
+		await userEvent.tab();
+		expect(readPools()).toEqual([['{{if:s==1|{{random:a;b}}|c}}', 'cube']]);
+	});
+
 	it('modèle ouvert : les mots déjà écrits sont montrés, avec l’aide', async () => {
 		await render(AnswerEditorChoiceHarness, {
 			props: {
@@ -37,6 +46,16 @@ describe('AnswerEditor — mots proposés', () => {
 		});
 		await expect.element(page.getByLabelText(LABEL)).toHaveValue('cône ; cube');
 		await expect.element(page.getByText(/La bonne réponse est toujours ajoutée/)).toBeVisible();
+	});
+
+	it('réponse tirée : demande d’écrire toutes les réponses possibles', async () => {
+		await render(AnswerEditorChoiceHarness, {
+			props: {
+				initialStatement: 'Nom du solide : [_]',
+				initialBlanks: [{ expectedAnswer: '{{if:s==1|boule|cube}}', pool: ['cône', 'cylindre'] }]
+			}
+		});
+		await expect.element(page.getByText(/écris toutes les\s+réponses possibles/)).toBeVisible();
 	});
 
 	it('trop peu de mots : dit sous le champ', async () => {

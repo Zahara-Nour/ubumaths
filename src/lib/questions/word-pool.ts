@@ -7,7 +7,7 @@
  * jamais la correction. Pur, sans dépendance au navigateur ni au générateur.
  */
 
-import { normalizeForFuzzy } from '#lib/utils/text-answer.ts';
+import { isFuzzyTextMatch, normalizeForFuzzy } from '#lib/utils/text-answer.ts';
 
 // Constantes
 /** Une seule lettre, tapée au hasard, montrerait une bonne partie de la liste */
@@ -55,7 +55,8 @@ export function suggestWords(typed: string, pool: readonly string[]): string[] {
  */
 export function buildWordPool(pool: readonly string[], expectedAnswer: string): string[] {
 	const words = new Map<string, string>();
-	for (const entry of [expectedAnswer, ...pool]) {
+	// L'écriture du prof d'abord : « cône » parmi « Boule ; Cube » désignerait la réponse
+	for (const entry of [...pool, expectedAnswer]) {
 		const word = entry.trim();
 		const key = normalizeForFuzzy(word);
 		if (key !== '' && !words.has(key)) words.set(key, word);
@@ -63,7 +64,23 @@ export function buildWordPool(pool: readonly string[], expectedAnswer: string): 
 	return [...words.values()].sort((a, b) => a.localeCompare(b, 'fr'));
 }
 
-/** Assez de mots différents pour que la liste ne donne pas la réponse ? */
-export function hasEnoughWords(pool: readonly string[], expectedAnswer: string): boolean {
-	return buildWordPool(pool, expectedAnswer).length >= MIN_WORDS;
+/** Mot que le juge accepterait ; un texte à tirer (`{{…}}`) n'est comparé qu'à l'identique */
+function isRightWord(word: string, answers: readonly string[]): boolean {
+	return answers.some((answer) =>
+		word.includes('{{') || answer.includes('{{') ? word === answer : isFuzzyTextMatch(word, answer)
+	);
+}
+
+/**
+ * Assez de mots différents pour que la liste ne donne pas la réponse ? Les mots jugés
+ * justes (« pavé » et « pavé droit ») comptent pour un seul.
+ */
+export function hasEnoughWords(
+	pool: readonly string[],
+	expectedAnswer: string,
+	alsoAccepted: readonly string[] = []
+): boolean {
+	const answers = [expectedAnswer.trim(), ...alsoAccepted];
+	const wrong = buildWordPool(pool, expectedAnswer).filter((word) => !isRightWord(word, answers));
+	return wrong.length + 1 >= MIN_WORDS;
 }

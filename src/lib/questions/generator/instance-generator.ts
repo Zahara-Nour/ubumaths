@@ -428,6 +428,11 @@ function hintSeed(seed: number): number {
 	return Math.imul(seed ^ 0x7f4a7c15, 0xc2b2ae35) >>> 0;
 }
 
+/** Graine de la source des mots proposés (`pool`) : même raison, autre mélange */
+function wordPoolSeed(seed: number): number {
+	return Math.imul(seed ^ 0x51ab3d27, 0x27d4eb2f) >>> 0;
+}
+
 /** Erreurs d'un bloc robot qui tiennent au tirage (`robotSceneImpossible`) */
 const ROBOT_TIRAGE_ERRORS = [
 	/aucun code de/,
@@ -868,6 +873,9 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 		const errorRandom = createRandomSource(
 			seed === undefined ? undefined : expectedErrorsSeed(seed)
 		);
+
+		// Mots proposés d'une case texte : leur source aussi
+		const wordPoolRandom = createRandomSource(seed === undefined ? undefined : wordPoolSeed(seed));
 
 		// Select a variation
 		const variationIndex = randomIndex(template.variations.length, random);
@@ -2190,15 +2198,15 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 					if (textErrors.length > 0) resolved.expectedErrors = textErrors;
 				}
 				// Mots proposés : case texte tapée seulement (refus plus bas pour les autres).
-				// Résolus en dernier : leur hasard ne déplace aucun autre tirage
+				// Source de hasard à part : ils ne déplacent aucun autre tirage
 				if ((templateBlank.pool?.length ?? 0) > 0 && typedText) {
 					const words = (templateBlank.pool ?? []).map((entry) => {
 						const raw = resolveVariableConditionals(entry, resolvedVariables, { strict: true });
 						return raw.includes('{{')
-							? resolveExpression(raw, resolvedVariables, errorRandom)
+							? resolveExpression(raw, resolvedVariables, wordPoolRandom)
 							: raw;
 					});
-					if (!hasEnoughWords(words, expectedAnswer)) {
+					if (!hasEnoughWords(words, expectedAnswer, resolved.alsoAccepted)) {
 						throw new Error(`Case ${i + 1} : ${NOT_ENOUGH_WORDS_MESSAGE}`);
 					}
 					resolved.pool = buildWordPool(words, expectedAnswer);

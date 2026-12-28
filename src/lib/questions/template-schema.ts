@@ -202,10 +202,11 @@ const wordPoolSchema = z
  * entrées à `{{…}}` différentes comptent pour deux, le tirage refait le compte.
  */
 function refineWordPool(
-	blank: { expectedAnswer: string; pool?: string[] },
+	blank: { expectedAnswer: string; alsoAccepted?: string[]; pool?: string[] },
 	ctx: z.RefinementCtx
 ): void {
-	if (!blank.pool?.length || hasEnoughWords(blank.pool, blank.expectedAnswer)) return;
+	if (!blank.pool?.length || hasEnoughWords(blank.pool, blank.expectedAnswer, blank.alsoAccepted))
+		return;
 	ctx.addIssue({ code: 'custom', message: NOT_ENOUGH_WORDS_MESSAGE, path: ['pool'] });
 }
 

@@ -65,6 +65,8 @@
 
 	// Écart entre la case et la liste, et marge au bord de l'écran, en pixels
 	const LIST_GAP = 4;
+	/** Bordures haute et basse, que `scrollHeight` ne compte pas */
+	const LIST_BORDERS = 2;
 
 	let input = $state<HTMLInputElement>();
 	let list = $state<HTMLElement>();
@@ -113,7 +115,10 @@
 	async function placeList() {
 		await tick();
 		if (!input || !list) return;
-		if (!list.matches(':popover-open')) list.showPopover();
+		// iOS 16 n'a pas `popover` : la liste reste une boîte fixe ordinaire
+		if (typeof list.showPopover === 'function' && !list.matches(':popover-open')) {
+			list.showPopover();
+		}
 		const view = window.visualViewport;
 		const viewTop = view?.offsetTop ?? 0;
 		const viewLeft = view?.offsetLeft ?? 0;
@@ -122,18 +127,25 @@
 		const box = input.getBoundingClientRect();
 		const below = viewBottom - box.bottom - 2 * LIST_GAP;
 		const above = box.top - viewTop - 2 * LIST_GAP;
-		list.style.maxHeight = '';
-		const isBelow = list.offsetHeight <= below || below >= above;
+		// Hauteur voulue lue sans lever `maxHeight` : le défilement de la liste est gardé
+		const isBelow = list.scrollHeight + LIST_BORDERS <= below || below >= above;
 		list.style.maxHeight = `${Math.max(0, isBelow ? below : above)}px`;
 		list.style.top = `${isBelow ? box.bottom + LIST_GAP : box.top - LIST_GAP - list.offsetHeight}px`;
 		const maxLeft = viewRight - list.offsetWidth - LIST_GAP;
 		list.style.left = `${Math.max(viewLeft + LIST_GAP, Math.min(box.left, maxLeft))}px`;
 	}
 
+	/** Un lecteur d'écran peut porter le focus sur un mot : la liste reste ouverte */
+	function handleBlur(event: FocusEvent) {
+		if (event.relatedTarget instanceof Node && list?.contains(event.relatedTarget)) return;
+		closeList();
+	}
+
 	/** Remplit la case sans valider : l'élève peut encore changer d'avis */
 	function chooseWord(word: string) {
 		value = word;
 		closeList();
+		input?.focus();
 		onValueChange?.(word);
 	}
 
@@ -245,7 +257,7 @@
 	{disabled}
 	oninput={handleInput}
 	onkeydown={handleKeydown}
-	onblur={closeList}
+	onblur={handleBlur}
 	role={suggestions.length > 0 ? 'combobox' : undefined}
 	aria-autocomplete={suggestions.length > 0 ? 'list' : undefined}
 	aria-expanded={suggestions.length > 0 ? words.length > 0 : undefined}
@@ -270,7 +282,7 @@
 		role="listbox"
 		tabindex="-1"
 		aria-label="Mots proposés"
-		class="fixed inset-auto m-0 flex-col overflow-y-auto rounded-md border bg-popover p-1 text-base text-popover-foreground shadow-md [&:popover-open]:flex"
+		class="fixed inset-auto m-0 w-max max-w-[calc(100vw-0.5rem)] overflow-y-auto rounded-md border bg-popover p-1 text-base text-popover-foreground shadow-md"
 		onmousedown={(event) => event.preventDefault()}
 		>{#each words as word, rank (word)}<!-- svelte-ignore a11y_click_events_have_key_events (clavier : flèches et Entrée, dans la case) --><span
 				id="{listId}-{rank}"

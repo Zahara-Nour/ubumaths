@@ -56,11 +56,11 @@ describe('buildWordPool — liste d’un tirage', () => {
 		]);
 	});
 
-	it('une seule fois si le prof l’a écrite, avec l’écriture de l’attendu', () => {
-		expect(buildWordPool(['Cone', 'cube', 'CUBE', ' boule '], 'cône')).toEqual([
-			'boule',
-			'cône',
-			'cube'
+	it('une seule fois si le prof l’a écrite, avec l’écriture du prof (sinon la casse la désigne)', () => {
+		expect(buildWordPool(['Cône', 'Cube', 'CUBE', ' Boule '], 'cône')).toEqual([
+			'Boule',
+			'Cône',
+			'Cube'
 		]);
 	});
 
@@ -77,5 +77,15 @@ describe('hasEnoughWords — 3 mots différents, bonne réponse comprise', () =>
 		[['cône', 'Cone'], 'boule', false]
 	])('%j et « %s » : %s', (pool, answer, expected) => {
 		expect(hasEnoughWords(pool, answer)).toBe(expected);
+	});
+
+	it('les mots jugés justes comptent pour un seul', () => {
+		expect(hasEnoughWords(['pavé', 'cube'], 'pavé droit', ['pavé'])).toBe(false);
+		expect(hasEnoughWords(['pavé', 'cube', 'cône'], 'pavé droit', ['pavé'])).toBe(true);
+		expect(hasEnoughWords(['cylindres', 'cube'], 'cylindre')).toBe(false);
+	});
+
+	it('textes à tirer presque pareils : deux mots différents avant tirage', () => {
+		expect(hasEnoughWords(['{{if:s==1|a|b}}', '{{if:s==2|a|b}}'], '{{if:s==3|a|b}}')).toBe(true);
 	});
 });
