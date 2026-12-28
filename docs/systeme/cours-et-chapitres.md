@@ -99,7 +99,8 @@ Une fiche citée dans un encadré **Évaluation** est un **sujet** : elle reste 
 cite. Ensuite, l'élève la lit avec sa correction. Un sujet n'est jamais distribué, et le site refuse
 de le distribuer avant l'heure, par toutes les voies (cahier, « Distribuer », chapitre).
 En cours particulier, si le cours est annulé ou saute, le sujet attend la fin du prochain cours, même
-si aucun n'est encore prévu ; pour le montrer avant, le prof retire l'encadré Évaluation.
+si aucun n'est encore prévu ; pour le montrer avant, le prof retire l'encadré Évaluation de
+chaque séance qui le cite.
 
 **Le programme** : le prof y lit les points du programme officiel de chaque niveau (page
 « Programme », en liste, en carte ou en BO). Chaque séance compte les points qu'elle travaille :
@@ -1010,8 +1011,10 @@ fuseau de l'école) = dernier créneau de la classe ce jour-là, sinon fin de la
 cours de l'école (`schools.timetable`), sinon le lendemain à 0 h. En **cours particulier** (cours datés,
 `class_lessons`) : fin du dernier cours du jour ; annulé, sauté ou déplacé, fin du prochain cours prévu ;
 aucun cours prévu ensuite, le sujet reste caché **sans limite**, jusqu'à la fin du prochain cours ajouté
-(`infinity`, L281, phase 0 du 2026-12-28) ; pour l'ouvrir avant, le prof retire l'encadré Évaluation. Une séance ajoutée plus tard le
-re-cache. Avant : ni lien, ni nom, **partout** où la fiche est citée (texte, travaux à faire, autres
+(`infinity`, L281, phase 0 du 2026-12-28) ; pour l'ouvrir avant, le prof retire l'encadré Évaluation de
+chaque séance qui le cite. Limite : s'il ne reste aucun cours créé au plus tard le jour de la séance (tous
+effacés par « celui-ci et les suivants » ou « Effacer »), la règle d'origine s'applique. Une séance ajoutée
+plus tard le re-cache. Avant : ni lien, ni nom, **partout** où la fiche est citée (texte, travaux à faire, autres
 séances) — retirés pour l'élève par `assessmentMaskFor` (`src/lib/server/journal-assessments.ts`,
 RPC `hidden_assessment_worksheets` ; lecture en échec → toutes les fiches retirées) passé à
 `contentForReader` / `homeworkForReader` (pages élève, `getUpcomingHomework`), et **en base** pour

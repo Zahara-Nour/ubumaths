@@ -137,8 +137,10 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-	const { error } = await service.from('class_lessons').delete().eq('class_id', classId);
-	if (error) throw new Error(error.message);
+	for (const table of ['class_holidays', 'class_lessons'] as const) {
+		const { error } = await service.from(table).delete().eq('class_id', classId);
+		if (error) throw new Error(error.message);
+	}
 });
 
 afterAll(async () => {
@@ -324,13 +326,13 @@ describe('ce qui dépend des jours de cours', () => {
 			if (error) throw new Error(error.message);
 			return new Date(data).toISOString();
 		};
-		const id = await lesson('2027-01-13');
-		await move(teacher, id, '2027-01-15', false, '17:20');
-		expect(await endAt('2027-01-13')).toBe('2027-01-15T18:00:00.000Z');
+		const id = await lesson('2099-01-13');
+		await move(teacher, id, '2099-01-15', false, '17:20');
+		expect(await endAt('2099-01-13')).toBe('2099-01-15T18:00:00.000Z');
 
-		await cancel(teacher, id);
-		await lesson('2027-01-20');
-		expect(await endAt('2027-01-13')).toBe('2027-01-20T17:20:00.000Z');
+		expect((await cancel(teacher, id)).error).toBeNull();
+		await lesson('2099-01-20');
+		expect(await endAt('2099-01-13')).toBe('2099-01-20T17:20:00.000Z');
 
 		// Séance d'avant la saisie des cours : règle d'origine, un sujet déjà ouvert le reste.
 		expect(await endAt('2026-01-14')).toBe('2026-01-14T23:00:00.000Z');
@@ -347,23 +349,24 @@ describe('ce qui dépend des jours de cours', () => {
 			if (error) throw new Error(error.message);
 			return data === 'infinity' ? data : new Date(data).toISOString();
 		};
-		await cancel(teacher, await lesson('2027-01-13'));
-		expect(await endAt('2027-01-13')).toBe('infinity');
+		// Dates lointaines : un cours passé ne s'annule plus, le test rougirait ce jour-là.
+		expect((await cancel(teacher, await lesson('2099-01-13'))).error).toBeNull();
+		expect(await endAt('2099-01-13')).toBe('infinity');
 
 		// Sauté pour vacances : ni le cours du jour, ni un suivant sauté lui aussi ne comptent.
 		const { error } = await service
 			.from('class_holidays')
-			.insert({ class_id: classId, name: 'ZZ', start_date: '2027-02-08', end_date: '2027-02-21' });
+			.insert({ class_id: classId, name: 'ZZ', start_date: '2099-02-08', end_date: '2099-02-21' });
 		if (error) throw new Error(error.message);
-		await lesson('2027-02-10', { series_id: SERIES });
-		await lesson('2027-02-17', { series_id: SERIES });
+		await lesson('2099-02-10', { series_id: SERIES });
+		await lesson('2099-02-17', { series_id: SERIES });
 		expect((await rows()).map((r) => r.status)).toEqual(['cancelled', 'skipped', 'skipped']);
-		expect(await endAt('2027-02-10')).toBe('infinity');
+		expect(await endAt('2099-02-10')).toBe('infinity');
 
 		// Un cours ajouté plus tard fixe de nouveau l'heure ; la séance d'avant la saisie ne bouge pas.
-		await lesson('2027-03-03');
-		expect(await endAt('2027-01-13')).toBe('2027-03-03T17:20:00.000Z');
-		expect(await endAt('2027-02-10')).toBe('2027-03-03T17:20:00.000Z');
+		await lesson('2099-03-03');
+		expect(await endAt('2099-01-13')).toBe('2099-03-03T17:20:00.000Z');
+		expect(await endAt('2099-02-10')).toBe('2099-03-03T17:20:00.000Z');
 		expect(await endAt('2026-01-14')).toBe('2026-01-14T23:00:00.000Z');
 	});
 
