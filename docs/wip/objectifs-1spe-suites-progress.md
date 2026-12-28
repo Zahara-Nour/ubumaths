@@ -2,9 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 en cours.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 à 5 validés, « Logique et listes en Python » proposé. Ensuite étape 3 : écrire les 86 modèles neufs.
-- **En attente de David** : valider les paquets du groupe « Logique et listes en Python ».
+- **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 finie, les paquets des six groupes validés le même jour.
+- **Prochaine action** : étape 3, écrire les 86 modèles neufs (19 + 19 + 16 + 17 + 6 + 9), un dossier par groupe
+  `scripts/questions/1spe-objectifs-suites-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json` ; commencer par le groupe 1.
+- **En attente de David** : rien.
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
@@ -219,7 +220,7 @@ après les suites dans l'année. Il reste dans la préparation de Tle spé.
 
 `70e682f9` et `f3100c29` (oui / non) ne servent pas : `c90fa022` pose la même question avec trois choix.
 
-**Logique et listes en Python : PROPOSÉ le 2026-12-28.** 9 modèles à créer. Le code écrit par l'élève est
+**Logique et listes en Python : validé par David le 2026-12-28.** 9 modèles à créer. Le code écrit par l'élève est
 corrigé par le site (exécuté dans le navigateur).
 
 32. « Pour tout », « il existe » sous-entendus
