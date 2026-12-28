@@ -8,12 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3, 71 brouillons en prod, migration de rangement `20261228212620` mergée (#4796), pas encore jouée.
-  Étape 4 préparée : `scripts/objectifs/chapitres/T_SPE-produit-scalaire.json` (28 objectifs, 93 modèles, section
-  « Les exercices »), les 7 séries « Applications » ôtées du JSON des séries.
-- **Prochaine action** : `security-auditor` sans bloquant → `pnpm db:migrate` → vérifier en base 71 modèles rangés →
-  adresses de relecture. Après la relecture : simuler `publier-lot` puis `creer-objectifs-chapitre`, PR.
-- **En attente de David** : la relecture des 71 modèles dans `/dev/modeles`, puis leur publication (`publier-lot`).
+- **État** : étape 3, 71 brouillons en prod, rangés et tagués (vérifié en base), `publier-lot` simulé sans refus. Étape 4 prête
+  sur cette branche (pas encore de PR) : fichier des 28 objectifs, section « Les exercices », 7 séries ôtées du JSON.
+- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger les « À revoir » (`--mettre-a-jour`), puis
+  publication par David, `creer-objectifs-chapitre` simulé, PR, écriture par David, retrait des séries (étape 5).
+- **En attente de David** : la relecture : `/dev/modeles?noeud=77bce7c1-9774-44f8-a188-e497a50632d7&statut=draft`.
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire-fichier`.
