@@ -323,6 +323,9 @@ export const JAMAIS: readonly string[] = [
 	'google_classroom_material_attachments',
 	'chapter_documents',
 	'chapter_decks',
+	// Notes de cours : vrais dossiers Drive du prof, dont le nom peut être un prénom d'élève.
+	'class_note_folders',
+	'class_note_hidden_files',
 	'coursework_materials',
 	'shared_materials',
 	'shared_coursework',
