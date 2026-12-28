@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-28._
 
 - **État** : relevé en prod fait, liste de 18 objectifs validée par David le 2026-12-28.
 - **Prochaine action** : proposer les paquets, groupe par groupe (étape 2).
-- **En attente de David** : rien pour l'instant.
+- **En attente de David** : la validation des paquets du groupe « Étudier une suite », le dernier.
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
@@ -145,3 +145,25 @@ discriminant) non plus.
     - M'entraîner : `0c7c7952`, et les deux modèles neufs.
     - Me tester, à créer, contextes différents : grandeur qui ne fait que monter ou descendre ; grandeur qui monte puis descend,
       deux instants, durée au-dessus du seuil.
+
+**Étudier une suite uₙ₊₁ = f(uₙ) : proposé le 2026-12-28, à valider.** 12 modèles à créer, 48 en tout. `667a3618` sert aussi
+en Tle complémentaires : repris tel quel. `3603141b` n'est pas pris : sa v3 porte sur le logarithme.
+
+14. Limite de f(uₙ)
+    - M'entraîner : `5c0555c3`, et les deux modèles neufs.
+    - Me tester, à créer : exponentielle ou racine carrée d'un quotient (tiré de v1, v2 de `3603141b`) ; cosinus ou sinus (tiré
+      de v4).
+15. Conjecturer sur un graphique
+    - M'entraîner : `667a3618` (escalier déjà tracé), et les trois modèles neufs.
+    - Me tester, à créer, courbe et droite y = x tracées, sans l'escalier ; sens de variation puis limite : suite monotone ;
+      termes de part et d'autre de la limite ; deux points d'intersection, la limite dépend de u₀.
+16. Intervalle qui contient tous les termes
+    - M'entraîner : `f8782027`, `d1aee0b9`, et les deux modèles neufs.
+    - Me tester, à créer, à partir de u₀ et du tableau de variations de f : f croissante ; f décroissante ou non monotone.
+17. Limite d'une suite convergente
+    - M'entraîner : `4cd360af`, `77e32237`, `57063ada`, `b0dea00d`.
+    - Me tester, à créer, sans rappeler ℓ = f(ℓ) : avec une racine carrée ; deux solutions, choisir avec l'intervalle ; deux
+      solutions, choisir avec u₀ et le sens de variation.
+18. Étude complète, questions enchaînées : encadrement, sens de variation, convergence, limite
+    - M'entraîner : `ed95b1fe`, et les deux modèles neufs.
+    - Me tester, à créer : suite croissante majorée ; suite décroissante minorée.
