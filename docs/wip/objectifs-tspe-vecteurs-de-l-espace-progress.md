@@ -9,8 +9,8 @@ status: étape 2, paquets à valider groupe par groupe
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée le 2026-12-28, rien d'écrit en prod.
-- **En attente de David** : la validation des paquets du groupe « Calculer avec des vecteurs » (§ « Étape 2 »).
-- **Prochaine action** : après sa validation, les paquets du groupe « Droites et alignement ».
+- **En attente de David** : la validation des paquets du groupe « Droites et alignement » (§ « Étape 2 »).
+- **Prochaine action** : après sa validation, les paquets du groupe « Plans et coplanarité ».
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, branche `feat/objectifs-tspe-vecteurs-de-l-espace`.
@@ -83,10 +83,10 @@ cartésiennes », donc dans le chapitre « équations ».
 
 ## Étape 2 : les deux paquets
 
-Le bloc `solide` suffit pour ce groupe : points sur les arêtes (`points:`), vecteurs dessinés, flèche à tracer
+Le bloc `solide` suffit pour le premier groupe : points sur les arêtes (`points:`), vecteurs dessinés, flèche à tracer
 (`tracer:`). Aucun outil neuf.
 
-**Calculer avec des vecteurs : proposé le 2026-12-28, NON validé.** 16 modèles à créer. Les modèles repris ne servent
+**Calculer avec des vecteurs : validé par David le 2026-12-28.** 16 modèles à créer. Les modèles repris ne servent
 qu'en Tle spé, dans ce chapitre.
 
 1. Représenter une combinaison linéaire
@@ -110,3 +110,25 @@ qu'en Tle spé, dans ce chapitre.
      est à inverser.
 
 `158e5e1a` (translations avec des coordonnées) est gardé pour l'objectif 19. `c5f2f4b4` reste dans la série Cours.
+
+**Droites et alignement : proposé le 2026-12-28, NON validé.** 11 modèles à créer. Un objectif prend un modèle entier,
+jamais une seule de ses variations.
+
+6. Reconnaître un vecteur directeur
+   - M'entraîner : `614d481b`.
+   - Me tester, à créer, « coche tous les vecteurs directeurs » : droite passant par deux sommets ; droite passant par
+     deux milieux ; droite donnée par les coordonnées de deux points.
+7. Deux vecteurs colinéaires ou non
+   - M'entraîner : `affceacd`.
+   - Me tester, à créer, même question et mêmes choix : avec des coordonnées, dont le cas où seule la troisième échoue ;
+     avec deux combinaisons linéaires de vecteurs non coplanaires.
+8. Trois points alignés ou non
+   - M'entraîner : `40ddef82`, et un modèle neuf guidé, sur le cube.
+   - Me tester, à créer, même question et mêmes choix : avec des coordonnées ; points définis sur une figure par des
+     égalités de vecteurs.
+9. Point d'une droite donnée par un point et un vecteur directeur
+   - M'entraîner, à créer : un modèle guidé.
+   - Me tester, à créer : avec des coordonnées ; sur une figure.
+
+`97639918` mêle alignement et coplanarité : il n'est dans aucun paquet et reste dans la série « Configurations de
+l'espace · Problèmes ».
