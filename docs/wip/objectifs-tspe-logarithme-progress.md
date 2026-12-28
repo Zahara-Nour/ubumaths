@@ -9,8 +9,8 @@ status: en cours, étape 3 (écriture des modèles)
 ## Reprendre ici
 
 - **État** : liste de 27 objectifs et paquets des cinq groupes validés par David le 2026-12-28 ; 71 modèles à créer.
-  Écrits et verts (specs, formules, simulation de création) : groupes 1 à 3, 43 modèles. Aucun vu à l'écran, aucun en base.
-- **Prochaine action** : étape 3, écrire les 18 modèles du groupe « Dériver et étudier » (`g4.py`), puis les 10 de « Résoudre un problème » (`g5.py`).
+  Écrits et verts (specs, formules, simulation de création) : groupes 1 à 4, 61 modèles. Aucun vu à l'écran, aucun en base.
+- **Prochaine action** : étape 3, écrire les 10 modèles du groupe « Résoudre un problème » (`g5.py`), puis voir tous les modèles à l’écran.
 - **En attente de David** : rien pour l'instant.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).

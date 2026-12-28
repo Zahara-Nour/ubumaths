@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TSPE-416"
+	},
+	"title": "Dresser le tableau de variations d'une fonction avec ln : cas 3",
+	"description": "Logarithme d'un trinôme.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]{{eval:m-d}}\\,;{{eval:m+d}}\\right[$ par $f(x)=\\ln\\left(-x^2{{eval:2*m;+}}x{{eval:d^2-m^2;+}}\\right)$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: {{eval:m-d}}, ?{{m}}, {{eval:m+d}}\n\nsign: f'(x)\n  {{eval:m-d}},{{m}}: ?{{if:-(-1)>0|+|-}}\n  {{m}}: z\n  {{m}},{{eval:m+d}}: ?{{if:-1>0|+|-}}\n\nvariation: f(x)\n  {{m}}: ?\\ln {{eval:d^2}}, {{if:-1>0|bottom|top}}\n  {{eval:m-d}},{{m}}: ?flèche\n  {{m}},{{eval:m+d}}: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "m",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["m != d", "m != -d"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Signe",
+							"message": "Résous $-2x{{eval:2*m;+}}=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:2*m}}",
+							"label": "Facteur 2 oublié",
+							"message": "Résous $-2x{{eval:2*m;+}}=0$ : divise par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d^2}}",
+							"label": "ln oublié",
+							"message": "C'est la valeur de $u({{m}})$ : il reste à appliquer $\\ln$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{-2x{{eval:2*m;+}} }{-x^2{{eval:2*m;+}}x{{eval:d^2-m^2;+}}}$. Le dénominateur est strictement positif sur cet intervalle.",
+					"$f'(x)$ est du signe de $-2x{{eval:2*m;+}}$ : positif, puis négatif, nul en ${{m}}$. $f({{m}})=\\ln {{eval:d^2}}$.",
+					"```variation\nvariable: x\ndomain: {{eval:m-d}}, {{m}}, {{eval:m+d}}\n\nsign: f'(x)\n  {{eval:m-d}},{{m}}: {{if:-(-1)>0|+|-}}\n  {{m}}: z\n  {{m}},{{eval:m+d}}: {{if:-1>0|+|-}}\n\nvariation: f(x)\n  {{m}}: \\ln {{eval:d^2}}, {{if:-1>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "$f'(x)=\\dfrac{u'(x)}{u(x)}$ et $u(x)>0$ : $f'(x)$ a le signe de $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\ln\\left(x^2{{eval:-2*m;+}}x{{eval:m^2+h;+}}\\right)$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{m}}, +inf\n\nsign: f'(x)\n  -inf,{{m}}: ?{{if:-(1)>0|+|-}}\n  {{m}}: z\n  {{m}},+inf: ?{{if:1>0|+|-}}\n\nvariation: f(x)\n  {{m}}: ?\\ln {{h}}, {{if:1>0|bottom|top}}\n  -inf,{{m}}: ?flèche\n  {{m}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "m",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "h",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Signe",
+							"message": "Résous $2x{{eval:-2*m;+}}=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:2*m}}",
+							"label": "Facteur 2 oublié",
+							"message": "Résous $2x{{eval:-2*m;+}}=0$ : divise par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{h}}",
+							"label": "ln oublié",
+							"message": "C'est la valeur de $u({{m}})$ : il reste à appliquer $\\ln$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{2x{{eval:-2*m;+}} }{x^2{{eval:-2*m;+}}x{{eval:m^2+h;+}}}$. Le trinôme du dénominateur est toujours strictement positif.",
+					"$f'(x)$ est du signe de $2x{{eval:-2*m;+}}$ : négatif, puis positif, nul en ${{m}}$. $f({{m}})=\\ln {{h}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{m}}, +inf\n\nsign: f'(x)\n  -inf,{{m}}: {{if:-(1)>0|+|-}}\n  {{m}}: z\n  {{m}},+inf: {{if:1>0|+|-}}\n\nvariation: f(x)\n  {{m}}: \\ln {{h}}, {{if:1>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "$f'(x)=\\dfrac{u'(x)}{u(x)}$ et $u(x)>0$ : $f'(x)$ a le signe de $u'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"d": "2"
+			},
+			"answers": ["3", "+", "-", "↗", "\\ln 4", "↘"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"d": "2"
+			},
+			"answers": ["-3", "+", "-", "↗", "\\ln 4", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $-2 x + 6 = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Facteur 2 oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"d": "2"
+			},
+			"answers": ["6", "+", "-", "↗", "\\ln 4", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $-2 x + 6 = 0$ : divise par $2$."
+			}
+		},
+		{
+			"description": "ln oublié (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"d": "2"
+			},
+			"answers": ["3", "+", "-", "↗", "4", "↘"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $u\\left( 3 \\right)$ : il reste à appliquer $\\ln$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"h": "2"
+			},
+			"answers": ["3", "-", "+", "↘", "\\ln 2", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"h": "2"
+			},
+			"answers": ["-3", "-", "+", "↘", "\\ln 2", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x - 6 = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Facteur 2 oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"h": "2"
+			},
+			"answers": ["6", "-", "+", "↘", "\\ln 2", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x - 6 = 0$ : divise par $2$."
+			}
+		},
+		{
+			"description": "ln oublié (case 5)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"h": "2"
+			},
+			"answers": ["3", "-", "+", "↘", "2", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $u\\left( 3 \\right)$ : il reste à appliquer $\\ln$."
+			}
+		}
+	]
+}

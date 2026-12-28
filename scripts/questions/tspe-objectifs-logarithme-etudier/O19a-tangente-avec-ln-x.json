@@ -1,0 +1,373 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > dérivée",
+		"point": "TSPE-440"
+	},
+	"title": "Trouver l'équation d'une tangente à une courbe avec ln : cas 1",
+	"description": "f contient ln x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x{{b;+}}{{k;+}}\\ln x$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $1$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [
+				"abs(a+k) > 1",
+				"b != k",
+				"a+b != 0",
+				"a+b != a+k",
+				"abs(a+b) > 1",
+				"a+b != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+k}}x{{eval:b-k;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+k}}x{{eval:a+b;+}}",
+							"label": "x − a oublié",
+							"message": "N'oublie pas $x-a$ : l'équation est $y=f'(a)(x-a)+f(a)$."
+						},
+						{
+							"answer": "{{eval:a}}x{{eval:b;+}}",
+							"label": "Dérivée de ln oubliée",
+							"message": "$f'(1)={{a}}{{k;+}}$ : la dérivée de ${{k}}\\ln x$ compte aussi."
+						},
+						{
+							"answer": "{{eval:a+b}}x{{eval:k-b;+}}",
+							"label": "Valeurs échangées",
+							"message": "$f(a)$ et $f'(a)$ sont échangés dans l'équation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}+\\dfrac{ {{k}} }{x}$, donc $f'(1)={{eval:a+k}}$ ; et $f(1)={{eval:a+b}}$, car $\\ln 1=0$.",
+					"$y={{eval:a+k}}(x-1){{eval:a+b;+}}$, soit $y={{eval:a+k}}x{{eval:b-k;+}}$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=({{a}}x{{b;+}})\\ln x$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $1$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(a+b) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}x{{eval:-a-b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}x",
+							"label": "x − a oublié",
+							"message": "N'oublie pas $x-a$ : l'équation est $y=f'(a)(x-a)+f(a)$."
+						},
+						{
+							"answer": "{{eval:a}}x{{eval:-a;+}}",
+							"label": "Terme oublié",
+							"message": "$f'(x)={{a}}\\ln x+\\dfrac{ {{a}}x{{b;+}} }{x}$, donc $f'(1)={{eval:a+b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\ln x+\\dfrac{ {{a}}x{{b;+}} }{x}$, donc $f'(1)={{eval:a+b}}$ ; et $f(1)=0$, car $\\ln 1=0$.",
+					"$y={{eval:a+b}}(x-1)$, soit $y={{eval:a+b}}x{{eval:-a-b;+}}$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{k}}\\ln x{{c;+}}$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $\\mathrm{e}$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c+k != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{k}} }{ \\mathrm{e} }x{{c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{k}} }{ \\mathrm{e} }x{{eval:c+k;+}}",
+							"label": "x − a oublié",
+							"message": "N'oublie pas $x-a$ : l'équation est $y=f'(a)(x-a)+f(a)$."
+						},
+						{
+							"answer": "{{k}}\\mathrm{e}x{{c;+}}",
+							"label": "Dérivée de ln",
+							"message": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+						},
+						{
+							"answer": "{{k}}x{{c;+}}",
+							"label": "Dérivée en 1",
+							"message": "C'est $f'(1)$ : ici, calcule $f'(\\mathrm{e})=\\dfrac{ {{k}} }{\\mathrm{e}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{k}} }{x}$, donc $f'(\\mathrm{e})=\\dfrac{ {{k}} }{\\mathrm{e}}$ ; et $f(\\mathrm{e})={{eval:c+k}}$, car $\\ln \\mathrm{e}=1$.",
+					"$y=\\dfrac{ {{k}} }{\\mathrm{e}}(x-\\mathrm{e}){{eval:c+k;+}}$, soit $y=\\dfrac{ {{k}} }{\\mathrm{e}}x{{c;+}}$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{k}}x\\ln x$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $\\mathrm{e}$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k}}x-{{k}}\\mathrm{e}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k}}x+{{k}}\\mathrm{e}",
+							"label": "x − a oublié",
+							"message": "N'oublie pas $x-a$ : l'équation est $y=f'(a)(x-a)+f(a)$."
+						},
+						{
+							"answer": "{{k}}x",
+							"label": "Terme oublié",
+							"message": "$f'(x)={{k}}\\ln x+{{k}}$, donc $f'(\\mathrm{e})={{eval:2*k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\ln x+{{k}}$, donc $f'(\\mathrm{e})={{eval:2*k}}$ ; et $f(\\mathrm{e})={{k}}\\mathrm{e}$.",
+					"$y={{eval:2*k}}(x-\\mathrm{e})+{{k}}\\mathrm{e}$, soit $y={{eval:2*k}}x-{{k}}\\mathrm{e}$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "3"
+			},
+			"answers": ["5x+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x − a oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "3"
+			},
+			"answers": ["5x+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $x - a$ : l'équation est $y = f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Dérivée de ln oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "3"
+			},
+			"answers": ["2x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( 1 \\right) = 2 + 3$ : la dérivée de $3\\ln x$ compte aussi."
+			}
+		},
+		{
+			"description": "Valeurs échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "3"
+			},
+			"answers": ["7x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( a \\right)$ et $f'\\left( a \\right)$ sont échangés dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-1"
+			},
+			"answers": ["2x-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x − a oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-1"
+			},
+			"answers": ["2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $x - a$ : l'équation est $y = f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-1"
+			},
+			"answers": ["3x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'(x)=3\\ln x+\\dfrac{ 3x-1 }{x}$, donc $f'\\left( 1 \\right) = 2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ 2 }{ \\mathrm{e} }x+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x − a oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ 2 }{ \\mathrm{e} }x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $x - a$ : l'équation est $y = f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Dérivée de ln",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["2\\mathrm{e}x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+			}
+		},
+		{
+			"description": "Dérivée en 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["2x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( 1 \\right)$ : ici, calcule $f'(\\mathrm{e})=\\dfrac{ 2 }{\\mathrm{e}}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["6x-3\\mathrm{e}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x − a oublié",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["6x+3\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $x - a$ : l'équation est $y = f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'(x)=3\\ln x+3$, donc $f'(\\mathrm{e})=6$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

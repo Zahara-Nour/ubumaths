@@ -1,0 +1,143 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TSPE-416"
+	},
+	"title": "Dresser le tableau de variations d'une fonction avec ln : cas 1",
+	"description": "Expression affine et logarithme.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x{{b;+}}{{eval:-a*r;+}}\\ln x$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: 0, ?{{r}}, +inf\n\nsign: f'(x)\n  0,{{r}}: ?{{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  {{r}}: ?{{eval:a*r+b}}{{eval:-a*r;+}}\\ln {{r}}, {{if:a>0|bottom|top}}\n  0,{{r}}: ?flèche\n  {{r}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a*r+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous $f'(x)=0$ : attention au signe. Ici, $x>0$."
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Coefficient oublié",
+							"message": "Résous ${{a}}x{{eval:-a*r;+}}=0$ : divise par ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r+b}}",
+							"label": "ln oublié",
+							"message": "$\\ln {{r}}$ n'est pas nul : garde le terme ${{eval:-a*r}}\\ln {{r}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}{{if:a>0|-|+}}\\dfrac{ {{eval:abs(a*r)}} }{x}=\\dfrac{ {{a}}x{{eval:-a*r;+}} }{x}$.",
+					"Comme $x>0$, $f'(x)$ est du signe de ${{a}}x{{eval:-a*r;+}}$ : {{if:a>0|négatif, puis positif|positif, puis négatif}}, nul en ${{r}}$.",
+					"```variation\nvariable: x\ndomain: 0, {{r}}, +inf\n\nsign: f'(x)\n  0,{{r}}: {{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  {{r}}: {{eval:a*r+b}}{{eval:-a*r;+}}\\ln {{r}}, {{if:a>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "Mets $f'(x)$ au même dénominateur, puis étudie le signe du numérateur : ici, $x>0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["3", "-", "+", "↘", "7-6\\ln 3", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["-3", "-", "+", "↘", "7-6\\ln 3", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $f'\\left( x \\right) = 0$ : attention au signe. Ici, $x > 0$."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["6", "-", "+", "↘", "7-6\\ln 3", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x - 6 = 0$ : divise par $2$."
+			}
+		},
+		{
+			"description": "ln oublié (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["3", "-", "+", "↘", "7", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 3$ n'est pas nul : garde le terme $-6\\ln 3$."
+			}
+		}
+	]
+}

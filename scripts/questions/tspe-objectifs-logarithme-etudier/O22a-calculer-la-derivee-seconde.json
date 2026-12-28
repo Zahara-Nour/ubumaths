@@ -1,0 +1,332 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > dérivée seconde",
+		"point": "TSPE-409"
+	},
+	"title": "Étudier la convexité d'une fonction avec ln : dérivée seconde",
+	"description": "Calcul de f″.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x^2{{k;+}}\\ln x$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}-\\dfrac{ {{k}} }{ x^2 }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}x+\\dfrac{ {{k}} }{ x }",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : il reste à dériver encore une fois."
+						},
+						{
+							"answer": "{{eval:2*a}}+\\dfrac{ {{k}} }{ x^2 }",
+							"label": "Dérivée de l'inverse",
+							"message": "La dérivée de $\\dfrac{1}{x}$ est $-\\dfrac{1}{x^2}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:2*a}}x+\\dfrac{ {{k}} }{x}$.",
+					"$f''(x)={{eval:2*a}}{{if:k>0|-|+}}\\dfrac{ {{eval:abs(k)}} }{x^2}$."
+				]
+			},
+			"hint": "Calcule d'abord $f'(x)$, puis dérive encore."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{k}}x\\ln x{{b;+}}x$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["k+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{k}} }{ x }",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\ln x{{eval:k+b;+}}",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : il reste à dériver encore une fois."
+						},
+						{
+							"answer": "\\dfrac{ {{k}} }{ x }{{k;+}}",
+							"label": "Constante gardée",
+							"message": "La dérivée d'une constante est $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{k}}\\ln x{{k;+}}{{b;+}}={{k}}\\ln x{{if:k+b==0||{{eval:k+b;+}}}}$.",
+					"$f''(x)=\\dfrac{ {{k}} }{x}$."
+				]
+			},
+			"hint": "Calcule d'abord $f'(x)$, puis dérive encore."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x^2\\ln x$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}\\ln x+{{eval:3*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}x\\ln x+{{a}}x",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : il reste à dériver encore une fois."
+						},
+						{
+							"answer": "{{eval:2*a}}\\ln x+{{a}}",
+							"label": "Terme oublié",
+							"message": "La dérivée de ${{eval:2*a}}x\\ln x$ est ${{eval:2*a}}\\ln x+{{eval:2*a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:2*a}}x\\ln x+{{a}}x$.",
+					"$f''(x)={{eval:2*a}}\\ln x+{{eval:2*a}}+{{a}}={{eval:2*a}}\\ln x+{{eval:3*a}}$."
+				]
+			},
+			"hint": "Calcule d'abord $f'(x)$, puis dérive encore."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}\\left(\\ln x\\right)^2$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{eval:2*a}}-{{eval:2*a}}\\ln x }{ x^2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:2*a}}\\ln x }{ x }",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : il reste à dériver encore une fois."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:2*a}}\\ln x-{{eval:2*a}} }{ x^2 }",
+							"label": "Ordre des termes",
+							"message": "Le numérateur est $u'v-uv'$, dans cet ordre."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:2*a}} }{ x^2 }",
+							"label": "Terme oublié",
+							"message": "$f'(x)$ est un quotient : utilise $\\dfrac{u'v-uv'}{v^2}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{eval:2*a}}\\ln x }{x}$.",
+					"$f''(x)=\\dfrac{ {{eval:2*a}}-{{eval:2*a}}\\ln x }{x^2}$."
+				]
+			},
+			"hint": "Calcule d'abord $f'(x)$, puis dérive encore."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["6-\\dfrac{ 2 }{ x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["6x+\\dfrac{ 2 }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : il reste à dériver encore une fois."
+			}
+		},
+		{
+			"description": "Dérivée de l'inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["6+\\dfrac{ 2 }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\dfrac{1}{x}$ est $-\\dfrac{1}{x^2}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\dfrac{ 3 }{ x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["3\\ln x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : il reste à dériver encore une fois."
+			}
+		},
+		{
+			"description": "Constante gardée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["\\dfrac{ 3 }{ x }+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'une constante est $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["4\\ln x+6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["4x\\ln x+2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : il reste à dériver encore une fois."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["4\\ln x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $4x\\ln x$ est $4\\ln x+4$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\dfrac{ 4-4\\ln x }{ x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\dfrac{ 4\\ln x }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : il reste à dériver encore une fois."
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\dfrac{ 4\\ln x-4 }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est $u' v - u v'$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\dfrac{ 4 }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ est un quotient : utilise $\\dfrac{u'v-uv'}{v^2}$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

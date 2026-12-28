@@ -1,0 +1,305 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > dérivée",
+		"point": "TSPE-440"
+	},
+	"title": "Dériver une fonction de la forme ln(u(x)) : cas 1",
+	"description": "u affine.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]{{eval:-b/a}}\\,;+\\infty\\right[$ par $f(x)=\\ln\\left({{a}}x{{b;+}}\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{a}} }{ {{a}}x{{b;+}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ 1 }{ {{a}}x{{b;+}} }",
+							"label": "u' oublié",
+							"message": "Il manque $u'(x)$ au numérateur : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}x{{b;+}} }{ {{a}} }",
+							"label": "Quotient inversé",
+							"message": "Tu as inversé : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ x }",
+							"label": "u ignoré",
+							"message": "Ce n'est pas $\\ln x$ : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x{{b;+}}$, donc $u'(x)={{a}}$.",
+					"$f'(x)=\\dfrac{ {{a}} }{ {{a}}x{{b;+}} }$."
+				]
+			},
+			"hint": "$\\left(\\ln u\\right)'=\\dfrac{u'}{u}$ : commence par calculer $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]{{eval:-b/a}}\\,;+\\infty\\right[$ par $f(x)={{m}}x+{{k}}\\ln\\left({{a}}x{{b;+}}\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1", "k != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}+\\dfrac{ {{eval:k*a}} }{ {{a}}x{{b;+}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}+\\dfrac{ {{k}} }{ {{a}}x{{b;+}} }",
+							"label": "u' oublié",
+							"message": "Il manque $u'(x)$ au numérateur : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+						},
+						{
+							"answer": "{{m}}+\\dfrac{ {{a}} }{ {{a}}x{{b;+}} }",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient ${{k}}$ reste devant la dérivée du logarithme."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:k*a}} }{ {{a}}x{{b;+}} }",
+							"label": "Terme oublié",
+							"message": "La dérivée de ${{m}}x$ est ${{m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de ${{k}}\\ln\\left({{a}}x{{b;+}}\\right)$ est ${{k}}\\times\\dfrac{ {{a}} }{ {{a}}x{{b;+}} }$.",
+					"$f'(x)={{m}}+\\dfrac{ {{eval:k*a}} }{ {{a}}x{{b;+}} }$."
+				]
+			},
+			"hint": "$\\left(\\ln u\\right)'=\\dfrac{u'}{u}$ : commence par calculer $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]-\\infty\\,;{{eval:b/a}}\\right[$ par $f(x)=\\ln\\left({{b}}-{{a}}x\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{ {{a}} }{ {{b}}-{{a}}x }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{a}} }{ {{b}}-{{a}}x }",
+							"label": "Signe de u'",
+							"message": "La dérivée de ${{b}}-{{a}}x$ est $-{{a}}$."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ {{b}}-{{a}}x }",
+							"label": "u' oublié",
+							"message": "Il manque $u'(x)$ au numérateur : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{b}}-{{a}}x$, donc $u'(x)=-{{a}}$.",
+					"$f'(x)=\\dfrac{-{{a}} }{ {{b}}-{{a}}x }=-\\dfrac{ {{a}} }{ {{b}}-{{a}}x }$."
+				]
+			},
+			"hint": "$\\left(\\ln u\\right)'=\\dfrac{u'}{u}$ : commence par calculer $u'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["\\dfrac{ 3 }{ 3x+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["\\dfrac{ 1 }{ 3x+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $u'\\left( x \\right)$ au numérateur : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["\\dfrac{ 3x+1 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as inversé : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+			}
+		},
+		{
+			"description": "u ignoré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["\\dfrac{ 1 }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas $\\ln x$ : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["-2+\\dfrac{ 6 }{ 2x+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["-2+\\dfrac{ 3 }{ 2x+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $u'\\left( x \\right)$ au numérateur : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["-2+\\dfrac{ 2 }{ 2x+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $3$ reste devant la dérivée du logarithme."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "-2",
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\dfrac{ 6 }{ 2x+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $-2 x$ est $-2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-\\dfrac{ 3 }{ 5-3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de u'",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 3 }{ 5-3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $5 - 3 x$ est $-3$."
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 1 }{ 5-3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $u'\\left( x \\right)$ au numérateur : $\\left(\\ln u\\right)'=\\dfrac{u'}{u}$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}
