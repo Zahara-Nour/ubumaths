@@ -2,9 +2,10 @@
 
 ## Reprendre ici
 
-- **État** : étape 1, liste de 33 objectifs proposée le 2026-12-28, **pas encore validée**. Rien d'écrit en prod.
-- **Prochaine action** : une fois la liste validée, étape 2 (les deux paquets), groupe par groupe.
-- **En attente de David** : valider ou corriger la liste ci-dessous.
+- **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
+- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe, en commençant par « Probabilités
+  conditionnelles ».
+- **En attente de David** : rien.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Neuf modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -22,7 +23,7 @@
 - `grades` sans `1_SPE` (2de et 1re générale seulement) : `f3e68e4b`, `4016b05c`, `cf548ea1`, `77d6fedc`, `289a085b`,
   `94b22887`, `23b6bb77`, `406224a9`, `1317fe6f`.
 
-## Les 33 objectifs (proposés le 2026-12-28, à valider)
+## Les 33 objectifs (validés par David le 2026-12-28)
 
 **Probabilités conditionnelles**
 
