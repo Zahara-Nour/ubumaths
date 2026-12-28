@@ -1,0 +1,166 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Calculer une probabilité en comptant les cas : cas 3",
+	"description": "Listes : l'ordre compte.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un ordinateur choisit au hasard un code de ${{k}}$ chiffres de $0$ à $9$, qui peuvent se répéter.\n\nLa probabilité que ces chiffres soient **tous différents** est $?$ (écris une fraction irréductible).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(10)/factorial(10-k)/10^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(10,k)/10^k}}",
+							"label": "Ordre oublié",
+							"message": "L'ordre compte dans les cas possibles : il doit compter aussi dans les cas favorables."
+						},
+						{
+							"answer": "{{eval:1-factorial(10)/factorial(10-k)/10^k}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité du contraire : au moins deux résultats égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Cas possibles, tous équiprobables : $10^{ {{k}} }={{eval:10^k}}$.",
+					"Cas favorables, chiffres tous différents : $10\\times9{{if:k==2||\\times8}}{{if:k==4|\\times7}}={{eval:factorial(10)/factorial(10-k)}}$.",
+					"$\\dfrac{ {{eval:factorial(10)/factorial(10-k)}} }{ {{eval:10^k}} }={{eval:factorial(10)/factorial(10-k)/10^k}}$"
+				]
+			},
+			"hint": "Compte tous les cas possibles, puis les cas favorables. L'ordre compte-t-il ?"
+		},
+		{
+			"statement": "On lance ${{k}}$ fois un dé équilibré à six faces.\n\nLa probabilité que les résultats soient **tous différents** est $?$ (écris une fraction irréductible).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(6)/factorial(6-k)/6^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(6,k)/6^k}}",
+							"label": "Ordre oublié",
+							"message": "L'ordre compte dans les cas possibles : il doit compter aussi dans les cas favorables."
+						},
+						{
+							"answer": "{{eval:1-factorial(6)/factorial(6-k)/6^k}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité du contraire : au moins deux résultats égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Cas possibles, tous équiprobables : $6^{ {{k}} }={{eval:6^k}}$.",
+					"Cas favorables, résultats tous différents : $6\\times5{{if:k==2||\\times4}}{{if:k==4|\\times3}}={{eval:factorial(6)/factorial(6-k)}}$.",
+					"$\\dfrac{ {{eval:factorial(6)/factorial(6-k)}} }{ {{eval:6^k}} }={{eval:factorial(6)/factorial(6-k)/6^k}}$"
+				]
+			},
+			"hint": "Compte tous les cas possibles, puis les cas favorables. L'ordre compte-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{18}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte dans les cas possibles : il doit compter aussi dans les cas favorables."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{7}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire : au moins deux résultats égaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{5}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{5}{54}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte dans les cas possibles : il doit compter aussi dans les cas favorables."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire : au moins deux résultats égaux."
+			}
+		}
+	]
+}

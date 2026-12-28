@@ -1,0 +1,284 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > permutations",
+		"point": "TSPE-311"
+	},
+	"title": "Compter les façons de ranger des objets : cas 1",
+	"description": "Tous les objets, sans contrainte.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On aligne ${{n}}$ livres différents sur une étagère.\n\nLe nombre de façons de les ranger est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^n}}",
+							"label": "Répétitions permises",
+							"message": "Un objet déjà placé ne peut plus servir : il y a un choix de moins à chaque place."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Addition",
+							"message": "Le choix de chaque place se combine avec les autres : on multiplie, on n'additionne pas."
+						},
+						{
+							"answer": "{{eval:n*(n-1)}}",
+							"label": "Deux places seulement",
+							"message": "Après la première place, il reste d'autres places à remplir : continue le produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un rangement est une permutation des ${{n}}$ livres : ${{n}}$ choix pour la première place, puis un de moins à chaque fois.",
+					"${{n}}!={{eval:factorial(n)}}$"
+				]
+			},
+			"hint": "Combien de choix pour la première place ? Et ensuite ?"
+		},
+		{
+			"statement": "Une anagramme d'un mot est formée des mêmes lettres, dans un ordre quelconque. Elle peut n'avoir aucun sens.\n\nLe nombre d'anagrammes du mot {{if:n==4|LUNE|{{if:n==5|TIGRE|{{if:n==6|MARCHE|JONGLER}}}}}}, lui-même compris, est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^n}}",
+							"label": "Répétitions permises",
+							"message": "Un objet déjà placé ne peut plus servir : il y a un choix de moins à chaque place."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Addition",
+							"message": "Le choix de chaque place se combine avec les autres : on multiplie, on n'additionne pas."
+						},
+						{
+							"answer": "{{eval:n*(n-1)}}",
+							"label": "Deux places seulement",
+							"message": "Après la première place, il reste d'autres places à remplir : continue le produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{n}}$ lettres sont toutes différentes : une anagramme est une permutation de ces lettres.",
+					"${{n}}!={{eval:factorial(n)}}$"
+				]
+			},
+			"hint": "Combien de choix pour la première place ? Et ensuite ?"
+		},
+		{
+			"statement": "${{n}}$ coureurs arrivent l'un après l'autre, sans ex æquo.\n\nLe nombre de classements possibles est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^n}}",
+							"label": "Répétitions permises",
+							"message": "Un objet déjà placé ne peut plus servir : il y a un choix de moins à chaque place."
+						},
+						{
+							"answer": "{{eval:n*(n+1)/2}}",
+							"label": "Addition",
+							"message": "Le choix de chaque place se combine avec les autres : on multiplie, on n'additionne pas."
+						},
+						{
+							"answer": "{{eval:n*(n-1)}}",
+							"label": "Deux places seulement",
+							"message": "Après la première place, il reste d'autres places à remplir : continue le produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un classement est une permutation des ${{n}}$ coureurs : ${{n}}$ choix pour le premier, puis un de moins à chaque fois.",
+					"${{n}}!={{eval:factorial(n)}}$"
+				]
+			},
+			"hint": "Combien de choix pour la première place ? Et ensuite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétitions permises",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un objet déjà placé ne peut plus servir : il y a un choix de moins à chaque place."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le choix de chaque place se combine avec les autres : on multiplie, on n'additionne pas."
+			}
+		},
+		{
+			"description": "Deux places seulement",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après la première place, il reste d'autres places à remplir : continue le produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétitions permises",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["3125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un objet déjà placé ne peut plus servir : il y a un choix de moins à chaque place."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le choix de chaque place se combine avec les autres : on multiplie, on n'additionne pas."
+			}
+		},
+		{
+			"description": "Deux places seulement",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après la première place, il reste d'autres places à remplir : continue le produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["720"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétitions permises",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["46656"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un objet déjà placé ne peut plus servir : il y a un choix de moins à chaque place."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le choix de chaque place se combine avec les autres : on multiplie, on n'additionne pas."
+			}
+		},
+		{
+			"description": "Deux places seulement",
+			"variationIndex": 2,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après la première place, il reste d'autres places à remplir : continue le produit."
+			}
+		}
+	]
+}

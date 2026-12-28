@@ -1,0 +1,289 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > principes additif et multiplicatif",
+		"point": "TSPE-305"
+	},
+	"title": "Compter les éléments d'une réunion : cas 2",
+	"description": "Ensembles qui se chevauchent, partie commune à trouver.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un jeu de ${{n}}$ cartes contient ${{eval:n/4}}$ cartes de chaque couleur (cœur, carreau, pique, trèfle), dont un roi, une dame et un valet.\n\nLe nombre de cartes qui sont un cœur **ou** un roi est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "32|52"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/4+4-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/4+4}}",
+							"label": "Partie commune comptée deux fois",
+							"message": "Certains éléments sont dans les deux groupes : tu les as comptés deux fois."
+						},
+						{
+							"answer": "{{eval:1}}",
+							"label": "Partie commune seule",
+							"message": "Tu as compté seulement les éléments communs aux deux groupes."
+						},
+						{
+							"answer": "{{eval:n/4+4-2*(1)}}",
+							"label": "Retirée deux fois",
+							"message": "Tu as retiré les éléments communs deux fois : il faut les compter une fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{eval:n/4}}$ cœurs et $4$ rois, mais le roi de cœur est dans les deux groupes.",
+					"${{eval:n/4}}+4-1={{eval:n/4+3}}$"
+				]
+			},
+			"hint": "Un même élément peut-il être dans les deux groupes à la fois ?"
+		},
+		{
+			"statement": "Un jeu de ${{n}}$ cartes contient ${{eval:n/4}}$ cartes de chaque couleur (cœur, carreau, pique, trèfle), dont un roi, une dame et un valet.\n\nLe nombre de cartes qui sont un trèfle **ou** une figure (roi, dame, valet) est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "32|52"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/4+12-3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/4+12}}",
+							"label": "Partie commune comptée deux fois",
+							"message": "Certains éléments sont dans les deux groupes : tu les as comptés deux fois."
+						},
+						{
+							"answer": "{{eval:3}}",
+							"label": "Partie commune seule",
+							"message": "Tu as compté seulement les éléments communs aux deux groupes."
+						},
+						{
+							"answer": "{{eval:n/4+12-2*(3)}}",
+							"label": "Retirée deux fois",
+							"message": "Tu as retiré les éléments communs deux fois : il faut les compter une fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{eval:n/4}}$ trèfles et $12$ figures, mais les $3$ figures de trèfle sont dans les deux groupes.",
+					"${{eval:n/4}}+12-3={{eval:n/4+9}}$"
+				]
+			},
+			"hint": "Un même élément peut-il être dans les deux groupes à la fois ?"
+		},
+		{
+			"statement": "Le nombre d'entiers de $1$ à ${{n}}$ qui sont multiples de ${{p}}$ **ou** de $5$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "30..60"
+				},
+				{
+					"name": "p",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(n/p)+floor(n/5)-floor(n/(5*p))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(n/p)+floor(n/5)}}",
+							"label": "Partie commune comptée deux fois",
+							"message": "Certains éléments sont dans les deux groupes : tu les as comptés deux fois."
+						},
+						{
+							"answer": "{{eval:floor(n/(5*p))}}",
+							"label": "Partie commune seule",
+							"message": "Tu as compté seulement les éléments communs aux deux groupes."
+						},
+						{
+							"answer": "{{eval:floor(n/p)+floor(n/5)-2*(floor(n/(5*p)))}}",
+							"label": "Retirée deux fois",
+							"message": "Tu as retiré les éléments communs deux fois : il faut les compter une fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $1$ à ${{n}}$, il y a ${{eval:floor(n/p)}}$ multiples de ${{p}}$ et ${{eval:floor(n/5)}}$ multiples de $5$.",
+					"Les multiples de ${{eval:5*p}}$ sont dans les deux groupes : il y en a ${{eval:floor(n/(5*p))}}$.",
+					"${{eval:floor(n/p)}}+{{eval:floor(n/5)}}-{{eval:floor(n/(5*p))}}={{eval:floor(n/p)+floor(n/5)-floor(n/(5*p))}}$"
+				]
+			},
+			"hint": "Un même élément peut-il être dans les deux groupes à la fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "32"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie commune comptée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"n": "32"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Certains éléments sont dans les deux groupes : tu les as comptés deux fois."
+			}
+		},
+		{
+			"description": "Partie commune seule",
+			"variationIndex": 0,
+			"variables": {
+				"n": "32"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les éléments communs aux deux groupes."
+			}
+		},
+		{
+			"description": "Retirée deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"n": "32"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les éléments communs deux fois : il faut les compter une fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "52"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie commune comptée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "52"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Certains éléments sont dans les deux groupes : tu les as comptés deux fois."
+			}
+		},
+		{
+			"description": "Partie commune seule",
+			"variationIndex": 1,
+			"variables": {
+				"n": "52"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les éléments communs aux deux groupes."
+			}
+		},
+		{
+			"description": "Retirée deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"n": "52"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les éléments communs deux fois : il faut les compter une fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"p": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie commune comptée deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"p": "2"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Certains éléments sont dans les deux groupes : tu les as comptés deux fois."
+			}
+		},
+		{
+			"description": "Partie commune seule",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"p": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les éléments communs aux deux groupes."
+			}
+		},
+		{
+			"description": "Retirée deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"n": "30",
+				"p": "2"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré les éléments communs deux fois : il faut les compter une fois."
+			}
+		}
+	]
+}

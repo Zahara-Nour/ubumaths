@@ -1,0 +1,173 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Calculer une probabilité en comptant les cas : cas 2",
+	"description": "Tirage simultané, « au moins un ».",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On prend au hasard et en même temps ${{k}}$ cartes dans un jeu de $32$ cartes, qui contient $4$ dames.\n\nLa probabilité d'obtenir **au moins une** dame est $?$ (écris une fraction irréductible).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-binom(32-4,k)/binom(32,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(32-4,k)/binom(32,k)}}",
+							"label": "Aucun",
+							"message": "C'est la probabilité qu'il n'y en ait aucun : il reste à passer au contraire."
+						},
+						{
+							"answer": "{{eval:4*binom(32-4,k-1)/binom(32,k)}}",
+							"label": "Exactement un",
+							"message": "C'est la probabilité qu'il y en ait exactement un : il peut y en avoir plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Cas possibles, tous équiprobables : $\\dbinom{ {{eval:32}} }{ {{k}} }={{eval:binom(32,k)}}$.",
+					"Aucune dame : $\\dbinom{ {{eval:32-4}} }{ {{k}} }={{eval:binom(32-4,k)}}$ cas.",
+					"$1-\\dfrac{ {{eval:binom(32-4,k)}} }{ {{eval:binom(32,k)}} }={{eval:1-binom(32-4,k)/binom(32,k)}}$"
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		},
+		{
+			"statement": "Un sac contient ${{n}}$ jetons, dont $3$ gagnants. On prend au hasard et en même temps ${{k}}$ jetons.\n\nLa probabilité d'obtenir **au moins un** jeton gagnant est $?$ (écris une fraction irréductible).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": ["n != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-binom(n-3,k)/binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n-3,k)/binom(n,k)}}",
+							"label": "Aucun",
+							"message": "C'est la probabilité qu'il n'y en ait aucun : il reste à passer au contraire."
+						},
+						{
+							"answer": "{{eval:3*binom(n-3,k-1)/binom(n,k)}}",
+							"label": "Exactement un",
+							"message": "C'est la probabilité qu'il y en ait exactement un : il peut y en avoir plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Cas possibles, tous équiprobables : $\\dbinom{ {{eval:n}} }{ {{k}} }={{eval:binom(n,k)}}$.",
+					"Aucun jeton gagnant : $\\dbinom{ {{eval:n-3}} }{ {{k}} }={{eval:binom(n-3,k)}}$ cas.",
+					"$1-\\dfrac{ {{eval:binom(n-3,k)}} }{ {{eval:binom(n,k)}} }={{eval:1-binom(n-3,k)/binom(n,k)}}$"
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\frac{59}{248}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\frac{189}{248}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il n'y en ait aucun : il reste à passer au contraire."
+			}
+		},
+		{
+			"description": "Exactement un",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["\\frac{7}{31}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il y en ait exactement un : il peut y en avoir plus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"k": "2"
+			},
+			"answers": ["\\frac{7}{12}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"k": "2"
+			},
+			"answers": ["\\frac{5}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il n'y en ait aucun : il reste à passer au contraire."
+			}
+		},
+		{
+			"description": "Exactement un",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'il y en ait exactement un : il peut y en avoir plus."
+			}
+		}
+	]
+}

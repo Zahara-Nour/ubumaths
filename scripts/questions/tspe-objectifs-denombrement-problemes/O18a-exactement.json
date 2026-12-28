@@ -1,0 +1,319 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Compter les cas où il y a « exactement » un nombre donné : cas 1",
+	"description": "Choix sans ordre dans deux groupes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On prend en même temps $5$ cartes dans un jeu de $32$ cartes, qui contient $8$ piques.\n\nLe nombre de mains qui contiennent **exactement** ${{k}}$ piques est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(8,k)*binom(24,5-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(8,k)}}",
+							"label": "Autres éléments oubliés",
+							"message": "Il faut aussi choisir les autres éléments, dans l'autre groupe."
+						},
+						{
+							"answer": "{{eval:binom(8,k)+binom(24,5-k)}}",
+							"label": "Addition",
+							"message": "Chaque choix dans un groupe va avec chaque choix dans l'autre : on multiplie."
+						},
+						{
+							"answer": "{{eval:binom(8,k)*binom(8+24-k,5-k)}}",
+							"label": "Pris parmi tous les autres",
+							"message": "Les autres éléments ne doivent pas venir du premier groupe, sinon il y en aurait trop."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{k}}$ piques, parmi $8$ : $\\dbinom{ {{eval:8}} }{ {{k}} }={{eval:binom(8,k)}}$ choix.",
+					"Les ${{eval:5-k}}$ autres cartes, parmi les $24$ qui ne sont pas des piques : $\\dbinom{ {{eval:24}} }{ {{eval:5-k}} }={{eval:binom(24,5-k)}}$ choix.",
+					"On multiplie : ${{eval:binom(8,k)}}\\times{{eval:binom(24,5-k)}}={{eval:binom(8,k)*binom(24,5-k)}}$."
+				]
+			},
+			"hint": "Combien en prend-on dans chaque groupe ? Compte séparément, puis combine."
+		},
+		{
+			"statement": "Une urne contient ${{a}}$ boules vertes et ${{c}}$ boules jaunes. On prend en même temps $4$ boules.\n\nLe nombre de tirages qui contiennent **exactement** ${{k}}$ boules vertes est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..8"
+				},
+				{
+					"name": "c",
+					"expression": "4..7"
+				},
+				{
+					"name": "k",
+					"expression": "2|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(a,k)*binom(c,4-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(a,k)}}",
+							"label": "Autres éléments oubliés",
+							"message": "Il faut aussi choisir les autres éléments, dans l'autre groupe."
+						},
+						{
+							"answer": "{{eval:binom(a,k)+binom(c,4-k)}}",
+							"label": "Addition",
+							"message": "Chaque choix dans un groupe va avec chaque choix dans l'autre : on multiplie."
+						},
+						{
+							"answer": "{{eval:binom(a,k)*binom(a+c-k,4-k)}}",
+							"label": "Pris parmi tous les autres",
+							"message": "Les autres éléments ne doivent pas venir du premier groupe, sinon il y en aurait trop."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{k}}$ boules vertes : $\\dbinom{ {{eval:a}} }{ {{k}} }={{eval:binom(a,k)}}$ choix.",
+					"Les ${{eval:4-k}}$ autres boules, toutes jaunes : $\\dbinom{ {{eval:c}} }{ {{eval:4-k}} }={{eval:binom(c,4-k)}}$ choix.",
+					"On multiplie : ${{eval:binom(a,k)}}\\times{{eval:binom(c,4-k)}}={{eval:binom(a,k)*binom(c,4-k)}}$."
+				]
+			},
+			"hint": "Combien en prend-on dans chaque groupe ? Compte séparément, puis combine."
+		},
+		{
+			"statement": "Un groupe de randonnée compte ${{a}}$ adultes et ${{c}}$ enfants. On choisit $5$ personnes pour préparer le repas.\n\nLe nombre d'équipes qui comptent **exactement** ${{k}}$ adultes est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6..9"
+				},
+				{
+					"name": "c",
+					"expression": "5..8"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(a,k)*binom(c,5-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(a,k)}}",
+							"label": "Autres éléments oubliés",
+							"message": "Il faut aussi choisir les autres éléments, dans l'autre groupe."
+						},
+						{
+							"answer": "{{eval:binom(a,k)+binom(c,5-k)}}",
+							"label": "Addition",
+							"message": "Chaque choix dans un groupe va avec chaque choix dans l'autre : on multiplie."
+						},
+						{
+							"answer": "{{eval:binom(a,k)*binom(a+c-k,5-k)}}",
+							"label": "Pris parmi tous les autres",
+							"message": "Les autres éléments ne doivent pas venir du premier groupe, sinon il y en aurait trop."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les ${{k}}$ adultes : $\\dbinom{ {{eval:a}} }{ {{k}} }={{eval:binom(a,k)}}$ choix.",
+					"Les ${{eval:5-k}}$ autres personnes, toutes des enfants : $\\dbinom{ {{eval:c}} }{ {{eval:5-k}} }={{eval:binom(c,5-k)}}$ choix.",
+					"On multiplie : ${{eval:binom(a,k)}}\\times{{eval:binom(c,5-k)}}={{eval:binom(a,k)*binom(c,5-k)}}$."
+				]
+			},
+			"hint": "Combien en prend-on dans chaque groupe ? Compte séparément, puis combine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["56672"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autres éléments oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi choisir les autres éléments, dans l'autre groupe."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2052"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque choix dans un groupe va avec chaque choix dans l'autre : on multiplie."
+			}
+		},
+		{
+			"description": "Pris parmi tous les autres",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["113680"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les autres éléments ne doivent pas venir du premier groupe, sinon il y en aurait trop."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "4",
+				"k": "2"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autres éléments oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "4",
+				"k": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi choisir les autres éléments, dans l'autre groupe."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "4",
+				"k": "2"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque choix dans un groupe va avec chaque choix dans l'autre : on multiplie."
+			}
+		},
+		{
+			"description": "Pris parmi tous les autres",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"c": "4",
+				"k": "2"
+			},
+			"answers": ["210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les autres éléments ne doivent pas venir du premier groupe, sinon il y en aurait trop."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autres éléments oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi choisir les autres éléments, dans l'autre groupe."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque choix dans un groupe va avec chaque choix dans l'autre : on multiplie."
+			}
+		},
+		{
+			"description": "Pris parmi tous les autres",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["1260"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les autres éléments ne doivent pas venir du premier groupe, sinon il y en aurait trop."
+			}
+		}
+	]
+}

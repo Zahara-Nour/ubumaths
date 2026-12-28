@@ -1,0 +1,280 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > k-uplets",
+		"point": "TSPE-307"
+	},
+	"title": "Compter des listes avec répétition : cas 2",
+	"description": "Une place a moins de possibilités que les autres.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un code est formé de ${{k}}$ chiffres de $0$ à $9$, qui peuvent se répéter. Le premier chiffre n'est pas $0$.\n\nLe nombre de codes possibles est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:9*10^(k-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10^k}}",
+							"label": "Contrainte oubliée",
+							"message": "Une des places n'accepte pas tous les signes : compte à part ses possibilités."
+						},
+						{
+							"answer": "{{eval:9^k}}",
+							"label": "Contrainte partout",
+							"message": "La contrainte ne porte que sur une place : les autres acceptent tous les signes."
+						},
+						{
+							"answer": "{{eval:9+10^(k-1)}}",
+							"label": "Addition",
+							"message": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier chiffre a $9$ possibilités, chacun des ${{eval:k-1}}$ autres en a $10$.",
+					"$9\\times10^{ {{eval:k-1}} }={{eval:9*10^(k-1)}}$"
+				]
+			},
+			"hint": "Commence par la place qui a une contrainte, puis compte les possibilités des autres."
+		},
+		{
+			"statement": "Un code est formé de ${{k}}$ chiffres de $0$ à $9$, qui peuvent se répéter. Le dernier chiffre est pair.\n\nLe nombre de codes possibles est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:5*10^(k-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10^k}}",
+							"label": "Contrainte oubliée",
+							"message": "Une des places n'accepte pas tous les signes : compte à part ses possibilités."
+						},
+						{
+							"answer": "{{eval:5^k}}",
+							"label": "Contrainte partout",
+							"message": "La contrainte ne porte que sur une place : les autres acceptent tous les signes."
+						},
+						{
+							"answer": "{{eval:5+10^(k-1)}}",
+							"label": "Addition",
+							"message": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dernier chiffre a $5$ possibilités ($0$, $2$, $4$, $6$, $8$), chacun des ${{eval:k-1}}$ autres en a $10$.",
+					"$5\\times10^{ {{eval:k-1}} }={{eval:5*10^(k-1)}}$"
+				]
+			},
+			"hint": "Commence par la place qui a une contrainte, puis compte les possibilités des autres."
+		},
+		{
+			"statement": "Un « mot » est formé de ${{k}}$ lettres de l'alphabet, qui peuvent se répéter. Sa première lettre est une voyelle (a, e, i, o, u, y).\n\nLe nombre de mots possibles est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6*26^(k-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:26^k}}",
+							"label": "Contrainte oubliée",
+							"message": "Une des places n'accepte pas tous les signes : compte à part ses possibilités."
+						},
+						{
+							"answer": "{{eval:6^k}}",
+							"label": "Contrainte partout",
+							"message": "La contrainte ne porte que sur une place : les autres acceptent tous les signes."
+						},
+						{
+							"answer": "{{eval:6+26^(k-1)}}",
+							"label": "Addition",
+							"message": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première lettre a $6$ possibilités, {{if:k==2|la seconde|chacune des deux autres}} en a $26$.",
+					"$6\\times26{{if:k==2||\\times26}}={{eval:6*26^(k-1)}}$"
+				]
+			},
+			"hint": "Commence par la place qui a une contrainte, puis compte les possibilités des autres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["900"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contrainte oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des places n'accepte pas tous les signes : compte à part ses possibilités."
+			}
+		},
+		{
+			"description": "Contrainte partout",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["729"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La contrainte ne porte que sur une place : les autres acceptent tous les signes."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["109"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["5000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contrainte oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["10000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des places n'accepte pas tous les signes : compte à part ses possibilités."
+			}
+		},
+		{
+			"description": "Contrainte partout",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["625"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La contrainte ne porte que sur une place : les autres acceptent tous les signes."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["1005"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["4056"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contrainte oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["17576"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des places n'accepte pas tous les signes : compte à part ses possibilités."
+			}
+		},
+		{
+			"description": "Contrainte partout",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["216"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La contrainte ne porte que sur une place : les autres acceptent tous les signes."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["682"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+			}
+		}
+	]
+}
