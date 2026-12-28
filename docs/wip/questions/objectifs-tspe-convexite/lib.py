@@ -90,3 +90,25 @@ def choix(items,plus=False,fixe=False): return '```choix\n'+('plusieurs: oui\n' 
 
 LIBRE={'constraints':{'form':'off','spaces':'off'}}
 FC='Dérivation > fonctions composées'
+# --- tableaux (signes : liste de (nom, lignes)) ---
+VE='Dérivation > variations et extremums'
+E0=B('')
+def E(*e,**k): return B('',*e,**k)
+bt=lambda c:"{{if:%s>0|bottom|top}}"%c
+tb=lambda c:"{{if:%s>0|top|bottom}}"%c
+i_=lambda c:"{{if:%s>0|+inf|-inf}}"%c
+s_=lambda c:"{{if:%s>0|+|-}}"%c
+UP='↗'; DN='↘'
+def tab(domn,signes=(),var=(),nom='f(x)'):
+    t="```variation\nvariable: x\ndomain: "+domn+"\n"
+    for n,l in signes: t+="\nsign: "+n+"\n"+''.join('  %s\n'%x for x in l)
+    if var: t+="\nvariation: "+nom+"\n"+''.join('  %s\n'%x for x in var)
+    return t+"```"
+def sol(t): return '\n'.join(l for l in re.sub(r'\?(?=[+\-{\d\\])','',t).split('\n') if '?flèche' not in l)
+def soitT(ex,dd,cons,t,blanks,vs,dr,justes,st,h,cond=(),extra=()):
+    return V(soit(ex,dd)+"\n\n"+cons+"\n\n"+t,vs,blanks,st+[sol(t)],h,dr,cond,justes,extra)
+SR='sur $\\mathbb{R}$'
+e='\\mathrm{e}'
+def ex(p): return e+'^{ '+p+' }'
+def fr(n,d): return '\\dfrac{ '+n+' }{ '+d+' }'
+X={'x':'x|x'}

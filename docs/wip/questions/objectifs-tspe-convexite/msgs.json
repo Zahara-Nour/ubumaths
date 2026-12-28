@@ -6,5 +6,16 @@
 	"Il manque le facteur $u'(x)$ : la dérivée de $\\mathrm{e}^u$ est $u'\\mathrm{e}^u$.": "Il manque le facteur $u'\\left( x \\right)$ : la dérivée de $\\mathrm{e}^u$ est $u'\\mathrm{e}^u$.",
 	"C'est seulement $u'(x)$ : l'exponentielle reste en facteur.": "C'est seulement $u'\\left( x \\right)$ : l'exponentielle reste en facteur.",
 	"Il manque $u'(x)$ au numérateur : la dérivée de $\\sqrt{u}$ est $\\dfrac{u'}{2\\sqrt{u}}$.": "Il manque $u'\\left( x \\right)$ au numérateur : la dérivée de $\\sqrt{u}$ est $\\dfrac{u'}{2\\sqrt{u}}$.",
-	"Au numérateur, l'ordre compte : c'est $u'v-uv'$.": "Au numérateur, l'ordre compte : c'est $u' v - u v'$."
+	"Au numérateur, l'ordre compte : c'est $u'v-uv'$.": "Au numérateur, l'ordre compte : c'est $u' v - u v'$.",
+	"Résous $g'(x)=0$ : l'exponentielle vaut $1$ quand son exposant est nul.": "Résous $g'\\left( x \\right) = 0$ : l'exponentielle vaut $1$ quand son exposant est nul.",
+	"Compare la valeur extrême de $g$ avec $0$ : $g(x)$ peut-il changer de signe ?": "Compare la valeur extrême de $g$ avec $0$ : $g\\left( x \\right)$ peut-il changer de signe ?",
+	"Regarde le signe de $f'(x)$ : positif, $f$ croît ; négatif, $f$ décroît.": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ croît ; négatif, $f$ décroît.",
+	"$f'(x)$ garde le même signe : $f$ ne change pas de sens de variation.": "$f'\\left( x \\right)$ garde le même signe : $f$ ne change pas de sens de variation.",
+	"Factorise $g'(x)$ par $6x$.": "Factorise $g'\\left( x \\right)$ par $6 x$.",
+	"Résous l'équation $f'(x)=0$ : attention au signe.": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe.",
+	"Résous $x^2=4$.": "Résous $x^2 = 4$.",
+	"Le facteur $u'(x)$ s'annule au milieu de $-1$ et $3$ : divise la somme par $2$.": "Le facteur $u'\\left( x \\right)$ s'annule au milieu de $-1$ et $3$ : divise la somme par $2$.",
+	"C'est la valeur qui annule $f(x)$ : cherche celle qui annule $f'(x)$.": "C'est la valeur qui annule $f\\left( x \\right)$ : cherche celle qui annule $f'\\left( x \\right)$.",
+	"C'est $f(0)$ : en $+\\infty$, $\\mathrm{e}^{ -x }$ tend vers $0$.": "C'est $f\\left( 0 \\right)$ : en $+\\infty$, $\\mathrm{e}^{ -x }$ tend vers $0$.",
+	"C'est $g(0)$ : calcule $g(2)$.": "C'est $g\\left( 0 \\right)$ : calcule $g\\left( 2 \\right)$."
 }

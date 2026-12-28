@@ -1,0 +1,435 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TSPE-416"
+	},
+	"title": "Étudier une fonction auxiliaire pour trouver le signe d'une dérivée",
+	"description": "Pas à pas : g′, tableau de g, signe de g, variations de f.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x+\\left(x{{eval:2-m-r;+}}\\right)\\mathrm{e}^{ {{r}}-x }$.\n\nOn a $f'(x)=\\mathrm{e}^{ {{r}}-x }\\,g(x)$, où $g(x)=\\mathrm{e}^{ x{{eval:-r;+}} }-x{{eval:m+r-1;+}}$. On étudie d'abord $g$ sur $\\mathbb{R}$.\n\n$g'(x)=?$\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: g'(x)\n  -inf,{{r}}: ?-\n  {{r}}: z\n  {{r}},+inf: ?+\n\nvariation: g(x)\n  {{r}}: ?{{m}}, bottom\n  -inf,{{r}}: ?flèche\n  {{r}},+inf: ?flèche\n```\n\nLa fonction $g$ est :\n\n```choix\n- strictement {{if:1>0|positive|négative}} sur $\\mathbb{R}$\n- strictement {{if:1>0|négative|positive}} sur $\\mathbb{R}$\n- tantôt positive, tantôt négative sur $\\mathbb{R}$\n```\n\nLa fonction $f$ est :\n\n```choix\n- strictement {{if:1>0|croissante|décroissante}} sur $\\mathbb{R}$\n- strictement {{if:1>0|décroissante|croissante}} sur $\\mathbb{R}$\n- croissante puis décroissante, ou l'inverse, sur $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["m+r != 1", "m+r != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ x{{eval:-r;+}} }-1",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ x{{eval:-r;+}} }",
+							"label": "Terme en x oublié",
+							"message": "La dérivée de $-x$ est $-1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous $g'(x)=0$ : l'exponentielle vaut $1$ quand son exposant est nul."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m-1}}",
+							"label": "Exponentielle oubliée",
+							"message": "L'exponentielle vaut $1$ en ${{r}}$, pas $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Le minimum de $g$ est ${{m}}$ : est-il positif ou négatif ?"
+						},
+						{
+							"answer": "2",
+							"label": "Changement de signe",
+							"message": "Compare la valeur extrême de $g$ avec $0$ : $g(x)$ peut-il changer de signe ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ croît ; négatif, $f$ décroît."
+						},
+						{
+							"answer": "2",
+							"label": "Dérivée de signe constant",
+							"message": "$f'(x)$ garde le même signe : $f$ ne change pas de sens de variation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g'(x)=\\mathrm{e}^{ x{{eval:-r;+}} }-1$ : il s'annule quand l'exposant est nul, en ${{r}}$, et il est positif après ${{r}}$.",
+					"Le minimum de $g$ est $g({{r}})={{m}}$, strictement positif : $g(x)>0$. Comme $\\mathrm{e}^{ {{r}}-x }>0$, $f'(x)>0$ et $f$ est strictement croissante.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: g'(x)\n  -inf,{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n\nvariation: g(x)\n  {{r}}: {{m}}, bottom\n```"
+				]
+			},
+			"hint": "Dérive $g$, dresse son tableau, puis compare son minimum avec $0$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=x^2-{{eval:3*r}}x-\\dfrac{ {{d}} }{ x }$.\n\nOn a $f'(x)=\\dfrac{ g(x) }{ x^2 }$, où $g(x)=2x^3-{{eval:3*r}}x^2+{{d}}$. On étudie d'abord $g$ sur $\\left]0\\,;+\\infty\\right[$.\n\n$g'(x)=?$\n\n```variation\nvariable: x\ndomain: 0, ?{{r}}, +inf\n\nsign: g'(x)\n  0,{{r}}: ?-\n  {{r}}: z\n  {{r}},+inf: ?+\n\nvariation: g(x)\n  {{r}}: ?{{m}}, bottom\n  0,{{r}}: ?flèche\n  {{r}},+inf: ?flèche\n```\n\nLa fonction $g$ est :\n\n```choix\n- strictement {{if:1>0|positive|négative}} sur $\\left]0\\,;+\\infty\\right[$\n- strictement {{if:1>0|négative|positive}} sur $\\left]0\\,;+\\infty\\right[$\n- tantôt positive, tantôt négative sur $\\left]0\\,;+\\infty\\right[$\n```\n\nLa fonction $f$ est :\n\n```choix\n- strictement {{if:1>0|croissante|décroissante}} sur $\\left]0\\,;+\\infty\\right[$\n- strictement {{if:1>0|décroissante|croissante}} sur $\\left]0\\,;+\\infty\\right[$\n- croissante puis décroissante, ou l'inverse, sur $\\left]0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "m",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "eval:r^3+m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6x^2-{{eval:6*r}}x",
+					"expectedErrors": [
+						{
+							"answer": "6x^2-{{eval:6*r}}x+{{d}}",
+							"label": "Constante dérivée",
+							"message": "La dérivée d'une constante est $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*r}}",
+							"label": "Mauvais zéro",
+							"message": "Factorise $g'(x)$ par $6x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Valeur en 0",
+							"message": "C'est $g(0)$ : calcule $g({{r}})$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Le minimum de $g$ est ${{m}}$ : est-il positif ou négatif ?"
+						},
+						{
+							"answer": "2",
+							"label": "Changement de signe",
+							"message": "Compare la valeur extrême de $g$ avec $0$ : $g(x)$ peut-il changer de signe ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ croît ; négatif, $f$ décroît."
+						},
+						{
+							"answer": "2",
+							"label": "Dérivée de signe constant",
+							"message": "$f'(x)$ garde le même signe : $f$ ne change pas de sens de variation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g'(x)=6x^2-{{eval:6*r}}x=6x(x-{{r}})$, du signe de $x-{{r}}$ puisque $x>0$.",
+					"Le minimum de $g$ est $g({{r}})={{m}}$, strictement positif : $g(x)>0$. Comme $x^2>0$, $f'(x)>0$ et $f$ est strictement croissante.",
+					"```variation\nvariable: x\ndomain: 0, {{r}}, +inf\n\nsign: g'(x)\n  0,{{r}}: -\n  {{r}}: z\n  {{r}},+inf: +\n\nvariation: g(x)\n  {{r}}: {{m}}, bottom\n```"
+				]
+			},
+			"hint": "Dérive $g$, dresse son tableau, puis compare son minimum avec $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "3"
+			},
+			"answers": ["\\mathrm{e}^{ x-2 }-1", "2", "-", "+", "↘", "3", "↗", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme en x oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "3"
+			},
+			"answers": ["\\mathrm{e}^{ x-2 }", "2", "-", "+", "↘", "3", "↗", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $-x$ est $-1$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "3"
+			},
+			"answers": ["\\mathrm{e}^{ x-2 }-1", "-2", "-", "+", "↘", "3", "↗", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $g'\\left( x \\right) = 0$ : l'exponentielle vaut $1$ quand son exposant est nul."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "3"
+			},
+			"answers": ["\\mathrm{e}^{ x-2 }-1", "2", "-", "+", "↘", "2", "↗", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle vaut $1$ en $2$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "3"
+			},
+			"answers": ["\\mathrm{e}^{ x-2 }-1", "2", "-", "+", "↘", "3", "↗", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum de $g$ est $3$ : est-il positif ou négatif ?"
+			}
+		},
+		{
+			"description": "Changement de signe (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "3"
+			},
+			"answers": ["\\mathrm{e}^{ x-2 }-1", "2", "-", "+", "↘", "3", "↗", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur extrême de $g$ avec $0$ : $g\\left( x \\right)$ peut-il changer de signe ?"
+			}
+		},
+		{
+			"description": "Sens (case 9)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "3"
+			},
+			"answers": ["\\mathrm{e}^{ x-2 }-1", "2", "-", "+", "↘", "3", "↗", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ croît ; négatif, $f$ décroît."
+			}
+		},
+		{
+			"description": "Dérivée de signe constant (case 9)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"m": "3"
+			},
+			"answers": ["\\mathrm{e}^{ x-2 }-1", "2", "-", "+", "↘", "3", "↗", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ garde le même signe : $f$ ne change pas de sens de variation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"m": "3",
+				"d": "11"
+			},
+			"answers": ["6x^2-12x", "2", "-", "+", "↘", "3", "↗", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante dérivée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"m": "3",
+				"d": "11"
+			},
+			"answers": ["6x^2-12x+11", "2", "-", "+", "↘", "3", "↗", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'une constante est $0$."
+			}
+		},
+		{
+			"description": "Mauvais zéro (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"m": "3",
+				"d": "11"
+			},
+			"answers": ["6x^2-12x", "6", "-", "+", "↘", "3", "↗", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Factorise $g'\\left( x \\right)$ par $6 x$."
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 6)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"m": "3",
+				"d": "11"
+			},
+			"answers": ["6x^2-12x", "2", "-", "+", "↘", "11", "↗", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $g(0)$ : calcule $g(2)$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"m": "3",
+				"d": "11"
+			},
+			"answers": ["6x^2-12x", "2", "-", "+", "↘", "3", "↗", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum de $g$ est $3$ : est-il positif ou négatif ?"
+			}
+		},
+		{
+			"description": "Changement de signe (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"m": "3",
+				"d": "11"
+			},
+			"answers": ["6x^2-12x", "2", "-", "+", "↘", "3", "↗", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur extrême de $g$ avec $0$ : $g\\left( x \\right)$ peut-il changer de signe ?"
+			}
+		},
+		{
+			"description": "Sens (case 9)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"m": "3",
+				"d": "11"
+			},
+			"answers": ["6x^2-12x", "2", "-", "+", "↘", "3", "↗", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ croît ; négatif, $f$ décroît."
+			}
+		},
+		{
+			"description": "Dérivée de signe constant (case 9)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "2",
+				"m": "3",
+				"d": "11"
+			},
+			"answers": ["6x^2-12x", "2", "-", "+", "↘", "3", "↗", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ garde le même signe : $f$ ne change pas de sens de variation."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}
