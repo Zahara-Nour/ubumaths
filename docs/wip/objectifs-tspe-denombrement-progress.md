@@ -9,8 +9,8 @@ status: étape 2, liste validée ; paquets du groupe « Principes » en cours
 ## Reprendre ici
 
 - **État** : liste de 20 objectifs **validée par David le 2026-12-28**.
-- **Prochaine action** : paquets (étape 2), groupe « Principes de dénombrement ».
-- **En attente de David** : valider les paquets du groupe « Principes » (et le nouveau titre de l’objectif 1).
+- **Prochaine action** : paquets (étape 2), groupe « Listes sans répétition et combinaisons ».
+- **En attente de David** : valider les paquets du groupe « Listes sans répétition et combinaisons ».
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-denombrement`, branche `feat/objectifs-tspe-denombrement`.
@@ -25,7 +25,7 @@ status: étape 2, liste validée ; paquets du groupe « Principes » en cours
 
 **Principes de dénombrement**
 
-1. Écrire les éléments d'un produit cartésien
+1. Reconnaître les éléments d'un produit cartésien
 2. Choisir entre un arbre, un tableau et un diagramme pour représenter un problème
 3. Compter les éléments d'une réunion, sans en compter deux fois
 4. Compter les résultats de plusieurs choix successifs
@@ -86,9 +86,9 @@ Sans objectif :
 
 vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l'original reste, les Bilans s'en servent.
 
-**Principes de dénombrement : proposé le 2026-12-28, à valider.** 13 modèles neufs.
+**Principes de dénombrement : validé par David le 2026-12-28.** 13 modèles neufs.
 
-1. Produit cartésien. Titre proposé : « Reconnaître les éléments d'un produit cartésien » au lieu de « Écrire » (le parseur ne
+1. Produit cartésien. Titre changé avec David : « Reconnaître les éléments d'un produit cartésien » au lieu de « Écrire » (le parseur ne
    lit pas un ensemble de couples tapé ; la réponse se coche).
    - M'entraîner : `71a12f45` (niveau `T_COMP` seul, déjà dans deux séries du chapitre), `db8b5dc8` (2de, 1re spé, `T_COMP` ;
      déjà dans la Préparation du chapitre), `21822e75`.
@@ -112,3 +112,25 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
    - M'entraîner : `3ebbca97`, `8ea76767`, `dfb727cd`, `6a9a3d5b`.
    - Me tester : toutes les parties, 2ⁿ, l'énoncé ne rappelant pas l'ensemble vide (tiré de v1, v2 de `dfb727cd`) ; au moins un
      élément, 2ⁿ − 1 (tiré de v3).
+
+**Listes sans répétition et combinaisons : proposé le 2026-12-28, à valider.** 9 modèles neufs.
+
+7. Factorielles
+   - M'entraîner : `ecc7bf70`.
+   - Me tester : quotient de factorielles trop grandes pour la calculatrice, comme 80!/78! (tiré de v3) ; avec la lettre n, comme
+     (n + 2)!/n! (**à créer**).
+8. Listes sans répétition
+   - M'entraîner : `290ace67`, `e76a43eb`, `0965c56c`.
+   - Me tester : situation simple, pièges nᵏ et combinaison (tiré de v1 à v3 de `0965c56c`) ; une partie avec répétition, l'autre
+     sans (tiré de v5).
+9. Rangements
+   - M'entraîner : `ec108a57`, `dd23bf2d`.
+   - Me tester : ranger n objets ou compter des anagrammes, lettres toutes différentes (tiré de `dd23bf2d` et de v4 de
+     `0965c56c`) ; un objet à une place imposée, (n − 1)! (**à créer**).
+10. Choix sans ordre
+    - M'entraîner : `ff26099d`, `3aca54e9`.
+    - Me tester, un seul modèle : la seule erreur est de compter l'ordre (tiré de v1 à v4 de `3aca54e9`).
+11. Mots et chemins
+    - M'entraîner : `a764137a`, `74604a26`, `0bde6091` (dont les chemins par un point imposé), `07ebdcbe` (aussi loi binomiale,
+      `T_COMP` et `T_TECHNO` : pris tel quel).
+    - Me tester : mots de deux lettres (tiré de `74604a26`) ; chemins, départ ailleurs qu'à l'origine (tiré de v1 de `0bde6091`).
