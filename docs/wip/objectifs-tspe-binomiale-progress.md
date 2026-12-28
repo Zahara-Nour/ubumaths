@@ -10,7 +10,7 @@ status: en cours, étape 2 (paquets de chaque objectif)
 
 - **État** : liste des 25 objectifs validée par David le 2026-12-28.
 - **Prochaine action** : groupe 1 validé, proposer les paquets du groupe 2 (n° 6 à 9).
-- **En attente de David** : valider les paquets du groupe 1 (n° 1 à 5).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -101,7 +101,7 @@ Sans objectif :
 vN = variation N du modèle publié, comptée à partir de 1. « Tiré de » = modèle neuf à côté ; l'original reste, les Bilans
 s'en servent.
 
-**Successions d'épreuves indépendantes : proposé le 2026-12-28, à valider.** 10 modèles neufs.
+**Successions d'épreuves indépendantes : validé par David le 2026-12-28** (modèles d'un autre niveau compris). 10 modèles neufs.
 
 1. Reconnaître une succession d'épreuves indépendantes
    - M'entraîner : `303aeac2`, `eb12ac14`, `d5491ef9`.
