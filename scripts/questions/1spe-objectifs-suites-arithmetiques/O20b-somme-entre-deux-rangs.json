@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La suite $(u_n)$ est arithmétique, avec $u_0={{a}}$ et de raison ${{r}}$.\n\n$u_{ {{p}} }+u_{ {{eval:p+1}} }+\\cdots+u_{ {{m}} }=?$",
+			"statement": "La suite $(u_n)$ est arithmétique, de premier terme $u_0={{a}}$ et de raison ${{r}}$.\n\n$u_{ {{p}} }+u_{ {{eval:p+1}} }+\\cdots+u_{ {{m}} }=?$",
 			"variables": [
 				{
 					"name": "a",

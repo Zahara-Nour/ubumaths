@@ -45,7 +45,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$u_{n+1}-u_n=2n+1-{{b}}$ : négatif pour $n=0$, positif quand $n$ est grand.",
+					"$u_{n+1}-u_n=2n+1-{{b}}=2n{{eval:1-b;+}}$ : négatif pour $n=0$, positif quand $n$ est grand.",
 					"La suite n'est ni croissante, ni décroissante."
 				]
 			},

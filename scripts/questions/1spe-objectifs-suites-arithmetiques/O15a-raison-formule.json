@@ -65,7 +65,7 @@
 			"variables": [
 				{
 					"name": "r",
-					"expression": "1..9;±"
+					"expression": "2..9;±"
 				},
 				{
 					"name": "b",

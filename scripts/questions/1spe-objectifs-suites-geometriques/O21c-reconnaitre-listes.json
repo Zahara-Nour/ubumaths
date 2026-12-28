@@ -54,7 +54,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Première liste : on multiplie par ${{q}}$. Deuxième liste : on multiplie par $-\\dfrac{1}{2}$.",
+					"De ${{a}}$ à ${{eval:a*q^3}}$, on multiplie par ${{q}}$ à chaque fois. De ${{eval:8*b}}$ à ${{eval:-b}}$, on multiplie par $-\\dfrac{1}{2}$.",
 					"Dans les autres, le quotient de deux termes qui se suivent change."
 				]
 			},

@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Elle est fausse dès qu'un seul terme est inférieur à ${{c}}$ : « il existe ».",
+					"Elle est fausse dès qu'un seul terme est strictement inférieur à ${{c}}$ : « il existe ».",
 					"Le contraire de $\\geqslant$ est $<$."
 				]
 			},

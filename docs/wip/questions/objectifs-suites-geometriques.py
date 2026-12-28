@@ -17,7 +17,7 @@ N = '\n\nEn fonction de $n$ : $u_n=?$'
 # --- Objectif 21 : reconnaître --------------------------------------------------------------------
 C21 = 'Coche les suites géométriques.'
 H21 = 'Une suite est géométrique quand on multiplie toujours par le même nombre pour passer d\'un terme au suivant.'
-A, B, C = var('a', '2..9'), var('b', '6..9'), var('c', '2..5')
+A, B, C = var('a', '2..9'), var('b', '7|9'), var('c', '2|4|5')
 modele('O21a-reconnaitre-formules', 'Reconnaître les suites géométriques : cas 1', 'Formules explicites.', '1SPE-216',
        [cocher(C21, ['$u_n={{a}}\\times{{c}}^n$', '$u_n=\\dfrac{ {{a}} }{ {{b}}^n}$', '$u_n={{c}}^n+{{a}}$', '$u_n={{a}}n^2$', '$u_n={{a}}+{{b}}n$'],
                [('Ajout après la puissance', 'Le nombre ajouté change tout : calcule trois termes.'), ('n sous la puissance', '$n$ doit être en exposant.'), ('Suite arithmétique', 'Ici, on ajoute toujours le même nombre.')], [A, B, C],
@@ -25,15 +25,15 @@ modele('O21a-reconnaitre-formules', 'Reconnaître les suites géométriques : ca
         cocher(C21, ['$u_n=(-{{c}})^{n+1}$', '$u_n=\\dfrac{ {{c}}^n}{ {{b}} }$', '$u_n=n\\times{{c}}^n$', '$u_n={{c}}^n-n$', '$u_n=\\dfrac{ {{a}} }{n+1}$'],
                [('Facteur n', 'Le facteur $n$ change à chaque rang : calcule trois termes.'), ('Terme retranché', 'On retranche $n$ : calcule trois termes.'), ('n au dénominateur', 'Ce n\'est pas une puissance : calcule trois termes.')], [A, B, C],
                ['$u_n=(-{{c}})^{n+1}$ : raison $-{{c}}$. $u_n=\\dfrac{ {{c}}^n}{ {{b}} }$ : raison ${{c}}$.', 'Pour les autres, on ne multiplie pas toujours par le même nombre.'], H21)],
-       [{'a': 7, 'b': 6, 'c': 2}] * 2, noeud=DEF, delay=60)
+       [{'a': 5, 'b': 7, 'c': 2}] * 2, noeud=DEF, delay=60)
 modele('O21b-reconnaitre-recurrences', 'Reconnaître les suites géométriques : cas 2', 'Relations de récurrence.', '1SPE-216',
        [cocher(C21, ['$u_0={{a}}$ et $u_{n+1}=-{{c}}u_n$', '$u_0={{b}}$ et $u_{n+1}=\\dfrac{u_n}{ {{c}} }$', '$u_0={{a}}$ et $u_{n+1}={{c}}u_n+{{b}}$', '$u_0={{b}}$ et $u_{n+1}=u_n+{{c}}$', '$u_0={{a}}$ et $u_{n+1}=(n+1)u_n$'],
                [('Multiplication et ajout', 'On ajoute aussi un nombre : le quotient de deux termes change.'), ('Suite arithmétique', 'Ici, on ajoute toujours le même nombre.'), ('Facteur variable', 'Le facteur $n+1$ change à chaque étape.')], [A, B, C],
-               ['Dans les deux premières, on multiplie toujours par le même nombre : $-{{c}}$ et $\\dfrac{1}{ {{c}} }$.', 'Dans les autres, le quotient de deux termes change.'], H21),
+               ['$u_{n+1}=-{{c}}u_n$ : raison $-{{c}}$. $u_{n+1}=\\dfrac{u_n}{ {{c}} }$ : raison $\\dfrac{1}{ {{c}} }$.', 'Dans les autres, le quotient de deux termes change.'], H21),
         cocher(C21, ['$u_0={{a}}$ et $u_{n+1}-u_n=0{,}{{c}}u_n$', '$u_0={{b}}$ et $u_{n+1}=\\dfrac{ {{c}}u_n}{ {{b}} }$', '$u_0={{b}}$ et $u_{n+1}=u_n^2$', '$u_0={{a}}$ et $u_{n+1}={{b}}-u_n$', '$u_0={{a}}$ et $u_{n+1}-u_n=0{,}{{c}}$'],
                [('Carré', 'On multiplie par $u_n$, qui change à chaque étape.'), ('Signe devant le terme', 'On ajoute aussi un nombre : calcule trois termes.'), ('Suite arithmétique', 'Ici, l\'écart est constant : la suite est arithmétique.')], [A, B, C],
                ['$u_{n+1}=u_n+0{,}{{c}}u_n=1{,}{{c}}u_n$ : raison $1{,}{{c}}$.', '$u_{n+1}=\\dfrac{ {{c}} }{ {{b}} }u_n$ : raison $\\dfrac{ {{c}} }{ {{b}} }$.', 'Dans les autres, le quotient de deux termes change.'], H21, ['b != 2*a'])],
-       [{'a': 7, 'b': 6, 'c': 2}] * 2, noeud=DEF, delay=60)
+       [{'a': 5, 'b': 7, 'c': 2}] * 2, noeud=DEF, delay=60)
 
 
 def liste(*termes):
@@ -46,7 +46,7 @@ modele('O21c-reconnaitre-listes', 'Reconnaître les suites géométriques : cas 
                 liste('{{a}}', '{{eval:2*a}}', '{{eval:3*a}}', '{{eval:4*a}}'), liste('{{b}}', '{{eval:2*b}}', '{{eval:6*b}}', '{{eval:24*b}}'), liste('1', '4', '9', '16')],
                [('Suite arithmétique', 'On ajoute toujours le même nombre.'), ('Facteurs qui changent', 'Calcule tous les quotients, pas seulement le premier.'), ('Carrés', 'Ce sont des carrés : le quotient change.')],
                [var('a', '2..6'), var('b', '2..6'), var('q', '3|4|5')],
-               ['Première liste : on multiplie par ${{q}}$. Deuxième liste : on multiplie par $-\\dfrac{1}{2}$.', 'Dans les autres, le quotient de deux termes qui se suivent change.'], 'Calcule les trois quotients de chaque liste.')],
+               ['De ${{a}}$ à ${{eval:a*q^3}}$, on multiplie par ${{q}}$ à chaque fois. De ${{eval:8*b}}$ à ${{eval:-b}}$, on multiplie par $-\\dfrac{1}{2}$.', 'Dans les autres, le quotient de deux termes qui se suivent change.'], 'Calcule les trois quotients de chaque liste.')],
        [{'a': 5, 'b': 3, 'q': 3}], noeud=DEF, delay=60)
 
 # --- Objectif 22 : raison ----------------------------------------------------------------------------

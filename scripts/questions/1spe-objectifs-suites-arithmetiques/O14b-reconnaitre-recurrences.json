@@ -54,7 +54,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Dans les deux premières, on ajoute toujours le même nombre : $-{{a}}$ et $\\dfrac{1}{ {{c}} }$.",
+					"$u_{n+1}=u_n-{{a}}$ : raison $-{{a}}$. $u_{n+1}-u_n=\\dfrac{1}{ {{c}} }$ : raison $\\dfrac{1}{ {{c}} }$.",
 					"Dans les autres, ce qu'on ajoute au terme change à chaque étape."
 				]
 			},

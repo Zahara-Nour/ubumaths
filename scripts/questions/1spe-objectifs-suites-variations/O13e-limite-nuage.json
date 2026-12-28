@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Le nuage de points représente les premiers termes d'une suite $(u_n)$.\n\n```courbe\nx: -1 ; 11\ny: -3 ; 9\ngrille: 1 ; 1\nu(n) = {{l}}+({{b}})*0.5^n pour n de 0 à 10   bleu\ntaille: moyenne\ndescription: Nuage de points : le rang en abscisse, le terme en ordonnée.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- $0$\n- ${{l}}$\n- la suite n'a pas de limite\n```",
+			"statement": "Le nuage de points représente les premiers termes d'une suite $(u_n)$.\n\n```courbe\nx: -1 ; 11\ny: -3 ; 10\ngrille: 1 ; 1\nu(n) = {{l}}+({{b}})*0.5^n pour n de 0 à 10   bleu\ntaille: moyenne\ndescription: Nuage de points : le rang en abscisse, le terme en ordonnée.\n```\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- $0$\n- ${{l}}$\n- la suite n'a pas de limite\n```",
 			"variables": [
 				{
 					"name": "l",

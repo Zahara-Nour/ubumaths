@@ -22,11 +22,11 @@
 				},
 				{
 					"name": "b",
-					"expression": "6..9"
+					"expression": "7|9"
 				},
 				{
 					"name": "c",
-					"expression": "2..5"
+					"expression": "2|4|5"
 				}
 			],
 			"conditions": [],
@@ -69,11 +69,11 @@
 				},
 				{
 					"name": "b",
-					"expression": "6..9"
+					"expression": "7|9"
 				},
 				{
 					"name": "c",
-					"expression": "2..5"
+					"expression": "2|4|5"
 				}
 			],
 			"conditions": [],
@@ -113,8 +113,8 @@
 			"description": "juste",
 			"variationIndex": 0,
 			"variables": {
-				"a": "7",
-				"b": "6",
+				"a": "5",
+				"b": "7",
 				"c": "2"
 			},
 			"answers": ["0;1"],
@@ -126,8 +126,8 @@
 			"description": "Ajout après la puissance",
 			"variationIndex": 0,
 			"variables": {
-				"a": "7",
-				"b": "6",
+				"a": "5",
+				"b": "7",
 				"c": "2"
 			},
 			"answers": ["0;1;2"],
@@ -140,8 +140,8 @@
 			"description": "n sous la puissance",
 			"variationIndex": 0,
 			"variables": {
-				"a": "7",
-				"b": "6",
+				"a": "5",
+				"b": "7",
 				"c": "2"
 			},
 			"answers": ["0;1;3"],
@@ -154,8 +154,8 @@
 			"description": "Suite arithmétique",
 			"variationIndex": 0,
 			"variables": {
-				"a": "7",
-				"b": "6",
+				"a": "5",
+				"b": "7",
 				"c": "2"
 			},
 			"answers": ["0;1;4"],
@@ -168,8 +168,8 @@
 			"description": "juste",
 			"variationIndex": 1,
 			"variables": {
-				"a": "7",
-				"b": "6",
+				"a": "5",
+				"b": "7",
 				"c": "2"
 			},
 			"answers": ["0;1"],
@@ -181,8 +181,8 @@
 			"description": "Facteur n",
 			"variationIndex": 1,
 			"variables": {
-				"a": "7",
-				"b": "6",
+				"a": "5",
+				"b": "7",
 				"c": "2"
 			},
 			"answers": ["0;1;2"],
@@ -195,8 +195,8 @@
 			"description": "Terme retranché",
 			"variationIndex": 1,
 			"variables": {
-				"a": "7",
-				"b": "6",
+				"a": "5",
+				"b": "7",
 				"c": "2"
 			},
 			"answers": ["0;1;3"],
@@ -209,8 +209,8 @@
 			"description": "n au dénominateur",
 			"variationIndex": 1,
 			"variables": {
-				"a": "7",
-				"b": "6",
+				"a": "5",
+				"b": "7",
 				"c": "2"
 			},
 			"answers": ["0;1;4"],

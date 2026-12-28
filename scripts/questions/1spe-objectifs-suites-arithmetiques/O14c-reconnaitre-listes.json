@@ -54,7 +54,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Première liste : on ajoute $-{{r}}$ à chaque fois. Deuxième liste : on ajoute $0{,}5$ à chaque fois.",
+					"De ${{a}}$ à ${{eval:a-3*r}}$, on ajoute $-{{r}}$ à chaque fois. De ${{b}}$ à ${{eval:b+1}}{,}5$, on ajoute $0{,}5$ à chaque fois.",
 					"Dans les autres, l'écart entre deux termes qui se suivent change."
 				]
 			},

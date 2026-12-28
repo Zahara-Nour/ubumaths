@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La suite $(u_n)$ est arithmétique, avec $u_0={{b}}$ et de raison ${{r}}$.\n\nLes points qui la représentent sont sur la droite d'équation $y=?$.",
+			"statement": "La suite $(u_n)$ est arithmétique, de premier terme $u_0={{b}}$ et de raison ${{r}}$.\n\nLes points qui la représentent sont sur la droite d'équation $y=?$.",
 			"variables": [
 				{
 					"name": "r",
@@ -59,7 +59,7 @@
 			"hint": "La raison donne le coefficient directeur. Que donne $u_0$ ?"
 		},
 		{
-			"statement": "La suite $(u_n)$ est arithmétique, avec $u_1={{c}}$ et de raison ${{r}}$.\n\nLes points qui la représentent sont sur la droite d'équation $y=?$.",
+			"statement": "La suite $(u_n)$ est arithmétique de raison ${{r}}$, avec $u_1={{c}}$.\n\nLes points qui la représentent sont sur la droite d'équation $y=?$.",
 			"variables": [
 				{
 					"name": "r",

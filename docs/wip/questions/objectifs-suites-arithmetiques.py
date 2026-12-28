@@ -30,7 +30,7 @@ modele('O14a-reconnaitre-formules', 'Reconnaître les suites arithmétiques : ca
 modele('O14b-reconnaitre-recurrences', 'Reconnaître les suites arithmétiques : cas 2', 'Relations de récurrence.', '1SPE-213',
        [cocher(C14, ['$u_0={{b}}$ et $u_{n+1}=u_n-{{a}}$', '$u_0={{a}}$ et $u_{n+1}-u_n=\\dfrac{1}{ {{c}} }$', '$u_0={{a}}$ et $u_{n+1}=u_n+n$', '$u_0={{b}}$ et $u_{n+1}={{c}}u_n$', '$u_0={{b}}$ et $u_{n+1}={{c}}u_n+{{a}}$'],
                [('Ajout variable', 'Le nombre ajouté, $n$, change à chaque étape.'), ('Suite géométrique', 'Ici, on multiplie : l\'écart entre deux termes change.'), ('Multiplication et ajout', 'Le terme est aussi multiplié : l\'écart change.')], [A, B, C],
-               ['Dans les deux premières, on ajoute toujours le même nombre : $-{{a}}$ et $\\dfrac{1}{ {{c}} }$.', 'Dans les autres, ce qu\'on ajoute au terme change à chaque étape.'], H14, ['a != b']),
+               ['$u_{n+1}=u_n-{{a}}$ : raison $-{{a}}$. $u_{n+1}-u_n=\\dfrac{1}{ {{c}} }$ : raison $\\dfrac{1}{ {{c}} }$.', 'Dans les autres, ce qu\'on ajoute au terme change à chaque étape.'], H14, ['a != b']),
         cocher(C14, ['$u_0={{a}}$ et $u_n=u_{n+1}+{{b}}$', '$u_0={{b}}$ et $u_{n+1}=\\dfrac{ {{c}}u_n+{{a}} }{ {{c}} }$', '$u_0={{b}}$ et $u_{n+1}={{a}}-u_n$', '$u_0={{a}}$ et $u_{n+1}=u_n+{{c}}^n$', '$u_0={{b}}$ et $u_{n+1}=\\dfrac{u_n}{ {{c}} }$'],
                [('Signe devant le terme', 'On retranche $u_n$ : calcule les premiers termes.'), ('Ajout variable', 'Le nombre ajouté change à chaque étape.'), ('Division', 'Ici, on divise : l\'écart entre deux termes change.')], [A, B, C],
                ['$u_{n+1}=u_n-{{b}}$ : raison $-{{b}}$.', '$\\dfrac{ {{c}}u_n+{{a}} }{ {{c}} }=u_n+\\dfrac{ {{a}} }{ {{c}} }$ : raison $\\dfrac{ {{a}} }{ {{c}} }$.', 'Dans les autres, l\'écart entre deux termes change.'], H14, ['a != 2*b'])],
@@ -47,7 +47,7 @@ modele('O14c-reconnaitre-listes', 'Reconnaître les suites arithmétiques : cas 
                      liste('{{b}}', '{{eval:2*b}}', '{{eval:4*b}}', '{{eval:8*b}}'), liste('{{a}}', '{{eval:a+1}}', '{{eval:a+4}}', '{{eval:a+9}}'), liste('{{a}}', '{{eval:a+r}}', '{{a}}', '{{eval:a+r}}')],
                [('Suite géométrique', 'On double à chaque fois : l\'écart change.'), ('Écarts qui grandissent', 'Calcule tous les écarts, pas seulement le premier.'), ('Alternance', 'On ajoute, puis on retranche : l\'écart change de signe.')],
                [var('a', '1..12'), var('b', '2..9'), var('r', '3..8')],
-               ['Première liste : on ajoute $-{{r}}$ à chaque fois. Deuxième liste : on ajoute $0{,}5$ à chaque fois.', 'Dans les autres, l\'écart entre deux termes qui se suivent change.'], 'Calcule les trois écarts de chaque liste.')],
+               ['De ${{a}}$ à ${{eval:a-3*r}}$, on ajoute $-{{r}}$ à chaque fois. De ${{b}}$ à ${{eval:b+1}}{,}5$, on ajoute $0{,}5$ à chaque fois.', 'Dans les autres, l\'écart entre deux termes qui se suivent change.'], 'Calcule les trois écarts de chaque liste.')],
        [{'a': 5, 'b': 3, 'r': 4}], noeud=DEF, delay=60)
 
 # --- Objectif 15 : raison ------------------------------------------------------------------------------
@@ -57,7 +57,7 @@ modele('O15a-raison-formule', 'Trouver la raison d\'une suite arithmétique', 'P
        [variation(LA + ' et $u_n={{b}}{{r;+}}n$ pour tout entier naturel $n$.' + R, [var('b', '1..12;±'), var('r', '2..9;±')],
                   [case('{{r}}', [err('{{b}}', 'Premier terme', U0), err('{{eval:-r}}', 'Signe', 'Garde le signe du nombre qui multiplie $n$.'), err('{{eval:b+r}}', 'Deuxième terme', U0)])],
                   ['La formule est de la forme $u_0+nr$ : la raison est ${{r}}$.'], 'De combien change $u_n$ quand $n$ augmente de $1$ ?', distinctes('r', 'b', '-r', 'b+r')),
-        variation(LA + ' et $u_n=\\dfrac{ {{r}}n{{b;+}} }{ {{k}} }$ pour tout entier naturel $n$.' + R, [var('r', '1..9;±'), var('b', '1..12;±'), var('k', '2..5')],
+        variation(LA + ' et $u_n=\\dfrac{ {{r}}n{{b;+}} }{ {{k}} }$ pour tout entier naturel $n$.' + R, [var('r', '2..9;±'), var('b', '1..12;±'), var('k', '2..5')],
                   [dict(case('{{eval:r/k}}', [err('{{r}}', 'Dénominateur oublié', 'Tout est divisé par ${{k}}$, la raison aussi.'), err('{{eval:b/k}}', 'Premier terme', U0)]), acceptDecimal=True)],
                   ['$u_n=\\dfrac{ {{r}} }{ {{k}} }n{{if:b>0|+|-}}\\dfrac{ {{eval:abs(b)}} }{ {{k}} }$ : la raison est ${{eval:r/k}}$.'], 'De combien change $u_n$ quand $n$ augmente de $1$ ?', ['gcd(abs(r),k) == 1', 'r != b']),
         variation(LA + ' et $u_n={{b}}{{r;+}}(n-1)$ pour tout entier naturel $n$.' + R, [var('b', '1..12;±'), var('r', '2..9;±')],
@@ -127,9 +127,9 @@ modele('O19a-de-la-droite-a-la-suite', 'Passer d\'une droite à une suite arithm
 YY = '\n\nLes points qui la représentent sont sur la droite d\'équation $y=?$.'
 LIB = {'pattern': 'u'}
 modele('O19b-de-la-suite-a-la-droite', 'Passer d\'une suite arithmétique à une droite', 'u₀ ou u₁, et r → équation.', '1SPE-372',
-       [variation(LA + ', avec $u_0={{b}}$ et de raison ${{r}}$.' + YY, RA, [case('{{r}}x{{b;+}}', [err('{{b}}x{{r;+}}', 'Nombres échangés', SW2), err('{{r}}x{{eval:b+r;+}}', 'Décalage', 'Le point d\'abscisse $0$ a pour ordonnée $u_0$.')], LIB)],
+       [variation(LA + ', de premier terme $u_0={{b}}$ et de raison ${{r}}$.' + YY, RA, [case('{{r}}x{{b;+}}', [err('{{b}}x{{r;+}}', 'Nombres échangés', SW2), err('{{r}}x{{eval:b+r;+}}', 'Décalage', 'Le point d\'abscisse $0$ a pour ordonnée $u_0$.')], LIB)],
                   ['$u_n={{b}}{{r;+}}n$ : le point d\'abscisse $n$ est sur la droite d\'équation $y={{r}}x{{b;+}}$.'], 'La raison donne le coefficient directeur. Que donne $u_0$ ?', ['b != r', 'b+r != 0']),
-        variation(LA + ', avec $u_1={{c}}$ et de raison ${{r}}$.' + YY, [var('r', '2..9;±'), var('c', '1..12;±')], [case('{{r}}x{{eval:c-r;+}}', [err('{{r}}x{{c;+}}', 'u₁ pris pour u₀', 'C\'est $u_1$ qui est donné : trouve d\'abord $u_0$.'), err('{{c}}x{{r;+}}', 'Nombres échangés', SW2)], LIB)],
+        variation(LA + ' de raison ${{r}}$, avec $u_1={{c}}$.' + YY, [var('r', '2..9;±'), var('c', '1..12;±')], [case('{{r}}x{{eval:c-r;+}}', [err('{{r}}x{{c;+}}', 'u₁ pris pour u₀', 'C\'est $u_1$ qui est donné : trouve d\'abord $u_0$.'), err('{{c}}x{{r;+}}', 'Nombres échangés', SW2)], LIB)],
                   ['$u_0=u_1-r={{eval:c-r}}$.', 'La droite a pour équation $y={{r}}x{{eval:c-r;+}}$.'], 'Trouve d\'abord $u_0$.', ['c != r'])],
        [{'r': -3, 'b': 7}, {'r': 4, 'c': 9}], delay=45)
 
@@ -142,7 +142,7 @@ modele('O20a-somme-depuis-u0', 'Calculer une somme de termes d\'une suite arithm
                   ['Il y a ${{eval:n+1}}$ termes, et $u_{ {{n}} }={{a}}+{{n}}\\times{{r;()}}={{z}}$.', '$S={{eval:n+1}}\\times\\dfrac{ {{a}}{{z;+}} }{2}={{eval:(n+1)*(a+z)/2}}$.'], H20, ['a+z != 0', 'z != 0'])],
        [{'a': 5, 'r': 3, 'n': 10}], noeud=SOMME, delay=90)
 modele('O20b-somme-entre-deux-rangs', 'Calculer une somme de termes d\'une suite arithmétique : cas 2', 'De uₚ à uₘ.', '1SPE-226',
-       [variation(LA + ', avec $u_0={{a}}$ et de raison ${{r}}$.\n\n$u_{ {{p}} }+u_{ {{eval:p+1}} }+\\cdots+u_{ {{m}} }=?$',
+       [variation(LA + ', de premier terme $u_0={{a}}$ et de raison ${{r}}$.\n\n$u_{ {{p}} }+u_{ {{eval:p+1}} }+\\cdots+u_{ {{m}} }=?$',
                   [var('a', '1..12;±'), var('r', '2..5;±'), var('p', '3..9'), var('k', '8..15'), var('m', 'eval:p+k-1'), var('y', 'eval:a+p*r'), var('z', 'eval:a+m*r')],
                   [case('{{eval:k*(y+z)/2}}', [err('{{eval:(k-1)*(y+z)/2}}', 'Un terme oublié', 'De $u_{ {{p}} }$ à $u_{ {{m}} }$, il y a ${{k}}$ termes : compte aussi le premier.'), err('{{eval:k*(y+z)}}', 'Moitié oubliée', DEMI),
                                               err('{{eval:(m+1)*(a+z)/2}}', 'Somme depuis u₀', 'La somme commence à $u_{ {{p}} }$, pas à $u_0$.')])],

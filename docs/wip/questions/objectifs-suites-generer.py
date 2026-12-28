@@ -159,7 +159,7 @@ modele('O4b-terme-suivant-carre', 'Écrire le terme suivant : avec un carré', '
                   [case('n^2{{eval:b+2;+}}n{{eval:b+1;+}}',
                         [err('n^2{{b;+}}n{{eval:b+1;+}}', 'Double produit oublié', 'Développe bien le carré de $n+1$ : il y a un double produit.'),
                          err('n^2{{b;+}}n+1', 'Terme plus 1', M_PLUS1)])],
-                  ['$u_{n+1}=(n+1)^2{{b;+}}(n+1)$.', '$u_{n+1}=n^2+2n+1{{b;+}}n{{b;+}}=n^2{{eval:b+2;+}}n{{eval:b+1;+}}$.'], H4, ['b != -2', 'b != -1']),
+                  ['$u_{n+1}=(n+1)^2{{b;+}}(n+1)$.', '$u_{n+1}=n^2+2n+1{{b;+}}n{{b;+}}=n^2{{eval:b+2;+}}n{{eval:b+1;+}}$.'], H4, ['b != -3', 'b != -2']),
         variation(suite('{{a}}n^2{{c;+}}') + SUIV, [var('a', '2..5;±'), var('c', '1..9;±')],
                   [case('{{a}}(n+1)^2{{c;+}}',
                         [err('{{a}}n^2{{eval:a+c;+}}', 'Double produit oublié', 'Développe bien le carré de $n+1$ : il y a un double produit.'),

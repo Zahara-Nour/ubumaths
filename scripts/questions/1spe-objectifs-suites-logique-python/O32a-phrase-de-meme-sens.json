@@ -82,7 +82,7 @@
 			"hint": "De combien de cas parle la phrase : d'un seul, ou de tous ?"
 		},
 		{
-			"statement": "On considère la phrase : « Si un réel est supérieur à $3$, alors son carré est supérieur à $9$. »\n\nElle veut dire exactement :\n\n```choix\n- Pour tout réel $x$, si $x > 3$, alors $x^2 > 9$.\n- Il existe un réel $x > 3$ tel que $x^2 > 9$.\n- Pour tout réel $x$, si $x^2 > 9$, alors $x > 3$.\n- Pour tout réel $x$, $x^2 > 9$.\n```",
+			"statement": "On considère la phrase : « Si un réel est strictement supérieur à $3$, alors son carré est strictement supérieur à $9$. »\n\nElle veut dire exactement :\n\n```choix\n- Pour tout réel $x$, si $x > 3$, alors $x^2 > 9$.\n- Il existe un réel $x > 3$ tel que $x^2 > 9$.\n- Pour tout réel $x$, si $x^2 > 9$, alors $x > 3$.\n- Pour tout réel $x$, $x^2 > 9$.\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -109,7 +109,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La phrase parle de tous les réels supérieurs à $3$.",
+					"La phrase parle de tous les réels strictement supérieurs à $3$.",
 					"Quand on ne le dit pas, « si…, alors… » est vrai **pour tous** les cas."
 				]
 			},

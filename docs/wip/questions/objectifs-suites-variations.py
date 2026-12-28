@@ -41,7 +41,7 @@ def specs7(vi, donnees, t, faux):
 modele('O7a-placer-explicite', 'Placer quatre termes d\'une suite : cas 1', 'Formule explicite.', '1SPE-221',
        [placer(suite('n^2{{b;+}}n{{c;+}}'), [var('b', '-5..2'), var('c', '-6..6')] + [var('t%d' % i, 'eval:%d+%d*b+c' % (i * i, i)) for i in range(4)],
                ['b != 0', 'c != 0'], 'On remplace $n$ par $0$, $1$, $2$, puis $3$ : ' + VAL, H7),
-        placer(suite('{{c}}{{a;+}}\\times2^n'), [var('a', '-2|-1|1|2'), var('c', '1..8;±')] + [var('t%d' % i, 'eval:c+%d*a' % 2 ** i) for i in range(4)],
+        placer(suite('{{c}}{{if:a>0|+|-}}2^n'), [var('a', '-1|1'), var('c', '1..8;±')] + [var('t%d' % i, 'eval:c+%d*a' % 2 ** i) for i in range(4)],
                [], 'On remplace $n$ par $0$, $1$, $2$, puis $3$, avec $2^0=1$ : ' + VAL, H7)],
        [{'b': -3, 'c': 1}, {'a': 1, 'c': -4}],
        specs7(0, {'b': -3, 'c': 1}, [1, -1, -1, 1], [1, 5, 11, 1]) + specs7(1, {'a': 1, 'c': -4}, [-3, -2, 0, 4], [-4, -2, 0, 4]), noeud=GRAPHE, delay=90)
@@ -147,7 +147,7 @@ def ni(definition, variables, etapes, conditions=None):
 
 
 modele('O10e-sens-ni-ni', T10 % 5, 'Ni croissante, ni décroissante.', '1SPE-219',
-       [ni(suite('n^2-{{b}}n+{{c}}'), [var('b', '4..12'), var('c', '1..20')], ['$u_{n+1}-u_n=2n+1-{{b}}$ : négatif pour $n=0$, positif quand $n$ est grand.', 'La suite n\'est ni croissante, ni décroissante.']),
+       [ni(suite('n^2-{{b}}n+{{c}}'), [var('b', '4..12'), var('c', '1..20')], ['$u_{n+1}-u_n=2n+1-{{b}}=2n{{eval:1-b;+}}$ : négatif pour $n=0$, positif quand $n$ est grand.', 'La suite n\'est ni croissante, ni décroissante.']),
         ni(suite('{{c}}{{b;+}}\\times(-1)^n'), [var('b', '2..9;±'), var('c', '10..20')], ['$u_0={{eval:c+b}}$, $u_1={{eval:c-b}}$, $u_2={{eval:c+b}}$ : les termes montent et descendent tour à tour.', 'La suite n\'est ni croissante, ni décroissante.']),
         ni(recurrence('{{c}}', 'u_n+n-{{b}}'), [var('b', '2..9'), var('c', '1..20')], ['$u_{n+1}-u_n=n-{{b}}$ : négatif pour $n<{{b}}$, positif pour $n>{{b}}$.', 'La suite n\'est ni croissante, ni décroissante.'])],
        [{'b': 6, 'c': 4}, {'b': 3, 'c': 12}, {'b': 4, 'c': 7}], delay=90, level=2)
@@ -264,7 +264,7 @@ def dessin(definition, y):
 
 L5, H13N = var('l', '2..5'), 'Suis les points vers la droite : vers où vont-ils ?'
 modele('O13e-limite-nuage', T13 % 5, 'Par un nuage de points.', '1SPE-231',
-       [limite(dessin('u(n) = {{l}}+({{b}})*0.5^n pour n de 0 à 10   bleu', '-3 ; 9'), 3, [L5, var('b', '-4|-3|3|4')], 'Les points se rapprochent de la hauteur ${{l}}$.', H13N, ['b != -l']),
+       [limite(dessin('u(n) = {{l}}+({{b}})*0.5^n pour n de 0 à 10   bleu', '-3 ; 10'), 3, [L5, var('b', '-4|-3|3|4')], 'Les points se rapprochent de la hauteur ${{l}}$.', H13N, ['b != -l']),
         limite(dessin('u(n) = {{l}}*0.6^n pour n de 0 à 10   bleu', '-3 ; 9'), 2, [L5], 'Les points se rapprochent de l\'axe des abscisses : la limite semble être $0$.', H13N),
         limite(dessin('u(n) = {{l}}-0.1*n^2 pour n de 0 à 10   bleu', '-9 ; 7'), 1, [L5], 'Les points descendent de plus en plus vite : la limite semble être $-\\infty$.', H13N),
         limite(dessin('u(n) = 0.1*n^2-{{l}} pour n de 0 à 10   bleu', '-6 ; 9'), 0, [L5], 'Les points montent de plus en plus vite : la limite semble être $+\\infty$.', H13N),
