@@ -6,7 +6,7 @@ def _ev(x,d):
     x=x.replace('^','**').replace('&&',' and ').replace('||',' or ')
     env={k:(F(v) if re.fullmatch(r'-?\d+',str(v)) else v) for k,v in d.items()}
     env.update(abs=abs,min=min,max=max,gcd=lambda a,b:math.gcd(int(a),int(b)),
-      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b,exp=lambda a:math.exp(a),round=round)
+      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b,exp=lambda a:math.exp(a),round=lambda a:int(math.floor(abs(a)+F(1,2)))*(1 if a>=0 else -1))
     x=re.sub(r'(?<![\w.])(\d+)(?![\w.])',r'F(\1)',x); env['F']=F
     return eval(x,env)
 def tex(v):
@@ -35,7 +35,8 @@ def res(t,d):
             f=None
             if ';' in s: s,f=s.split(';')
             r=_ev(s[5:] if s.startswith('eval:') else s,d)
-            if isinstance(r,F) or isinstance(r,int):
+            if f=='d': r=('%.6f'%float(r)).rstrip('0').rstrip('.'); r='0' if r in ('-0','') else r
+            elif isinstance(r,F) or isinstance(r,int):
                 q=r; r=tex(r)
                 if f=='+' and q>=0: r='+'+r
         t=t[:i]+r+t[j:]
@@ -48,6 +49,7 @@ def V(st,vs,blanks,steps,hint,draw,conds=(),justes=None,extra=()):
     return dict(st=st,vs=vs,blanks=blanks,steps=steps,hint=hint,draw=draw,conds=list(conds),justes=justes,extra=extra)
 _p=os.path.dirname(os.path.abspath(__file__))+'/msgs.json'; MSG=json.load(open(_p)) if os.path.exists(_p) else {}
 import random
+SHARED={'cleanCoefficients':True}
 def _plage(e):
     pm=e.endswith(';±'); e=e[:-2] if pm else e
     l=[]
@@ -79,12 +81,12 @@ def tirage(v,fich,i):
     raise Exception(('aucun tirage valable',fich,i))
 def M(dossier,fich,titre,desc,noeud,point,level,delay,vars_):
     out={'rangement':{'noeud':'Fonctions > Continuité'+noeud if not noeud.startswith('=') else noeud[1:],'point':point},
-      'title':titre,'description':desc,'grades':['T_SPE'],'level':level,'delay':delay,'status':'draft','shared':{'cleanCoefficients':True},'variations':[],'testSpecs':[]}
+      'title':titre,'description':desc,'grades':['T_SPE'],'level':level,'delay':delay,'status':'draft','shared':dict(SHARED),'variations':[],'testSpecs':[]}
     for i,v in enumerate(vars_):
         out['variations'].append({'statement':v['st'],'variables':[{'name':k,'expression':e} for k,e in v['vs'].items()],'conditions':v['conds'],'blanks':v['blanks'],'correction':{'steps':v['steps']},'hint':v['hint']})
         d=tirage(v,fich,i)
         manque=[k for k in v['vs'] if k not in d and k!='x']; assert not manque,(fich,i,manque)
-        justes=v['justes'] or [res(b['expectedAnswer'],d) for b in v['blanks']]
+        justes=v['justes'] if v['justes'] else [res(b['expectedAnswer'],d) for b in v['blanks']]
         assert (len(justes)==len(v['blanks']) or not v['blanks']) and all(justes),(fich,i,justes)
         dd={k:x for k,x in d.items()}
         spec=lambda de,a,ex:out['testSpecs'].append({'description':de,'variationIndex':i,'variables':dd,'answers':a,'expected':ex})

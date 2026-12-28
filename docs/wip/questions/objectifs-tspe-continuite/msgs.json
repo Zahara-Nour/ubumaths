@@ -54,5 +54,9 @@
 	"Que se passe-t-il pour $k=2$, la valeur extrême de $f$ ?": "Que se passe-t-il pour $k = 2$, la valeur extrême de $f$ ?",
 	"Pour $k=-1$, l'une des flèches n'atteint pas $-1$, mais l'autre passe par cette valeur.": "Pour $k = -1$, l'une des flèches n'atteint pas $-1$, mais l'autre passe par cette valeur.",
 	"Que se passe-t-il pour $k=7$, la valeur extrême de $f$ ?": "Que se passe-t-il pour $k = 7$, la valeur extrême de $f$ ?",
-	"Pour $k=5$, l'une des flèches n'atteint pas $5$, mais l'autre passe par cette valeur.": "Pour $k = 5$, l'une des flèches n'atteint pas $5$, mais l'autre passe par cette valeur."
+	"Pour $k=5$, l'une des flèches n'atteint pas $5$, mais l'autre passe par cette valeur.": "Pour $k = 5$, l'une des flèches n'atteint pas $5$, mais l'autre passe par cette valeur.",
+	"C'est une valeur de $f(x)$ : $\\alpha$ est une valeur de $x$.": "C'est une valeur de $f\\left( x \\right)$ : $\\alpha$ est une valeur de $x$.",
+	"Tu as regardé le sens des flèches. Le signe de $f(x)$ se lit en comparant ses valeurs à $0$.": "Tu as regardé le sens des flèches. Le signe de $f\\left( x \\right)$ se lit en comparant ses valeurs à $0$.",
+	"Trouve le signe de $g(x)$ avant $\\alpha$, puis celui de $f'(x)$.": "Trouve le signe de $g\\left( x \\right)$ avant $\\alpha$, puis celui de $f'\\left( x \\right)$.",
+	"$g$ s'annule en $\\alpha$ en changeant de signe : $f'(x)$ aussi, donc $f$ change de sens de variation.": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'\\left( x \\right)$ aussi, donc $f$ change de sens de variation."
 }

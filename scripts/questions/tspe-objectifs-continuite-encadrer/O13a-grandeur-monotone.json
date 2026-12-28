@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-431"
+	},
+	"title": "Trouver à quel moment un seuil est atteint : cas 1",
+	"description": "Grandeur qui ne fait que monter ou descendre.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true,
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On sort un café du percolateur. Sa température, en degrés Celsius, au bout de $t$ minutes est $T(t)=20+60\\,\\mathrm{e}^{-0{,}0{{r}}t}$. On admet que $T$ est continue et strictement décroissante sur $\\left[0\\,;+\\infty\\right[$.\n\nAvec la calculatrice : si on relève la température toutes les minutes, elle est inférieure à ${{k}}$ °C pour la première fois au bout de $?$ minutes.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "4..14"
+				},
+				{
+					"name": "k",
+					"expression": "eval:round(20+60*exp(-r*(2*n-1)/200))"
+				}
+			],
+			"conditions": ["20+60*exp(-r*(n-1)/100)-k > 0", "k-20-60*exp(-r*n/100) > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Une minute trop tôt",
+							"message": "Au bout de ce temps, la température est encore au-dessus du seuil."
+						},
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Une minute trop tard",
+							"message": "Une minute plus tôt, la température est déjà sous le seuil."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T({{eval:n-1}})\\approx {{eval:round((20+60*exp(-r*(n-1)/100))*10)/10;d}}$ et $T({{n}})\\approx {{eval:round((20+60*exp(-r*n/100))*10)/10;d}}$ : le seuil ${{k}}$ est franchi entre ces deux instants.",
+					"$T$ est strictement décroissante : la première minute où la température est inférieure à ${{k}}$ °C est la ${{n}}$e."
+				]
+			},
+			"hint": "Avec le tableau de valeurs de ta calculatrice, au pas de $1$, compare chaque valeur au seuil."
+		},
+		{
+			"statement": "Dans un laboratoire, le nombre de bactéries d'une culture au bout de $t$ heures est $N(t)={{z}}\\,\\mathrm{e}^{0{,}{{r}}t}$. On admet que $N$ est continue et strictement croissante sur $\\left[0\\,;+\\infty\\right[$.\n\nAvec la calculatrice : si on compte les bactéries toutes les heures, leur nombre dépasse ${{k}}$ pour la première fois au bout de $?$ heures.",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "100|200|300|500"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "4..9"
+				},
+				{
+					"name": "k",
+					"expression": "eval:10*round(z*exp(r*(2*n-1)/20)/10)"
+				}
+			],
+			"conditions": ["k-z*exp(r*(n-1)/10) > 0", "z*exp(r*n/10)-k > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Une heure trop tôt",
+							"message": "Au bout de ce temps, le nombre de bactéries est encore sous le seuil."
+						},
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Une heure trop tard",
+							"message": "Une heure plus tôt, le seuil est déjà dépassé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N({{eval:n-1}})\\approx {{eval:round(z*exp(r*(n-1)/10))}}$ et $N({{n}})\\approx {{eval:round(z*exp(r*n/10))}}$ : le seuil ${{k}}$ est franchi entre ces deux instants.",
+					"$N$ est strictement croissante : le seuil est dépassé pour la première fois au bout de ${{n}}$ heures."
+				]
+			},
+			"hint": "Avec le tableau de valeurs de ta calculatrice, au pas de $1$, compare chaque valeur au seuil."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "8",
+				"k": "61"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une minute trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "8",
+				"k": "61"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout de ce temps, la température est encore au-dessus du seuil."
+			}
+		},
+		{
+			"description": "Une minute trop tard",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "8",
+				"k": "61"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une minute plus tôt, la température est déjà sous le seuil."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"z": "200",
+				"r": "3",
+				"n": "6",
+				"k": "1040"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une heure trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"z": "200",
+				"r": "3",
+				"n": "6",
+				"k": "1040"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout de ce temps, le nombre de bactéries est encore sous le seuil."
+			}
+		},
+		{
+			"description": "Une heure trop tard",
+			"variationIndex": 1,
+			"variables": {
+				"z": "200",
+				"r": "3",
+				"n": "6",
+				"k": "1040"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure plus tôt, le seuil est déjà dépassé."
+			}
+		}
+	]
+}
