@@ -1,0 +1,565 @@
+{
+	"migration": "supabase/migrations/20261228141343_questions_tspe_objectifs_espace_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "a47eed18-5f24-40d4-90cb-dfcf7d260109",
+			"title": "Représenter une combinaison linéaire de vecteurs sur un solide : cas 1",
+			"fichier": "tspe-objectifs-espace-calculer/O1a-somme-difference-aretes.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-334"]
+		},
+		{
+			"id": "9cd3e573-55b7-46ef-af65-360a78e02c01",
+			"title": "Représenter une combinaison linéaire de vecteurs sur un solide : cas 2",
+			"fichier": "tspe-objectifs-espace-calculer/O1b-autres-aretes.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-334"]
+		},
+		{
+			"id": "ec7a3c8f-ef5a-4647-849c-77027e7ab63a",
+			"title": "Représenter une combinaison linéaire de vecteurs sur un solide : cas 3",
+			"fichier": "tspe-objectifs-espace-calculer/O1c-coefficients-fractionnaires.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-334"]
+		},
+		{
+			"id": "afabe04f-c345-45cd-8674-14fb4d8f71ab",
+			"title": "Trouver l'image d'un point par une translation : cas 1",
+			"fichier": "tspe-objectifs-espace-calculer/O2a-image-d-un-sommet.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-549"]
+		},
+		{
+			"id": "ac5e3f15-7fd5-4dd6-a333-cd6f15a6b8bd",
+			"title": "Trouver l'image d'un point par une translation : cas 2",
+			"fichier": "tspe-objectifs-espace-calculer/O2b-point-de-depart.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-549"]
+		},
+		{
+			"id": "ee91f179-93ac-4107-a252-19a027fd8623",
+			"title": "Trouver l'image d'un point par une translation : cas 3",
+			"fichier": "tspe-objectifs-espace-calculer/O2c-deux-translations.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-549"]
+		},
+		{
+			"id": "2c19131a-8d06-4fcd-8292-636b2da0e289",
+			"title": "Trouver l'image d'un point par une translation : pas à pas",
+			"fichier": "tspe-objectifs-espace-calculer/O2e-image-guidee.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-549"]
+		},
+		{
+			"id": "497a7a22-ca98-498b-bf13-962ac60394d8",
+			"title": "Exprimer un vecteur en fonction des arêtes d'un cube ou d'un pavé : cas 1",
+			"fichier": "tspe-objectifs-espace-calculer/O3a-diagonale-de-face.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-335"]
+		},
+		{
+			"id": "c1cabc7b-9e00-483d-8d13-9faa40550ec2",
+			"title": "Exprimer un vecteur en fonction des arêtes d'un cube ou d'un pavé : cas 2",
+			"fichier": "tspe-objectifs-espace-calculer/O3b-grande-diagonale.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-335"]
+		},
+		{
+			"id": "ee45b544-3e8a-4607-97c0-b6529e590b95",
+			"title": "Exprimer un vecteur dans une figure avec des points sur les arêtes : cas 1",
+			"fichier": "tspe-objectifs-espace-calculer/O4a-un-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-335"]
+		},
+		{
+			"id": "4fbe2306-3260-4124-b3ef-8a51024f10db",
+			"title": "Exprimer un vecteur dans une figure avec des points sur les arêtes : cas 2",
+			"fichier": "tspe-objectifs-espace-calculer/O4b-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-335"]
+		},
+		{
+			"id": "9298ba4d-3080-405e-bf97-7abbf0ee2c01",
+			"title": "Exprimer un vecteur dans une figure avec des points sur les arêtes : cas 3",
+			"fichier": "tspe-objectifs-espace-calculer/O4c-tetraedre.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-335"]
+		},
+		{
+			"id": "be9c8820-4d6a-42c1-ba74-e02f19675b71",
+			"title": "Exprimer un vecteur dans une figure avec des points sur les arêtes : pas à pas",
+			"fichier": "tspe-objectifs-espace-calculer/O4e-milieu-guide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-335"]
+		},
+		{
+			"id": "237aa6b9-92c3-4619-968f-a47cc34b48e3",
+			"title": "Trouver le point défini par une égalité de vecteurs : cas 1",
+			"fichier": "tspe-objectifs-espace-calculer/O5a-depart-connu.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-327"]
+		},
+		{
+			"id": "f5ae3e09-b9c9-4200-890d-620310292879",
+			"title": "Trouver le point défini par une égalité de vecteurs : cas 2",
+			"fichier": "tspe-objectifs-espace-calculer/O5b-m-a-l-origine.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-327"]
+		},
+		{
+			"id": "b3308b23-c75b-4034-b84b-fb263a82c772",
+			"title": "Trouver le point défini par une égalité de vecteurs : pas à pas",
+			"fichier": "tspe-objectifs-espace-calculer/O5e-point-guide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "vecteurs de l'espace",
+			"points": ["TSPE-327"]
+		},
+		{
+			"id": "f333444e-dd74-4ddf-a213-13a69119a531",
+			"title": "Reconnaître un vecteur directeur d'une droite : cas 1",
+			"fichier": "tspe-objectifs-espace-droites/O6a-deux-sommets.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-328"]
+		},
+		{
+			"id": "4ecfacb6-eee6-44f0-b461-d4f1591abbd5",
+			"title": "Reconnaître un vecteur directeur d'une droite : cas 2",
+			"fichier": "tspe-objectifs-espace-droites/O6b-deux-milieux.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-328"]
+		},
+		{
+			"id": "0cdeb3f9-759a-452d-b148-cab175bf3689",
+			"title": "Reconnaître un vecteur directeur d'une droite : cas 3",
+			"fichier": "tspe-objectifs-espace-droites/O6c-coordonnees-de-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-328"]
+		},
+		{
+			"id": "94c7e4ff-26fc-48b3-84a2-113cab5d869c",
+			"title": "Dire si deux vecteurs de l'espace sont colinéaires : cas 1",
+			"fichier": "tspe-objectifs-espace-droites/O7a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-550"]
+		},
+		{
+			"id": "bc4bce65-0dfa-42dd-b617-bf25cadc98a4",
+			"title": "Dire si deux vecteurs de l'espace sont colinéaires : cas 2",
+			"fichier": "tspe-objectifs-espace-droites/O7b-combinaisons-lineaires.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-550"]
+		},
+		{
+			"id": "2a9ef94a-dbf9-4153-86e7-5e5a6afbbdb8",
+			"title": "Dire si trois points de l'espace sont alignés : cas 1",
+			"fichier": "tspe-objectifs-espace-droites/O8a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-550"]
+		},
+		{
+			"id": "92774c19-da53-410c-9d43-bc00b56a2e34",
+			"title": "Dire si trois points de l'espace sont alignés : cas 2",
+			"fichier": "tspe-objectifs-espace-droites/O8b-figure.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "d03249a3-d0e7-4fbe-8eb1-8422ac414f80",
+			"title": "Dire si trois points de l'espace sont alignés : pas à pas",
+			"fichier": "tspe-objectifs-espace-droites/O8e-alignement-guide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "2a6babf7-3341-4c8a-b880-7a3adc410bc5",
+			"title": "Dire si un point appartient à une droite donnée par un point et un vecteur : cas 1",
+			"fichier": "tspe-objectifs-espace-droites/O9a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-329"]
+		},
+		{
+			"id": "2fde5eba-7342-47a5-9f87-2de5ed783d1a",
+			"title": "Dire si un point appartient à une droite donnée par un point et un vecteur : cas 2",
+			"fichier": "tspe-objectifs-espace-droites/O9b-figure.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-329"]
+		},
+		{
+			"id": "8054fa75-b21d-41b2-a4be-3dac33b0be93",
+			"title": "Dire si un point appartient à une droite donnée par un point et un vecteur : pas à pas",
+			"fichier": "tspe-objectifs-espace-droites/O9e-point-guide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "colinéarité et alignement",
+			"points": ["TSPE-329"]
+		},
+		{
+			"id": "adc0ff03-13c9-4391-bdf0-52e966513ba5",
+			"title": "Reconnaître deux vecteurs qui dirigent un plan : cas 1",
+			"fichier": "tspe-objectifs-espace-plans/O10a-plan-d-une-face.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-330"]
+		},
+		{
+			"id": "58528112-7282-49b5-a219-a51aeb6e5a20",
+			"title": "Reconnaître deux vecteurs qui dirigent un plan : cas 2",
+			"fichier": "tspe-objectifs-espace-plans/O10b-plan-qui-coupe-le-solide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-330"]
+		},
+		{
+			"id": "f5c651ef-7e72-422e-8b93-d60cb3f92b21",
+			"title": "Reconnaître deux vecteurs qui dirigent un plan : pas à pas",
+			"fichier": "tspe-objectifs-espace-plans/O10e-direction-guidee.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-330"]
+		},
+		{
+			"id": "78f60571-0b05-4e53-9aca-6acca57e0a21",
+			"title": "Dire si trois vecteurs sont coplanaires : cas 1",
+			"fichier": "tspe-objectifs-espace-plans/O11a-figure.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-330"]
+		},
+		{
+			"id": "d76d0d87-3b03-46ff-ac4f-e689801eb088",
+			"title": "Dire si trois vecteurs sont coplanaires : cas 2",
+			"fichier": "tspe-objectifs-espace-plans/O11b-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-330"]
+		},
+		{
+			"id": "992126f3-05e3-4007-93ee-806e0ff6df7b",
+			"title": "Dire si quatre points sont coplanaires : cas 1",
+			"fichier": "tspe-objectifs-espace-plans/O12a-figure.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "8e49791c-8350-4fc2-9f35-2cd3308c8a03",
+			"title": "Dire si quatre points sont coplanaires : cas 2",
+			"fichier": "tspe-objectifs-espace-plans/O12b-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "37cdfbb9-506e-425c-a563-a50a3a32aa84",
+			"title": "Dire si quatre points sont coplanaires : pas à pas",
+			"fichier": "tspe-objectifs-espace-plans/O12e-quatre-points-guide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "78ff4d37-6562-47f2-b013-f9cdd46c411b",
+			"title": "Dire si un point appartient à un plan donné par un point et deux vecteurs : cas 1",
+			"fichier": "tspe-objectifs-espace-plans/O13a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-331"]
+		},
+		{
+			"id": "a6d7bc7d-d7f5-4e2b-8598-29e33fa25801",
+			"title": "Dire si un point appartient à un plan donné par un point et deux vecteurs : cas 2",
+			"fichier": "tspe-objectifs-espace-plans/O13b-figure.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-331"]
+		},
+		{
+			"id": "3692f572-0048-4eef-93c4-18ed1510dd7b",
+			"title": "Dire si deux vecteurs forment une base d'un plan : cas 1",
+			"fichier": "tspe-objectifs-espace-bases/O14a-aretes-et-diagonales.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-337"]
+		},
+		{
+			"id": "35ea82c6-f06a-49d4-8600-e6160d46ebc8",
+			"title": "Dire si deux vecteurs forment une base d'un plan : cas 2",
+			"fichier": "tspe-objectifs-espace-bases/O14b-milieux.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-337"]
+		},
+		{
+			"id": "434327b5-4bc7-4fca-8230-3ffc6dd58acb",
+			"title": "Dire si trois vecteurs forment une base de l'espace : cas 1",
+			"fichier": "tspe-objectifs-espace-bases/O15a-figure.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-553"]
+		},
+		{
+			"id": "5a589601-e4c6-4dfb-971e-9429d73da91c",
+			"title": "Dire si trois vecteurs forment une base de l'espace : cas 2",
+			"fichier": "tspe-objectifs-espace-bases/O15b-combinaisons-lineaires.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-553"]
+		},
+		{
+			"id": "cb3db05f-5112-496e-bc4f-7bc7c1ff4678",
+			"title": "Lire sur une figure les coordonnées d'un vecteur dans une base : cas 1",
+			"fichier": "tspe-objectifs-espace-bases/O16a-autre-sommet.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-338"]
+		},
+		{
+			"id": "4431832d-d125-442d-8fe2-1fb15a2e6459",
+			"title": "Lire sur une figure les coordonnées d'un vecteur dans une base : cas 2",
+			"fichier": "tspe-objectifs-espace-bases/O16b-avec-une-diagonale.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coplanarité et décomposition",
+			"points": ["TSPE-338"]
+		},
+		{
+			"id": "df2c3552-84e2-48a1-8056-63b60a8e37b4",
+			"title": "Lire sur une figure les coordonnées d'un point dans un repère : cas 1",
+			"fichier": "tspe-objectifs-espace-bases/O17a-autre-origine.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "42c26642-8d2b-4579-b59e-aeaea9b67cbf",
+			"title": "Lire sur une figure les coordonnées d'un point dans un repère : cas 2",
+			"fichier": "tspe-objectifs-espace-bases/O17b-milieu-ou-centre.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "6fe51ccf-0fd4-470f-bdb8-b462146f865e",
+			"title": "Calculer les coordonnées d'un vecteur ou d'une combinaison linéaire : cas 1",
+			"fichier": "tspe-objectifs-espace-bases/O18a-vecteur-ab.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "891d0e20-5d2c-48fc-b48a-fe5ec8cd9bf4",
+			"title": "Calculer les coordonnées d'un vecteur ou d'une combinaison linéaire : cas 2",
+			"fichier": "tspe-objectifs-espace-bases/O18b-combinaison.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "83297790-d483-43c1-b528-0188775cc982",
+			"title": "Calculer les coordonnées d'un vecteur ou d'une combinaison linéaire : pas à pas",
+			"fichier": "tspe-objectifs-espace-bases/O18e-coordonnees-guide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "55b4b8bc-0a35-4652-b91e-4da883b7c42f",
+			"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 1",
+			"fichier": "tspe-objectifs-espace-bases/O19a-parallelogramme.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "ff9cec21-436b-48a1-8ad6-af9757cd21a8",
+			"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 2",
+			"fichier": "tspe-objectifs-espace-bases/O19b-combinaison.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "5416d1a9-8a13-4009-9c0c-b02b0c7ac803",
+			"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 3",
+			"fichier": "tspe-objectifs-espace-bases/O19c-extremite.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "coordonnées",
+			"points": ["TSPE-332"]
+		},
+		{
+			"id": "6f932764-7891-4b0e-89f4-4ee0595ccc2a",
+			"title": "Décrire la position relative de deux droites : cas 1",
+			"fichier": "tspe-objectifs-espace-positions/O20a-se-croisent-sur-le-dessin.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-336"]
+		},
+		{
+			"id": "e11f6198-501d-481a-b3e4-5a1167f8c5b3",
+			"title": "Décrire la position relative de deux droites : cas 2",
+			"fichier": "tspe-objectifs-espace-positions/O20b-ne-se-croisent-pas.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-336"]
+		},
+		{
+			"id": "d57a26b0-8fe3-41a2-b5ba-feb4f7e29e97",
+			"title": "Décrire la position relative d'une droite et d'un plan : cas 1",
+			"fichier": "tspe-objectifs-espace-positions/O21a-sommets.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-551"]
+		},
+		{
+			"id": "bb8a61fc-ba01-43b5-b10e-4063797278e7",
+			"title": "Décrire la position relative d'une droite et d'un plan : cas 2",
+			"fichier": "tspe-objectifs-espace-positions/O21b-milieux.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-551"]
+		},
+		{
+			"id": "b0b82902-19b2-437a-90cd-93cdafee8bc5",
+			"title": "Décrire la position relative de deux plans : cas 1",
+			"fichier": "tspe-objectifs-espace-positions/O22a-position.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-552"]
+		},
+		{
+			"id": "ed82fa34-c76a-4b69-a3b7-2ecc2e134f25",
+			"title": "Décrire la position relative de deux plans : cas 2",
+			"fichier": "tspe-objectifs-espace-positions/O22b-droite-d-intersection.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-552"]
+		},
+		{
+			"id": "33fda8b3-41f8-4994-a8d2-d56d216df18f",
+			"title": "Choisir la méthode pour démontrer dans l'espace : cas 1",
+			"fichier": "tspe-objectifs-espace-positions/O23a-alignement-ou-droites.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "bfce05a5-e196-4137-8f74-e1f77de3cc5b",
+			"title": "Choisir la méthode pour démontrer dans l'espace : cas 2",
+			"fichier": "tspe-objectifs-espace-positions/O23b-point-ou-droite-et-plan.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "03e0d09d-aa75-47e9-bcbf-40cee0e6c1d7",
+			"title": "Choisir la méthode pour démontrer dans l'espace : cas 3",
+			"fichier": "tspe-objectifs-espace-positions/O23c-deux-plans.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "30137043-21c1-4a90-acb7-ee63dc8f5fbd",
+			"title": "Remettre dans l'ordre une démonstration de géométrie dans l'espace : cas 1",
+			"fichier": "tspe-objectifs-espace-positions/O24a-alignement.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		},
+		{
+			"id": "090c16cb-1644-4445-97bd-cebf5732912e",
+			"title": "Remettre dans l'ordre une démonstration de géométrie dans l'espace : cas 2",
+			"fichier": "tspe-objectifs-espace-positions/O24b-droite-parallele-a-un-plan.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-339"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
