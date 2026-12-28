@@ -8,9 +8,9 @@ status: étape 1 validée ; étape 2, les paquets, en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets des groupes 1 et 2 validés.
-- **Prochaine action** : proposer les paquets de « Définition, comparaison et encadrement », puis des deux derniers groupes.
-- **En attente de David** : rien.
+- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets des groupes 1 et 2 validés, ceux du 3e proposés.
+- **Prochaine action** : après la validation du 3e groupe, proposer « Suites monotones et bornées », puis « Étudier une évolution ».
+- **En attente de David** : la validation des paquets « Définition, comparaison et encadrement ».
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -149,3 +149,26 @@ n'ont que le niveau Tle complémentaires, mais sont déjà dans les séries Cour
     - M'entraîner : `708f8a08`, `9105f61f`, `df02afc2`.
     - Me tester, à créer : raison entre 0 et 1, premier terme différent de 1 ; raison entre −1 et 0 ; raison plus grande
       que 1.
+
+**Définition, comparaison et encadrement : proposé le 2026-12-28, à valider.** 16 modèles à créer. `98ba277c` sert aussi
+en Tle complémentaires : repris tel quel.
+
+14. Rang à partir duquel tous les termes sont dans un intervalle
+    - `c0f49b76` (vers +∞), `edb636bf` (vers −∞), `ddaa7529` (convergence), dans les deux paquets. Rien à créer.
+15. Négation avec « pour tout » et « il existe »
+    - M'entraîner : `d3cf8005`, `1117fe7a`.
+    - Me tester, à créer : « pour tout…, il existe… » ; « il existe…, pour tout… » ; phrase sur une suite, avec « à
+      partir d'un certain rang ».
+16. Limite infinie par comparaison
+    - M'entraîner : `747d627a`, `7063979e`, `94ed5e96`.
+    - Me tester, à créer, même question et mêmes choix : minorée par une suite qui tend vers +∞ ; majorée par une suite
+      qui tend vers −∞ ; inégalité dans le mauvais sens, on ne peut pas conclure ; minoration ou majoration à trouver
+      soi-même.
+17. Suite encadrée
+    - M'entraîner : `98ba277c`, `ab0f98c4`.
+    - Me tester, à créer : encadrement donné ; encadrement à trouver (cos n, sin n, (−1)ⁿ) ; deux suites de limites
+      différentes, on ne peut pas conclure.
+18. Choisir la méthode
+    - M'entraîner : `bf6f2cb4`.
+    - Me tester, à créer, mêmes six choix partout : opérations ; factorisation ; gendarmes ; comparaison ; limite de qⁿ ;
+      suite monotone et bornée.
