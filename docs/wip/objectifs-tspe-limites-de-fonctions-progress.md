@@ -1,20 +1,18 @@
 ---
 title: Objectifs de « Décrire le comportement aux bords » (Tle spé)
 date: 2026-12-28
-status: étapes 1 et 2 validées ; étape 3, les 54 modèles écrits, modèles en relecture
+status: étapes 1 et 2 validées ; étapes 1 à 3 finies ; étape 4, objectifs à écrire en prod
 ---
 
 # Objectifs du chapitre « Décrire le comportement aux bords : les limites de fonctions » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées. Étape 3 : les 54 modèles sont en brouillon en prod, rangés et tagués (#4765, #4769,
-  migration appliquée le 2026-12-28).
-- **Prochaine action** : modèles publiés → `creer-objectifs-chapitre.ts` simulé (0 refus attendu), PR du fichier d'objectifs
-  (écrit, sur la branche), merge, puis David lance `--publier` ; ensuite retrait des 9 séries en double.
-- **En attente de David** : lancer la publication des 54 modèles (« je valide » le 2026-12-28, sans verdict saisi en base) ;
-  puis son accord sur la section « Les exercices » et sur les 9 séries à retirer (8 Applications et « Comportement à long
-  terme · Problèmes »).
+- **État** : étapes 1 à 3 finies : les 54 modèles sont publiés (2026-12-28). Étape 4 : fichier des 22 objectifs dans la PR
+  #4772, section « Les exercices » validée par David.
+- **Prochaine action** : David lance `creer-objectifs-chapitre.ts --fichier … --publier` depuis le dépôt principal à jour ;
+  vérifier en base ; puis étape 5, retrait des 9 séries en double (8 Applications et « Comportement à long terme · Problèmes »).
+- **En attente de David** : cette commande, puis son accord sur les 9 séries à retirer.
 - **Pièges** : `6d611634`, `806c10f4`, `04ec9518` et `a4d8dc52` ont aussi le niveau Tle complémentaires : ne pas les
   découper sur place. `tspe-suites` est mené en parallèle : ses objectifs 8, 10, 16 et 17 portent sur les limites de suites.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions-fichier`.
