@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies (validées par David le 2026-12-28). Étape 3 : les 61 modèles sont écrits et mergés (#4752), simulation
-  verte, vus à l'écran en base locale (87 variations), 9 joués avec une réponse juste et une fausse. Rien d'écrit en prod.
-- **Prochaine action** : David crée les brouillons (6 commandes `create-questions --dir <chemin absolu> --publier`),
-  puis commiter les ids, migration de rangement, relecture dans `/dev/modeles`, publication ; ensuite étape 4.
-- **En attente de David** : lancer la création des 61 brouillons.
+- **État** : étapes 1 et 2 finies (validées par David le 2026-12-28). Étape 3 : les 61 modèles sont écrits (#4752) et créés
+  en prod en **brouillon** par David le 2026-12-28 ; ids dans les fichiers. Migration de rangement
+  `20261228060321` écrite, test d'intégration vert, audit sans finding.
+- **Prochaine action** : après le merge de la PR de rangement, `pnpm db:migrate` depuis le dépôt principal, vérifier en
+  prod (nœud, un tag, brouillon) ; puis relecture par David dans `/dev/modeles`, publication ; ensuite étape 4.
+- **En attente de David** : rien avant la relecture.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
