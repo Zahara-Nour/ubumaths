@@ -1,0 +1,621 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-353"
+	},
+	"title": "Dire si deux plans sont perpendiculaires : pas à pas",
+	"description": "Guidé : produit scalaire et quotients des vecteurs normaux.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}3\\\\-1\\\\1\\end{pmatrix}$.\n\n$\\vec{n_1}\\cdot\\vec{n_2}=?$\n\nOn compare les quotients des coordonnées :\n\n$\\dfrac{3}{1}=?$\n\n$\\dfrac{-1}{2}=?$\n\n$\\dfrac{1}{-1}=?$\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Signes oubliés",
+							"message": "Garde le signe de chaque produit."
+						},
+						{
+							"answer": "3",
+							"label": "Un seul produit",
+							"message": "Il y a trois produits à ajouter."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1/2",
+					"expectedErrors": [
+						{
+							"answer": "1/2",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_1}\\cdot\\vec{n_2}=1\\times3+2\\times(-1)+(-1)\\times1=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"Les quotients valent $\\textcolor{{{color:primary.0}}}{ 3 }$, $\\textcolor{{{color:primary.0}}}{ -\\dfrac{1}{2} }$, $\\textcolor{{{color:primary.0}}}{ -1 }$ : ils ne sont pas tous égaux.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{perpendiculaires} }$."
+				]
+			},
+			"hint": "Produit scalaire nul : vecteurs orthogonaux. Quotients tous égaux : vecteurs colinéaires."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}1\\\\-2\\\\2\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}3\\\\-6\\\\6\\end{pmatrix}$.\n\n$\\vec{n_1}\\cdot\\vec{n_2}=?$\n\nOn compare les quotients des coordonnées :\n\n$\\dfrac{3}{1}=?$\n\n$\\dfrac{-6}{-2}=?$\n\n$\\dfrac{6}{2}=?$\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "27",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Un seul produit",
+							"message": "Il y a trois produits à ajouter."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_1}\\cdot\\vec{n_2}=1\\times3+(-2)\\times(-6)+2\\times6=\\textcolor{{{color:primary.0}}}{ 27 }$.",
+					"Les quotients valent $\\textcolor{{{color:primary.0}}}{ 3 }$, $\\textcolor{{{color:primary.0}}}{ 3 }$, $\\textcolor{{{color:primary.0}}}{ 3 }$ : ils sont égaux, les vecteurs normaux sont colinéaires.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{parallèles} }$."
+				]
+			},
+			"hint": "Produit scalaire nul : vecteurs orthogonaux. Quotients tous égaux : vecteurs colinéaires."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}2\\\\3\\\\1\\end{pmatrix}$.\n\n$\\vec{n_1}\\cdot\\vec{n_2}=?$\n\nOn compare les quotients des coordonnées :\n\n$\\dfrac{2}{2}=?$\n\n$\\dfrac{3}{1}=?$\n\n$\\dfrac{1}{1}=?$\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "8",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Un seul produit",
+							"message": "Il y a trois produits à ajouter."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_1}\\cdot\\vec{n_2}=2\\times2+1\\times3+1\\times1=\\textcolor{{{color:primary.0}}}{ 8 }$.",
+					"Les quotients valent $\\textcolor{{{color:primary.0}}}{ 1 }$, $\\textcolor{{{color:primary.0}}}{ 3 }$, $\\textcolor{{{color:primary.0}}}{ 1 }$ : ils ne sont pas tous égaux.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{sécants, mais pas perpendiculaires} }$."
+				]
+			},
+			"hint": "Produit scalaire nul : vecteurs orthogonaux. Quotients tous égaux : vecteurs colinéaires."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère deux plans distincts : $\\mathcal{P}_1$ de vecteur normal $\\vec{n_1}\\begin{pmatrix}1\\\\1\\\\-2\\end{pmatrix}$ et $\\mathcal{P}_2$ de vecteur normal $\\vec{n_2}\\begin{pmatrix}-4\\\\-4\\\\8\\end{pmatrix}$.\n\n$\\vec{n_1}\\cdot\\vec{n_2}=?$\n\nOn compare les quotients des coordonnées :\n\n$\\dfrac{-4}{1}=?$\n\n$\\dfrac{-4}{1}=?$\n\n$\\dfrac{8}{-2}=?$\n\nCes plans sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-24",
+					"expectedErrors": [
+						{
+							"answer": "24",
+							"label": "Signes oubliés",
+							"message": "Garde le signe de chaque produit."
+						},
+						{
+							"answer": "-4",
+							"label": "Un seul produit",
+							"message": "Il y a trois produits à ajouter."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Vérifie le signe du quotient."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{n_1}\\cdot\\vec{n_2}=1\\times(-4)+1\\times(-4)+(-2)\\times8=\\textcolor{{{color:primary.0}}}{ -24 }$.",
+					"Les quotients valent $\\textcolor{{{color:primary.0}}}{ -4 }$, $\\textcolor{{{color:primary.0}}}{ -4 }$, $\\textcolor{{{color:primary.0}}}{ -4 }$ : ils sont égaux, les vecteurs normaux sont colinéaires.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{parallèles} }$."
+				]
+			},
+			"hint": "Produit scalaire nul : vecteurs orthogonaux. Quotients tous égaux : vecteurs colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "3", "-1/2", "-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "3", "-1/2", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe de chaque produit."
+			}
+		},
+		{
+			"description": "Un seul produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "3", "-1/2", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a trois produits à ajouter."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-3", "-1/2", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "3", "1/2", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "3", "-1/2", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "3", "-1/2", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "3", "-1/2", "-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["27", "3", "3", "3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "3", "3", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a trois produits à ajouter."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["27", "-3", "3", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["27", "3", "-3", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["27", "3", "3", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["27", "3", "3", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["27", "3", "3", "3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8", "1", "3", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul produit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "1", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a trois produits à ajouter."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8", "-1", "3", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8", "1", "-3", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8", "1", "3", "-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8", "1", "3", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8", "1", "3", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-24", "-4", "-4", "-4", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["24", "-4", "-4", "-4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe de chaque produit."
+			}
+		},
+		{
+			"description": "Un seul produit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-4", "-4", "-4", "-4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a trois produits à ajouter."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-24", "4", "-4", "-4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-24", "-4", "4", "-4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-24", "-4", "-4", "4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du quotient."
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-24", "-4", "-4", "-4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-24", "-4", "-4", "-4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		}
+	]
+}

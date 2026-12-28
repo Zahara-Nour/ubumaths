@@ -1,0 +1,399 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace",
+		"point": "TSPE-625"
+	},
+	"title": "Calculer une aire ou un volume dans l'espace : cas 2",
+	"description": "Aire d'un triangle quelconque.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,0\\,;\\,1)$, $B(2\\,;\\,1\\,;\\,1)$ et $C(2\\,;\\,0\\,;\\,3)$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{3}{2}",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Moitié oubliée",
+							"message": "N'oublie pas de diviser par $2$."
+						},
+						{
+							"answer": "\\dfrac{\\sqrt{10}}{2}",
+							"label": "Angle pris pour un angle droit",
+							"message": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+						},
+						{
+							"answer": "\\dfrac{1}{2}",
+							"label": "Produit scalaire pris pour l'aire",
+							"message": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB^2=2$, $AC^2=5$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=1$.",
+					"On note $H$ le projeté orthogonal de $C$ sur $(AB)$ : $AH^2=\\dfrac{1^2}{AB^2}=\\dfrac{1}{2}$.",
+					"$CH^2=AC^2-AH^2=\\dfrac{9}{2}$.",
+					"L'aire est $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ \\dfrac{3}{2} }$."
+				]
+			},
+			"hint": "Calcule une hauteur du triangle : place le projeté orthogonal de $C$ sur la droite $(AB)$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(0\\,;\\,2\\,;\\,-1)$, $B(2\\,;\\,2\\,;\\,0)$ et $C(1\\,;\\,3\\,;\\,1)$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{\\sqrt{14}}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{14}",
+							"label": "Moitié oubliée",
+							"message": "N'oublie pas de diviser par $2$."
+						},
+						{
+							"answer": "\\dfrac{\\sqrt{30}}{2}",
+							"label": "Angle pris pour un angle droit",
+							"message": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+						},
+						{
+							"answer": "2",
+							"label": "Produit scalaire pris pour l'aire",
+							"message": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB^2=5$, $AC^2=6$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4$.",
+					"On note $H$ le projeté orthogonal de $C$ sur $(AB)$ : $AH^2=\\dfrac{4^2}{AB^2}=\\dfrac{16}{5}$.",
+					"$CH^2=AC^2-AH^2=\\dfrac{14}{5}$.",
+					"L'aire est $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ \\dfrac{\\sqrt{14}}{2} }$."
+				]
+			},
+			"hint": "Calcule une hauteur du triangle : place le projeté orthogonal de $C$ sur la droite $(AB)$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(2\\,;\\,-1\\,;\\,0)$, $B(3\\,;\\,1\\,;\\,2)$ et $C(4\\,;\\,-1\\,;\\,1)$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{\\sqrt{29}}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{29}",
+							"label": "Moitié oubliée",
+							"message": "N'oublie pas de diviser par $2$."
+						},
+						{
+							"answer": "\\dfrac{3\\sqrt{5}}{2}",
+							"label": "Angle pris pour un angle droit",
+							"message": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+						},
+						{
+							"answer": "2",
+							"label": "Produit scalaire pris pour l'aire",
+							"message": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB^2=9$, $AC^2=5$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4$.",
+					"On note $H$ le projeté orthogonal de $C$ sur $(AB)$ : $AH^2=\\dfrac{4^2}{AB^2}=\\dfrac{16}{9}$.",
+					"$CH^2=AC^2-AH^2=\\dfrac{29}{9}$.",
+					"L'aire est $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ \\dfrac{\\sqrt{29}}{2} }$."
+				]
+			},
+			"hint": "Calcule une hauteur du triangle : place le projeté orthogonal de $C$ sur la droite $(AB)$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(-1\\,;\\,1\\,;\\,3)$, $B(0\\,;\\,0\\,;\\,4)$ et $C(-1\\,;\\,3\\,;\\,4)$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{\\sqrt{14}}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{14}",
+							"label": "Moitié oubliée",
+							"message": "N'oublie pas de diviser par $2$."
+						},
+						{
+							"answer": "\\dfrac{\\sqrt{15}}{2}",
+							"label": "Angle pris pour un angle droit",
+							"message": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+						},
+						{
+							"answer": "\\dfrac{1}{2}",
+							"label": "Produit scalaire pris pour l'aire",
+							"message": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB^2=3$, $AC^2=5$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-1$.",
+					"On note $H$ le projeté orthogonal de $C$ sur $(AB)$ : $AH^2=\\dfrac{(-1)^2}{AB^2}=\\dfrac{1}{3}$.",
+					"$CH^2=AC^2-AH^2=\\dfrac{14}{3}$.",
+					"L'aire est $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ \\dfrac{\\sqrt{14}}{2} }$."
+				]
+			},
+			"hint": "Calcule une hauteur du triangle : place le projeté orthogonal de $C$ sur la droite $(AB)$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(3\\,;\\,0\\,;\\,1)$, $B(4\\,;\\,2\\,;\\,1)$ et $C(1\\,;\\,0\\,;\\,2)$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est égale à $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{\\sqrt{21}}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{21}",
+							"label": "Moitié oubliée",
+							"message": "N'oublie pas de diviser par $2$."
+						},
+						{
+							"answer": "\\dfrac{5}{2}",
+							"label": "Angle pris pour un angle droit",
+							"message": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+						},
+						{
+							"answer": "1",
+							"label": "Produit scalaire pris pour l'aire",
+							"message": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB^2=5$, $AC^2=5$ et $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-2$.",
+					"On note $H$ le projeté orthogonal de $C$ sur $(AB)$ : $AH^2=\\dfrac{(-2)^2}{AB^2}=\\dfrac{4}{5}$.",
+					"$CH^2=AC^2-AH^2=\\dfrac{21}{5}$.",
+					"L'aire est $\\dfrac{AB\\times CH}{2}=\\textcolor{{{color:primary.0}}}{ \\dfrac{\\sqrt{21}}{2} }$."
+				]
+			},
+			"hint": "Calcule une hauteur du triangle : place le projeté orthogonal de $C$ sur la droite $(AB)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\dfrac{3}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser par $2$."
+			}
+		},
+		{
+			"description": "Angle pris pour un angle droit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{10}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+			}
+		},
+		{
+			"description": "Produit scalaire pris pour l'aire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\dfrac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{14}}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser par $2$."
+			}
+		},
+		{
+			"description": "Angle pris pour un angle droit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{30}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+			}
+		},
+		{
+			"description": "Produit scalaire pris pour l'aire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{29}}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser par $2$."
+			}
+		},
+		{
+			"description": "Angle pris pour un angle droit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{3\\sqrt{5}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+			}
+		},
+		{
+			"description": "Produit scalaire pris pour l'aire",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{14}}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser par $2$."
+			}
+		},
+		{
+			"description": "Angle pris pour un angle droit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{15}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+			}
+		},
+		{
+			"description": "Produit scalaire pris pour l'aire",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{21}}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser par $2$."
+			}
+		},
+		{
+			"description": "Angle pris pour un angle droit",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\dfrac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : il faut une hauteur."
+			}
+		},
+		{
+			"description": "Produit scalaire pris pour l'aire",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire ne donne pas l'aire : il sert à trouver une hauteur ou un angle."
+			}
+		}
+	]
+}
