@@ -1,0 +1,439 @@
+{
+	"migration": "supabase/migrations/20261228141330_questions_tspe_objectifs_continuite_reconnaitre_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "389a3044-8a59-47fb-a01b-a7df650095fb",
+			"title": "Repérer où une fonction n'est pas continue : cas 1",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O1a-saut-et-pointe.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "33d75cab-b1e0-4508-8a48-e8d954b87716",
+			"title": "Repérer où une fonction n'est pas continue : cas 2",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O1b-point-isole.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "2cc65ff8-7985-4f97-bc00-ffd73f62ef5d",
+			"title": "Étudier la continuité en un nombre, pas à pas",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O2a-continuite-pas-a-pas.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "f71d7f8f-e3e6-4dd1-a148-5f771ec97151",
+			"title": "Dire si une fonction par morceaux est continue : cas 1",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O2b-deux-expressions.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "1472bf0c-5fd7-4a74-a19c-12742d900453",
+			"title": "Dire si une fonction par morceaux est continue : cas 2",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O2c-image-donnee-a-part.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "f331f5b9-eeaf-48bf-92df-edf518bd83b4",
+			"title": "Trouver le nombre qui rend une fonction continue : cas 1",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O3a-constante.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "0c26543f-95ec-4443-9847-f2cad02aa836",
+			"title": "Trouver le nombre qui rend une fonction continue : cas 2",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O3b-coefficient.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "b525db05-e846-4e4e-a2bc-e434877e99ad",
+			"title": "Trouver le nombre qui rend une fonction continue : cas 3",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O3c-avec-une-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "b392f1b5-58b7-4e52-b962-8d3f67489346",
+			"title": "Repérer où une fonction est continue mais pas dérivable : cas 1",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O4a-saut-pointe-sommet.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-426"]
+		},
+		{
+			"id": "6ef4f65b-dda1-423d-959c-b0cc89fe6f93",
+			"title": "Repérer où une fonction est continue mais pas dérivable : cas 2",
+			"fichier": "tspe-objectifs-continuite-reconnaitre/O4b-tangente-verticale.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-426"]
+		},
+		{
+			"id": "234bc59e-330c-400e-b65d-7f9a6e962485",
+			"title": "Dire si une équation a forcément une solution : cas 1",
+			"fichier": "tspe-objectifs-continuite-compter/O5a-continue-k-entre.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-428"]
+		},
+		{
+			"id": "6e320486-1726-42f9-b273-71b31088770b",
+			"title": "Dire si une équation a forcément une solution : cas 2",
+			"fichier": "tspe-objectifs-continuite-compter/O5b-continue-k-en-dehors.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-428"]
+		},
+		{
+			"id": "fc26ed91-e2cc-4e30-8443-3438407bed9d",
+			"title": "Dire si une équation a forcément une solution : cas 3",
+			"fichier": "tspe-objectifs-continuite-compter/O5c-non-continue.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-428"]
+		},
+		{
+			"id": "2beab36a-f8e5-4308-8501-bc17101d9b1b",
+			"title": "Dire si une équation a forcément une solution : cas 4",
+			"fichier": "tspe-objectifs-continuite-compter/O5d-continue-et-monotone.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "242dfc53-6887-4eb2-8de2-31468d1e4e88",
+			"title": "Trouver le nombre de solutions dans un tableau de variations : cas 1",
+			"fichier": "tspe-objectifs-continuite-compter/O6a-tableau-valeurs.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-429"]
+		},
+		{
+			"id": "c656da08-d833-491e-94f6-b6001804c59a",
+			"title": "Trouver le nombre de solutions dans un tableau de variations : cas 2",
+			"fichier": "tspe-objectifs-continuite-compter/O6b-tableau-limites.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-429"]
+		},
+		{
+			"id": "62bf0980-95c6-4e87-b28c-0d85ec5fee9c",
+			"title": "Trouver le nombre de solutions dans un tableau de variations : cas 3",
+			"fichier": "tspe-objectifs-continuite-compter/O6c-tableau-extremum.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-429"]
+		},
+		{
+			"id": "536f6c2e-0267-48d5-b477-0f5f1f40ab41",
+			"title": "Trouver le nombre de solutions en étudiant une fonction : cas 1",
+			"fichier": "tspe-objectifs-continuite-compter/O7a-monotone-sur-un-intervalle.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "17011b55-2bec-4648-8f61-6e44a9ebcb36",
+			"title": "Trouver le nombre de solutions en étudiant une fonction : cas 2",
+			"fichier": "tspe-objectifs-continuite-compter/O7b-degre-trois.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "c696fc1d-da89-4a11-a516-99ed3dbdfd99",
+			"title": "Trouver le nombre de solutions en étudiant une fonction : cas 3",
+			"fichier": "tspe-objectifs-continuite-compter/O7c-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "4fac670e-91fb-4e83-8f33-ecec69c6cb9c",
+			"title": "Trouver pour quelles valeurs de k une équation a un nombre donné de solutions : cas 1",
+			"fichier": "tspe-objectifs-continuite-compter/O8a-trois-solutions.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-429"]
+		},
+		{
+			"id": "8b3c9252-abe9-40ce-a08a-c4344ea903f8",
+			"title": "Trouver pour quelles valeurs de k une équation a un nombre donné de solutions : cas 2",
+			"fichier": "tspe-objectifs-continuite-compter/O8b-deux-solutions.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-429"]
+		},
+		{
+			"id": "5476f416-bd26-454f-8b02-f1bb9cfbc7b3",
+			"title": "Trouver pour quelles valeurs de k une équation a un nombre donné de solutions : cas 3",
+			"fichier": "tspe-objectifs-continuite-compter/O8c-une-solution.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-429"]
+		},
+		{
+			"id": "db852281-54c4-4995-a6dd-5b50d0e87df4",
+			"title": "Remettre une démonstration dans l'ordre : cas 1",
+			"fichier": "tspe-objectifs-continuite-compter/O9a-demonstration-sur-un-intervalle.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "23524954-c072-42b0-af70-154eeb54a7b8",
+			"title": "Remettre une démonstration dans l'ordre : cas 2",
+			"fichier": "tspe-objectifs-continuite-compter/O9b-demonstration-sur-r.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "2e92998f-4699-4d84-9ebd-e5711243ac34",
+			"title": "Encadrer une solution avec un tableau de valeurs : cas 1",
+			"fichier": "tspe-objectifs-continuite-encadrer/O10a-fonction-croissante.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "746d59ff-7b75-42aa-afde-ac68deb8e390",
+			"title": "Encadrer une solution avec un tableau de valeurs : cas 2",
+			"fichier": "tspe-objectifs-continuite-encadrer/O10b-fonction-decroissante.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "ea464708-8020-4837-aafa-5582f19caed9",
+			"title": "Encadrer une solution avec un tableau de valeurs : cas 3",
+			"fichier": "tspe-objectifs-continuite-encadrer/O10c-monte-puis-descend.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "b4432132-7288-4bda-b28b-1bf05d71ed9b",
+			"title": "Trouver l'arrondi d'une solution : cas 1",
+			"fichier": "tspe-objectifs-continuite-encadrer/O11a-tableau-plus-fin.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "aeabfe87-b6d0-43e9-b522-ca6548351962",
+			"title": "Trouver l'arrondi d'une solution : cas 2",
+			"fichier": "tspe-objectifs-continuite-encadrer/O11b-signe-au-milieu.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "040423d2-4276-47f6-92dc-62c855f8a808",
+			"title": "Compléter le tableau de signes d'une fonction qui s'annule en α",
+			"fichier": "tspe-objectifs-continuite-encadrer/O12a-tableau-de-signes.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "b344ae92-4f2d-402f-85c8-e407a3c3f78f",
+			"title": "Trouver le signe d'une fonction à partir de la solution de f(x) = 0 : cas 1",
+			"fichier": "tspe-objectifs-continuite-encadrer/O12b-fonction-monotone.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "c006c8c3-29dd-4c51-ad78-fcf3095d453c",
+			"title": "Trouver le signe d'une fonction à partir de la solution de f(x) = 0 : cas 2",
+			"fichier": "tspe-objectifs-continuite-encadrer/O12c-fonction-non-monotone.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "bf18da6e-54d7-4c35-9be5-e06a6a056070",
+			"title": "Trouver le signe d'une fonction à partir de la solution de f(x) = 0 : cas 3",
+			"fichier": "tspe-objectifs-continuite-encadrer/O12d-variations-avec-fonction-auxiliaire.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "59e6f468-658b-4171-87fd-c51e3a3b93c5",
+			"title": "Trouver à quel moment un seuil est atteint : cas 1",
+			"fichier": "tspe-objectifs-continuite-encadrer/O13a-grandeur-monotone.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "ba930bf5-2cbd-4604-bb72-d2fe6fc6a52b",
+			"title": "Trouver à quel moment un seuil est atteint : cas 2",
+			"fichier": "tspe-objectifs-continuite-encadrer/O13b-grandeur-qui-monte-puis-descend.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "a5573318-ea03-4449-a251-7b2b991386ec",
+			"title": "Trouver la limite de f(uₙ) : cas 1",
+			"fichier": "tspe-objectifs-continuite-suites/O14a-exponentielle-ou-racine.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": "point fixe",
+			"points": ["TSPE-427"]
+		},
+		{
+			"id": "37689116-6787-474c-81c6-4b5d611a22bd",
+			"title": "Trouver la limite de f(uₙ) : cas 2",
+			"fichier": "tspe-objectifs-continuite-suites/O14b-cosinus-ou-sinus.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": "point fixe",
+			"points": ["TSPE-427"]
+		},
+		{
+			"id": "b8be356c-40b2-4ea9-8c37-24a05e304297",
+			"title": "Conjecturer le comportement d'une suite sur un graphique : cas 1",
+			"fichier": "tspe-objectifs-continuite-suites/O15a-suite-monotone.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "2d84ff69-e447-4b0b-ad79-17f59fdb1947",
+			"title": "Conjecturer le comportement d'une suite sur un graphique : cas 2",
+			"fichier": "tspe-objectifs-continuite-suites/O15b-termes-de-part-et-d-autre.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "44924543-5a76-42c5-86e7-8f106aa7010f",
+			"title": "Conjecturer le comportement d'une suite sur un graphique : cas 3",
+			"fichier": "tspe-objectifs-continuite-suites/O15c-deux-points-d-intersection.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "c7aefa0e-fd3c-492f-bed3-3a81a0a51a22",
+			"title": "Trouver un intervalle qui contient tous les termes d'une suite : cas 1",
+			"fichier": "tspe-objectifs-continuite-suites/O16a-fonction-croissante.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "6a493353-9c41-47c5-b648-27e60de7f09b",
+			"title": "Trouver un intervalle qui contient tous les termes d'une suite : cas 2",
+			"fichier": "tspe-objectifs-continuite-suites/O16b-fonction-decroissante-ou-non-monotone.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "b3966a8e-e605-40c4-ab63-140ddf41276b",
+			"title": "Trouver la limite d'une suite convergente : cas 1",
+			"fichier": "tspe-objectifs-continuite-suites/O17a-racine-carree.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "715b25f7-001e-4fcf-98b5-c96e124046d9",
+			"title": "Trouver la limite d'une suite convergente : cas 2",
+			"fichier": "tspe-objectifs-continuite-suites/O17b-choisir-avec-l-intervalle.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "d8bae7f0-4c65-4e80-8814-ee751d50a8c5",
+			"title": "Trouver la limite d'une suite convergente : cas 3",
+			"fichier": "tspe-objectifs-continuite-suites/O17c-choisir-avec-le-sens-de-variation.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "fb4ffa14-6833-48da-bf5f-8c1aa610a16c",
+			"title": "Mener l'étude complète d'une suite : cas 1",
+			"fichier": "tspe-objectifs-continuite-suites/O18a-suite-croissante.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "4cbcad64-c876-4418-a215-fa31e1198ea0",
+			"title": "Mener l'étude complète d'une suite : cas 2",
+			"fichier": "tspe-objectifs-continuite-suites/O18b-suite-decroissante.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
