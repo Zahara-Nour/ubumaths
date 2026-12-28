@@ -159,7 +159,7 @@ construction ou d'une série, et depuis la carte d'un contrôle, **« Ajouter au
 
 ![Une section du plan d'un chapitre côté prof : une série venue du modèle, sa forme, « Visible par les élèves », « Retirer », « Masquer »](images/cours-plan-chapitre.webp)
 
-**Le prof — Notes de cours**, sur la page Mon cours d'une classe :
+**Le prof — Notes de cours** : « Mes cours », bouton « Notes de cours » de la classe, puis dans la carte :
 
 1. Dans Google Drive, partager le dossier de l'élève, en « Lecteur », avec l'adresse du compte robot
    (la carte rappelle ces étapes et donne l'adresse à copier). Le dossier peut mettre deux ou trois

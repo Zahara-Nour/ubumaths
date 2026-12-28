@@ -76,7 +76,8 @@
 	</form>
 {/snippet}
 
-<Card.Root class="mb-6">
+<!-- Cible du bouton « Notes de cours » de la page « Mes cours » ; marge = barre et bandeau fixes. -->
+<Card.Root id="notes-de-cours" class="mb-6 scroll-mt-40">
 	<Card.Content class="space-y-3 p-4">
 		<div class="flex items-center gap-2 text-sm font-medium">
 			<NotebookPen class="h-4 w-4" />

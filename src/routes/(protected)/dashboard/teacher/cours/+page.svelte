@@ -12,7 +12,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { ChapterCard } from '#lib/components/cours/index.ts';
-	import { Book, FolderOpen, GraduationCap, Plus } from '@lucide/svelte';
+	import { Book, FolderOpen, GraduationCap, NotebookPen, Plus } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
 	interface Props {
@@ -76,22 +76,41 @@
 			{#each data.classesWithChapters as classData (classData.classId)}
 				<section>
 					<!-- Class header -->
-					<div class="mb-4 flex items-center justify-between gap-3 border-b pb-3">
+					<div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b pb-3">
 						<div class="flex items-center gap-3">
 							<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary/20">
 								<GraduationCap class="h-5 w-5 text-secondary-foreground" />
 							</div>
 							<div>
-								<h2 class="text-xl font-semibold">{classData.className}</h2>
+								<h2 class="text-xl font-semibold">
+									<a
+										href="/dashboard/teacher/cours/{classData.classId}"
+										class="underline-offset-4 hover:underline">{classData.className}</a
+									>
+								</h2>
 								<p class="text-sm text-muted-foreground">
 									{classData.chapters.length} chapitre{classData.chapters.length !== 1 ? 's' : ''}
 								</p>
 							</div>
 						</div>
-						<Button href="/dashboard/teacher/cours/{classData.classId}" variant="outline" size="sm">
-							<Plus class="mr-2 h-4 w-4" />
-							Ajouter un chapitre
-						</Button>
+						<div class="flex flex-wrap gap-2">
+							<Button
+								href="/dashboard/teacher/cours/{classData.classId}#notes-de-cours"
+								variant="outline"
+								size="sm"
+							>
+								<NotebookPen class="mr-2 h-4 w-4" />
+								Notes de cours
+							</Button>
+							<Button
+								href="/dashboard/teacher/cours/{classData.classId}"
+								variant="outline"
+								size="sm"
+							>
+								<Plus class="mr-2 h-4 w-4" />
+								Ajouter un chapitre
+							</Button>
+						</div>
 					</div>
 
 					<!-- Chapter cards or empty state -->
