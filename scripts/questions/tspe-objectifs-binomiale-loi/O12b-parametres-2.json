@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TSPE-508"
+	},
+	"title": "Donner les paramètres d'une loi binomiale : cas 2",
+	"description": "Le pourcentage porte sur le contraire de ce que compte X.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une machine produit ${{t}}~\\%$ de pièces défectueuses. On prélève ${{n}}$ pièces dans un stock très grand ; on assimile ce choix à des tirages avec remise. $X$ est le nombre de pièces **sans défaut**. $X$ suit la loi $\\mathcal{B}(n\\,;p)$.\n\n$n=?$ et $p=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..15"
+				},
+				{
+					"name": "n",
+					"expression": "20|25|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Pourcentage de l'énoncé",
+							"message": "$n$ est le nombre d'épreuves, pas un pourcentage."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité d'un défaut : $X$ compte les pièces sans défaut."
+						},
+						{
+							"answer": "{{eval:100-t}}",
+							"label": "Pourcentage",
+							"message": "Une probabilité est comprise entre 0 et 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ épreuves : $n={{n}}$.",
+					"Le succès est « la pièce n'a pas de défaut » : $p=1-{{eval:t/100;d}}={{eval:1-t/100;d}}$."
+				]
+			},
+			"hint": "Combien d'épreuves ? Quel est le succès compté par $X$ ?"
+		},
+		{
+			"statement": "Dans une ville, ${{t}}~\\%$ des habitants ont une voiture. On interroge ${{n}}$ habitants au hasard ; on assimile ce choix à des tirages avec remise. $X$ est le nombre d'habitants interrogés qui **n'ont pas** de voiture. $X$ suit la loi $\\mathcal{B}(n\\,;p)$.\n\n$n=?$ et $p=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "55..85"
+				},
+				{
+					"name": "n",
+					"expression": "20|25|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Pourcentage de l'énoncé",
+							"message": "$n$ est le nombre d'épreuves, pas un pourcentage."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité d'avoir une voiture : $X$ compte ceux qui n'en ont pas."
+						},
+						{
+							"answer": "{{eval:100-t}}",
+							"label": "Pourcentage",
+							"message": "Une probabilité est comprise entre 0 et 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}$ épreuves : $n={{n}}$.",
+					"Le succès est « ne pas avoir de voiture » : $p=1-{{eval:t/100;d}}={{eval:1-t/100;d}}$."
+				]
+			},
+			"hint": "Combien d'épreuves ? Quel est le succès compté par $X$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "7",
+				"n": "25"
+			},
+			"answers": ["25", "\\frac{93}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage de l'énoncé",
+			"variationIndex": 0,
+			"variables": {
+				"t": "7",
+				"n": "25"
+			},
+			"answers": ["7", "\\frac{93}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$n$ est le nombre d'épreuves, pas un pourcentage."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"t": "7",
+				"n": "25"
+			},
+			"answers": ["25", "\\frac{7}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un défaut : $X$ compte les pièces sans défaut."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"t": "7",
+				"n": "25"
+			},
+			"answers": ["25", "93"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est comprise entre 0 et 1."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "62",
+				"n": "30"
+			},
+			"answers": ["30", "\\frac{19}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage de l'énoncé",
+			"variationIndex": 1,
+			"variables": {
+				"t": "62",
+				"n": "30"
+			},
+			"answers": ["62", "\\frac{19}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$n$ est le nombre d'épreuves, pas un pourcentage."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"t": "62",
+				"n": "30"
+			},
+			"answers": ["30", "\\frac{31}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'avoir une voiture : $X$ compte ceux qui n'en ont pas."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"t": "62",
+				"n": "30"
+			},
+			"answers": ["30", "38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est comprise entre 0 et 1."
+			}
+		}
+	]
+}

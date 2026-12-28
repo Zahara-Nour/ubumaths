@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-613"
+	},
+	"title": "Reconnaître des épreuves indépendantes : cas 2",
+	"description": "Arbre pondéré de trois épreuves, indépendantes ou non.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Cet arbre pondéré représente une succession de trois épreuves.\n\n```probtree\nA:{{eval:a/10;d}}\n  B:{{eval:b/10;d}}\n    C:{{eval:c/10;d}}\n    \\overline{C}:{{eval:1-c/10;d}}\n  \\overline{B}:{{eval:1-b/10;d}}\n    C:{{eval:c/10;d}}\n    \\overline{C}:{{eval:1-c/10;d}}\n\\overline{A}:{{eval:1-a/10;d}}\n  B:{{eval:b/10;d}}\n    C:{{eval:c/10;d}}\n    \\overline{C}:{{eval:1-c/10;d}}\n  \\overline{B}:{{eval:1-b/10;d}}\n    C:{{eval:c/10;d}}\n    \\overline{C}:{{eval:1-c/10;d}}\n```\n\nCes trois épreuves sont-elles indépendantes ?\n\n```choix\n- Oui : à un même niveau, on retrouve les mêmes probabilités sous chaque nœud.\n- Oui : chaque nœud a deux branches.\n- Non : au deuxième niveau, les probabilités changent selon la branche d'où l'on vient.\n- Non : les deux branches d'un même nœud portent des probabilités différentes.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5", "b != 5", "c != 5", "a != b", "b != c", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombre de branches",
+							"message": "Le nombre de branches ne dit rien : ce sont les probabilités écrites dessus qu'il faut comparer."
+						},
+						{
+							"answer": "2",
+							"label": "Changement inexistant",
+							"message": "Regarde les deux branches B du deuxième niveau : elles portent la même probabilité."
+						},
+						{
+							"answer": "3",
+							"label": "Branches d'un même nœud",
+							"message": "Les deux branches d'un nœud peuvent être différentes : compare plutôt deux nœuds d'un même niveau."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux branches $B$ portent ${{eval:b/10;d}}$, et les quatre branches $C$ portent ${{eval:c/10;d}}$.",
+					"D'où que l'on vienne, les probabilités d'un niveau sont les mêmes : les épreuves sont indépendantes."
+				]
+			},
+			"hint": "Au deuxième niveau, compare les branches $B$ : portent-elles la même probabilité ?"
+		},
+		{
+			"statement": "Cet arbre pondéré représente une succession de trois épreuves.\n\n```probtree\nA:{{eval:a/10;d}}\n  B:{{eval:b/10;d}}\n    C:{{eval:c/10;d}}\n    \\overline{C}:{{eval:1-c/10;d}}\n  \\overline{B}:{{eval:1-b/10;d}}\n    C:{{eval:c/10;d}}\n    \\overline{C}:{{eval:1-c/10;d}}\n\\overline{A}:{{eval:1-a/10;d}}\n  B:{{eval:q/10;d}}\n    C:{{eval:c/10;d}}\n    \\overline{C}:{{eval:1-c/10;d}}\n  \\overline{B}:{{eval:1-q/10;d}}\n    C:{{eval:c/10;d}}\n    \\overline{C}:{{eval:1-c/10;d}}\n```\n\nCes trois épreuves sont-elles indépendantes ?\n\n```choix\n- Oui : à un même niveau, on retrouve les mêmes probabilités sous chaque nœud.\n- Oui : chaque nœud a deux branches.\n- Non : au deuxième niveau, les probabilités changent selon la branche d'où l'on vient.\n- Non : les deux branches d'un même nœud portent des probabilités différentes.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5", "b != q", "b+q != 10", "c != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Branches B non comparées",
+							"message": "Compare les deux branches B du deuxième niveau : elles ne portent pas la même probabilité."
+						},
+						{
+							"answer": "1",
+							"label": "Nombre de branches",
+							"message": "Le nombre de branches ne dit rien : ce sont les probabilités écrites dessus qu'il faut comparer."
+						},
+						{
+							"answer": "3",
+							"label": "Branches d'un même nœud",
+							"message": "Les deux branches d'un nœud peuvent être différentes : compare plutôt deux nœuds d'un même niveau."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après $A$, la branche $B$ porte ${{eval:b/10;d}}$ ; après $\\overline{A}$, elle porte ${{eval:q/10;d}}$.",
+					"La probabilité de $B$ dépend de la première épreuve : les épreuves ne sont pas indépendantes."
+				]
+			},
+			"hint": "Au deuxième niveau, compare les branches $B$ : portent-elles la même probabilité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre de branches",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de branches ne dit rien : ce sont les probabilités écrites dessus qu'il faut comparer."
+			}
+		},
+		{
+			"description": "Changement inexistant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les deux branches B du deuxième niveau : elles portent la même probabilité."
+			}
+		},
+		{
+			"description": "Branches d'un même nœud",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux branches d'un nœud peuvent être différentes : compare plutôt deux nœuds d'un même niveau."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "7",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Branches B non comparées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "7",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux branches B du deuxième niveau : elles ne portent pas la même probabilité."
+			}
+		},
+		{
+			"description": "Nombre de branches",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "7",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de branches ne dit rien : ce sont les probabilités écrites dessus qu'il faut comparer."
+			}
+		},
+		{
+			"description": "Branches d'un même nœud",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"c": "7",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux branches d'un nœud peuvent être différentes : compare plutôt deux nœuds d'un même niveau."
+			}
+		}
+	]
+}

@@ -1,0 +1,222 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-614"
+	},
+	"title": "Compter les chemins qui ont un nombre de succès donné",
+	"description": "Situation concrète, arbre trop grand pour être dessiné.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un basketteur fait ${{n}}$ lancers francs. On représente la situation par un arbre : à chaque lancer, il réussit ou il rate.\n\nLe nombre de chemins où il réussit exactement ${{k}}$ lancers est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "f",
+					"expression": "{{if:k==2|2|{{if:k==3|6|24}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*k}}",
+							"label": "Produit",
+							"message": "Tu as multiplié le nombre d'épreuves par le nombre de succès : compte les façons de placer les succès."
+						},
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Tous les chemins",
+							"message": "C'est le nombre total de chemins : garde ceux qui ont le bon nombre de succès."
+						},
+						{
+							"answer": "{{eval:binom(n,k)*f}}",
+							"label": "Ordre compté",
+							"message": "Tu as compté plusieurs fois le même chemin : seules comptent les places des succès, pas l'ordre où tu les choisis."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un chemin est fixé par la place des ${{k}}$ succès parmi les ${{n}}$ épreuves.",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n,k)}}$ chemins."
+				]
+			},
+			"hint": "L'arbre est trop grand pour être dessiné : combien de façons de placer les succès ?"
+		},
+		{
+			"statement": "On contrôle ${{n}}$ appareils, l'un après l'autre. On représente la situation par un arbre : chaque appareil marche ou est en panne.\n\nLe nombre de chemins où exactement ${{k}}$ appareils sont en panne est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "f",
+					"expression": "{{if:k==2|2|{{if:k==3|6|24}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*k}}",
+							"label": "Produit",
+							"message": "Tu as multiplié le nombre d'épreuves par le nombre de succès : compte les façons de placer les succès."
+						},
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Tous les chemins",
+							"message": "C'est le nombre total de chemins : garde ceux qui ont le bon nombre de succès."
+						},
+						{
+							"answer": "{{eval:binom(n,k)*f}}",
+							"label": "Ordre compté",
+							"message": "Tu as compté plusieurs fois le même chemin : seules comptent les places des succès, pas l'ordre où tu les choisis."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un chemin est fixé par la place des ${{k}}$ succès parmi les ${{n}}$ épreuves.",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n,k)}}$ chemins."
+				]
+			},
+			"hint": "L'arbre est trop grand pour être dessiné : combien de façons de placer les succès ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"k": "2"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"k": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le nombre d'épreuves par le nombre de succès : compte les façons de placer les succès."
+			}
+		},
+		{
+			"description": "Tous les chemins",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"k": "2"
+			},
+			"answers": ["512"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total de chemins : garde ceux qui ont le bon nombre de succès."
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"k": "2"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté plusieurs fois le même chemin : seules comptent les places des succès, pas l'ordre où tu les choisis."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le nombre d'épreuves par le nombre de succès : compte les façons de placer les succès."
+			}
+		},
+		{
+			"description": "Tous les chemins",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre total de chemins : garde ceux qui ont le bon nombre de succès."
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["336"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté plusieurs fois le même chemin : seules comptent les places des succès, pas l'ordre où tu les choisis."
+			}
+		}
+	]
+}

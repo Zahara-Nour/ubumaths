@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "TSPE-616"
+	},
+	"title": "Probabilité d'une issue, épreuves qui ne sont pas indépendantes : cas 2",
+	"description": "La probabilité dépend de l'épreuve précédente, sans arbre donné.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Noé joue trois parties. Il gagne la première avec la probabilité ${{eval:a/10;d}}$. Ensuite, s'il vient de gagner, il gagne la partie suivante avec la probabilité ${{eval:g/10;d}}$ ; s'il vient de perdre, avec la probabilité ${{eval:h/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il gagne la première partie, perde la deuxième et gagne la troisième est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "g",
+					"expression": "6..9"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a != 5", "g+h != 10", "a != g", "a != h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(10-g)*h/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(10-a)*a/1000}}",
+							"label": "Épreuves indépendantes",
+							"message": "Tu as gardé la même probabilité à chaque partie : elle dépend de la partie précédente."
+						},
+						{
+							"answer": "{{eval:a*(10-g)*g/1000}}",
+							"label": "Dernière branche",
+							"message": "Pour la troisième partie, il vient de perdre."
+						},
+						{
+							"answer": "{{eval:a*g*h/1000}}",
+							"label": "Défaite oubliée",
+							"message": "Il perd la deuxième partie : prends la probabilité du contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il gagne : ${{eval:a/10;d}}$. Il perd après une victoire : $1-{{eval:g/10;d}}={{eval:1-g/10;d}}$. Il gagne après une défaite : ${{eval:h/10;d}}$.",
+					"${{eval:a/10;d}}\\times{{eval:1-g/10;d}}\\times{{eval:h/10;d}}={{eval:a*(10-g)*h/1000;d}}$."
+				]
+			},
+			"hint": "Écris la probabilité de chaque branche du chemin : elle dépend de ce qui s'est passé juste avant."
+		},
+		{
+			"statement": "Il pleut lundi avec la probabilité ${{eval:a/10;d}}$. Après un jour de pluie, il pleut le lendemain avec la probabilité ${{eval:g/10;d}}$ ; après un jour sans pluie, avec la probabilité ${{eval:h/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il ne pleuve pas lundi, qu'il pleuve mardi et qu'il pleuve mercredi est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "g",
+					"expression": "6..9"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a != 5", "g+h != 10", "a != g", "a != h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10-a)*h*g/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-a)*a*a/1000}}",
+							"label": "Épreuves indépendantes",
+							"message": "Tu as gardé la même probabilité chaque jour : elle dépend du temps de la veille."
+						},
+						{
+							"answer": "{{eval:(10-a)*h*h/1000}}",
+							"label": "Dernière branche",
+							"message": "Pour mercredi, il a plu la veille."
+						},
+						{
+							"answer": "{{eval:a*h*g/1000}}",
+							"label": "Lundi sans pluie oublié",
+							"message": "Il ne pleut pas lundi : prends la probabilité du contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pas de pluie lundi : $1-{{eval:a/10;d}}={{eval:1-a/10;d}}$. Pluie après un jour sans pluie : ${{eval:h/10;d}}$. Pluie après un jour de pluie : ${{eval:g/10;d}}$.",
+					"${{eval:1-a/10;d}}\\times{{eval:h/10;d}}\\times{{eval:g/10;d}}={{eval:(10-a)*h*g/1000;d}}$."
+				]
+			},
+			"hint": "Écris la probabilité de chaque branche du chemin : elle dépend de ce qui s'est passé juste avant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"g": "6",
+				"h": "1"
+			},
+			"answers": ["\\frac{7}{250}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Épreuves indépendantes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"g": "6",
+				"h": "1"
+			},
+			"answers": ["\\frac{147}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé la même probabilité à chaque partie : elle dépend de la partie précédente."
+			}
+		},
+		{
+			"description": "Dernière branche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"g": "6",
+				"h": "1"
+			},
+			"answers": ["\\frac{21}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la troisième partie, il vient de perdre."
+			}
+		},
+		{
+			"description": "Défaite oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"g": "6",
+				"h": "1"
+			},
+			"answers": ["\\frac{21}{500}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il perd la deuxième partie : prends la probabilité du contraire."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{28}{125}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Épreuves indépendantes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{63}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé la même probabilité chaque jour : elle dépend du temps de la veille."
+			}
+		},
+		{
+			"description": "Dernière branche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{14}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour mercredi, il a plu la veille."
+			}
+		},
+		{
+			"description": "Lundi sans pluie oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{12}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il ne pleut pas lundi : prends la probabilité du contraire."
+			}
+		}
+	]
+}

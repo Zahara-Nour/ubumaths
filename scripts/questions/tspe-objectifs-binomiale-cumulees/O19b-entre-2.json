@@ -1,0 +1,272 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-620"
+	},
+	"title": "Calculer la probabilité d'être entre deux valeurs : cas 2",
+	"description": "Une borne exclue, sans table.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Chaque client d'un magasin fait un achat avec la probabilité ${{p}}$, indépendamment des autres. Il entre ${{n}}$ clients. On note $X$ le nombre de fois où un client fait un achat. Arrondis au millième.\n\nLa probabilité que $X$ soit **strictement supérieur** à ${{a}}$ et **inférieur ou égal** à ${{b}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..7"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|40|{{if:c==1|40|{{if:c==2|50|{{if:c==3|50|{{if:c==4|30|{{if:c==5|30|{{if:c==6|60|60}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.3|{{if:c==1|0.3|{{if:c==2|0.2|{{if:c==3|0.2|{{if:c==4|0.4|{{if:c==5|0.4|{{if:c==6|0.25|0.25}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|9|{{if:c==1|10|{{if:c==2|7|{{if:c==3|8|{{if:c==4|9|{{if:c==5|10|{{if:c==6|12|13}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{if:c==0|14|{{if:c==1|15|{{if:c==2|12|{{if:c==3|13|{{if:c==4|14|{{if:c==5|15|{{if:c==6|17|19}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.612|{{if:c==1|0.576|{{if:c==2|0.624|{{if:c==3|0.582|{{if:c==4|0.648|{{if:c==5|0.611|{{if:c==6|0.544|0.573}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.696|{{if:c==1|0.689|{{if:c==2|0.711|{{if:c==3|0.699|{{if:c==4|0.731|{{if:c==5|0.727|{{if:c==6|0.628|0.676}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.507|{{if:c==1|0.499|{{if:c==2|0.520|{{if:c==3|0.507|{{if:c==4|0.538|{{if:c==5|0.533|{{if:c==6|0.448|0.516}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.807|{{if:c==1|0.885|{{if:c==2|0.814|{{if:c==3|0.889|{{if:c==4|0.825|{{if:c==5|0.903|{{if:c==6|0.775|0.908}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Borne basse gardée",
+							"message": "« Strictement supérieur » : la plus petite valeur est exclue."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Borne haute retirée",
+							"message": "La plus grande valeur est comprise : elle doit rester."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Borne basse non retirée",
+							"message": "C'est la probabilité de ne pas dépasser la plus grande valeur : retire les valeurs trop petites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"${{a}}$ est exclu : on retire $X\\leqslant{{a}}$.",
+					"$P({{a}}<X\\leqslant{{b}})=P(X\\leqslant{{b}})-P(X\\leqslant{{a}})\\approx{{r}}$."
+				]
+			},
+			"hint": "Quelles valeurs garder ? Pars de $X\\leqslant$ la plus grande, et retire celles qui sont en trop."
+		},
+		{
+			"statement": "Un archer touche la cible avec la probabilité ${{p}}$ à chaque tir, indépendamment des autres tirs. Il tire ${{n}}$ flèches. On note $X$ le nombre de fois où la cible est touchée. Arrondis au millième.\n\nLa probabilité que $X$ soit **supérieur ou égal** à ${{a}}$ et **strictement inférieur** à ${{b}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..7"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|20|{{if:c==1|20|{{if:c==2|25|{{if:c==3|25|{{if:c==4|30|{{if:c==5|30|{{if:c==6|24|24}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.7|{{if:c==1|0.7|{{if:c==2|0.6|{{if:c==3|0.6|{{if:c==4|0.8|{{if:c==5|0.8|{{if:c==6|0.75|0.75}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|12|{{if:c==1|13|{{if:c==2|13|{{if:c==3|13|{{if:c==4|22|{{if:c==5|22|{{if:c==6|16|17}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{if:c==0|15|{{if:c==1|16|{{if:c==2|16|{{if:c==3|18|{{if:c==4|25|{{if:c==5|27|{{if:c==6|19|21}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.470|{{if:c==1|0.535|{{if:c==2|0.422|{{if:c==3|0.693|{{if:c==4|0.444|{{if:c==5|0.749|{{if:c==6|0.457|0.651}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.649|{{if:c==1|0.665|{{if:c==2|0.573|{{if:c==3|0.773|{{if:c==4|0.616|{{if:c==5|0.827|{{if:c==6|0.632|0.726}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.356|{{if:c==1|0.371|{{if:c==2|0.308|{{if:c==3|0.579|{{if:c==4|0.333|{{if:c==5|0.638|{{if:c==6|0.344|0.492}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.584|{{if:c==1|0.762|{{if:c==2|0.575|{{if:c==3|0.846|{{if:c==4|0.572|{{if:c==5|0.877|{{if:c==6|0.578|0.885}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Borne haute gardée",
+							"message": "« Strictement inférieur » : la plus grande valeur est exclue."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Borne basse retirée",
+							"message": "« Supérieur ou égal » : la plus petite valeur est comprise."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Borne basse non retirée",
+							"message": "C'est la probabilité de ne pas dépasser la plus grande valeur : retire les valeurs trop petites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"${{b}}$ est exclu et ${{a}}$ est compris : on garde les valeurs de ${{a}}$ à ${{eval:b-1}}$.",
+					"$P({{a}}\\leqslant X<{{b}})=P(X\\leqslant{{eval:b-1}})-P(X\\leqslant{{eval:a-1}})\\approx{{r}}$."
+				]
+			},
+			"hint": "Quelles valeurs garder ? Pars de $X\\leqslant$ la plus grande, et retire celles qui sont en trop."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0{,}611"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne basse gardée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0{,}727"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Strictement supérieur » : la plus petite valeur est exclue."
+			}
+		},
+		{
+			"description": "Borne haute retirée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0{,}533"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus grande valeur est comprise : elle doit rester."
+			}
+		},
+		{
+			"description": "Borne basse non retirée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0{,}903"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne pas dépasser la plus grande valeur : retire les valeurs trop petites."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0{,}693"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne haute gardée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0{,}773"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Strictement inférieur » : la plus grande valeur est exclue."
+			}
+		},
+		{
+			"description": "Borne basse retirée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0{,}579"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Supérieur ou égal » : la plus petite valeur est comprise."
+			}
+		},
+		{
+			"description": "Borne basse non retirée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0{,}846"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne pas dépasser la plus grande valeur : retire les valeurs trop petites."
+			}
+		}
+	]
+}

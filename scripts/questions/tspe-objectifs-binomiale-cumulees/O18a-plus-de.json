@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-619"
+	},
+	"title": "Calculer P(X > k) ou P(X ⩾ k) à la calculatrice : cas 1",
+	"description": "« Plus de k », sans table.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Chaque client d'un magasin fait un achat avec la probabilité ${{p}}$, indépendamment des autres. Il entre ${{n}}$ clients. Arrondis au millième.\n\nLa probabilité que **plus de** ${{k}}$ clients fassent un achat est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..15"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|40|{{if:c==1|40|{{if:c==2|40|{{if:c==3|40|{{if:c==4|50|{{if:c==5|50|{{if:c==6|50|{{if:c==7|50|{{if:c==8|30|{{if:c==9|30|{{if:c==10|30|{{if:c==11|30|{{if:c==12|60|{{if:c==13|60|{{if:c==14|60|60}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.3|{{if:c==1|0.3|{{if:c==2|0.3|{{if:c==3|0.3|{{if:c==4|0.2|{{if:c==5|0.2|{{if:c==6|0.2|{{if:c==7|0.2|{{if:c==8|0.4|{{if:c==9|0.4|{{if:c==10|0.4|{{if:c==11|0.4|{{if:c==12|0.25|{{if:c==13|0.25|{{if:c==14|0.25|0.25}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|9|{{if:c==1|11|{{if:c==2|13|{{if:c==3|15|{{if:c==4|7|{{if:c==5|9|{{if:c==6|11|{{if:c==7|13|{{if:c==8|9|{{if:c==9|11|{{if:c==10|13|{{if:c==11|15|{{if:c==12|12|{{if:c==13|14|{{if:c==14|17|18}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.804|{{if:c==1|0.559|{{if:c==2|0.297|{{if:c==3|0.115|{{if:c==4|0.810|{{if:c==5|0.556|{{if:c==6|0.289|{{if:c==7|0.111|{{if:c==8|0.824|{{if:c==9|0.569|{{if:c==10|0.285|{{if:c==11|0.097|{{if:c==12|0.768|{{if:c==13|0.549|{{if:c==14|0.225|0.149}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.889|{{if:c==1|0.691|{{if:c==2|0.423|{{if:c==3|0.193|{{if:c==4|0.897|{{if:c==5|0.693|{{if:c==6|0.416|{{if:c==7|0.186|{{if:c==8|0.906|{{if:c==9|0.709|{{if:c==10|0.422|{{if:c==11|0.175|{{if:c==12|0.852|{{if:c==13|0.665|{{if:c==14|0.320|0.225}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.196|{{if:c==1|0.441|{{if:c==2|0.703|{{if:c==3|0.885|{{if:c==4|0.190|{{if:c==5|0.444|{{if:c==6|0.711|{{if:c==7|0.889|{{if:c==8|0.176|{{if:c==9|0.431|{{if:c==10|0.715|{{if:c==11|0.903|{{if:c==12|0.232|{{if:c==13|0.451|{{if:c==14|0.775|0.851}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.085|{{if:c==1|0.132|{{if:c==2|0.126|{{if:c==3|0.077|{{if:c==4|0.087|{{if:c==5|0.136|{{if:c==6|0.127|{{if:c==7|0.075|{{if:c==8|0.082|{{if:c==9|0.140|{{if:c==10|0.136|{{if:c==11|0.078|{{if:c==12|0.084|{{if:c==13|0.116|{{if:c==14|0.096|0.076}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Décalage d'un rang",
+							"message": "« Plus de » ne compte pas la valeur elle-même."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "« 1 − » oublié",
+							"message": "C'est la probabilité du contraire : retire-la de 1."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité d'en avoir exactement ce nombre : on veut les valeurs plus grandes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de succès suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"« Plus de ${{k}}$ » : $X>{{k}}$, de contraire $X\\leqslant{{k}}$.",
+					"$P(X>{{k}})=1-P(X\\leqslant{{k}})\\approx{{r}}$."
+				]
+			},
+			"hint": "Passe par l'évènement contraire, écrit avec $X\\leqslant$. La valeur ${{k}}$ en fait-elle partie ?"
+		},
+		{
+			"statement": "Une usine fabrique des ampoules ; chacune a un défaut avec la probabilité ${{p}}$, indépendamment des autres. On en prélève ${{n}}$. Arrondis au millième.\n\nLa probabilité que **plus de** ${{k}}$ ampoules aient un défaut est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..14"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|50|{{if:c==1|50|{{if:c==2|50|{{if:c==3|50|{{if:c==4|80|{{if:c==5|80|{{if:c==6|80|{{if:c==7|60|{{if:c==8|60|{{if:c==9|60|{{if:c==10|60|{{if:c==11|100|{{if:c==12|100|{{if:c==13|100|100}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.1|{{if:c==1|0.1|{{if:c==2|0.1|{{if:c==3|0.1|{{if:c==4|0.05|{{if:c==5|0.05|{{if:c==6|0.05|{{if:c==7|0.08|{{if:c==8|0.08|{{if:c==9|0.08|{{if:c==10|0.08|{{if:c==11|0.04|{{if:c==12|0.04|{{if:c==13|0.04|0.04}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|3|{{if:c==1|4|{{if:c==2|6|{{if:c==3|7|{{if:c==4|2|{{if:c==5|3|{{if:c==6|5|{{if:c==7|3|{{if:c==8|4|{{if:c==9|6|{{if:c==10|7|{{if:c==11|2|{{if:c==12|3|{{if:c==13|5|6}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.750|{{if:c==1|0.569|{{if:c==2|0.230|{{if:c==3|0.122|{{if:c==4|0.769|{{if:c==5|0.572|{{if:c==6|0.211|{{if:c==7|0.717|{{if:c==8|0.530|{{if:c==9|0.202|{{if:c==10|0.104|{{if:c==11|0.768|{{if:c==12|0.571|{{if:c==13|0.212|0.106}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.888|{{if:c==1|0.750|{{if:c==2|0.384|{{if:c==3|0.230|{{if:c==4|0.914|{{if:c==5|0.769|{{if:c==6|0.371|{{if:c==7|0.868|{{if:c==8|0.717|{{if:c==9|0.347|{{if:c==10|0.202|{{if:c==11|0.913|{{if:c==12|0.768|{{if:c==13|0.371|0.212}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.250|{{if:c==1|0.431|{{if:c==2|0.770|{{if:c==3|0.878|{{if:c==4|0.231|{{if:c==5|0.428|{{if:c==6|0.789|{{if:c==7|0.283|{{if:c==8|0.470|{{if:c==9|0.798|{{if:c==10|0.896|{{if:c==11|0.232|{{if:c==12|0.429|{{if:c==13|0.788|0.894}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.139|{{if:c==1|0.181|{{if:c==2|0.154|{{if:c==3|0.108|{{if:c==4|0.145|{{if:c==5|0.198|{{if:c==6|0.160|{{if:c==7|0.151|{{if:c==8|0.187|{{if:c==9|0.145|{{if:c==10|0.098|{{if:c==11|0.145|{{if:c==12|0.197|{{if:c==13|0.160|0.105}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Décalage d'un rang",
+							"message": "« Plus de » ne compte pas la valeur elle-même."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "« 1 − » oublié",
+							"message": "C'est la probabilité du contraire : retire-la de 1."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité d'en avoir exactement ce nombre : on veut les valeurs plus grandes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de succès suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"« Plus de ${{k}}$ » : $X>{{k}}$, de contraire $X\\leqslant{{k}}$.",
+					"$P(X>{{k}})=1-P(X\\leqslant{{k}})\\approx{{r}}$."
+				]
+			},
+			"hint": "Passe par l'évènement contraire, écrit avec $X\\leqslant$. La valeur ${{k}}$ en fait-elle partie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}285"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}422"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Plus de » ne compte pas la valeur elle-même."
+			}
+		},
+		{
+			"description": "« 1 − » oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}715"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire : retire-la de 1."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}136"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir exactement ce nombre : on veut les valeurs plus grandes."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0{,}122"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0{,}230"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Plus de » ne compte pas la valeur elle-même."
+			}
+		},
+		{
+			"description": "« 1 − » oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0{,}878"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire : retire-la de 1."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0{,}108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir exactement ce nombre : on veut les valeurs plus grandes."
+			}
+		}
+	]
+}

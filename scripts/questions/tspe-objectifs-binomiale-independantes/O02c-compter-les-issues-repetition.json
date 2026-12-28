@@ -1,0 +1,171 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-612"
+	},
+	"title": "Issues d'une succession d'épreuves : cas 3",
+	"description": "Compter les issues d'une épreuve répétée.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{n}}$ fois de suite un dé à ${{f}}$ faces, et on note les résultats dans l'ordre.\n\nLe nombre d'issues de cette expérience est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "f",
+					"expression": "4|6|8|10"
+				}
+			],
+			"conditions": ["n != f", "f*n != f^n", "f != 10 || n < 4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:f*n}}",
+							"label": "Produit",
+							"message": "Tu as multiplié le nombre de faces par le nombre de lancers : le nombre de faces se multiplie par lui-même, une fois par lancer."
+						},
+						{
+							"answer": "{{eval:n^f}}",
+							"label": "Puissance à l'envers",
+							"message": "La puissance est à l'envers : le nombre de lancers est l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque lancer a ${{f}}$ résultats possibles, et il y a ${{n}}$ lancers.",
+					"${{f}}^{ {{n}} }={{eval:f^n}}$ issues."
+				]
+			},
+			"hint": "Combien de résultats au premier lancer ? Et pour les deux premiers ensemble ?"
+		},
+		{
+			"statement": "Un élève répond au hasard à un questionnaire de ${{n}}$ questions ; il répond à chacune par « vrai » ou par « faux ».\n\nLe nombre de façons de remplir le questionnaire est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Produit",
+							"message": "Tu as multiplié le nombre de questions par 2 : c'est 2 qui se multiplie par lui-même, une fois par question."
+						},
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Puissance à l'envers",
+							"message": "La puissance est à l'envers : le nombre de questions est l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque question a $2$ réponses possibles, et il y a ${{n}}$ questions.",
+					"$2^{ {{n}} }={{eval:2^n}}$ façons."
+				]
+			},
+			"hint": "Combien de façons pour une question ? Et pour deux questions ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"f": "6"
+			},
+			"answers": ["216"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"f": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le nombre de faces par le nombre de lancers : le nombre de faces se multiplie par lui-même, une fois par lancer."
+			}
+		},
+		{
+			"description": "Puissance à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"f": "6"
+			},
+			"answers": ["729"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est à l'envers : le nombre de lancers est l'exposant."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié le nombre de questions par 2 : c'est 2 qui se multiplie par lui-même, une fois par question."
+			}
+		},
+		{
+			"description": "Puissance à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est à l'envers : le nombre de questions est l'exposant."
+			}
+		}
+	]
+}

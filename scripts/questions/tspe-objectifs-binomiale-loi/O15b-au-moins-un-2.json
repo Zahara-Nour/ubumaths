@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-510"
+	},
+	"title": "Calculer la probabilité d'avoir au moins un succès : cas 2",
+	"description": "« Au moins un échec », « pas tous ».",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un train arrive à l'heure avec la probabilité ${{eval:t/20;d}}$, indépendamment des autres. Zoé prend ${{n}}$ trains ce mois-ci. Arrondis au millième.\n\nLa probabilité qu'au moins un de ces trains **n'arrive pas** à l'heure est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..12"
+				},
+				{
+					"name": "t",
+					"expression": "14..19"
+				}
+			],
+			"conditions": ["(t/20)^n >= 0.01"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(t/20)^n;a3}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((t/20)^n))/1000}}",
+							"label": "Tous",
+							"message": "C'est la probabilité que toutes les épreuves réussissent : on demande le contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-t/20)^n))/1000}}",
+							"label": "Au moins un succès",
+							"message": "C'est la probabilité d'au moins un succès : ici, on veut au moins un échec."
+						},
+						{
+							"answer": "{{eval:round(1000*(n*(t/20)^(n-1)*(1-t/20)))/1000}}",
+							"label": "Exactement un échec",
+							"message": "C'est la probabilité d'exactement un échec : il peut y en avoir plusieurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins un train n'arrive pas à l'heure » est « tous arrivent à l'heure ».",
+					"Que des succès sur ${{n}}$ épreuves : ${{eval:t/20;d}}^{ {{n}} }$.",
+					"$1-{{eval:t/20;d}}^{ {{n}} }\\approx{{eval:1-(t/20)^n;a3}}$."
+				]
+			},
+			"hint": "Quel est l'évènement contraire ?"
+		},
+		{
+			"statement": "Un élève répond juste à chaque question d'un test avec la probabilité ${{eval:t/20;d}}$, indépendamment des autres questions. Le test compte ${{n}}$ questions. Arrondis au millième.\n\nLa probabilité que ses réponses ne soient **pas toutes** justes est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..12"
+				},
+				{
+					"name": "t",
+					"expression": "14..19"
+				}
+			],
+			"conditions": ["(t/20)^n >= 0.01"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(t/20)^n;a3}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((t/20)^n))/1000}}",
+							"label": "Tous",
+							"message": "C'est la probabilité que toutes les épreuves réussissent : on demande le contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*(1-(1-t/20)^n))/1000}}",
+							"label": "Au moins un succès",
+							"message": "C'est la probabilité d'au moins un succès : ici, on veut au moins un échec."
+						},
+						{
+							"answer": "{{eval:round(1000*(n*(t/20)^(n-1)*(1-t/20)))/1000}}",
+							"label": "Exactement un échec",
+							"message": "C'est la probabilité d'exactement un échec : il peut y en avoir plusieurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « pas toutes justes » est « toutes justes ».",
+					"Que des succès sur ${{n}}$ épreuves : ${{eval:t/20;d}}^{ {{n}} }$.",
+					"$1-{{eval:t/20;d}}^{ {{n}} }\\approx{{eval:1-(t/20)^n;a3}}$."
+				]
+			},
+			"hint": "Quel est l'évènement contraire ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"t": "15"
+			},
+			"answers": ["0{,}925"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"t": "15"
+			},
+			"answers": ["0{,}075"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que toutes les épreuves réussissent : on demande le contraire."
+			}
+		},
+		{
+			"description": "Au moins un succès",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"t": "15"
+			},
+			"answers": ["1{,}000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'au moins un succès : ici, on veut au moins un échec."
+			}
+		},
+		{
+			"description": "Exactement un échec",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"t": "15"
+			},
+			"answers": ["0{,}225"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'exactement un échec : il peut y en avoir plusieurs."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"t": "16"
+			},
+			"answers": ["0{,}790"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"t": "16"
+			},
+			"answers": ["0{,}210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que toutes les épreuves réussissent : on demande le contraire."
+			}
+		},
+		{
+			"description": "Au moins un succès",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"t": "16"
+			},
+			"answers": ["1{,}000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'au moins un succès : ici, on veut au moins un échec."
+			}
+		},
+		{
+			"description": "Exactement un échec",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"t": "16"
+			},
+			"answers": ["0{,}367"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'exactement un échec : il peut y en avoir plusieurs."
+			}
+		}
+	]
+}
