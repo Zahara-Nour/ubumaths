@@ -6,5 +6,20 @@
 	"$A^2-B^2=(A-B)(A+B)$ : le deuxième facteur est une somme.": "$A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ : le deuxième facteur est une somme.",
 	"$9=3^2$ : c'est $3$ qui va dans la parenthèse.": "$9 = 3^2$ : c'est $3$ qui va dans la parenthèse.",
 	"Le premier terme laisse $3x$ dans la parenthèse.": "Le premier terme laisse $3 x$ dans la parenthèse.",
-	"$\\ln A$ n'est nul que pour $A=1$.": "$\\ln A$ n'est nul que pour $A = 1$."
+	"$\\ln A$ n'est nul que pour $A=1$.": "$\\ln A$ n'est nul que pour $A = 1$.",
+	"Pour $x=\\frac{1}{2}$, le logarithme n'existe pas : cette borne est exclue.": "Pour $x = \\dfrac{1}{2}$, le logarithme n'existe pas : cette borne est exclue.",
+	"$\\ln A<0$ quand $0<A<1$, pas quand $A<0$.": "$\\ln A<0$ quand $0 < A < 1$, pas quand $A < 0$.",
+	"$5-x<1$ donne $x>4$ : multiplier par $-1$ change le sens.": "$5 - x < 1$ donne $x > 4$ : multiplier par $-1$ change le sens.",
+	"Il faut aussi $4x-8>0$.": "Il faut aussi $4 x - 8 > 0$.",
+	"Pour $x=0$, le membre de gauche vaut $10$, pas $1$.": "Pour $x = 0$, le membre de gauche vaut $10$, pas $1$.",
+	"Pour $x=0$, l'exponentielle vaut $\\mathrm{e}^{ 1 }$, pas $0$.": "Pour $x = 0$, l'exponentielle vaut $\\mathrm{e}^{ 1 }$, pas $0$.",
+	"$\\ln A=0$ quand $A=1$, pas quand $A=0$.": "$\\ln A=0$ quand $A = 1$, pas quand $A = 0$.",
+	"Pour $x=3$, les deux expressions valent $5$, qui est strictement positif : c'est une solution.": "Pour $x = 3$, les deux expressions valent $5$, qui est strictement positif : c'est une solution.",
+	"Pour $x=3$, les deux expressions valent $-5$, qui est négatif : les logarithmes n'existent pas.": "Pour $x = 3$, les deux expressions valent $-5$, qui est négatif : les logarithmes n'existent pas.",
+	"Pour $x=-2$, $3x$ est négatif : le logarithme n'existe pas.": "Pour $x = -2$, $3 x$ est négatif : le logarithme n'existe pas.",
+	"Pour $x=5$, les deux expressions sont strictement positives.": "Pour $x = 5$, les deux expressions sont strictement positives.",
+	"$\\ln x$ n'existe que pour $x>0$ : écarte la racine négative.": "$\\ln x$ n'existe que pour $x > 0$ : écarte la racine négative.",
+	"Il faut $x>3$ pour que les deux logarithmes existent.": "Il faut $x > 3$ pour que les deux logarithmes existent.",
+	"$\\mathrm{e}^{x}=1$ a aussi une solution : $x=0$.": "$\\mathrm{e}^{x}=1$ a aussi une solution : $x = 0$.",
+	"$X^2=9$ a deux solutions, et $\\ln x$ peut être négatif.": "$X^2 = 9$ a deux solutions, et $\\ln x$ peut être négatif."
 }

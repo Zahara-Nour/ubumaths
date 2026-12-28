@@ -6,7 +6,7 @@ def _ev(x,d):
     x=x.replace('^','**').replace('&&',' and ').replace('||',' or ')
     env={k:(F(v) if re.fullmatch(r'-?\d+',str(v)) else v) for k,v in d.items()}
     env.update(abs=abs,min=min,max=max,gcd=lambda a,b:math.gcd(int(a),int(b)),
-      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b)
+      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b,ln=lambda a:math.log(a),floor=lambda a:F(math.floor(a)),round=lambda a:F(round(a)))
     x=re.sub(r'(?<![\w.])(\d+)(?![\w.])',r'F(\1)',x); env['F']=F
     return eval(x,env)
 def tex(v):
@@ -131,3 +131,10 @@ LR="Logarithmes > réciproque de l'exponentielle"; LP='Logarithmes > propriété
 LC='Logarithmes > courbe'; LD='Logarithmes > dérivée'; EP='Fonction exponentielle > propriétés algébriques'
 def ln(p): return '\\ln\\left('+p+'\\right)'
 def co(c): return '{{if:%s==1||{{if:%s==-1|-|{{%s}}}}}}'%(c,c,c)
+EE='Fonction exponentielle > équations et inéquations'
+def S(a,*errs): return B(a,*errs,answerKind='intervalles')
+def st_(*v): return '\\left\\{ '+' ; '.join(v)+' \\right\\}'
+VIDE='\\emptyset'
+def eq(f,vs,blank,steps,h,dr,cond=()): return V('$$'+f+'$$\n\n$S=?$',vs,[blank],steps,h,dr,cond)
+def pe(c): return '{{if:%s==1|%s|{{if:%s==0|1|%s}}}}'%(c,e,c,ex('{{%s}}'%c if re.fullmatch(r'\w+',c) else '{{eval:%s}}'%c))
+def Io(a,b): return ']'+a+';'+b+'['

@@ -1,0 +1,361 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TSPE-596"
+	},
+	"title": "Résoudre une inéquation avec des logarithmes : cas 2",
+	"description": "Comparaison de deux logarithmes.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\ln\\left({{a}}x{{b;+}}\\right)<\\ln\\left({{c}}x{{d;+}}\\right)$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..3"
+				},
+				{
+					"name": "x0",
+					"expression": "-4..6"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*w-a*x0"
+				},
+				{
+					"name": "d",
+					"expression": "eval:a*w-c*x0"
+				}
+			],
+			"conditions": ["b != 0", "d != 0", "a-c > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:x0-w}};{{x0}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{x0}}[",
+							"label": "Conditions oubliées",
+							"message": "Un logarithme n'existe que si ce qu'il contient est strictement positif : ajoute cette condition."
+						},
+						{
+							"answer": "]{{eval:x0-a*w/c}};{{x0}}[",
+							"label": "Une condition oubliée",
+							"message": "Il faut aussi ${{a}}x{{b;+}}>0$."
+						},
+						{
+							"answer": "]{{x0}};+\\infty[",
+							"label": "Sens",
+							"message": "$\\ln$ est croissante : elle garde le sens de l'inégalité."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Conditions : ${{a}}x{{b;+}}>0$ et ${{c}}x{{d;+}}>0$, soit $x>{{eval:x0-w}}$ et $x>{{eval:x0-a*w/c}}$. On garde $x>{{eval:x0-w}}$.",
+					"${{a}}x{{b;+}}<{{c}}x{{d;+}}$ donne ${{eval:a-c}}x<{{eval:d-b}}$, donc $x<{{x0}}$."
+				]
+			},
+			"hint": "Écris d'abord la condition pour que chaque logarithme existe. Les solutions doivent aussi la vérifier."
+		},
+		{
+			"statement": "$$\\ln\\left({{a}}x{{b;+}}\\right)\\leqslant \\ln\\left({{c}}x{{d;+}}\\right)$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "4..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "x0",
+					"expression": "-4..6"
+				},
+				{
+					"name": "v",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "eval:v-a*x0"
+				},
+				{
+					"name": "d",
+					"expression": "eval:v-c*x0"
+				}
+			],
+			"conditions": ["b != 0", "d != 0", "c-a > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{x0}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{x0}}]",
+							"label": "Sens",
+							"message": "${{eval:a-c}}x\\leqslant {{eval:d-b}}$ : on divise par un nombre négatif, le sens change."
+						},
+						{
+							"answer": "]{{x0}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+						},
+						{
+							"answer": "\\left]{{eval:x0-v/c}};{{x0}}\\right]",
+							"label": "Sens, avec les conditions",
+							"message": "Les conditions sont justes, mais le sens change quand on divise par ${{eval:a-c}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Conditions : $x>{{eval:x0-v/a}}$ et $x>{{eval:x0-v/c}}$.",
+					"${{a}}x{{b;+}}\\leqslant {{c}}x{{d;+}}$ donne ${{eval:a-c}}x\\leqslant {{eval:d-b}}$, donc $x\\geqslant {{x0}}$. Les conditions sont alors vérifiées."
+				]
+			},
+			"hint": "Écris d'abord la condition pour que chaque logarithme existe. Les solutions doivent aussi la vérifier."
+		},
+		{
+			"statement": "$$2\\ln x\\leqslant \\ln\\left({{p}}x\\right)$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{p}}]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{p}}]",
+							"label": "0 gardé",
+							"message": "$\\ln 0$ n'existe pas : $0$ est exclu."
+						},
+						{
+							"answer": "]-\\infty;{{p}}]",
+							"label": "Condition oubliée",
+							"message": "Un logarithme n'existe que si ce qu'il contient est strictement positif : ajoute cette condition."
+						},
+						{
+							"answer": "]0;2]",
+							"label": "2 ln x = ln(2x)",
+							"message": "$2\\ln x=\\ln\\left(x^2\\right)$, pas $\\ln(2x)$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Condition : $x>0$. L'inéquation devient $\\ln\\left(x^2\\right)\\leqslant\\ln({{p}}x)$, soit $x^2\\leqslant {{p}}x$.",
+					"Comme $x>0$, on divise par $x$ : $x\\leqslant {{p}}$."
+				]
+			},
+			"hint": "Écris d'abord la condition pour que chaque logarithme existe. Les solutions doivent aussi la vérifier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"w": "1",
+				"b": "-8",
+				"d": "-2"
+			},
+			"answers": ["]2;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conditions oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"w": "1",
+				"b": "-8",
+				"d": "-2"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un logarithme n'existe que si ce qu'il contient est strictement positif : ajoute cette condition."
+			}
+		},
+		{
+			"description": "Une condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"w": "1",
+				"b": "-8",
+				"d": "-2"
+			},
+			"answers": ["]1;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi $4 x - 8 > 0$."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"w": "1",
+				"b": "-8",
+				"d": "-2"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln$ est croissante : elle garde le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"a": "2",
+				"x0": "3",
+				"v": "1",
+				"b": "-5",
+				"d": "-11"
+			},
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"a": "2",
+				"x0": "3",
+				"v": "1",
+				"b": "-5",
+				"d": "-11"
+			},
+			"answers": ["]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2x\\leqslant -6$ : on divise par un nombre négatif, le sens change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"a": "2",
+				"x0": "3",
+				"v": "1",
+				"b": "-5",
+				"d": "-11"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+			}
+		},
+		{
+			"description": "Sens, avec les conditions",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4",
+				"a": "2",
+				"x0": "3",
+				"v": "1",
+				"b": "-5",
+				"d": "-11"
+			},
+			"answers": ["\\left]\\frac{11}{4};3\\right]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les conditions sont justes, mais le sens change quand on divise par $-2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5"
+			},
+			"answers": ["]0;5]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 gardé",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5"
+			},
+			"answers": ["[0;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 0$ n'existe pas : $0$ est exclu."
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5"
+			},
+			"answers": ["]-\\infty;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un logarithme n'existe que si ce qu'il contient est strictement positif : ajoute cette condition."
+			}
+		},
+		{
+			"description": "2 ln x = ln(2x)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5"
+			},
+			"answers": ["]0;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2\\ln x=\\ln\\left(x^2\\right)$, pas $\\ln(2x)$."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

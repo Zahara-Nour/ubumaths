@@ -1,0 +1,310 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TSPE-595"
+	},
+	"title": "Résoudre une inéquation avec une exponentielle : cas 1",
+	"description": "Exponentielle comparée à un nombre positif.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }<{{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;\\dfrac{ \\ln {{k}}{{eval:-b;+}} }{ {{a}} }[",
+					"expectedErrors": [
+						{
+							"answer": "]\\dfrac{ \\ln {{k}}{{eval:-b;+}} }{ {{a}} };+\\infty[",
+							"label": "Sens",
+							"message": "Le sens de l'inégalité ne change que si on divise par un nombre négatif."
+						},
+						{
+							"answer": "]-\\infty;\\dfrac{ \\ln {{k}}{{eval:-b;+}} }{ {{a}} }]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+						},
+						{
+							"answer": "]-\\infty;{{eval:(k-b)/a}}[",
+							"label": "ln oublié",
+							"message": "Applique $\\ln$ aux deux membres pour faire disparaître l'exponentielle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln$ est strictement croissante : ${{a}}x{{b;+}}<\\ln {{k}}$.",
+					"On divise par ${{a}}>0$ : $x<\\dfrac{ \\ln {{k}}{{eval:-b;+}} }{ {{a}} }$."
+				]
+			},
+			"hint": "Applique $\\ln$, strictement croissante, puis fais attention au signe du nombre par lequel tu divises."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ -{{a}}x+{{b}} }\\geqslant {{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;\\dfrac{ {{b}}-\\ln {{k}} }{ {{a}} }]",
+					"expectedErrors": [
+						{
+							"answer": "[\\dfrac{ {{b}}-\\ln {{k}} }{ {{a}} };+\\infty[",
+							"label": "Sens",
+							"message": "On divise par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "]-\\infty;\\dfrac{ {{b}}-\\ln {{k}} }{ {{a}} }[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+						},
+						{
+							"answer": "]-\\infty;\\dfrac{ \\ln {{k}}{{eval:-b;+}} }{ {{a}} }]",
+							"label": "Signe",
+							"message": "$-{{a}}x\\geqslant \\ln {{k}}-{{b}}$ : diviser par $-{{a}}$ change tous les signes."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln$ est strictement croissante : $-{{a}}x+{{b}}\\geqslant\\ln {{k}}$.",
+					"$-{{a}}x\\geqslant\\ln {{k}}-{{b}}$ ; on divise par $-{{a}}<0$, le sens change : $x\\leqslant\\dfrac{ {{b}}-\\ln {{k}} }{ {{a}} }$."
+				]
+			},
+			"hint": "Applique $\\ln$, strictement croissante, puis fais attention au signe du nombre par lequel tu divises."
+		},
+		{
+			"statement": "$${{eval:m*k}}-{{m}}\\mathrm{e}^{ {{a}}x }<0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]\\dfrac{\\ln {{k}}}{ {{a}} };+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;\\dfrac{\\ln {{k}}}{ {{a}} }[",
+							"label": "Sens",
+							"message": "${{eval:m*k}}<{{m}}\\mathrm{e}^{ {{a}}x }$ : l'exponentielle est la plus grande."
+						},
+						{
+							"answer": "[\\dfrac{\\ln {{k}}}{ {{a}} };+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}\\mathrm{e}^{ {{a}}x }>{{eval:m*k}}$, donc $\\mathrm{e}^{ {{a}}x }>{{k}}$.",
+					"${{a}}x>\\ln {{k}}$, donc $x>\\dfrac{\\ln {{k}}}{ {{a}} }$."
+				]
+			},
+			"hint": "Applique $\\ln$, strictement croissante, puis fais attention au signe du nombre par lequel tu divises."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;\\dfrac{ \\ln 5-1 }{ 2 }["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["]\\dfrac{ \\ln 5-1 }{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sens de l'inégalité ne change que si on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;\\dfrac{ \\ln 5-1 }{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Applique $\\ln$ aux deux membres pour faire disparaître l'exponentielle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;\\dfrac{ 1-\\ln 5 }{ 2 }]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["[\\dfrac{ 1-\\ln 5 }{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;\\dfrac{ 1-\\ln 5 }{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;\\dfrac{ \\ln 5-1 }{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2x\\geqslant \\ln 5-1$ : diviser par $-2$ change tous les signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "5"
+			},
+			"answers": ["]\\dfrac{\\ln 5}{ 2 };+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "5"
+			},
+			"answers": ["]-\\infty;\\dfrac{\\ln 5}{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$15<3\\mathrm{e}^{ 2x }$ : l'exponentielle est la plus grande."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "5"
+			},
+			"answers": ["[\\dfrac{\\ln 5}{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

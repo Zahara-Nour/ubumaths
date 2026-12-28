@@ -1,0 +1,307 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TSPE-446"
+	},
+	"title": "Résoudre une équation avec des logarithmes : cas 2",
+	"description": "Égalité de deux logarithmes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\ln\\left({{a}}x{{b;+}}\\right)=\\ln\\left({{c}}x{{d;+}}\\right)$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "x0",
+					"expression": "-5..5"
+				},
+				{
+					"name": "v",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "eval:v-a*x0"
+				},
+				{
+					"name": "d",
+					"expression": "eval:v-c*x0"
+				}
+			],
+			"conditions": ["a != c", "abs(a-c) > 1", "b != 0", "d != 0", "x0 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{x0}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\emptyset",
+							"label": "Solution rejetée à tort",
+							"message": "Pour $x={{x0}}$, les deux expressions valent ${{v}}$, qui est strictement positif : c'est une solution."
+						},
+						{
+							"answer": "\\left\\{ {{eval:-x0}} \\right\\}",
+							"label": "Signe",
+							"message": "Vérifie le signe de la solution en la remplaçant dans l'équation."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}={{c}}x{{d;+}}$ donne ${{eval:a-c}}x={{eval:d-b}}$, donc $x={{x0}}$.",
+					"Pour $x={{x0}}$, les deux expressions valent ${{v}}$ : strictement positif, donc ${{x0}}$ est solution."
+				]
+			},
+			"hint": "$\\ln A=\\ln B$ donne $A=B$, mais seulement si $A>0$ et $B>0$ : vérifie chaque solution."
+		},
+		{
+			"statement": "$$\\ln\\left({{a}}x{{b;+}}\\right)=\\ln\\left({{c}}x{{d;+}}\\right)$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "x0",
+					"expression": "-5..5"
+				},
+				{
+					"name": "v",
+					"expression": "-9..-1"
+				},
+				{
+					"name": "b",
+					"expression": "eval:v-a*x0"
+				},
+				{
+					"name": "d",
+					"expression": "eval:v-c*x0"
+				}
+			],
+			"conditions": ["a != c", "abs(a-c) > 1", "b != 0", "d != 0", "x0 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{x0}} \\right\\}",
+							"label": "Solution interdite",
+							"message": "Pour $x={{x0}}$, les deux expressions valent ${{v}}$, qui est négatif : les logarithmes n'existent pas."
+						},
+						{
+							"answer": "\\left\\{ {{eval:-x0}} \\right\\}",
+							"label": "Signe",
+							"message": "Vérifie le signe de la solution en la remplaçant dans l'équation."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}={{c}}x{{d;+}}$ donne ${{eval:a-c}}x={{eval:d-b}}$, donc $x={{x0}}$.",
+					"Pour $x={{x0}}$, les deux expressions valent ${{v}}$ : négatif, donc il n'y a pas de solution."
+				]
+			},
+			"hint": "$\\ln A=\\ln B$ donne $A=B$, mais seulement si $A>0$ et $B>0$ : vérifie chaque solution."
+		},
+		{
+			"statement": "$$\\ln\\left(x^2{{eval:r*s;+}}\\right)=\\ln\\left({{eval:r+s}}x\\right)$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "s",
+					"expression": "-7..-1"
+				}
+			],
+			"conditions": ["r+s > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{r}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{s}} ; {{r}} \\right\\}",
+							"label": "Solution interdite gardée",
+							"message": "Pour $x={{s}}$, ${{eval:r+s}}x$ est négatif : le logarithme n'existe pas."
+						},
+						{
+							"answer": "\\emptyset",
+							"label": "Tout rejeté",
+							"message": "Pour $x={{r}}$, les deux expressions sont strictement positives."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2{{eval:-(r+s);+}}x{{eval:r*s;+}}=0$ a pour racines ${{s}}$ et ${{r}}$.",
+					"Pour $x={{s}}$, ${{eval:r+s}}x<0$ : on écarte ${{s}}$. Pour $x={{r}}$, tout est strictement positif."
+				]
+			},
+			"hint": "$\\ln A=\\ln B$ donne $A=B$, mais seulement si $A>0$ et $B>0$ : vérifie chaque solution."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"v": "5",
+				"b": "-7",
+				"d": "-1"
+			},
+			"answers": ["\\left\\{ 3 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution rejetée à tort",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"v": "5",
+				"b": "-7",
+				"d": "-1"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 3$, les deux expressions valent $5$, qui est strictement positif : c'est une solution."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"v": "5",
+				"b": "-7",
+				"d": "-1"
+			},
+			"answers": ["\\left\\{ -3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la solution en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"v": "-5",
+				"b": "-17",
+				"d": "-11"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution interdite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"v": "-5",
+				"b": "-17",
+				"d": "-11"
+			},
+			"answers": ["\\left\\{ 3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 3$, les deux expressions valent $-5$, qui est négatif : les logarithmes n'existent pas."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "2",
+				"x0": "3",
+				"v": "-5",
+				"b": "-17",
+				"d": "-11"
+			},
+			"answers": ["\\left\\{ -3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de la solution en la remplaçant dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"s": "-2"
+			},
+			"answers": ["\\left\\{ 5 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution interdite gardée",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"s": "-2"
+			},
+			"answers": ["\\left\\{ -2 ; 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = -2$, $3 x$ est négatif : le logarithme n'existe pas."
+			}
+		},
+		{
+			"description": "Tout rejeté",
+			"variationIndex": 2,
+			"variables": {
+				"r": "5",
+				"s": "-2"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 5$, les deux expressions sont strictement positives."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

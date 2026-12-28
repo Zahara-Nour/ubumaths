@@ -1,0 +1,141 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TSPE-596"
+	},
+	"title": "Trouver le plus petit entier n avec un seuil : cas 1",
+	"description": "q entre 0 et 1.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le plus petit entier naturel $n$ tel que ${{eval:k/100;d}}^{n}<{{eval:10^(-t);d}}$ est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "60|65|70|75|80|85|90|95"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["abs(ln(10^(-t))/ln(k/100)-round(ln(10^(-t))/ln(k/100))) > 0.02"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(10^(-t))/ln(k/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(10^(-t))/ln(k/100))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n\\ln {{eval:k/100;d}}<\\ln {{eval:10^(-t);d}}$, et $\\ln {{eval:k/100;d}}<0$ : le sens change.",
+					"$n>\\dfrac{\\ln {{eval:10^(-t);d}}}{\\ln {{eval:k/100;d}}}\\approx {{eval:round(100*ln(10^(-t))/ln(k/100))/100;d}}$, donc $n={{eval:floor(ln(10^(-t))/ln(k/100))+1}}$."
+				]
+			},
+			"hint": "Isole $q^{n}$, applique $\\ln$, puis divise par $\\ln q$ : quel est son signe ?"
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n={{c}}\\times {{eval:k/100;d}}^{n}$.\n\nLe plus petit entier naturel $n$ tel que $u_n<{{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "200|300|500|800"
+				},
+				{
+					"name": "k",
+					"expression": "60|70|75|80|85|90|95"
+				},
+				{
+					"name": "s",
+					"expression": "10|20|50"
+				}
+			],
+			"conditions": ["abs(ln(s/c)/ln(k/100)-round(ln(s/c)/ln(k/100))) > 0.02"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(s/c)/ln(k/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(s/c)/ln(k/100))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n<{{s}}$ donne ${{eval:k/100;d}}^{n}<\\dfrac{ {{s}} }{ {{c}} }$. On applique $\\ln$, et on divise par $\\ln {{eval:k/100;d}}<0$ : le sens change.",
+					"$n>\\dfrac{ \\ln({{s}}/{{c}}) }{\\ln {{eval:k/100;d}}}\\approx {{eval:round(100*ln(s/c)/ln(k/100))/100;d}}$, donc $n={{eval:floor(ln(s/c)/ln(k/100))+1}}$."
+				]
+			},
+			"hint": "Isole $q^{n}$, applique $\\ln$, puis divise par $\\ln q$ : quel est son signe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "80",
+				"t": "2"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "80",
+				"t": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "500",
+				"k": "80",
+				"s": "20"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"c": "500",
+				"k": "80",
+				"s": "20"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+			}
+		}
+	]
+}

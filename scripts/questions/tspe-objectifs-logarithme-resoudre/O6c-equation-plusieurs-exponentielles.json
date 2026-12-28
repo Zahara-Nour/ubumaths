@@ -1,0 +1,265 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TSPE-445"
+	},
+	"title": "Résoudre une équation avec une exponentielle : cas 3",
+	"description": "Exponentielles à regrouper.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x }\\times \\mathrm{e}^{ {{b}} }=\\mathrm{e}^{ {{c}}x{{d;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["d != b", "a-c > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:(d-b)/(a-c)}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:(d+b)/(a-c)}} \\right\\}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						},
+						{
+							"answer": "\\left\\{ {{eval:d/(a*b-c)}} \\right\\}",
+							"label": "Exposants multipliés",
+							"message": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{a}}x{{b;+}} }=\\mathrm{e}^{ {{c}}x{{d;+}} }$, donc ${{a}}x{{b;+}}={{c}}x{{d;+}}$.",
+					"${{eval:a-c}}x={{eval:d-b}}$, donc $x={{eval:(d-b)/(a-c)}}$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }=\\dfrac{ 1 }{ \\mathrm{e}^{ x } }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:-b/(a+1)}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+							"label": "Inverse pris pour 1",
+							"message": "$\\dfrac{1}{\\mathrm{e}^{ x }}=\\mathrm{e}^{ -x }$ : l'exposant de droite est $-x$, pas $0$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:b/(a+1)}} \\right\\}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{\\mathrm{e}^{ x }}=\\mathrm{e}^{ -x }$, donc ${{a}}x{{b;+}}=-x$.",
+					"${{eval:a+1}}x={{eval:-b}}$, donc $x={{eval:-b/(a+1)}}$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ x^2 }=\\mathrm{e}^{ {{eval:r+s}}x }\\times \\mathrm{e}^{ {{eval:-r*s}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-6..6"
+				},
+				{
+					"name": "s",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["r != 0", "r < s", "abs(r+s) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{r}} ; {{s}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-r}} ; {{eval:-s}} \\right\\}",
+							"label": "Signes",
+							"message": "Vérifie les signes des racines : remplace $x$ dans l'équation."
+						},
+						{
+							"answer": "\\left\\{ {{s}} \\right\\}",
+							"label": "Une seule solution",
+							"message": "L'équation des exposants est du second degré : cherche ses deux racines."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : $x^2={{eval:r+s}}x{{eval:-r*s;+}}$, soit $x^2{{eval:-(r+s);+}}x{{eval:r*s;+}}=0$.",
+					"Les racines sont ${{r}}$ et ${{s}}$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["\\left\\{ 2 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["\\left\\{ 4 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $2$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["\\left\\{ \\frac{6}{7} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-6"
+			},
+			"answers": ["\\left\\{ 2 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse pris pour 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-6"
+			},
+			"answers": ["\\left\\{ 3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{\\mathrm{e}^{ x }}=\\mathrm{e}^{ -x }$ : l'exposant de droite est $-x$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-6"
+			},
+			"answers": ["\\left\\{ -2 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $-6$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["\\left\\{ -2 ; 5 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes",
+			"variationIndex": 2,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["\\left\\{ 2 ; -5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes des racines : remplace $x$ dans l'équation."
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 2,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["\\left\\{ 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'équation des exposants est du second degré : cherche ses deux racines."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

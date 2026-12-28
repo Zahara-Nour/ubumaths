@@ -1,0 +1,313 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TSPE-596"
+	},
+	"title": "Résoudre une inéquation avec des logarithmes : cas 1",
+	"description": "Un logarithme comparé à un nombre.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\ln\\left({{a}}x{{b;+}}\\right)\\leqslant {{c}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:-b/a}};\\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} }]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;\\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} }]",
+							"label": "Condition oubliée",
+							"message": "Un logarithme n'existe que si ce qu'il contient est strictement positif : ajoute cette condition."
+						},
+						{
+							"answer": "[\\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} };+\\infty[",
+							"label": "Sens",
+							"message": "L'exponentielle est croissante : elle garde le sens de l'inégalité."
+						},
+						{
+							"answer": "[{{eval:-b/a}};\\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} }]",
+							"label": "Crochet",
+							"message": "Pour $x={{eval:-b/a}}$, le logarithme n'existe pas : cette borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Condition : ${{a}}x{{b;+}}>0$, soit $x>{{eval:-b/a}}$.",
+					"${{a}}x{{b;+}}\\leqslant \\mathrm{e}^{ {{c}} }$, soit $x\\leqslant \\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} }$."
+				]
+			},
+			"hint": "Écris d'abord la condition pour que chaque logarithme existe. Les solutions doivent aussi la vérifier."
+		},
+		{
+			"statement": "$$\\ln\\left({{a}}x{{b;+}}\\right)>{{c}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]\\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} };+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:-b/a}};+\\infty[",
+							"label": "Condition seule",
+							"message": "C'est la condition d'existence : il reste à résoudre l'inéquation."
+						},
+						{
+							"answer": "]{{eval:-b/a}};\\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} }[",
+							"label": "Sens",
+							"message": "L'exponentielle est croissante : elle garde le sens de l'inégalité."
+						},
+						{
+							"answer": "[\\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} };+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}>\\mathrm{e}^{ {{c}} }$ ; la condition ${{a}}x{{b;+}}>0$ est alors vérifiée.",
+					"$x>\\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} }$."
+				]
+			},
+			"hint": "Écris d'abord la condition pour que chaque logarithme existe. Les solutions doivent aussi la vérifier."
+		},
+		{
+			"statement": "$$\\ln\\left({{b}}-x\\right)<0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:b-1}};{{b}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:b-1}};+\\infty[",
+							"label": "Condition oubliée",
+							"message": "Un logarithme n'existe que si ce qu'il contient est strictement positif : ajoute cette condition."
+						},
+						{
+							"answer": "]{{b}};+\\infty[",
+							"label": "ln A < 0 lu A < 0",
+							"message": "$\\ln A<0$ quand $0<A<1$, pas quand $A<0$."
+						},
+						{
+							"answer": "]-\\infty;{{eval:b-1}}[",
+							"label": "Sens",
+							"message": "${{b}}-x<1$ donne $x>{{eval:b-1}}$ : multiplier par $-1$ change le sens."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln A<0$ quand $0<A<1$, donc $0<{{b}}-x<1$.",
+					"On obtient ${{eval:b-1}}<x<{{b}}$."
+				]
+			},
+			"hint": "Écris d'abord la condition pour que chaque logarithme existe. Les solutions doivent aussi la vérifier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["]\\frac{1}{2};\\dfrac{ \\mathrm{e}^{ 3 }+1 }{ 2 }]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["]-\\infty;\\dfrac{ \\mathrm{e}^{ 3 }+1 }{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un logarithme n'existe que si ce qu'il contient est strictement positif : ajoute cette condition."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["[\\dfrac{ \\mathrm{e}^{ 3 }+1 }{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est croissante : elle garde le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["[\\frac{1}{2};\\dfrac{ \\mathrm{e}^{ 3 }+1 }{ 2 }]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = \\dfrac{1}{2}$, le logarithme n'existe pas : cette borne est exclue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["]\\dfrac{ \\mathrm{e}^{ 3 }+1 }{ 2 };+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["]\\frac{1}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la condition d'existence : il reste à résoudre l'inéquation."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["]\\frac{1}{2};\\dfrac{ \\mathrm{e}^{ 3 }+1 }{ 2 }["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est croissante : elle garde le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"c": "3"
+			},
+			"answers": ["[\\dfrac{ \\mathrm{e}^{ 3 }+1 }{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["]4;5["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["]4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un logarithme n'existe que si ce qu'il contient est strictement positif : ajoute cette condition."
+			}
+		},
+		{
+			"description": "ln A < 0 lu A < 0",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["]5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln A<0$ quand $0 < A < 1$, pas quand $A < 0$."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["]-\\infty;4["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5 - x < 1$ donne $x > 4$ : multiplier par $-1$ change le sens."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

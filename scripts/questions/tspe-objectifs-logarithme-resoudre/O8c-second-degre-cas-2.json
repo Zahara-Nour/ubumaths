@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TSPE-445"
+	},
+	"title": "Résoudre une équation du second degré en eˣ ou en ln x : cas 2",
+	"description": "En eˣ, une valeur négative à écarter.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ 2x }{{eval:-(p+q);+}}\\mathrm{e}^{x}{{eval:p*q;+}}=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "-9..-2"
+				}
+			],
+			"conditions": ["abs(p+q) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\ln {{p}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{p}} ; {{q}} \\right\\}",
+							"label": "X au lieu de x",
+							"message": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+						},
+						{
+							"answer": "\\left\\{ -\\ln {{eval:-q}} ; \\ln {{p}} \\right\\}",
+							"label": "Racine négative gardée",
+							"message": "$\\mathrm{e}^{x}={{q}}$ est impossible : une exponentielle est strictement positive."
+						},
+						{
+							"answer": "\\emptyset",
+							"label": "Tout rejeté",
+							"message": "La racine positive donne une solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $X=\\mathrm{e}^{x}$ : $X^2{{eval:-(p+q);+}}X{{eval:p*q;+}}=0$, de racines ${{q}}$ et ${{p}}$.",
+					"$\\mathrm{e}^{x}={{q}}$ est impossible : une exponentielle est strictement positive.",
+					"$\\mathrm{e}^{x}={{p}}$ donne $x=\\ln {{p}}$."
+				]
+			},
+			"hint": "Pose $X=\\mathrm{e}^{x}$ ou $X=\\ln x$ : tu obtiens une équation du second degré. Reviens ensuite à $x$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ 2x }+{{eval:u+w}}\\mathrm{e}^{x}+{{eval:u*w}}=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "w",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["u < w"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ -{{u}} ; -{{w}} \\right\\}",
+							"label": "X au lieu de x",
+							"message": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+						},
+						{
+							"answer": "\\left\\{ -\\ln {{u}} ; -\\ln {{w}} \\right\\}",
+							"label": "Racines négatives gardées",
+							"message": "Une exponentielle ne peut pas être négative."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $X=\\mathrm{e}^{x}$ : $X^2+{{eval:u+w}}X+{{eval:u*w}}=0$, de racines $-{{u}}$ et $-{{w}}$.",
+					"Elles sont négatives : aucune ne peut être une exponentielle, il n'y a pas de solution."
+				]
+			},
+			"hint": "Pose $X=\\mathrm{e}^{x}$ ou $X=\\ln x$ : tu obtiens une équation du second degré. Reviens ensuite à $x$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{x}{{eval:p*q;+}}\\mathrm{e}^{ -x }={{eval:p+q}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "-9..-2"
+				}
+			],
+			"conditions": ["abs(p+q) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\ln {{p}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{p}} ; {{q}} \\right\\}",
+							"label": "X au lieu de x",
+							"message": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+						},
+						{
+							"answer": "\\left\\{ -\\ln {{eval:-q}} ; \\ln {{p}} \\right\\}",
+							"label": "Racine négative gardée",
+							"message": "$\\mathrm{e}^{x}={{q}}$ est impossible : une exponentielle est strictement positive."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $\\mathrm{e}^{x}$ : $\\mathrm{e}^{ 2x }{{eval:-(p+q);+}}\\mathrm{e}^{x}{{eval:p*q;+}}=0$.",
+					"Avec $X=\\mathrm{e}^{x}$, les racines sont ${{q}}$ et ${{p}}$. $\\mathrm{e}^{x}={{q}}$ est impossible : une exponentielle est strictement positive.",
+					"$\\mathrm{e}^{x}={{p}}$ donne $x=\\ln {{p}}$."
+				]
+			},
+			"hint": "Pose $X=\\mathrm{e}^{x}$ ou $X=\\ln x$ : tu obtiens une équation du second degré. Reviens ensuite à $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["\\left\\{ \\ln 5 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "X au lieu de x",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["\\left\\{ 5 ; -2 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+			}
+		},
+		{
+			"description": "Racine négative gardée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["\\left\\{ -\\ln 2 ; \\ln 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{x}=-2$ est impossible : une exponentielle est strictement positive."
+			}
+		},
+		{
+			"description": "Tout rejeté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine positive donne une solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "5"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "X au lieu de x",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "5"
+			},
+			"answers": ["\\left\\{ -2 ; -5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+			}
+		},
+		{
+			"description": "Racines négatives gardées",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "5"
+			},
+			"answers": ["\\left\\{ -\\ln 2 ; -\\ln 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle ne peut pas être négative."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["\\left\\{ \\ln 5 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "X au lieu de x",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["\\left\\{ 5 ; -2 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+			}
+		},
+		{
+			"description": "Racine négative gardée",
+			"variationIndex": 2,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["\\left\\{ -\\ln 2 ; \\ln 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{x}=-2$ est impossible : une exponentielle est strictement positive."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}
