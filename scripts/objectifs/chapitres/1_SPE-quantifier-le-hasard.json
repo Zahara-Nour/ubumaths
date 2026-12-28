@@ -1,0 +1,866 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Quantifier le hasard : les probabilités",
+		"id": "c7546180-0422-4526-a2ec-bf0470f3acfe"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [],
+	"objectifs": [
+		{
+			"content": "Dire quelle probabilité décrit une phrase ou un pourcentage : celle de A, de « A et B », de B sachant A ou de A sachant B",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "23b6bb77-a9b6-4276-afe3-199aee6b2548",
+					"modele": "Méthode : quelle probabilité est demandée ?"
+				},
+				{
+					"templateId": "406224a9-22e5-4f95-b70d-65be50c5885f",
+					"modele": "Méthode : un pourcentage, quelle probabilité ?"
+				},
+				{
+					"templateId": "31096bae-515c-40e9-8305-000c28258afb",
+					"modele": "Traduire un énoncé en notations de probabilités"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f6af5e47-f660-40ce-a688-02164b6fd2df",
+					"modele": "Quelle probabilité décrit la phrase : cas 1"
+				},
+				{
+					"templateId": "a694b7f7-cc77-455b-9980-3276e2537254",
+					"modele": "Quelle probabilité décrit la phrase : cas 2"
+				},
+				{
+					"templateId": "d641fc64-0e8b-4e2c-a763-17c1057fa20f",
+					"modele": "Quelle probabilité décrit la phrase : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité conditionnelle dans un tableau croisé",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "2745226e-c500-47f1-9f17-281aeace0a50",
+					"modele": "Méthode : dans un tableau croisé, quelle division ?"
+				},
+				{
+					"templateId": "4016b05c-f6cf-4fe1-a1e8-19067a57a931",
+					"modele": "Tableau croisé : probabilités conditionnelles sachant A"
+				},
+				{
+					"templateId": "77d6fedc-1643-4451-a685-2451dc1616cb",
+					"modele": "Parmi les… : modéliser un tableau croisé ou un sondage"
+				},
+				{
+					"templateId": "94b22887-26db-491d-aa5e-ca3f828eafb7",
+					"modele": "Faux positifs : P_M(T) ou P_T(M)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f3e68e4b-9855-4e91-bc0d-7363b7650b86",
+					"modele": "Tableau croisé : probabilité de A sachant B"
+				},
+				{
+					"templateId": "9afaf63d-6c25-4cb6-945c-02e4f86cf28e",
+					"modele": "Tableau croisé : probabilité de B sachant A"
+				},
+				{
+					"templateId": "95da97a4-e50a-472d-a8ac-29749cacc80c",
+					"modele": "Tableau croisé sans totaux : parmi les…"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de « A et B » quand je connais celle de B sachant A",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "8513366b-a697-4d90-a072-e5f5ce496e9e",
+					"modele": "Méthode : que calculer avec P(A) et P_A(B) ?"
+				},
+				{
+					"templateId": "15216ac9-b58a-4774-982f-17fb5d8b68e3",
+					"modele": "Calculer P(A et B) avec P(A) et P(B sachant A)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c199622b-8b8f-4127-a032-b9762e1e336a",
+					"modele": "Calculer P(A et B) : bien choisir le produit"
+				},
+				{
+					"templateId": "e4e08488-b70a-4bbd-9121-a6ee7d8569d5",
+					"modele": "Probabilité d'un « et » : énoncé en pourcentages"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de B sachant A quand je connais celle de « A et B »",
+			"group_name": "Probabilités conditionnelles",
+			"entrainer": [
+				{
+					"templateId": "462d5ee0-b8f9-40b3-9087-3194b3b20bb7",
+					"modele": "Méthode : que calculer avec P(A) et P(A ∩ B) ?"
+				},
+				{
+					"templateId": "e0517333-8162-442c-8e9c-7591034bb4bf",
+					"modele": "Calculer P(B sachant A) avec P(A) et P(A et B)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "77dbd7ee-96e4-41a9-bee8-a7729965d571",
+					"modele": "Probabilité conditionnelle : bien choisir le quotient"
+				},
+				{
+					"templateId": "cd9bec57-790f-4b2c-9d55-997aa9db246f",
+					"modele": "Probabilité conditionnelle : énoncé en pourcentages"
+				}
+			]
+		},
+		{
+			"content": "Construire un arbre pondéré à partir d'un énoncé",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"entrainer": [
+				{
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?"
+				},
+				{
+					"templateId": "6dd2f133-e203-4cf6-a422-6a0e716203f3",
+					"modele": "Construire un arbre pondéré à partir d'un énoncé"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1317fe6f-4f23-4658-96f8-599f05d3c222",
+					"modele": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?"
+				},
+				{
+					"templateId": "4bea8daf-d15f-4bd9-8ddd-15e59a7d8a73",
+					"modele": "Compléter un arbre pondéré : cas 1"
+				},
+				{
+					"templateId": "73bd7b5d-1941-4993-8609-2592067d3ff9",
+					"modele": "Compléter un arbre pondéré : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître une partition de l'univers",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"entrainer": [
+				{
+					"templateId": "e0520082-84d1-417b-b344-b3bdea05300e",
+					"modele": "Partition de l'univers"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "67b2b543-2a0d-4fd1-ab44-ed3476e3c2a5",
+					"modele": "Reconnaître une partition de l'univers : cas 1"
+				},
+				{
+					"templateId": "a9114e35-fa9b-4c7c-b041-1769e668f407",
+					"modele": "Reconnaître une partition de l'univers : cas 2"
+				},
+				{
+					"templateId": "dbd62226-0085-4127-a2a5-0bdfc78836e3",
+					"modele": "Reconnaître une partition de l'univers : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'un évènement qui apparait au bout de plusieurs branches d'un arbre",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"entrainer": [
+				{
+					"templateId": "ca014a7e-30c1-4d41-a2bd-416fb698186c",
+					"modele": "Méthode : quand utiliser les probabilités totales ?"
+				},
+				{
+					"templateId": "57847ca4-227f-4296-ac4f-8acf8af7b1d4",
+					"modele": "Méthode : quels chemins additionner ?"
+				},
+				{
+					"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+					"modele": "Formule des probabilités totales"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d9644b58-2c0d-46ee-acc9-58826b5a6727",
+					"modele": "Probabilité d'un évènement au bout de plusieurs branches : arbre 1"
+				},
+				{
+					"templateId": "65523dd1-1124-4f6c-a12b-5f5f94498068",
+					"modele": "Probabilité d'un évènement au bout de plusieurs branches : arbre 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver une probabilité manquante dans un arbre",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"entrainer": [
+				{
+					"templateId": "12b902e5-f04e-458f-a2ff-c1ba327e3fab",
+					"modele": "Méthode : avec trois probabilités, que peut-on retrouver ?"
+				},
+				{
+					"templateId": "0bcf9fae-bd15-43c8-94c8-92c1cb1ffa93",
+					"modele": "Retrouver P(A) par la formule des probabilités totales"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "17af849c-49dd-4c31-b688-71dede12e932",
+					"modele": "Probabilité manquante dans un arbre : cas 1"
+				},
+				{
+					"templateId": "74e0407b-8ad0-45b3-8a4f-844483e7fc1c",
+					"modele": "Probabilité manquante dans un arbre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité de A sachant B quand l'arbre donne celle de B sachant A",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"entrainer": [
+				{
+					"templateId": "209861fb-4b54-4b30-8a54-c264d024d258",
+					"modele": "Méthode : calculer une probabilité « inverse » (étapes)"
+				},
+				{
+					"templateId": "69a05f98-9dd9-4ce5-b23e-5376e85fbbaf",
+					"modele": "Probabilité « inverse » à partir d'un arbre"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3de32945-7ac2-4d67-ae30-f9a7b56858e4",
+					"modele": "Remonter un arbre : cas 1"
+				},
+				{
+					"templateId": "3443eeb2-7cd7-42c9-8886-db76fb1b898d",
+					"modele": "Remonter un arbre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec des probabilités conditionnelles",
+			"group_name": "Arbres pondérés et probabilités totales",
+			"entrainer": [
+				{
+					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?"
+				},
+				{
+					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
+					"modele": "Test de dépistage"
+				},
+				{
+					"templateId": "201e64fd-6964-44a3-b250-51d2ae164e90",
+					"modele": "Problème à données mélangées : retrouver P_A(B), puis P(B), puis inverser"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2c116f4d-d7ef-4d8c-8114-9f113a983c4c",
+					"modele": "Contrôle qualité : d'où vient la pièce défectueuse ?"
+				},
+				{
+					"templateId": "a9c71276-30e3-406f-8082-248cce389824",
+					"modele": "Test de dépistage"
+				},
+				{
+					"templateId": "201e64fd-6964-44a3-b250-51d2ae164e90",
+					"modele": "Problème à données mélangées : retrouver P_A(B), puis P(B), puis inverser"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux évènements sont indépendants",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "3b882e87-7572-403c-921b-367afc93a852",
+					"modele": "Méthode : justifier que deux évènements sont indépendants"
+				},
+				{
+					"templateId": "ebe7e788-3fdc-4d48-8429-ecc959f35349",
+					"modele": "Tester l'indépendance de deux événements"
+				},
+				{
+					"templateId": "ab35bb06-4828-4574-969b-25364b1d3c04",
+					"modele": "Indépendance lue sur un tableau d'effectifs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ab35bb06-4828-4574-969b-25364b1d3c04",
+					"modele": "Indépendance lue sur un tableau d'effectifs"
+				},
+				{
+					"templateId": "fcddb1e8-4fe3-408c-8e51-4c41195c457a",
+					"modele": "Deux évènements sont-ils indépendants : cas 1"
+				},
+				{
+					"templateId": "0df1d9d2-3a70-4b98-8d0f-8e22c382c56a",
+					"modele": "Deux évènements sont-ils indépendants : cas 2"
+				},
+				{
+					"templateId": "5d747014-8f5a-494b-9a0a-2df121e3abf0",
+					"modele": "Deux évènements sont-ils indépendants : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité avec deux évènements indépendants",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "f213edb3-7b35-4a9e-b1e9-ee6bbf3f26e9",
+					"modele": "Méthode : utiliser l'indépendance de deux évènements"
+				},
+				{
+					"templateId": "36010981-8f6b-4b95-bc86-4fcbf87be4ac",
+					"modele": "Probabilité d'une réunion d'événements indépendants"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "36010981-8f6b-4b95-bc86-4fcbf87be4ac",
+					"modele": "Probabilité d'une réunion d'événements indépendants"
+				},
+				{
+					"templateId": "903b9fd5-336f-4b40-8ec5-4d6a3bda5f2b",
+					"modele": "Utiliser l'indépendance : retrouver une probabilité"
+				},
+				{
+					"templateId": "b78c1386-4f87-4fd4-b957-614daf5c8aa1",
+					"modele": "Utiliser l'indépendance avec un évènement contraire"
+				}
+			]
+		},
+		{
+			"content": "Représenter deux épreuves indépendantes par un arbre",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "fe6f5606-df06-43c5-882f-afbe0430be0a",
+					"modele": "Compléter l'arbre de deux épreuves"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fe6f5606-df06-43c5-882f-afbe0430be0a",
+					"modele": "Compléter l'arbre de deux épreuves"
+				},
+				{
+					"templateId": "dd63a30a-1a9e-49c5-853a-acf108b8a15d",
+					"modele": "Compléter l'arbre de deux tirages avec remise"
+				}
+			]
+		},
+		{
+			"content": "Représenter deux épreuves indépendantes par un tableau",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "82e6baff-f309-47a6-be10-c43acb9a92e0",
+					"modele": "Compléter le tableau de deux épreuves"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5ad205ea-893b-48be-81c3-957350d8d714",
+					"modele": "Compléter le tableau de deux épreuves : issues"
+				},
+				{
+					"templateId": "d0152c74-be9a-4630-b696-4c7ce07feee5",
+					"modele": "Compléter le tableau de deux épreuves : probabilités"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité dans une succession de deux épreuves indépendantes",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "2f4f4ae0-9bfc-43ae-84d3-e2f2c941af46",
+					"modele": "Probabilité lue sur l'arbre"
+				},
+				{
+					"templateId": "22332630-20c6-4f63-9929-5c455c62a62d",
+					"modele": "Probabilité lue sur le tableau"
+				},
+				{
+					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
+					"modele": "Deux épreuves indépendantes : « au moins une fois »"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d5780995-4cd1-49f9-af54-45edca0a27b8",
+					"modele": "Deux épreuves indépendantes : « au moins une fois »"
+				},
+				{
+					"templateId": "e4ba29cd-e0bc-42c9-ad65-7396a9565b37",
+					"modele": "Deux épreuves indépendantes : exactement une réussite"
+				},
+				{
+					"templateId": "b5f50964-96b4-41a5-a37c-c8c6b873639d",
+					"modele": "Deux épreuves indépendantes : somme de deux dés"
+				}
+			]
+		},
+		{
+			"content": "Compléter l'arbre d'une épreuve de Bernoulli répétée trois ou quatre fois",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "42bb2d66-4559-4a1b-8124-de6977fbb0b1",
+					"modele": "Arbre de trois épreuves de Bernoulli"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4c79583b-c4b9-4ca3-8323-ffc843c2222f",
+					"modele": "Arbre d'une épreuve répétée trois fois"
+				},
+				{
+					"templateId": "9dc2432e-3f29-4b8d-807c-1d4a70639fca",
+					"modele": "Arbre d'une épreuve répétée quatre fois"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité quand on répète une épreuve de Bernoulli, jusqu'à quatre fois",
+			"group_name": "Indépendance et répétitions",
+			"entrainer": [
+				{
+					"templateId": "f2ed0ea0-e285-49fc-93df-9e388cc36eb0",
+					"modele": "Répéter une épreuve de Bernoulli"
+				},
+				{
+					"templateId": "d8c9cb60-e9c5-4f38-a8d9-b5c2b83de908",
+					"modele": "Probabilités d'une répétition (n ⩽ 4)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8e705807-02e6-4f0e-a716-c983852969dd",
+					"modele": "Probabilité d'une épreuve répétée : cas 1"
+				},
+				{
+					"templateId": "b0734588-0222-4fa7-a54a-2995b102d4a8",
+					"modele": "Probabilité d'une épreuve répétée : cas 2"
+				},
+				{
+					"templateId": "ce25e6b7-def4-40cc-a1c3-a9886118836a",
+					"modele": "Probabilité d'une épreuve répétée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Donner les valeurs possibles d'une variable aléatoire",
+			"group_name": "Variables aléatoires et lois",
+			"entrainer": [
+				{
+					"templateId": "477016d2-7316-4454-ab9d-6cd1372241ee",
+					"modele": "Image d'une issue par une variable aléatoire"
+				},
+				{
+					"templateId": "97a4df30-e3e7-4d25-af41-1103a90fea74",
+					"modele": "Valeurs possibles d'une variable aléatoire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c228c419-8c19-45a8-ae2f-fa9656403030",
+					"modele": "Valeurs possibles d'une variable aléatoire : cas 1"
+				},
+				{
+					"templateId": "4643b941-8993-44c9-bf40-703bfba02bb8",
+					"modele": "Valeurs possibles d'une variable aléatoire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Passer d'une phrase à une notation comme P(X ≤ 3), et inversement",
+			"group_name": "Variables aléatoires et lois",
+			"entrainer": [
+				{
+					"templateId": "3bd19f82-85f7-4828-8cac-2a2281642f86",
+					"modele": "De la phrase à la notation"
+				},
+				{
+					"templateId": "9c04693a-33f3-4c4c-bf1a-ff801b8b15c4",
+					"modele": "De la notation à la phrase"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "45981bfb-bc53-4ba7-b1c3-4a24299b60d6",
+					"modele": "De la phrase à la notation : cas 1"
+				},
+				{
+					"templateId": "bb974bc5-6336-4875-a21f-5697fe77b0dc",
+					"modele": "De la phrase à la notation : cas 2"
+				},
+				{
+					"templateId": "332e79e1-0474-46f3-8c8b-b1946e1ac3f4",
+					"modele": "De la notation à la phrase"
+				}
+			]
+		},
+		{
+			"content": "Déterminer la loi d'une variable aléatoire à partir d'un énoncé",
+			"group_name": "Variables aléatoires et lois",
+			"entrainer": [
+				{
+					"templateId": "a362079f-ec81-44c8-84f9-a994048b2f0e",
+					"modele": "Événements {X = a} et {X ⩽ a}"
+				},
+				{
+					"templateId": "97b3a376-01de-42cd-8297-b0f7937e38f1",
+					"modele": "Probabilité d'une valeur de X à partir d'un énoncé"
+				},
+				{
+					"templateId": "d683e906-b1ca-44f0-bed5-8df2a9740b11",
+					"modele": "Probabilités de la loi de X à partir d'un arbre pondéré"
+				},
+				{
+					"templateId": "505ee05a-b19a-4cd3-a409-509d51cf9fbd",
+					"modele": "Déterminer la loi de X : tableau à compléter"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e8528f8a-dc6e-4a37-abfa-95e928510d7a",
+					"modele": "Donner la loi d'une variable aléatoire : cas 1"
+				},
+				{
+					"templateId": "ffe96da4-20b7-416b-af33-f31495bd4c0c",
+					"modele": "Donner la loi d'une variable aléatoire : cas 2"
+				},
+				{
+					"templateId": "e4fec16a-57d6-429e-8065-d9b8d5ecee49",
+					"modele": "Donner la loi d'une variable aléatoire : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité d'un évènement comme X ≥ 2 à partir de la loi de X",
+			"group_name": "Variables aléatoires et lois",
+			"entrainer": [
+				{
+					"templateId": "448894f3-f0e8-459d-91db-fc81433038c2",
+					"modele": "Lire une probabilité dans le tableau de la loi"
+				},
+				{
+					"templateId": "570f91d5-75e6-4af8-b22b-67fae6c4bde1",
+					"modele": "Probabilité d'un événement du type X ≥ a, X < a ou a ≤ X ≤ b"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "38f67eda-d7bb-429f-bce3-60849433ac78",
+					"modele": "Calculer une probabilité à partir d'une loi : cas 1"
+				},
+				{
+					"templateId": "392935a0-332e-4cd4-9f5e-246d6c0f8d0e",
+					"modele": "Calculer une probabilité à partir d'une loi : cas 2"
+				},
+				{
+					"templateId": "b24d3d23-6981-4222-b948-791a830cc579",
+					"modele": "Calculer une probabilité à partir d'une loi : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Compléter une loi où il manque des probabilités",
+			"group_name": "Variables aléatoires et lois",
+			"entrainer": [
+				{
+					"templateId": "b83f1392-a1b1-4c2d-8f04-599b92dbe6c0",
+					"modele": "Compléter une loi : une probabilité manquante"
+				},
+				{
+					"templateId": "f3addbe3-7254-483f-a640-0ea75e23dc69",
+					"modele": "Compléter une loi : deux probabilités manquantes liées"
+				},
+				{
+					"templateId": "7e9b9b32-0d7a-4bd9-89f3-af0dd3a95431",
+					"modele": "Compléter une loi : trouver le paramètre p"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "34cc3661-49c1-4446-a392-d9cd32a9fc44",
+					"modele": "Compléter une loi : cas 1"
+				},
+				{
+					"templateId": "37434dc3-b613-43da-b1a8-e3663fab3c28",
+					"modele": "Compléter une loi : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance d'une variable aléatoire",
+			"group_name": "Espérance, variance et écart type",
+			"entrainer": [
+				{
+					"templateId": "52798214-2f70-4d2d-8fbf-fd3462cd591b",
+					"modele": "Méthode : calculer une espérance (étapes)"
+				},
+				{
+					"templateId": "8354a0e7-f707-48e0-ac3d-f43cc5b2e2fa",
+					"modele": "Espérance à partir de la loi"
+				},
+				{
+					"templateId": "6fbc355c-aca7-4e2e-8a55-78b3a5722e17",
+					"modele": "Espérance à partir d'un énoncé"
+				},
+				{
+					"templateId": "eafd17a1-6e78-4bf3-932c-da806ac9d889",
+					"modele": "Gain algébrique moyen"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8354a0e7-f707-48e0-ac3d-f43cc5b2e2fa",
+					"modele": "Espérance à partir de la loi"
+				},
+				{
+					"templateId": "6fbc355c-aca7-4e2e-8a55-78b3a5722e17",
+					"modele": "Espérance à partir d'un énoncé"
+				},
+				{
+					"templateId": "eafd17a1-6e78-4bf3-932c-da806ac9d889",
+					"modele": "Gain algébrique moyen"
+				}
+			]
+		},
+		{
+			"content": "Dire ce que signifie une espérance dans une situation concrète",
+			"group_name": "Espérance, variance et écart type",
+			"entrainer": [
+				{
+					"templateId": "a3f92832-2daf-4f00-94b5-68b57275e93a",
+					"modele": "Interpréter une espérance"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3f92832-2daf-4f00-94b5-68b57275e93a",
+					"modele": "Interpréter une espérance"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance de aX + b quand je connais celle de X",
+			"group_name": "Espérance, variance et écart type",
+			"entrainer": [
+				{
+					"templateId": "30594039-6df1-49b4-aeb6-419b54774fdc",
+					"modele": "Méthode : espérance de aX + b, sans la loi"
+				},
+				{
+					"templateId": "0417223e-923d-4ae2-b25c-89b60f4c7631",
+					"modele": "Linéarité de l'espérance"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "14c3c54d-ab95-4f72-9a9b-342f0253fb9a",
+					"modele": "Espérance de aX + b : cas 1"
+				},
+				{
+					"templateId": "794670e6-30d4-4ffa-9e44-3529260a8e53",
+					"modele": "Espérance de aX + b : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un jeu est favorable, équitable ou défavorable au joueur",
+			"group_name": "Espérance, variance et écart type",
+			"entrainer": [
+				{
+					"templateId": "ee179d98-df0f-43dc-b995-47d2a2cd95e1",
+					"modele": "Méthode : un jeu est-il favorable ?"
+				},
+				{
+					"templateId": "0718f490-bfdd-4a62-b78f-b15753c27d8a",
+					"modele": "Jeu favorable, équitable ou défavorable"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fa04c28f-bc8d-44d8-9f2a-2c64c23c213d",
+					"modele": "Un jeu est-il favorable au joueur ?"
+				}
+			]
+		},
+		{
+			"content": "Trouver la mise ou le prix qui rend un jeu équitable",
+			"group_name": "Espérance, variance et écart type",
+			"entrainer": [
+				{
+					"templateId": "a447767a-9e8b-42a9-861e-c62a4d8ec59c",
+					"modele": "Méthode : trouver la mise qui rend un jeu équitable"
+				},
+				{
+					"templateId": "ad555cb1-c4a2-4390-ad14-6a626b39e0fb",
+					"modele": "Mise rendant un jeu équitable"
+				},
+				{
+					"templateId": "36f37a30-08d2-4619-ba3e-dc2bed19e8f5",
+					"modele": "Problème : rentabilité d'une extension de garantie"
+				},
+				{
+					"templateId": "d9f62237-cb09-4b6f-9fb5-96c2a26ad776",
+					"modele": "Problème : jeu en deux tirages sans remise"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ad555cb1-c4a2-4390-ad14-6a626b39e0fb",
+					"modele": "Mise rendant un jeu équitable"
+				},
+				{
+					"templateId": "6e7f61e1-7dc5-486f-b34e-d1afcd12539c",
+					"modele": "Trouver le prix qui annule le bénéfice moyen"
+				}
+			]
+		},
+		{
+			"content": "Calculer la variance d'une variable aléatoire",
+			"group_name": "Espérance, variance et écart type",
+			"entrainer": [
+				{
+					"templateId": "2af6296f-7863-40db-89de-eda542be5e45",
+					"modele": "Variance à partir de la loi"
+				},
+				{
+					"templateId": "58c55bba-b741-4221-b3ce-a28a7e0618f5",
+					"modele": "Variance par la formule de König-Huygens"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2af6296f-7863-40db-89de-eda542be5e45",
+					"modele": "Variance à partir de la loi"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'écart type d'une variable aléatoire",
+			"group_name": "Espérance, variance et écart type",
+			"entrainer": [
+				{
+					"templateId": "bad86bec-f4e9-4b2d-b238-7a7339e3f77f",
+					"modele": "Écart-type : valeur exacte"
+				},
+				{
+					"templateId": "35ad8891-e0bc-4666-a7e1-8cf917927f9f",
+					"modele": "Écart-type : valeur arrondie"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bad86bec-f4e9-4b2d-b238-7a7339e3f77f",
+					"modele": "Écart-type : valeur exacte"
+				},
+				{
+					"templateId": "35ad8891-e0bc-4666-a7e1-8cf917927f9f",
+					"modele": "Écart-type : valeur arrondie"
+				}
+			]
+		},
+		{
+			"content": "Écrire une fonction Python qui simule une variable aléatoire",
+			"group_name": "Simulations avec Python",
+			"entrainer": [
+				{
+					"templateId": "fba4bd3c-0888-4ce1-a4a3-70be99b68987",
+					"modele": "Simuler une loi de Bernoulli avec random()"
+				},
+				{
+					"templateId": "2bf630e5-d983-4123-a5b8-17a9a0eddbe6",
+					"modele": "Simuler un échantillon d'une loi de Bernoulli"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3d8ffad5-230e-454a-947f-9f7e583a9a0d",
+					"modele": "Simuler une variable aléatoire en Python : cas 1"
+				},
+				{
+					"templateId": "eee0313c-8c5e-4a3e-bb7b-75710278e8fe",
+					"modele": "Simuler une variable aléatoire en Python : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Écrire une fonction Python qui renvoie la moyenne d'un échantillon",
+			"group_name": "Simulations avec Python",
+			"entrainer": [
+				{
+					"templateId": "5192e88a-6afc-4dcb-a7a1-dd79841ef3dc",
+					"modele": "Fonction Python : moyenne d'un échantillon"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0ffe278d-ae88-4f0b-a7cc-7cfd6af01719",
+					"modele": "Écrire en Python la moyenne d'un échantillon"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'écart entre la moyenne d'un échantillon et l'espérance",
+			"group_name": "Simulations avec Python",
+			"entrainer": [
+				{
+					"templateId": "006fce09-52d6-4d8c-87a8-3d4f18a415b4",
+					"modele": "Écart entre la moyenne d'un échantillon et l'espérance"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8bb5bcf5-cc36-45f0-a59a-2838982f4a5d",
+					"modele": "Écart entre moyenne et espérance : cas 1"
+				},
+				{
+					"templateId": "51dd6657-3c78-47bd-8dfd-4c49a86f7b4b",
+					"modele": "Écart entre moyenne et espérance : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la proportion d'échantillons dont la moyenne est proche de l'espérance",
+			"group_name": "Simulations avec Python",
+			"entrainer": [
+				{
+					"templateId": "dacb796f-fee3-462b-82da-21eb3940c96c",
+					"modele": "Simuler N échantillons : moyenne à moins de 2σ/√n de l'espérance"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a6861c37-f438-43c5-a49f-28e75e7d14f8",
+					"modele": "Proportion de moyennes proches de l'espérance"
+				},
+				{
+					"templateId": "4395be11-82c4-4c7f-872e-3594e832f5df",
+					"modele": "Écrire en Python la proportion de moyennes proches de l'espérance"
+				}
+			]
+		}
+	]
+}
