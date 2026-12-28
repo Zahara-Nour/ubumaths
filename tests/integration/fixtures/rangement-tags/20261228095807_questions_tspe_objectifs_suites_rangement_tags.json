@@ -1,0 +1,835 @@
+{
+	"migration": "supabase/migrations/20261228095807_questions_tspe_objectifs_suites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "058efdbe-9b24-4c5b-9750-eccb9983b94a",
+			"title": "Initialiser une récurrence : cas 1",
+			"fichier": "tspe-objectifs-suites-recurrence/O1a-initialiser-rang-annonce.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "beb8914c-c8b6-4b8f-99d0-22ccece6dc9d",
+			"title": "Initialiser une récurrence : cas 2",
+			"fichier": "tspe-objectifs-suites-recurrence/O1b-initialiser-rang-a-trouver.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "d48c88a8-a87e-4f00-9310-239f2428393c",
+			"title": "Initialiser une récurrence : cas 3",
+			"fichier": "tspe-objectifs-suites-recurrence/O1c-initialisation-fausse.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "5e544361-f390-46e8-b168-754e2f6378ed",
+			"title": "Écrire la propriété au rang k + 1 : cas 1",
+			"fichier": "tspe-objectifs-suites-recurrence/O2a-rang-suivant-formule.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "b41d2c9f-79e8-471d-9e08-1e9134997d6b",
+			"title": "Écrire la propriété au rang k + 1 : cas 2",
+			"fichier": "tspe-objectifs-suites-recurrence/O2b-rang-suivant-somme.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "3f3ee026-ac21-4df2-aec0-c3ec4dc5d298",
+			"title": "Écrire la propriété au rang k + 1 : cas 3",
+			"fichier": "tspe-objectifs-suites-recurrence/O2c-rang-suivant-inegalite.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "d5ce3613-2ae7-4f5e-a976-5e2b72a55ffd",
+			"title": "Démontrer la formule d'une suite par récurrence : cas 1",
+			"fichier": "tspe-objectifs-suites-recurrence/O3a-heredite-relation-affine.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "a123c131-1ea0-44ef-b13b-ec0c74751294",
+			"title": "Démontrer la formule d'une suite par récurrence : cas 2",
+			"fichier": "tspe-objectifs-suites-recurrence/O3b-heredite-ajout-variable.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "6908931b-2cb4-4483-a67f-7d17ab0188cc",
+			"title": "Démontrer la formule d'une suite par récurrence : cas 3",
+			"fichier": "tspe-objectifs-suites-recurrence/O3c-heredite-quotient.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "e77aa845-25da-4579-9293-d22d3113fb3d",
+			"title": "Démontrer la formule d'une somme par récurrence : cas 1",
+			"fichier": "tspe-objectifs-suites-recurrence/O4a-heredite-somme-entiers.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "3bcb0846-fde9-4e1c-ac0f-40ae9956a888",
+			"title": "Démontrer la formule d'une somme par récurrence : cas 2",
+			"fichier": "tspe-objectifs-suites-recurrence/O4b-heredite-somme-puissances.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "9228d9a5-bb18-4550-a5b8-5a7293ac2d03",
+			"title": "Démontrer la formule d'une somme par récurrence : cas 3",
+			"fichier": "tspe-objectifs-suites-recurrence/O4c-heredite-somme-fractions.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "c1c7c10e-24a4-45e8-a782-8fb25f6b4c0d",
+			"title": "Démontrer la formule d'une somme par récurrence, pas à pas",
+			"fichier": "tspe-objectifs-suites-recurrence/O4d-heredite-somme-guidee.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "aa687c54-9d61-42d8-95ac-1ff43508438f",
+			"title": "Démontrer un encadrement par récurrence : cas 1",
+			"fichier": "tspe-objectifs-suites-recurrence/O5a-heredite-fonction-croissante.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "3ba020e4-b8b1-4edb-9dcf-efaee3283064",
+			"title": "Démontrer un encadrement par récurrence : cas 2",
+			"fichier": "tspe-objectifs-suites-recurrence/O5b-heredite-coefficient-positif.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "3386fd0c-f675-4b11-921f-d4acc8c73e98",
+			"title": "Démontrer un encadrement par récurrence : cas 3",
+			"fichier": "tspe-objectifs-suites-recurrence/O5c-heredite-coefficient-negatif.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "f9d231ce-c201-4d03-9e22-87c934cf3846",
+			"title": "Démontrer un sens de variation par récurrence",
+			"fichier": "tspe-objectifs-suites-recurrence/O5d-heredite-sens-de-variation.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "aa32ec55-0c67-497c-8fde-957a91c0e332",
+			"title": "Démontrer une divisibilité par récurrence : cas 1",
+			"fichier": "tspe-objectifs-suites-recurrence/O6a-heredite-puissance-moins-un.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "d675459f-c00b-4b3f-a308-2f489a98afeb",
+			"title": "Démontrer une divisibilité par récurrence : cas 2",
+			"fichier": "tspe-objectifs-suites-recurrence/O6b-heredite-deux-puissances.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "1dc4e7c0-8fbd-434b-8537-dea8fc911870",
+			"title": "Démontrer une divisibilité par récurrence : cas 3",
+			"fichier": "tspe-objectifs-suites-recurrence/O6c-heredite-cube.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "693353e4-4193-4650-9063-08d407b8087f",
+			"title": "Remettre dans l'ordre une démonstration par récurrence : cas 1",
+			"fichier": "tspe-objectifs-suites-recurrence/O7a-ordre-inegalite.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "2306959e-47d7-4546-b09a-7ed26eccea91",
+			"title": "Remettre dans l'ordre une démonstration par récurrence : cas 2",
+			"fichier": "tspe-objectifs-suites-recurrence/O7b-ordre-divisibilite.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-304"]
+		},
+		{
+			"id": "7ffe9759-5ac7-4dab-8955-9699f4c577f9",
+			"title": "Trouver la limite d'une suite, forme indéterminée : cas 1",
+			"fichier": "tspe-objectifs-suites-limites/O10a-indeterminee-polynome.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-579"]
+		},
+		{
+			"id": "cf92786e-9abd-4680-92b5-a6004e086236",
+			"title": "Trouver la limite d'une suite, forme indéterminée : cas 2",
+			"fichier": "tspe-objectifs-suites-limites/O10b-indeterminee-racine.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-579"]
+		},
+		{
+			"id": "81b731f2-bc58-4126-ac53-eaeb6b1bc158",
+			"title": "Trouver la limite d'une suite, forme indéterminée : cas 3",
+			"fichier": "tspe-objectifs-suites-limites/O10c-indeterminee-quotient-memes-degres.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-579"]
+		},
+		{
+			"id": "eac6df87-f910-4464-9e37-6cb45d147542",
+			"title": "Trouver la limite d'une suite, forme indéterminée : cas 4",
+			"fichier": "tspe-objectifs-suites-limites/O10d-indeterminee-quotient-degres-differents.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-579"]
+		},
+		{
+			"id": "ec260b37-4520-4a20-9e7a-a88eed1bc6b4",
+			"title": "Trouver la limite de qⁿ : cas 1",
+			"fichier": "tspe-objectifs-suites-limites/O11a-puissance-plus-grande-que-un.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "210f14d7-06f3-4a30-a713-8457b81149fe",
+			"title": "Trouver la limite de qⁿ : cas 2",
+			"fichier": "tspe-objectifs-suites-limites/O11b-puissance-entre-zero-et-un.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "cb9175c9-c5ac-4309-b1dc-dadc02b25d65",
+			"title": "Trouver la limite de qⁿ : cas 3",
+			"fichier": "tspe-objectifs-suites-limites/O11c-puissance-entre-moins-un-et-zero.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "ec527aa0-8ddd-4e47-9332-cab5cfe1a2d3",
+			"title": "Trouver la limite de qⁿ : cas 4",
+			"fichier": "tspe-objectifs-suites-limites/O11d-puissance-moins-un-et-au-dela.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "f6b54e36-f197-4c49-9792-aef451001cc0",
+			"title": "Trouver la limite d'une suite qui contient des puissances : cas 1",
+			"fichier": "tspe-objectifs-suites-limites/O12a-puissance-raison-petite.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "448b9e27-84ce-4607-abbc-926cbbad5622",
+			"title": "Trouver la limite d'une suite qui contient des puissances : cas 2",
+			"fichier": "tspe-objectifs-suites-limites/O12b-puissance-raison-grande.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "4e73ba54-bbe8-4fa5-86c6-95e6332d7e31",
+			"title": "Trouver la limite d'une suite qui contient des puissances : cas 3",
+			"fichier": "tspe-objectifs-suites-limites/O12c-difference-de-puissances.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "3c51311e-d61b-40f4-89b3-c4193f49c582",
+			"title": "Trouver la limite d'une suite qui contient des puissances : cas 4",
+			"fichier": "tspe-objectifs-suites-limites/O12d-quotient-de-puissances.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "73dd7d54-5475-48f2-a44a-4bf40306dd1e",
+			"title": "Trouver la limite d'une somme de termes d'une suite géométrique : cas 1",
+			"fichier": "tspe-objectifs-suites-limites/O13a-somme-raison-positive.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "593d7fad-4749-4f06-8af1-f27da48e43bd",
+			"title": "Trouver la limite d'une somme de termes d'une suite géométrique : cas 2",
+			"fichier": "tspe-objectifs-suites-limites/O13b-somme-raison-negative.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "ff8cd441-9995-4fc8-8081-494cc4145463",
+			"title": "Trouver la limite d'une somme de termes d'une suite géométrique : cas 3",
+			"fichier": "tspe-objectifs-suites-limites/O13c-somme-raison-grande.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "suites géométriques",
+			"points": ["TSPE-383"]
+		},
+		{
+			"id": "2675d0f4-5804-48be-9223-e524aa4883e6",
+			"title": "Trouver la limite d'une suite par opérations : cas 1",
+			"fichier": "tspe-objectifs-suites-limites/O8a-operations-somme.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "opérations",
+			"points": ["TSPE-382"]
+		},
+		{
+			"id": "ce3cf124-ad7f-4409-b77f-f0453f6e3291",
+			"title": "Trouver la limite d'une suite par opérations : cas 2",
+			"fichier": "tspe-objectifs-suites-limites/O8b-operations-produit.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "opérations",
+			"points": ["TSPE-382"]
+		},
+		{
+			"id": "82523bf2-26e2-4a94-84cd-3c112fa5a11f",
+			"title": "Trouver la limite d'une suite par opérations : cas 3",
+			"fichier": "tspe-objectifs-suites-limites/O8c-operations-quotient.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "opérations",
+			"points": ["TSPE-382"]
+		},
+		{
+			"id": "979de0c4-8c55-4fa9-8826-fa54a623ea1d",
+			"title": "Reconnaître une forme indéterminée : cas 1",
+			"fichier": "tspe-objectifs-suites-limites/O9a-indeterminee-somme-produit.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "opérations",
+			"points": ["TSPE-382"]
+		},
+		{
+			"id": "c0643992-8ba1-4f26-b105-415d3a15586a",
+			"title": "Reconnaître une forme indéterminée : cas 2",
+			"fichier": "tspe-objectifs-suites-limites/O9b-indeterminee-quotient.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "opérations",
+			"points": ["TSPE-382"]
+		},
+		{
+			"id": "609a21a0-b6c7-43b4-90ff-1c718f5a8b9f",
+			"title": "Écrire la négation d'une proposition à deux quantificateurs : cas 1",
+			"fichier": "tspe-objectifs-suites-comparaison/O15a-negation-pour-tout-il-existe.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "négation d'une proposition",
+			"points": ["TSPE-302"]
+		},
+		{
+			"id": "9a8394d3-6877-451f-aafe-901e3ea04443",
+			"title": "Écrire la négation d'une proposition à deux quantificateurs : cas 2",
+			"fichier": "tspe-objectifs-suites-comparaison/O15b-negation-il-existe-pour-tout.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "négation d'une proposition",
+			"points": ["TSPE-302"]
+		},
+		{
+			"id": "4a254590-e059-4309-a9a0-137ee40c4150",
+			"title": "Écrire la négation d'une proposition à deux quantificateurs : cas 3",
+			"fichier": "tspe-objectifs-suites-comparaison/O15c-negation-a-partir-d-un-rang.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "négation d'une proposition",
+			"points": ["TSPE-302"]
+		},
+		{
+			"id": "27fa15b3-42bc-48df-9ff6-34812f9c4149",
+			"title": "Trouver une limite infinie par comparaison : cas 1",
+			"fichier": "tspe-objectifs-suites-comparaison/O16a-comparaison-minoree.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-381"]
+		},
+		{
+			"id": "5ace77ff-36d6-4931-9ae2-bab00c12f792",
+			"title": "Trouver une limite infinie par comparaison : cas 2",
+			"fichier": "tspe-objectifs-suites-comparaison/O16b-comparaison-majoree.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-381"]
+		},
+		{
+			"id": "fb60c935-87a9-4f70-b489-27cf8b40ebd9",
+			"title": "Trouver une limite infinie par comparaison : cas 3",
+			"fichier": "tspe-objectifs-suites-comparaison/O16c-comparaison-mauvais-sens.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-381"]
+		},
+		{
+			"id": "2cc7a5a4-d88b-4baf-8122-14f3c8898f1c",
+			"title": "Trouver une limite infinie par comparaison : cas 4",
+			"fichier": "tspe-objectifs-suites-comparaison/O16d-comparaison-a-trouver.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-381"]
+		},
+		{
+			"id": "6edc20c6-8821-42eb-bb1e-8a41b217c1b5",
+			"title": "Trouver la limite d'une suite encadrée : cas 1",
+			"fichier": "tspe-objectifs-suites-comparaison/O17a-encadrement-donne.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-570"]
+		},
+		{
+			"id": "5f8c796f-a98c-4936-8f39-f8459d3f3ea4",
+			"title": "Trouver la limite d'une suite encadrée : cas 2",
+			"fichier": "tspe-objectifs-suites-comparaison/O17b-encadrement-a-trouver.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-570"]
+		},
+		{
+			"id": "5a62e11b-0467-4e7e-95f3-1ae315d2bda6",
+			"title": "Trouver la limite d'une suite encadrée : cas 3",
+			"fichier": "tspe-objectifs-suites-comparaison/O17c-bornes-de-limites-differentes.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-570"]
+		},
+		{
+			"id": "ebfb1b73-a8e4-4a59-ab6e-0f14bdaad99d",
+			"title": "Choisir la méthode pour étudier une limite : cas 1",
+			"fichier": "tspe-objectifs-suites-comparaison/O18a-methode-operations.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "280d3c0f-111e-4b44-96e5-ed8d6284ccb8",
+			"title": "Choisir la méthode pour étudier une limite : cas 2",
+			"fichier": "tspe-objectifs-suites-comparaison/O18b-methode-factorisation.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "721b3eb7-0066-4953-b8ad-04012edfd6a8",
+			"title": "Choisir la méthode pour étudier une limite : cas 3",
+			"fichier": "tspe-objectifs-suites-comparaison/O18c-methode-gendarmes.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "3f1dc493-6053-4f1d-9e3c-25b6d0ea217c",
+			"title": "Choisir la méthode pour étudier une limite : cas 4",
+			"fichier": "tspe-objectifs-suites-comparaison/O18d-methode-comparaison.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "0ba5501d-15a4-46ab-bb1f-31b4b2f6b06e",
+			"title": "Choisir la méthode pour étudier une limite : cas 5",
+			"fichier": "tspe-objectifs-suites-comparaison/O18e-methode-limite-de-q-puissance-n.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "c0d700e5-5813-4734-9af5-63b273db801b",
+			"title": "Choisir la méthode pour étudier une limite : cas 6",
+			"fichier": "tspe-objectifs-suites-comparaison/O18f-methode-monotone-bornee.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "289181bb-c9bc-4489-9d45-640d95f918b9",
+			"title": "Dire si une suite est majorée, minorée ou bornée : cas 1",
+			"fichier": "tspe-objectifs-suites-monotones/O19a-une-seule-borne.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "9ab23a8a-0a0b-4fc6-a527-e374e7c2777f",
+			"title": "Dire si une suite est majorée, minorée ou bornée : cas 2",
+			"fichier": "tspe-objectifs-suites-monotones/O19b-bornee.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "dbff897d-4dca-4d5f-aba5-e4a824a54a80",
+			"title": "Dire si une suite est majorée, minorée ou bornée : cas 3",
+			"fichier": "tspe-objectifs-suites-monotones/O19c-ni-majoree-ni-minoree.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "bb6b65b3-4c21-4227-bb51-ac584c4220be",
+			"title": "Étudier le sens de variation d'une suite définie par récurrence : cas 1",
+			"fichier": "tspe-objectifs-suites-monotones/O20a-signe-immediat.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "1f4cf17a-80e7-4ee4-aa1d-505826ebda85",
+			"title": "Étudier le sens de variation d'une suite définie par récurrence : cas 2",
+			"fichier": "tspe-objectifs-suites-monotones/O20b-signe-avec-une-borne.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "939e6822-cd27-4402-85c6-be1def102407",
+			"title": "Étudier le sens de variation d'une suite définie par récurrence : cas 3",
+			"fichier": "tspe-objectifs-suites-monotones/O20c-fonction-croissante.json",
+			"branche": "Suites",
+			"notion": "Raisonnement par récurrence",
+			"sousNotion": "structure d'une récurrence",
+			"points": ["TSPE-386"]
+		},
+		{
+			"id": "12bd565e-97e6-4bca-99cc-aa8aff0b1efe",
+			"title": "Dire si une suite converge : cas 1",
+			"fichier": "tspe-objectifs-suites-monotones/O21a-monotone-et-bornee.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "48beda66-9c47-4145-9ec2-2e6b58586bfa",
+			"title": "Dire si une suite converge : cas 2",
+			"fichier": "tspe-objectifs-suites-monotones/O21b-monotone-non-bornee.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["TSPE-569"]
+		},
+		{
+			"id": "8d79425e-cc04-4ecb-b484-6c2f2ef35357",
+			"title": "Dire si une suite converge : cas 3",
+			"fichier": "tspe-objectifs-suites-monotones/O21c-informations-insuffisantes.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "03a2a5dc-df4b-4c8b-a0a4-8564b7643731",
+			"title": "Encadrer la limite d'une suite monotone : cas 1",
+			"fichier": "tspe-objectifs-suites-monotones/O22a-limite-croissante-majoree.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "95f5e10e-991c-4cab-882d-da3de0826638",
+			"title": "Encadrer la limite d'une suite monotone : cas 2",
+			"fichier": "tspe-objectifs-suites-monotones/O22b-limite-decroissante-minoree.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "f4c8026b-7953-4810-8d95-9cddb6c269e7",
+			"title": "Encadrer la limite d'une suite monotone : cas 3",
+			"fichier": "tspe-objectifs-suites-monotones/O22c-inegalite-stricte.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "convergence monotone",
+			"points": ["TSPE-384"]
+		},
+		{
+			"id": "3d407d2b-cb2d-4226-89bd-50e7f93708bf",
+			"title": "Remettre dans l'ordre la démonstration d'une convergence : cas 1",
+			"fichier": "tspe-objectifs-suites-monotones/O23a-convergence-suite-croissante.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "4545da50-aba0-4ce1-b7e6-6e8797eaf0d7",
+			"title": "Remettre dans l'ordre la démonstration d'une convergence : cas 2",
+			"fichier": "tspe-objectifs-suites-monotones/O23b-convergence-suite-decroissante.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "42af1dc1-3975-4883-8f87-53cde87fd11a",
+			"title": "Trouver un contre-exemple sur les suites : cas 1",
+			"fichier": "tspe-objectifs-suites-monotones/O24a-contre-exemple-bornee.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "ea5aaea2-5d7f-42ea-99d0-1c55ec11a23c",
+			"title": "Trouver un contre-exemple sur les suites : cas 2",
+			"fichier": "tspe-objectifs-suites-monotones/O24b-contre-exemple-croissante.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "d93ded92-dfce-4d97-94f2-412ad443d7ed",
+			"title": "Trouver un contre-exemple sur les suites : cas 3",
+			"fichier": "tspe-objectifs-suites-monotones/O24c-contre-exemple-inegalite.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": null,
+			"points": ["TSPE-385"]
+		},
+		{
+			"id": "12fb3b70-d584-4827-bebe-84921de9b226",
+			"title": "Traduire une évolution par une relation de récurrence : cas 1",
+			"fichier": "tspe-objectifs-suites-evolution/O25a-baisse-puis-ajout.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "366f701c-935d-4434-9927-4cc78b58bacc",
+			"title": "Traduire une évolution par une relation de récurrence : cas 2",
+			"fichier": "tspe-objectifs-suites-evolution/O25b-hausse-puis-retrait.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "1378d2ce-5f60-4e9b-bad0-ceebee2d43e8",
+			"title": "Traduire une évolution par une relation de récurrence : cas 3",
+			"fichier": "tspe-objectifs-suites-evolution/O25c-echanges-total-constant.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "93e6db06-3acd-49fe-b29c-ec26dbb1fa6d",
+			"title": "Trouver la suite géométrique cachée : cas 1",
+			"fichier": "tspe-objectifs-suites-evolution/O26a-nombre-a-soustraire.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "c1bff7d8-ef30-4507-8636-423cf4964be5",
+			"title": "Trouver la suite géométrique cachée : cas 2",
+			"fichier": "tspe-objectifs-suites-evolution/O26b-raison-et-premier-terme.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "431dea58-f391-4862-a4f8-304893539d4f",
+			"title": "Trouver la suite géométrique cachée : cas 3",
+			"fichier": "tspe-objectifs-suites-evolution/O26c-constante-negative.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "dacca438-e191-4d37-a169-3ad6825e675c",
+			"title": "Exprimer uₙ en fonction de n quand uₙ₊₁ = a uₙ + b : cas 1",
+			"fichier": "tspe-objectifs-suites-evolution/O27a-raison-entre-zero-et-un.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "c54c8c3c-22b0-4e11-9137-7d394f6e5044",
+			"title": "Exprimer uₙ en fonction de n quand uₙ₊₁ = a uₙ + b : cas 2",
+			"fichier": "tspe-objectifs-suites-evolution/O27b-raison-plus-grande-que-un.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "54fea1c3-3fc5-4b88-b619-58f8c8d093b1",
+			"title": "Exprimer uₙ en fonction de n quand uₙ₊₁ = a uₙ + b : cas 3",
+			"fichier": "tspe-objectifs-suites-evolution/O27c-raison-negative.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "6b97f149-4eae-44e6-9663-c3ac64bb2605",
+			"title": "Trouver la limite d'une suite uₙ₊₁ = a uₙ + b : cas 1",
+			"fichier": "tspe-objectifs-suites-evolution/O28a-limite-a-entre-zero-et-un.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "1e96b6db-bca2-44d7-8212-05fae8825ccd",
+			"title": "Trouver la limite d'une suite uₙ₊₁ = a uₙ + b : cas 2",
+			"fichier": "tspe-objectifs-suites-evolution/O28b-limite-a-negatif.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "d2f187ee-9ca7-42f8-b48e-c7b4f06e84fb",
+			"title": "Trouver la limite d'une suite uₙ₊₁ = a uₙ + b : cas 3",
+			"fichier": "tspe-objectifs-suites-evolution/O28c-limite-a-plus-grand-que-un.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "3c928c35-3f17-4b31-a196-674aa5ec1aec",
+			"title": "Calculer la limite d'un total : cas 1",
+			"fichier": "tspe-objectifs-suites-evolution/O29a-total-non-ecrit.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "849457d7-493d-4b93-aed8-e93b18efbedc",
+			"title": "Calculer la limite d'un total : cas 2",
+			"fichier": "tspe-objectifs-suites-evolution/O29b-total-de-deux-sommes.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "99e77d2d-44b4-4c25-80db-c6207b577fdc",
+			"title": "Interpréter une limite dans une situation concrète : cas 1",
+			"fichier": "tspe-objectifs-suites-evolution/O30a-limite-finie.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "6ed2dd5b-41d1-4e3c-8bba-10e863d1e2f3",
+			"title": "Interpréter une limite dans une situation concrète : cas 2",
+			"fichier": "tspe-objectifs-suites-evolution/O30b-limite-nulle-ou-infinie.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		},
+		{
+			"id": "87d83948-14c4-435b-9169-6e340e1d6e68",
+			"title": "Interpréter une limite dans une situation concrète : cas 3",
+			"fichier": "tspe-objectifs-suites-evolution/O30c-comparer-la-limite.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["TSPE-387"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
