@@ -100,6 +100,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Pas de tableau dans une proposition de choix : il est coupé à droite sur téléphone. Le remplacer par une phrase.
 - `\substack` s'affiche en rouge, specs vertes : écrire « à gauche de a », « à droite de a ». Pas de `\frac` en exposant :
   illisible sur téléphone, écrire `/`.
+- α est refusé comme borne d'une réponse `answerKind: intervalles` : poser un choix d'intervalles. Dans un tableau de
+  variations, `middle` efface les flèches (specs vertes) : donner la valeur dans une phrase, « De plus, f(a) = … ».
+- Point isolé d'une courbe : deux morceaux ouverts et `points: A(a ; y)` ; l'intervalle `[a ; a]` est refusé.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
