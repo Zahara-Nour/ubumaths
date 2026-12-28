@@ -8,10 +8,10 @@ status: étape 2, les deux paquets de chaque objectif, groupe par groupe
 
 ## Reprendre ici
 
-- **État** : liste de 23 objectifs validée par David le 2026-12-28. Étape 2 : paquets des deux premiers groupes validés le
-  même jour (22 modèles à créer) ; « Étudier la convexité par le calcul » en cours d'inventaire.
-- **En attente de David** : rien tant que les paquets de ce groupe ne lui sont pas proposés.
-- **Prochaine action** : proposer les paquets de « Étudier la convexité par le calcul » (objectifs 11 à 14).
+- **État** : liste de 23 objectifs validée par David le 2026-12-28. Étape 2 : paquets des groupes 1 et 2 validés le même
+  jour (22 modèles à créer) ; groupe 3 proposé ; groupes 4 et 5 préparés dans ce journal, pas encore montrés.
+- **En attente de David** : la validation des paquets de « Étudier la convexité par le calcul ».
+- **Prochaine action** : après son accord, lui proposer « Lire la convexité sur un graphique », puis « Inégalités et problèmes ».
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
@@ -141,3 +141,58 @@ Tle complémentaires. Tous repris tels quels.
       (le théorème des valeurs intermédiaires vient au chapitre suivant).
 
 Niveaux : `ba9f0b21` n'a que le niveau Tle complémentaires ; `9a04eb9f` et `f61ddbbb` n'ont que la 1re spé. Repris tels quels.
+
+**Étudier la convexité par le calcul : proposé, pas encore validé.** 12 modèles à créer, 34 en tout. `a3fa892a` écarté : sa v3
+contient ln.
+
+11. Calculer une dérivée seconde
+    - M'entraîner, à créer : k e^(ax) (tiré de v4 de `a3fa892a`) ; et les trois modèles neufs de « Me tester ».
+    - Me tester, à créer : polynôme (tiré de v1) ; produit (ax + b)e^(kx) (tiré de v2) ; exponentielle d'un trinôme.
+12. Convexité à partir des variations de f′ ou du signe de f″
+    - M'entraîner : `cfd13223`, `bf866011`, `a80a780f`.
+    - Me tester, à créer : tableau de variations de f′ (tiré de v4 de `cfd13223`) ; tableau de signes de f″.
+13. Convexité à partir de l'expression
+    - M'entraîner : `c4775a3a`, `11c4907f`.
+    - Me tester, à créer, f″ jamais donnée : degré 3 (tiré de v2 de `c4775a3a`) ; degré 4, f″ a deux racines (tiré de v3) ;
+      produit avec une exponentielle (tiré de v4, v5).
+14. Points d'inflexion par le calcul
+    - M'entraîner : `08f9ad7b`, `ec3e3311`.
+    - Me tester, à créer : degré 3, abscisse et ordonnée (tiré de v1, v4 de `08f9ad7b`) ; f″ s'annule deux fois, mais ne change
+      de signe qu'une fois (tiré de v2) ; avec une exponentielle (tiré de v3).
+
+**Lire la convexité sur un graphique : préparé, pas encore montré à David.** 10 modèles à créer, 44 en tout.
+
+15. Courbe de f
+    - M'entraîner : `37ce7759`, `98f9d4b2`.
+    - Me tester, à créer, intervalle et abscisse à écrire : un point d'inflexion ; deux points d'inflexion.
+16. Courbe de f′
+    - M'entraîner : `e3e19d28`, `9102bbb0`.
+    - Me tester, à créer : f′ a un sommet ; f′ a deux sommets.
+17. Courbe de f″
+    - M'entraîner : `225c8682`, `5ffe398a`.
+    - Me tester, à créer : f″ coupe l'axe deux fois ; f″ touche l'axe sans le traverser.
+18. Signe de f′(a) et de f″(a)
+    - M'entraîner : `91841156`.
+    - Me tester, à créer : les deux signes demandés au même point.
+19. Allure d'une courbe à partir d'un tableau
+    - M'entraîner : `21840f6c`, `02253f0a`.
+    - Me tester, à créer, quatre courbes proposées : tableau de f ; tableau de f′ ; tableau de f″.
+
+**Inégalités et problèmes : préparé, pas encore montré à David.** 10 modèles à créer, 54 en tout. `e814175b` écarté : ses v2 et
+v7 contiennent ln.
+
+20. Courbe, tangente, sécante
+    - M'entraîner : `12ed13ec`, `eeb72d3a`.
+    - Me tester, à créer : fonction convexe ou concave, position par rapport à une tangente et à une sécante ; au voisinage
+      d'un point, dont un point d'inflexion.
+21. Inégalité à l'aide d'une tangente
+    - M'entraîner : `0dedd3de`, `84fa055a` ; à créer : tangente donnée, quelle inégalité (tiré de v1, v3, v4 de `e814175b`).
+    - Me tester, à créer, sens et second membre à trouver : avec une exponentielle (tiré de v5) ; polynôme ou racine carrée
+      (tiré de v6).
+22. Inégalité à l'aide d'une sécante
+    - M'entraîner, à créer : équation de la sécante donnée ; et les deux modèles neufs de « Me tester ».
+    - Me tester, à créer : sécante à calculer, inégalité entre les deux points ; inégalité au milieu, f((a + b)/2).
+23. Situation concrète
+    - M'entraîner : `7b5a733c`, `08a60264` (dans des séries de Tle complémentaires aussi).
+    - Me tester, à créer, autres contextes : traduire une phrase (« la hausse ralentit ») par les signes de f′ et de f″ ;
+      calculer le point d'inflexion et dire ce qu'il signifie.
