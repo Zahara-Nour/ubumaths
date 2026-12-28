@@ -243,7 +243,8 @@
   n'est cassé, mais Svelte 5.63 signale environ 1 900 avertissements. À faire **quand peu de
   worktrees sont ouverts** (des centaines de fichiers touchés), une PR par étape :
   1. **`prettier` 3.10 et `prettier-plugin-svelte` 4.2**, écartés de #4670 : environ 330 fichiers à
-     reformater. D'ici là, la PR Dependabot qui les contient reste rouge au lint ;
+     reformater. D'ici là, la PR Dependabot qui les contient reste rouge au lint, et retient
+     les autres paquets du même groupe (`vite` dans #4747, 2026-12-28) ;
   2. **`{@const x = …}` → `{const x = $derived(…)}`** : 1 343 dans 283 fichiers, conversion
      automatique `npx sv migrate const`. Vérifier d'abord que `prettier` met bien en forme la
      nouvelle écriture ;
