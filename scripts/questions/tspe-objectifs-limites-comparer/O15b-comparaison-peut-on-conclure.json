@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\geqslant {{a}}x^{ {{n}} }+{{b}}$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\geqslant {{a}}x^{ {{n}} }+{{b}}$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -55,7 +55,7 @@
 			"hint": "Cherche la limite de l'autre membre. $f(x)$ est-il au-dessus ou au-dessous ?"
 		},
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\leqslant {{b}}-{{a}}x^{ {{n}} }$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\leqslant {{b}}-{{a}}x^{ {{n}} }$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -96,7 +96,7 @@
 			"hint": "Cherche la limite de l'autre membre. $f(x)$ est-il au-dessus ou au-dessous ?"
 		},
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\leqslant {{a}}x^{ {{n}} }+{{b}}$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\leqslant {{a}}x^{ {{n}} }+{{b}}$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -137,7 +137,7 @@
 			"hint": "Cherche la limite de l'autre membre. $f(x)$ est-il au-dessus ou au-dessous ?"
 		},
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\geqslant {{b}}-{{a}}x^{ {{n}} }$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\geqslant {{b}}-{{a}}x^{ {{n}} }$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
 			"variables": [
 				{
 					"name": "a",

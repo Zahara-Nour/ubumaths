@@ -57,7 +57,7 @@
 			"hint": "Cherche la limite du numérateur, puis celle du dénominateur."
 		},
 		{
-			"statement": "Soit $f$ la fonction définie pour $x$ assez grand en valeur absolue par $f(x)=\\dfrac{ {{a}}+\\frac{1}{x} }{ {{b}}-\\frac{1}{x^2} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"statement": "Soit $f$ la fonction définie sur ${{if:u>0|\\left]1\\,;+\\infty\\right[|\\left]-\\infty\\,;-1\\right[}}$ par $f(x)=\\dfrac{ {{a}}+\\dfrac{1}{x} }{ {{b}}-\\dfrac{1}{x^2} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -138,7 +138,7 @@
 			"hint": "Cherche la limite du numérateur, puis celle du dénominateur."
 		},
 		{
-			"statement": "Soit $f$ la fonction définie pour $x$ assez grand en valeur absolue par $f(x)=\\dfrac{ {{b}}-x }{ {{a}}+\\frac{1}{x} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"statement": "Soit $f$ la fonction définie sur ${{if:u>0|\\left]1\\,;+\\infty\\right[|\\left]-\\infty\\,;-1\\right[}}$ par $f(x)=\\dfrac{ {{b}}-x }{ {{a}}+\\dfrac{1}{x} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "a",

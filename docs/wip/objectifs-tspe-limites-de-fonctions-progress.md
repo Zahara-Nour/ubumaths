@@ -1,17 +1,18 @@
 ---
 title: Objectifs de « Décrire le comportement aux bords » (Tle spé)
 date: 2026-12-28
-status: étapes 1 et 2 validées ; étape 3, les 54 modèles neufs, en cours
+status: étapes 1 et 2 validées ; étape 3, les 54 modèles écrits, brouillons à créer
 ---
 
 # Objectifs du chapitre « Décrire le comportement aux bords : les limites de fonctions » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28 : 22 objectifs, paquets des cinq groupes.
-- **Prochaine action** : étape 3 : écrire les 54 modèles neufs (9, 12, 13, 10, 10), un dossier par groupe,
-  `scripts/questions/tspe-objectifs-limites-<groupe>/`.
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 54 modèles neufs sont écrits et vérifiés (PR des
+  fichiers seuls).
+- **Prochaine action** : une fois les brouillons créés, commiter les `id`, générer la migration de rangement
+  (`migration-rangement.ts`), puis relecture par David dans `/dev/modeles`.
+- **En attente de David** : lancer la création des brouillons des cinq dossiers `tspe-objectifs-limites-*`.
 - **Pièges** : `6d611634`, `806c10f4`, `04ec9518` et `a4d8dc52` ont aussi le niveau Tle complémentaires : ne pas les
   découper sur place. `tspe-suites` est mené en parallèle : ses objectifs 8, 10, 16 et 17 portent sur les limites de suites.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions`.
@@ -198,3 +199,14 @@ donc pas pris : sa v2 dérive e^(−(x − a)²).
     - M'entraîner : `c7aa6bcf` (Tle complémentaires seulement, déjà dans deux séries du chapitre), `2264c9b4`, `d5dc0cd2`.
     - Me tester, à créer, limite puis signification, contextes différents de ceux de l'entraînement : grandeur qui se
       stabilise ; quotient, comme un coût moyen ou une concentration, dont une limite nulle.
+
+## Étape 3 : les modèles neufs
+
+- Générateur : `docs/wip/questions/objectifs-tspe-limites/` (`g1.py` à `g5.py`, un par groupe ; `specs.sh <groupe>…` lance
+  les specs). Ne jamais corriger un JSON à la main ; relancé, il garde l'`id` du fichier. Passer prettier ensuite.
+- Contrôles : specs vertes (40 tirages par modèle), sonde des courbes à 0 problème, formules des aperçus toutes comprises.
+- Vus au format iPhone, en local : toutes les variations des 54 modèles, énoncé et correction, sur un tirage chacune. Les
+  réponses n'ont pas été saisies à la main : elles sont vérifiées par les specs.
+- Trouvé à l'écran, specs vertes : `\substack` n'est pas compris par MathLive (affiché en rouge) ; une fraction en exposant
+  est illisible au téléphone (écrite `/`).
+- Les tableaux à compléter défilent de côté sur téléphone, comme ceux du chapitre « Dérivation ».

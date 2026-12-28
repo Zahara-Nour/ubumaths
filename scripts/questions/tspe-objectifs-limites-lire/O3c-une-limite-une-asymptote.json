@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{s}}\\infty}f(x)={{b}}$. Cette limite montre que la courbe de $f$ a :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
+			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{s}}\\infty}f(x)={{b}}$. La courbe de $f$ a donc :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
 			"variables": [
 				{
 					"name": "s",
@@ -51,7 +51,7 @@
 			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
 		},
 		{
-			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{s}}\\infty$. Cette limite montre que la courbe de $f$ a :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
+			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{s}}\\infty$. La courbe de $f$ a donc :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
 			"variables": [
 				{
 					"name": "s",
@@ -88,7 +88,7 @@
 			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
 		},
 		{
-			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{s}}\\infty}f(x)={{t}}\\infty$. Cette limite montre que la courbe de $f$ a :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
+			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{s}}\\infty}f(x)={{t}}\\infty$. La courbe de $f$ a donc :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
 			"variables": [
 				{
 					"name": "s",
@@ -125,7 +125,7 @@
 			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
 		},
 		{
-			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{b}}$. Cette limite montre que la courbe de $f$ a :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
+			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{b}}$. La courbe de $f$ a donc :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
 			"variables": [
 				{
 					"name": "a",

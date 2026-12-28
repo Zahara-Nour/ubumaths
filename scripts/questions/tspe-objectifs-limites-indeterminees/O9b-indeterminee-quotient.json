@@ -93,7 +93,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Quand $x$ tend vers ${{a}}$, $\\dfrac{x^2-{{eval:a^2}}}{x-{{a}}}$ et $\\dfrac{x-{{a}}}{x^2-{{a}}x}$, sont de la forme $\\dfrac{0}{0}$.",
+					"Quand $x$ tend vers ${{a}}$, $\\dfrac{x^2-{{eval:a^2}}}{x-{{a}}}$ et $\\dfrac{x-{{a}}}{x^2-{{a}}x}$ sont de la forme $\\dfrac{0}{0}$.",
 					"Les autres se calculent par opérations."
 				]
 			},

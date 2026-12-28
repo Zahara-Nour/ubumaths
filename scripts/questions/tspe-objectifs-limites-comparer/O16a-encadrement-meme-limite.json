@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$${{L}}-\\dfrac{ {{a}} }{x}\\leqslant f(x)\\leqslant {{L}}+\\dfrac{ {{b}} }{x^2}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$${{L}}-\\dfrac{ {{a}} }{x}\\leqslant f(x)\\leqslant {{L}}+\\dfrac{ {{b}} }{x^2}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "L",
@@ -56,7 +56,7 @@
 			"hint": "Cherche la limite de chaque borne."
 		},
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$\\lvert f(x){{eval:-L;+}}\\rvert\\leqslant \\dfrac{ {{a}} }{x}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$\\lvert f(x){{eval:-L;+}}\\rvert\\leqslant \\dfrac{ {{a}} }{x}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "L",
@@ -94,7 +94,7 @@
 			"hint": "Que devient l'écart entre $f(x)$ et ce nombre quand $x$ devient très grand ?"
 		},
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x$ :\n\n$${{L}}-{{a}}\\mathrm{e}^{-x}\\leqslant f(x)\\leqslant {{L}}+{{b}}\\mathrm{e}^{-x}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"statement": "Pour tout réel $x$, une fonction $f$ vérifie :\n\n$${{L}}-{{a}}\\mathrm{e}^{-x}\\leqslant f(x)\\leqslant {{L}}+{{b}}\\mathrm{e}^{-x}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "L",

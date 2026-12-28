@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\mathrm{e}^{\\frac{ {{a}} }{x}}$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\mathrm{e}^{{{a}}/x }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "a",

@@ -22,10 +22,10 @@
 				},
 				{
 					"name": "n",
-					"expression": "1..4"
+					"expression": "2..4"
 				}
 			],
-			"conditions": ["n != 1"],
+			"conditions": [],
 			"blanks": [
 				{
 					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",

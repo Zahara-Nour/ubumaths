@@ -144,7 +144,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f'(x)={{eval:6*w*x^2-6*w*(p+q)*x+6*w*p*q}}$ : ce trinôme a pour racines ${{p}}$ et ${{q}}$, et le signe de ${{eval:6*w}}$ à l'extérieur des racines.",
+					"$f'(x)={{eval:6*w*x^2-6*w*(p+q)*x+6*w*p*q}}$ : ce trinôme a pour racines ${{p}}$ et ${{q}}$. Il est {{if:w>0|positif|négatif}} à l'extérieur des racines, {{if:w>0|négatif|positif}} entre elles.",
 					"En l'infini, $f(x)$ a la même limite que ${{eval:2*w*x^3}}$ : ${{if:w>0|-\\infty|+\\infty}}$ en $-\\infty$ et ${{if:w>0|+\\infty|-\\infty}}$ en $+\\infty$.",
 					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:-w>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|+|-}}\n\nvariation: f(x)\n  -inf: {{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}\n  {{p}}: {{y}}, {{if:w>0|top|bottom}}\n  {{q}}: {{v}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```"
 				]

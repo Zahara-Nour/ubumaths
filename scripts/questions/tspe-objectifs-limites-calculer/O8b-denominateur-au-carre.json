@@ -61,7 +61,7 @@
 			"correction": {
 				"steps": [
 					"Le dénominateur est un carré : il tend vers $0$ en restant positif des deux côtés.",
-					"$f(x)$ tend donc vers ${{if:k>0|+\\infty|-\\infty}}$ à gauche et vers ${{if:k>0|+\\infty|-\\infty}}$ à droite."
+					"$f(x)$ tend donc vers ${{if:k>0|+\\infty|-\\infty}}$ des deux côtés."
 				]
 			},
 			"hint": "Cherche la limite du numérateur, puis le signe du dénominateur de chaque côté de ${{a}}$."
@@ -118,7 +118,7 @@
 			"correction": {
 				"steps": [
 					"Le dénominateur est un carré : il tend vers $0$ en restant positif des deux côtés.",
-					"Ajouter ${{b}}$ ne change pas une limite infinie. $f(x)$ tend donc vers ${{if:k>0|+\\infty|-\\infty}}$ à gauche et vers ${{if:k>0|+\\infty|-\\infty}}$ à droite."
+					"Ajouter ${{b}}$ ne change pas une limite infinie. $f(x)$ tend donc vers ${{if:k>0|+\\infty|-\\infty}}$ des deux côtés."
 				]
 			},
 			"hint": "Cherche la limite du numérateur, puis le signe du dénominateur de chaque côté de ${{a}}$."

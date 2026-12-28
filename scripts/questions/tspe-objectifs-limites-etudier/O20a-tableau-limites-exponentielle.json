@@ -84,7 +84,7 @@
 				},
 				{
 					"name": "m",
-					"expression": "2..5;±"
+					"expression": "3..6"
 				},
 				{
 					"name": "b",

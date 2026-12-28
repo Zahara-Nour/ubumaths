@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\geqslant {{a}}x^2{{b;+}}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\geqslant {{a}}x^2{{b;+}}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -52,7 +52,7 @@
 			"hint": "Cherche la limite de l'autre membre de l'inégalité, puis compare."
 		},
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x$ :\n\n$$f(x)\\leqslant {{k}}x{{c;+}}$$\n\n$\\displaystyle\\lim_{x\\to{{if:k>0|-|+}}\\infty}f(x)=?$",
+			"statement": "Pour tout réel $x$, une fonction $f$ vérifie :\n\n$$f(x)\\leqslant {{k}}x{{c;+}}$$\n\n$\\displaystyle\\lim_{x\\to{{if:k>0|-|+}}\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "k",
@@ -90,7 +90,7 @@
 			"hint": "Cherche la limite de l'autre membre de l'inégalité, puis compare."
 		},
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\geqslant \\mathrm{e}^{x}-{{a}}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\geqslant \\mathrm{e}^{x}-{{a}}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -124,7 +124,7 @@
 			"hint": "Cherche la limite de l'autre membre de l'inégalité, puis compare."
 		},
 		{
-			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\leqslant {{b}}-{{a}}\\sqrt{x}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\leqslant {{b}}-{{a}}\\sqrt{x}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "a",

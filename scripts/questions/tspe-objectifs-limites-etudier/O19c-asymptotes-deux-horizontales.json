@@ -70,8 +70,8 @@
 			],
 			"correction": {
 				"steps": [
-					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ : $f(x)$ tend vers ${{m}}$, quotient de ${{b}}$ par ${{d}}$.",
-					"En $+\\infty$, on factorise par $\\mathrm{e}^x$ et on simplifie : $f(x)$ tend vers ${{a}}$."
+					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ : $f(x)$ tend vers ${{m}}$, quotient de ${{b}}$ par ${{d}}$. L'asymptote a pour équation $y={{m}}$.",
+					"En $+\\infty$, on factorise par $\\mathrm{e}^x$ et on simplifie : $f(x)$ tend vers ${{a}}$. L'asymptote a pour équation $y={{a}}$."
 				]
 			},
 			"hint": "Cherche la limite en $-\\infty$, puis en $+\\infty$ : l'exponentielle ne se comporte pas de la même façon."
@@ -125,8 +125,8 @@
 			],
 			"correction": {
 				"steps": [
-					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ : le dénominateur tend vers $1$, donc $f(x)$ tend vers ${{eval:a+k}}$.",
-					"En $+\\infty$, le quotient tend vers $0$ : $f(x)$ tend vers ${{a}}$."
+					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ : le dénominateur tend vers $1$, donc $f(x)$ tend vers ${{eval:a+k}}$. L'asymptote a pour équation $y={{eval:a+k}}$.",
+					"En $+\\infty$, le quotient tend vers $0$ : $f(x)$ tend vers ${{a}}$. L'asymptote a pour équation $y={{a}}$."
 				]
 			},
 			"hint": "Cherche la limite en $-\\infty$, puis en $+\\infty$ : l'exponentielle ne se comporte pas de la même façon."
