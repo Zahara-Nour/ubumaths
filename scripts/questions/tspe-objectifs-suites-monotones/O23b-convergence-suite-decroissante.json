@@ -1,0 +1,101 @@
+{
+	"id": "4545da50-aba0-4ce1-b7e6-6e8797eaf0d7",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-385"
+	},
+	"title": "Remettre dans l'ordre la démonstration d'une convergence : cas 2",
+	"description": "Suite décroissante.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=7$ et $u_{n+1}=\\sqrt{u_n+2}$. On démontre qu'elle converge. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On note $P(n)$ : « $2\\leqslant u_{n+1}\\leqslant u_n$ ».\n- $u_0=7$ et $u_1=3$, donc $P(0)$ est vraie.\n- Soit $k$ un entier naturel tel que $2\\leqslant u_{k+1}\\leqslant u_k$.\n- On ajoute $2$, puis on prend la racine : $2\\leqslant u_{k+2}\\leqslant u_{k+1}$, donc $P(k+1)$ est vraie.\n- Par récurrence, $(u_n)$ est décroissante et minorée par $2$.\n- D'après le théorème de convergence monotone, $(u_n)$ converge.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La récurrence montre que la suite est monotone et bornée.",
+					"Le théorème de convergence monotone ne s'applique qu'après."
+				]
+			},
+			"hint": "D'abord la récurrence en entier, puis ce qu'elle dit de la suite, puis le théorème."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=10$ et $u_{n+1}=0{,}4u_n+3$. On démontre qu'elle converge. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On note $P(n)$ : « $5\\leqslant u_{n+1}\\leqslant u_n$ ».\n- $u_0=10$ et $u_1=7$, donc $P(0)$ est vraie.\n- Soit $k$ un entier naturel tel que $5\\leqslant u_{k+1}\\leqslant u_k$.\n- On multiplie par $0{,}4$, puis on ajoute $3$ : $5\\leqslant u_{k+2}\\leqslant u_{k+1}$, donc $P(k+1)$ est vraie.\n- Par récurrence, $(u_n)$ est décroissante et minorée par $5$.\n- D'après le théorème de convergence monotone, $(u_n)$ converge.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La récurrence montre que la suite est monotone et bornée.",
+					"Le théorème de convergence monotone ne s'applique qu'après."
+				]
+			},
+			"hint": "D'abord la récurrence en entier, puis ce qu'elle dit de la suite, puis le théorème."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "4", "1", "2", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5", "4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5", "4", "1", "2", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

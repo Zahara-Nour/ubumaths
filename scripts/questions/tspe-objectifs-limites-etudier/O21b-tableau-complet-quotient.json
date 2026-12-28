@@ -1,0 +1,213 @@
+{
+	"id": "efe56aa3-b840-42d4-b76a-db6a595b7f6b",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limite en un point",
+		"point": "TSPE-573"
+	},
+	"title": "Dresser un tableau de variations avec les limites : cas 2",
+	"description": "Quotient avec une valeur interdite.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\left\\{ {{r}} \\right\\}$ par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{x{{eval:-r;+}}}$.\n\nComplète son tableau de variations, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-N>0|+|-}}\n  {{r}}: ||\n  {{r}},+inf: ?{{if:-N>0|+|-}}\n\nvariation: f(x)\n  -inf: ?{{a}}, {{if:N>0|top|bottom}}\n  {{r}}: ||, ?{{if:-N>0|+inf|-inf}}, {{if:N>0|bottom|top}}, ?{{if:N>0|+inf|-inf}}, {{if:N>0|top|bottom}}\n  +inf: ?{{a}}, {{if:N>0|bottom|top}}\n  -inf,{{r}}: ?flèche\n  {{r}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "N",
+					"expression": "eval:a*r+b"
+				}
+			],
+			"conditions": ["N != 0", "abs(a) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-b/r}}",
+							"label": "Termes constants",
+							"message": "En l'infini, ce sont les termes en $x$ qui comptent."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Un seul étage",
+							"message": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise par $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:N>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "À gauche de ${{r}}$, le dénominateur est négatif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:N>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "À droite de ${{r}}$, le dénominateur est positif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-b/r}}",
+							"label": "Termes constants",
+							"message": "En l'infini, ce sont les termes en $x$ qui comptent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{eval:-N}} }{\\left(x{{eval:-r;+}}\\right)^2}$, toujours {{if:N>0|négative|positive}}.",
+					"En l'infini, on factorise par $x$ : $f(x)$ tend vers ${{a}}$.",
+					"Quand $x$ tend vers ${{r}}$, le numérateur tend vers ${{N}}$ ; le dénominateur est négatif à gauche et positif à droite.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:-N>0|+|-}}\n  {{r}}: ||\n  {{r}},+inf: {{if:-N>0|+|-}}\n\nvariation: f(x)\n  -inf: {{a}}, {{if:N>0|top|bottom}}\n  {{r}}: ||, {{if:-N>0|+inf|-inf}}, {{if:N>0|bottom|top}}, {{if:N>0|+inf|-inf}}, {{if:N>0|top|bottom}}\n  +inf: {{a}}, {{if:N>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "Dérive $f$, étudie le signe de $f'(x)$, puis cherche les limites."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"r": "2",
+				"N": "7"
+			},
+			"answers": ["-", "-", "3", "↘", "-\\infty", "+\\infty", "↘", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes constants (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"r": "2",
+				"N": "7"
+			},
+			"answers": ["-", "-", "-\\frac{1}{2}", "↘", "-\\infty", "+\\infty", "↘", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En l'infini, ce sont les termes en $x$ qui comptent."
+			}
+		},
+		{
+			"description": "Un seul étage (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"r": "2",
+				"N": "7"
+			},
+			"answers": ["-", "-", "+\\infty", "↘", "-\\infty", "+\\infty", "↘", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise par $x$."
+			}
+		},
+		{
+			"description": "Signe (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"r": "2",
+				"N": "7"
+			},
+			"answers": ["-", "-", "3", "↘", "+\\infty", "+\\infty", "↘", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche de $2$, le dénominateur est négatif."
+			}
+		},
+		{
+			"description": "Signe (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"r": "2",
+				"N": "7"
+			},
+			"answers": ["-", "-", "3", "↘", "-\\infty", "-\\infty", "↘", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À droite de $2$, le dénominateur est positif."
+			}
+		},
+		{
+			"description": "Termes constants (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"r": "2",
+				"N": "7"
+			},
+			"answers": ["-", "-", "3", "↘", "-\\infty", "+\\infty", "↘", "-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En l'infini, ce sont les termes en $x$ qui comptent."
+			}
+		},
+		{
+			"description": "variations inversées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"r": "2",
+				"N": "7"
+			},
+			"answers": ["+", "+", "3", "↗", "+\\infty", "-\\infty", "↗", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

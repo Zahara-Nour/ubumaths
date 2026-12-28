@@ -1,0 +1,132 @@
+{
+	"id": "94b4c7f1-79e4-4263-8971-7a6a5ca63af0",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-394"
+	},
+	"title": "Dériver un produit : cas 1",
+	"description": "Affine × second degré.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "warn"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{eval:a*x+b}})(x^2{{c;+}})$.\n\nSous forme développée et réduite, $f'(x)=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*a*x^2+2*b*x+a*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}x",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{eval:a*x^2+a*c}}",
+							"label": "uv′ oublié",
+							"message": "Il manque le terme $uv'$ : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{eval:2*a*x^2+2*b*x}}",
+							"label": "u′v oublié",
+							"message": "Il manque le terme $u'v$ : $(uv)'=u'v+uv'$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est un produit $uv$, avec $u(x)={{eval:a*x+b}}$ et $v(x)=x^2{{c;+}}$ : $(uv)'=u'v+uv'$.",
+					"$f'(x)={{a}}(x^2{{c;+}})+({{eval:a*x+b}})\\times2x$.",
+					"Donc $f'(x)={{eval:3*a*x^2+2*b*x+a*c}}$."
+				]
+			},
+			"hint": "Nomme les deux facteurs $u$ et $v$, puis dérive chacun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["6x^2+6x-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["4x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "uv′ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["2x^2-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le terme $u v'$ : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "u′v oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["4x^2+6x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le terme $u' v$ : $(uv)'=u'v+uv'$."
+			}
+		}
+	]
+}

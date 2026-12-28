@@ -1,0 +1,556 @@
+{
+	"migration": "supabase/migrations/20261228060321_questions_1spe_objectifs_hasard_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f6af5e47-f660-40ce-a688-02164b6fd2df",
+			"title": "Quelle probabilité décrit la phrase : cas 1",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O1a-phrase-1.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-395"]
+		},
+		{
+			"id": "a694b7f7-cc77-455b-9980-3276e2537254",
+			"title": "Quelle probabilité décrit la phrase : cas 2",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O1b-phrase-2.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-395"]
+		},
+		{
+			"id": "d641fc64-0e8b-4e2c-a763-17c1057fa20f",
+			"title": "Quelle probabilité décrit la phrase : cas 3",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O1c-phrase-3.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-395"]
+		},
+		{
+			"id": "9afaf63d-6c25-4cb6-945c-02e4f86cf28e",
+			"title": "Tableau croisé : probabilité de B sachant A",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O2a-tableau-sachant-la-ligne.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "tableaux croisés",
+			"points": ["2-396"]
+		},
+		{
+			"id": "95da97a4-e50a-472d-a8ac-29749cacc80c",
+			"title": "Tableau croisé sans totaux : parmi les…",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O2b-tableau-parmi-sans-totaux.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "tableaux croisés",
+			"points": ["2-396"]
+		},
+		{
+			"id": "15216ac9-b58a-4774-982f-17fb5d8b68e3",
+			"title": "Calculer P(A et B) avec P(A) et P(B sachant A)",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O3a-intersection-decimaux-fractions.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "c199622b-8b8f-4127-a032-b9762e1e336a",
+			"title": "Calculer P(A et B) : bien choisir le produit",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O3b-intersection-choisir-le-produit.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "e4e08488-b70a-4bbd-9121-a6ee7d8569d5",
+			"title": "Probabilité d'un « et » : énoncé en pourcentages",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O3c-intersection-pourcentages.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "e0517333-8162-442c-8e9c-7591034bb4bf",
+			"title": "Calculer P(B sachant A) avec P(A) et P(A et B)",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O4a-conditionnelle-decimaux-fractions.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "77dbd7ee-96e4-41a9-bee8-a7729965d571",
+			"title": "Probabilité conditionnelle : bien choisir le quotient",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O4b-conditionnelle-choisir-le-quotient.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "cd9bec57-790f-4b2c-9d55-997aa9db246f",
+			"title": "Probabilité conditionnelle : énoncé en pourcentages",
+			"fichier": "1spe-objectifs-hasard-conditionnelles/O4c-conditionnelle-pourcentages.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["2-390"]
+		},
+		{
+			"id": "4bea8daf-d15f-4bd9-8ddd-15e59a7d8a73",
+			"title": "Compléter un arbre pondéré : cas 1",
+			"fichier": "1spe-objectifs-hasard-arbres/O5a-completer-l-arbre.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-393"]
+		},
+		{
+			"id": "73bd7b5d-1941-4993-8609-2592067d3ff9",
+			"title": "Compléter un arbre pondéré : cas 2",
+			"fichier": "1spe-objectifs-hasard-arbres/O5b-completer-l-arbre-contraire.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "arbres pondérés",
+			"points": ["2-393"]
+		},
+		{
+			"id": "67b2b543-2a0d-4fd1-ab44-ed3476e3c2a5",
+			"title": "Reconnaître une partition de l'univers : cas 1",
+			"fichier": "1spe-objectifs-hasard-arbres/O6a-partition-1.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-337"]
+		},
+		{
+			"id": "a9114e35-fa9b-4c7c-b041-1769e668f407",
+			"title": "Reconnaître une partition de l'univers : cas 2",
+			"fichier": "1spe-objectifs-hasard-arbres/O6b-partition-2.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-337"]
+		},
+		{
+			"id": "dbd62226-0085-4127-a2a5-0bdfc78836e3",
+			"title": "Reconnaître une partition de l'univers : cas 3",
+			"fichier": "1spe-objectifs-hasard-arbres/O6c-partition-3.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-337"]
+		},
+		{
+			"id": "d9644b58-2c0d-46ee-acc9-58826b5a6727",
+			"title": "Probabilité d'un évènement au bout de plusieurs branches : arbre 1",
+			"fichier": "1spe-objectifs-hasard-arbres/O7a-probabilites-totales-deux.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-340"]
+		},
+		{
+			"id": "65523dd1-1124-4f6c-a12b-5f5f94498068",
+			"title": "Probabilité d'un évènement au bout de plusieurs branches : arbre 2",
+			"fichier": "1spe-objectifs-hasard-arbres/O7b-probabilites-totales-trois.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-340"]
+		},
+		{
+			"id": "17af849c-49dd-4c31-b688-71dede12e932",
+			"title": "Probabilité manquante dans un arbre : cas 1",
+			"fichier": "1spe-objectifs-hasard-arbres/O8a-inconnue-au-premier-niveau.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-340"]
+		},
+		{
+			"id": "74e0407b-8ad0-45b3-8a4f-844483e7fc1c",
+			"title": "Probabilité manquante dans un arbre : cas 2",
+			"fichier": "1spe-objectifs-hasard-arbres/O8b-inconnue-au-second-niveau.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-340"]
+		},
+		{
+			"id": "3de32945-7ac2-4d67-ae30-f9a7b56858e4",
+			"title": "Remonter un arbre : cas 1",
+			"fichier": "1spe-objectifs-hasard-arbres/O9a-remonter-l-arbre-1.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-340"]
+		},
+		{
+			"id": "3443eeb2-7cd7-42c9-8886-db76fb1b898d",
+			"title": "Remonter un arbre : cas 2",
+			"fichier": "1spe-objectifs-hasard-arbres/O9b-remonter-l-arbre-2.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "probabilités totales",
+			"points": ["1SPE-340"]
+		},
+		{
+			"id": "fcddb1e8-4fe3-408c-8e51-4c41195c457a",
+			"title": "Deux évènements sont-ils indépendants : cas 1",
+			"fichier": "1spe-objectifs-hasard-repetitions/O11a-independants-1.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1SPE-424"]
+		},
+		{
+			"id": "0df1d9d2-3a70-4b98-8d0f-8e22c382c56a",
+			"title": "Deux évènements sont-ils indépendants : cas 2",
+			"fichier": "1spe-objectifs-hasard-repetitions/O11b-independants-2.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1SPE-424"]
+		},
+		{
+			"id": "5d747014-8f5a-494b-9a0a-2df121e3abf0",
+			"title": "Deux évènements sont-ils indépendants : cas 3",
+			"fichier": "1spe-objectifs-hasard-repetitions/O11c-independants-3.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1SPE-424"]
+		},
+		{
+			"id": "903b9fd5-336f-4b40-8ec5-4d6a3bda5f2b",
+			"title": "Utiliser l'indépendance : retrouver une probabilité",
+			"fichier": "1spe-objectifs-hasard-repetitions/O12a-independance-retrouver.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1SPE-341"]
+		},
+		{
+			"id": "b78c1386-4f87-4fd4-b957-614daf5c8aa1",
+			"title": "Utiliser l'indépendance avec un évènement contraire",
+			"fichier": "1spe-objectifs-hasard-repetitions/O12b-independance-contraire.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "indépendance",
+			"points": ["1SPE-341"]
+		},
+		{
+			"id": "dd63a30a-1a9e-49c5-853a-acf108b8a15d",
+			"title": "Compléter l'arbre de deux tirages avec remise",
+			"fichier": "1spe-objectifs-hasard-repetitions/O13-arbre-deux-tirages-avec-remise.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-342"]
+		},
+		{
+			"id": "5ad205ea-893b-48be-81c3-957350d8d714",
+			"title": "Compléter le tableau de deux épreuves : issues",
+			"fichier": "1spe-objectifs-hasard-repetitions/O14a-tableau-des-issues.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-425"]
+		},
+		{
+			"id": "d0152c74-be9a-4630-b696-4c7ce07feee5",
+			"title": "Compléter le tableau de deux épreuves : probabilités",
+			"fichier": "1spe-objectifs-hasard-repetitions/O14b-tableau-des-probabilites.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-425"]
+		},
+		{
+			"id": "e4ba29cd-e0bc-42c9-ad65-7396a9565b37",
+			"title": "Deux épreuves indépendantes : exactement une réussite",
+			"fichier": "1spe-objectifs-hasard-repetitions/O15a-exactement-une-fois.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-338"]
+		},
+		{
+			"id": "b5f50964-96b4-41a5-a37c-c8c6b873639d",
+			"title": "Deux épreuves indépendantes : somme de deux dés",
+			"fichier": "1spe-objectifs-hasard-repetitions/O15b-somme-de-deux-des.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-423"]
+		},
+		{
+			"id": "4c79583b-c4b9-4ca3-8323-ffc843c2222f",
+			"title": "Arbre d'une épreuve répétée trois fois",
+			"fichier": "1spe-objectifs-hasard-repetitions/O16a-arbre-trois-epreuves.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-343"]
+		},
+		{
+			"id": "9dc2432e-3f29-4b8d-807c-1d4a70639fca",
+			"title": "Arbre d'une épreuve répétée quatre fois",
+			"fichier": "1spe-objectifs-hasard-repetitions/O16b-arbre-quatre-epreuves.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-343"]
+		},
+		{
+			"id": "8e705807-02e6-4f0e-a716-c983852969dd",
+			"title": "Probabilité d'une épreuve répétée : cas 1",
+			"fichier": "1spe-objectifs-hasard-repetitions/O17a-repetition-1.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-426"]
+		},
+		{
+			"id": "b0734588-0222-4fa7-a54a-2995b102d4a8",
+			"title": "Probabilité d'une épreuve répétée : cas 2",
+			"fichier": "1spe-objectifs-hasard-repetitions/O17b-repetition-2.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-426"]
+		},
+		{
+			"id": "ce25e6b7-def4-40cc-a1c3-a9886118836a",
+			"title": "Probabilité d'une épreuve répétée : cas 3",
+			"fichier": "1spe-objectifs-hasard-repetitions/O17c-repetition-3.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["1SPE-426"]
+		},
+		{
+			"id": "c228c419-8c19-45a8-ae2f-fa9656403030",
+			"title": "Valeurs possibles d'une variable aléatoire : cas 1",
+			"fichier": "1spe-objectifs-hasard-variables/O18a-valeurs-mise-a-retirer.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": null,
+			"points": ["1SPE-354"]
+		},
+		{
+			"id": "4643b941-8993-44c9-bf40-703bfba02bb8",
+			"title": "Valeurs possibles d'une variable aléatoire : cas 2",
+			"fichier": "1spe-objectifs-hasard-variables/O18b-valeurs-gain-cumule.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": null,
+			"points": ["1SPE-354"]
+		},
+		{
+			"id": "45981bfb-bc53-4ba7-b1c3-4a24299b60d6",
+			"title": "De la phrase à la notation : cas 1",
+			"fichier": "1spe-objectifs-hasard-variables/O19a-phrase-vers-notation-1.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-429"]
+		},
+		{
+			"id": "bb974bc5-6336-4875-a21f-5697fe77b0dc",
+			"title": "De la phrase à la notation : cas 2",
+			"fichier": "1spe-objectifs-hasard-variables/O19b-phrase-vers-notation-2.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-429"]
+		},
+		{
+			"id": "332e79e1-0474-46f3-8c8b-b1946e1ac3f4",
+			"title": "De la notation à la phrase",
+			"fichier": "1spe-objectifs-hasard-variables/O19c-notation-vers-phrase.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-430"]
+		},
+		{
+			"id": "e8528f8a-dc6e-4a37-abfa-95e928510d7a",
+			"title": "Donner la loi d'une variable aléatoire : cas 1",
+			"fichier": "1spe-objectifs-hasard-variables/O20a-loi-gain-apres-mise.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-355"]
+		},
+		{
+			"id": "ffe96da4-20b7-416b-af33-f31495bd4c0c",
+			"title": "Donner la loi d'une variable aléatoire : cas 2",
+			"fichier": "1spe-objectifs-hasard-variables/O20b-loi-nombre-de-succes.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-355"]
+		},
+		{
+			"id": "e4fec16a-57d6-429e-8065-d9b8d5ecee49",
+			"title": "Donner la loi d'une variable aléatoire : cas 3",
+			"fichier": "1spe-objectifs-hasard-variables/O20c-loi-deux-des.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-355"]
+		},
+		{
+			"id": "38f67eda-d7bb-429f-bce3-60849433ac78",
+			"title": "Calculer une probabilité à partir d'une loi : cas 1",
+			"fichier": "1spe-objectifs-hasard-variables/O21a-inegalite-1.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-428"]
+		},
+		{
+			"id": "392935a0-332e-4cd4-9f5e-246d6c0f8d0e",
+			"title": "Calculer une probabilité à partir d'une loi : cas 2",
+			"fichier": "1spe-objectifs-hasard-variables/O21b-inegalite-2.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-428"]
+		},
+		{
+			"id": "b24d3d23-6981-4222-b948-791a830cc579",
+			"title": "Calculer une probabilité à partir d'une loi : cas 3",
+			"fichier": "1spe-objectifs-hasard-variables/O21c-inegalite-3.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-428"]
+		},
+		{
+			"id": "34cc3661-49c1-4446-a392-d9cd32a9fc44",
+			"title": "Compléter une loi : cas 1",
+			"fichier": "1spe-objectifs-hasard-variables/O22a-loi-une-probabilite-manque.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-348"]
+		},
+		{
+			"id": "37434dc3-b613-43da-b1a8-e3663fab3c28",
+			"title": "Compléter une loi : cas 2",
+			"fichier": "1spe-objectifs-hasard-variables/O22b-loi-en-fonction-de-p.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "loi d'une variable aléatoire",
+			"points": ["1SPE-348"]
+		},
+		{
+			"id": "14c3c54d-ab95-4f72-9a9b-342f0253fb9a",
+			"title": "Espérance de aX + b : cas 1",
+			"fichier": "1spe-objectifs-hasard-esperance/O25a-linearite-donnee.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-351"]
+		},
+		{
+			"id": "794670e6-30d4-4ffa-9e44-3529260a8e53",
+			"title": "Espérance de aX + b : cas 2",
+			"fichier": "1spe-objectifs-hasard-esperance/O25b-linearite-situation.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-351"]
+		},
+		{
+			"id": "fa04c28f-bc8d-44d8-9f2a-2c64c23c213d",
+			"title": "Un jeu est-il favorable au joueur ?",
+			"fichier": "1spe-objectifs-hasard-esperance/O26-esperance-puis-conclusion.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-358"]
+		},
+		{
+			"id": "6e7f61e1-7dc5-486f-b34e-d1afcd12539c",
+			"title": "Trouver le prix qui annule le bénéfice moyen",
+			"fichier": "1spe-objectifs-hasard-esperance/O27-prix-qui-annule-le-benefice.json",
+			"branche": "Probabilités",
+			"notion": "Variables aléatoires",
+			"sousNotion": "espérance",
+			"points": ["1SPE-358"]
+		},
+		{
+			"id": "3d8ffad5-230e-454a-947f-9f7e583a9a0d",
+			"title": "Simuler une variable aléatoire en Python : cas 1",
+			"fichier": "1spe-objectifs-hasard-simulations/O30a-simuler-1.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["1SPE-362"]
+		},
+		{
+			"id": "eee0313c-8c5e-4a3e-bb7b-75710278e8fe",
+			"title": "Simuler une variable aléatoire en Python : cas 2",
+			"fichier": "1spe-objectifs-hasard-simulations/O30b-simuler-2.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["1SPE-362"]
+		},
+		{
+			"id": "0ffe278d-ae88-4f0b-a7cc-7cfd6af01719",
+			"title": "Écrire en Python la moyenne d'un échantillon",
+			"fichier": "1spe-objectifs-hasard-simulations/O31-ecrire-la-moyenne.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "simulation",
+			"points": ["1SPE-363"]
+		},
+		{
+			"id": "8bb5bcf5-cc36-45f0-a59a-2838982f4a5d",
+			"title": "Écart entre moyenne et espérance : cas 1",
+			"fichier": "1spe-objectifs-hasard-simulations/O32a-ecart-moyenne-donnee.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["1SPE-364"]
+		},
+		{
+			"id": "51dd6657-3c78-47bd-8dfd-4c49a86f7b4b",
+			"title": "Écart entre moyenne et espérance : cas 2",
+			"fichier": "1spe-objectifs-hasard-simulations/O32b-ecart-valeurs-donnees.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["1SPE-364"]
+		},
+		{
+			"id": "a6861c37-f438-43c5-a49f-28e75e7d14f8",
+			"title": "Proportion de moyennes proches de l'espérance",
+			"fichier": "1spe-objectifs-hasard-simulations/O33a-proportion-a-la-main.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["1SPE-365"]
+		},
+		{
+			"id": "4395be11-82c4-4c7f-872e-3594e832f5df",
+			"title": "Écrire en Python la proportion de moyennes proches de l'espérance",
+			"fichier": "1spe-objectifs-hasard-simulations/O33b-proportion-en-python.json",
+			"branche": "Statistiques",
+			"notion": "Échantillonnage",
+			"sousNotion": "fluctuation",
+			"points": ["1SPE-365"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,329 @@
+{
+	"id": "3c51311e-d61b-40f4-89b3-c4193f49c582",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TSPE-383"
+	},
+	"title": "Trouver la limite d'une suite qui contient des puissances : cas 4",
+	"description": "Quotient de puissances.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{b}}^n}{ {{a}}^n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b+d"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Mauvais terme dominant",
+							"message": "Compare les raisons : quelle puissance grandit le plus vite ?"
+						},
+						{
+							"answer": "1",
+							"label": "Infini sur infini",
+							"message": "Un infini divisé par un infini ne donne pas toujours $1$."
+						},
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Exposant oublié",
+							"message": "Le quotient lui-même est élevé à la puissance $n$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=\\left(\\dfrac{ {{b}} }{ {{a}} }\\right)^n$, et cette raison est entre $0$ et $1$.",
+					"La suite tend vers $0$."
+				]
+			},
+			"hint": "Écris le quotient avec une seule puissance, ou mets en facteur la plus grande."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{c}}\\times{{a}}^n+{{m}}}{ {{a}}^n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+m}}",
+							"label": "n remplacé par 0",
+							"message": "C'est $u_0$ : ici, $n$ devient très grand."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite du numérateur",
+							"message": "Le dénominateur a lui aussi une limite infinie."
+						},
+						{
+							"answer": "0",
+							"label": "Limite du dénominateur",
+							"message": "Le numérateur a lui aussi une limite infinie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n={{c}}+\\dfrac{ {{m}} }{ {{a}}^n}$.",
+					"${{a}}^n$ tend vers $+\\infty$, donc $u_n$ tend vers ${{c}}$."
+				]
+			},
+			"hint": "Écris le quotient avec une seule puissance, ou mets en facteur la plus grande."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}}^n-{{b}}^n}{ {{a}}^n+{{b}}^n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b+d"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "n remplacé par 0",
+							"message": "C'est $u_0$ : ici, $n$ devient très grand."
+						},
+						{
+							"answer": "-1",
+							"label": "Mauvais terme dominant",
+							"message": "Compare les raisons : quelle puissance grandit le plus vite ?"
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite du numérateur",
+							"message": "Le dénominateur a lui aussi une limite infinie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On met ${{a}}^n$ en facteur, en haut et en bas : $u_n=\\dfrac{1-\\left(\\frac{ {{b}} }{ {{a}} }\\right)^n}{1+\\left(\\frac{ {{b}} }{ {{a}} }\\right)^n}$.",
+					"$\\left(\\dfrac{ {{b}} }{ {{a}} }\\right)^n$ tend vers $0$, donc $u_n$ tend vers $1$."
+				]
+			},
+			"hint": "Écris le quotient avec une seule puissance, ou mets en facteur la plus grande."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais terme dominant",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"a": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les raisons : quelle puissance grandit le plus vite ?"
+			}
+		},
+		{
+			"description": "Infini sur infini",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un infini divisé par un infini ne donne pas toujours $1$."
+			}
+		},
+		{
+			"description": "Exposant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"a": "3"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient lui-même est élevé à la puissance $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "4",
+				"m": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n remplacé par 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "4",
+				"m": "7"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "Limite du numérateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "4",
+				"m": "7"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur a lui aussi une limite infinie."
+			}
+		},
+		{
+			"description": "Limite du dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "4",
+				"m": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur a lui aussi une limite infinie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n remplacé par 0",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "Mauvais terme dominant",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"a": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les raisons : quelle puissance grandit le plus vite ?"
+			}
+		},
+		{
+			"description": "Limite du numérateur",
+			"variationIndex": 2,
+			"variables": {
+				"b": "2",
+				"d": "1",
+				"a": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur a lui aussi une limite infinie."
+			}
+		}
+	]
+}

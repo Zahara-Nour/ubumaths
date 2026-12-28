@@ -1,0 +1,349 @@
+{
+	"id": "813d918b-750a-4e4f-9c79-f43fac516373",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-282"
+	},
+	"title": "Trouver les extremums locaux : cas 2",
+	"description": "Dérivée nulle : avec ou sans extremum.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=(x{{eval:-a;+}})^3{{c;+}}$.\n\n$f'({{a}})=?$\n\nEn ${{a}}$, la fonction $f$ :\n\n```choix\nmelanger: non\n- admet un maximum local\n- admet un minimum local\n- n'admet pas d'extremum local\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Image",
+							"message": "C'est l'image : on demande le nombre dérivé."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Maximum",
+							"message": "Une dérivée nulle ne suffit pas : regarde si $f'(x)$ change de signe."
+						},
+						{
+							"answer": "1",
+							"label": "Minimum",
+							"message": "Une dérivée nulle ne suffit pas : regarde si $f'(x)$ change de signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3(x{{eval:-a;+}})^2$, donc $f'({{a}})=0$.",
+					"$f'(x)$ est positif des deux côtés de ${{a}}$ : il ne change pas de signe, $f$ n'a pas d'extremum local."
+				]
+			},
+			"hint": "Calcule $f'(x)$ et regarde son signe de chaque côté."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:w*x^3-3*w*a*x^2+3*w*a^2*x+c}}$.\n\n$f'({{a}})=?$\n\nEn ${{a}}$, la fonction $f$ :\n\n```choix\nmelanger: non\n- admet un maximum local\n- admet un minimum local\n- n'admet pas d'extremum local\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "y",
+					"expression": "eval:w*a^3+c"
+				}
+			],
+			"conditions": ["y != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Image",
+							"message": "C'est l'image : on demande le nombre dérivé."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Maximum",
+							"message": "Une dérivée nulle ne suffit pas : regarde si $f'(x)$ change de signe."
+						},
+						{
+							"answer": "1",
+							"label": "Minimum",
+							"message": "Une dérivée nulle ne suffit pas : regarde si $f'(x)$ change de signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:3*w*x^2-6*w*a*x+3*w*a^2}}={{eval:3*w}}(x{{eval:-a;+}})^2$, donc $f'({{a}})=0$.",
+					"$f'(x)$ garde le même signe des deux côtés de ${{a}}$ : $f$ n'a pas d'extremum local."
+				]
+			},
+			"hint": "Calcule $f'(x)$ et regarde son signe de chaque côté."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:x^3-3*a^2*x+c}}$.\n\n$f'({{a}})=?$\n\nEn ${{a}}$, la fonction $f$ :\n\n```choix\nmelanger: non\n- admet un maximum local\n- admet un minimum local\n- n'admet pas d'extremum local\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "y",
+					"expression": "eval:c-2*a^3"
+				}
+			],
+			"conditions": ["y != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Image",
+							"message": "C'est l'image : on demande le nombre dérivé."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a>0|1|0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|0|1}}",
+							"label": "Nature inversée",
+							"message": "Regarde le signe de $f'(x)$ avant et après."
+						},
+						{
+							"answer": "2",
+							"label": "Pas d'extremum",
+							"message": "$f'(x)$ s'annule en changeant de signe : il y a un extremum local."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:3*x^2-3*a^2}}=3(x{{eval:-a;+}})(x{{a;+}})$, donc $f'({{a}})=0$.",
+					"En ${{a}}$, $f'(x)$ passe {{if:a>0|du négatif au positif : $f$ admet un minimum local|du positif au négatif : $f$ admet un maximum local}}."
+				]
+			},
+			"hint": "Calcule $f'(x)$ et regarde son signe de chaque côté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image : on demande le nombre dérivé."
+			}
+		},
+		{
+			"description": "Maximum (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée nulle ne suffit pas : regarde si $f'\\left( x \\right)$ change de signe."
+			}
+		},
+		{
+			"description": "Minimum (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée nulle ne suffit pas : regarde si $f'\\left( x \\right)$ change de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"c": "1",
+				"y": "9"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"c": "1",
+				"y": "9"
+			},
+			"answers": ["9", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image : on demande le nombre dérivé."
+			}
+		},
+		{
+			"description": "Maximum (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"c": "1",
+				"y": "9"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée nulle ne suffit pas : regarde si $f'\\left( x \\right)$ change de signe."
+			}
+		},
+		{
+			"description": "Minimum (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"c": "1",
+				"y": "9"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée nulle ne suffit pas : regarde si $f'\\left( x \\right)$ change de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "4",
+				"y": "2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "4",
+				"y": "2"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image : on demande le nombre dérivé."
+			}
+		},
+		{
+			"description": "Nature inversée (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "4",
+				"y": "2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ avant et après."
+			}
+		},
+		{
+			"description": "Pas d'extremum (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "4",
+				"y": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ s'annule en changeant de signe : il y a un extremum local."
+			}
+		}
+	]
+}

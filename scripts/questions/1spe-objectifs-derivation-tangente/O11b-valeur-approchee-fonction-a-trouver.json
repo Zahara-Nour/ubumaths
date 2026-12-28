@@ -1,0 +1,230 @@
+{
+	"id": "b5903eec-6d7c-43d3-b30b-f40d311dddca",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > approximation affine",
+		"point": "1SPE-273"
+	},
+	"title": "Trouver une valeur approchée avec la tangente : cas 2",
+	"description": "Fonction et point à choisir : racine, inverse, carré.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "À l'aide d'une tangente, on trouve la valeur approchée $\\sqrt{ {{eval:r^2+hh/100;d}} }\\approx ?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2|4|5"
+				},
+				{
+					"name": "hh",
+					"expression": "2|4|6|8|-2|-4|-6|-8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r+hh/(200*r);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+hh/(100*r);d}}",
+							"label": "2 oublié",
+							"message": "Il manque un facteur dans le nombre dérivé : reprends la dérivée."
+						},
+						{
+							"answer": "{{eval:r-hh/(200*r);d}}",
+							"label": "Signe",
+							"message": "Regarde si le nombre est un peu plus grand ou un peu plus petit que le nombre de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend $f(x)=\\sqrt{x}$, $a={{eval:r^2}}$ et $h={{eval:hh/100;d}}$ : $f(a)={{r}}$ et $f'(a)=\\dfrac{1}{2\\sqrt{a}}=\\dfrac{1}{ {{eval:2*r}} }$.",
+					"$f(a)+f'(a)h={{r}}+\\dfrac{ {{eval:hh/100;d}} }{ {{eval:2*r}} }={{eval:r+hh/(200*r);d}}$."
+				]
+			},
+			"hint": "Choisis une fonction et un nombre proche dont l'image est facile."
+		},
+		{
+			"statement": "À l'aide d'une tangente, on trouve la valeur approchée $\\dfrac{1}{ {{eval:a+hh/100;d}} }\\approx ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2"
+				},
+				{
+					"name": "hh",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/a-hh/(100*a^2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/a+hh/(100*a^2);d}}",
+							"label": "Signe",
+							"message": "La dérivée de $\\dfrac{1}{x}$ est négative : regarde le signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend $f(x)=\\dfrac{1}{x}$, $a={{a}}$ et $h={{eval:hh/100;d}}$ : $f(a)={{eval:1/a}}$ et $f'(a)=-\\dfrac{1}{a^2}={{eval:-1/a^2}}$.",
+					"$f(a)+f'(a)h={{eval:1/a-hh/(100*a^2);d}}$."
+				]
+			},
+			"hint": "Choisis une fonction et un nombre proche dont l'image est facile."
+		},
+		{
+			"statement": "À l'aide d'une tangente, on trouve la valeur approchée ${{eval:a+hh/1000;d}}^2\\approx ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "hh",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2+2*a*hh/1000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2+a*hh/1000;d}}",
+							"label": "2 oublié",
+							"message": "Il manque un facteur dans le nombre dérivé : reprends la dérivée."
+						},
+						{
+							"answer": "{{eval:a^2-2*a*hh/1000;d}}",
+							"label": "Signe",
+							"message": "Regarde si le nombre est un peu plus grand ou un peu plus petit que le nombre de départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On prend $f(x)=x^2$, $a={{a}}$ et $h={{eval:hh/1000;d}}$ : $f(a)={{eval:a^2}}$ et $f'(a)=2a={{eval:2*a}}$.",
+					"$f(a)+f'(a)h={{eval:a^2}}+{{eval:2*a}}\\times({{eval:hh/1000;d}})={{eval:a^2+2*a*hh/1000;d}}$."
+				]
+			},
+			"hint": "Choisis une fonction et un nombre proche dont l'image est facile."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"hh": "2"
+			},
+			"answers": ["2{,}005"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"hh": "2"
+			},
+			"answers": ["2{,}01"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un facteur dans le nombre dérivé : reprends la dérivée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"hh": "2"
+			},
+			"answers": ["1{,}995"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si le nombre est un peu plus grand ou un peu plus petit que le nombre de départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"hh": "-2"
+			},
+			"answers": ["1{,}02"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"hh": "-2"
+			},
+			"answers": ["0{,}98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\dfrac{1}{x}$ est négative : regarde le signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"hh": "3"
+			},
+			"answers": ["1{,}006"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"hh": "3"
+			},
+			"answers": ["1{,}003"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un facteur dans le nombre dérivé : reprends la dérivée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"hh": "3"
+			},
+			"answers": ["0{,}994"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si le nombre est un peu plus grand ou un peu plus petit que le nombre de départ."
+			}
+		}
+	]
+}

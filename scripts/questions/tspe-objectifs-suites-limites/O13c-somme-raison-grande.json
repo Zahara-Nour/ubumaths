@@ -1,0 +1,174 @@
+{
+	"id": "ff8cd441-9995-4fc8-8081-494cc4145463",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TSPE-383"
+	},
+	"title": "Trouver la limite d'une somme de termes d'une suite géométrique : cas 3",
+	"description": "Raison plus grande que 1.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$(u_n)$ est la suite géométrique de premier terme $u_0={{a}}$ et de raison $q={{q}}$. Pour tout entier naturel $n$, on pose $S_n=u_0+u_1+\\cdots+u_n$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(1-q)}}",
+							"label": "Formule hors de son domaine",
+							"message": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+						},
+						{
+							"answer": "-\\infty",
+							"label": "Signe",
+							"message": "On ajoute des termes positifs."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n={{a}}\\times\\dfrac{1-{{q}}^{n+1}}{1-{{q}}}={{a}}\\times\\dfrac{ {{q}}^{n+1}-1}{ {{eval:q-1}} }$.",
+					"${{q}}^{n+1}$ tend vers $+\\infty$, donc $S_n$ aussi."
+				]
+			},
+			"hint": "Écris la somme avec la formule $u_0\\times\\dfrac{1-q^{n+1}}{1-q}$, puis cherche la limite de $q^{n+1}$."
+		},
+		{
+			"statement": "$(u_n)$ est la suite géométrique de premier terme $u_0=-{{a}}$ et de raison $q={{q}}$. Pour tout entier naturel $n$, on pose $S_n=u_0+u_1+\\cdots+u_n$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(q-1)}}",
+							"label": "Formule hors de son domaine",
+							"message": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "On ajoute des termes négatifs."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n=-{{a}}\\times\\dfrac{ {{q}}^{n+1}-1}{ {{eval:q-1}} }$.",
+					"${{q}}^{n+1}$ tend vers $+\\infty$, multiplié par un nombre négatif : $S_n$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Écris la somme avec la formule $u_0\\times\\dfrac{1-q^{n+1}}{1-q}$, puis cherche la limite de $q^{n+1}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"q": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Formule hors de son domaine",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"q": "3"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"q": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute des termes positifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"q": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Formule hors de son domaine",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"q": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute des termes négatifs."
+			}
+		}
+	]
+}

@@ -1,0 +1,331 @@
+{
+	"id": "74f1add3-5530-4f1e-9d0f-954a6fc2e246",
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > arrangements",
+		"point": "TSPE-309"
+	},
+	"title": "Compter des listes sans répétition : cas 1",
+	"description": "Une seule sorte d'éléments.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un code est formé de ${{k}}$ lettres **toutes différentes**, choisies parmi les ${{n}}$ premières lettres de l'alphabet.\n\nLe nombre de codes possibles est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..10"
+				},
+				{
+					"name": "k",
+					"expression": "3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(n)/factorial(n-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^k}}",
+							"label": "Répétitions permises",
+							"message": "Tu as permis les répétitions : ici, un élément déjà pris ne peut plus servir."
+						},
+						{
+							"answer": "{{eval:binom(n,k)}}",
+							"label": "Ordre oublié",
+							"message": "Tu n'as pas compté l'ordre : ici, changer l'ordre donne un autre résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordre des lettres compte et une lettre déjà prise ne sert plus : ${{n}}$ choix, puis ${{eval:n-1}}$, puis ${{eval:n-2}}$.",
+					"${{n}}\\times{{eval:n-1}}\\times{{eval:n-2}}={{eval:factorial(n)/factorial(n-k)}}$"
+				]
+			},
+			"hint": "À chaque place, combien d'éléments peut-on encore choisir ?"
+		},
+		{
+			"statement": "${{n}}$ athlètes disputent une finale. Trois médailles sont remises : or, argent et bronze.\n\nLe nombre de façons de répartir les médailles est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..12"
+				},
+				{
+					"name": "k",
+					"expression": "3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(n)/factorial(n-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^k}}",
+							"label": "Répétitions permises",
+							"message": "Tu as permis les répétitions : ici, un élément déjà pris ne peut plus servir."
+						},
+						{
+							"answer": "{{eval:binom(n,k)}}",
+							"label": "Ordre oublié",
+							"message": "Tu n'as pas compté l'ordre : ici, changer l'ordre donne un autre résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois médailles sont différentes et vont à trois athlètes : ${{n}}$ choix pour l'or, ${{eval:n-1}}$ pour l'argent, ${{eval:n-2}}$ pour le bronze.",
+					"${{n}}\\times{{eval:n-1}}\\times{{eval:n-2}}={{eval:factorial(n)/factorial(n-k)}}$"
+				]
+			},
+			"hint": "À chaque place, combien d'éléments peut-on encore choisir ?"
+		},
+		{
+			"statement": "Une association de ${{n}}$ membres élit un président, un trésorier et un secrétaire. Personne n'a deux rôles.\n\nLe nombre de résultats possibles est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..20"
+				},
+				{
+					"name": "k",
+					"expression": "3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(n)/factorial(n-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^k}}",
+							"label": "Répétitions permises",
+							"message": "Tu as permis les répétitions : ici, un élément déjà pris ne peut plus servir."
+						},
+						{
+							"answer": "{{eval:binom(n,k)}}",
+							"label": "Ordre oublié",
+							"message": "Tu n'as pas compté l'ordre : ici, changer l'ordre donne un autre résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les rôles sont différents : ${{n}}$ choix pour le président, ${{eval:n-1}}$ pour le trésorier, ${{eval:n-2}}$ pour le secrétaire.",
+					"${{n}}\\times{{eval:n-1}}\\times{{eval:n-2}}={{eval:factorial(n)/factorial(n-k)}}$"
+				]
+			},
+			"hint": "À chaque place, combien d'éléments peut-on encore choisir ?"
+		},
+		{
+			"statement": "Une salle a ${{n}}$ casiers libres. Quatre élèves en prennent un chacun.\n\nLe nombre de façons d'attribuer les casiers est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..9"
+				},
+				{
+					"name": "k",
+					"expression": "4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(n)/factorial(n-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^k}}",
+							"label": "Répétitions permises",
+							"message": "Tu as permis les répétitions : ici, un élément déjà pris ne peut plus servir."
+						},
+						{
+							"answer": "{{eval:binom(n,k)}}",
+							"label": "Ordre oublié",
+							"message": "Tu n'as pas compté l'ordre : ici, changer l'ordre donne un autre résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux élèves n'ont jamais le même casier : ${{n}}$ choix pour le premier, puis ${{eval:n-1}}$, ${{eval:n-2}}$ et ${{eval:n-3}}$.",
+					"${{n}}\\times{{eval:n-1}}\\times{{eval:n-2}}\\times{{eval:n-3}}={{eval:factorial(n)/factorial(n-k)}}$"
+				]
+			},
+			"hint": "À chaque place, combien d'éléments peut-on encore choisir ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "3"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétitions permises",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "3"
+			},
+			"answers": ["216"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as permis les répétitions : ici, un élément déjà pris ne peut plus servir."
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6",
+				"k": "3"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas compté l'ordre : ici, changer l'ordre donne un autre résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["336"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétitions permises",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["512"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as permis les répétitions : ici, un élément déjà pris ne peut plus servir."
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas compté l'ordre : ici, changer l'ordre donne un autre résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["720"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétitions permises",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as permis les répétitions : ici, un élément déjà pris ne peut plus servir."
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas compté l'ordre : ici, changer l'ordre donne un autre résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "6",
+				"k": "4"
+			},
+			"answers": ["360"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétitions permises",
+			"variationIndex": 3,
+			"variables": {
+				"n": "6",
+				"k": "4"
+			},
+			"answers": ["1296"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as permis les répétitions : ici, un élément déjà pris ne peut plus servir."
+			}
+		},
+		{
+			"description": "Ordre oublié",
+			"variationIndex": 3,
+			"variables": {
+				"n": "6",
+				"k": "4"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas compté l'ordre : ici, changer l'ordre donne un autre résultat."
+			}
+		}
+	]
+}

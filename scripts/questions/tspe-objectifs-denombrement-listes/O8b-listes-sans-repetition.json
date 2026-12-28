@@ -1,0 +1,215 @@
+{
+	"id": "8355fdb4-9e6d-43a2-8c7c-8fde40e2fb42",
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > arrangements",
+		"point": "TSPE-309"
+	},
+	"title": "Compter des listes sans répétition : cas 2",
+	"description": "Une partie avec répétition, une partie sans.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un code est formé de ${{p}}$ chiffres de $0$ à $9$, qui peuvent se répéter, suivis de $2$ lettres **différentes** choisies parmi ${{m}}$.\n\nLe nombre de codes possibles est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..3"
+				},
+				{
+					"name": "m",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10^p*factorial(m)/factorial(m-2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10^p*m^2}}",
+							"label": "Répétitions partout",
+							"message": "Les éléments qui doivent être différents ne peuvent pas se répéter : il y en a un de moins à chaque choix."
+						},
+						{
+							"answer": "{{eval:factorial(10)/factorial(10-p)*factorial(m)/factorial(m-2)}}",
+							"label": "Répétitions nulle part",
+							"message": "Tu as interdit les répétitions partout : une des deux parties du code les permet."
+						},
+						{
+							"answer": "{{eval:10^p+factorial(m)/factorial(m-2)}}",
+							"label": "Addition",
+							"message": "On choisit les deux parties du code : leurs nombres de possibilités se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les chiffres : $10^{ {{p}} }={{eval:10^p}}$ possibilités. Les lettres : ${{m}}\\times{{eval:m-1}}={{eval:m*(m-1)}}$ possibilités.",
+					"${{eval:10^p}}\\times{{eval:m*(m-1)}}={{eval:10^p*m*(m-1)}}$"
+				]
+			},
+			"hint": "Compte séparément les possibilités de chaque partie du code."
+		},
+		{
+			"statement": "Un badge porte ${{p}}$ lettres choisies parmi ${{m}}$, qui peuvent se répéter, suivies de $3$ chiffres de $0$ à $9$ **tous différents**.\n\nLe nombre de badges possibles est $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2"
+				},
+				{
+					"name": "m",
+					"expression": "4..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m^p*factorial(10)/factorial(10-3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m^p*10^3}}",
+							"label": "Répétitions partout",
+							"message": "Les éléments qui doivent être différents ne peuvent pas se répéter : il y en a un de moins à chaque choix."
+						},
+						{
+							"answer": "{{eval:factorial(m)/factorial(m-p)*factorial(10)/factorial(10-3)}}",
+							"label": "Répétitions nulle part",
+							"message": "Tu as interdit les répétitions partout : une des deux parties du code les permet."
+						},
+						{
+							"answer": "{{eval:m^p+factorial(10)/factorial(10-3)}}",
+							"label": "Addition",
+							"message": "On choisit les deux parties du code : leurs nombres de possibilités se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les lettres : ${{m}}^{ {{p}} }={{eval:m^p}}$ possibilités. Les chiffres : $10\\times9\\times8=720$ possibilités.",
+					"${{eval:m^p}}\\times720={{eval:m^p*720}}$"
+				]
+			},
+			"hint": "Compte séparément les possibilités de chaque partie du code."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"m": "5"
+			},
+			"answers": ["2000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétitions partout",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"m": "5"
+			},
+			"answers": ["2500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les éléments qui doivent être différents ne peuvent pas se répéter : il y en a un de moins à chaque choix."
+			}
+		},
+		{
+			"description": "Répétitions nulle part",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"m": "5"
+			},
+			"answers": ["1800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as interdit les répétitions partout : une des deux parties du code les permet."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"m": "5"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On choisit les deux parties du code : leurs nombres de possibilités se multiplient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"m": "4"
+			},
+			"answers": ["11520"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Répétitions partout",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"m": "4"
+			},
+			"answers": ["16000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les éléments qui doivent être différents ne peuvent pas se répéter : il y en a un de moins à chaque choix."
+			}
+		},
+		{
+			"description": "Répétitions nulle part",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"m": "4"
+			},
+			"answers": ["8640"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as interdit les répétitions partout : une des deux parties du code les permet."
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"m": "4"
+			},
+			"answers": ["736"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On choisit les deux parties du code : leurs nombres de possibilités se multiplient."
+			}
+		}
+	]
+}

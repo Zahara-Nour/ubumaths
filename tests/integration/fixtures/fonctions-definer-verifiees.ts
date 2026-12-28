@@ -745,7 +745,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'shares_tournament(target_user_id uuid)': {
 		categorie: 'predicat-rls',
-		justification: 'tournoi commun entre auth.uid() et la cible'
+		justification: 'tournoi commun entre auth.uid() et la cible, même école, has_full_access()'
+	},
+	'i_have_full_access()': {
+		categorie: 'predicat-rls',
+		justification: 'has_full_access du seul auth.uid() ; ne dit rien du consentement d’autrui'
 	},
 	'student_can_read_evaluation(p_evaluation_id uuid)': {
 		categorie: 'predicat-rls',

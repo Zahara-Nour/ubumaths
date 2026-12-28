@@ -1,0 +1,193 @@
+{
+	"id": "586a45c1-07ce-4923-a5b9-d4d6806a80b0",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > opérations",
+		"point": "TSPE-401"
+	},
+	"title": "Trouver la limite d'une fonction composée : cas 1",
+	"description": "Exponentielle d'un polynôme.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{k}}x{{b;+}} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k*u>0|+\\infty|0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k*u>0|0|+\\infty}}",
+							"label": "Limite de l'exposant",
+							"message": "Cherche le signe de l'exposant quand $x$ tend vers ${{if:u>0|+|-}}\\infty$."
+						},
+						{
+							"answer": "-\\infty",
+							"label": "Exponentielle négative",
+							"message": "Une exponentielle est toujours positive : elle ne tend jamais vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{if:u>0|+|-}}\\infty$, l'exposant tend vers ${{if:k*u>0|+\\infty|-\\infty}}$.",
+					"L'exponentielle tend donc vers ${{if:k*u>0|+\\infty|0}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de l'exposant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{a}}x^{ {{n}} }{{b;+}} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*u^n>0|+\\infty|0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a*u^n>0|0|+\\infty}}",
+							"label": "Limite de l'exposant",
+							"message": "Cherche le signe de $x^{ {{n}} }$, puis celui de l'exposant."
+						},
+						{
+							"answer": "-\\infty",
+							"label": "Exponentielle négative",
+							"message": "Une exponentielle est toujours positive : elle ne tend jamais vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{if:u>0|+|-}}\\infty$, $x^{ {{n}} }$ tend vers ${{if:u^n>0|+\\infty|-\\infty}}$, donc l'exposant tend vers ${{if:a*u^n>0|+\\infty|-\\infty}}$.",
+					"L'exponentielle tend donc vers ${{if:a*u^n>0|+\\infty|0}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de l'exposant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"b": "1",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"b": "1",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe de l'exposant quand $x$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Exponentielle négative",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"b": "1",
+				"u": "1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours positive : elle ne tend jamais vers $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"n": "2",
+				"b": "1",
+				"u": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"n": "2",
+				"b": "1",
+				"u": "-1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe de $x^2$, puis celui de l'exposant."
+			}
+		},
+		{
+			"description": "Exponentielle négative",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"n": "2",
+				"b": "1",
+				"u": "-1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours positive : elle ne tend jamais vers $-\\infty$."
+			}
+		}
+	]
+}

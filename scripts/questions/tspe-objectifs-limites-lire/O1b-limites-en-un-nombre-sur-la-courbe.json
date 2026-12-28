@@ -1,0 +1,348 @@
+{
+	"id": "f3bd4b2d-21e5-4546-9158-d92b374b4199",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limite en un point",
+		"point": "TSPE-573"
+	},
+	"title": "Lire les limites sur une courbe : cas 2",
+	"description": "Limites à gauche et à droite d'un nombre.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}\\setminus\\left\\{ {{a}} \\right\\}$.\n\n```courbe\nx: -8 ; 8\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = {{b}}+({{k}})/(x-({{a}}))   bleu\ntaille: moyenne\ndescription: Courbe en deux branches, de part et d'autre d'une droite verticale.\n```\n\nÀ gauche de ${{a}}$ (pour $x<{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\nÀ droite de ${{a}}$ (pour $x>{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Regarde si la courbe monte ou descend quand $x$ se rapproche de ${{a}}$ de ce côté."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Limite en l'infini",
+							"message": "C'est la limite quand $x$ tend vers l'infini."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de x",
+							"message": "${{a}}$ est le nombre dont $x$ se rapproche, pas la limite."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Regarde si la courbe monte ou descend quand $x$ se rapproche de ${{a}}$ de ce côté."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Limite en l'infini",
+							"message": "C'est la limite quand $x$ tend vers l'infini."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de x",
+							"message": "${{a}}$ est le nombre dont $x$ se rapproche, pas la limite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ se rapproche de ${{a}}$ par la gauche, la courbe {{if:-k>0|monte|descend}} sans s'arrêter ; par la droite, elle {{if:k>0|monte|descend}} sans s'arrêter.",
+					"La limite est ${{if:k>0|-\\infty|+\\infty}}$ à gauche et ${{if:k>0|+\\infty|-\\infty}}$ à droite."
+				]
+			},
+			"hint": "Suis la courbe avec le doigt en te rapprochant de ${{a}}$, d'abord par la gauche, puis par la droite."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}\\setminus\\left\\{ {{a}} \\right\\}$.\n\n```courbe\nx: -8 ; 8\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = {{b}}+({{k}})/(x-({{a}}))^2   bleu\ntaille: moyenne\ndescription: Courbe en deux branches, de part et d'autre d'une droite verticale, allant dans le même sens.\n```\n\nÀ gauche de ${{a}}$ (pour $x<{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\nÀ droite de ${{a}}$ (pour $x>{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Regarde si la courbe monte ou descend quand $x$ se rapproche de ${{a}}$ de ce côté."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Limite en l'infini",
+							"message": "C'est la limite quand $x$ tend vers l'infini."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de x",
+							"message": "${{a}}$ est le nombre dont $x$ se rapproche, pas la limite."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Regarde si la courbe monte ou descend quand $x$ se rapproche de ${{a}}$ de ce côté."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Limite en l'infini",
+							"message": "C'est la limite quand $x$ tend vers l'infini."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de x",
+							"message": "${{a}}$ est le nombre dont $x$ se rapproche, pas la limite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ se rapproche de ${{a}}$ par la gauche, la courbe {{if:k>0|monte|descend}} sans s'arrêter ; par la droite, elle {{if:k>0|monte|descend}} sans s'arrêter.",
+					"La limite est ${{if:k>0|+\\infty|-\\infty}}$ des deux côtés."
+				]
+			},
+			"hint": "Suis la courbe avec le doigt en te rapprochant de ${{a}}$, d'abord par la gauche, puis par la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe monte ou descend quand $x$ se rapproche de $2$ de ce côté."
+			}
+		},
+		{
+			"description": "Limite en l'infini (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["1", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite quand $x$ tend vers l'infini."
+			}
+		},
+		{
+			"description": "Valeur de x (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["2", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est le nombre dont $x$ se rapproche, pas la limite."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe monte ou descend quand $x$ se rapproche de $2$ de ce côté."
+			}
+		},
+		{
+			"description": "Limite en l'infini (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["-\\infty", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite quand $x$ tend vers l'infini."
+			}
+		},
+		{
+			"description": "Valeur de x (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["-\\infty", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est le nombre dont $x$ se rapproche, pas la limite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe monte ou descend quand $x$ se rapproche de $2$ de ce côté."
+			}
+		},
+		{
+			"description": "Limite en l'infini (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["1", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite quand $x$ tend vers l'infini."
+			}
+		},
+		{
+			"description": "Valeur de x (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["2", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est le nombre dont $x$ se rapproche, pas la limite."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe monte ou descend quand $x$ se rapproche de $2$ de ce côté."
+			}
+		},
+		{
+			"description": "Limite en l'infini (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["+\\infty", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite quand $x$ tend vers l'infini."
+			}
+		},
+		{
+			"description": "Valeur de x (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "1"
+			},
+			"answers": ["+\\infty", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est le nombre dont $x$ se rapproche, pas la limite."
+			}
+		}
+	]
+}

@@ -1,0 +1,336 @@
+{
+	"id": "69167da1-8efb-4cf9-859f-e06b72829201",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-581"
+	},
+	"title": "Dresser un tableau de variations avec les limites : cas 1",
+	"description": "Polynôme de degré 3.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:2*w*x^3-3*w*(p+q)*x^2+6*w*p*q*x+k}}$.\n\nComplète son tableau de variations, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, ?{{p}}, ?{{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: ?{{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: ?{{if:-w>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: ?{{if:w>0|+|-}}\n\nvariation: f(x)\n  -inf: ?{{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}\n  {{p}}: ?{{y}}, {{if:w>0|top|bottom}}\n  {{q}}: ?{{v}}, {{if:w>0|bottom|top}}\n  +inf: ?{{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n  -inf,{{p}}: ?flèche\n  {{p}},{{q}}: ?flèche\n  {{q}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-3..2"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "y",
+					"expression": "eval:w*(2*p^3-3*(p+q)*p^2+6*p*q*p)+k"
+				},
+				{
+					"name": "v",
+					"expression": "eval:w*(2*q^3-3*(p+q)*q^2+6*p*q*q)+k"
+				}
+			],
+			"conditions": ["p != 0", "q != 0", "p + q != 0", "q <= 3"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						},
+						{
+							"answer": "{{eval:-q}}",
+							"label": "Signes",
+							"message": "Cherche la valeur de $x$ qui annule $f'(x)$, avec son signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						},
+						{
+							"answer": "{{eval:-p}}",
+							"label": "Signes",
+							"message": "Cherche la valeur de $x$ qui annule $f'(x)$, avec son signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-w>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Regarde le signe du terme de plus haut degré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Images échangées",
+							"message": "C'est l'image de l'autre valeur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Images échangées",
+							"message": "C'est l'image de l'autre valeur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Regarde le signe du terme de plus haut degré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:6*w*x^2-6*w*(p+q)*x+6*w*p*q}}$ : ce trinôme a pour racines ${{p}}$ et ${{q}}$. Il est {{if:w>0|positif|négatif}} à l'extérieur des racines, {{if:w>0|négatif|positif}} entre elles.",
+					"En l'infini, $f(x)$ a la même limite que ${{eval:2*w*x^3}}$ : ${{if:w>0|-\\infty|+\\infty}}$ en $-\\infty$ et ${{if:w>0|+\\infty|-\\infty}}$ en $+\\infty$.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:-w>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|+|-}}\n\nvariation: f(x)\n  -inf: {{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}\n  {{p}}: {{y}}, {{if:w>0|top|bottom}}\n  {{q}}: {{v}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive $f$, étudie le signe de $f'(x)$, puis cherche les limites."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["1", "2", "+", "-", "+", "-\\infty", "↗", "7", "↘", "6", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["2", "2", "+", "-", "+", "-\\infty", "↗", "7", "↘", "6", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Signes (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["-2", "2", "+", "-", "+", "-\\infty", "↗", "7", "↘", "6", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la valeur de $x$ qui annule $f'\\left( x \\right)$, avec son signe."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["1", "1", "+", "-", "+", "-\\infty", "↗", "7", "↘", "6", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Signes (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["1", "-1", "+", "-", "+", "-\\infty", "↗", "7", "↘", "6", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la valeur de $x$ qui annule $f'\\left( x \\right)$, avec son signe."
+			}
+		},
+		{
+			"description": "Signe (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["1", "2", "+", "-", "+", "+\\infty", "↗", "7", "↘", "6", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du terme de plus haut degré."
+			}
+		},
+		{
+			"description": "Images échangées (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["1", "2", "+", "-", "+", "-\\infty", "↗", "6", "↘", "6", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de l'autre valeur."
+			}
+		},
+		{
+			"description": "Images échangées (case 10)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["1", "2", "+", "-", "+", "-\\infty", "↗", "7", "↘", "7", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de l'autre valeur."
+			}
+		},
+		{
+			"description": "Signe (case 12)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["1", "2", "+", "-", "+", "-\\infty", "↗", "7", "↘", "6", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du terme de plus haut degré."
+			}
+		},
+		{
+			"description": "limites échangées",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"k": "2",
+				"q": "2",
+				"y": "7",
+				"v": "6"
+			},
+			"answers": ["1", "2", "+", "-", "+", "+\\infty", "↗", "7", "↘", "6", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

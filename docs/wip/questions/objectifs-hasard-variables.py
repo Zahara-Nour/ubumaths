@@ -1,6 +1,6 @@
 """Écrit les modèles neufs des objectifs 18 à 22 (« Variables aléatoires et lois ») de « Quantifier le hasard », 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
 
 - Objectif 18 : une seule réponse, l'ensemble des valeurs (`answerKind: intervalles`) ; l'énoncé ne dit pas combien.
 - Objectif 19 : mêmes quatre choix, dans le même ordre, pour les deux modèles « phrase vers notation ».

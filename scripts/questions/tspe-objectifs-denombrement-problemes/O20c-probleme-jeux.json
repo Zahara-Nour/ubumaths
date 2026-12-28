@@ -1,0 +1,251 @@
+{
+	"id": "0f974cae-459e-4849-9d97-6f4f38ff495b",
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Résoudre un problème de dénombrement : jeux",
+	"description": "Tournoi, aller simple ou aller-retour.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "${{n}}$ équipes participent à un tournoi. Chacune joue **un seul** match contre chacune des autres.\n\nLe nombre de matchs du tournoi est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..14"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(n-1)}}",
+							"label": "Matchs comptés deux fois",
+							"message": "Deux équipes jouent un seul match l'une contre l'autre : tu as compté chaque match deux fois."
+						},
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Contre soi-même",
+							"message": "Une équipe ne joue pas contre elle-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un match est une paire d'équipes : l'ordre ne compte pas.",
+					"$\\dbinom{ {{n}} }{2}={{eval:binom(n,2)}}$"
+				]
+			},
+			"hint": "Un match entre deux équipes a-t-il lieu une fois ou deux fois ?"
+		},
+		{
+			"statement": "${{n}}$ équipes participent à un championnat. Chacune reçoit une fois chacune des autres **sur son terrain**.\n\nLe nombre de matchs du championnat est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..18"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n,2)}}",
+							"label": "Un seul match par paire",
+							"message": "Deux équipes jouent deux matchs l'une contre l'autre, un chez chacune."
+						},
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Contre soi-même",
+							"message": "Une équipe ne joue pas contre elle-même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un match est une liste de deux équipes différentes, celle qui reçoit puis celle qui se déplace : l'ordre compte.",
+					"${{n}}\\times{{eval:n-1}}={{eval:n*(n-1)}}$"
+				]
+			},
+			"hint": "Un match entre deux équipes a-t-il lieu une fois ou deux fois ?"
+		},
+		{
+			"statement": "Un tournoi réunit deux poules de ${{n}}$ équipes. Dans chaque poule, chaque équipe joue **un seul** match contre chacune des autres.\n\nLe nombre de matchs de poule est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*binom(n,2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*n*(n-1)}}",
+							"label": "Matchs comptés deux fois",
+							"message": "Deux équipes jouent un seul match l'une contre l'autre : tu as compté chaque match deux fois."
+						},
+						{
+							"answer": "{{eval:binom(n,2)}}",
+							"label": "Une seule poule",
+							"message": "Il y a deux poules."
+						},
+						{
+							"answer": "{{eval:binom(2*n,2)}}",
+							"label": "Poules mélangées",
+							"message": "Deux équipes de poules différentes ne se rencontrent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans une poule, un match est une paire d'équipes : $\\dbinom{ {{n}} }{2}={{eval:binom(n,2)}}$ matchs.",
+					"Avec deux poules : $2\\times{{eval:binom(n,2)}}={{eval:2*binom(n,2)}}$ matchs."
+				]
+			},
+			"hint": "Un match entre deux équipes a-t-il lieu une fois ou deux fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Matchs comptés deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux équipes jouent un seul match l'une contre l'autre : tu as compté chaque match deux fois."
+			}
+		},
+		{
+			"description": "Contre soi-même",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équipe ne joue pas contre elle-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul match par paire",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux équipes jouent deux matchs l'une contre l'autre, un chez chacune."
+			}
+		},
+		{
+			"description": "Contre soi-même",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équipe ne joue pas contre elle-même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Matchs comptés deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux équipes jouent un seul match l'une contre l'autre : tu as compté chaque match deux fois."
+			}
+		},
+		{
+			"description": "Une seule poule",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux poules."
+			}
+		},
+		{
+			"description": "Poules mélangées",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux équipes de poules différentes ne se rencontrent pas."
+			}
+		}
+	]
+}

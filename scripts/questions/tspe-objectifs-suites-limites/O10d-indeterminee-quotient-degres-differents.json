@@ -1,0 +1,291 @@
+{
+	"id": "eac6df87-f910-4464-9e37-6cb45d147542",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-579"
+	},
+	"title": "Trouver la limite d'une suite, forme indéterminée : cas 4",
+	"description": "Quotient, degrés différents.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}}n+{{b}}}{n^2+{{c}}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Rapport des coefficients",
+							"message": "Les degrés sont différents : simplifie aussi les puissances de $n$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Mauvais terme dominant",
+							"message": "Le dénominateur grandit plus vite que le numérateur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=\\dfrac{n\\left({{a}}+\\frac{ {{b}} }{n}\\right)}{n^2\\left(1+\\frac{ {{c}} }{n^2}\\right)}=\\dfrac{1}{n}\\times\\dfrac{ {{a}}+\\frac{ {{b}} }{n} }{1+\\frac{ {{c}} }{n^2} }$ pour $n\\geqslant1$.",
+					"Le premier facteur tend vers $0$, le second vers ${{a}}$ : $u_n$ tend vers $0$."
+				]
+			},
+			"hint": "Mets en facteur la plus grande puissance de $n$, en haut et en bas, puis simplifie."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{b}}-{{a}}n^2}{n+{{c}}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "Regarde le signe du terme en $n^2$."
+						},
+						{
+							"answer": "0",
+							"label": "Mauvais terme dominant",
+							"message": "Le numérateur grandit plus vite que le dénominateur."
+						},
+						{
+							"answer": "-{{a}}",
+							"label": "Rapport des coefficients",
+							"message": "Les degrés sont différents : simplifie aussi les puissances de $n$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=\\dfrac{n^2\\left(\\frac{ {{b}} }{n^2}-{{a}}\\right)}{n\\left(1+\\frac{ {{c}} }{n}\\right)}=n\\times\\dfrac{\\frac{ {{b}} }{n^2}-{{a}}}{1+\\frac{ {{c}} }{n} }$ pour $n\\geqslant1$.",
+					"Le premier facteur tend vers $+\\infty$, le second vers $-{{a}}$ : $u_n$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Mets en facteur la plus grande puissance de $n$, en haut et en bas, puis simplifie."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}}n^3+n}{ {{c}}n^2+{{b}}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais terme dominant",
+							"message": "Le numérateur grandit plus vite que le dénominateur."
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Rapport des coefficients",
+							"message": "Les degrés sont différents : simplifie aussi les puissances de $n$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=\\dfrac{n^3\\left({{a}}+\\frac{1}{n^2}\\right)}{n^2\\left({{c}}+\\frac{ {{b}} }{n^2}\\right)}=n\\times\\dfrac{ {{a}}+\\frac{1}{n^2} }{ {{c}}+\\frac{ {{b}} }{n^2} }$ pour $n\\geqslant1$.",
+					"Le premier facteur tend vers $+\\infty$, le second vers ${{eval:a/c}}$ : $u_n$ tend vers $+\\infty$."
+				]
+			},
+			"hint": "Mets en facteur la plus grande puissance de $n$, en haut et en bas, puis simplifie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rapport des coefficients",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les degrés sont différents : simplifie aussi les puissances de $n$."
+			}
+		},
+		{
+			"description": "Mauvais terme dominant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur grandit plus vite que le numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du terme en $n^2$."
+			}
+		},
+		{
+			"description": "Mauvais terme dominant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur grandit plus vite que le dénominateur."
+			}
+		},
+		{
+			"description": "Rapport des coefficients",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les degrés sont différents : simplifie aussi les puissances de $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais terme dominant",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur grandit plus vite que le dénominateur."
+			}
+		},
+		{
+			"description": "Rapport des coefficients",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les degrés sont différents : simplifie aussi les puissances de $n$."
+			}
+		}
+	]
+}

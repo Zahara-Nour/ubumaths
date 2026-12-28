@@ -1,0 +1,208 @@
+{
+	"id": "390528a3-7a53-4f10-8e53-aa302e0f411b",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > représentation graphique",
+		"point": "1SPE-221"
+	},
+	"title": "Choisir la relation de récurrence d'un nuage",
+	"description": "Nuage → récurrence.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le nuage de points représente les premiers termes d'une suite $(u_n)$.\n\n```courbe\nx: -1 ; 5\ny: -10 ; 10\ngrille: 1 ; 1\nu(n) = {{a}}+({{r}})*n pour n de 0 à 4   bleu\ntaille: moyenne\ndescription: Nuage de points : le rang en abscisse, le terme en ordonnée.\n```\n\nCette suite est définie par :\n\n```choix\n- $u_0={{a}}$ et $u_{n+1}=u_n{{r;+}}$\n- $u_0={{a}}$ et $u_{n+1}={{r}}u_n$\n- $u_0={{a}}$ et $u_{n+1}=u_n{{eval:-r;+}}$\n- $u_0={{eval:a+r}}$ et $u_{n+1}=u_n{{r;+}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "-3|-2|2|3"
+				}
+			],
+			"conditions": ["abs(a+4*r) <= 9", "a+r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Multiplication",
+							"message": "Les points sont alignés : on ajoute toujours le même nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Sens",
+							"message": "Regarde si les points montent ou descendent."
+						},
+						{
+							"answer": "3",
+							"label": "Premier terme",
+							"message": "Le premier terme est l'ordonnée du point d'abscisse $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse $0$ donne $u_0={{a}}$.",
+					"D'un point au suivant, on {{if:r>0|monte|descend}} de ${{eval:abs(r)}}$ : $u_{n+1}=u_n{{r;+}}$."
+				]
+			},
+			"hint": "Lis $u_0$, puis regarde comment on passe d'un point au suivant."
+		},
+		{
+			"statement": "Le nuage de points représente les premiers termes d'une suite $(u_n)$.\n\n```courbe\nx: -1 ; 4\ny: -1 ; 12\ngrille: 1 ; 1\nu(0) = {{a}} ; u(n+1) = 2*u(n)-({{c}}) pour n de 0 à 3   bleu\ntaille: moyenne\ndescription: Nuage de points : le rang en abscisse, le terme en ordonnée.\n```\n\nCette suite est définie par :\n\n```choix\n- $u_0={{a}}$ et $u_{n+1}=2u_n-{{c}}$\n- $u_0={{a}}$ et $u_{n+1}=u_n+1$\n- $u_0={{a}}$ et $u_{n+1}=2u_n+{{c}}$\n- $u_0={{eval:a+1}}$ et $u_{n+1}=2u_n-{{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un seul écart vérifié",
+							"message": "Vérifie aussi le passage de $u_1$ à $u_2$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Calcule $u_1$ avec cette relation, puis compare avec le nuage."
+						},
+						{
+							"answer": "3",
+							"label": "Premier terme",
+							"message": "Le premier terme est l'ordonnée du point d'abscisse $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $u_0={{a}}$, $u_1={{eval:a+1}}$, $u_2={{eval:a+3}}$, $u_3={{eval:a+7}}$.",
+					"$2\\times{{a}}-{{c}}={{eval:a+1}}$ et $2\\times{{eval:a+1}}-{{c}}={{eval:a+3}}$ : la relation est $u_{n+1}=2u_n-{{c}}$."
+				]
+			},
+			"hint": "Lis les quatre termes, puis essaie chaque relation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les points sont alignés : on ajoute toujours le même nombre."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si les points montent ou descendent."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est l'ordonnée du point d'abscisse $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul écart vérifié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie aussi le passage de $u_1$ à $u_2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $u_1$ avec cette relation, puis compare avec le nuage."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est l'ordonnée du point d'abscisse $0$."
+			}
+		}
+	]
+}

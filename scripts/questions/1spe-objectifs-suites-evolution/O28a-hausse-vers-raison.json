@@ -1,0 +1,235 @@
+{
+	"id": "01b03726-f037-4d30-8928-7fd8af659b6b",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-230"
+	},
+	"title": "Passer d'un pourcentage à une raison : cas 1",
+	"description": "Hausse.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un loyer augmente de ${{t;d}}\\,\\%$ par an.\n\nLa suite de ses valeurs est géométrique de raison $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2|3|5|8|12|15|20|25|30|1.5|2.5|4.5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1+t/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Taux seul",
+							"message": "C'est la part qui change : la raison donne ce que devient la valeur entière."
+						},
+						{
+							"answer": "{{eval:1-t/100;d}}",
+							"label": "Baisse au lieu d'une hausse",
+							"message": "C'est une hausse : la raison est plus grande que $1$."
+						},
+						{
+							"answer": "{{eval:1+t/10;d}}",
+							"label": "Dixième au lieu de centième",
+							"message": "Un pour cent, c'est un centième."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": ["On multiplie chaque année par $1+\\dfrac{ {{t;d}} }{100}={{eval:1+t/100;d}}$."]
+			},
+			"hint": "Que devient une valeur de $100$ après cette évolution ?"
+		},
+		{
+			"statement": "La population d'une ville augmente de ${{t;d}}\\,\\%$ par an.\n\nLa suite de ses valeurs est géométrique de raison $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2|3|5|8|12|15|20|25|30|1.5|2.5|4.5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1+t/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Taux seul",
+							"message": "C'est la part qui change : la raison donne ce que devient la valeur entière."
+						},
+						{
+							"answer": "{{eval:1-t/100;d}}",
+							"label": "Baisse au lieu d'une hausse",
+							"message": "C'est une hausse : la raison est plus grande que $1$."
+						},
+						{
+							"answer": "{{eval:1+t/10;d}}",
+							"label": "Dixième au lieu de centième",
+							"message": "Un pour cent, c'est un centième."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": ["On multiplie chaque année par $1+\\dfrac{ {{t;d}} }{100}={{eval:1+t/100;d}}$."]
+			},
+			"hint": "Que devient une valeur de $100$ après cette évolution ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["1.05"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux seul",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part qui change : la raison donne ce que devient la valeur entière."
+			}
+		},
+		{
+			"description": "Baisse au lieu d'une hausse",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0.95"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une hausse : la raison est plus grande que $1$."
+			}
+		},
+		{
+			"description": "Dixième au lieu de centième",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pour cent, c'est un centième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2.5"
+			},
+			"answers": ["1.025"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux seul",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2.5"
+			},
+			"answers": ["0.025"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part qui change : la raison donne ce que devient la valeur entière."
+			}
+		},
+		{
+			"description": "Baisse au lieu d'une hausse",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2.5"
+			},
+			"answers": ["0.975"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une hausse : la raison est plus grande que $1$."
+			}
+		},
+		{
+			"description": "Dixième au lieu de centième",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2.5"
+			},
+			"answers": ["1.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pour cent, c'est un centième."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "12"
+			},
+			"answers": ["1.12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux seul",
+			"variationIndex": 1,
+			"variables": {
+				"t": "12"
+			},
+			"answers": ["0.12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part qui change : la raison donne ce que devient la valeur entière."
+			}
+		},
+		{
+			"description": "Baisse au lieu d'une hausse",
+			"variationIndex": 1,
+			"variables": {
+				"t": "12"
+			},
+			"answers": ["0.88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une hausse : la raison est plus grande que $1$."
+			}
+		},
+		{
+			"description": "Dixième au lieu de centième",
+			"variationIndex": 1,
+			"variables": {
+				"t": "12"
+			},
+			"answers": ["2.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pour cent, c'est un centième."
+			}
+		}
+	]
+}

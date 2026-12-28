@@ -1,0 +1,234 @@
+{
+	"id": "78ca54d5-92be-4cab-b9b6-be6a4f9f00e4",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-375"
+	},
+	"title": "Traduire une situation par une relation de récurrence",
+	"description": "Pourcentage, puis ajout ou retrait.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une forêt compte ${{f}}\\,000$ arbres. Chaque année, on coupe ${{p}}\\,\\%$ des arbres, puis on en plante ${{a}}$. On note $u_n$ le nombre d'arbres au bout de $n$ années.\n\nRelation de récurrence : $u_{n+1}=?\\times u_n+?$",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "4..20"
+				},
+				{
+					"name": "a",
+					"expression": "100|150|200|250"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-p/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/100;d}}",
+							"label": "Part coupée",
+							"message": "Tu as pris la part qui change, pas ce que devient le total."
+						},
+						{
+							"answer": "{{eval:1+p/100;d}}",
+							"label": "Hausse au lieu d'une baisse",
+							"message": "Couper des arbres fait baisser leur nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Signe",
+							"message": "Planter des arbres augmente leur nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Couper ${{p}}\\,\\%$ des arbres revient à en garder ${{eval:100-p}}\\,\\%$ : on multiplie par ${{eval:1-p/100;d}}$.",
+					"$u_{n+1}={{eval:1-p/100;d}}\\times u_n+{{a}}$."
+				]
+			},
+			"hint": "Quel pourcentage des arbres reste-t-il après la coupe ?"
+		},
+		{
+			"statement": "Une ruche compte ${{f}}\\,000$ abeilles. Chaque mois, leur nombre augmente de ${{p}}\\,\\%$, puis ${{a}}$ abeilles quittent la ruche. On note $u_n$ le nombre d'abeilles au bout de $n$ mois.\n\nRelation de récurrence : $u_{n+1}=?\\times u_n+?$",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "10|20|30"
+				},
+				{
+					"name": "p",
+					"expression": "4..20"
+				},
+				{
+					"name": "a",
+					"expression": "300|500|800"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1+p/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/100;d}}",
+							"label": "Part ajoutée",
+							"message": "Tu as pris la part qui change, pas ce que devient le total."
+						},
+						{
+							"answer": "{{eval:1-p/100;d}}",
+							"label": "Baisse au lieu d'une hausse",
+							"message": "Le nombre d'abeilles augmente : on multiplie par un nombre plus grand que $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Signe",
+							"message": "Des abeilles s'en vont : leur nombre diminue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{p}}\\,\\%$ revient à multiplier par ${{eval:1+p/100;d}}$.",
+					"$u_{n+1}={{eval:1+p/100;d}}\\times u_n-{{a}}$."
+				]
+			},
+			"hint": "Augmenter de ${{p}}\\,\\%$, c'est multiplier par quel nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"f": "3",
+				"p": "15",
+				"a": "200"
+			},
+			"answers": ["0.85", "200"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part coupée",
+			"variationIndex": 0,
+			"variables": {
+				"f": "3",
+				"p": "15",
+				"a": "200"
+			},
+			"answers": ["0.15", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la part qui change, pas ce que devient le total."
+			}
+		},
+		{
+			"description": "Hausse au lieu d'une baisse",
+			"variationIndex": 0,
+			"variables": {
+				"f": "3",
+				"p": "15",
+				"a": "200"
+			},
+			"answers": ["1.15", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Couper des arbres fait baisser leur nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"f": "3",
+				"p": "15",
+				"a": "200"
+			},
+			"answers": ["0.85", "-200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Planter des arbres augmente leur nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"f": "20",
+				"p": "8",
+				"a": "500"
+			},
+			"answers": ["1.08", "-500"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"f": "20",
+				"p": "8",
+				"a": "500"
+			},
+			"answers": ["0.08", "-500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la part qui change, pas ce que devient le total."
+			}
+		},
+		{
+			"description": "Baisse au lieu d'une hausse",
+			"variationIndex": 1,
+			"variables": {
+				"f": "20",
+				"p": "8",
+				"a": "500"
+			},
+			"answers": ["0.92", "-500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre d'abeilles augmente : on multiplie par un nombre plus grand que $1$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"f": "20",
+				"p": "8",
+				"a": "500"
+			},
+			"answers": ["1.08", "500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des abeilles s'en vont : leur nombre diminue."
+			}
+		}
+	]
+}

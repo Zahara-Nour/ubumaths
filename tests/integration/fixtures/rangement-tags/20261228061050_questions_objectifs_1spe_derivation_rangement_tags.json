@@ -1,0 +1,583 @@
+{
+	"migration": "supabase/migrations/20261228061050_questions_objectifs_1spe_derivation_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "0f78ba45-3974-44b2-864b-ec7318afe5d7",
+			"title": "Calculer un taux de variation : cas 1",
+			"fichier": "1spe-objectifs-derivation-taux/O1a-taux-second-degre.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "taux de variation",
+			"points": ["1SPE-268"]
+		},
+		{
+			"id": "42b69fac-c8bb-41b8-a557-3c7b4ad241a0",
+			"title": "Calculer un taux de variation : cas 2",
+			"fichier": "1spe-objectifs-derivation-taux/O1b-taux-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "taux de variation",
+			"points": ["1SPE-268"]
+		},
+		{
+			"id": "ee3f76bc-ebdc-4df6-9b36-441f7161c435",
+			"title": "Calculer un taux de variation : cas 3",
+			"fichier": "1spe-objectifs-derivation-taux/O1c-taux-racine.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "taux de variation",
+			"points": ["1SPE-268"]
+		},
+		{
+			"id": "893b88de-bc4d-4399-9afa-48d5670263b1",
+			"title": "Trouver la pente d'une sécante par le calcul",
+			"fichier": "1spe-objectifs-derivation-taux/O2a-secante-calcul.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "taux de variation",
+			"points": ["1SPE-397"]
+		},
+		{
+			"id": "4fa5004c-4917-4d83-8721-fa05e389bc9d",
+			"title": "Lire la pente d'une sécante",
+			"fichier": "1spe-objectifs-derivation-taux/O2b-secante-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "taux de variation",
+			"points": ["1SPE-388"]
+		},
+		{
+			"id": "1e9b4a02-d71c-4c63-a864-6e8694c261d5",
+			"title": "Trouver un nombre dérivé par le taux de variation : cas 1",
+			"fichier": "1spe-objectifs-derivation-taux/O3a-nombre-derive-taux-trinome.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-260"]
+		},
+		{
+			"id": "1982d3b1-b165-4ea6-917b-401b5e1a4eb0",
+			"title": "Trouver un nombre dérivé par le taux de variation : cas 2",
+			"fichier": "1spe-objectifs-derivation-taux/O3b-nombre-derive-taux-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-260"]
+		},
+		{
+			"id": "a4fd8a12-0340-4a83-9670-4a724baa17dc",
+			"title": "Lire f(a) et f′(a) : cas 1",
+			"fichier": "1spe-objectifs-derivation-taux/O4a-lire-image-et-nombre-derive-entier.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-270"]
+		},
+		{
+			"id": "a64420eb-4ca7-45f5-bcef-a43dcb8ba58e",
+			"title": "Lire f(a) et f′(a) : cas 2",
+			"fichier": "1spe-objectifs-derivation-taux/O4b-lire-image-et-nombre-derive-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-270"]
+		},
+		{
+			"id": "df00e555-4d9c-4f50-ba08-dcd66490fc29",
+			"title": "Lire f(a) et f′(a) : cas 3",
+			"fichier": "1spe-objectifs-derivation-taux/O4c-lire-image-et-nombre-derive-horizontale.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-270"]
+		},
+		{
+			"id": "619728ff-a115-4944-baa6-42e3401af954",
+			"title": "Interpréter un nombre dérivé en situation",
+			"fichier": "1spe-objectifs-derivation-taux/O5-interpreter-un-nombre-derive.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-269"]
+		},
+		{
+			"id": "147970b5-7ec1-4c42-a7a6-dfacb66f5788",
+			"title": "Trouver où une fonction n'est pas dérivable",
+			"fichier": "1spe-objectifs-derivation-taux/O6a-non-derivable-sur-une-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "dérivabilité en un point",
+			"points": ["1SPE-267"]
+		},
+		{
+			"id": "29bb344a-ae4a-4655-801a-7d943489b1e9",
+			"title": "Étudier la dérivabilité avec la valeur absolue",
+			"fichier": "1spe-objectifs-derivation-taux/O6b-derivabilite-par-le-taux.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "dérivabilité en un point",
+			"points": ["1SPE-267"]
+		},
+		{
+			"id": "3f004aca-526c-489b-829f-2baf2d323b22",
+			"title": "Dériver une puissance : cas 1",
+			"fichier": "1spe-objectifs-derivation-calcul/O12a-deriver-kxn.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions dérivées",
+			"points": ["1SPE-266"]
+		},
+		{
+			"id": "a08f8212-9928-4562-bbb8-8cc075f6990c",
+			"title": "Dériver une puissance : cas 2",
+			"fichier": "1spe-objectifs-derivation-calcul/O12b-deriver-k-sur-xn.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions dérivées",
+			"points": ["1SPE-266"]
+		},
+		{
+			"id": "e831b940-5c35-4730-87f6-e7b1dcdd5179",
+			"title": "Dériver une somme : cas 1",
+			"fichier": "1spe-objectifs-derivation-calcul/O13a-deriver-degre-trois.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-265"]
+		},
+		{
+			"id": "134a0510-653e-4978-82e8-c20a4455a697",
+			"title": "Dériver une somme : cas 2",
+			"fichier": "1spe-objectifs-derivation-calcul/O13b-deriver-somme-inverse-racine.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-265"]
+		},
+		{
+			"id": "94b4c7f1-79e4-4263-8971-7a6a5ca63af0",
+			"title": "Dériver un produit : cas 1",
+			"fichier": "1spe-objectifs-derivation-calcul/O14a-deriver-produit-polynomes.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-394"]
+		},
+		{
+			"id": "23d80e5d-1c97-4c92-bbca-fa7af49a6293",
+			"title": "Dériver un produit : cas 2",
+			"fichier": "1spe-objectifs-derivation-calcul/O14b-deriver-produit-racine.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-394"]
+		},
+		{
+			"id": "320c82e1-4948-4c17-a798-9dc579b39c12",
+			"title": "Dériver l'inverse d'une fonction : k/v",
+			"fichier": "1spe-objectifs-derivation-calcul/O15-deriver-un-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-395"]
+		},
+		{
+			"id": "9d6007bd-5dd2-403a-8e0c-03b893e233e0",
+			"title": "Dériver un quotient : cas 1",
+			"fichier": "1spe-objectifs-derivation-calcul/O16a-deriver-quotient-affines.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-396"]
+		},
+		{
+			"id": "19edde49-092b-4b84-835c-635f38ce2e94",
+			"title": "Dériver un quotient : cas 2",
+			"fichier": "1spe-objectifs-derivation-calcul/O16b-deriver-quotient-second-degre.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-396"]
+		},
+		{
+			"id": "66461622-0bac-4c9b-a9ee-0a90efdec7e6",
+			"title": "Quelle formule pour dériver : cas 1",
+			"fichier": "1spe-objectifs-derivation-calcul/O17a-formule-somme.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-274"]
+		},
+		{
+			"id": "76f55251-7ffa-4e63-af36-4d7e33eb927e",
+			"title": "Quelle formule pour dériver : cas 2",
+			"fichier": "1spe-objectifs-derivation-calcul/O17b-formule-produit.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-274"]
+		},
+		{
+			"id": "9a766383-16b6-4dc1-b7f0-bf9a7873577f",
+			"title": "Quelle formule pour dériver : cas 3",
+			"fichier": "1spe-objectifs-derivation-calcul/O17c-formule-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-274"]
+		},
+		{
+			"id": "f67151b6-faa5-47d1-a4e2-5f1aeb7e6a6f",
+			"title": "Quelle formule pour dériver : cas 4",
+			"fichier": "1spe-objectifs-derivation-calcul/O17d-formule-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-274"]
+		},
+		{
+			"id": "53ac4354-d1c9-407d-8b70-ea4b4358194c",
+			"title": "Calculer un nombre dérivé avec la fonction dérivée : cas 1",
+			"fichier": "1spe-objectifs-derivation-calcul/O18a-nombre-derive-polynome.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-265"]
+		},
+		{
+			"id": "d1955cb7-42de-4c42-8649-466dae1c4d88",
+			"title": "Calculer un nombre dérivé avec la fonction dérivée : cas 2",
+			"fichier": "1spe-objectifs-derivation-calcul/O18b-nombre-derive-inverse-racine.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "opérations sur les dérivées",
+			"points": ["1SPE-265"]
+		},
+		{
+			"id": "01d3fe3c-fc43-4212-9772-72b15b540814",
+			"title": "Calculer une vitesse instantanée ou un coût marginal",
+			"fichier": "1spe-objectifs-derivation-calcul/O18c-vitesse-ou-cout-marginal.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "nombre dérivé",
+			"points": ["1SPE-269"]
+		},
+		{
+			"id": "24cab7b2-e82f-4760-936e-b536e731cf04",
+			"title": "Trouver où la tangente a une pente donnée : cas 1",
+			"fichier": "1spe-objectifs-derivation-tangente/O10a-tangente-parallele.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-272"]
+		},
+		{
+			"id": "c0949356-e01a-4f40-a202-7d73a78b01e7",
+			"title": "Trouver où la tangente a une pente donnée : cas 2",
+			"fichier": "1spe-objectifs-derivation-tangente/O10b-tangentes-horizontales.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-272"]
+		},
+		{
+			"id": "e95a44e0-e4be-4c06-a8d4-5567626aa0bb",
+			"title": "Trouver une valeur approchée avec la tangente : cas 1",
+			"fichier": "1spe-objectifs-derivation-tangente/O11a-valeur-approchee-donnees.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "approximation affine",
+			"points": ["1SPE-273"]
+		},
+		{
+			"id": "b5903eec-6d7c-43d3-b30b-f40d311dddca",
+			"title": "Trouver une valeur approchée avec la tangente : cas 2",
+			"fichier": "1spe-objectifs-derivation-tangente/O11b-valeur-approchee-fonction-a-trouver.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "approximation affine",
+			"points": ["1SPE-273"]
+		},
+		{
+			"id": "04bb1abe-ffab-4537-b9a3-8183fe9f8ac4",
+			"title": "Tracer la tangente en un point : cas 1",
+			"fichier": "1spe-objectifs-derivation-tangente/O7a-tracer-tangente-entiere.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-271"]
+		},
+		{
+			"id": "c4437eeb-ef33-4f71-a859-3fe6fde93fe4",
+			"title": "Tracer la tangente en un point : cas 2",
+			"fichier": "1spe-objectifs-derivation-tangente/O7b-tracer-tangente-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-271"]
+		},
+		{
+			"id": "ba61761a-89aa-4f83-b522-717836f8b357",
+			"title": "Lire l'équation d'une tangente : cas 1",
+			"fichier": "1spe-objectifs-derivation-tangente/O8a-lire-equation-tangente-entiere.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-261"]
+		},
+		{
+			"id": "2fb07608-2795-4c91-bc94-af6a96d68027",
+			"title": "Lire l'équation d'une tangente : cas 2",
+			"fichier": "1spe-objectifs-derivation-tangente/O8b-lire-equation-tangente-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-261"]
+		},
+		{
+			"id": "8cfebf58-9db8-4484-a717-4d5144d8834e",
+			"title": "Trouver l'équation d'une tangente : cas 1",
+			"fichier": "1spe-objectifs-derivation-tangente/O9a-equation-tangente-polynome.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-272"]
+		},
+		{
+			"id": "fb2bcbd4-b186-46cd-be1c-aea983985d98",
+			"title": "Trouver l'équation d'une tangente : cas 2",
+			"fichier": "1spe-objectifs-derivation-tangente/O9b-equation-tangente-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "tangente",
+			"points": ["1SPE-272"]
+		},
+		{
+			"id": "ccff1e00-fb60-4096-8882-362e16374bb9",
+			"title": "Étudier le signe d'une dérivée : cas 1",
+			"fichier": "1spe-objectifs-derivation-variations/O19a-signe-derivee-deux-racines.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-283"]
+		},
+		{
+			"id": "49f7c1d6-7a85-490e-a73b-37d183ca9b4d",
+			"title": "Étudier le signe d'une dérivée : cas 2",
+			"fichier": "1spe-objectifs-derivation-variations/O19b-signe-derivee-constant.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-283"]
+		},
+		{
+			"id": "1dd00fef-2b1f-49a9-9af2-88841448eb4f",
+			"title": "Étudier le signe d'une dérivée : cas 3",
+			"fichier": "1spe-objectifs-derivation-variations/O19c-signe-derivee-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-283"]
+		},
+		{
+			"id": "f4aa8965-d8c7-4689-a1c9-ce5b72d5fb73",
+			"title": "Trouver les variations avec le signe de la dérivée",
+			"fichier": "1spe-objectifs-derivation-variations/O20a-variations-avec-le-signe.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-281"]
+		},
+		{
+			"id": "6e15aea2-3315-441f-b460-e12e3be8dd4a",
+			"title": "Trouver où f est croissante sur la courbe de f′",
+			"fichier": "1spe-objectifs-derivation-variations/O20b-intervalle-lu-sur-la-derivee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-281"]
+		},
+		{
+			"id": "a2d8dec5-593c-4f2d-b54c-db052ba1917c",
+			"title": "Dresser un tableau de variations : cas 1",
+			"fichier": "1spe-objectifs-derivation-variations/O21a-tableau-second-degre.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-283"]
+		},
+		{
+			"id": "8a700a3a-d481-48f6-bd0e-fed14665a31c",
+			"title": "Dresser un tableau de variations : cas 2",
+			"fichier": "1spe-objectifs-derivation-variations/O21b-tableau-degre-trois.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-283"]
+		},
+		{
+			"id": "53a73e89-f077-45de-a8de-4afabdfdf16c",
+			"title": "Dresser un tableau de variations : cas 3",
+			"fichier": "1spe-objectifs-derivation-variations/O21c-tableau-ax-plus-b-sur-x.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-283"]
+		},
+		{
+			"id": "f488f6ac-9fbd-4f44-b926-d9f9ad6d3e9c",
+			"title": "Associer une courbe à celle de la dérivée : de f à f′",
+			"fichier": "1spe-objectifs-derivation-variations/O22a-associer-courbe-de-f-a-celle-de-f-prime.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-281"]
+		},
+		{
+			"id": "01a8428e-8580-445f-ad19-4e218fa068f1",
+			"title": "Associer une courbe à celle de la dérivée : de f′ à f",
+			"fichier": "1spe-objectifs-derivation-variations/O22b-associer-courbe-de-f-prime-a-celle-de-f.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-281"]
+		},
+		{
+			"id": "7450e62e-b4d8-40ba-894c-4806e13615f7",
+			"title": "Trouver la parité d'une fonction par le calcul",
+			"fichier": "1spe-objectifs-derivation-variations/O23a-parite-par-le-calcul.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "parité",
+			"points": ["1SPE-280"]
+		},
+		{
+			"id": "d10f1592-67fa-4c66-9d19-22b47280beb2",
+			"title": "Trouver la parité d'une fonction sur sa courbe",
+			"fichier": "1spe-objectifs-derivation-variations/O23b-parite-sur-une-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "parité",
+			"points": ["1SPE-399"]
+		},
+		{
+			"id": "6010e610-5851-477d-9230-df86aace6782",
+			"title": "Trouver les extremums locaux : cas 1",
+			"fichier": "1spe-objectifs-derivation-extremums/O24a-extremums-locaux-degre-trois.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-401"]
+		},
+		{
+			"id": "813d918b-750a-4e4f-9c79-f43fac516373",
+			"title": "Trouver les extremums locaux : cas 2",
+			"fichier": "1spe-objectifs-derivation-extremums/O24b-derivee-nulle-et-extremum.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-282"]
+		},
+		{
+			"id": "fbef5372-d34c-485b-8590-850882a05eee",
+			"title": "Trouver le maximum et le minimum sur un intervalle : cas 1",
+			"fichier": "1spe-objectifs-derivation-extremums/O25a-maximum-minimum-deux-zeros.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-401"]
+		},
+		{
+			"id": "14f557f5-5eb5-4059-8b79-9d1de88a511e",
+			"title": "Trouver le maximum et le minimum sur un intervalle : cas 2",
+			"fichier": "1spe-objectifs-derivation-extremums/O25b-maximum-minimum-un-zero-hors-intervalle.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-401"]
+		},
+		{
+			"id": "1fed870f-46bc-40b9-8739-286e454ebfe4",
+			"title": "Exprimer une aire en fonction de x",
+			"fichier": "1spe-objectifs-derivation-extremums/O26a-exprimer-une-aire.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-284"]
+		},
+		{
+			"id": "1b51fddd-3cbe-49f1-a813-d459d8ef67d4",
+			"title": "Exprimer un volume en fonction de x",
+			"fichier": "1spe-objectifs-derivation-extremums/O26b-exprimer-un-volume.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-284"]
+		},
+		{
+			"id": "1516b6f5-4213-4971-935b-9386f5ab948c",
+			"title": "Exprimer un bénéfice en fonction de x",
+			"fichier": "1spe-objectifs-derivation-extremums/O26c-exprimer-un-benefice.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-284"]
+		},
+		{
+			"id": "56ef4e61-2e76-4907-a9a5-b96544e8f14f",
+			"title": "Résoudre un problème d'optimisation : cas 1",
+			"fichier": "1spe-objectifs-derivation-extremums/O27a-optimiser-fonction-donnee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-284"]
+		},
+		{
+			"id": "e3b57437-df01-4751-a665-04b7ea0dfd25",
+			"title": "Résoudre un problème d'optimisation : cas 2",
+			"fichier": "1spe-objectifs-derivation-extremums/O27b-optimiser-situation-complete.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-284"]
+		},
+		{
+			"id": "2ba6304c-8f6c-411b-ab8d-9c1157c2f1cd",
+			"title": "Établir une inégalité : cas 1",
+			"fichier": "1spe-objectifs-derivation-extremums/O28a-inegalite-degre-trois.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-285"]
+		},
+		{
+			"id": "389a11ed-daac-487a-a757-9e9bf7b11698",
+			"title": "Établir une inégalité : cas 2",
+			"fichier": "1spe-objectifs-derivation-extremums/O28b-inegalite-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["1SPE-285"]
+		},
+		{
+			"id": "ca72dd16-7458-461d-a537-f28b9468d7d7",
+			"title": "Étudier la position relative de deux courbes : cas 1",
+			"fichier": "1spe-objectifs-derivation-extremums/O29a-position-relative-second-degre.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "position relative de deux courbes",
+			"points": ["1SPE-286"]
+		},
+		{
+			"id": "47299a45-ff9c-44b0-bcd3-3fd766174d55",
+			"title": "Étudier la position relative de deux courbes : cas 2",
+			"fichier": "1spe-objectifs-derivation-extremums/O29b-position-relative-degre-trois.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "position relative de deux courbes",
+			"points": ["1SPE-286"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

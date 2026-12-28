@@ -1,0 +1,278 @@
+{
+	"id": "92a02bba-caf7-4820-89e6-4afd04178fa5",
+	"rangement": {
+		"noeud": "Suites > Suites géométriques",
+		"point": "1SPE-229"
+	},
+	"title": "Trouver la raison d'une suite géométrique : cas 2",
+	"description": "Par la formule explicite.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est géométrique et $u_n=\\dfrac{ {{a}} }{ {{q}}^n}$ pour tout entier naturel $n$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Inverse",
+							"message": "La puissance est au dénominateur : on divise par ${{q}}$ à chaque rang."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Premier terme",
+							"message": "C'est un facteur constant, pas la raison : la raison est élevée à la puissance $n$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n={{a}}\\times\\left(\\dfrac{1}{ {{q}} }\\right)^n$ : la raison est $\\dfrac{1}{ {{q}} }$."
+				]
+			},
+			"hint": "Calcule $\\dfrac{u_1}{u_0}$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est géométrique et $u_n={{a}}\\times(-{{q}})^{n+1}$ pour tout entier naturel $n$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*q}}",
+							"label": "Premier terme",
+							"message": "C'est un facteur constant, pas la raison : la raison est élevée à la puissance $n$."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Signe",
+							"message": "Garde le signe du nombre élevé à la puissance."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Facteur constant",
+							"message": "C'est un facteur constant, pas la raison : la raison est élevée à la puissance $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["De $u_n$ à $u_{n+1}$, l'exposant augmente de $1$ : on multiplie par $-{{q}}$."]
+			},
+			"hint": "Calcule $\\dfrac{u_1}{u_0}$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est géométrique et $u_n=\\dfrac{ {{a}}^n}{ {{q}}^{n+1}}$ pour tout entier naturel $n$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "7|11|13"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Dénominateur oublié",
+							"message": "Le dénominateur aussi est multiplié à chaque rang."
+						},
+						{
+							"answer": "{{eval:q/a}}",
+							"label": "Inverse",
+							"message": "Vérifie le sens du quotient."
+						},
+						{
+							"answer": "{{eval:1/q}}",
+							"label": "Premier terme",
+							"message": "C'est $u_0$, pas la raison."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$\\dfrac{u_{n+1}}{u_n}=\\dfrac{ {{a}} }{ {{q}} }$."]
+			},
+			"hint": "Calcule $\\dfrac{u_1}{u_0}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est au dénominateur : on divise par $3$ à chaque rang."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un facteur constant, pas la raison : la raison est élevée à la puissance $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un facteur constant, pas la raison : la raison est élevée à la puissance $n$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du nombre élevé à la puissance."
+			}
+		},
+		{
+			"description": "Facteur constant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un facteur constant, pas la raison : la raison est élevée à la puissance $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"q": "7"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"q": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur aussi est multiplié à chaque rang."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"q": "7"
+			},
+			"answers": ["\\frac{7}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du quotient."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"q": "7"
+			},
+			"answers": ["\\frac{1}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$, pas la raison."
+			}
+		}
+	]
+}

@@ -1,0 +1,139 @@
+{
+	"id": "29cae212-8131-489e-842d-21ad93bce812",
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > principes additif et multiplicatif",
+		"point": "TSPE-305"
+	},
+	"title": "Compter les éléments d'une réunion : cas 1",
+	"description": "Ensembles disjoints.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une agence propose ${{a}}$ séjours à la mer et ${{b}}$ séjours à la montagne. Un client réserve **un seul** séjour.\n\nLe nombre de choix possibles est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..12"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Multiplication",
+							"message": "On fait un seul choix, dans un groupe ou dans l'autre : les nombres de cas ne se multiplient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un séjour est à la mer **ou** à la montagne, jamais les deux : on additionne.",
+					"${{a}}+{{b}}={{eval:a+b}}$"
+				]
+			},
+			"hint": "Un même élément peut-il être dans les deux groupes à la fois ?"
+		},
+		{
+			"statement": "Une bibliothèque a ${{a}}$ romans policiers et ${{b}}$ bandes dessinées. Un lecteur emprunte **un seul** de ces livres.\n\nLe nombre de choix possibles est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..40"
+				},
+				{
+					"name": "b",
+					"expression": "12..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Multiplication",
+							"message": "On fait un seul choix, dans un groupe ou dans l'autre : les nombres de cas ne se multiplient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le livre est un roman policier **ou** une bande dessinée, jamais les deux : on additionne.",
+					"${{a}}+{{b}}={{eval:a+b}}$"
+				]
+			},
+			"hint": "Un même élément peut-il être dans les deux groupes à la fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On fait un seul choix, dans un groupe ou dans l'autre : les nombres de cas ne se multiplient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25",
+				"b": "15"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"a": "25",
+				"b": "15"
+			},
+			"answers": ["375"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On fait un seul choix, dans un groupe ou dans l'autre : les nombres de cas ne se multiplient pas."
+			}
+		}
+	]
+}

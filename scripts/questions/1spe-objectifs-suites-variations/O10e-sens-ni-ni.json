@@ -1,0 +1,248 @@
+{
+	"id": "463296ab-e886-42cf-a687-2acbedc714da",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > sens de variation",
+		"point": "1SPE-219"
+	},
+	"title": "Étudier le sens de variation d'une suite : cas 5",
+	"description": "Ni croissante, ni décroissante.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=n^2-{{b}}n+{{c}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..12"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Vérifie sur plusieurs termes : le sens change."
+						},
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Vérifie sur plusieurs termes : le sens change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n=2n+1-{{b}}=2n{{eval:1-b;+}}$ : négatif pour $n=0$, positif quand $n$ est grand.",
+					"La suite n'est ni croissante, ni décroissante."
+				]
+			},
+			"hint": "Choisis une méthode : le signe de $u_{n+1}-u_n$, le quotient comparé à $1$, ou une fonction."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}{{b;+}}\\times(-1)^n$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "10..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Vérifie sur plusieurs termes : le sens change."
+						},
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Vérifie sur plusieurs termes : le sens change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_0={{eval:c+b}}$, $u_1={{eval:c-b}}$, $u_2={{eval:c+b}}$ : les termes montent et descendent tour à tour.",
+					"La suite n'est ni croissante, ni décroissante."
+				]
+			},
+			"hint": "Choisis une méthode : le signe de $u_{n+1}-u_n$, le quotient comparé à $1$, ou une fonction."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{c}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+n-{{b}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Vérifie sur plusieurs termes : le sens change."
+						},
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Vérifie sur plusieurs termes : le sens change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n=n-{{b}}$ : négatif pour $n<{{b}}$, positif pour $n>{{b}}$.",
+					"La suite n'est ni croissante, ni décroissante."
+				]
+			},
+			"hint": "Choisis une méthode : le signe de $u_{n+1}-u_n$, le quotient comparé à $1$, ou une fonction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie sur plusieurs termes : le sens change."
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 0,
+			"variables": {
+				"b": "6",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie sur plusieurs termes : le sens change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie sur plusieurs termes : le sens change."
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie sur plusieurs termes : le sens change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie sur plusieurs termes : le sens change."
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"c": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie sur plusieurs termes : le sens change."
+			}
+		}
+	]
+}

@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 1 fait ; en cours : 1spe-suites, 1spe-derivation, 1spe-quantifier-le-hasard
+status: 111 chapitres, 4 faits ; en cours : tspe-suites, tspe-denombrement, tspe-limites-de-fonctions
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -27,16 +27,16 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | Lot                                 | Niveau | Chapitre                                                                                           | Pris par                                         | Notes                                                 |
 | ----------------------------------- | ------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------- |
 | `1spe-second-degre`                 | 1_SPE  | Sortir du modèle linéaire : le second degré                                                        | fait (#4739, 2026-12-27)                         | `1_SPE-second-degre` · `0be4f7e7` · pilote            |
-| `1spe-suites`                       | 1_SPE  | Modéliser un phénomène discret : les suites                                                        | objectifs-1spe-suites (2026-12-28)               | `1_SPE-suites` · `8a9cb8f3` · 2 classes               |
-| `1spe-derivation`                   | 1_SPE  | Mesurer une vitesse de variation : la dérivation                                                   | objectifs-1spe-derivation (2026-12-28)           | `1_SPE-derivation` · `ce84363c`                       |
-| `1spe-quantifier-le-hasard`         | 1_SPE  | Quantifier le hasard : les probabilités                                                            | objectifs-1spe-quantifier-le-hasard (2026-12-28) | `1_SPE-quantifier-le-hasard` · `c7546180` · 2 classes |
+| `1spe-suites`                       | 1_SPE  | Modéliser un phénomène discret : les suites                                                        | fait (#4760, 2026-12-28)                         | `1_SPE-suites` · `8a9cb8f3` · 2 classes               |
+| `1spe-derivation`                   | 1_SPE  | Mesurer une vitesse de variation : la dérivation                                                   | fait (#4762, 2026-12-28)                         | `1_SPE-derivation` · `ce84363c`                       |
+| `1spe-quantifier-le-hasard`         | 1_SPE  | Quantifier le hasard : les probabilités                                                            | fait (#4758, 2026-12-28)                         | `1_SPE-quantifier-le-hasard` · `c7546180` · 2 classes |
 | `1spe-trigonometrie`                | 1_SPE  | Prolonger la notion d'angle : la trigonométrie                                                     |                                                  | `1_SPE-trigonometrie` · `fe5096cf`                    |
 | `1spe-fonction-exponentielle`       | 1_SPE  | Modéliser un phénomène explosif : la fonction exponentielle                                        |                                                  | `1_SPE-fonction-exponentielle` · `e1405a47`           |
 | `1spe-produit-scalaire`             | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              |                                                  | `1_SPE-produit-scalaire` · `62cbc583`                 |
 | `1spe-geometrie-reperee`            | 1_SPE  | Calculer pour démontrer : la géométrie repérée                                                     |                                                  | `1_SPE-geometrie-reperee` · `aa4c302c`                |
-| `tspe-suites`                       | T_SPE  | Prouver pas à pas, prédire à l'infini : récurrence et limites de suites                            |                                                  | `T_SPE-suites` · `fa176f0d`                           |
-| `tspe-denombrement`                 | T_SPE  | Compter sans tout énumérer : le dénombrement                                                       |                                                  | `T_SPE-denombrement` · `7fdfdb25`                     |
-| `tspe-limites-de-fonctions`         | T_SPE  | Décrire le comportement aux bords : les limites de fonctions                                       |                                                  | `T_SPE-limites-de-fonctions` · `d3215410`             |
+| `tspe-suites`                       | T_SPE  | Prouver pas à pas, prédire à l'infini : récurrence et limites de suites                            | objectifs-tspe-suites (2026-12-28)               | `T_SPE-suites` · `fa176f0d`                           |
+| `tspe-denombrement`                 | T_SPE  | Compter sans tout énumérer : le dénombrement                                                       | objectifs-tspe-denombrement (2026-12-28)         | `T_SPE-denombrement` · `7fdfdb25`                     |
+| `tspe-limites-de-fonctions`         | T_SPE  | Décrire le comportement aux bords : les limites de fonctions                                       | objectifs-tspe-limites-de-fonctions (2026-12-28) | `T_SPE-limites-de-fonctions` · `d3215410`             |
 | `tspe-vecteurs-de-l-espace`         | T_SPE  | Se repérer et se déplacer dans l'espace : les vecteurs                                             |                                                  | `T_SPE-vecteurs-de-l-espace` · `504c0704`             |
 | `tspe-convexite`                    | T_SPE  | Décrire la courbure d'une courbe : la convexité                                                    |                                                  | `T_SPE-convexite` · `05e90f1f`                        |
 | `tspe-continuite`                   | T_SPE  | Parcourir sans rupture : la continuité                                                             |                                                  | `T_SPE-continuite` · `361aad6a`                       |

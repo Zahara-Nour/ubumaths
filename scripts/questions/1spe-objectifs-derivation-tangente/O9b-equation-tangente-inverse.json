@@ -1,0 +1,123 @@
+{
+	"id": "fb2bcbd4-b186-46cd-be1c-aea983985d98",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > tangente",
+		"point": "1SPE-272"
+	},
+	"title": "Trouver l'équation d'une tangente : cas 2",
+	"description": "Fonction k/x.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "warn"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\dfrac{ {{k}} }{x}$, de courbe $\\mathcal{C}_f$.\n\nLa tangente à $\\mathcal{C}_f$ au point d'abscisse ${{a}}$ a pour équation réduite $y=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "2..8"
+				},
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(-k/a^2)*x+2*k/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(k/a^2)*x}}",
+							"label": "Signe de la dérivée",
+							"message": "La dérivée de $\\dfrac{1}{x}$ est négative : regarde le signe."
+						},
+						{
+							"answer": "{{eval:(-k/a^2)*x+k/a}}",
+							"label": "Produit non développé",
+							"message": "Le terme en $x-a$ se développe : il manque un nombre."
+						},
+						{
+							"answer": "{{eval:(-k/a^2)*x}}",
+							"label": "Signe de a",
+							"message": "Dans l'équation, on écrit $x-a$ : attention au signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-\\dfrac{ {{k}} }{x^2}$, donc $f({{a}})={{eval:k/a}}$ et $f'({{a}})={{eval:-k/a^2}}$.",
+					"$y=f'({{a}})(x{{eval:-a;+}})+f({{a}})$, soit $y={{eval:(-k/a^2)*x+2*k/a}}$."
+				]
+			},
+			"hint": "Il faut l'image et le nombre dérivé en ${{a}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "2"
+			},
+			"answers": ["-x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "2"
+			},
+			"answers": ["x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\dfrac{1}{x}$ est négative : regarde le signe."
+			}
+		},
+		{
+			"description": "Produit non développé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "2"
+			},
+			"answers": ["-x+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $x - a$ se développe : il manque un nombre."
+			}
+		},
+		{
+			"description": "Signe de a",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "2"
+			},
+			"answers": ["-x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'équation, on écrit $x - a$ : attention au signe."
+			}
+		}
+	]
+}

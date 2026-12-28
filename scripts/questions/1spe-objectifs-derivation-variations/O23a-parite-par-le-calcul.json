@@ -1,0 +1,522 @@
+{
+	"id": "7450e62e-b4d8-40ba-894c-4806e13615f7",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > parité",
+		"point": "1SPE-280"
+	},
+	"title": "Trouver la parité d'une fonction par le calcul",
+	"description": "f(−x) sous forme réduite, puis la conclusion.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:a*x^4+k*x^2+c}}$.\n\nSous forme réduite, $f(-x)=?$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x^4+k*x^2+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*x^4-k*x^2+c}}",
+							"label": "Signes",
+							"message": "Une puissance paire de $-x$ est égale à la même puissance de $x$."
+						},
+						{
+							"answer": "{{eval:a*x^4-k*x^2+c}}",
+							"label": "Un signe",
+							"message": "Une puissance paire de $-x$ est égale à la même puissance de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "Compare $f(-x)$ à $f(x)$, puis à $-f(x)$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "Compare $f(-x)$ à $f(x)$, puis à $-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)={{eval:a*x^4+k*x^2+c}}$.",
+					"Pour tout réel $x$, $f(-x)=f(x)$ : $f$ est paire."
+				]
+			},
+			"hint": "Remplace $x$ par $-x$ : que deviennent les puissances ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:a*x^3+k*x}}$.\n\nSous forme réduite, $f(-x)=?$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*x^3-k*x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*x^3+k*x}}",
+							"label": "Signes",
+							"message": "Une puissance impaire de $-x$ est opposée à la même puissance de $x$."
+						},
+						{
+							"answer": "{{eval:a*x^3-k*x}}",
+							"label": "Un signe",
+							"message": "Une puissance impaire de $-x$ est opposée à la même puissance de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "Compare $f(-x)$ à $f(x)$, puis à $-f(x)$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "Compare $f(-x)$ à $f(x)$, puis à $-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)={{eval:-a*x^3-k*x}}$.",
+					"Pour tout réel $x$, $f(-x)=-f(x)$ : $f$ est impaire."
+				]
+			},
+			"hint": "Remplace $x$ par $-x$ : que deviennent les puissances ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:a*x^2+k*x+c}}$.\n\nSous forme réduite, $f(-x)=?$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*x^2-k*x+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*x^2+k*x+c}}",
+							"label": "Signe du terme en x",
+							"message": "Une puissance impaire de $-x$ est opposée à la même puissance de $x$."
+						},
+						{
+							"answer": "{{eval:-a*x^2-k*x+c}}",
+							"label": "Signe du carré",
+							"message": "Une puissance paire de $-x$ est égale à la même puissance de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "Compare $f(-x)$ à $f(x)$, puis à $-f(x)$."
+						},
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "Compare $f(-x)$ à $f(x)$, puis à $-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)={{eval:a*x^2-k*x+c}}$.",
+					"$f(-x)$ n'est égal ni à $f(x)$ ni à $-f(x)$ : $f$ n'est ni paire ni impaire."
+				]
+			},
+			"hint": "Remplace $x$ par $-x$ : que deviennent les puissances ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:a*x^3+k*x^2}}$.\n\nSous forme réduite, $f(-x)=?$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*x^3+k*x^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*x^3+k*x^2}}",
+							"label": "Signe du cube",
+							"message": "Une puissance impaire de $-x$ est opposée à la même puissance de $x$."
+						},
+						{
+							"answer": "{{eval:-a*x^3-k*x^2}}",
+							"label": "Signe du carré",
+							"message": "Une puissance paire de $-x$ est égale à la même puissance de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "Compare $f(-x)$ à $f(x)$, puis à $-f(x)$."
+						},
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "Compare $f(-x)$ à $f(x)$, puis à $-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(-x)={{eval:-a*x^3+k*x^2}}$.",
+					"$f(-x)$ n'est égal ni à $f(x)$ ni à $-f(x)$ : $f$ n'est ni paire ni impaire."
+				]
+			},
+			"hint": "Remplace $x$ par $-x$ : que deviennent les puissances ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "-3",
+				"c": "2"
+			},
+			"answers": ["x^4-3x^2+2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "-3",
+				"c": "2"
+			},
+			"answers": ["-x^4+3x^2+2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance paire de $-x$ est égale à la même puissance de $x$."
+			}
+		},
+		{
+			"description": "Un signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "-3",
+				"c": "2"
+			},
+			"answers": ["x^4+3x^2+2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance paire de $-x$ est égale à la même puissance de $x$."
+			}
+		},
+		{
+			"description": "Impaire (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "-3",
+				"c": "2"
+			},
+			"answers": ["x^4-3x^2+2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f\\left( -x \\right)$ à $f\\left( x \\right)$, puis à $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"k": "-3",
+				"c": "2"
+			},
+			"answers": ["x^4-3x^2+2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f\\left( -x \\right)$ à $f\\left( x \\right)$, puis à $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"k": "-2"
+			},
+			"answers": ["-x^3+2x", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"k": "-2"
+			},
+			"answers": ["x^3-2x", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance impaire de $-x$ est opposée à la même puissance de $x$."
+			}
+		},
+		{
+			"description": "Un signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"k": "-2"
+			},
+			"answers": ["x^3+2x", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance impaire de $-x$ est opposée à la même puissance de $x$."
+			}
+		},
+		{
+			"description": "Paire (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"k": "-2"
+			},
+			"answers": ["-x^3+2x", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f\\left( -x \\right)$ à $f\\left( x \\right)$, puis à $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"k": "-2"
+			},
+			"answers": ["-x^3+2x", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f\\left( -x \\right)$ à $f\\left( x \\right)$, puis à $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["x^2-3x+2", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du terme en x (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["x^2+3x+2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance impaire de $-x$ est opposée à la même puissance de $x$."
+			}
+		},
+		{
+			"description": "Signe du carré (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["-x^2-3x+2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance paire de $-x$ est égale à la même puissance de $x$."
+			}
+		},
+		{
+			"description": "Paire (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["x^2-3x+2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f\\left( -x \\right)$ à $f\\left( x \\right)$, puis à $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Impaire (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["x^2-3x+2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f\\left( -x \\right)$ à $f\\left( x \\right)$, puis à $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["-x^3+2x^2", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cube (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["x^3+2x^2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance impaire de $-x$ est opposée à la même puissance de $x$."
+			}
+		},
+		{
+			"description": "Signe du carré (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["-x^3-2x^2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance paire de $-x$ est égale à la même puissance de $x$."
+			}
+		},
+		{
+			"description": "Paire (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["-x^3+2x^2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f\\left( -x \\right)$ à $f\\left( x \\right)$, puis à $-f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Impaire (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "1",
+				"k": "2"
+			},
+			"answers": ["-x^3+2x^2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f\\left( -x \\right)$ à $f\\left( x \\right)$, puis à $-f\\left( x \\right)$."
+			}
+		}
+	]
+}

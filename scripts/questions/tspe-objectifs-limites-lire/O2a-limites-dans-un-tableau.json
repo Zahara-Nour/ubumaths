@@ -1,0 +1,344 @@
+{
+	"id": "39c505d4-9676-4560-a974-0ba31ae6f311",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-397"
+	},
+	"title": "Lire les limites dans un tableau de variations : cas 1",
+	"description": "Fonction définie sur ℝ.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ définie sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{if:s>0|{{b}}|{{if:w>0|-inf|+inf}}}}, {{if:w>0|bottom|top}}\n  {{c}}: {{y}}, {{if:w>0|top|bottom}}\n  +inf: {{if:s>0|{{if:w>0|-inf|+inf}}|{{b}}}}, {{if:w>0|bottom|top}}\n```\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:b+w*h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|{{b}}|{{if:w>0|-\\infty|+\\infty}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Extremum",
+							"message": "C'est la valeur prise en ${{c}}$, pas une limite."
+						},
+						{
+							"answer": "{{if:s>0|{{if:w>0|-\\infty|+\\infty}}|{{b}}}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $+\\infty$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:s>0|{{if:w>0|-\\infty|+\\infty}}|{{b}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Extremum",
+							"message": "C'est la valeur prise en ${{c}}$, pas une limite."
+						},
+						{
+							"answer": "{{if:s>0|{{b}}|{{if:w>0|-\\infty|+\\infty}}}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les limites en $-\\infty$ et en $+\\infty$ se lisent aux deux extrémités de la ligne des variations.",
+					"La valeur ${{y}}$ est {{if:w>0|le maximum|le minimum}} de $f$, atteint en ${{c}}$."
+				]
+			},
+			"hint": "Repère $-\\infty$ et $+\\infty$ sur la ligne de $x$, puis descends sur la ligne de $f(x)$."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ définie sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, {{d}}, +inf\n\nvariation: f(x)\n  -inf: {{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}\n  {{c}}: {{y}}, {{if:w>0|top|bottom}}\n  {{d}}: {{z}}, {{if:w>0|bottom|top}}\n  +inf: {{b}}, {{if:w>0|top|bottom}}\n```\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "h",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "1..3"
+				},
+				{
+					"name": "z",
+					"expression": "eval:b-w*h"
+				},
+				{
+					"name": "y",
+					"expression": "eval:b+w*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-w>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{y}}",
+							"label": "Extremum",
+							"message": "C'est la valeur prise en ${{c}}$, pas une limite."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $+\\infty$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{z}}",
+							"label": "Extremum",
+							"message": "C'est la valeur prise en ${{d}}$, pas une limite."
+						},
+						{
+							"answer": "{{if:w>0|+\\infty|-\\infty}}",
+							"label": "Flèche qui continue",
+							"message": "Regarde la valeur écrite au bout de la flèche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les limites en $-\\infty$ et en $+\\infty$ se lisent aux deux extrémités de la ligne des variations.",
+					"Les valeurs ${{y}}$ et ${{z}}$ sont prises en ${{c}}$ et en ${{d}}$ : ce ne sont pas des limites en l'infini."
+				]
+			},
+			"hint": "Repère $-\\infty$ et $+\\infty$ sur la ligne de $x$, puis descends sur la ligne de $f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"w": "1",
+				"b": "3",
+				"c": "2",
+				"h": "4",
+				"y": "7"
+			},
+			"answers": ["3", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"w": "1",
+				"b": "3",
+				"c": "2",
+				"h": "4",
+				"y": "7"
+			},
+			"answers": ["7", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur prise en $2$, pas une limite."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"w": "1",
+				"b": "3",
+				"c": "2",
+				"h": "4",
+				"y": "7"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $+\\infty$."
+			}
+		},
+		{
+			"description": "Extremum (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"w": "1",
+				"b": "3",
+				"c": "2",
+				"h": "4",
+				"y": "7"
+			},
+			"answers": ["3", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur prise en $2$, pas une limite."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"w": "1",
+				"b": "3",
+				"c": "2",
+				"h": "4",
+				"y": "7"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"b": "3",
+				"c": "-2",
+				"d": "1",
+				"h": "4",
+				"m": "2",
+				"z": "-1",
+				"y": "5"
+			},
+			"answers": ["-\\infty", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"b": "3",
+				"c": "-2",
+				"d": "1",
+				"h": "4",
+				"m": "2",
+				"z": "-1",
+				"y": "5"
+			},
+			"answers": ["5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur prise en $-2$, pas une limite."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"b": "3",
+				"c": "-2",
+				"d": "1",
+				"h": "4",
+				"m": "2",
+				"z": "-1",
+				"y": "5"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $+\\infty$."
+			}
+		},
+		{
+			"description": "Extremum (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"b": "3",
+				"c": "-2",
+				"d": "1",
+				"h": "4",
+				"m": "2",
+				"z": "-1",
+				"y": "5"
+			},
+			"answers": ["-\\infty", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur prise en $1$, pas une limite."
+			}
+		},
+		{
+			"description": "Flèche qui continue (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"b": "3",
+				"c": "-2",
+				"d": "1",
+				"h": "4",
+				"m": "2",
+				"z": "-1",
+				"y": "5"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la valeur écrite au bout de la flèche."
+			}
+		}
+	]
+}

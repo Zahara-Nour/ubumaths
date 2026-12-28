@@ -1,0 +1,124 @@
+{
+	"id": "c5b892da-0c17-43c8-bc16-04ade0938771",
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > terme général",
+		"point": "1SPE-224"
+	},
+	"title": "Écrire le terme général d'une suite arithmétique : cas 2",
+	"description": "Un terme de rang p et la raison.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est arithmétique de raison ${{r}}$, et $u_{ {{p}} }={{c}}$.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20;±"
+				}
+			],
+			"conditions": ["c-p*r != 0", "c+p*r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c-p*r}}{{r;+}}n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}{{r;+}}n",
+							"label": "Rang oublié",
+							"message": "Vérifie ta formule avec le terme donné."
+						},
+						{
+							"answer": "{{eval:c+p*r}}{{r;+}}n",
+							"label": "Signe du décalage",
+							"message": "Vérifie ta formule avec le terme donné."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=u_{ {{p}} }+(n-{{p}})r={{c}}{{r;+}}(n-{{p}})$.",
+					"$u_n={{eval:c-p*r}}{{r;+}}n$."
+				]
+			},
+			"hint": "De $u_{ {{p}} }$ à $u_n$, combien de fois ajoute-t-on la raison ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"c": "5"
+			},
+			"answers": ["17-3n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"c": "5"
+			},
+			"answers": ["5-3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le terme donné."
+			}
+		},
+		{
+			"description": "Signe du décalage",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"c": "5"
+			},
+			"answers": ["-7-3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le terme donné."
+			}
+		},
+		{
+			"description": "forme non développée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"c": "5"
+			},
+			"answers": ["5-3(n-4)"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

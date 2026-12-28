@@ -153,7 +153,6 @@
 								<div class="min-w-0">
 									<p class={cn('truncate font-semibold text-foreground', compact && 'text-sm')}>
 										{entry.firstname}
-										{(entry.lastname ?? '').charAt(0)}.
 									</p>
 									{#if isCurrentUser}
 										<Badge class="mt-1" variant="default">C'est vous !</Badge>

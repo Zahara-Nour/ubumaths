@@ -1,0 +1,368 @@
+{
+	"id": "e5606b25-104f-41be-ab0d-50082a0846d4",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > comparaison et encadrement",
+		"point": "TSPE-582"
+	},
+	"title": "Choisir la méthode pour calculer une limite : cas 4",
+	"description": "Réponse : comparer ou encadrer.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)=\\dfrac{ {{a}}\\cos x }{x}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "Un cosinus ou un sinus n'a pas de limite en l'infini : les opérations ne s'appliquent pas."
+						},
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Factoriser ne suffit pas : le cosinus ou le sinus n'a pas de limite."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Aucune puissance de $x$ ne s'oppose ici à une exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos x$ n'a pas de limite, mais il reste compris entre $-1$ et $1$ : on encadre $f(x)$."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)={{a}}x+{{b}}\\sin x$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "Un cosinus ou un sinus n'a pas de limite en l'infini : les opérations ne s'appliquent pas."
+						},
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Factoriser ne suffit pas : le cosinus ou le sinus n'a pas de limite."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Aucune puissance de $x$ ne s'oppose ici à une exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sin x$ n'a pas de limite, mais il reste compris entre $-1$ et $1$ : on compare $f(x)$ à ${{a}}x-{{b}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)={{a}}\\mathrm{e}^{-x}\\cos x$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "Un cosinus ou un sinus n'a pas de limite en l'infini : les opérations ne s'appliquent pas."
+						},
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Factoriser ne suffit pas : le cosinus ou le sinus n'a pas de limite."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Aucune puissance de $x$ ne s'oppose ici à une exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos x$ n'a pas de limite, mais il reste compris entre $-1$ et $1$ : on encadre $f(x)$."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		},
+		{
+			"statement": "On cherche la limite en $-\\infty$ de $f(x)=x^2-{{a}}\\cos x$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "Un cosinus ou un sinus n'a pas de limite en l'infini : les opérations ne s'appliquent pas."
+						},
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Factoriser ne suffit pas : le cosinus ou le sinus n'a pas de limite."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Aucune puissance de $x$ ne s'oppose ici à une exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos x$ n'a pas de limite, mais il reste compris entre $-1$ et $1$ : on compare $f(x)$ à $x^2-{{a}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un cosinus ou un sinus n'a pas de limite en l'infini : les opérations ne s'appliquent pas."
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Factoriser ne suffit pas : le cosinus ou le sinus n'a pas de limite."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune puissance de $x$ ne s'oppose ici à une exponentielle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un cosinus ou un sinus n'a pas de limite en l'infini : les opérations ne s'appliquent pas."
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Factoriser ne suffit pas : le cosinus ou le sinus n'a pas de limite."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune puissance de $x$ ne s'oppose ici à une exponentielle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un cosinus ou un sinus n'a pas de limite en l'infini : les opérations ne s'appliquent pas."
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Factoriser ne suffit pas : le cosinus ou le sinus n'a pas de limite."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune puissance de $x$ ne s'oppose ici à une exponentielle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un cosinus ou un sinus n'a pas de limite en l'infini : les opérations ne s'appliquent pas."
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Factoriser ne suffit pas : le cosinus ou le sinus n'a pas de limite."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune puissance de $x$ ne s'oppose ici à une exponentielle."
+			}
+		}
+	]
+}

@@ -1,0 +1,208 @@
+{
+	"id": "6ed2dd5b-41d1-4e3c-8bba-10e863d1e2f3",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Interpréter une limite dans une situation concrète : cas 2",
+	"description": "Limite nulle ou infinie.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La masse d'un médicament dans le sang, en milligrammes, au bout de $n$ heures est $u_n={{v}}\\times{{eval:1-p/100;d}}^n$.\n\nÀ long terme, cette masse :\n\n```choix\n- se rapproche de $0$ : le médicament disparaît\n- augmente sans limite\n- se stabilise autour de ${{v}}$ milligrammes\n- se stabilise autour de ${{eval:v-v*p/100}}$ milligrammes\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "100|200|300|400|500|600|700|800|900"
+				},
+				{
+					"name": "p",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite infinie",
+							"message": "La raison est plus petite que $1$ : la masse diminue."
+						},
+						{
+							"answer": "2",
+							"label": "Valeur de départ",
+							"message": "C'est la masse au départ : elle diminue ensuite."
+						},
+						{
+							"answer": "3",
+							"label": "Premier terme suivant",
+							"message": "C'est la masse au bout d'une heure : elle diminue encore ensuite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison ${{eval:1-p/100;d}}$ est entre $0$ et $1$ : la suite tend vers $0$.",
+					"Le médicament disparaît peu à peu."
+				]
+			},
+			"hint": "Cherche la limite de la suite, puis dis avec des mots ce que devient la quantité."
+		},
+		{
+			"statement": "Le nombre de visites d'un site au bout de $n$ jours est environ $u_n={{v}}\\times{{eval:1+p/100;d}}^n$.\n\nÀ long terme, le nombre de visites :\n\n```choix\n- augmente sans limite\n- se rapproche de $0$\n- se stabilise autour de ${{v}}$\n- se stabilise autour de ${{eval:v+v*p/100}}$\n```",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "100|200|300|400|500|600|700|800|900"
+				},
+				{
+					"name": "p",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite nulle",
+							"message": "La raison est plus grande que $1$ : le nombre augmente."
+						},
+						{
+							"answer": "2",
+							"label": "Valeur de départ",
+							"message": "C'est le nombre au départ : il augmente ensuite."
+						},
+						{
+							"answer": "3",
+							"label": "Premier terme suivant",
+							"message": "C'est le nombre au bout d'un jour : il augmente encore ensuite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison ${{eval:1+p/100;d}}$ est plus grande que $1$ : la suite tend vers $+\\infty$.",
+					"Dans ce modèle, le nombre de visites dépasse n'importe quel nombre : il augmente sans limite."
+				]
+			},
+			"hint": "Cherche la limite de la suite, puis dis avec des mots ce que devient la quantité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"v": "400",
+				"p": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 0,
+			"variables": {
+				"v": "400",
+				"p": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus petite que $1$ : la masse diminue."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"v": "400",
+				"p": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la masse au départ : elle diminue ensuite."
+			}
+		},
+		{
+			"description": "Premier terme suivant",
+			"variationIndex": 0,
+			"variables": {
+				"v": "400",
+				"p": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la masse au bout d'une heure : elle diminue encore ensuite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "400",
+				"p": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 1,
+			"variables": {
+				"v": "400",
+				"p": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : le nombre augmente."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"v": "400",
+				"p": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre au départ : il augmente ensuite."
+			}
+		},
+		{
+			"description": "Premier terme suivant",
+			"variationIndex": 1,
+			"variables": {
+				"v": "400",
+				"p": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre au bout d'un jour : il augmente encore ensuite."
+			}
+		}
+	]
+}

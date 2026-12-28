@@ -1,0 +1,159 @@
+{
+	"id": "53a73e89-f077-45de-a8de-4afabdfdf16c",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-283"
+	},
+	"title": "Dresser un tableau de variations : cas 3",
+	"description": "ax + b/x sur ]0 ; +∞[.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $]0\\,;+\\infty[$ par $f(x)={{a}}x{{if:a>0|+|-}}\\dfrac{ {{eval:abs(a)*r^2}} }{x}$.\n\nComplète son tableau de variations.\n\n```variation\nvariable: x\ndomain: ]0, [?{{r}}, [+inf[\n\nsign: f'(x)\n  0,{{r}}: ?{{if:a>0|-|+}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  0: , {{if:a>0|top|bottom}}\n  {{r}}: ?{{y}}, {{if:a>0|bottom|top}}\n  +inf: , {{if:a>0|top|bottom}}\n  0,{{r}}: ?flèche\n  {{r}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:2*a*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé $x^2$ : il reste à trouver $x$."
+						},
+						{
+							"answer": "{{eval:abs(a)*r^2}}",
+							"label": "Numérateur",
+							"message": "Cherche la valeur de $x$ qui annule $f'(x)$, avec son signe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Un terme oublié",
+							"message": "L'image a deux termes : ajoute-les."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}{{if:a>0|-|+}}\\dfrac{ {{eval:abs(a)*r^2}} }{x^2}=\\dfrac{ {{eval:a*x^2-a*r^2}} }{x^2}$, du signe de ${{eval:a*x^2-a*r^2}}$.",
+					"Sur $]0\\,;+\\infty[$, $f'(x)$ s'annule en ${{r}}$, et $f({{r}})={{y}}$.",
+					"```variation\nvariable: x\ndomain: ]0, [{{r}}, [+inf[\n\nsign: f'(x)\n  0,{{r}}: {{if:a>0|-|+}}\n  {{r}}: z\n  {{r}},+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  0: , {{if:a>0|top|bottom}}\n  {{r}}: {{y}}, {{if:a>0|bottom|top}}\n  +inf: , {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive $f$, puis étudie le signe de $f'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"y": "12"
+			},
+			"answers": ["3", "-", "+", "↘", "12", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"y": "12"
+			},
+			"answers": ["9", "-", "+", "↘", "12", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé $x^2$ : il reste à trouver $x$."
+			}
+		},
+		{
+			"description": "Numérateur (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"y": "12"
+			},
+			"answers": ["18", "-", "+", "↘", "12", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la valeur de $x$ qui annule $f'\\left( x \\right)$, avec son signe."
+			}
+		},
+		{
+			"description": "Un terme oublié (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"y": "12"
+			},
+			"answers": ["3", "-", "+", "↘", "6", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image a deux termes : ajoute-les."
+			}
+		},
+		{
+			"description": "variations inversées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"y": "12"
+			},
+			"answers": ["3", "+", "-", "↗", "12", "↘"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

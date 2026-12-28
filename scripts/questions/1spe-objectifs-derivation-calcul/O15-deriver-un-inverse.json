@@ -1,0 +1,233 @@
+{
+	"id": "320c82e1-4948-4c17-a798-9dc579b39c12",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-395"
+	},
+	"title": "Dériver l'inverse d'une fonction : k/v",
+	"description": "Dénominateur affine ou du second degré.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "warn"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie pour $x\\neq{{eval:-b/a}}$ par $f(x)=\\dfrac{ {{k}} }{{{eval:a*x+b}}}$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["gcd(a,abs(b)) = 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{eval:k*a}} }{({{eval:a*x+b}})^2}",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{ {{k}} }{({{eval:a*x+b}})^2}",
+							"label": "v′ oublié",
+							"message": "Il manque $v'$ au numérateur : $\\left(\\dfrac{k}{v}\\right)'=-\\dfrac{kv'}{v^2}$."
+						},
+						{
+							"answer": "\\frac{ {{eval:k*a}} }{({{eval:a*x+b}})^2}",
+							"label": "Signe oublié",
+							"message": "N'oublie pas le signe $-$ : $\\left(\\dfrac{k}{v}\\right)'=-\\dfrac{kv'}{v^2}$."
+						},
+						{
+							"answer": "-\\frac{ {{eval:k*a}} }{{{eval:a*x+b}}}",
+							"label": "Carré oublié",
+							"message": "Le dénominateur de la dérivée est $v^2$ : il manque le carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=\\dfrac{k}{v(x)}$ avec $k={{k}}$ et $v(x)={{eval:a*x+b}}$ : $v'(x)={{a}}$.",
+					"$f'(x)=-\\dfrac{ {{k}}\\times{{a}} }{({{eval:a*x+b}})^2}=-\\dfrac{ {{eval:k*a}} }{({{eval:a*x+b}})^2}$."
+				]
+			},
+			"hint": "Seul le dénominateur dépend de $x$ : dérive-le d'abord."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{k}} }{ {{a}}x^2+{{c}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{eval:2*a*k}}x}{({{a}}x^2+{{c}})^2}",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{ {{k}} }{({{a}}x^2+{{c}})^2}",
+							"label": "v′ oublié",
+							"message": "Il manque $v'$ au numérateur : $\\left(\\dfrac{k}{v}\\right)'=-\\dfrac{kv'}{v^2}$."
+						},
+						{
+							"answer": "\\frac{ {{eval:2*a*k}}x}{({{a}}x^2+{{c}})^2}",
+							"label": "Signe oublié",
+							"message": "N'oublie pas le signe $-$ : $\\left(\\dfrac{k}{v}\\right)'=-\\dfrac{kv'}{v^2}$."
+						},
+						{
+							"answer": "-\\frac{ {{eval:2*a*k}}x}{ {{a}}x^2+{{c}} }",
+							"label": "Carré oublié",
+							"message": "Le dénominateur de la dérivée est $v^2$ : il manque le carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=\\dfrac{k}{v(x)}$ avec $k={{k}}$ et $v(x)={{a}}x^2+{{c}}$ : $v'(x)={{eval:2*a}}x$.",
+					"$f'(x)=-\\dfrac{ {{k}}\\times{{eval:2*a}}x}{({{a}}x^2+{{c}})^2}=-\\dfrac{ {{eval:2*a*k}}x}{({{a}}x^2+{{c}})^2}$."
+				]
+			},
+			"hint": "Seul le dénominateur dépend de $x$ : dérive-le d'abord."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["-\\frac{10}{(2x+1)^2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v′ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["-\\frac{5}{(2x+1)^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $v'$ au numérateur : $\\left(\\dfrac{k}{v}\\right)'=-\\dfrac{kv'}{v^2}$."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{10}{(2x+1)^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le signe $-$ : $\\left(\\dfrac{k}{v}\\right)'=-\\dfrac{kv'}{v^2}$."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["-\\frac{10}{2x+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur de la dérivée est $v^2$ : il manque le carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["-\\frac{12x}{(2x^2+5)^2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v′ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["-\\frac{3}{(2x^2+5)^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque $v'$ au numérateur : $\\left(\\dfrac{k}{v}\\right)'=-\\dfrac{kv'}{v^2}$."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["\\frac{12x}{(2x^2+5)^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le signe $-$ : $\\left(\\dfrac{k}{v}\\right)'=-\\dfrac{kv'}{v^2}$."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"c": "5"
+			},
+			"answers": ["-\\frac{12x}{2x^2+5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur de la dérivée est $v^2$ : il manque le carré."
+			}
+		}
+	]
+}

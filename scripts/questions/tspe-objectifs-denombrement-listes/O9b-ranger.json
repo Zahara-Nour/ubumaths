@@ -1,0 +1,234 @@
+{
+	"id": "8d539d10-aa65-4484-8418-0d229eeeeda7",
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > permutations",
+		"point": "TSPE-311"
+	},
+	"title": "Compter les façons de ranger des objets : cas 2",
+	"description": "Un objet a une place imposée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On aligne ${{n}}$ livres différents sur une étagère. L'un d'eux est un dictionnaire : il doit être **le premier à gauche**.\n\nLe nombre de façons de les ranger est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:factorial(n)}}",
+							"label": "Contrainte oubliée",
+							"message": "Tu as compté tous les rangements : une place est soumise à une condition."
+						},
+						{
+							"answer": "{{eval:2*factorial(n-1)}}",
+							"label": "Place imposée comptée",
+							"message": "La place imposée est remplie : elle ne multiplie pas le nombre de rangements."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dictionnaire est placé : il reste à ranger les ${{eval:n-1}}$ autres livres.",
+					"${{eval:n-1}}!={{eval:factorial(n-1)}}$"
+				]
+			},
+			"hint": "Place d'abord l'objet qui a une contrainte, puis range les autres."
+		},
+		{
+			"statement": "Une anagramme d'un mot est formée des mêmes lettres, dans un ordre quelconque. Elle peut n'avoir aucun sens.\n\nLe nombre d'anagrammes du mot {{if:n==5|TIGRE|{{if:n==6|MARCHE|JONGLER}}}} qui commencent par la lettre {{if:n==5|G|{{if:n==6|C|L}}}} est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:factorial(n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:factorial(n)}}",
+							"label": "Contrainte oubliée",
+							"message": "Tu as compté tous les rangements : une place est soumise à une condition."
+						},
+						{
+							"answer": "{{eval:2*factorial(n-1)}}",
+							"label": "Place imposée comptée",
+							"message": "La place imposée est remplie : elle ne multiplie pas le nombre de rangements."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première lettre est placée : il reste à ranger les ${{eval:n-1}}$ autres.",
+					"${{eval:n-1}}!={{eval:factorial(n-1)}}$"
+				]
+			},
+			"hint": "Place d'abord l'objet qui a une contrainte, puis range les autres."
+		},
+		{
+			"statement": "On aligne ${{n}}$ personnes pour une photo. La plus grande doit être **à l'une des deux extrémités**.\n\nLe nombre de façons de les placer est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*factorial(n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:factorial(n)}}",
+							"label": "Contrainte oubliée",
+							"message": "Tu as compté tous les rangements : une place est soumise à une condition."
+						},
+						{
+							"answer": "{{eval:factorial(n-1)}}",
+							"label": "Une seule extrémité",
+							"message": "Tu n'as compté qu'une des deux places permises."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La plus grande a $2$ places possibles. Il reste à ranger les ${{eval:n-1}}$ autres personnes.",
+					"$2\\times{{eval:n-1}}!={{eval:2*factorial(n-1)}}$"
+				]
+			},
+			"hint": "Place d'abord l'objet qui a une contrainte, puis range les autres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contrainte oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les rangements : une place est soumise à une condition."
+			}
+		},
+		{
+			"description": "Place imposée comptée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La place imposée est remplie : elle ne multiplie pas le nombre de rangements."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contrainte oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["720"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les rangements : une place est soumise à une condition."
+			}
+		},
+		{
+			"description": "Place imposée comptée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La place imposée est remplie : elle ne multiplie pas le nombre de rangements."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contrainte oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les rangements : une place est soumise à une condition."
+			}
+		},
+		{
+			"description": "Une seule extrémité",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'une des deux places permises."
+			}
+		}
+	]
+}

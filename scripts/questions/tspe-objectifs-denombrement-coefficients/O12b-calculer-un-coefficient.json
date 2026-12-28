@@ -1,0 +1,193 @@
+{
+	"id": "aeae81dd-1e4a-4e00-8070-6c4bf291fabb",
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > coefficients binomiaux",
+		"point": "TSPE-314"
+	},
+	"title": "Calculer un coefficient binomial : cas 2",
+	"description": "Grand nombre du haut, nombre du bas très petit ou très proche.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$\\dbinom{ {{n}} }{ 0 }=?$$\n\n$$\\dbinom{ {{n}} }{ 1 }=?$$\n\n$$\\dbinom{ {{n}} }{ {{eval:n-1}} }=?$$\n\n$$\\dbinom{ {{n}} }{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "60..300"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "Il y a une partie sans aucun élément : l'ensemble vide."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Un élément",
+							"message": "C'est le nombre de parties à un seul élément : ici, on n'en prend aucun."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule",
+							"message": "Il y a autant de parties à un élément que d'éléments."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Nombre du bas recopié",
+							"message": "Prendre tous les éléments sauf un, c'est choisir celui qu'on laisse."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule",
+							"message": "Prendre tous les éléments sauf un, c'est choisir celui qu'on laisse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Nombre du haut",
+							"message": "Il y a une seule façon de prendre tous les éléments."
+						},
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "Il y a une seule façon de prendre tous les éléments."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dbinom{ {{n}} }{ 0 }=1$ : la seule partie sans élément est l'ensemble vide. $\\dbinom{ {{n}} }{ {{n}} }=1$ : la seule partie qui a tous les éléments est l'ensemble entier.",
+					"$\\dbinom{ {{n}} }{ 1 }={{n}}$ : on choisit un élément. $\\dbinom{ {{n}} }{ {{eval:n-1}} }={{n}}$ : on choisit celui qu'on laisse."
+				]
+			},
+			"hint": "Pense à des parties d'un ensemble : combien y a-t-il de façons de prendre ce nombre d'éléments ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100"
+			},
+			"answers": ["1", "100", "100", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100"
+			},
+			"answers": ["0", "100", "100", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une partie sans aucun élément : l'ensemble vide."
+			}
+		},
+		{
+			"description": "Un élément (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100"
+			},
+			"answers": ["100", "100", "100", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de parties à un seul élément : ici, on n'en prend aucun."
+			}
+		},
+		{
+			"description": "Une seule (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100"
+			},
+			"answers": ["1", "1", "100", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a autant de parties à un élément que d'éléments."
+			}
+		},
+		{
+			"description": "Nombre du bas recopié (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100"
+			},
+			"answers": ["1", "100", "99", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre tous les éléments sauf un, c'est choisir celui qu'on laisse."
+			}
+		},
+		{
+			"description": "Une seule (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100"
+			},
+			"answers": ["1", "100", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre tous les éléments sauf un, c'est choisir celui qu'on laisse."
+			}
+		},
+		{
+			"description": "Nombre du haut (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100"
+			},
+			"answers": ["1", "100", "100", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une seule façon de prendre tous les éléments."
+			}
+		},
+		{
+			"description": "Zéro (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "100"
+			},
+			"answers": ["1", "100", "100", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a une seule façon de prendre tous les éléments."
+			}
+		}
+	]
+}

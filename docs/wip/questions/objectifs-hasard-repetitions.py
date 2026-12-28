@@ -1,6 +1,6 @@
 """Écrit les modèles neufs des objectifs 11 à 17 (« Indépendance et répétitions ») de « Quantifier le hasard », 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
 
 - Objectif 11 : même énoncé et mêmes choix dans les trois modèles ; le calcul du produit évite de répondre au hasard.
 - Objectif 16, quatre épreuves : pas d'arbre dessiné (16 chemins), l'élève le trace lui-même.

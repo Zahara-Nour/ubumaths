@@ -1,0 +1,263 @@
+{
+	"id": "926628e9-599d-43c5-b4ef-c9d2fce54025",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-580"
+	},
+	"title": "Trouver une limite avec exponentielle et puissance : cas 3",
+	"description": "Somme ou différence.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{x}-{{k}}x^{ {{n}} }$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-(-1)^n>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(-1)^n>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "En $-\\infty$, l'exponentielle tend vers $0$ : cherche la limite de l'autre terme."
+						},
+						{
+							"answer": "0",
+							"label": "Exponentielle seule",
+							"message": "L'exponentielle tend vers $0$, mais pas l'autre terme."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle l'emporte sur les puissances de $x$."
+						},
+						{
+							"answer": "0",
+							"label": "Infinis soustraits",
+							"message": "$\\infty-\\infty$ est une forme indéterminée : on ne peut pas soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ et $-{{k}}x^{ {{n}} }$ vers ${{if:n%2==0|-\\infty|+\\infty}}$ : pas de forme indéterminée.",
+					"En $+\\infty$, on factorise par $\\mathrm{e}^x$ : par croissances comparées, la parenthèse tend vers $1$, donc $f(x)$ tend vers $+\\infty$."
+				]
+			},
+			"hint": "Y a-t-il une forme indéterminée ? Si oui, l'exponentielle l'emporte sur les puissances de $x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}x^{ {{n}} }-{{c}}\\mathrm{e}^{x}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:(-1)^n>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(-1)^n>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "En $-\\infty$, l'exponentielle tend vers $0$ : cherche la limite de l'autre terme."
+						},
+						{
+							"answer": "0",
+							"label": "Exponentielle seule",
+							"message": "L'exponentielle tend vers $0$, mais pas l'autre terme."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle l'emporte sur les puissances de $x$ : regarde son signe."
+						},
+						{
+							"answer": "0",
+							"label": "Infinis soustraits",
+							"message": "$\\infty-\\infty$ est une forme indéterminée : on ne peut pas soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ et ${{k}}x^{ {{n}} }$ vers ${{if:n%2==0|+\\infty|-\\infty}}$ : pas de forme indéterminée.",
+					"En $+\\infty$, on factorise par $\\mathrm{e}^x$ : par croissances comparées, la parenthèse tend vers $-{{c}}$, donc $f(x)$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Y a-t-il une forme indéterminée ? Si oui, l'exponentielle l'emporte sur les puissances de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, l'exponentielle tend vers $0$ : cherche la limite de l'autre terme."
+			}
+		},
+		{
+			"description": "Exponentielle seule (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["0", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, mais pas l'autre terme."
+			}
+		},
+		{
+			"description": "Puissance qui gagne (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte sur les puissances de $x$."
+			}
+		},
+		{
+			"description": "Infinis soustraits (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\infty - \\infty$ est une forme indéterminée : on ne peut pas soustraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "3",
+				"c": "2"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "3",
+				"c": "2"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, l'exponentielle tend vers $0$ : cherche la limite de l'autre terme."
+			}
+		},
+		{
+			"description": "Exponentielle seule (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "3",
+				"c": "2"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, mais pas l'autre terme."
+			}
+		},
+		{
+			"description": "Puissance qui gagne (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "3",
+				"c": "2"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte sur les puissances de $x$ : regarde son signe."
+			}
+		},
+		{
+			"description": "Infinis soustraits (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "3",
+				"c": "2"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\infty - \\infty$ est une forme indéterminée : on ne peut pas soustraire."
+			}
+		}
+	]
+}

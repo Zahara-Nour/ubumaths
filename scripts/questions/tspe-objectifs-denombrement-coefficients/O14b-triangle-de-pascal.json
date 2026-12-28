@@ -1,0 +1,175 @@
+{
+	"id": "6b344b48-af02-4d7e-b285-4e1601546f3c",
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > triangle de Pascal",
+		"point": "TSPE-316"
+	},
+	"title": "Compléter le triangle de Pascal : cas 2",
+	"description": "Un nombre manque sur la ligne du dessus.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On donne $\\dbinom{ {{eval:n+1}} }{ {{eval:k+1}} }={{eval:binom(n+1,k+1)}}$ et $\\dbinom{ {{n}} }{ {{eval:k}} }={{eval:binom(n,k)}}$.\n\n$$\\dbinom{ {{n}} }{ {{eval:k+1}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..14"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["n != 2*k+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n+1,k+1)+binom(n,k)}}",
+							"label": "Addition",
+							"message": "Tu as additionné : le nombre donné sur la ligne du dessous est déjà la somme."
+						},
+						{
+							"answer": "{{eval:binom(n,k)}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié un des nombres donnés : celui que tu cherches est ce qu'il faut ajouter à l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Pascal : $\\dbinom{ {{n}} }{ {{k}} }+\\dbinom{ {{n}} }{ {{eval:k+1}} }=\\dbinom{ {{eval:n+1}} }{ {{eval:k+1}} }$.",
+					"On soustrait : ${{eval:binom(n+1,k+1)}}-{{eval:binom(n,k)}}={{eval:binom(n,k+1)}}$."
+				]
+			},
+			"hint": "Écris la relation de Pascal qui relie ces trois coefficients."
+		},
+		{
+			"statement": "On donne $\\dbinom{ {{eval:n+1}} }{ {{eval:k+1}} }={{eval:binom(n+1,k+1)}}$ et $\\dbinom{ {{n}} }{ {{eval:k+1}} }={{eval:binom(n,k+1)}}$.\n\n$$\\dbinom{ {{n}} }{ {{eval:k}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..14"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["n != 2*k+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n+1,k+1)+binom(n,k+1)}}",
+							"label": "Addition",
+							"message": "Tu as additionné : le nombre donné sur la ligne du dessous est déjà la somme."
+						},
+						{
+							"answer": "{{eval:binom(n,k+1)}}",
+							"label": "Nombre recopié",
+							"message": "Tu as recopié un des nombres donnés : celui que tu cherches est ce qu'il faut ajouter à l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Pascal : $\\dbinom{ {{n}} }{ {{k}} }+\\dbinom{ {{n}} }{ {{eval:k+1}} }=\\dbinom{ {{eval:n+1}} }{ {{eval:k+1}} }$.",
+					"On soustrait : ${{eval:binom(n+1,k+1)}}-{{eval:binom(n,k+1)}}={{eval:binom(n,k)}}$."
+				]
+			},
+			"hint": "Écris la relation de Pascal qui relie ces trois coefficients."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"k": "3"
+			},
+			"answers": ["126"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"k": "3"
+			},
+			"answers": ["294"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le nombre donné sur la ligne du dessous est déjà la somme."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"k": "3"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié un des nombres donnés : celui que tu cherches est ce qu'il faut ajouter à l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"k": "3"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"k": "3"
+			},
+			"answers": ["336"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le nombre donné sur la ligne du dessous est déjà la somme."
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9",
+				"k": "3"
+			},
+			"answers": ["126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié un des nombres donnés : celui que tu cherches est ce qu'il faut ajouter à l'autre."
+			}
+		}
+	]
+}

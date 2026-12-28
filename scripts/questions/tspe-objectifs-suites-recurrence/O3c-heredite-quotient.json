@@ -1,0 +1,263 @@
+{
+	"id": "6908931b-2cb4-4483-a67f-7d17ab0188cc",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Démontrer la formule d'une suite par récurrence : cas 3",
+	"description": "Relation avec un quotient.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=\\dfrac{1}{ {{c}} }$ et, pour tout entier naturel $n$, $u_{n+1}=\\dfrac{u_n}{1+{{a}}u_n}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n=\\dfrac{1}{ {{a}}n+{{c}}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k=\\dfrac{1}{ {{a}}k+{{c}}}$. Complète :\n\n$1+{{a}}u_k=\\dfrac{?}{ {{a}}k+{{c}}}$, donc $u_{k+1}=\\dfrac{1}{?}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}k+{{eval:a+c}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1+a}}",
+							"label": "Mise au même dénominateur oubliée",
+							"message": "Écris $1$ avec le dénominateur ${{a}}k + {{c}}$."
+						},
+						{
+							"answer": "{{a}}k+{{eval:c+1}}",
+							"label": "Numérateur oublié",
+							"message": "Le numérateur de ${{a}}u_k$ est ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}k+{{eval:a+c}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}k+{{c}}",
+							"label": "Rang k",
+							"message": "C'est le dénominateur de $u_k$, pas de $u_{k+1}$."
+						},
+						{
+							"answer": "{{a}}k+{{eval:c+1}}",
+							"label": "Parenthèses oubliées",
+							"message": "${{a}}$ multiplie $k + 1$ tout entier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1+{{a}}u_k=1+\\dfrac{ {{a}} }{ {{a}}k+{{c}}}=\\dfrac{ {{a}}k+{{eval:a+c}}}{ {{a}}k+{{c}}}$.",
+					"On divise $u_k=\\dfrac{1}{ {{a}}k+{{c}}}$ par ce quotient : $u_{k+1}=\\dfrac{1}{ {{a}}k+{{eval:a+c}}}=\\dfrac{1}{ {{a}}(k+1)+{{c}}}$. C'est la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Remplace $u_k$ par la formule, puis mets $1$ au même dénominateur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et, pour tout entier naturel $n$, $u_{n+1}=\\dfrac{ {{eval:c^2}} }{ {{eval:2*c}}-u_n}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n=\\dfrac{ {{c}}n}{n+1}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k=\\dfrac{ {{c}}k}{k+1}$. Complète :\n\n${{eval:2*c}}-u_k=\\dfrac{?}{k+1}$, donc $u_{k+1}=\\dfrac{?}{k+2}$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}k+{{eval:2*c}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*c}}-{{c}}k",
+							"label": "Mise au même dénominateur oubliée",
+							"message": "Écris ${{eval:2*c}}$ avec le dénominateur $k + 1$."
+						},
+						{
+							"answer": "{{eval:3*c}}k+{{eval:2*c}}",
+							"label": "Signe",
+							"message": "On retranche $u_k$, on ne l'ajoute pas."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}(k+1)",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}k",
+							"label": "Rang k",
+							"message": "C'est le numérateur de $u_k$, pas de $u_{k+1}$."
+						},
+						{
+							"answer": "{{eval:c^2}}(k+1)",
+							"label": "Simplification oubliée",
+							"message": "Simplifie par ${{c}}$ : le dénominateur est ${{c}}(k+2)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:2*c}}-\\dfrac{ {{c}}k}{k+1}=\\dfrac{ {{eval:2*c}}(k+1)-{{c}}k}{k+1}$.",
+					"Le numérateur vaut ${{c}}k+{{eval:2*c}}={{c}}(k+2)$.",
+					"$u_{k+1}={{eval:c^2}}\\times\\dfrac{k+1}{ {{c}}(k+2)}=\\dfrac{ {{c}}(k+1)}{k+2}$ : c'est la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Remplace $u_k$ par la formule, puis mets ${{eval:2*c}}$ au même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3k+8", "3k+8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mise au même dénominateur oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["4", "3k+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris $1$ avec le dénominateur $3 k + 5$."
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3k+6", "3k+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur de $3 u_k$ est $3$."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3k+8", "3k+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur de $u_k$, pas de $u_{k + 1}$."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3k+8", "3k+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ multiplie $k + 1$ tout entier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3k+6", "3(k+1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mise au même dénominateur oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["6-3k", "3(k+1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris $6$ avec le dénominateur $k + 1$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["9k+6", "3(k+1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche $u_k$, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3k+6", "3k"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le numérateur de $u_k$, pas de $u_{k + 1}$."
+			}
+		},
+		{
+			"description": "Simplification oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3k+6", "9(k+1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Simplifie par $3$ : le dénominateur est $3 \\left( k + 2 \\right)$."
+			}
+		}
+	]
+}

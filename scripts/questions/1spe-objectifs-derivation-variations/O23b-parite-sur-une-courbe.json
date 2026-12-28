@@ -1,0 +1,264 @@
+{
+	"id": "d10f1592-67fa-4c66-9d19-22b47280beb2",
+	"rangement": {
+		"noeud": "Fonctions > Généralités sur les fonctions > parité",
+		"point": "1SPE-399"
+	},
+	"title": "Trouver la parité d'une fonction sur sa courbe",
+	"description": "Symétries de la courbe.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "Une fonction impaire a une courbe symétrique par rapport à l'origine du repère."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "Regarde l'axe des ordonnées, puis l'origine du repère : la courbe a une symétrie."
+						}
+					]
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $[-2{,}5\\,;2{,}5]$.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*(x^4-5*x^2)/4+({{c}}) sur [-2.5 ; 2.5]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f tracée pour x de −2,5 à 2,5, symétrique par rapport à l'axe des ordonnées.\n```\n\nD'après le graphique, la fonction $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "c",
+					"expression": "-1..1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est symétrique par rapport à l'**axe des ordonnées** : les points d'abscisses $x$ et $-x$ ont la même ordonnée, $f(-x)=f(x)$.",
+					"$f$ semble $\\textcolor{{{color:primary.0}}}{\\text{paire}}$."
+				]
+			},
+			"hint": "Cherche une symétrie par rapport à l'axe des ordonnées ou à l'origine.",
+			"conditions": []
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "Une fonction paire a une courbe symétrique par rapport à l'axe des ordonnées."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "Regarde l'axe des ordonnées, puis l'origine du repère : la courbe a une symétrie."
+						}
+					]
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $[-2{,}6\\,;2{,}6]$.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*(x^3-4*x)/2 sur [-2.6 ; 2.6]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f tracée pour x de −2,6 à 2,6, symétrique par rapport à l'origine du repère.\n```\n\nD'après le graphique, la fonction $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est symétrique par rapport à l'**origine** $O$ du repère : les points d'abscisses $x$ et $-x$ ont des ordonnées opposées, $f(-x)=-f(x)$.",
+					"$f$ semble $\\textcolor{{{color:primary.0}}}{\\text{impaire}}$."
+				]
+			},
+			"hint": "Cherche une symétrie par rapport à l'axe des ordonnées ou à l'origine.",
+			"conditions": []
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "Une fonction paire a une courbe symétrique par rapport à l'axe des ordonnées."
+						},
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "Une fonction impaire a une courbe symétrique par rapport à l'origine du repère."
+						}
+					]
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur ${{if:h>0|[-1{,}5\\,;3{,}5]|[-3{,}5\\,;1{,}5]}}$.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{h}}))^4-5*(x-({{h}}))^2)/4 sur [{{h}}-2.5 ; {{h}}+2.5]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f, symétrique par rapport à la droite verticale d'équation x = {{h}}, pas par rapport à l'axe des ordonnées.\n```\n\nD'après le graphique, la fonction $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "1|-1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est symétrique par rapport à la droite d'équation $x={{h}}$, **pas** par rapport à l'axe des ordonnées, ni par rapport à l'origine.",
+					"D'ailleurs, l'ensemble de définition n'est pas symétrique par rapport à $0$.",
+					"$f$ semble $\\textcolor{{{color:primary.0}}}{\\text{ni paire ni impaire}}$."
+				]
+			},
+			"hint": "Cherche une symétrie par rapport à l'axe des ordonnées ou à l'origine.",
+			"conditions": []
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "Une fonction paire a une courbe symétrique par rapport à l'axe des ordonnées."
+						},
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "Une fonction impaire a une courbe symétrique par rapport à l'origine du repère."
+						}
+					]
+				}
+			],
+			"statement": "La courbe $\\mathcal{C}_f$ ci-dessous représente une fonction $f$ définie sur $[-2{,}6\\,;2{,}6]$.\n\n```courbe\nx: -4 ; 4\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{s}}*(x^3-4*x)/2+({{c}}) sur [-2.6 ; 2.6]   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe d'une fonction f tracée pour x de −2,6 à 2,6, symétrique par rapport au point de coordonnées (0 ; {{c}}), pas par rapport à l'origine.\n```\n\nD'après le graphique, la fonction $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "c",
+					"expression": "1..2;±"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est symétrique par rapport au point $(0\\,;{{c}})$, **pas** par rapport à l'origine : $f(0)={{c}}\\neq0$, alors qu'une fonction impaire définie en $0$ vérifie $f(0)=0$.",
+					"Elle n'est pas non plus symétrique par rapport à l'axe des ordonnées.",
+					"$f$ semble $\\textcolor{{{color:primary.0}}}{\\text{ni paire ni impaire}}$."
+				]
+			},
+			"hint": "Cherche une symétrie par rapport à l'axe des ordonnées ou à l'origine.",
+			"conditions": []
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "0",
+				"s": "1"
+			},
+			"description": "Paire",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0",
+				"s": "1"
+			},
+			"description": "Erreur : impaire",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"s": "1"
+			},
+			"description": "Impaire",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"s": "1"
+			},
+			"description": "Erreur : paire",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"h": "1",
+				"s": "1"
+			},
+			"description": "Axe x = 1 : ni l'une ni l'autre",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"h": "1",
+				"s": "1"
+			},
+			"description": "Erreur : paire",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "2",
+				"s": "1"
+			},
+			"description": "Centre (0 ; 2) : ni l'une ni l'autre",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "2",
+				"s": "1"
+			},
+			"description": "Erreur : impaire",
+			"variationIndex": 3
+		}
+	]
+}

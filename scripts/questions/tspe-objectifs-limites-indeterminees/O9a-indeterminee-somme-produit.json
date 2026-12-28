@@ -1,0 +1,208 @@
+{
+	"id": "2aebb97a-eea8-4621-876f-a0f13750281a",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > opérations",
+		"point": "TSPE-401"
+	},
+	"title": "Reconnaître une forme indéterminée (fonctions) : cas 1",
+	"description": "Sommes et produits.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Chaque expression définit une fonction $f$. Coche celles dont la limite en $+\\infty$ est une forme indéterminée.\n\n```choix\nplusieurs: oui\n- $\\mathrm{e}^x-{{a}}x$\n- $x^2\\mathrm{e}^{-x}$\n- ${{b}}x^2\\mathrm{e}^x$\n- $-x^2-{{a}}x$\n- $\\dfrac{1}{x}-{{b}}x^2$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Produit de deux infinis",
+							"message": "Le produit de deux infinis n'est jamais indéterminé : on applique la règle des signes."
+						},
+						{
+							"answer": "3",
+							"label": "Deux infinis de même signe",
+							"message": "Dans une somme, deux termes qui tendent vers $-\\infty$ ne posent pas de problème."
+						},
+						{
+							"answer": "4",
+							"label": "Zéro et un infini ajoutés",
+							"message": "Une somme avec un terme qui tend vers $0$ n'est pas indéterminée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^x-{{a}}x$ est de la forme $\\infty-\\infty$ ; $x^2\\mathrm{e}^{-x}$ est de la forme $\\infty\\times0$.",
+					"Les autres se calculent par opérations."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau. Quatre cas sont indéterminés : $\\infty-\\infty$, $0\\times\\infty$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac{0}{0}$."
+		},
+		{
+			"statement": "Chaque expression définit une fonction $f$. Coche celles dont la limite en $-\\infty$ est une forme indéterminée.\n\n```choix\nplusieurs: oui\n- $x^2+{{a}}x$\n- $x\\mathrm{e}^x$\n- $x^2-{{a}}x$\n- $x^3+{{b}}x$\n- ${{b}}x+\\mathrm{e}^x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Signe de x oublié",
+							"message": "Quand $x$ tend vers $-\\infty$, $-{{a}}x$ tend vers $+\\infty$ : les deux termes ont la même limite."
+						},
+						{
+							"answer": "3",
+							"label": "Deux infinis de même signe",
+							"message": "Quand $x$ tend vers $-\\infty$, $x^3$ et ${{b}}x$ tendent tous les deux vers $-\\infty$."
+						},
+						{
+							"answer": "4",
+							"label": "Limite de l'exponentielle",
+							"message": "En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ : la somme n'est pas indéterminée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $x^2+{{a}}x$ est de la forme $\\infty-\\infty$ ; $x\\mathrm{e}^x$ est de la forme $\\infty\\times0$.",
+					"Les autres se calculent par opérations."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau. Quatre cas sont indéterminés : $\\infty-\\infty$, $0\\times\\infty$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac{0}{0}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit de deux infinis",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit de deux infinis n'est jamais indéterminé : on applique la règle des signes."
+			}
+		},
+		{
+			"description": "Deux infinis de même signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans une somme, deux termes qui tendent vers $-\\infty$ ne posent pas de problème."
+			}
+		},
+		{
+			"description": "Zéro et un infini ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme avec un terme qui tend vers $0$ n'est pas indéterminée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de x oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $-\\infty$, $-3 x$ tend vers $+\\infty$ : les deux termes ont la même limite."
+			}
+		},
+		{
+			"description": "Deux infinis de même signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $-\\infty$, $x^3$ et $5 x$ tendent tous les deux vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Limite de l'exponentielle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ : la somme n'est pas indéterminée."
+			}
+		}
+	]
+}

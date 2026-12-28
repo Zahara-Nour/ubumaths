@@ -1,0 +1,364 @@
+{
+	"id": "fb8e85c6-cb98-44ae-aa45-b509161529f2",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TSPE-404"
+	},
+	"title": "Trouver les asymptotes d'une courbe : cas 2",
+	"description": "Deux asymptotes verticales.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\left\\{ -{{a}}\\,;{{a}} \\right\\}$ par $f(x)=\\dfrac{ {{c}}x{{d;+}} }{x^2-{{eval:a^2}}}$.\n\nLa courbe de $f$ a trois asymptotes parallèles aux axes. Donne leurs équations.\n\nAsymptote horizontale : $?$\n\nAsymptotes verticales, de gauche à droite : $?$ et $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c*a+d != 0", "d-c*a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "y=0",
+					"expectedErrors": [
+						{
+							"answer": "y={{c}}",
+							"label": "Coefficient du numérateur",
+							"message": "Le degré du dénominateur est le plus grand : cherche la limite."
+						},
+						{
+							"answer": "x=0",
+							"label": "Axes échangés",
+							"message": "Une asymptote horizontale a une équation de la forme $y=k$."
+						}
+					],
+					"answerKind": "equation"
+				},
+				{
+					"expectedAnswer": "x=-{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{a}}",
+							"label": "Ordre",
+							"message": "L'asymptote la plus à gauche a la plus petite abscisse."
+						},
+						{
+							"answer": "x={{eval:-a^2}}",
+							"label": "Racine oubliée",
+							"message": "Résous $x^2={{eval:a^2}}$."
+						}
+					],
+					"answerKind": "equation"
+				},
+				{
+					"expectedAnswer": "x={{a}}",
+					"expectedErrors": [
+						{
+							"answer": "x=-{{a}}",
+							"label": "Ordre",
+							"message": "L'asymptote la plus à droite a la plus grande abscisse."
+						},
+						{
+							"answer": "x={{eval:a^2}}",
+							"label": "Racine oubliée",
+							"message": "Résous $x^2={{eval:a^2}}$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En l'infini, le degré du dénominateur est le plus grand : $f(x)$ tend vers $0$. L'asymptote horizontale a pour équation $y=0$.",
+					"$x^2-{{eval:a^2}}$ s'annule en $-{{a}}$ et en ${{a}}$, où le numérateur n'est pas nul : la limite est infinie en chacun. Les asymptotes verticales ont pour équations $x=-{{a}}$ et $x={{a}}$."
+				]
+			},
+			"hint": "Limite finie en l'infini : asymptote horizontale. Limite infinie en un nombre : asymptote verticale."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\left\\{ -{{a}}\\,;{{a}} \\right\\}$ par $f(x)=\\dfrac{ {{c}}x^2{{d;+}} }{x^2-{{eval:a^2}}}$.\n\nLa courbe de $f$ a trois asymptotes parallèles aux axes. Donne leurs équations.\n\nAsymptote horizontale : $?$\n\nAsymptotes verticales, de gauche à droite : $?$ et $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c*a^2+d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{c}}",
+					"expectedErrors": [
+						{
+							"answer": "y=0",
+							"label": "Degrés égaux",
+							"message": "Le numérateur et le dénominateur ont le même degré : simplifie par $x^2$."
+						},
+						{
+							"answer": "x={{c}}",
+							"label": "Axes échangés",
+							"message": "Une asymptote horizontale a une équation de la forme $y=k$."
+						}
+					],
+					"answerKind": "equation"
+				},
+				{
+					"expectedAnswer": "x=-{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{a}}",
+							"label": "Ordre",
+							"message": "L'asymptote la plus à gauche a la plus petite abscisse."
+						},
+						{
+							"answer": "x={{eval:-a^2}}",
+							"label": "Racine oubliée",
+							"message": "Résous $x^2={{eval:a^2}}$."
+						}
+					],
+					"answerKind": "equation"
+				},
+				{
+					"expectedAnswer": "x={{a}}",
+					"expectedErrors": [
+						{
+							"answer": "x=-{{a}}",
+							"label": "Ordre",
+							"message": "L'asymptote la plus à droite a la plus grande abscisse."
+						},
+						{
+							"answer": "x={{eval:a^2}}",
+							"label": "Racine oubliée",
+							"message": "Résous $x^2={{eval:a^2}}$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En l'infini, on simplifie par $x^2$ : $f(x)$ tend vers ${{c}}$. L'asymptote horizontale a pour équation $y={{c}}$.",
+					"$x^2-{{eval:a^2}}$ s'annule en $-{{a}}$ et en ${{a}}$, où le numérateur n'est pas nul : la limite est infinie en chacun. Les asymptotes verticales ont pour équations $x=-{{a}}$ et $x={{a}}$."
+				]
+			},
+			"hint": "Limite finie en l'infini : asymptote horizontale. Limite infinie en un nombre : asymptote verticale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=0", "x=-3", "x=3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient du numérateur (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=2", "x=-3", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le degré du dénominateur est le plus grand : cherche la limite."
+			}
+		},
+		{
+			"description": "Axes échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["x=0", "x=-3", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale a une équation de la forme $y = k$."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=0", "x=3", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'asymptote la plus à gauche a la plus petite abscisse."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=0", "x=-9", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x^2 = 9$."
+			}
+		},
+		{
+			"description": "Ordre (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=0", "x=-3", "x=-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'asymptote la plus à droite a la plus grande abscisse."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=0", "x=-3", "x=9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x^2 = 9$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=2", "x=-3", "x=3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Degrés égaux (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=0", "x=-3", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur ont le même degré : simplifie par $x^2$."
+			}
+		},
+		{
+			"description": "Axes échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["x=2", "x=-3", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale a une équation de la forme $y = k$."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=2", "x=3", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'asymptote la plus à gauche a la plus petite abscisse."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=2", "x=-9", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x^2 = 9$."
+			}
+		},
+		{
+			"description": "Ordre (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=2", "x=-3", "x=-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'asymptote la plus à droite a la plus grande abscisse."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "2",
+				"d": "1"
+			},
+			"answers": ["y=2", "x=-3", "x=9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x^2 = 9$."
+			}
+		}
+	]
+}

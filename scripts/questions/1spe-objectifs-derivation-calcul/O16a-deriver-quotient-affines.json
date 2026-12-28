@@ -1,0 +1,253 @@
+{
+	"id": "9d6007bd-5dd2-403a-8e0c-03b893e233e0",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-396"
+	},
+	"title": "Dériver un quotient : cas 1",
+	"description": "Affine sur affine.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "warn"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie pour $x\\neq{{eval:-d/c}}$ par $f(x)=\\dfrac{{{eval:a*x+b}}}{{{eval:c*x+d}}}$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a*d-b*c > 0", "gcd(c,abs(d)) = 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:a*d-b*c}} }{({{eval:c*x+d}})^2}",
+					"expectedErrors": [
+						{
+							"answer": "-\\frac{ {{eval:a*d-b*c}} }{({{eval:c*x+d}})^2}",
+							"label": "Ordre des termes",
+							"message": "Au numérateur, c'est $u'v-uv'$, dans cet ordre."
+						},
+						{
+							"answer": "\\frac{ {{eval:a*d-b*c}} }{{{eval:c*x+d}}}",
+							"label": "Carré oublié",
+							"message": "Le dénominateur de la dérivée est $v^2$ : il manque le carré."
+						},
+						{
+							"answer": "\\frac{ {{a}} }{ {{c}} }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$, avec $u(x)={{eval:a*x+b}}$ et $v(x)={{eval:c*x+d}}$.",
+					"$f'(x)=\\dfrac{ {{a}}({{eval:c*x+d}})-{{c}}({{eval:a*x+b}}) }{({{eval:c*x+d}})^2}=\\dfrac{ {{eval:a*d-b*c}} }{({{eval:c*x+d}})^2}$."
+				]
+			},
+			"hint": "Nomme le numérateur $u$ et le dénominateur $v$, puis dérive chacun."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie pour $x\\neq{{eval:-d/c}}$ par $f(x)=\\dfrac{{{eval:a*x+b}}}{{{eval:c*x+d}}}$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a*d-b*c < 0", "gcd(c,abs(d)) = 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{eval:b*c-a*d}} }{({{eval:c*x+d}})^2}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:b*c-a*d}} }{({{eval:c*x+d}})^2}",
+							"label": "Ordre des termes",
+							"message": "Au numérateur, c'est $u'v-uv'$, dans cet ordre."
+						},
+						{
+							"answer": "-\\frac{ {{eval:b*c-a*d}} }{{{eval:c*x+d}}}",
+							"label": "Carré oublié",
+							"message": "Le dénominateur de la dérivée est $v^2$ : il manque le carré."
+						},
+						{
+							"answer": "\\frac{ {{a}} }{ {{c}} }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$, avec $u(x)={{eval:a*x+b}}$ et $v(x)={{eval:c*x+d}}$.",
+					"$f'(x)=\\dfrac{ {{a}}({{eval:c*x+d}})-{{c}}({{eval:a*x+b}}) }{({{eval:c*x+d}})^2}=-\\dfrac{ {{eval:b*c-a*d}} }{({{eval:c*x+d}})^2}$."
+				]
+			},
+			"hint": "Nomme le numérateur $u$ et le dénominateur $v$, puis dérive chacun."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{13}{(2x+5)^2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["-\\frac{13}{(2x+5)^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au numérateur, c'est $u' v - u v'$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{13}{2x+5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur de la dérivée est $v^2$ : il manque le carré."
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["-\\frac{5}{(2x+3)^2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["\\frac{5}{(2x+3)^2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au numérateur, c'est $u' v - u v'$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["-\\frac{5}{2x+3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur de la dérivée est $v^2$ : il manque le carré."
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "4",
+				"c": "2",
+				"d": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$."
+			}
+		}
+	]
+}

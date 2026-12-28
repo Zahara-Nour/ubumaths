@@ -1,0 +1,272 @@
+{
+	"id": "f9d231ce-c201-4d03-9e22-87c934cf3846",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Démontrer un sens de variation par récurrence",
+	"description": "De uₖ ⩽ uₖ₊₁ à uₖ₊₁ ⩽ uₖ₊₂.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*(t-d)}}$ et $u_{n+1}=f(u_n)$, où $f(x)=0{,}{{j}}x+{{eval:t*(10-j)}}$.\n\n$u_1=?$\n\nOn veut démontrer par récurrence que la suite est croissante. Hérédité : on suppose que $u_k\\leqslant u_{k+1}$. Comme $f$ est croissante, on obtient :\n\n```choix\n- $u_{k+1}\\leqslant u_{k+2}$\n- $u_{k+1}\\geqslant u_{k+2}$\n- $u_k\\leqslant u_{k+1}$\n- $u_k\\geqslant u_{k+1}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..9"
+				},
+				{
+					"name": "t",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:j*(t-d)+t*(10-j)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j*(t-d)}}",
+							"label": "Ajout oublié",
+							"message": "N'oublie pas d'ajouter ${{eval:t*(10-j)}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Ordre changé",
+							"message": "$f$ est croissante : elle garde l'ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Hypothèse recopiée",
+							"message": "C'est l'hypothèse : il faut avancer d'un rang."
+						},
+						{
+							"answer": "3",
+							"label": "Rang et ordre",
+							"message": "Il faut avancer d'un rang, et $f$ garde l'ordre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_1=f(u_0)={{eval:j*(t-d)+t*(10-j)}}$.",
+					"$f$ est croissante, donc $f(u_k)\\leqslant f(u_{k+1})$, c'est-à-dire $u_{k+1}\\leqslant u_{k+2}$."
+				]
+			},
+			"hint": "$f(u_k)$ et $f(u_{k+1})$ sont deux termes de la suite : lesquels ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*(t+d)}}$ et $u_{n+1}=f(u_n)$, où $f(x)=0{,}{{j}}x+{{eval:t*(10-j)}}$.\n\n$u_1=?$\n\nOn veut démontrer par récurrence que la suite est décroissante. Hérédité : on suppose que $u_k\\geqslant u_{k+1}$. Comme $f$ est croissante, on obtient :\n\n```choix\n- $u_{k+1}\\geqslant u_{k+2}$\n- $u_{k+1}\\leqslant u_{k+2}$\n- $u_k\\geqslant u_{k+1}$\n- $u_k\\leqslant u_{k+1}$\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..9"
+				},
+				{
+					"name": "t",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:j*(t+d)+t*(10-j)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j*(t+d)}}",
+							"label": "Ajout oublié",
+							"message": "N'oublie pas d'ajouter ${{eval:t*(10-j)}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Ordre changé",
+							"message": "$f$ est croissante : elle garde l'ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Hypothèse recopiée",
+							"message": "C'est l'hypothèse : il faut avancer d'un rang."
+						},
+						{
+							"answer": "3",
+							"label": "Rang et ordre",
+							"message": "Il faut avancer d'un rang, et $f$ garde l'ordre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_1=f(u_0)={{eval:j*(t+d)+t*(10-j)}}$.",
+					"$f$ est croissante, donc $f(u_k)\\geqslant f(u_{k+1})$, c'est-à-dire $u_{k+1}\\geqslant u_{k+2}$."
+				]
+			},
+			"hint": "$f(u_k)$ et $f(u_{k+1})$ sont deux termes de la suite : lesquels ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "1"
+			},
+			"answers": ["46", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "1"
+			},
+			"answers": ["16", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas d'ajouter $30$."
+			}
+		},
+		{
+			"description": "Ordre changé",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "1"
+			},
+			"answers": ["46", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est croissante : elle garde l'ordre."
+			}
+		},
+		{
+			"description": "Hypothèse recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "1"
+			},
+			"answers": ["46", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'hypothèse : il faut avancer d'un rang."
+			}
+		},
+		{
+			"description": "Rang et ordre",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "1"
+			},
+			"answers": ["46", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut avancer d'un rang, et $f$ garde l'ordre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "2"
+			},
+			"answers": ["58", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "2"
+			},
+			"answers": ["28", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas d'ajouter $30$."
+			}
+		},
+		{
+			"description": "Ordre changé",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "2"
+			},
+			"answers": ["58", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est croissante : elle garde l'ordre."
+			}
+		},
+		{
+			"description": "Hypothèse recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "2"
+			},
+			"answers": ["58", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'hypothèse : il faut avancer d'un rang."
+			}
+		},
+		{
+			"description": "Rang et ordre",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4",
+				"t": "5",
+				"d": "2"
+			},
+			"answers": ["58", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut avancer d'un rang, et $f$ garde l'ordre."
+			}
+		}
+	]
+}

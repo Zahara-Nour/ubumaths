@@ -2,16 +2,13 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies (validées par David le 2026-12-28). Étape 3 : les 61 modèles sont écrits, simulation
-  verte, vus à l'écran en base locale (87 variations), 9 joués avec une réponse juste et une fausse. Rien d'écrit en prod.
-- **Prochaine action** : David crée les brouillons (6 commandes `create-questions --dir <chemin absolu> --publier`),
-  puis commiter les ids, migration de rangement, relecture dans `/dev/modeles`, publication ; ensuite étape 4.
-- **En attente de David** : lancer la création des 61 brouillons.
-- **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
-  (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
-  `feat/objectifs-1spe-quantifier-le-hasard`. Démarche : skill `/objectifs-chapitre`, gabarit
-  [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+- **État** : **terminé** le 2026-12-28 (#4752, #4755, #4758, #4759). En prod, vérifié en base : 33 objectifs en
+  6 groupes dans « Les exercices », 132 modèles tous publiés ; 9 séries retirées du modèle de chapitre ; série « Pour
+  aller plus loin » créée (`383ef4ea`). Les scripts relancés disent « conformes ».
+- **En attente de David** : publier les objectifs dans ses 2 classes (et « Pour aller plus loin », au choix). Les
+  9 séries retirées y sont encore publiées.
+- **Non vu à l'écran** : étapes détaillées des corrections, affichage au téléphone, saisie dans 52 des 61 modèles
+  neufs, O18a et O18b après leur retouche, les objectifs sur la page du chapitre.
 
 ## Relevé en prod (2026-12-28, lecture seule)
 
@@ -239,3 +236,10 @@ quelle valeur, sinon une réponse juste écrite autrement serait refusée.
 - Points de Seconde (2-390, 2-393, 2-395, 2-396) pour les objectifs 1 à 5 : aucun point de 1re spé sur ces notions ;
   ces modèles ont les niveaux `2` et `1_SPE`.
 - Non joués à l'écran : 52 modèles (vus, et jugés par leurs réponses de contrôle, mais sans saisie dans la page).
+
+## Étape 5 : séries (validé par David le 2026-12-28)
+
+- Retirées du modèle de chapitre : les 7 Applications et les 2 Problèmes. Aucune évaluation, aucun devoir, aucun autre
+  chapitre ne s'en sert ; publiées dans les 2 classes, elles y **restent**.
+- Créée : « Pour aller plus loin », avec les trois approfondissements que les objectifs ne prennent pas (`b535b8fd`,
+  `4bd92a32`, `69b52906`). Non publiée dans les classes (`--sans-publier`) : elles ont déjà ces questions.

@@ -1,0 +1,122 @@
+{
+	"id": "147970b5-7ec1-4c42-a7a6-dfacb66f5788",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > dérivabilité en un point",
+		"point": "1SPE-267"
+	},
+	"title": "Trouver où une fonction n'est pas dérivable",
+	"description": "Une pointe et deux sommets arrondis.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{w}})*(2*abs(x-({{a}}))-1/2*(x-({{a}}))^2)+({{b}})   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction, avec deux sommets arrondis et une pointe.\n```\n\nLa fonction $f$ représentée ci-dessus est dérivable partout, sauf en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "-2..2"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["a != b", "abs(a-b) != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-2}}",
+							"label": "Tangente horizontale à gauche",
+							"message": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+						},
+						{
+							"answer": "{{eval:a+2}}",
+							"label": "Tangente horizontale à droite",
+							"message": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Ordonnée",
+							"message": "C'est une ordonnée : le nombre cherché est une abscisse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au point d'abscisse ${{a}}$, la courbe a une pointe : la pente à gauche et la pente à droite sont différentes, il n'y a pas de tangente.",
+					"Aux deux sommets arrondis, la tangente est horizontale : $f$ y est dérivable."
+				]
+			},
+			"hint": "En ce point, la courbe n'a pas de tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tangente horizontale à gauche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+			}
+		},
+		{
+			"description": "Tangente horizontale à droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+			}
+		},
+		{
+			"description": "Ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : le nombre cherché est une abscisse."
+			}
+		}
+	]
+}

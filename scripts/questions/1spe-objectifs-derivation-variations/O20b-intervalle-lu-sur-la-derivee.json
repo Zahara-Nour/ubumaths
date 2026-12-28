@@ -1,0 +1,197 @@
+{
+	"id": "6e15aea2-3315-441f-b460-e12e3be8dd4a",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-281"
+	},
+	"title": "Trouver où f est croissante sur la courbe de f′",
+	"description": "Attention : c'est la courbe de la dérivée.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe de la **dérivée** $f'$ d'une fonction $f$ définie sur $[-5\\,;5]$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{w}})*({{r}}-x)*(x-({{s}}))/2 sur [-5 ; 5]   bleu\ntaille: moyenne\ndescription: Parabole qui coupe l'axe des abscisses en deux points.\n```\n\n$f$ est {{if:w>0|croissante|décroissante}} sur l'intervalle $?$.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-4..0"
+				},
+				{
+					"name": "d",
+					"expression": "2|4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:r+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{r}};{{s}}]",
+					"expectedErrors": [
+						{
+							"answer": "[-5;{{eval:(r+s)/2}}]",
+							"label": "Variations de f′",
+							"message": "C'est la courbe de $f'$ : regarde où elle est au-dessus ou au-dessous de l'axe des abscisses, pas où elle monte."
+						},
+						{
+							"answer": "[-5;{{r}}]",
+							"label": "Signe contraire",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est {{if:w>0|croissante|décroissante}} là où $f'(x)$ est {{if:w>0|positif|négatif}}, donc là où la courbe de $f'$ est {{if:w>0|au-dessus|au-dessous}} de l'axe des abscisses.",
+					"C'est l'intervalle $[{{r}}\\,;{{s}}]$."
+				]
+			},
+			"hint": "Le sens de variation de $f$ dépend du signe de $f'(x)$."
+		},
+		{
+			"statement": "Voici la courbe de la **dérivée** $f'$ d'une fonction $f$ définie sur $[-5\\,;5]$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{w}})*(x-({{r}}))/2 sur [-5 ; 5]   bleu\ntaille: moyenne\ndescription: Segment de droite qui coupe l'axe des abscisses en un point.\n```\n\n$f$ est {{if:o>0|croissante|décroissante}} sur l'intervalle $?$.",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "o",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:o*w>0|[{{r}};5]|[-5;{{r}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:o*w>0|[-5;{{r}}]|[{{r}};5]}}",
+							"label": "Signe contraire",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+						},
+						{
+							"answer": "[-5;5]",
+							"label": "Variations de f′",
+							"message": "C'est la courbe de $f'$ : regarde où elle est au-dessus ou au-dessous de l'axe des abscisses, pas où elle monte."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est {{if:o>0|croissante|décroissante}} là où $f'(x)$ est {{if:o>0|positif|négatif}}, donc là où la courbe de $f'$ est {{if:o>0|au-dessus|au-dessous}} de l'axe des abscisses.",
+					"C'est l'intervalle ${{if:o*w>0|[{{r}}\\,;5]|[-5\\,;{{r}}]}}$."
+				]
+			},
+			"hint": "Le sens de variation de $f$ dépend du signe de $f'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "-2",
+				"d": "4",
+				"s": "2"
+			},
+			"answers": ["[-2;2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variations de f′",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "-2",
+				"d": "4",
+				"s": "2"
+			},
+			"answers": ["[-5;0]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la courbe de $f'$ : regarde où elle est au-dessus ou au-dessous de l'axe des abscisses, pas où elle monte."
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "-2",
+				"d": "4",
+				"s": "2"
+			},
+			"answers": ["[-5;-2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"o": "1",
+				"r": "2"
+			},
+			"answers": ["[2;5]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"o": "1",
+				"r": "2"
+			},
+			"answers": ["[-5;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+			}
+		},
+		{
+			"description": "Variations de f′",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"o": "1",
+				"r": "2"
+			},
+			"answers": ["[-5;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la courbe de $f'$ : regarde où elle est au-dessus ou au-dessous de l'axe des abscisses, pas où elle monte."
+			}
+		}
+	]
+}

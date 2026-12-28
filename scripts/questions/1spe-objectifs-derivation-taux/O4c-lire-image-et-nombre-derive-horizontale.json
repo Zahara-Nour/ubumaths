@@ -1,0 +1,146 @@
+{
+	"id": "df00e555-4d9c-4f50-ba08-dcd66490fc29",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-270"
+	},
+	"title": "Lire f(a) et f′(a) : cas 3",
+	"description": "Tangente horizontale.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe $\\mathcal{C}_f$ d'une fonction $f$ (trait plein) et sa tangente $T$ au point $A$ d'abscisse ${{a}}$ (en pointillés) sont tracées ci-dessous.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ({{k}})/2*(x-({{a}}))^2+({{b}})   bleu\ng(x) = 0*x+({{b}})   rouge   pointillé\npoints: A({{a}} ; f({{a}}))\ntaille: moyenne\ndescription: Courbe d'une fonction et sa tangente T, en pointillés, au point A.\n```\n\nPar lecture graphique, $f({{a}})=?$ et $f'({{a}})=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Pente donnée",
+							"message": "C'est la pente de la tangente : l'image de ${{a}}$ est l'ordonnée du point $A$."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Abscisse donnée",
+							"message": "C'est l'abscisse de $A$ : l'image est son ordonnée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Ordonnée de A",
+							"message": "C'est l'ordonnée du point $A$ : le nombre dérivé est la pente de la tangente."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Abscisse de A",
+							"message": "C'est l'abscisse du point $A$ : le nombre dérivé est la pente de la tangente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A({{a}}\\,;{{b}})$ est sur la courbe : $f({{a}})={{b}}$.",
+					"La tangente $T$ est horizontale : sa pente est nulle, $f'({{a}})=0$."
+				]
+			},
+			"hint": "L'image se lit sur le point $A$, le nombre dérivé sur la tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"k": "1"
+			},
+			"answers": ["-2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pente donnée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"k": "1"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la pente de la tangente : l'image de $1$ est l'ordonnée du point $A$."
+			}
+		},
+		{
+			"description": "Abscisse donnée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"k": "1"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse de $A$ : l'image est son ordonnée."
+			}
+		},
+		{
+			"description": "Ordonnée de A (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"k": "1"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordonnée du point $A$ : le nombre dérivé est la pente de la tangente."
+			}
+		},
+		{
+			"description": "Abscisse de A (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "-2",
+				"k": "1"
+			},
+			"answers": ["-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse du point $A$ : le nombre dérivé est la pente de la tangente."
+			}
+		}
+	]
+}

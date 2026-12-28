@@ -1,0 +1,210 @@
+{
+	"id": "b2d07384-0d63-49dd-975b-4c75dc29bc2d",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-222"
+	},
+	"title": "Motif : trouver la formule explicite (suite)",
+	"description": "Formule avec n².",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Des points sont disposés en rectangle. Voici les trois premières étapes.\n\n```figure\nfenetre: -1 ; 15 ; -1.7 ; 2.7\ntaille: grande\ndescription: Trois étapes d'un motif de points en rectangle : 1 ligne de 3, 2 lignes de 4, puis 3 lignes de 5 points.\n---\nQ1 = point(0, 0, visible=faux)\nJ1 = cercle(Q1, 0.3)\nstyle(J1, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ2 = point(1, 0, visible=faux)\nJ2 = cercle(Q2, 0.3)\nstyle(J2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ3 = point(2, 0, visible=faux)\nJ3 = cercle(Q3, 0.3)\nstyle(J3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(1, -1.1, \"Étape {{eval:p+0}}\")\nQ4 = point(4.5, 0, visible=faux)\nJ4 = cercle(Q4, 0.3)\nstyle(J4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ5 = point(4.5, 1, visible=faux)\nJ5 = cercle(Q5, 0.3)\nstyle(J5, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ6 = point(5.5, 0, visible=faux)\nJ6 = cercle(Q6, 0.3)\nstyle(J6, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ7 = point(5.5, 1, visible=faux)\nJ7 = cercle(Q7, 0.3)\nstyle(J7, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ8 = point(6.5, 0, visible=faux)\nJ8 = cercle(Q8, 0.3)\nstyle(J8, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ9 = point(6.5, 1, visible=faux)\nJ9 = cercle(Q9, 0.3)\nstyle(J9, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ10 = point(7.5, 0, visible=faux)\nJ10 = cercle(Q10, 0.3)\nstyle(J10, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ11 = point(7.5, 1, visible=faux)\nJ11 = cercle(Q11, 0.3)\nstyle(J11, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(6, -1.1, \"Étape {{eval:p+1}}\")\nQ12 = point(10, 0, visible=faux)\nJ12 = cercle(Q12, 0.3)\nstyle(J12, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ13 = point(10, 1, visible=faux)\nJ13 = cercle(Q13, 0.3)\nstyle(J13, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ14 = point(10, 2, visible=faux)\nJ14 = cercle(Q14, 0.3)\nstyle(J14, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ15 = point(11, 0, visible=faux)\nJ15 = cercle(Q15, 0.3)\nstyle(J15, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ16 = point(11, 1, visible=faux)\nJ16 = cercle(Q16, 0.3)\nstyle(J16, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ17 = point(11, 2, visible=faux)\nJ17 = cercle(Q17, 0.3)\nstyle(J17, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ18 = point(12, 0, visible=faux)\nJ18 = cercle(Q18, 0.3)\nstyle(J18, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ19 = point(12, 1, visible=faux)\nJ19 = cercle(Q19, 0.3)\nstyle(J19, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ20 = point(12, 2, visible=faux)\nJ20 = cercle(Q20, 0.3)\nstyle(J20, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ21 = point(13, 0, visible=faux)\nJ21 = cercle(Q21, 0.3)\nstyle(J21, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ22 = point(13, 1, visible=faux)\nJ22 = cercle(Q22, 0.3)\nstyle(J22, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ23 = point(13, 2, visible=faux)\nJ23 = cercle(Q23, 0.3)\nstyle(J23, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ24 = point(14, 0, visible=faux)\nJ24 = cercle(Q24, 0.3)\nstyle(J24, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ25 = point(14, 1, visible=faux)\nJ25 = cercle(Q25, 0.3)\nstyle(J25, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ26 = point(14, 2, visible=faux)\nJ26 = cercle(Q26, 0.3)\nstyle(J26, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(12, -1.1, \"Étape {{eval:p+2}}\")\n```\n\nOn note $u_n$ le nombre de points de l'étape $n$ (la première étape dessinée est l'étape ${{p}}$).\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:p==1|n|(n+1)}}(n{{if:p==1|+2|+3}})",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:p==1|(n+1)|n}}(n{{if:p==1|+3|+2}})",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule sur la première étape dessinée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À l'étape $n$, il y a ${{if:p==1|n|n+1}}$ lignes de ${{if:p==1|n+2|n+3}}$ points.",
+					"$u_n={{if:p==1|n(n+2)|(n+1)(n+3)}}$."
+				]
+			},
+			"hint": "À l'étape $n$, combien y a-t-il de lignes ? de points par ligne ?"
+		},
+		{
+			"statement": "Un carré de points bleus est suivi d'un point rouge. Voici les trois premières étapes.\n\n```figure\nfenetre: -1 ; 12 ; -1.7 ; 2.7\ntaille: grande\ndescription: Trois étapes : un carré de 1, 4 puis 9 points bleus, avec un point rouge en plus.\n---\nQ1 = point(0, 0, visible=faux)\nJ1 = cercle(Q1, 0.3)\nstyle(J1, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ2 = point(1, 0, visible=faux)\nJ2 = cercle(Q2, 0.3)\nstyle(J2, couleur=\"rouge\", remplissage=\"rouge\", opacite_fond=0.85)\ntexte(0.5, -1.1, \"Étape {{eval:p+0}}\")\nQ3 = point(3.5, 0, visible=faux)\nJ3 = cercle(Q3, 0.3)\nstyle(J3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ4 = point(3.5, 1, visible=faux)\nJ4 = cercle(Q4, 0.3)\nstyle(J4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ5 = point(4.5, 0, visible=faux)\nJ5 = cercle(Q5, 0.3)\nstyle(J5, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ6 = point(4.5, 1, visible=faux)\nJ6 = cercle(Q6, 0.3)\nstyle(J6, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ7 = point(5.5, 0, visible=faux)\nJ7 = cercle(Q7, 0.3)\nstyle(J7, couleur=\"rouge\", remplissage=\"rouge\", opacite_fond=0.85)\ntexte(4.5, -1.1, \"Étape {{eval:p+1}}\")\nQ8 = point(8, 0, visible=faux)\nJ8 = cercle(Q8, 0.3)\nstyle(J8, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ9 = point(8, 1, visible=faux)\nJ9 = cercle(Q9, 0.3)\nstyle(J9, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ10 = point(8, 2, visible=faux)\nJ10 = cercle(Q10, 0.3)\nstyle(J10, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ11 = point(9, 0, visible=faux)\nJ11 = cercle(Q11, 0.3)\nstyle(J11, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ12 = point(9, 1, visible=faux)\nJ12 = cercle(Q12, 0.3)\nstyle(J12, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ13 = point(9, 2, visible=faux)\nJ13 = cercle(Q13, 0.3)\nstyle(J13, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ14 = point(10, 0, visible=faux)\nJ14 = cercle(Q14, 0.3)\nstyle(J14, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ15 = point(10, 1, visible=faux)\nJ15 = cercle(Q15, 0.3)\nstyle(J15, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ16 = point(10, 2, visible=faux)\nJ16 = cercle(Q16, 0.3)\nstyle(J16, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ17 = point(11, 0, visible=faux)\nJ17 = cercle(Q17, 0.3)\nstyle(J17, couleur=\"rouge\", remplissage=\"rouge\", opacite_fond=0.85)\ntexte(9.5, -1.1, \"Étape {{eval:p+2}}\")\n```\n\nOn note $u_n$ le nombre de points de l'étape $n$ (la première étape dessinée est l'étape ${{p}}$).\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:p==1|n^2|(n+1)^2}}+1",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:p==1|(n+1)^2|n^2}}+1",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule sur la première étape dessinée."
+						},
+						{
+							"answer": "{{if:p==1|n^2|(n+1)^2}}",
+							"label": "Point rouge oublié",
+							"message": "N'oublie pas le point rouge."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À l'étape $n$, le carré a ${{if:p==1|n|n+1}}$ points de côté, et il y a un point rouge.",
+					"$u_n={{if:p==1|n^2|(n+1)^2}}+1$."
+				]
+			},
+			"hint": "À l'étape $n$, combien de points y a-t-il sur un côté du carré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["n(n+2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["(n+1)(n+3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur la première étape dessinée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["(n+1)(n+3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["n(n+2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur la première étape dessinée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["n^2+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["(n+1)^2+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur la première étape dessinée."
+			}
+		},
+		{
+			"description": "Point rouge oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["n^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le point rouge."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["(n+1)^2+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["n^2+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur la première étape dessinée."
+			}
+		},
+		{
+			"description": "Point rouge oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["(n+1)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le point rouge."
+			}
+		}
+	]
+}

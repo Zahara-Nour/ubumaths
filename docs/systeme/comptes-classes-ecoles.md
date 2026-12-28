@@ -11,6 +11,7 @@ couvre:
   - src/lib/server/validation/private-lessons.ts
   - src/lib/email-templates/private-lesson-invitation.ts
   - src/lib/email-templates/private-lesson-welcome.ts
+  - src/lib/email-templates/login-id-created.ts
   - src/lib/email-templates/private-lesson-transfer.ts
   - src/lib/utils/private-lesson-class-name.ts
   - src/lib/email-templates/private-lesson-layout.ts
@@ -177,7 +178,8 @@ prof n'approuve et ne modifie que des comptes d'élèves.
   parent, niveau, classe, et une nouvelle adresse de l'élève si besoin. Le parent reçoit un lien et
   donne son accord ; **alors seulement** l'élève change d'école et de classe, ses anciennes classes
   sont archivées et le carnet de liaison s'ouvre. Il garde son compte, son travail et son mot de
-  passe. D'ici là, la fiche dit « En attente du parent », avec « Renvoyer » et « Annuler la demande ».
+  passe, et reçoit un identifiant : il se connecte au choix avec lui ou avec son adresse. Son parent le
+  reçoit aussi. Identifiant absent : bouton « Créer un identifiant » sur la fiche. D'ici là, la fiche dit « En attente du parent », avec « Renvoyer » et « Annuler la demande ».
 - **Sauvegarde des exercices** : télécharger tous les exercices, privés du prof compris, avec
   leur rangement (notions, thèmes, points du programme, sujet d'examen), et leurs modèles, et les
   restaurer (taper `RESTAURER`). Ce n'est pas une sauvegarde de toute la base.
@@ -492,8 +494,20 @@ classe, carnet de liaison d'office, aucune inscription par code. Table et accès
     dans une classe de l'école y reste. Réponse perdue : le serveur relit et finit.
   - Ensuite, sans rien annuler en cas d'échec : carnet, confirmation de l'adresse de l'élève (sauf
     si une autre a été saisie sur la fiche depuis), courriel final
-    (`src/lib/email-templates/private-lesson-transfer.ts`), **sans l'identifiant** : l'adresse du
-    parent a pu être mal tapée.
+    (`src/lib/email-templates/private-lesson-transfer.ts`), avec l'identifiant.
+  - **Identifiant** (décision de David, 2026-12-28 : l'élève se connecte au choix par son adresse ou un
+    identifiant, et le parent d'un cours particulier est toujours informé) :
+    `src/lib/server/private-lessons/login-id.ts`, `giveLoginId`, juste après la transaction.
+    L'adresse du compte est rangée dans `student_emails`, puis `auth.users` et `profiles` prennent
+    l'adresse fictive ; un échec défait, le passage reste valable et l'élève garde son adresse. Il
+    reçoit l'identifiant par `sendLoginIdCreated`. **Exception** : élève qui avait déjà un
+    identifiant et aucune adresse confirmée, le parent ne le lit pas (« Mot de passe oublié »
+    écrirait à ce parent, dont l'adresse a pu être mal tapée).
+  - **Bouton « Créer un identifiant »** (`StudentLoginId.svelte`, admin seulement), sur la fiche d'un élève en
+    cours particulier qui n'en a pas : `POST /api/admin/users/[id]/login-id`, 5 essais par heure ;
+    prévient le parent (accord le plus récent) et l'élève. Adresse jamais confirmée : refus.
+    La recherche d'utilisateurs trouve encore l'élève par son adresse, tapée en entier.
+    Test : `tests/integration/identifiant-cours-particulier.test.ts`.
   - Test : `tests/integration/passage-cours-particulier.test.ts`.
 
 - **Limites connues** (revues de la PR 3, 2026-11-25) :

@@ -1,0 +1,195 @@
+{
+	"id": "5982acf3-c6ab-441e-b397-7724a6010c19",
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Calculer une probabilité en comptant les cas : cas 1",
+	"description": "Tirage simultané, « exactement ».",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{a}}$ boules noires et ${{c}}$ boules blanches. On prend au hasard et en même temps $3$ boules.\n\nLa probabilité d'obtenir **exactement** ${{k}}$ boules noires est $?$ (écris une fraction irréductible).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				},
+				{
+					"name": "k",
+					"expression": "2|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(a,k)*binom(c,3-k)/binom((a+c),3)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(a,k)/binom((a+c),3)}}",
+							"label": "Autres éléments oubliés",
+							"message": "Il faut aussi choisir les autres éléments du tirage : compte tous les cas favorables."
+						},
+						{
+							"answer": "{{eval:binom(3,k)*a^k*c^(3-k)/(a+c)^3}}",
+							"label": "Avec remise",
+							"message": "Tu as compté des tirages avec remise : ici, on prend tout en même temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Cas possibles, tous équiprobables : $\\dbinom{ {{eval:a+c}} }{3}={{eval:binom((a+c),3)}}$ tirages.",
+					"Cas favorables : $\\dbinom{ {{a}} }{ {{k}} }\\times\\dbinom{ {{c}} }{ {{eval:3-k}} }={{eval:binom(a,k)*binom(c,3-k)}}$.",
+					"$\\dfrac{ {{eval:binom(a,k)*binom(c,3-k)}} }{ {{eval:binom((a+c),3)}} }={{eval:binom(a,k)*binom(c,3-k)/binom((a+c),3)}}$"
+				]
+			},
+			"hint": "Compte tous les cas possibles, puis les cas favorables."
+		},
+		{
+			"statement": "Dans une classe, ${{a}}$ élèves étudient l'allemand et ${{c}}$ l'italien. On interroge au hasard $4$ élèves différents.\n\nLa probabilité d'interroger **exactement** ${{k}}$ élèves qui étudient l'allemand est $?$ (écris une fraction irréductible).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..7"
+				},
+				{
+					"name": "c",
+					"expression": "5..8"
+				},
+				{
+					"name": "k",
+					"expression": "2|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(a,k)*binom(c,4-k)/binom((a+c),4)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(a,k)/binom((a+c),4)}}",
+							"label": "Autres éléments oubliés",
+							"message": "Il faut aussi choisir les autres éléments du tirage : compte tous les cas favorables."
+						},
+						{
+							"answer": "{{eval:binom(4,k)*a^k*c^(4-k)/(a+c)^4}}",
+							"label": "Avec remise",
+							"message": "Tu as compté des tirages avec remise : ici, on prend tout en même temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Cas possibles, tous équiprobables : $\\dbinom{ {{eval:a+c}} }{4}={{eval:binom((a+c),4)}}$ groupes.",
+					"Cas favorables : $\\dbinom{ {{a}} }{ {{k}} }\\times\\dbinom{ {{c}} }{ {{eval:4-k}} }={{eval:binom(a,k)*binom(c,4-k)}}$.",
+					"$\\dfrac{ {{eval:binom(a,k)*binom(c,4-k)}} }{ {{eval:binom((a+c),4)}} }={{eval:binom(a,k)*binom(c,4-k)/binom((a+c),4)}}$"
+				]
+			},
+			"hint": "Compte tous les cas possibles, puis les cas favorables."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{18}{35}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autres éléments oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{6}{35}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi choisir les autres éléments du tirage : compte tous les cas favorables."
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"c": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{144}{343}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté des tirages avec remise : ici, on prend tout en même temps."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{10}{21}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autres éléments oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi choisir les autres éléments du tirage : compte tous les cas favorables."
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{800}{2187}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté des tirages avec remise : ici, on prend tout en même temps."
+			}
+		}
+	]
+}

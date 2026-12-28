@@ -1,0 +1,215 @@
+{
+	"id": "b23143c0-bf45-4d63-bf4a-58bc4c65866b",
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > combinaisons",
+		"point": "TSPE-545"
+	},
+	"title": "Compter des mots écrits avec deux lettres",
+	"description": "Lettres A et B, chiffres 0 et 1, succès et échecs.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un mot de ${{n}}$ lettres est écrit avec ${{k}}$ lettres A et ${{eval:n-k}}$ lettres B.\n\nLe nombre de mots possibles est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Tous les mots",
+							"message": "Tu as compté tous les mots : garde seulement ceux qui ont le bon nombre de chaque signe."
+						},
+						{
+							"answer": "{{eval:k*(n-k)}}",
+							"label": "Produit",
+							"message": "Tu as multiplié les deux nombres de signes : il faut plutôt choisir des places."
+						},
+						{
+							"answer": "{{eval:factorial(n)/factorial(n-k)}}",
+							"label": "Ordre compté",
+							"message": "Deux signes identiques échangés donnent le même mot : l'ordre dans lequel tu choisis les places ne compte pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un mot est connu dès qu'on a choisi les ${{k}}$ places des lettres A parmi les ${{n}}$ places.",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n,k)}}$"
+				]
+			},
+			"hint": "Pour connaitre le mot, il suffit de savoir quelles places occupe une des deux lettres."
+		},
+		{
+			"statement": "Un message est formé de ${{n}}$ chiffres, tous égaux à $0$ ou à $1$.\n\nLe nombre de messages qui contiennent exactement ${{k}}$ fois le chiffre $1$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Tous les mots",
+							"message": "Tu as compté tous les mots : garde seulement ceux qui ont le bon nombre de chaque signe."
+						},
+						{
+							"answer": "{{eval:k*(n-k)}}",
+							"label": "Produit",
+							"message": "Tu as multiplié les deux nombres de signes : il faut plutôt choisir des places."
+						},
+						{
+							"answer": "{{eval:factorial(n)/factorial(n-k)}}",
+							"label": "Ordre compté",
+							"message": "Deux signes identiques échangés donnent le même mot : l'ordre dans lequel tu choisis les places ne compte pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un message est connu dès qu'on a choisi les ${{k}}$ places du chiffre $1$ parmi les ${{n}}$ places.",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n,k)}}$"
+				]
+			},
+			"hint": "Pour connaitre le mot, il suffit de savoir quelles places occupe une des deux lettres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"k": "3"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les mots",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"k": "3"
+			},
+			"answers": ["128"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les mots : garde seulement ceux qui ont le bon nombre de chaque signe."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"k": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux nombres de signes : il faut plutôt choisir des places."
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "7",
+				"k": "3"
+			},
+			"answers": ["210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux signes identiques échangés donnent le même mot : l'ordre dans lequel tu choisis les places ne compte pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "2"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les mots",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "2"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les mots : garde seulement ceux qui ont le bon nombre de chaque signe."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux nombres de signes : il faut plutôt choisir des places."
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"k": "2"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux signes identiques échangés donnent le même mot : l'ordre dans lequel tu choisis les places ne compte pas."
+			}
+		}
+	]
+}

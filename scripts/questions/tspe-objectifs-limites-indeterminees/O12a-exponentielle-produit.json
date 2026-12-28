@@ -1,0 +1,309 @@
+{
+	"id": "c2be94d6-f263-4966-88f7-d3d9b692fb7c",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-580"
+	},
+	"title": "Trouver une limite avec exponentielle et puissance : cas 1",
+	"description": "Produit.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}x\\mathrm{e}^{x}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|+\\infty|-\\infty}}",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle tend vers $0$, et elle l'emporte sur la puissance de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Il n'y a pas de forme indéterminée : applique la règle des signes."
+						},
+						{
+							"answer": "0",
+							"label": "Croissances comparées",
+							"message": "Ici, il n'y a pas de forme indéterminée : les deux facteurs tendent vers l'infini."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, la forme est $\\infty\\times0$ : par croissances comparées, la limite est $0$.",
+					"En $+\\infty$, les deux facteurs tendent vers l'infini : par produit, la limite est ${{if:k>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Y a-t-il une forme indéterminée ? Si oui, l'exponentielle l'emporte sur les puissances de $x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}x^{ {{n}} }\\mathrm{e}^{x}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|+\\infty|-\\infty}}",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle tend vers $0$, et elle l'emporte sur la puissance de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Il n'y a pas de forme indéterminée : applique la règle des signes."
+						},
+						{
+							"answer": "0",
+							"label": "Croissances comparées",
+							"message": "Ici, il n'y a pas de forme indéterminée : les deux facteurs tendent vers l'infini."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, la forme est $\\infty\\times0$ : par croissances comparées, la limite est $0$.",
+					"En $+\\infty$, les deux facteurs tendent vers l'infini : par produit, la limite est ${{if:k>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Y a-t-il une forme indéterminée ? Si oui, l'exponentielle l'emporte sur les puissances de $x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}x^{ {{n}} }\\mathrm{e}^{-x}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k*(-1)^n>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k*(-1)^n>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Il n'y a pas de forme indéterminée : applique la règle des signes."
+						},
+						{
+							"answer": "0",
+							"label": "Croissances comparées",
+							"message": "Ici, il n'y a pas de forme indéterminée : les deux facteurs tendent vers l'infini."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k*(-1)^n>0|+\\infty|-\\infty}}",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle tend vers $0$, et elle l'emporte sur la puissance de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $+\\infty$, la forme est $\\infty\\times0$ : par croissances comparées, la limite est $0$.",
+					"En $-\\infty$, les deux facteurs tendent vers l'infini : par produit, la limite est ${{if:k*(-1)^n>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Y a-t-il une forme indéterminée ? Si oui, l'exponentielle l'emporte sur les puissances de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance qui gagne (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, et elle l'emporte sur la puissance de $x$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : applique la règle des signes."
+			}
+		},
+		{
+			"description": "Croissances comparées (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, il n'y a pas de forme indéterminée : les deux facteurs tendent vers l'infini."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance qui gagne (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, et elle l'emporte sur la puissance de $x$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["0", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : applique la règle des signes."
+			}
+		},
+		{
+			"description": "Croissances comparées (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, il n'y a pas de forme indéterminée : les deux facteurs tendent vers l'infini."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-3",
+				"n": "3"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-3",
+				"n": "3"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : applique la règle des signes."
+			}
+		},
+		{
+			"description": "Croissances comparées (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-3",
+				"n": "3"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, il n'y a pas de forme indéterminée : les deux facteurs tendent vers l'infini."
+			}
+		},
+		{
+			"description": "Puissance qui gagne (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-3",
+				"n": "3"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, et elle l'emporte sur la puissance de $x$."
+			}
+		}
+	]
+}

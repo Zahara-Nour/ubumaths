@@ -1,0 +1,342 @@
+{
+	"id": "1dd00fef-2b1f-49a9-9af2-88841448eb4f",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-283"
+	},
+	"title": "Étudier le signe d'une dérivée : cas 3",
+	"description": "Quotient dont le dénominateur est un carré.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ a pour dérivée $f'(x)=\\dfrac{ {{eval:a*x-a*r}} }{({{eval:x-u}})^2}$ pour $x\\neq{{u}}$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, ?{{u}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:a>0|-|+}}\n  {{r}}: ?z\n  {{r}},{{u}}: ?{{if:a>0|+|-}}\n  {{u}}: ?||\n  {{u}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "r",
+					"expression": "-5..5"
+				},
+				{
+					"name": "u",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["r < u", "r != 0", "u != 0", "r != -u"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						},
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Attention au signe : cherche la valeur de $x$ qui annule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						},
+						{
+							"answer": "{{eval:-u}}",
+							"label": "Signe",
+							"message": "Attention au signe : cherche la valeur de $x$ qui annule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$({{eval:x-u}})^2>0$ pour $x\\neq{{u}}$ : $f'(x)$ a le signe de ${{eval:a*x-a*r}}$, qui s'annule en ${{r}}$.",
+					"Le signe ne change qu'en ${{r}}$, pas en ${{u}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, {{u}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:a>0|-|+}}\n  {{r}}: z\n  {{r}},{{u}}: {{if:a>0|+|-}}\n  {{u}}: ||\n  {{u}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Quel est le signe d'un carré ?"
+		},
+		{
+			"statement": "Une fonction $f$ a pour dérivée $f'(x)=\\dfrac{ {{eval:a*x-a*r}} }{({{eval:x-u}})^2}$ pour $x\\neq{{u}}$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{u}}, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{u}}: ?{{if:a>0|-|+}}\n  {{u}}: ?||\n  {{u}},{{r}}: ?{{if:a>0|-|+}}\n  {{r}}: ?z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "r",
+					"expression": "-5..5"
+				},
+				{
+					"name": "u",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["u < r", "r != 0", "u != 0", "r != -u"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						},
+						{
+							"answer": "{{eval:-u}}",
+							"label": "Signe",
+							"message": "Attention au signe : cherche la valeur de $x$ qui annule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						},
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Attention au signe : cherche la valeur de $x$ qui annule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$({{eval:x-u}})^2>0$ pour $x\\neq{{u}}$ : $f'(x)$ a le signe de ${{eval:a*x-a*r}}$, qui s'annule en ${{r}}$.",
+					"Le signe ne change qu'en ${{r}}$, pas en ${{u}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{u}}, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{u}}: {{if:a>0|-|+}}\n  {{u}}: ||\n  {{u}},{{r}}: {{if:a>0|-|+}}\n  {{r}}: z\n  {{r}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Quel est le signe d'un carré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "1",
+				"u": "3"
+			},
+			"answers": ["1", "3", "-", "z", "+", "||", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "1",
+				"u": "3"
+			},
+			"answers": ["3", "3", "-", "z", "+", "||", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "1",
+				"u": "3"
+			},
+			"answers": ["-1", "3", "-", "z", "+", "||", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : cherche la valeur de $x$ qui annule."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "1",
+				"u": "3"
+			},
+			"answers": ["1", "1", "-", "z", "+", "||", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "1",
+				"u": "3"
+			},
+			"answers": ["1", "-3", "-", "z", "+", "||", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : cherche la valeur de $x$ qui annule."
+			}
+		},
+		{
+			"description": "changement de signe à la valeur interdite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "1",
+				"u": "3"
+			},
+			"answers": ["1", "3", "-", "z", "+", "||", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "4",
+				"u": "-1"
+			},
+			"answers": ["-1", "4", "-", "||", "-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "4",
+				"u": "-1"
+			},
+			"answers": ["4", "4", "-", "||", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "4",
+				"u": "-1"
+			},
+			"answers": ["1", "4", "-", "||", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : cherche la valeur de $x$ qui annule."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "4",
+				"u": "-1"
+			},
+			"answers": ["-1", "-1", "-", "||", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "4",
+				"u": "-1"
+			},
+			"answers": ["-1", "-4", "-", "||", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : cherche la valeur de $x$ qui annule."
+			}
+		},
+		{
+			"description": "changement de signe à la valeur interdite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "4",
+				"u": "-1"
+			},
+			"answers": ["-1", "4", "+", "||", "-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,345 @@
+{
+	"id": "a3f769de-9223-4f54-b780-5a2ec276fe11",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > comparaison et encadrement",
+		"point": "TSPE-582"
+	},
+	"title": "Trouver une limite avec un cosinus ou un sinus : cas 2",
+	"description": "Limite finie.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{c}}{{if:t>0|\\cos x|\\sin x}} }{x^2+{{b}}}$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Limite du dénominateur",
+							"message": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Terme borné",
+							"message": "Un cosinus ou un sinus n'a pas de limite, mais il reste borné : ici, il est écrasé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur reste compris entre $-{{c}}$ et ${{c}}$, et le dénominateur tend vers $+\\infty$.",
+					"Par encadrement, $f(x)$ tend vers $0$."
+				]
+			},
+			"hint": "Un cosinus ou un sinus reste compris entre $-1$ et $1$ : encadre $f(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}\\mathrm{e}^{-x}{{if:t>0|\\cos x|\\sin x}}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Signe de l'exposant",
+							"message": "$\\mathrm{e}^{-x}$ tend vers $0$ en $+\\infty$."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Terme borné",
+							"message": "Un cosinus ou un sinus n'a pas de limite, mais il reste borné : ici, il est écrasé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ reste compris entre $-{{c}}\\mathrm{e}^{-x}$ et ${{c}}\\mathrm{e}^{-x}$, qui tendent vers $0$.",
+					"Par encadrement, $f(x)$ tend vers $0$."
+				]
+			},
+			"hint": "Un cosinus ou un sinus reste compris entre $-1$ et $1$ : encadre $f(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{L}}+\\dfrac{ {{if:t>0|\\cos x|\\sin x}} }{x}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "t",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{L}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Le quotient tend vers $0$, mais ${{L}}$ reste."
+						},
+						{
+							"answer": "{{eval:L+1}}",
+							"label": "Terme borné",
+							"message": "Un cosinus ou un sinus n'a pas de limite, mais il reste borné : ici, il est écrasé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le quotient reste compris entre $-\\dfrac{1}{x}$ et $\\dfrac{1}{x}$, qui tendent vers $0$.",
+					"Donc $f(x)$ tend vers ${{L}}$."
+				]
+			},
+			"hint": "Un cosinus ou un sinus reste compris entre $-1$ et $1$ : encadre $f(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}}x+{{c}}{{if:t>0|\\cos x|\\sin x}} }{x}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Numérateur seul",
+							"message": "Le dénominateur tend aussi vers l'infini : sépare la fraction en deux."
+						},
+						{
+							"answer": "0",
+							"label": "Terme en x oublié",
+							"message": "${{a}}x$ divisé par $x$ donne ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est la somme de ${{a}}$ et d'un quotient compris entre $-\\dfrac{ {{c}} }{x}$ et $\\dfrac{ {{c}} }{x}$.",
+					"Ce quotient tend vers $0$, donc $f(x)$ tend vers ${{a}}$."
+				]
+			},
+			"hint": "Un cosinus ou un sinus reste compris entre $-1$ et $1$ : encadre $f(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "5",
+				"u": "1",
+				"t": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite du dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "5",
+				"u": "1",
+				"t": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+			}
+		},
+		{
+			"description": "Terme borné",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "5",
+				"u": "1",
+				"t": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un cosinus ou un sinus n'a pas de limite, mais il reste borné : ici, il est écrasé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"t": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"t": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{-x}$ tend vers $0$ en $+\\infty$."
+			}
+		},
+		{
+			"description": "Terme borné",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"t": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un cosinus ou un sinus n'a pas de limite, mais il reste borné : ici, il est écrasé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"L": "-3",
+				"t": "1"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"L": "-3",
+				"t": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient tend vers $0$, mais $-3$ reste."
+			}
+		},
+		{
+			"description": "Terme borné",
+			"variationIndex": 2,
+			"variables": {
+				"L": "-3",
+				"t": "1"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un cosinus ou un sinus n'a pas de limite, mais il reste borné : ici, il est écrasé."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"c": "2",
+				"t": "1"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Numérateur seul",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"c": "2",
+				"t": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur tend aussi vers l'infini : sépare la fraction en deux."
+			}
+		},
+		{
+			"description": "Terme en x oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"c": "2",
+				"t": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-3 x$ divisé par $x$ donne $-3$."
+			}
+		}
+	]
+}

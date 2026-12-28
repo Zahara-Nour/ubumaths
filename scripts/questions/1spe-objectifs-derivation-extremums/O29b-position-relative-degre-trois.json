@@ -1,0 +1,236 @@
+{
+	"id": "47299a45-ff9c-44b0-bcd3-3fd766174d55",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > position relative de deux courbes",
+		"point": "1SPE-286"
+	},
+	"title": "Étudier la position relative de deux courbes : cas 2",
+	"description": "Différence du degré 3, x en facteur.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ et $g$ les fonctions définies sur $\\mathbb{R}$ par $f(x)={{eval:x^3+(l+r*s)*x}}$ et $g(x)={{eval:(r+s)*x^2+l*x}}$, de courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$.\n\n$\\mathcal{C}_f$ est strictement au-dessus de $\\mathcal{C}_g$ sur l'ensemble $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "r",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "s",
+					"expression": "1..4"
+				},
+				{
+					"name": "l",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["r + s != 0", "l + r*s != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{r}};0[\\cup]{{s}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}[\\cup]0;{{s}}[",
+							"label": "Position contraire",
+							"message": "C'est là où la courbe de $f$ est de l'autre côté : regarde le signe de $f(x)-g(x)$."
+						},
+						{
+							"answer": "[{{r}};0]\\cup[{{s}};+\\infty[",
+							"label": "Bornes incluses",
+							"message": "Aux points d'intersection, les courbes se touchent : ces valeurs sont exclues."
+						},
+						{
+							"answer": "]-\\infty;{{r}}[\\cup]{{s}};+\\infty[",
+							"label": "Zéro oublié",
+							"message": "$f(x)-g(x)$ a trois facteurs : il s'annule aussi en $0$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)-g(x)={{eval:x^3-(r+s)*x^2+r*s*x}}$, soit $x(x{{eval:-r;+}})(x{{eval:-s;+}})$ : il s'annule en ${{r}}$, $0$ et ${{s}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, 0, {{s}}, +inf\n\nsign: f(x)-g(x)\n  -inf,{{r}}: -\n  {{r}}: z\n  {{r}},0: +\n  0: z\n  0,{{s}}: -\n  {{s}}: z\n  {{s}},+inf: +\n```",
+					"$\\mathcal{C}_f$ est strictement au-dessus de $\\mathcal{C}_g$ sur $]{{r}}\\,;0[\\cup]{{s}}\\,;+\\infty[$."
+				]
+			},
+			"hint": "Étudie le signe de $f(x)-g(x)$ : mets $x$ en facteur."
+		},
+		{
+			"statement": "Soit $f$ et $g$ les fonctions définies sur $\\mathbb{R}$ par $f(x)={{eval:x^3+(l+r*s)*x}}$ et $g(x)={{eval:(r+s)*x^2+l*x}}$, de courbes $\\mathcal{C}_f$ et $\\mathcal{C}_g$.\n\n$\\mathcal{C}_f$ est strictement au-dessous de $\\mathcal{C}_g$ sur l'ensemble $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "r",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "s",
+					"expression": "1..4"
+				},
+				{
+					"name": "l",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["r + s != 0", "l + r*s != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{r}}[\\cup]0;{{s}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};0[\\cup]{{s}};+\\infty[",
+							"label": "Position contraire",
+							"message": "C'est là où la courbe de $f$ est de l'autre côté : regarde le signe de $f(x)-g(x)$."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]\\cup[0;{{s}}]",
+							"label": "Bornes incluses",
+							"message": "Aux points d'intersection, les courbes se touchent : ces valeurs sont exclues."
+						},
+						{
+							"answer": "]{{r}};{{s}}[",
+							"label": "Zéro oublié",
+							"message": "$f(x)-g(x)$ a trois facteurs : il s'annule aussi en $0$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)-g(x)={{eval:x^3-(r+s)*x^2+r*s*x}}$, soit $x(x{{eval:-r;+}})(x{{eval:-s;+}})$ : il s'annule en ${{r}}$, $0$ et ${{s}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, 0, {{s}}, +inf\n\nsign: f(x)-g(x)\n  -inf,{{r}}: -\n  {{r}}: z\n  {{r}},0: +\n  0: z\n  0,{{s}}: -\n  {{s}}: z\n  {{s}},+inf: +\n```",
+					"$\\mathcal{C}_f$ est strictement au-dessous de $\\mathcal{C}_g$ sur $]-\\infty\\,;{{r}}[\\cup]0\\,;{{s}}[$."
+				]
+			},
+			"hint": "Étudie le signe de $f(x)-g(x)$ : mets $x$ en facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-1",
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["]-1;0[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position contraire",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-1",
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["]-\\infty;-1[\\cup]0;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est là où la courbe de $f$ est de l'autre côté : regarde le signe de $f\\left( x \\right) - g\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Bornes incluses",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-1",
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["[-1;0]\\cup[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aux points d'intersection, les courbes se touchent : ces valeurs sont exclues."
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-1",
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["]-\\infty;-1[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right) - g\\left( x \\right)$ a trois facteurs : il s'annule aussi en $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-1",
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["]-\\infty;-1[\\cup]0;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position contraire",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-1",
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["]-1;0[\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est là où la courbe de $f$ est de l'autre côté : regarde le signe de $f\\left( x \\right) - g\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Bornes incluses",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-1",
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["]-\\infty;-1]\\cup[0;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aux points d'intersection, les courbes se touchent : ces valeurs sont exclues."
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-1",
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["]-1;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right) - g\\left( x \\right)$ a trois facteurs : il s'annule aussi en $0$."
+			}
+		}
+	]
+}

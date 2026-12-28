@@ -1,0 +1,302 @@
+{
+	"id": "289181bb-c9bc-4489-9d45-640d95f918b9",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > convergence monotone",
+		"point": "TSPE-384"
+	},
+	"title": "Dire si une suite est majorée, minorée ou bornée : cas 1",
+	"description": "Une seule borne.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=n^2+{{a}}n-{{c}}$.\n\nCette suite est :\n\n```choix\nmelanger: non\n- majorée, mais pas minorée\n- minorée, mais pas majorée\n- bornée\n- ni majorée, ni minorée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Majorée seulement",
+							"message": "Les termes deviennent aussi grands qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Bornée",
+							"message": "Les termes deviennent aussi grands qu'on veut."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune borne",
+							"message": "Cherche le plus petit des termes : il minore la suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les termes sont plus grands que $u_0=-{{c}}$, ou égaux : la suite est minorée.",
+					"Elle tend vers $+\\infty$ : elle n'est pas majorée."
+				]
+			},
+			"hint": "Peux-tu trouver un nombre que les termes ne dépassent jamais ? Et un nombre sous lequel ils ne descendent jamais ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}-{{a}}\\sqrt{n}$.\n\nCette suite est :\n\n```choix\nmelanger: non\n- majorée, mais pas minorée\n- minorée, mais pas majorée\n- bornée\n- ni majorée, ni minorée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Minorée seulement",
+							"message": "Les termes descendent aussi bas qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Bornée",
+							"message": "Les termes descendent aussi bas qu'on veut."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune borne",
+							"message": "Cherche le plus grand des termes : il majore la suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les termes sont plus petits que $u_0={{c}}$, ou égaux : la suite est majorée.",
+					"Elle tend vers $-\\infty$ : elle n'est pas minorée."
+				]
+			},
+			"hint": "Peux-tu trouver un nombre que les termes ne dépassent jamais ? Et un nombre sous lequel ils ne descendent jamais ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}^n-{{c}}$.\n\nCette suite est :\n\n```choix\nmelanger: non\n- majorée, mais pas minorée\n- minorée, mais pas majorée\n- bornée\n- ni majorée, ni minorée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Majorée seulement",
+							"message": "Les termes deviennent aussi grands qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Bornée",
+							"message": "Les termes deviennent aussi grands qu'on veut."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune borne",
+							"message": "Cherche le plus petit des termes : il minore la suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}^n\\geqslant 1$ : la suite est minorée par ${{eval:1-c}}$.",
+					"Elle tend vers $+\\infty$ : elle n'est pas majorée."
+				]
+			},
+			"hint": "Peux-tu trouver un nombre que les termes ne dépassent jamais ? Et un nombre sous lequel ils ne descendent jamais ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Majorée seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes deviennent aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Bornée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes deviennent aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Aucune borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le plus petit des termes : il minore la suite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minorée seulement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes descendent aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Bornée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes descendent aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Aucune borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le plus grand des termes : il majore la suite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Majorée seulement",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes deviennent aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Bornée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes deviennent aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Aucune borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le plus petit des termes : il minore la suite."
+			}
+		}
+	]
+}

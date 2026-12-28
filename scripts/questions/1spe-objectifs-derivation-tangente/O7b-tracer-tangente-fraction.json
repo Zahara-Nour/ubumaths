@@ -1,0 +1,106 @@
+{
+	"id": "c4437eeb-ef33-4f71-a859-3fe6fde93fe4",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > tangente",
+		"point": "1SPE-271"
+	},
+	"title": "Tracer la tangente en un point : cas 2",
+	"description": "Pente en fraction.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe $\\mathcal{C}_f$ d'une fonction $f$ et son point $A$ d'abscisse ${{a}}$. On sait que $f'({{a}})={{eval:t/2}}$.\n\nTrace la tangente à $\\mathcal{C}_f$ au point $A$.\n\n```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{k}}/2*(x-({{a}}))^2+({{t}}/2)*(x-({{a}}))+({{b}})   bleu   nom=C_f\npoints: A({{a}} ; f({{a}}))\ntracer: y = ({{t}}/2)*x+({{eval:2*b-t*a}})/2\ntaille: moyenne\ndescription: Courbe d'une fonction et un point A de la courbe, dans un repère gradué de 1 en 1.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "-3..3"
+				},
+				{
+					"name": "k",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "t",
+					"expression": "1|3|-1|-3"
+				}
+			],
+			"conditions": ["abs(b+t) <= 4"],
+			"correction": {
+				"steps": [
+					"La tangente passe par $A({{a}}\\,;{{b}})$ et a pour coefficient directeur $f'({{a}})={{eval:t/2}}$.",
+					"Depuis $A$, on avance de $2$ et l'ordonnée varie de ${{t}}$ : on arrive en $B({{eval:a+2}}\\,;{{eval:b+t}})$.",
+					"```courbe\nx: -5 ; 5\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{k}}/2*(x-({{a}}))^2+({{t}}/2)*(x-({{a}}))+({{b}})   bleu   nom=C_f\ng(x) = ({{t}}/2)*(x-({{a}}))+({{b}})   rouge   pointillé\npoints: A({{a}} ; {{b}}), B({{eval:a+2}} ; {{eval:b+t}})\ntaille: moyenne\ndescription: La même courbe et sa tangente au point A, en pointillés, qui passe aussi par le point B.\n```"
+				]
+			},
+			"hint": "Pars du point $A$ : le nombre dérivé dit de combien on monte ou on descend quand on avance de $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-1",
+				"t": "1"
+			},
+			"answers": ["2;1/4;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux autres nœuds",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-1",
+				"t": "1"
+			},
+			"answers": ["0;0/4;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "pente opposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-1",
+				"t": "1"
+			},
+			"answers": ["2;1/4;0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "pente inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-1",
+				"t": "1"
+			},
+			"answers": ["2;1/3;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

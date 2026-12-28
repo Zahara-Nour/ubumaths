@@ -1,0 +1,221 @@
+{
+	"id": "1dc4e7c0-8fbd-434b-8537-dea8fc911870",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Démontrer une divisibilité par récurrence : cas 3",
+	"description": "Expression du type n³ − n.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, $n^3-{{s}}n$ est un multiple de $3$.\n\nHérédité : on suppose que $k^3-{{s}}k$ est un multiple de $3$. Complète :\n\n$(k+1)^3-{{s}}(k+1)$ est égal à :\n\n$\\left(k^3-{{s}}k\\right)+3\\left(?\\right)$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..3"
+				},
+				{
+					"name": "s",
+					"expression": "eval:3*m+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "k^2+k-{{m}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k^2+k",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas les constantes : $1$ et $-{{s}}$."
+						},
+						{
+							"answer": "k^2+k+{{m}}",
+							"label": "Signe",
+							"message": "Vérifie le signe des constantes."
+						},
+						{
+							"answer": "3k^2+3k-{{eval:3*m}}",
+							"label": "Facteur 3 oublié",
+							"message": "Le $3$ est déjà en facteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $k^3+3k^2+3k+1-{{s}}k-{{s}}$.",
+					"On regroupe : $\\left(k^3-{{s}}k\\right)+3k^2+3k-{{eval:3*m}}$.",
+					"$3k^2+3k-{{eval:3*m}}=3\\left(k^2+k-{{m}}\\right)$ : la somme de deux multiples de $3$ est un multiple de $3$."
+				]
+			},
+			"hint": "Développe $(k+1)^3=k^3+3k^2+3k+1$, puis retire l'expression supposée multiple de $3$."
+		},
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, $n^3+{{s}}n$ est un multiple de $3$.\n\nHérédité : on suppose que $k^3+{{s}}k$ est un multiple de $3$. Complète :\n\n$(k+1)^3+{{s}}(k+1)$ est égal à :\n\n$\\left(k^3+{{s}}k\\right)+3\\left(?\\right)$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:3*m-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "k^2+k+{{m}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k^2+k",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas les constantes : $1$ et ${{s}}$."
+						},
+						{
+							"answer": "k^2+k+{{eval:3*m}}",
+							"label": "Facteur mal sorti",
+							"message": "Mets $3$ en facteur dans tous les termes."
+						},
+						{
+							"answer": "3k^2+3k+{{eval:3*m}}",
+							"label": "Facteur 3 oublié",
+							"message": "Le $3$ est déjà en facteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $k^3+3k^2+3k+1+{{s}}k+{{s}}$.",
+					"On regroupe : $\\left(k^3+{{s}}k\\right)+3k^2+3k+{{eval:3*m}}$.",
+					"$3k^2+3k+{{eval:3*m}}=3\\left(k^2+k+{{m}}\\right)$ : la somme de deux multiples de $3$ est un multiple de $3$."
+				]
+			},
+			"hint": "Développe $(k+1)^3=k^3+3k^2+3k+1$, puis retire l'expression supposée multiple de $3$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"s": "7"
+			},
+			"answers": ["k^2+k-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"s": "7"
+			},
+			"answers": ["k^2+k"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas les constantes : $1$ et $-7$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"s": "7"
+			},
+			"answers": ["k^2+k+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe des constantes."
+			}
+		},
+		{
+			"description": "Facteur 3 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"s": "7"
+			},
+			"answers": ["3k^2+3k-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le $3$ est déjà en facteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"s": "5"
+			},
+			"answers": ["k^2+k+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"s": "5"
+			},
+			"answers": ["k^2+k"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas les constantes : $1$ et $5$."
+			}
+		},
+		{
+			"description": "Facteur mal sorti",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"s": "5"
+			},
+			"answers": ["k^2+k+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mets $3$ en facteur dans tous les termes."
+			}
+		},
+		{
+			"description": "Facteur 3 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"s": "5"
+			},
+			"answers": ["3k^2+3k+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le $3$ est déjà en facteur."
+			}
+		}
+	]
+}

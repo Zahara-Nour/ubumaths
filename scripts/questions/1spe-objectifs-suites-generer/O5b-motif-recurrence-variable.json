@@ -1,0 +1,169 @@
+{
+	"id": "a473ba24-01ca-4b41-97ba-374f5b99ecf8",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-376"
+	},
+	"title": "Motif : trouver la relation de récurrence (suite)",
+	"description": "L'ajout dépend de n.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Des points sont disposés en rectangle. Voici les trois premières étapes.\n\n```figure\nfenetre: -1 ; 12 ; -1.7 ; 2.7\ntaille: grande\ndescription: Trois étapes d'un motif de points en rectangle : 1 ligne de 2, 2 lignes de 3, puis 3 lignes de 4 points.\n---\nQ1 = point(0, 0, visible=faux)\nJ1 = cercle(Q1, 0.3)\nstyle(J1, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ2 = point(1, 0, visible=faux)\nJ2 = cercle(Q2, 0.3)\nstyle(J2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(0.5, -1.1, \"Étape {{eval:p+0}}\")\nQ3 = point(3.5, 0, visible=faux)\nJ3 = cercle(Q3, 0.3)\nstyle(J3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ4 = point(3.5, 1, visible=faux)\nJ4 = cercle(Q4, 0.3)\nstyle(J4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ5 = point(4.5, 0, visible=faux)\nJ5 = cercle(Q5, 0.3)\nstyle(J5, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ6 = point(4.5, 1, visible=faux)\nJ6 = cercle(Q6, 0.3)\nstyle(J6, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ7 = point(5.5, 0, visible=faux)\nJ7 = cercle(Q7, 0.3)\nstyle(J7, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ8 = point(5.5, 1, visible=faux)\nJ8 = cercle(Q8, 0.3)\nstyle(J8, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(4.5, -1.1, \"Étape {{eval:p+1}}\")\nQ9 = point(8, 0, visible=faux)\nJ9 = cercle(Q9, 0.3)\nstyle(J9, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ10 = point(8, 1, visible=faux)\nJ10 = cercle(Q10, 0.3)\nstyle(J10, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ11 = point(8, 2, visible=faux)\nJ11 = cercle(Q11, 0.3)\nstyle(J11, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ12 = point(9, 0, visible=faux)\nJ12 = cercle(Q12, 0.3)\nstyle(J12, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ13 = point(9, 1, visible=faux)\nJ13 = cercle(Q13, 0.3)\nstyle(J13, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ14 = point(9, 2, visible=faux)\nJ14 = cercle(Q14, 0.3)\nstyle(J14, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ15 = point(10, 0, visible=faux)\nJ15 = cercle(Q15, 0.3)\nstyle(J15, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ16 = point(10, 1, visible=faux)\nJ16 = cercle(Q16, 0.3)\nstyle(J16, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ17 = point(10, 2, visible=faux)\nJ17 = cercle(Q17, 0.3)\nstyle(J17, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ18 = point(11, 0, visible=faux)\nJ18 = cercle(Q18, 0.3)\nstyle(J18, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ19 = point(11, 1, visible=faux)\nJ19 = cercle(Q19, 0.3)\nstyle(J19, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ20 = point(11, 2, visible=faux)\nJ20 = cercle(Q20, 0.3)\nstyle(J20, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(9.5, -1.1, \"Étape {{eval:p+2}}\")\n```\n\nOn note $u_n$ le nombre de points de l'étape $n$ (la première étape dessinée est l'étape ${{p}}$).\n\nRelation de récurrence : $u_{n+1}=u_n+?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2n{{eval:4-2*p;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2n{{eval:6-2*p;+}}",
+							"label": "Une étape trop loin",
+							"message": "Vérifie ta formule sur les deux premières étapes dessinées."
+						},
+						{
+							"answer": "4",
+							"label": "Ajout constant",
+							"message": "Le nombre de points ajoutés change d'une étape à l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute $4$ points, puis $6$ : à chaque étape, une ligne et une colonne.",
+					"De l'étape $n$ à l'étape $n+1$, on ajoute $2n{{eval:4-2*p;+}}$ points : c'est bien $4$ pour $n={{p}}$ et $6$ pour $n={{eval:p+1}}$."
+				]
+			},
+			"hint": "Combien de points ajoute-t-on à chaque étape ? Écris-le avec $n$."
+		},
+		{
+			"statement": "Des carreaux sont disposés en escalier. Voici les trois premières étapes.\n\n```figure\nfenetre: -1 ; 12 ; -1.7 ; 3.7\ntaille: grande\ndescription: Trois étapes d'un escalier de carreaux : des colonnes de 1, puis 2 et 1, puis 3, 2 et 1 carreaux.\n---\nQ1 = point(0, 0, visible=faux)\nQ2 = point(1, 0, visible=faux)\nsegment(Q1, Q2, couleur=\"marron\", epaisseur=3)\nQ3 = point(1, 0, visible=faux)\nQ4 = point(1, 1, visible=faux)\nsegment(Q3, Q4, couleur=\"marron\", epaisseur=3)\nQ5 = point(1, 1, visible=faux)\nQ6 = point(0, 1, visible=faux)\nsegment(Q5, Q6, couleur=\"marron\", epaisseur=3)\nQ7 = point(0, 1, visible=faux)\nQ8 = point(0, 0, visible=faux)\nsegment(Q7, Q8, couleur=\"marron\", epaisseur=3)\ntexte(0.5, -1.1, \"Étape {{eval:p+0}}\")\nQ9 = point(3.5, 0, visible=faux)\nQ10 = point(4.5, 0, visible=faux)\nsegment(Q9, Q10, couleur=\"marron\", epaisseur=3)\nQ11 = point(4.5, 0, visible=faux)\nQ12 = point(4.5, 1, visible=faux)\nsegment(Q11, Q12, couleur=\"marron\", epaisseur=3)\nQ13 = point(4.5, 1, visible=faux)\nQ14 = point(3.5, 1, visible=faux)\nsegment(Q13, Q14, couleur=\"marron\", epaisseur=3)\nQ15 = point(3.5, 1, visible=faux)\nQ16 = point(3.5, 0, visible=faux)\nsegment(Q15, Q16, couleur=\"marron\", epaisseur=3)\nQ17 = point(3.5, 1, visible=faux)\nQ18 = point(4.5, 1, visible=faux)\nsegment(Q17, Q18, couleur=\"marron\", epaisseur=3)\nQ19 = point(4.5, 1, visible=faux)\nQ20 = point(4.5, 2, visible=faux)\nsegment(Q19, Q20, couleur=\"marron\", epaisseur=3)\nQ21 = point(4.5, 2, visible=faux)\nQ22 = point(3.5, 2, visible=faux)\nsegment(Q21, Q22, couleur=\"marron\", epaisseur=3)\nQ23 = point(3.5, 2, visible=faux)\nQ24 = point(3.5, 1, visible=faux)\nsegment(Q23, Q24, couleur=\"marron\", epaisseur=3)\nQ25 = point(4.5, 0, visible=faux)\nQ26 = point(5.5, 0, visible=faux)\nsegment(Q25, Q26, couleur=\"marron\", epaisseur=3)\nQ27 = point(5.5, 0, visible=faux)\nQ28 = point(5.5, 1, visible=faux)\nsegment(Q27, Q28, couleur=\"marron\", epaisseur=3)\nQ29 = point(5.5, 1, visible=faux)\nQ30 = point(4.5, 1, visible=faux)\nsegment(Q29, Q30, couleur=\"marron\", epaisseur=3)\nQ31 = point(4.5, 1, visible=faux)\nQ32 = point(4.5, 0, visible=faux)\nsegment(Q31, Q32, couleur=\"marron\", epaisseur=3)\ntexte(4.5, -1.1, \"Étape {{eval:p+1}}\")\nQ33 = point(8, 0, visible=faux)\nQ34 = point(9, 0, visible=faux)\nsegment(Q33, Q34, couleur=\"marron\", epaisseur=3)\nQ35 = point(9, 0, visible=faux)\nQ36 = point(9, 1, visible=faux)\nsegment(Q35, Q36, couleur=\"marron\", epaisseur=3)\nQ37 = point(9, 1, visible=faux)\nQ38 = point(8, 1, visible=faux)\nsegment(Q37, Q38, couleur=\"marron\", epaisseur=3)\nQ39 = point(8, 1, visible=faux)\nQ40 = point(8, 0, visible=faux)\nsegment(Q39, Q40, couleur=\"marron\", epaisseur=3)\nQ41 = point(8, 1, visible=faux)\nQ42 = point(9, 1, visible=faux)\nsegment(Q41, Q42, couleur=\"marron\", epaisseur=3)\nQ43 = point(9, 1, visible=faux)\nQ44 = point(9, 2, visible=faux)\nsegment(Q43, Q44, couleur=\"marron\", epaisseur=3)\nQ45 = point(9, 2, visible=faux)\nQ46 = point(8, 2, visible=faux)\nsegment(Q45, Q46, couleur=\"marron\", epaisseur=3)\nQ47 = point(8, 2, visible=faux)\nQ48 = point(8, 1, visible=faux)\nsegment(Q47, Q48, couleur=\"marron\", epaisseur=3)\nQ49 = point(8, 2, visible=faux)\nQ50 = point(9, 2, visible=faux)\nsegment(Q49, Q50, couleur=\"marron\", epaisseur=3)\nQ51 = point(9, 2, visible=faux)\nQ52 = point(9, 3, visible=faux)\nsegment(Q51, Q52, couleur=\"marron\", epaisseur=3)\nQ53 = point(9, 3, visible=faux)\nQ54 = point(8, 3, visible=faux)\nsegment(Q53, Q54, couleur=\"marron\", epaisseur=3)\nQ55 = point(8, 3, visible=faux)\nQ56 = point(8, 2, visible=faux)\nsegment(Q55, Q56, couleur=\"marron\", epaisseur=3)\nQ57 = point(9, 0, visible=faux)\nQ58 = point(10, 0, visible=faux)\nsegment(Q57, Q58, couleur=\"marron\", epaisseur=3)\nQ59 = point(10, 0, visible=faux)\nQ60 = point(10, 1, visible=faux)\nsegment(Q59, Q60, couleur=\"marron\", epaisseur=3)\nQ61 = point(10, 1, visible=faux)\nQ62 = point(9, 1, visible=faux)\nsegment(Q61, Q62, couleur=\"marron\", epaisseur=3)\nQ63 = point(9, 1, visible=faux)\nQ64 = point(9, 0, visible=faux)\nsegment(Q63, Q64, couleur=\"marron\", epaisseur=3)\nQ65 = point(9, 1, visible=faux)\nQ66 = point(10, 1, visible=faux)\nsegment(Q65, Q66, couleur=\"marron\", epaisseur=3)\nQ67 = point(10, 1, visible=faux)\nQ68 = point(10, 2, visible=faux)\nsegment(Q67, Q68, couleur=\"marron\", epaisseur=3)\nQ69 = point(10, 2, visible=faux)\nQ70 = point(9, 2, visible=faux)\nsegment(Q69, Q70, couleur=\"marron\", epaisseur=3)\nQ71 = point(9, 2, visible=faux)\nQ72 = point(9, 1, visible=faux)\nsegment(Q71, Q72, couleur=\"marron\", epaisseur=3)\nQ73 = point(10, 0, visible=faux)\nQ74 = point(11, 0, visible=faux)\nsegment(Q73, Q74, couleur=\"marron\", epaisseur=3)\nQ75 = point(11, 0, visible=faux)\nQ76 = point(11, 1, visible=faux)\nsegment(Q75, Q76, couleur=\"marron\", epaisseur=3)\nQ77 = point(11, 1, visible=faux)\nQ78 = point(10, 1, visible=faux)\nsegment(Q77, Q78, couleur=\"marron\", epaisseur=3)\nQ79 = point(10, 1, visible=faux)\nQ80 = point(10, 0, visible=faux)\nsegment(Q79, Q80, couleur=\"marron\", epaisseur=3)\ntexte(9.5, -1.1, \"Étape {{eval:p+2}}\")\n```\n\nOn note $u_n$ le nombre de carreaux de l'étape $n$ (la première étape dessinée est l'étape ${{p}}$).\n\nRelation de récurrence : $u_{n+1}=u_n+?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "n{{eval:2-p;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "n{{eval:3-p;+}}",
+							"label": "Une étape trop loin",
+							"message": "Vérifie ta formule sur les deux premières étapes dessinées."
+						},
+						{
+							"answer": "2",
+							"label": "Ajout constant",
+							"message": "Le nombre de carreaux ajoutés change d'une étape à l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute $2$ carreaux, puis $3$ : une colonne de plus en plus haute.",
+					"De l'étape $n$ à l'étape $n+1$, on ajoute $n{{eval:2-p;+}}$ carreaux : c'est bien $2$ pour $n={{p}}$ et $3$ pour $n={{eval:p+1}}$."
+				]
+			},
+			"hint": "Combien de carreaux ajoute-t-on à chaque étape ? Écris-le avec $n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["2n+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une étape trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["2n+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur les deux premières étapes dessinées."
+			}
+		},
+		{
+			"description": "Ajout constant",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de points ajoutés change d'une étape à l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["n+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une étape trop loin",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["n+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur les deux premières étapes dessinées."
+			}
+		},
+		{
+			"description": "Ajout constant",
+			"variationIndex": 1,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de carreaux ajoutés change d'une étape à l'autre."
+			}
+		}
+	]
+}

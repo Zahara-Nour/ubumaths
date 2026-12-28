@@ -1,0 +1,196 @@
+{
+	"id": "1a524908-7136-47d3-8fb2-fcb3c13d798b",
+	"rangement": {
+		"noeud": "Dénombrement > Arrangements et permutations > factorielle",
+		"point": "TSPE-310"
+	},
+	"title": "Simplifier une expression avec des factorielles : cas 1",
+	"description": "Quotients de grands nombres.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{n}}! }{ {{eval:n-2}}! }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "30..90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Soustraction",
+							"message": "Deux factorielles ne se simplifient pas en soustrayant les nombres : écris les produits."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Un facteur oublié",
+							"message": "Il reste un facteur de plus au numérateur après la simplification."
+						},
+						{
+							"answer": "{{eval:n/(n-2)}}",
+							"label": "Nombres simplifiés",
+							"message": "Tu as simplifié les nombres sans tenir compte des factorielles : écris les produits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}!={{n}}\\times{{eval:n-1}}\\times{{eval:n-2}}!$ : on simplifie par ${{eval:n-2}}!$.",
+					"Il reste ${{n}}\\times{{eval:n-1}}={{eval:n*(n-1)}}$."
+				]
+			},
+			"hint": "Écris la plus grande factorielle comme un produit qui fait apparaitre la plus petite."
+		},
+		{
+			"statement": "$$\\dfrac{ {{n}}! }{ 2!\\times{{eval:n-2}}! }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "30..90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(n-1)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(n-1)}}",
+							"label": "Division oubliée",
+							"message": "Il reste une factorielle au dénominateur : divise encore par elle."
+						},
+						{
+							"answer": "{{eval:n/2}}",
+							"label": "Un facteur oublié",
+							"message": "Il reste un facteur de plus au numérateur après la simplification."
+						},
+						{
+							"answer": "1",
+							"label": "Soustraction",
+							"message": "Deux factorielles ne se simplifient pas en soustrayant les nombres : écris les produits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}!={{n}}\\times{{eval:n-1}}\\times{{eval:n-2}}!$ : on simplifie par ${{eval:n-2}}!$.",
+					"Il reste $\\dfrac{ {{n}}\\times{{eval:n-1}} }{2}={{eval:n*(n-1)/2}}$."
+				]
+			},
+			"hint": "Écris la plus grande factorielle comme un produit qui fait apparaitre la plus petite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "80"
+			},
+			"answers": ["6320"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 0,
+			"variables": {
+				"n": "80"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux factorielles ne se simplifient pas en soustrayant les nombres : écris les produits."
+			}
+		},
+		{
+			"description": "Un facteur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "80"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste un facteur de plus au numérateur après la simplification."
+			}
+		},
+		{
+			"description": "Nombres simplifiés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "80"
+			},
+			"answers": ["\\frac{40}{39}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as simplifié les nombres sans tenir compte des factorielles : écris les produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["780"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["1560"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste une factorielle au dénominateur : divise encore par elle."
+			}
+		},
+		{
+			"description": "Un facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste un facteur de plus au numérateur après la simplification."
+			}
+		},
+		{
+			"description": "Soustraction",
+			"variationIndex": 1,
+			"variables": {
+				"n": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux factorielles ne se simplifient pas en soustrayant les nombres : écris les produits."
+			}
+		}
+	]
+}

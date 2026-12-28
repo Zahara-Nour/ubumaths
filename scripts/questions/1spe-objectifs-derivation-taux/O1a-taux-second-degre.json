@@ -1,0 +1,175 @@
+{
+	"id": "0f78ba45-3974-44b2-864b-ec7318afe5d7",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > taux de variation",
+		"point": "1SPE-268"
+	},
+	"title": "Calculer un taux de variation : cas 1",
+	"description": "Fonction du second degré, quotient à écrire.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:m*x^2+n*x+c}}$.\n\nLe taux de variation de $f$ entre ${{a}}$ et ${{b}}$ est égal à $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "-3..2"
+				},
+				{
+					"name": "d",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				},
+				{
+					"name": "fa",
+					"expression": "eval:m*a^2+n*a+c"
+				},
+				{
+					"name": "fb",
+					"expression": "eval:m*b^2+n*b+c"
+				},
+				{
+					"name": "t",
+					"expression": "eval:m*(a+b)+n"
+				}
+			],
+			"conditions": ["a != 0", "fa != 0", "t != 0", "abs(t) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*t}}",
+							"label": "Pas de division",
+							"message": "Tu as calculé la différence des images : il reste à diviser par la différence des abscisses."
+						},
+						{
+							"answer": "{{eval:-t}}",
+							"label": "Ordre",
+							"message": "Garde le même ordre en haut et en bas du quotient."
+						},
+						{
+							"answer": "{{eval:1/t}}",
+							"label": "Quotient renversé",
+							"message": "Le quotient est renversé : les images sont au numérateur, les abscisses au dénominateur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule les deux images : $f({{a}})={{fa}}$ et $f({{b}})={{fb}}$.",
+					"$$\\dfrac{f({{b}})-f({{a}})}{ {{b}}{{eval:-a;+}} }=\\dfrac{ {{fb}}{{eval:-fa;+}} }{ {{d}} }=\\dfrac{ {{eval:fb-fa}} }{ {{d}} }={{t}}$$"
+				]
+			},
+			"hint": "Calcule les deux images, puis compare leur écart à celui des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"n": "2",
+				"c": "3",
+				"a": "1",
+				"d": "2",
+				"b": "3",
+				"fa": "6",
+				"fb": "18",
+				"t": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas de division",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"n": "2",
+				"c": "3",
+				"a": "1",
+				"d": "2",
+				"b": "3",
+				"fa": "6",
+				"fb": "18",
+				"t": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la différence des images : il reste à diviser par la différence des abscisses."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"n": "2",
+				"c": "3",
+				"a": "1",
+				"d": "2",
+				"b": "3",
+				"fa": "6",
+				"fb": "18",
+				"t": "6"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le même ordre en haut et en bas du quotient."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"n": "2",
+				"c": "3",
+				"a": "1",
+				"d": "2",
+				"b": "3",
+				"fa": "6",
+				"fb": "18",
+				"t": "6"
+			},
+			"answers": ["\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est renversé : les images sont au numérateur, les abscisses au dénominateur."
+			}
+		}
+	]
+}

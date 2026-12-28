@@ -1,0 +1,146 @@
+{
+	"id": "85d52b48-f347-4a6d-b1b4-e98d7991b27a",
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > triangle de Pascal",
+		"point": "TSPE-316"
+	},
+	"title": "Compléter le triangle de Pascal : cas 3",
+	"description": "Somme de deux coefficients voisins.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"exerciseInstruction": "Complète.",
+	"variations": [
+		{
+			"statement": "$$\\dbinom{ {{n}} }{ {{k}} }+\\dbinom{ {{n}} }{ {{eval:k+1}} }=\\dbinom{ ? }{ ? }$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "9..30"
+				},
+				{
+					"name": "k",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["2*k != n-1", "2*k != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Même ligne",
+							"message": "La somme de deux voisins se lit sur la ligne suivante."
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Nombres du haut ajoutés",
+							"message": "Les nombres du haut ne s'additionnent pas : on passe à la ligne suivante."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k+1}}",
+					"validationRules": [
+						{
+							"type": "ensemble",
+							"ensemble": "\\{ {{eval:k+1}} ; {{eval:n-k}} \\}"
+						}
+					],
+					"rulesSuffice": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Pascal : deux coefficients voisins d'une ligne ont pour somme le coefficient de la ligne suivante placé sous celui de droite.",
+					"$\\dbinom{ {{n}} }{ {{k}} }+\\dbinom{ {{n}} }{ {{eval:k+1}} }=\\dbinom{ {{eval:n+1}} }{ {{eval:k+1}} }$"
+				]
+			},
+			"hint": "Dans le triangle de Pascal, où se lit la somme de deux nombres voisins ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["11", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même ligne (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["10", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme de deux voisins se lit sur la ligne suivante."
+			}
+		},
+		{
+			"description": "Nombres du haut ajoutés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["20", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les nombres du haut ne s'additionnent pas : on passe à la ligne suivante."
+			}
+		},
+		{
+			"description": "symétrique",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["11", "7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "colonne de gauche",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["11", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "nombres du bas ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["11", "8"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

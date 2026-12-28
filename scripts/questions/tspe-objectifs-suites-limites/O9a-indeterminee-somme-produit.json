@@ -1,0 +1,216 @@
+{
+	"id": "979de0c4-8c55-4fa9-8826-fa54a623ea1d",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > opérations",
+		"point": "TSPE-382"
+	},
+	"title": "Reconnaître une forme indéterminée : cas 1",
+	"description": "Sommes et produits.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Chaque expression définit une suite, pour $n\\geqslant1$. Coche celles qui présentent une forme indéterminée quand $n$ tend vers $+\\infty$.\n\n```choix\nplusieurs: oui\n- $n^2-{{a}}n$\n- $\\dfrac{1}{n}\\times(n^2+{{b}})$\n- $-n^2-{{a}}n$\n- $\\dfrac{1}{n}-{{c}}n^2$\n- $n^2({{b}}-n)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Deux infinis de même signe",
+							"message": "Dans $-n^2-{{a}}n$, les deux termes tendent vers $-\\infty$ : on sait conclure."
+						},
+						{
+							"answer": "3",
+							"label": "Zéro et un infini ajoutés",
+							"message": "Une somme avec un terme qui tend vers $0$ n'est pas indéterminée."
+						},
+						{
+							"answer": "4",
+							"label": "Produit de deux infinis",
+							"message": "Le produit de deux infinis n'est jamais indéterminé : on applique la règle des signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n^2-{{a}}n$ : différence de deux termes qui tendent vers $+\\infty$. $\\dfrac{1}{n}\\times(n^2+{{b}})$ : produit de la forme $0\\times\\infty$.",
+					"Les autres se calculent par opérations : elles tendent toutes vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau. Quatre cas sont indéterminés : $\\infty-\\infty$, $0\\times\\infty$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac{0}{0}$."
+		},
+		{
+			"statement": "Chaque expression définit une suite, pour $n\\geqslant1$. Coche celles qui présentent une forme indéterminée quand $n$ tend vers $+\\infty$.\n\n```choix\nplusieurs: oui\n- $\\sqrt{n}-{{a}}n$\n- $\\dfrac{ {{b}} }{n}\\times\\sqrt{n}$\n- ${{a}}n+\\sqrt{n}$\n- $\\dfrac{1}{n}-\\sqrt{n}$\n- $\\left({{b}}+\\dfrac{1}{n}\\right)\\times n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Deux infinis de même signe",
+							"message": "Dans ${{a}}n+\\sqrt{n}$, les deux termes tendent vers $+\\infty$ : on sait conclure."
+						},
+						{
+							"answer": "3",
+							"label": "Zéro et un infini ajoutés",
+							"message": "Une somme avec un terme qui tend vers $0$ n'est pas indéterminée."
+						},
+						{
+							"answer": "4",
+							"label": "Facteur qui ne tend pas vers 0",
+							"message": "La parenthèse tend vers ${{b}}$, pas vers $0$ : on sait conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{n}-{{a}}n$ : différence de deux termes qui tendent vers $+\\infty$. $\\dfrac{ {{b}} }{n}\\times\\sqrt{n}$ : produit de la forme $0\\times\\infty$.",
+					"Les autres se calculent par opérations."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau. Quatre cas sont indéterminés : $\\infty-\\infty$, $0\\times\\infty$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac{0}{0}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux infinis de même signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $-n^2 - 3 n$, les deux termes tendent vers $-\\infty$ : on sait conclure."
+			}
+		},
+		{
+			"description": "Zéro et un infini ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme avec un terme qui tend vers $0$ n'est pas indéterminée."
+			}
+		},
+		{
+			"description": "Produit de deux infinis",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit de deux infinis n'est jamais indéterminé : on applique la règle des signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux infinis de même signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $3n+\\sqrt{n}$, les deux termes tendent vers $+\\infty$ : on sait conclure."
+			}
+		},
+		{
+			"description": "Zéro et un infini ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme avec un terme qui tend vers $0$ n'est pas indéterminée."
+			}
+		},
+		{
+			"description": "Facteur qui ne tend pas vers 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse tend vers $5$, pas vers $0$ : on sait conclure."
+			}
+		}
+	]
+}

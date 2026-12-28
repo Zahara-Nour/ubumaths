@@ -1,0 +1,314 @@
+{
+	"id": "c043e7dd-aaf9-4830-a2f1-12d12ea05862",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > formes indéterminées",
+		"point": "TSPE-583"
+	},
+	"title": "Trouver la limite d'un quotient de polynômes : cas 2",
+	"description": "Degré du dénominateur plus grand.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{ {{c}}x^2+{{d}} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Coefficients divisés",
+							"message": "Les degrés sont différents : après simplification, il reste $x$ au dénominateur."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Un seul étage",
+							"message": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise chaque étage par son terme de plus haut degré, puis on simplifie : il reste $x$ au dénominateur.",
+					"Le numérateur tend vers ${{a}}$ et le dénominateur vers l'infini : la limite est $0$."
+				]
+			},
+			"hint": "Factorise le numérateur et le dénominateur par leur terme de plus haut degré, puis simplifie."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}x^2{{b;+}} }{ {{c}}x^4+{{d}} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Coefficients divisés",
+							"message": "Les degrés sont différents : après simplification, il reste $x^2$ au dénominateur."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Un seul étage",
+							"message": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise chaque étage par son terme de plus haut degré, puis on simplifie : il reste $x^2$ au dénominateur.",
+					"Le numérateur tend vers ${{a}}$ et le dénominateur vers l'infini : la limite est $0$."
+				]
+			},
+			"hint": "Factorise le numérateur et le dénominateur par leur terme de plus haut degré, puis simplifie."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{b}}{{a;+}}x^3 }{ {{d}}+{{c}}x^4 }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Coefficients divisés",
+							"message": "Les degrés sont différents : après simplification, il reste $x$ au dénominateur."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Un seul étage",
+							"message": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise chaque étage par son terme de plus haut degré, puis on simplifie : il reste $x$ au dénominateur.",
+					"Le numérateur tend vers ${{a}}$ et le dénominateur vers l'infini : la limite est $0$."
+				]
+			},
+			"hint": "Factorise le numérateur et le dénominateur par leur terme de plus haut degré, puis simplifie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients divisés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les degrés sont différents : après simplification, il reste $x$ au dénominateur."
+			}
+		},
+		{
+			"description": "Un seul étage",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients divisés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les degrés sont différents : après simplification, il reste $x^2$ au dénominateur."
+			}
+		},
+		{
+			"description": "Un seul étage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients divisés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les degrés sont différents : après simplification, il reste $x$ au dénominateur."
+			}
+		},
+		{
+			"description": "Un seul étage",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+			}
+		}
+	]
+}

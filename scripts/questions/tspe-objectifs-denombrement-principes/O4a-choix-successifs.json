@@ -1,0 +1,189 @@
+{
+	"id": "7ededff6-8cbe-48bc-8037-0d81f88400d5",
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > principes additif et multiplicatif",
+		"point": "TSPE-306"
+	},
+	"title": "Compter les résultats de plusieurs choix : cas 1",
+	"description": "Trois choix à la suite.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour s'habiller, on choisit un pantalon parmi ${{a}}$, un haut parmi ${{b}}$ et une paire de chaussures parmi ${{c}}$.\n\nLe nombre de tenues possibles est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "4..8"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b+c}}",
+							"label": "Addition",
+							"message": "Chaque choix se combine avec tous les autres : on multiplie, on n'additionne pas."
+						},
+						{
+							"answer": "{{eval:a*b+c}}",
+							"label": "Dernier choix ajouté",
+							"message": "Le dernier choix se combine lui aussi avec tous les autres : il faut le multiplier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une tenue est formée de trois vêtements : on fait trois choix à la suite, on multiplie.",
+					"${{a}}\\times{{b}}\\times{{c}}={{eval:a*b*c}}$"
+				]
+			},
+			"hint": "Combien de choix à chaque étape ? Faut-il faire toutes les étapes ?"
+		},
+		{
+			"statement": "Pour aller de Lys à Mont, il y a ${{a}}$ routes ; de Mont à Port, ${{b}}$ routes ; de Port à Val, ${{c}}$ routes.\n\nLe nombre d'itinéraires de Lys à Val qui passent par Mont puis par Port est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b+c}}",
+							"label": "Addition",
+							"message": "Chaque choix se combine avec tous les autres : on multiplie, on n'additionne pas."
+						},
+						{
+							"answer": "{{eval:a*b+c}}",
+							"label": "Dernier choix ajouté",
+							"message": "Le dernier choix se combine lui aussi avec tous les autres : il faut le multiplier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un itinéraire est formé de trois routes : on fait trois choix à la suite, on multiplie.",
+					"${{a}}\\times{{b}}\\times{{c}}={{eval:a*b*c}}$"
+				]
+			},
+			"hint": "Combien de choix à chaque étape ? Faut-il faire toutes les étapes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque choix se combine avec tous les autres : on multiplie, on n'additionne pas."
+			}
+		},
+		{
+			"description": "Dernier choix ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier choix se combine lui aussi avec tous les autres : il faut le multiplier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque choix se combine avec tous les autres : on multiplie, on n'additionne pas."
+			}
+		},
+		{
+			"description": "Dernier choix ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier choix se combine lui aussi avec tous les autres : il faut le multiplier."
+			}
+		}
+	]
+}

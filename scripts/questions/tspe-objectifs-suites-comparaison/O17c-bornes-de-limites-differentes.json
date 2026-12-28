@@ -1,0 +1,240 @@
+{
+	"id": "5a62e11b-0467-4e7e-95f3-1ae315d2bda6",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TSPE-570"
+	},
+	"title": "Trouver la limite d'une suite encadrée : cas 3",
+	"description": "Deux suites de limites différentes : on ne peut pas conclure.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier $n\\geqslant1$, ${{l}}-\\dfrac{ {{a}} }{n}\\leqslant u_n\\leqslant {{m}}+\\dfrac{1}{n}$.\n\nQue peut-on en déduire ?\n\n```choix\n- on ne peut pas conclure\n- $(u_n)$ tend vers ${{l}}$\n- $(u_n)$ tend vers ${{m}}$\n- $(u_n)$ tend vers ${{eval:(l+m)/2;d}}$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "-5..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "eval:l+d"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite de la borne basse",
+							"message": "Les deux suites qui encadrent $u_n$ n'ont pas la même limite : le théorème des gendarmes ne s'applique pas."
+						},
+						{
+							"answer": "2",
+							"label": "Limite de la borne haute",
+							"message": "Les deux suites qui encadrent $u_n$ n'ont pas la même limite : le théorème des gendarmes ne s'applique pas."
+						},
+						{
+							"answer": "3",
+							"label": "Milieu",
+							"message": "Rien ne dit que $u_n$ se place au milieu."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La borne de gauche tend vers ${{l}}$ et celle de droite vers ${{m}}$ : les limites sont différentes.",
+					"La suite peut osciller entre les deux, ou converger : on ne peut pas conclure."
+				]
+			},
+			"hint": "Cherche la limite des deux suites qui encadrent $u_n$."
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier $n\\geqslant1$, ${{l}}+\\dfrac{1}{n+1}\\leqslant u_n\\leqslant {{m}}+\\dfrac{ {{a}} }{n}$.\n\nQue peut-on en déduire ?\n\n```choix\n- on ne peut pas conclure\n- $(u_n)$ tend vers ${{l}}$\n- $(u_n)$ tend vers ${{m}}$\n- $(u_n)$ tend vers ${{eval:(l+m)/2;d}}$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "-5..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..6"
+				},
+				{
+					"name": "m",
+					"expression": "eval:l+d"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite de la borne basse",
+							"message": "Les deux suites qui encadrent $u_n$ n'ont pas la même limite : le théorème des gendarmes ne s'applique pas."
+						},
+						{
+							"answer": "2",
+							"label": "Limite de la borne haute",
+							"message": "Les deux suites qui encadrent $u_n$ n'ont pas la même limite : le théorème des gendarmes ne s'applique pas."
+						},
+						{
+							"answer": "3",
+							"label": "Milieu",
+							"message": "Rien ne dit que $u_n$ se place au milieu."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La borne de gauche tend vers ${{l}}$ et celle de droite vers ${{m}}$ : les limites sont différentes.",
+					"La suite peut osciller entre les deux, ou converger : on ne peut pas conclure."
+				]
+			},
+			"hint": "Cherche la limite des deux suites qui encadrent $u_n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "-1",
+				"d": "4",
+				"a": "3",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de la borne basse",
+			"variationIndex": 0,
+			"variables": {
+				"l": "-1",
+				"d": "4",
+				"a": "3",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux suites qui encadrent $u_n$ n'ont pas la même limite : le théorème des gendarmes ne s'applique pas."
+			}
+		},
+		{
+			"description": "Limite de la borne haute",
+			"variationIndex": 0,
+			"variables": {
+				"l": "-1",
+				"d": "4",
+				"a": "3",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux suites qui encadrent $u_n$ n'ont pas la même limite : le théorème des gendarmes ne s'applique pas."
+			}
+		},
+		{
+			"description": "Milieu",
+			"variationIndex": 0,
+			"variables": {
+				"l": "-1",
+				"d": "4",
+				"a": "3",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que $u_n$ se place au milieu."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"l": "-1",
+				"d": "4",
+				"a": "3",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de la borne basse",
+			"variationIndex": 1,
+			"variables": {
+				"l": "-1",
+				"d": "4",
+				"a": "3",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux suites qui encadrent $u_n$ n'ont pas la même limite : le théorème des gendarmes ne s'applique pas."
+			}
+		},
+		{
+			"description": "Limite de la borne haute",
+			"variationIndex": 1,
+			"variables": {
+				"l": "-1",
+				"d": "4",
+				"a": "3",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux suites qui encadrent $u_n$ n'ont pas la même limite : le théorème des gendarmes ne s'applique pas."
+			}
+		},
+		{
+			"description": "Milieu",
+			"variationIndex": 1,
+			"variables": {
+				"l": "-1",
+				"d": "4",
+				"a": "3",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que $u_n$ se place au milieu."
+			}
+		}
+	]
+}

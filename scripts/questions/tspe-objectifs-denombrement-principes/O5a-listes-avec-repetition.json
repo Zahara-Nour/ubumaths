@@ -1,0 +1,305 @@
+{
+	"id": "43e4c22f-c722-4964-8cc6-fe26f0267b96",
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > k-uplets",
+		"point": "TSPE-307"
+	},
+	"title": "Compter des listes avec répétition : cas 1",
+	"description": "Toutes les places se valent.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un questionnaire a ${{k}}$ questions. Chacune propose ${{m}}$ réponses, et on en coche une seule par question.\n\nLe nombre de façons de remplir ce questionnaire est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..4"
+				},
+				{
+					"name": "m",
+					"expression": "5..6"
+				}
+			],
+			"conditions": ["m != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^m}}",
+							"label": "Puissance inversée",
+							"message": "La puissance est inversée : à chaque place, combien de possibilités ? Ce nombre se multiplie autant de fois qu'il y a de places."
+						},
+						{
+							"answer": "{{eval:m*k}}",
+							"label": "Produit",
+							"message": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:factorial(m)/factorial(m-k)}}",
+							"label": "Sans répétition",
+							"message": "Le même résultat peut revenir : à chaque place, il y a toujours autant de possibilités."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note les réponses dans l'ordre des questions : une liste de ${{k}}$ éléments, où une répétition est possible.",
+					"${{m}}^{ {{k}} }={{eval:m^k}}$"
+				]
+			},
+			"hint": "Combien de possibilités pour la première place ? Et pour chacune des suivantes ?"
+		},
+		{
+			"statement": "${{k}}$ amis choisissent chacun un parfum de glace parmi ${{m}}$. Plusieurs peuvent choisir le même.\n\nLe nombre de résultats possibles est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..4"
+				},
+				{
+					"name": "m",
+					"expression": "6..9"
+				}
+			],
+			"conditions": ["m != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^m}}",
+							"label": "Puissance inversée",
+							"message": "La puissance est inversée : à chaque place, combien de possibilités ? Ce nombre se multiplie autant de fois qu'il y a de places."
+						},
+						{
+							"answer": "{{eval:m*k}}",
+							"label": "Produit",
+							"message": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:factorial(m)/factorial(m-k)}}",
+							"label": "Sans répétition",
+							"message": "Le même résultat peut revenir : à chaque place, il y a toujours autant de possibilités."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note le parfum de chaque ami : une liste de ${{k}}$ éléments, où une répétition est possible.",
+					"${{m}}^{ {{k}} }={{eval:m^k}}$"
+				]
+			},
+			"hint": "Combien de possibilités pour la première place ? Et pour chacune des suivantes ?"
+		},
+		{
+			"statement": "Un cadenas a ${{k}}$ molettes. Chacune porte les lettres de A à {{if:m==5|E|{{if:m==6|F|H}}}}.\n\nLe nombre de codes possibles est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..4"
+				},
+				{
+					"name": "m",
+					"expression": "5|6|8"
+				}
+			],
+			"conditions": ["m != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k^m}}",
+							"label": "Puissance inversée",
+							"message": "La puissance est inversée : à chaque place, combien de possibilités ? Ce nombre se multiplie autant de fois qu'il y a de places."
+						},
+						{
+							"answer": "{{eval:m*k}}",
+							"label": "Produit",
+							"message": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:factorial(m)/factorial(m-k)}}",
+							"label": "Sans répétition",
+							"message": "Le même résultat peut revenir : à chaque place, il y a toujours autant de possibilités."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un code se lit molette après molette : une liste de ${{k}}$ éléments, où une répétition est possible.",
+					"${{m}}^{ {{k}} }={{eval:m^k}}$"
+				]
+			},
+			"hint": "Combien de possibilités pour la première place ? Et pour chacune des suivantes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance inversée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["243"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est inversée : à chaque place, combien de possibilités ? Ce nombre se multiplie autant de fois qu'il y a de places."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Sans répétition",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"m": "5"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le même résultat peut revenir : à chaque place, il y a toujours autant de possibilités."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "6"
+			},
+			"answers": ["216"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance inversée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "6"
+			},
+			"answers": ["729"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est inversée : à chaque place, combien de possibilités ? Ce nombre se multiplie autant de fois qu'il y a de places."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "6"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Sans répétition",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"m": "6"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le même résultat peut revenir : à chaque place, il y a toujours autant de possibilités."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"m": "6"
+			},
+			"answers": ["1296"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance inversée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"m": "6"
+			},
+			"answers": ["4096"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est inversée : à chaque place, combien de possibilités ? Ce nombre se multiplie autant de fois qu'il y a de places."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"m": "6"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix des différentes places se multiplient entre eux, ils ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Sans répétition",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4",
+				"m": "6"
+			},
+			"answers": ["360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le même résultat peut revenir : à chaque place, il y a toujours autant de possibilités."
+			}
+		}
+	]
+}

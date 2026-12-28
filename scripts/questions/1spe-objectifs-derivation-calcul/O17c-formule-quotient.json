@@ -1,0 +1,307 @@
+{
+	"id": "9a766383-16b6-4dc1-b7f0-bf9a7873577f",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-274"
+	},
+	"title": "Quelle formule pour dériver : cas 3",
+	"description": "Quotient de deux expressions qui dépendent de x.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour dériver la fonction $f(x)=\\dfrac{ {{a}}x+{{b}} }{x+{{c}} }$, la formule la plus adaptée est :\n\n```choix\n- la dérivée d'une somme, avec $(ku)'=ku'$\n- la formule du produit $(uv)'$\n- la formule du quotient $\\left(\\dfrac{u}{v}\\right)'$\n- la formule de l'inverse $\\left(\\dfrac{1}{v}\\right)'$, multipliée par un réel\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b != a*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Somme",
+							"message": "$f(x)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+						},
+						{
+							"answer": "1",
+							"label": "Produit",
+							"message": "$f(x)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Inverse",
+							"message": "La formule de l'inverse sert quand le numérateur est un nombre et que le dénominateur dépend de $x$ sans être une fonction de référence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur et le dénominateur dépendent de $x$ : $f(x)=\\dfrac{u(x)}{v(x)}$ avec $u(x)={{a}}x+{{b}}$ et $v(x)=x+{{c}}$."
+				]
+			},
+			"hint": "Où est $x$ : au numérateur, au dénominateur, dans un ou deux facteurs ?"
+		},
+		{
+			"statement": "Pour dériver la fonction $f(x)=\\dfrac{x^2+{{b}} }{ {{a}}x+1}$, la formule la plus adaptée est :\n\n```choix\n- la dérivée d'une somme, avec $(ku)'=ku'$\n- la formule du produit $(uv)'$\n- la formule du quotient $\\left(\\dfrac{u}{v}\\right)'$\n- la formule de l'inverse $\\left(\\dfrac{1}{v}\\right)'$, multipliée par un réel\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Somme",
+							"message": "$f(x)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+						},
+						{
+							"answer": "1",
+							"label": "Produit",
+							"message": "$f(x)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Inverse",
+							"message": "La formule de l'inverse sert quand le numérateur est un nombre et que le dénominateur dépend de $x$ sans être une fonction de référence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur et le dénominateur dépendent de $x$ : $f(x)=\\dfrac{u(x)}{v(x)}$ avec $u(x)=x^2+{{b}}$ et $v(x)={{a}}x+1$."
+				]
+			},
+			"hint": "Où est $x$ : au numérateur, au dénominateur, dans un ou deux facteurs ?"
+		},
+		{
+			"statement": "Pour dériver la fonction $f(x)=\\dfrac{\\sqrt{x} }{x^2+{{b}} }$, la formule la plus adaptée est :\n\n```choix\n- la dérivée d'une somme, avec $(ku)'=ku'$\n- la formule du produit $(uv)'$\n- la formule du quotient $\\left(\\dfrac{u}{v}\\right)'$\n- la formule de l'inverse $\\left(\\dfrac{1}{v}\\right)'$, multipliée par un réel\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Somme",
+							"message": "$f(x)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+						},
+						{
+							"answer": "1",
+							"label": "Produit",
+							"message": "$f(x)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Inverse",
+							"message": "La formule de l'inverse sert quand le numérateur est un nombre et que le dénominateur dépend de $x$ sans être une fonction de référence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur et le dénominateur dépendent de $x$ : $f(x)=\\dfrac{u(x)}{v(x)}$ avec $u(x)=\\sqrt{x}$ et $v(x)=x^2+{{b}}$."
+				]
+			},
+			"hint": "Où est $x$ : au numérateur, au dénominateur, dans un ou deux facteurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule de l'inverse sert quand le numérateur est un nombre et que le dénominateur dépend de $x$ sans être une fonction de référence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule de l'inverse sert quand le numérateur est un nombre et que le dénominateur dépend de $x$ sans être une fonction de référence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule de l'inverse sert quand le numérateur est un nombre et que le dénominateur dépend de $x$ sans être une fonction de référence."
+			}
+		}
+	]
+}

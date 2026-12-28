@@ -1,0 +1,147 @@
+{
+	"id": "2ba6304c-8f6c-411b-ab8d-9c1157c2f1cd",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-285"
+	},
+	"title": "Établir une inégalité : cas 1",
+	"description": "Différence du degré 3.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer que, pour tout réel $x\\geqslant0$, $x^3+{{k}}\\geqslant{{eval:3*a^2}}x$.\n\nPour cela, on étudie la différence $g(x)$ entre le membre de gauche et le membre de droite. Sur $[0\\,;+\\infty[$, $g$ atteint son minimum en $x=?$ et ce minimum est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "u",
+					"expression": "0..5"
+				},
+				{
+					"name": "k",
+					"expression": "eval:2*a^3+u"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle étudié."
+						},
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Racine oubliée",
+							"message": "Tu as trouvé $x^2$ : il reste à trouver $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Image de 0",
+							"message": "C'est $g(0)$ : calcule l'image de la valeur qui annule la dérivée."
+						},
+						{
+							"answer": "{{eval:a^3+k}}",
+							"label": "Membre de gauche",
+							"message": "C'est la valeur du membre de gauche : calcule la différence des deux membres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g(x)=x^3-{{eval:3*a^2}}x+{{k}}$ et $g'(x)=3x^2-{{eval:3*a^2}}=3(x-{{a}})(x+{{a}})$.",
+					"Sur $[0\\,;+\\infty[$, $g'(x)$ est négatif avant ${{a}}$, positif après : le minimum est $g({{a}})={{u}}$.",
+					"Sur cet intervalle, $g(x)\\geqslant{{u}}$, donc $g(x)\\geqslant0$ : l'inégalité est démontrée."
+				]
+			},
+			"hint": "Écris $g(x)$, dérive, puis étudie le signe de la dérivée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"k": "19"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de l'intervalle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"k": "19"
+			},
+			"answers": ["-2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle étudié."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"k": "19"
+			},
+			"answers": ["4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé $x^2$ : il reste à trouver $x$."
+			}
+		},
+		{
+			"description": "Image de 0 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"k": "19"
+			},
+			"answers": ["2", "19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $g\\left( 0 \\right)$ : calcule l'image de la valeur qui annule la dérivée."
+			}
+		},
+		{
+			"description": "Membre de gauche (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"k": "19"
+			},
+			"answers": ["2", "27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du membre de gauche : calcule la différence des deux membres."
+			}
+		}
+	]
+}

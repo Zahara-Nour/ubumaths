@@ -1,0 +1,272 @@
+{
+	"id": "f3f82227-1332-403b-8b56-1d7a83e81967",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-397"
+	},
+	"title": "Lire les limites sur une courbe : cas 1",
+	"description": "Limites en −∞ et en +∞.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords.\n\n```courbe\nx: -8 ; 8\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = {{L}}+({{k}})*exp(({{s}})*x/2)   bleu\ntaille: moyenne\ndescription: Courbe proche d'une droite horizontale d'un côté, qui sort de la fenêtre de l'autre.\n```\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $+\\infty$ : ici, regarde le bord gauche."
+						},
+						{
+							"answer": "0",
+							"label": "Axe des abscisses",
+							"message": "Regarde de quelle droite horizontale la courbe se rapproche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:-s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $-\\infty$ : ici, regarde le bord droit."
+						},
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Regarde si la courbe monte ou descend quand on va vers la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s>0|À gauche|À droite}}, la courbe se rapproche de la droite d'équation $y={{L}}$ : la limite est ${{L}}$.",
+					"{{if:s>0|À droite|À gauche}}, elle {{if:k>0|monte|descend}} sans s'arrêter : la limite est ${{if:k>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Pour $-\\infty$, suis la courbe vers la gauche ; pour $+\\infty$, suis-la vers la droite."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords.\n\n```courbe\nx: -8 ; 8\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = {{L}}+({{k}})*(sqrt(x^2+4)+({{s}})*x)/2   bleu\ntaille: moyenne\ndescription: Courbe proche d'une droite horizontale d'un côté, qui s'en éloigne de l'autre.\n```\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $+\\infty$ : ici, regarde le bord gauche."
+						},
+						{
+							"answer": "0",
+							"label": "Axe des abscisses",
+							"message": "Regarde de quelle droite horizontale la courbe se rapproche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:-s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $-\\infty$ : ici, regarde le bord droit."
+						},
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Regarde si la courbe monte ou descend quand on va vers la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s>0|À gauche|À droite}}, la courbe se rapproche de la droite d'équation $y={{L}}$ : la limite est ${{L}}$.",
+					"{{if:s>0|À droite|À gauche}}, elle {{if:k>0|monte|descend}} sans s'arrêter : la limite est ${{if:k>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Pour $-\\infty$, suis la courbe vers la gauche ; pour $+\\infty$, suis-la vers la droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["2", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $+\\infty$ : ici, regarde le bord gauche."
+			}
+		},
+		{
+			"description": "Axe des abscisses (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["0", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde de quelle droite horizontale la courbe se rapproche."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $-\\infty$ : ici, regarde le bord droit."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["2", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe monte ou descend quand on va vers la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["2", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $+\\infty$ : ici, regarde le bord gauche."
+			}
+		},
+		{
+			"description": "Axe des abscisses (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["0", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde de quelle droite horizontale la courbe se rapproche."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $-\\infty$ : ici, regarde le bord droit."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["2", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la courbe monte ou descend quand on va vers la droite."
+			}
+		}
+	]
+}

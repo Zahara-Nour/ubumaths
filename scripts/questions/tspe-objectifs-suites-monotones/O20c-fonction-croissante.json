@@ -1,0 +1,255 @@
+{
+	"id": "939e6822-cd27-4402-85c6-be1def102407",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Étudier le sens de variation d'une suite définie par récurrence : cas 3",
+	"description": "Fonction croissante, en comparant u₀ et u₁.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=f(u_n)$, où $f(x)=\\sqrt{ {{a}}x+{{c}}}$ est croissante sur $[0\\,;+\\infty[$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Compare $u_0$ et $u_1$ : $f$ garde cet ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Une fonction croissante garde l'ordre : le sens ne change jamais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_1=\\sqrt{ {{c}} }$, plus grand que $u_0=0$.",
+					"$f$ est croissante : de $u_0\\leqslant u_1$, on passe à $u_1\\leqslant u_2$, et ainsi de suite. La suite est croissante."
+				]
+			},
+			"hint": "Calcule $u_1$ et compare-le à $u_0$ : une fonction croissante garde l'ordre à chaque rang."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*m+d}}$ et $u_{n+1}=f(u_n)$, où $f(x)={{eval:k/10;d}}x+{{eval:m*(10-k)}}$ est croissante sur $[0\\,;+\\infty[$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "10..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Compare $u_0$ et $u_1$ : $f$ garde cet ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Une fonction croissante garde l'ordre : le sens ne change jamais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_1={{eval:k*(10*m+d)/10+m*(10-k);d}}$, plus petit que $u_0={{eval:10*m+d}}$.",
+					"$f$ est croissante : de $u_0\\geqslant u_1$, on passe à $u_1\\geqslant u_2$, et ainsi de suite. La suite est décroissante."
+				]
+			},
+			"hint": "Calcule $u_1$ et compare-le à $u_0$ : une fonction croissante garde l'ordre à chaque rang."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et $u_{n+1}=f(u_n)$, où $f(x)=\\dfrac{x^2}{ {{eval:a+g}} }$ est croissante sur $[0\\,;+\\infty[$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "g",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Compare $u_0$ et $u_1$ : $f$ garde cet ordre."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Une fonction croissante garde l'ordre : le sens ne change jamais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_1=\\dfrac{ {{eval:a^2}} }{ {{eval:a+g}} }$, plus petit que $u_0={{a}}$ : on divise ${{a}}\\times{{a}}$ par un nombre plus grand que ${{a}}$.",
+					"$f$ est croissante : de $u_0\\geqslant u_1$, on passe à $u_1\\geqslant u_2$, et ainsi de suite. La suite est décroissante."
+				]
+			},
+			"hint": "Calcule $u_1$ et compare-le à $u_0$ : une fonction croissante garde l'ordre à chaque rang."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_0$ et $u_1$ : $f$ garde cet ordre."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction croissante garde l'ordre : le sens ne change jamais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_0$ et $u_1$ : $f$ garde cet ordre."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction croissante garde l'ordre : le sens ne change jamais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"g": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"g": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_0$ et $u_1$ : $f$ garde cet ordre."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"g": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction croissante garde l'ordre : le sens ne change jamais."
+			}
+		}
+	]
+}

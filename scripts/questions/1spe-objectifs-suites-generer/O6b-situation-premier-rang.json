@@ -1,0 +1,195 @@
+{
+	"id": "7873a333-36ce-4484-bbb8-9fccd9380d54",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-375"
+	},
+	"title": "Traduire une situation qui commence au rang 1",
+	"description": "u₁ est le premier terme.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Zoé fait ${{a}}$ pompes le premier jour, puis chaque jour ${{r}}$ de plus que la veille. On note $u_n$ le nombre de pompes du $n$-ième jour : $u_1={{a}}$.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "r",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a != 2*r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-r}}+{{r}}n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}+{{r}}n",
+							"label": "Rang décalé",
+							"message": "Vérifie avec $n$ égal à $1$ : tu dois retrouver le premier terme."
+						},
+						{
+							"answer": "{{eval:a+r}}n",
+							"label": "Tout multiplié par n",
+							"message": "Seul ce qu'on ajoute chaque jour est répété."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Du premier au $n$-ième jour, on ajoute $n-1$ fois ${{r}}$.",
+					"$u_n={{a}}+(n-1)\\times{{r}}={{eval:a-r}}+{{r}}n$."
+				]
+			},
+			"hint": "Du premier au $n$-ième jour, combien de fois a-t-elle ajouté ${{r}}$ ?"
+		},
+		{
+			"statement": "Des boîtes sont empilées. La rangée du bas compte ${{a}}$ boîtes, et chaque rangée en compte ${{r}}$ de moins que celle du dessous. On note $u_n$ le nombre de boîtes de la $n$-ième rangée en partant du bas : $u_1={{a}}$.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "40..70"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+r}}-{{r}}n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}-{{r}}n",
+							"label": "Rang décalé",
+							"message": "Vérifie avec $n$ égal à $1$ : tu dois retrouver le premier terme."
+						},
+						{
+							"answer": "{{eval:a-r}}+{{r}}n",
+							"label": "Hausse au lieu d'une baisse",
+							"message": "Le nombre de boîtes diminue quand on monte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De la première à la $n$-ième rangée, on retire $n-1$ fois ${{r}}$.",
+					"$u_n={{a}}-(n-1)\\times{{r}}={{eval:a+r}}-{{r}}n$."
+				]
+			},
+			"hint": "De la première à la $n$-ième rangée, combien de fois retire-t-on ${{r}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"r": "5"
+			},
+			"answers": ["15+5n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"r": "5"
+			},
+			"answers": ["20+5n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec $n$ égal à $1$ : tu dois retrouver le premier terme."
+			}
+		},
+		{
+			"description": "Tout multiplié par n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"r": "5"
+			},
+			"answers": ["25n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul ce qu'on ajoute chaque jour est répété."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"r": "3"
+			},
+			"answers": ["53-3n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"r": "3"
+			},
+			"answers": ["50-3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec $n$ égal à $1$ : tu dois retrouver le premier terme."
+			}
+		},
+		{
+			"description": "Hausse au lieu d'une baisse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "50",
+				"r": "3"
+			},
+			"answers": ["47+3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de boîtes diminue quand on monte."
+			}
+		},
+		{
+			"description": "forme non réduite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"r": "5"
+			},
+			"answers": ["20+(n-1)\\times5"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

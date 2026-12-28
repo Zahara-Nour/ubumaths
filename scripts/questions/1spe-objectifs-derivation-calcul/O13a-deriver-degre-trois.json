@@ -1,0 +1,139 @@
+{
+	"id": "e831b940-5c35-4730-87f6-e7b1dcdd5179",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-265"
+	},
+	"title": "Dériver une somme : cas 1",
+	"description": "Polynôme de degré 3.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "warn"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:a*x^3+b*x^2+c*x+d}}$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c + d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*a*x^2+2*b*x+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a*x^2+2*b*x+c+d}}",
+							"label": "Constante gardée",
+							"message": "La dérivée d'une constante est nulle."
+						},
+						{
+							"answer": "{{eval:a*x^2+b*x+c}}",
+							"label": "Exposants non descendus",
+							"message": "L'ancien exposant descend en facteur."
+						},
+						{
+							"answer": "{{eval:3*a*x^3+2*b*x^2+c*x}}",
+							"label": "Exposants gardés",
+							"message": "L'exposant baisse de $1$ quand on dérive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On dérive terme à terme, et la dérivée de la constante est nulle.",
+					"$f'(x)={{eval:3*a*x^2+2*b*x+c}}$."
+				]
+			},
+			"hint": "Dérive chaque terme, puis ajoute."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "-1"
+			},
+			"answers": ["6x^2-6x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante gardée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "-1"
+			},
+			"answers": ["6x^2-6x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'une constante est nulle."
+			}
+		},
+		{
+			"description": "Exposants non descendus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "-1"
+			},
+			"answers": ["2x^2-3x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ancien exposant descend en facteur."
+			}
+		},
+		{
+			"description": "Exposants gardés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "-1"
+			},
+			"answers": ["6x^3-6x^2+4x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant baisse de $1$ quand on dérive."
+			}
+		}
+	]
+}

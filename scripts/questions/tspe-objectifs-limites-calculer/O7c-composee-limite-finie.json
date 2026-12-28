@@ -1,0 +1,300 @@
+{
+	"id": "0e088654-2012-4d42-a3cc-26ff49851902",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > opérations",
+		"point": "TSPE-401"
+	},
+	"title": "Trouver la limite d'une fonction composée : cas 3",
+	"description": "L'intérieur a une limite finie.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\mathrm{e}^{{{a}}/x }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite de l'exposant",
+							"message": "C'est l'exposant qui tend vers $0$ : calcule $\\mathrm{e}^0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Exposant en inverse",
+							"message": "L'exposant tend vers $0$, pas vers l'infini."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{if:u>0|+|-}}\\infty$, l'exposant tend vers $0$.",
+					"L'exponentielle tend donc vers $\\mathrm{e}^0=1$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de l'exposant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\sqrt{\\mathrm{e}^{ {{k}}x }+{{c}} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:k>0|-|+}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:m^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Racine oubliée",
+							"message": "C'est la limite de l'expression sous la racine."
+						},
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "L'exponentielle tend vers $0$, mais ${{c}}$ reste."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite de l'exponentielle",
+							"message": "Cherche le signe de l'exposant : l'exponentielle tend vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant tend vers $-\\infty$, donc l'exponentielle tend vers $0$.",
+					"L'expression sous la racine tend vers ${{c}}$, donc $f(x)$ tend vers $\\sqrt{ {{c}} }={{m}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de l'expression sous la racine."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\left({{a}}+\\dfrac{ {{b}} }{x}\\right)^{ {{p}} }$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Puissance oubliée",
+							"message": "C'est la limite de la parenthèse."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Terme en inverse",
+							"message": "${{b}}$ divisé par $x$ tend vers $0$."
+						},
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Dans la parenthèse, ${{a}}$ reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La parenthèse tend vers ${{a}}$.",
+					"$f(x)$ tend donc vers $\\left({{a}}\\right)^{ {{p}} }={{eval:a^p}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de la parenthèse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant qui tend vers $0$ : calcule $\\mathrm{e}^0$."
+			}
+		},
+		{
+			"description": "Exposant en inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant tend vers $0$, pas vers l'infini."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"m": "3",
+				"c": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"m": "3",
+				"c": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de l'expression sous la racine."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"m": "3",
+				"c": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, mais $9$ reste."
+			}
+		},
+		{
+			"description": "Limite de l'exponentielle",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2",
+				"m": "3",
+				"c": "9"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe de l'exposant : l'exponentielle tend vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"p": "3"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"p": "3"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de la parenthèse."
+			}
+		},
+		{
+			"description": "Terme en inverse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"p": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ divisé par $x$ tend vers $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"p": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la parenthèse, $-2$ reste."
+			}
+		}
+	]
+}

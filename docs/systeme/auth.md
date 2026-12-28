@@ -101,6 +101,10 @@ donne en créant le compte (cours particulier), ou le prof l'écrit sur la fiche
 l'élève. Elle ne sert à rien tant que l'élève n'a pas cliqué le lien reçu à cette adresse. Ensuite,
 il se connecte au choix avec elle ou avec son identifiant, et « Mot de passe oublié » lui écrit à lui.
 
+**Un élève inscrit avec son adresse reçoit un identifiant quand il passe en cours particulier**
+(2026-12-28). Rien ne change pour lui : même mot de passe, et son adresse ouvre toujours son compte.
+Son parent et lui reçoivent l'identifiant par courriel.
+
 <!-- capture: /auth/register/parent -->
 
 ![« J'inscris mon enfant » : le parent crée le compte d'un enfant sans adresse](images/auth-inscription-parent.webp)
@@ -525,14 +529,23 @@ attente ; jeton de 32 octets gardé haché, 7 jours, une demande par élève (la
   - Compte **à identifiant** : l'adresse du compte reste fictive ; l'adresse confirmée est un second
     nom de connexion. `resolveLoginEmail` (RPC `resolve_student_login_email`, service role) la traduit
     en adresse du compte à la connexion et au « Mot de passe oublié » ; en panne, la saisie passe
-    telle quelle.
+    telle quelle. Une adresse confirmée remplacée par une autre est prévenue (`sendStudentEmailReplaced`).
   - Compte **à vraie adresse** : la nouvelle remplace l'ancienne dans `auth.users` puis `profiles` ;
     profil en échec → l'ancienne est remise et le lien resservira. L'ancienne adresse est prévenue
     (`sendStudentEmailReplaced`), sans dire la nouvelle.
+- **Compte à vraie adresse qui reçoit un identifiant** (cours particulier) :
+  `src/lib/server/private-lessons/login-id.ts` en fait un compte à identifiant comme les autres. L'adresse,
+  déjà confirmée à l'inscription, est rangée dans `student_emails` (sinon refus), puis `auth.users` et
+  `profiles` prennent l'adresse fictive ; un échec défait tout. Marque `reset_to_student_only`
+  (`app_metadata`) : « Mot de passe oublié » n'écrit **jamais** au parent de ce compte, même si l'adresse de
+  l'élève est retirée (le prof donne alors un mot de passe provisoire). Le parent connaît l'identifiant, et
+  son adresse a pu être mal tapée. Un ancien compte Google, sans mot de passe, en choisit un par « Mot de
+  passe oublié ». Voir
+  [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
 - **Annuler, retirer** : `DELETE …/email?pending=1` (la demande seule) ou `DELETE …/email` (l'adresse
   aussi, compte à identifiant).
-- **Compte ouvert après coup avec l'adresse d'un élève** : `/auth/register` ne connaît pas
-  `student_emails`. Une fois **confirmé**, ce compte l'emporte à la connexion (sinon il serait
+- **Compte ouvert après coup avec l'adresse d'un élève** : `/auth/register` le refuse sans le dire (même
+  réponse neutre, 2026-12-28) ; un `signUp` GoTrue direct reste possible. Une fois **confirmé**, ce compte l'emporte à la connexion (sinon il serait
   inaccessible) et l'élève garde son identifiant ; non confirmé, il ne change rien (sinon n'importe
   qui couperait la connexion d'un élève).
 - **Limite de connexion par adresse** : elle compte ce qui est **tapé**, jamais le compte trouvé. Un
@@ -767,7 +780,7 @@ grâce, jeton `/consent/[token]`, déclaration d'âge) : **[conformite/](conform
   callback Google.
 - **Pas de lecture anonyme** (`20260902094000_security_profiles_anon_read.sql`) ni de lecture
   « tout le monde » (`20260915580000_retrait_profils_lisibles_par_tous.sql`). Restent : soi,
-  camarades actifs, amis, auteur d'une demande d'ami en attente, co-participants de tournoi, tous les élèves pour le prof
+  camarades actifs, amis, auteur d'une demande d'ami en attente, co-participants de tournoi (consentement parental valide requis), tous les élèves pour le prof
   (`is_my_student` ≡ `is_teacher_or_admin()`), tout pour l'admin (`is_admin`), les comptes
   `pending` pour le prof et l'admin.
 

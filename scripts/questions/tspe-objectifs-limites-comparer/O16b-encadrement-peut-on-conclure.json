@@ -1,0 +1,214 @@
+{
+	"id": "74ec377f-e45a-4496-ba73-aecb9505f4c9",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > comparaison et encadrement",
+		"point": "TSPE-582"
+	},
+	"title": "Trouver la limite d'une fonction encadrée : cas 2",
+	"description": "L'encadrement permet-il de conclure ?",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les encadrements, vrais pour tout réel $x>0$, qui permettent de trouver la limite de $f$ en $+\\infty$.\n\n```choix\nplusieurs: oui\n- ${{L}}-\\dfrac{1}{x}\\leqslant f(x)\\leqslant {{L}}+\\dfrac{ {{a}} }{x}$\n- ${{b}}\\leqslant f(x)\\leqslant {{b}}+\\mathrm{e}^{-x}$\n- ${{L}}-\\dfrac{1}{x}\\leqslant f(x)\\leqslant {{eval:L+1}}$\n- ${{b}}\\leqslant f(x)\\leqslant {{b}}+x$\n- $-{{a}}-\\dfrac{1}{x}\\leqslant f(x)\\leqslant {{a}}+\\dfrac{1}{x}$\n```",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["L != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Bornes différentes",
+							"message": "Les deux bornes ont des limites différentes : $f(x)$ peut rester n'importe où entre les deux."
+						},
+						{
+							"answer": "3",
+							"label": "Borne infinie",
+							"message": "Une des bornes tend vers l'infini : l'encadrement ne resserre pas $f(x)$."
+						},
+						{
+							"answer": "4",
+							"label": "Bornes opposées",
+							"message": "Les bornes tendent vers $-{{a}}$ et vers ${{a}}$ : ce sont deux limites différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut conclure quand les deux bornes ont la même limite finie : c'est le cas quand elles tendent toutes les deux vers ${{L}}$, ou toutes les deux vers ${{b}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque borne."
+		},
+		{
+			"statement": "Coche les encadrements, vrais pour tout réel $x>0$, qui permettent de trouver la limite de $f$ en $+\\infty$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{a}}x-1 }{x}\\leqslant f(x)\\leqslant \\dfrac{ {{a}}x+1 }{x}$\n- $-\\dfrac{ {{b}} }{x^2}\\leqslant f(x)\\leqslant \\dfrac{ {{b}} }{x}$\n- $-{{b}}\\leqslant f(x)\\leqslant {{b}}$\n- $\\dfrac{1}{x}\\leqslant f(x)\\leqslant 1+\\dfrac{1}{x}$\n- $\\dfrac{1}{x}\\leqslant f(x)\\leqslant {{a}}x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Fonction bornée",
+							"message": "$f$ est bornée, mais elle peut osciller sans avoir de limite."
+						},
+						{
+							"answer": "3",
+							"label": "Bornes différentes",
+							"message": "Les deux bornes ont des limites différentes : $f(x)$ peut rester n'importe où entre les deux."
+						},
+						{
+							"answer": "4",
+							"label": "Borne infinie",
+							"message": "Une des bornes tend vers l'infini : l'encadrement ne resserre pas $f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut conclure quand les deux bornes ont la même limite finie : ${{a}}$ dans un cas, $0$ dans l'autre."
+				]
+			},
+			"hint": "Cherche la limite de chaque borne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes différentes",
+			"variationIndex": 0,
+			"variables": {
+				"L": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux bornes ont des limites différentes : $f\\left( x \\right)$ peut rester n'importe où entre les deux."
+			}
+		},
+		{
+			"description": "Borne infinie",
+			"variationIndex": 0,
+			"variables": {
+				"L": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des bornes tend vers l'infini : l'encadrement ne resserre pas $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Bornes opposées",
+			"variationIndex": 0,
+			"variables": {
+				"L": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes tendent vers $-2$ et vers $2$ : ce sont deux limites différentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fonction bornée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est bornée, mais elle peut osciller sans avoir de limite."
+			}
+		},
+		{
+			"description": "Bornes différentes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux bornes ont des limites différentes : $f\\left( x \\right)$ peut rester n'importe où entre les deux."
+			}
+		},
+		{
+			"description": "Borne infinie",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des bornes tend vers l'infini : l'encadrement ne resserre pas $f\\left( x \\right)$."
+			}
+		}
+	]
+}

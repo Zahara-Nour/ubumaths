@@ -73,7 +73,7 @@ def reprendre(source, index, vi=0, enonce=None, remplacer=(), indice=None, erreu
     return v, specs
 
 
-def dossier(chemin_dossier, noeud_defaut):
+def dossier(chemin_dossier, noeud_defaut, grades=('1_SPE',)):
     os.makedirs(chemin_dossier, exist_ok=True)
 
     def ecrire(nom, titre, description, point, variations, specs, consigne=None, level=1, delay=60,
@@ -85,7 +85,7 @@ def dossier(chemin_dossier, noeud_defaut):
             if 'id' in ancien:
                 m['id'] = ancien['id']
         m.update({'rangement': {'noeud': noeud, 'point': point}, 'title': titre,
-                  'description': description, 'grades': ['1_SPE'], 'level': level, 'delay': delay,
+                  'description': description, 'grades': list(grades), 'level': level, 'delay': delay,
                   'status': 'draft', 'shared': {'cleanCoefficients': True}})
         if consigne:
             m['exerciseInstruction'] = consigne

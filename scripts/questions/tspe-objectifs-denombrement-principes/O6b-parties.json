@@ -1,0 +1,281 @@
+{
+	"id": "ae364c14-d265-4f8e-8ef4-7b9415d72dac",
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > parties d'un ensemble",
+		"point": "TSPE-308"
+	},
+	"title": "Compter les parties d'un ensemble : cas 2",
+	"description": "Au moins un élément.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une pizzeria propose ${{n}}$ garnitures. Chaque client en choisit **au moins une**, sans en doubler.\n\nLe nombre de pizzas différentes est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Rien compté",
+							"message": "Tu as compté aussi le cas où l'on ne prend rien : il est interdit ici."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Un seul élément",
+							"message": "Tu as compté seulement les choix d'un seul élément : on peut en prendre plusieurs."
+						},
+						{
+							"answer": "{{eval:n^2-1}}",
+							"label": "Carré",
+							"message": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une pizza est une partie **non vide** de l'ensemble des ${{n}}$ garnitures.",
+					"Il y a $2^{ {{n}} }={{eval:2^n}}$ parties, dont une seule est vide : ${{eval:2^n}}-1={{eval:2^n-1}}$."
+				]
+			},
+			"hint": "Pour chaque élément, combien de possibilités ? Quel cas faut-il retirer ?"
+		},
+		{
+			"statement": "Un professeur interroge **au moins un** élève d'un groupe de ${{n}}$. Il peut en interroger plusieurs, et l'ordre ne compte pas.\n\nLe nombre de choix possibles est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Rien compté",
+							"message": "Tu as compté aussi le cas où l'on ne prend rien : il est interdit ici."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Un seul élément",
+							"message": "Tu as compté seulement les choix d'un seul élément : on peut en prendre plusieurs."
+						},
+						{
+							"answer": "{{eval:n^2-1}}",
+							"label": "Carré",
+							"message": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un choix est une partie **non vide** de l'ensemble des ${{n}}$ élèves.",
+					"Il y a $2^{ {{n}} }={{eval:2^n}}$ parties, dont une seule est vide : ${{eval:2^n}}-1={{eval:2^n-1}}$."
+				]
+			},
+			"hint": "Pour chaque élément, combien de possibilités ? Quel cas faut-il retirer ?"
+		},
+		{
+			"statement": "$E$ est un ensemble à ${{n}}$ éléments.\n\nLe nombre de parties de $E$ qui ne sont pas vides est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Rien compté",
+							"message": "Tu as compté aussi le cas où l'on ne prend rien : il est interdit ici."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Un seul élément",
+							"message": "Tu as compté seulement les choix d'un seul élément : on peut en prendre plusieurs."
+						},
+						{
+							"answer": "{{eval:n^2-1}}",
+							"label": "Carré",
+							"message": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte toutes les parties de $E$, puis on retire l'ensemble vide.",
+					"Il y a $2^{ {{n}} }={{eval:2^n}}$ parties, dont une seule est vide : ${{eval:2^n}}-1={{eval:2^n-1}}$."
+				]
+			},
+			"hint": "Pour chaque élément, combien de possibilités ? Quel cas faut-il retirer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rien compté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté aussi le cas où l'on ne prend rien : il est interdit ici."
+			}
+		},
+		{
+			"description": "Un seul élément",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les choix d'un seul élément : on peut en prendre plusieurs."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rien compté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté aussi le cas où l'on ne prend rien : il est interdit ici."
+			}
+		},
+		{
+			"description": "Un seul élément",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les choix d'un seul élément : on peut en prendre plusieurs."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["255"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rien compté",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté aussi le cas où l'on ne prend rien : il est interdit ici."
+			}
+		},
+		{
+			"description": "Un seul élément",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté seulement les choix d'un seul élément : on peut en prendre plusieurs."
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+			}
+		}
+	]
+}

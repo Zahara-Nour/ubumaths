@@ -1,0 +1,198 @@
+{
+	"id": "a8acd922-bc37-4a6f-b8c1-233bc655cd00",
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > négation d'une proposition",
+		"point": "1SPE-204"
+	},
+	"title": "Écrire la négation d'une proposition : cas 3",
+	"description": "« Pour tout…, si…, alors… ».",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La négation de la proposition « pour tout réel $x$, si $x > {{a}}$, alors $x^2 > {{c}}$ » est :\n\n```choix\n- il existe un réel $x$ tel que $x > {{a}}$ et $x^2\\leqslant{{c}}$\n- pour tout réel $x$, si $x > {{a}}$, alors $x^2\\leqslant{{c}}$\n- il existe un réel $x$ tel que, si $x > {{a}}$, alors $x^2\\leqslant{{c}}$\n- pour tout réel $x$, si $x^2 > {{c}}$, alors $x > {{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "10..90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantificateur gardé",
+							"message": "Un seul cas suffit à la rendre fausse : « il existe »."
+						},
+						{
+							"answer": "2",
+							"label": "« Si…, alors… » gardé",
+							"message": "La négation dit : la condition est vraie et la conclusion est fausse."
+						},
+						{
+							"answer": "3",
+							"label": "Réciproque",
+							"message": "Échanger la condition et la conclusion ne donne pas la négation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Elle est fausse dès qu'un seul cas vérifie la condition sans vérifier la conclusion : « il existe… et… »."
+				]
+			},
+			"hint": "Quand cette proposition est-elle fausse ?"
+		},
+		{
+			"statement": "La négation de la proposition « pour tout entier $n$, si $n$ est multiple de ${{a}}$, alors $n$ est pair » est :\n\n```choix\n- il existe un entier $n$ multiple de ${{a}}$ et impair\n- pour tout entier $n$, si $n$ est multiple de ${{a}}$, alors $n$ est impair\n- il existe un entier $n$ tel que, si $n$ est multiple de ${{a}}$, alors $n$ est impair\n- pour tout entier $n$, si $n$ est pair, alors $n$ est multiple de ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantificateur gardé",
+							"message": "Un seul cas suffit à la rendre fausse : « il existe »."
+						},
+						{
+							"answer": "2",
+							"label": "« Si…, alors… » gardé",
+							"message": "La négation dit : la condition est vraie et la conclusion est fausse."
+						},
+						{
+							"answer": "3",
+							"label": "Réciproque",
+							"message": "Échanger la condition et la conclusion ne donne pas la négation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Elle est fausse dès qu'un seul cas vérifie la condition sans vérifier la conclusion : « il existe… et… »."
+				]
+			},
+			"hint": "Quand cette proposition est-elle fausse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantificateur gardé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul cas suffit à la rendre fausse : « il existe »."
+			}
+		},
+		{
+			"description": "« Si…, alors… » gardé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La négation dit : la condition est vraie et la conclusion est fausse."
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "20"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Échanger la condition et la conclusion ne donne pas la négation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantificateur gardé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un seul cas suffit à la rendre fausse : « il existe »."
+			}
+		},
+		{
+			"description": "« Si…, alors… » gardé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La négation dit : la condition est vraie et la conclusion est fausse."
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Échanger la condition et la conclusion ne donne pas la négation."
+			}
+		}
+	]
+}

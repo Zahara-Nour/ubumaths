@@ -1,7 +1,7 @@
 """Écrit les modèles neufs des objectifs 5 à 9 (« Arbres pondérés et probabilités totales ») de « Quantifier le
 hasard », 1re spé. L'objectif 10 n'a que des modèles déjà publiés.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
 
 - Objectif 6 : même énoncé et mêmes choix dans les trois modèles, d'après e0520082 (qui reste en place).
 - Un arbre à compléter porte des lettres (p, q, r, s) sur les branches demandées : une case ne se pose pas sur

@@ -1,0 +1,313 @@
+{
+	"id": "a7dc7384-0792-45b9-ae99-4f42e982704e",
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-317"
+	},
+	"title": "Choisir une représentation : cas 3",
+	"description": "Deux groupes qui ont une partie commune.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un groupe de touristes, ${{a}}$ parlent anglais, ${{b}}$ parlent espagnol et ${{c}}$ parlent les deux langues. On veut compter ceux qui parlent au moins une des deux. Quelle représentation choisir ?\n\n```choix\n- un diagramme de deux ensembles qui se chevauchent\n- un arbre\n- un tableau à double entrée\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "15..25"
+				},
+				{
+					"name": "b",
+					"expression": "9..14"
+				},
+				{
+					"name": "c",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Arbre",
+							"message": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Tableau",
+							"message": "Un tableau servirait à croiser deux critères : ici, on part de deux groupes qui ont une partie commune."
+						},
+						{
+							"answer": "3",
+							"label": "Liste",
+							"message": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux groupes ont une partie commune : un **diagramme** de deux ensembles qui se chevauchent.",
+					"On y lit ${{a}}+{{b}}-{{c}}={{eval:a+b-c}}$ touristes."
+				]
+			},
+			"hint": "Cherche ce qui organise la situation : des étapes, deux critères, ou deux groupes ?"
+		},
+		{
+			"statement": "On veut compter les entiers de $1$ à ${{n}}$ qui sont multiples de $3$ ou multiples de $5$, sachant que certains sont multiples des deux. Quelle représentation choisir ?\n\n```choix\n- un diagramme de deux ensembles qui se chevauchent\n- un arbre\n- un tableau à double entrée\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "60|90|100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Arbre",
+							"message": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Tableau",
+							"message": "Un tableau servirait à croiser deux critères : ici, on part de deux groupes qui ont une partie commune."
+						},
+						{
+							"answer": "3",
+							"label": "Liste",
+							"message": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les multiples de $3$ et les multiples de $5$ ont une partie commune : un **diagramme** de deux ensembles qui se chevauchent.",
+					"La partie commune contient les multiples de $15$ : on ne les compte qu'une fois."
+				]
+			},
+			"hint": "Cherche ce qui organise la situation : des étapes, deux critères, ou deux groupes ?"
+		},
+		{
+			"statement": "Parmi les abonnés d'un journal, ${{a}}$ lisent la version papier, ${{b}}$ la version numérique et ${{c}}$ lisent les deux. On veut compter tous les abonnés. Quelle représentation choisir ?\n\n```choix\n- un diagramme de deux ensembles qui se chevauchent\n- un arbre\n- un tableau à double entrée\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "300|450"
+				},
+				{
+					"name": "b",
+					"expression": "520|600"
+				},
+				{
+					"name": "c",
+					"expression": "80|120"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Arbre",
+							"message": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Tableau",
+							"message": "Un tableau servirait à croiser deux critères : ici, on part de deux groupes qui ont une partie commune."
+						},
+						{
+							"answer": "3",
+							"label": "Liste",
+							"message": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux groupes de lecteurs ont une partie commune : un **diagramme** de deux ensembles qui se chevauchent.",
+					"On y lit ${{a}}+{{b}}-{{c}}={{eval:a+b-c}}$ abonnés."
+				]
+			},
+			"hint": "Cherche ce qui organise la situation : des étapes, deux critères, ou deux groupes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "10",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arbre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "10",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "10",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tableau servirait à croiser deux critères : ici, on part de deux groupes qui ont une partie commune."
+			}
+		},
+		{
+			"description": "Liste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "10",
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "60"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arbre",
+			"variationIndex": 1,
+			"variables": {
+				"n": "60"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 1,
+			"variables": {
+				"n": "60"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tableau servirait à croiser deux critères : ici, on part de deux groupes qui ont une partie commune."
+			}
+		},
+		{
+			"description": "Liste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "60"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "300",
+				"b": "520",
+				"c": "80"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arbre",
+			"variationIndex": 2,
+			"variables": {
+				"a": "300",
+				"b": "520",
+				"c": "80"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 2,
+			"variables": {
+				"a": "300",
+				"b": "520",
+				"c": "80"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tableau servirait à croiser deux critères : ici, on part de deux groupes qui ont une partie commune."
+			}
+		},
+		{
+			"description": "Liste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "300",
+				"b": "520",
+				"c": "80"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+			}
+		}
+	]
+}

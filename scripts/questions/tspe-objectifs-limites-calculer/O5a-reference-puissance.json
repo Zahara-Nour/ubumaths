@@ -1,0 +1,119 @@
+{
+	"id": "2b2a1562-f0f6-43ca-a9c2-0b2908cb411c",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+		"point": "TSPE-403"
+	},
+	"title": "Trouver la limite d'une fonction de référence : cas 1",
+	"description": "Puissance de x.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}x^{ {{n}} }$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k*(-1)^n>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k*(-1)^n>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "L'exposant ${{n}}$ est {{if:n%2==0|pair|impair}} : cherche le signe de $x^{ {{n}} }$ quand $x$ est négatif, puis celui de ${{k}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Quand $x$ devient très grand en valeur absolue, $x^{ {{n}} }$ aussi."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "$x^{ {{n}} }$ tend vers $+\\infty$ : multiplie par ${{k}}$ en regardant son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $x^{ {{n}} }$ tend vers ${{if:n%2==0|+\\infty|-\\infty}}$, car l'exposant est {{if:n%2==0|pair|impair}}. En $+\\infty$, $x^{ {{n}} }$ tend vers $+\\infty$.",
+					"On multiplie par ${{k}}$, qui est {{if:k>0|positif : les signes ne changent pas|négatif : les signes changent}}."
+				]
+			},
+			"hint": "Cherche d'abord la limite de $x^{ {{n}} }$, puis regarde le signe de ${{k}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "3"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "3"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant $3$ est impair : cherche le signe de $x^3$ quand $x$ est négatif, puis celui de $-3$."
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "3"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ devient très grand en valeur absolue, $x^3$ aussi."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "3"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^3$ tend vers $+\\infty$ : multiplie par $-3$ en regardant son signe."
+			}
+		}
+	]
+}

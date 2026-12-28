@@ -815,7 +815,7 @@
 														variant="outline"
 														size="sm"
 														href="/dashboard/teacher/consent"
-														title="Compte créé par le parent : le contact passe par lui"
+														title="Compte à identifiant : voir le lien envoyé au parent"
 													>
 														<ShieldCheck class="mr-2 h-4 w-4" />
 														Lien au parent

@@ -1,0 +1,313 @@
+{
+	"id": "17c414e2-60b0-4601-8c2c-1c214aecfd72",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > formes indéterminées",
+		"point": "TSPE-583"
+	},
+	"title": "Trouver la limite d'un quotient d'exponentielles : cas 2",
+	"description": "Exponentielles différentes.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}\\mathrm{e}^{2x}{{b;+}} }{ {{c}}\\mathrm{e}^{x}+{{d}} }$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Coefficients divisés",
+							"message": "$\\mathrm{e}^{2x}$ et $\\mathrm{e}^x$ sont différents : il reste $\\mathrm{e}^x$ au numérateur."
+						},
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Après simplification, il reste $\\mathrm{e}^x$ au numérateur : regarde le signe de ${{a}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient inversé",
+							"message": "C'est le numérateur qui l'emporte."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise par $\\mathrm{e}^{2x}$ en haut et par $\\mathrm{e}^x$ en bas, puis on simplifie : il reste $\\mathrm{e}^x$ au numérateur.",
+					"La limite est ${{if:a>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$. En $+\\infty$, factorise chaque étage par l'exponentielle qui l'emporte."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}\\mathrm{e}^{x}{{b;+}} }{ {{c}}\\mathrm{e}^{2x}+{{d}} }$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Coefficients divisés",
+							"message": "$\\mathrm{e}^{2x}$ et $\\mathrm{e}^x$ sont différents : il reste $\\mathrm{e}^x$ au dénominateur."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Un seul étage",
+							"message": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise par $\\mathrm{e}^x$ en haut et par $\\mathrm{e}^{2x}$ en bas, puis on simplifie : il reste $\\mathrm{e}^x$ au dénominateur.",
+					"La limite est $0$."
+				]
+			},
+			"hint": "En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$. En $+\\infty$, factorise chaque étage par l'exponentielle qui l'emporte."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}\\mathrm{e}^{x}{{b;+}}x }{ {{c}}\\mathrm{e}^{x}+{{d}} }$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/c}}",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Terme en x",
+							"message": "L'exponentielle l'emporte sur ${{b}}x$ : factorise par $\\mathrm{e}^x$."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient inversé",
+							"message": "L'exponentielle est en haut et en bas : elle se simplifie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise par $\\mathrm{e}^x$ en haut et en bas, puis on simplifie.",
+					"Par croissances comparées, le terme en $x$ devient négligeable : la limite est ${{eval:a/c}}$."
+				]
+			},
+			"hint": "En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$. En $+\\infty$, factorise chaque étage par l'exponentielle qui l'emporte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients divisés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{2x}$ et $\\mathrm{e}^x$ sont différents : il reste $\\mathrm{e}^x$ au numérateur."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après simplification, il reste $\\mathrm{e}^x$ au numérateur : regarde le signe de $-3$."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le numérateur qui l'emporte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients divisés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{2x}$ et $\\mathrm{e}^x$ sont différents : il reste $\\mathrm{e}^x$ au dénominateur."
+			}
+		},
+		{
+			"description": "Un seul étage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme en x",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte sur $2 x$ : factorise par $\\mathrm{e}^x$."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est en haut et en bas : elle se simplifie."
+			}
+		}
+	]
+}

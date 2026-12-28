@@ -1,0 +1,193 @@
+{
+	"id": "bc9faeca-b0f1-46d0-b9de-9bf09fe797f2",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > opérations",
+		"point": "TSPE-401"
+	},
+	"title": "Trouver la limite d'une fonction composée : cas 2",
+	"description": "Racine carrée ou puissance.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\sqrt{ {{a}}x^2+{{b}} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Racine négative",
+							"message": "Une racine carrée est toujours positive."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Sous la racine, l'expression devient très grande."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{if:u>0|+|-}}\\infty$, ${{a}}x^2+{{b}}$ tend vers $+\\infty$.",
+					"Sa racine carrée tend donc aussi vers $+\\infty$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de l'expression sous la racine."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)^{ {{p}} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:(a*u)^p>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(a*u)^p>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "La parenthèse tend vers ${{if:a*u>0|+\\infty|-\\infty}}$ et l'exposant ${{p}}$ est {{if:p%2==0|pair|impair}}."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "La parenthèse devient très grande en valeur absolue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{if:u>0|+|-}}\\infty$, la parenthèse tend vers ${{if:a*u>0|+\\infty|-\\infty}}$.",
+					"L'exposant ${{p}}$ est {{if:p%2==0|pair|impair}} : $f(x)$ tend vers ${{if:(a*u)^p>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de la parenthèse, puis regarde si l'exposant est pair ou impair."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"u": "-1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine négative",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"u": "-1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une racine carrée est toujours positive."
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"u": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sous la racine, l'expression devient très grande."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"p": "3",
+				"u": "1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"p": "3",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse tend vers $-\\infty$ et l'exposant $3$ est impair."
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"p": "3",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse devient très grande en valeur absolue."
+			}
+		}
+	]
+}

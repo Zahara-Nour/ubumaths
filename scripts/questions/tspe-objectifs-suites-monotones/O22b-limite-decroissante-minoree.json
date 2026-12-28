@@ -1,0 +1,272 @@
+{
+	"id": "95f5e10e-991c-4cab-882d-da3de0826638",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > convergence monotone",
+		"point": "TSPE-384"
+	},
+	"title": "Encadrer la limite d'une suite monotone : cas 2",
+	"description": "Décroissante et minorée.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est décroissante, $u_0={{m}}$ et, pour tout entier naturel $n$, $u_n\\geqslant {{a}}$.\n\nElle converge vers un réel $\\ell$. Complète avec les nombres de l'énoncé :\n\n$?\\leqslant \\ell\\leqslant ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..12"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Bornes échangées",
+							"message": "La plus petite borne s'écrit à gauche."
+						},
+						{
+							"answer": "-\\infty",
+							"label": "Borne oubliée",
+							"message": "Un des nombres de l'énoncé minore tous les termes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Bornes échangées",
+							"message": "La plus petite borne s'écrit à gauche."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Borne oubliée",
+							"message": "Un des nombres de l'énoncé majore tous les termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est décroissante : tous les termes sont plus petits que $u_0={{m}}$, ou égaux.",
+					"Donc ${{a}}\\leqslant u_n\\leqslant {{m}}$, et la limite vérifie ${{a}}\\leqslant \\ell\\leqslant {{m}}$."
+				]
+			},
+			"hint": "Le premier terme donne une borne : laquelle ? L'autre est donnée par l'énoncé."
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie $u_0={{m}}$ et, pour tout entier naturel $n$, ${{a}}\\leqslant u_{n+1}\\leqslant u_n$.\n\nElle converge vers un réel $\\ell$. Complète avec les nombres de l'énoncé :\n\n$?\\leqslant \\ell\\leqslant ?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..12"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Bornes échangées",
+							"message": "La plus petite borne s'écrit à gauche."
+						},
+						{
+							"answer": "-\\infty",
+							"label": "Borne oubliée",
+							"message": "Un des nombres de l'énoncé minore tous les termes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Bornes échangées",
+							"message": "La plus petite borne s'écrit à gauche."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Borne oubliée",
+							"message": "Un des nombres de l'énoncé majore tous les termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}\\leqslant u_n$ : la suite est décroissante, donc ses termes sont plus petits que $u_0={{m}}$, ou égaux.",
+					"La limite vérifie ${{a}}\\leqslant \\ell\\leqslant {{m}}$."
+				]
+			},
+			"hint": "Le premier terme donne une borne : laquelle ? L'autre est donnée par l'énoncé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus petite borne s'écrit à gauche."
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["-\\infty", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des nombres de l'énoncé minore tous les termes."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus petite borne s'écrit à gauche."
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["-2", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des nombres de l'énoncé majore tous les termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["-2", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus petite borne s'écrit à gauche."
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["-\\infty", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des nombres de l'énoncé minore tous les termes."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La plus petite borne s'écrit à gauche."
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["-2", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des nombres de l'énoncé majore tous les termes."
+			}
+		}
+	]
+}

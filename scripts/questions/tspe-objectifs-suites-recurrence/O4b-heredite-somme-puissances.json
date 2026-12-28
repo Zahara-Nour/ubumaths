@@ -1,0 +1,175 @@
+{
+	"id": "3bcb0846-fde9-4e1c-ac0f-40ae9956a888",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Démontrer la formule d'une somme par récurrence : cas 2",
+	"description": "Somme de puissances.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, $1+{{b}}+{{b}}^2+\\cdots+{{b}}^n=\\dfrac{ {{b}}^{n+1}-1}{ {{eval:b-1}} }$.\n\nHérédité : on suppose que, pour un entier naturel $k$, la somme jusqu'au rang $k$ vaut $\\dfrac{ {{b}}^{k+1}-1}{ {{eval:b-1}} }$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{ {{b}}^{k+1}-1}{ {{eval:b-1}} }+{{b}}^{k+1}$ est égal à :\n\n$\\dfrac{?\\times{{b}}^{k+1}-1}{ {{eval:b-1}} }$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Même dénominateur oublié",
+							"message": "Mets le terme ajouté au même dénominateur avant de factoriser."
+						},
+						{
+							"answer": "{{eval:b-1}}",
+							"label": "Premier terme oublié",
+							"message": "Il y a déjà ${{b}}^{k+1}$ dans la première fraction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}^{k+1}=\\dfrac{ {{eval:b-1}}\\times{{b}}^{k+1}}{ {{eval:b-1}} }$, donc le numérateur est ${{b}}^{k+1}-1+{{eval:b-1}}\\times{{b}}^{k+1}={{b}}\\times{{b}}^{k+1}-1$.",
+					"${{b}}\\times{{b}}^{k+1}={{b}}^{k+2}$ : c'est la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Écris ${{b}}^{k+1}$ avec le dénominateur ${{eval:b-1}}$, puis compte les ${{b}}^{k+1}$."
+		},
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $\\dfrac{ {{eval:b-1}} }{ {{b}} }+\\dfrac{ {{eval:b-1}} }{ {{b}}^2}+\\cdots+\\dfrac{ {{eval:b-1}} }{ {{b}}^n}=1-\\dfrac{1}{ {{b}}^n}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $1-\\dfrac{1}{ {{b}}^k}$. On ajoute le terme suivant. Complète :\n\n$1-\\dfrac{1}{ {{b}}^k}+\\dfrac{ {{eval:b-1}} }{ {{b}}^{k+1}}$ est égal à :\n\n$1-\\dfrac{?}{ {{b}}^{k+1}}$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Terme ajouté oublié",
+							"message": "Tu as mis au même dénominateur, il reste à ajouter le nouveau terme."
+						},
+						{
+							"answer": "{{eval:2*b-1}}",
+							"label": "Signe",
+							"message": "Le nouveau terme s'ajoute : il ne se retranche pas."
+						},
+						{
+							"answer": "{{eval:2-b}}",
+							"label": "Même dénominateur oublié",
+							"message": "Écris $\\dfrac{1}{ {{b}}^k}$ avec le dénominateur ${{b}}^{k+1}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{ {{b}}^k}=\\dfrac{ {{b}} }{ {{b}}^{k+1}}$.",
+					"$1-\\dfrac{ {{b}} }{ {{b}}^{k+1}}+\\dfrac{ {{eval:b-1}} }{ {{b}}^{k+1}}=1-\\dfrac{1}{ {{b}}^{k+1}}$ : c'est la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Écris $\\dfrac{1}{ {{b}}^k}$ avec le dénominateur ${{b}}^{k+1}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mets le terme ajouté au même dénominateur avant de factoriser."
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a déjà $5^{k + 1}$ dans la première fraction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme ajouté oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis au même dénominateur, il reste à ajouter le nouveau terme."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nouveau terme s'ajoute : il ne se retranche pas."
+			}
+		},
+		{
+			"description": "Même dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris $\\dfrac{1}{ 4^k}$ avec le dénominateur $4^{k + 1}$."
+			}
+		}
+	]
+}

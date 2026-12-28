@@ -1,0 +1,883 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Mesurer une vitesse de variation : la dérivation",
+		"id": "ce84363c-18c1-43ac-a4da-fca91a9326c8"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "5effd985-9c00-4048-a573-676df2cf31c1",
+			"titre": "1ère Spé · Taux de variation · Applications"
+		},
+		{
+			"id": "074f4498-76e0-4c42-a863-2b19e5f2b206",
+			"titre": "1ère Spé · Nombre dérivé · Applications"
+		},
+		{
+			"id": "5956dc57-74a8-4f67-ae9f-a19909f2d2c1",
+			"titre": "1ère Spé · Nombre dérivé · Problèmes"
+		},
+		{
+			"id": "981ff3e1-4b88-401f-9691-97b238051b1b",
+			"titre": "1ère Spé · Tangente · Applications"
+		},
+		{
+			"id": "3f8bac67-26c7-4a09-9a7a-b786c584b201",
+			"titre": "1ère Spé · Approximation affine · Applications"
+		},
+		{
+			"id": "16b1062a-17d1-42cc-a05d-2639beb5edc9",
+			"titre": "1ère Spé · Dérivées des fonctions usuelles · Applications"
+		},
+		{
+			"id": "f37a0be0-1871-4f7a-95ef-f015a6d817ae",
+			"titre": "1ère Spé · Opérations sur les dérivées · Applications"
+		},
+		{
+			"id": "beb6dcd7-73b7-4201-8545-fe02265f930e",
+			"titre": "1ère Spé · Variations et extremums · Applications"
+		},
+		{
+			"id": "5fee2b96-63d5-4198-8666-9313e2ccd67e",
+			"titre": "1ère Spé · Optimisation · Problèmes"
+		},
+		{
+			"id": "02e0be7a-f9a8-4985-8b78-16b258bc1067",
+			"titre": "1ère Spé · Inégalités et position de deux courbes · Applications"
+		},
+		{
+			"id": "79410020-fa5e-40fc-9aa1-dab656bbbb38",
+			"titre": "1ère Spé · Second degré et dérivation · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer un taux de variation",
+			"group_name": "Taux de variation et nombre dérivé",
+			"entrainer": [
+				{
+					"templateId": "286a68a8-49c1-4d7d-b845-452457e8dab8",
+					"modele": "Calculer un taux de variation"
+				},
+				{
+					"templateId": "de73e71d-031b-4f9a-b3c9-a1cc6f970a0e",
+					"modele": "Utiliser la définition du taux de variation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0f78ba45-3974-44b2-864b-ec7318afe5d7",
+					"modele": "Calculer un taux de variation : cas 1"
+				},
+				{
+					"templateId": "42b69fac-c8bb-41b8-a557-3c7b4ad241a0",
+					"modele": "Calculer un taux de variation : cas 2"
+				},
+				{
+					"templateId": "ee3f76bc-ebdc-4df6-9b36-441f7161c435",
+					"modele": "Calculer un taux de variation : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la pente d'une sécante, par le calcul ou sur un graphique",
+			"group_name": "Taux de variation et nombre dérivé",
+			"entrainer": [
+				{
+					"templateId": "9f072622-9ce5-4e76-b02e-a738bf6ea39a",
+					"modele": "Calculer la pente d'une sécante"
+				},
+				{
+					"templateId": "8a384698-1367-4a12-a995-b6cd4df9cfe1",
+					"modele": "Lire la pente d'une sécante sur un graphique"
+				},
+				{
+					"templateId": "7d6cf480-b062-4e45-a593-2e85fbeb28b3",
+					"modele": "Pente d'une droite passant par deux points"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "893b88de-bc4d-4399-9afa-48d5670263b1",
+					"modele": "Trouver la pente d'une sécante par le calcul"
+				},
+				{
+					"templateId": "4fa5004c-4917-4d83-8721-fa05e389bc9d",
+					"modele": "Lire la pente d'une sécante"
+				}
+			]
+		},
+		{
+			"content": "Calculer un nombre dérivé à partir du taux de variation",
+			"group_name": "Taux de variation et nombre dérivé",
+			"entrainer": [
+				{
+					"templateId": "4b37bb0c-e714-4c53-9f07-e18eec980fde",
+					"modele": "Méthode : calculer un nombre dérivé par la définition"
+				},
+				{
+					"templateId": "46913a48-c97f-4f00-9cdc-b98214b8420b",
+					"modele": "Taux de variation et nombre dérivé"
+				},
+				{
+					"templateId": "904fb546-fa1d-4fb3-b5a5-3a6681d16a2d",
+					"modele": "Nombre dérivé de la fonction inverse par le taux de variation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1e9b4a02-d71c-4c63-a864-6e8694c261d5",
+					"modele": "Trouver un nombre dérivé par le taux de variation : cas 1"
+				},
+				{
+					"templateId": "1982d3b1-b165-4ea6-917b-401b5e1a4eb0",
+					"modele": "Trouver un nombre dérivé par le taux de variation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire un nombre dérivé sur un graphique",
+			"group_name": "Taux de variation et nombre dérivé",
+			"entrainer": [
+				{
+					"templateId": "3d6820c8-8ede-4652-ba0d-0c3f2cca515e",
+					"modele": "Méthode : que lire pour trouver f′(a) sur un graphique ?"
+				},
+				{
+					"templateId": "d58208eb-48f8-4a77-b5bb-55cddcd845ab",
+					"modele": "Lire un nombre dérivé sur un graphique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a4fd8a12-0340-4a83-9670-4a724baa17dc",
+					"modele": "Lire f(a) et f′(a) : cas 1"
+				},
+				{
+					"templateId": "a64420eb-4ca7-45f5-bcef-a43dcb8ba58e",
+					"modele": "Lire f(a) et f′(a) : cas 2"
+				},
+				{
+					"templateId": "df00e555-4d9c-4f50-ba08-dcd66490fc29",
+					"modele": "Lire f(a) et f′(a) : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Interpréter un nombre dérivé dans une situation concrète (vitesse, coût marginal)",
+			"group_name": "Taux de variation et nombre dérivé",
+			"entrainer": [
+				{
+					"templateId": "3adc9a3f-884d-4187-8ddf-9e206058f84b",
+					"modele": "Méthode : taux de variation ou nombre dérivé ?"
+				},
+				{
+					"templateId": "4d09d748-8385-4ac2-b28f-0229effdd1cf",
+					"modele": "Interpréter un nombre dérivé : coût marginal, vitesse d'évolution"
+				},
+				{
+					"templateId": "1ed32749-82ea-4965-b4aa-39b2db3e4e38",
+					"modele": "Lire une vitesse instantanée sur la courbe des distances"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "619728ff-a115-4944-baa6-42e3401af954",
+					"modele": "Interpréter un nombre dérivé en situation"
+				},
+				{
+					"templateId": "1ed32749-82ea-4965-b4aa-39b2db3e4e38",
+					"modele": "Lire une vitesse instantanée sur la courbe des distances"
+				}
+			]
+		},
+		{
+			"content": "Dire si une fonction est dérivable en un nombre",
+			"group_name": "Taux de variation et nombre dérivé",
+			"entrainer": [
+				{
+					"templateId": "80e1e017-2373-45e0-a9b6-91008535b31a",
+					"modele": "Cours : définie en a, dérivable en a ?"
+				},
+				{
+					"templateId": "b359cd25-c05c-4f15-be5b-a0e581c45b47",
+					"modele": "Dérivabilité de la valeur absolue en 0"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "147970b5-7ec1-4c42-a7a6-dfacb66f5788",
+					"modele": "Trouver où une fonction n'est pas dérivable"
+				},
+				{
+					"templateId": "29bb344a-ae4a-4655-801a-7d943489b1e9",
+					"modele": "Étudier la dérivabilité avec la valeur absolue"
+				}
+			]
+		},
+		{
+			"content": "Dériver une puissance de x, même avec un exposant négatif",
+			"group_name": "Calculer une dérivée",
+			"entrainer": [
+				{
+					"templateId": "a86442c1-78a0-42d1-af23-7f43d217bfa3",
+					"modele": "Calculer une dérivée"
+				},
+				{
+					"templateId": "c9ef23bd-f28d-4e86-82ff-2d7b483edeaf",
+					"modele": "Cours : dérivée de x puissance n, n entier relatif"
+				},
+				{
+					"templateId": "ec941bf5-fb23-44c3-bbdc-c33abe02fa8d",
+					"modele": "Dériver k/xⁿ en l'écrivant kx⁻ⁿ"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3f004aca-526c-489b-829f-2baf2d323b22",
+					"modele": "Dériver une puissance : cas 1"
+				},
+				{
+					"templateId": "a08f8212-9928-4562-bbb8-8cc075f6990c",
+					"modele": "Dériver une puissance : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dériver une somme : polynôme, termes en 1/x ou en √x",
+			"group_name": "Calculer une dérivée",
+			"entrainer": [
+				{
+					"templateId": "74d77343-34b9-4259-94c2-c9e2c473b052",
+					"modele": "Calculer une dérivée"
+				},
+				{
+					"templateId": "1666b8e9-8225-4e66-8b8c-4d5190806ed1",
+					"modele": "Dériver un polynôme"
+				},
+				{
+					"templateId": "9755a856-1059-40aa-abf7-cb531d85cebc",
+					"modele": "Dériver une somme avec 1/x et √x"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e831b940-5c35-4730-87f6-e7b1dcdd5179",
+					"modele": "Dériver une somme : cas 1"
+				},
+				{
+					"templateId": "134a0510-653e-4978-82e8-c20a4455a697",
+					"modele": "Dériver une somme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dériver un produit",
+			"group_name": "Calculer une dérivée",
+			"entrainer": [
+				{
+					"templateId": "76eb2ff8-f65d-488e-859b-59568e738c4c",
+					"modele": "Méthode : les étapes pour dériver un produit ou un quotient"
+				},
+				{
+					"templateId": "8997f7c6-4a99-44e0-bd03-e76c7e69c596",
+					"modele": "Dériver un produit"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "94b4c7f1-79e4-4263-8971-7a6a5ca63af0",
+					"modele": "Dériver un produit : cas 1"
+				},
+				{
+					"templateId": "23d80e5d-1c97-4c92-bbca-fa7af49a6293",
+					"modele": "Dériver un produit : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dériver l'inverse d'une fonction",
+			"group_name": "Calculer une dérivée",
+			"entrainer": [
+				{
+					"templateId": "886eb8e3-3e5f-4686-bfe8-8ba55a72d75c",
+					"modele": "Méthode : quotient, inverse ou réel fois une fonction ?"
+				},
+				{
+					"templateId": "0140fdfa-1066-4885-b0ab-c597ff503283",
+					"modele": "Dériver l'inverse d'une fonction"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "320c82e1-4948-4c17-a798-9dc579b39c12",
+					"modele": "Dériver l'inverse d'une fonction : k/v"
+				}
+			]
+		},
+		{
+			"content": "Dériver un quotient",
+			"group_name": "Calculer une dérivée",
+			"entrainer": [
+				{
+					"templateId": "76eb2ff8-f65d-488e-859b-59568e738c4c",
+					"modele": "Méthode : les étapes pour dériver un produit ou un quotient"
+				},
+				{
+					"templateId": "f1440b52-5a2b-4e6a-a112-7182b029d023",
+					"modele": "Dériver un quotient"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9d6007bd-5dd2-403a-8e0c-03b893e233e0",
+					"modele": "Dériver un quotient : cas 1"
+				},
+				{
+					"templateId": "19edde49-092b-4b84-835c-635f38ce2e94",
+					"modele": "Dériver un quotient : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la formule adaptée pour dériver une fonction",
+			"group_name": "Calculer une dérivée",
+			"entrainer": [
+				{
+					"templateId": "3102789a-6c4c-422e-b825-49785f348d3e",
+					"modele": "Cours : vrai ou faux sur les opérations"
+				},
+				{
+					"templateId": "886eb8e3-3e5f-4686-bfe8-8ba55a72d75c",
+					"modele": "Méthode : quotient, inverse ou réel fois une fonction ?"
+				},
+				{
+					"templateId": "685c7096-e4ac-4c61-a5c5-0debd1b0513c",
+					"modele": "Méthode : quelle formule pour dériver cette fonction ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "66461622-0bac-4c9b-a9ee-0a90efdec7e6",
+					"modele": "Quelle formule pour dériver : cas 1"
+				},
+				{
+					"templateId": "76f55251-7ffa-4e63-af36-4d7e33eb927e",
+					"modele": "Quelle formule pour dériver : cas 2"
+				},
+				{
+					"templateId": "9a766383-16b6-4dc1-b7f0-bf9a7873577f",
+					"modele": "Quelle formule pour dériver : cas 3"
+				},
+				{
+					"templateId": "f67151b6-faa5-47d1-a4e2-5f1aeb7e6a6f",
+					"modele": "Quelle formule pour dériver : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Calculer un nombre dérivé à l'aide de la fonction dérivée",
+			"group_name": "Calculer une dérivée",
+			"entrainer": [
+				{
+					"templateId": "9b89e676-8833-4b2e-aa44-ef34c8655785",
+					"modele": "Fonction dérivée et nombre dérivé"
+				},
+				{
+					"templateId": "cda8e0d2-366c-482f-8cf3-2564b4b7083d",
+					"modele": "Calculer un nombre dérivé"
+				},
+				{
+					"templateId": "e9fe1a28-be69-4ac8-8cd0-019f76a981da",
+					"modele": "Interpréter le nombre dérivé en contexte"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "53ac4354-d1c9-407d-8b70-ea4b4358194c",
+					"modele": "Calculer un nombre dérivé avec la fonction dérivée : cas 1"
+				},
+				{
+					"templateId": "d1955cb7-42de-4c42-8649-466dae1c4d88",
+					"modele": "Calculer un nombre dérivé avec la fonction dérivée : cas 2"
+				},
+				{
+					"templateId": "01d3fe3c-fc43-4212-9772-72b15b540814",
+					"modele": "Calculer une vitesse instantanée ou un coût marginal"
+				}
+			]
+		},
+		{
+			"content": "Tracer une tangente quand je connais le nombre dérivé",
+			"group_name": "Tangente",
+			"entrainer": [
+				{
+					"templateId": "6b218346-5b53-4b6b-90be-3842c33df06b",
+					"modele": "Méthode : tracer une tangente connaissant f′(a)"
+				},
+				{
+					"templateId": "dc5d7cb6-5d9a-41ca-89c3-83f4d6750613",
+					"modele": "Tracer une droite donnée par un point et sa pente"
+				},
+				{
+					"templateId": "edb094bd-ad97-4144-b293-9a4fea4bfa84",
+					"modele": "Tracer une tangente connaissant le nombre dérivé"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "04bb1abe-ffab-4537-b9a3-8183fe9f8ac4",
+					"modele": "Tracer la tangente en un point : cas 1"
+				},
+				{
+					"templateId": "c4437eeb-ef33-4f71-a859-3fe6fde93fe4",
+					"modele": "Tracer la tangente en un point : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire l'équation d'une tangente sur un graphique",
+			"group_name": "Tangente",
+			"entrainer": [
+				{
+					"templateId": "ed8444bb-dfa3-4b6c-8414-27afb3066d2b",
+					"modele": "Lire l'équation d'une tangente sur un graphique"
+				},
+				{
+					"templateId": "f5585668-2ec1-45d1-a279-d82f45903926",
+					"modele": "Lire l'équation réduite d'une droite sur un graphique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ba61761a-89aa-4f83-b522-717836f8b357",
+					"modele": "Lire l'équation d'une tangente : cas 1"
+				},
+				{
+					"templateId": "2fb07608-2795-4c91-bc94-af6a96d68027",
+					"modele": "Lire l'équation d'une tangente : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'équation d'une tangente par le calcul",
+			"group_name": "Tangente",
+			"entrainer": [
+				{
+					"templateId": "aeac93b8-bc1b-4628-9817-71202407460e",
+					"modele": "Méthode : que calculer pour l'équation d'une tangente ?"
+				},
+				{
+					"templateId": "38eb8fa0-a83e-4937-9dd5-820791653921",
+					"modele": "Méthode : les étapes de l'équation d'une tangente"
+				},
+				{
+					"templateId": "f52395d1-31ca-4bdb-be8f-723c5d96d2ac",
+					"modele": "Équation d'une tangente connaissant f(a) et f′(a)"
+				},
+				{
+					"templateId": "05387201-2403-409a-8ebe-5898b6e77e3c",
+					"modele": "Équation de la tangente à un polynôme"
+				},
+				{
+					"templateId": "d1cf9d7c-3851-4389-ba99-abf9f479e68e",
+					"modele": "Équation de la tangente à une fonction rationnelle"
+				},
+				{
+					"templateId": "be57bd36-3bd4-4852-9033-b443630eab40",
+					"modele": "Fonction affine tangente"
+				},
+				{
+					"templateId": "382171b6-f5b5-490d-97c1-e0e9db592ac4",
+					"modele": "Équation réduite de la tangente : la formule"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8cfebf58-9db8-4484-a717-4d5144d8834e",
+					"modele": "Trouver l'équation d'une tangente : cas 1"
+				},
+				{
+					"templateId": "fb2bcbd4-b186-46cd-be1c-aea983985d98",
+					"modele": "Trouver l'équation d'une tangente : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver en quels points la tangente a une pente donnée",
+			"group_name": "Tangente",
+			"entrainer": [
+				{
+					"templateId": "4a51449b-3ebc-42ef-9c61-6d817be6c06b",
+					"modele": "Méthode : tangente parallèle à une droite donnée"
+				},
+				{
+					"templateId": "24cab7b2-e82f-4760-936e-b536e731cf04",
+					"modele": "Trouver où la tangente a une pente donnée : cas 1"
+				},
+				{
+					"templateId": "c0949356-e01a-4f40-a202-7d73a78b01e7",
+					"modele": "Trouver où la tangente a une pente donnée : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "24cab7b2-e82f-4760-936e-b536e731cf04",
+					"modele": "Trouver où la tangente a une pente donnée : cas 1"
+				},
+				{
+					"templateId": "c0949356-e01a-4f40-a202-7d73a78b01e7",
+					"modele": "Trouver où la tangente a une pente donnée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une valeur approchée à l'aide de la tangente",
+			"group_name": "Tangente",
+			"entrainer": [
+				{
+					"templateId": "5be4ac71-a093-4501-bf71-47f0db619177",
+					"modele": "Approximation affine de f(a + h)"
+				},
+				{
+					"templateId": "2067f7a4-c00d-4b9b-b590-70987d82372c",
+					"modele": "Valeur approchée de f(a + h)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e95a44e0-e4be-4c06-a8d4-5567626aa0bb",
+					"modele": "Trouver une valeur approchée avec la tangente : cas 1"
+				},
+				{
+					"templateId": "b5903eec-6d7c-43d3-b30b-f40d311dddca",
+					"modele": "Trouver une valeur approchée avec la tangente : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Étudier le signe d'une dérivée",
+			"group_name": "Variations",
+			"entrainer": [
+				{
+					"templateId": "51354292-3c93-4123-b641-69316e07502d",
+					"modele": "Méthode : comment étudier le signe de f′(x) ?"
+				},
+				{
+					"templateId": "2b382069-eaad-4627-8405-bddd24b81c38",
+					"modele": "Intervalles où f est croissante, f′ trinôme du second degré"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ccff1e00-fb60-4096-8882-362e16374bb9",
+					"modele": "Étudier le signe d'une dérivée : cas 1"
+				},
+				{
+					"templateId": "49f7c1d6-7a85-490e-a73b-37d183ca9b4d",
+					"modele": "Étudier le signe d'une dérivée : cas 2"
+				},
+				{
+					"templateId": "1dd00fef-2b1f-49a9-9af2-88841448eb4f",
+					"modele": "Étudier le signe d'une dérivée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver les variations d'une fonction à partir du signe ou de la courbe de sa dérivée",
+			"group_name": "Variations",
+			"entrainer": [
+				{
+					"templateId": "17f64f63-9af0-48ea-96b1-a74e0bef16f4",
+					"modele": "Du signe de f′ au sens de variation de f"
+				},
+				{
+					"templateId": "782bf7f8-b6af-43f2-a1d7-78089cdb9485",
+					"modele": "Lire les variations de f sur la courbe de f′"
+				},
+				{
+					"templateId": "8556b0dd-d977-46f3-9ca3-69db15b43c46",
+					"modele": "Cours : signe de f′ et sens de variation de f"
+				},
+				{
+					"templateId": "75b2aa08-1481-4a82-9551-9d9378b3dbb8",
+					"modele": "Fonction de dérivée nulle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f4aa8965-d8c7-4689-a1c9-ce5b72d5fb73",
+					"modele": "Trouver les variations avec le signe de la dérivée"
+				},
+				{
+					"templateId": "6e15aea2-3315-441f-b460-e12e3be8dd4a",
+					"modele": "Trouver où f est croissante sur la courbe de f′"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations d'une fonction à l'aide de sa dérivée",
+			"group_name": "Variations",
+			"entrainer": [
+				{
+					"templateId": "d9b413d1-3bef-466a-9a7c-0d134cc1911a",
+					"modele": "Méthode : les étapes de l'étude des variations"
+				},
+				{
+					"templateId": "0113c53d-ee4a-4da9-9327-537461ffdc85",
+					"modele": "Variations et extremum d'une fonction du second degré"
+				},
+				{
+					"templateId": "80c43412-3b52-47d3-a10b-00600323822d",
+					"modele": "Variations d'une fonction rationnelle"
+				},
+				{
+					"templateId": "8f08fca1-76c3-46c5-a947-4ef342c81d19",
+					"modele": "Variations et extremums d'un polynôme de degré 3 sur un intervalle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a2d8dec5-593c-4f2d-b54c-db052ba1917c",
+					"modele": "Dresser un tableau de variations : cas 1"
+				},
+				{
+					"templateId": "8a700a3a-d481-48f6-bd0e-fed14665a31c",
+					"modele": "Dresser un tableau de variations : cas 2"
+				},
+				{
+					"templateId": "53a73e89-f077-45de-a8de-4afabdfdf16c",
+					"modele": "Dresser un tableau de variations : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Associer la courbe d'une fonction à celle de sa dérivée",
+			"group_name": "Variations",
+			"entrainer": [
+				{
+					"templateId": "782bf7f8-b6af-43f2-a1d7-78089cdb9485",
+					"modele": "Lire les variations de f sur la courbe de f′"
+				},
+				{
+					"templateId": "f488f6ac-9fbd-4f44-b926-d9f9ad6d3e9c",
+					"modele": "Associer une courbe à celle de la dérivée : de f à f′"
+				},
+				{
+					"templateId": "01a8428e-8580-445f-ad19-4e218fa068f1",
+					"modele": "Associer une courbe à celle de la dérivée : de f′ à f"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f488f6ac-9fbd-4f44-b926-d9f9ad6d3e9c",
+					"modele": "Associer une courbe à celle de la dérivée : de f à f′"
+				},
+				{
+					"templateId": "01a8428e-8580-445f-ad19-4e218fa068f1",
+					"modele": "Associer une courbe à celle de la dérivée : de f′ à f"
+				}
+			]
+		},
+		{
+			"content": "Dire si une fonction est paire, impaire ou ni l'un ni l'autre",
+			"group_name": "Variations",
+			"entrainer": [
+				{
+					"templateId": "655d06ff-7e1b-4ec5-b489-65473d73a9b9",
+					"modele": "Étudier la parité d'une fonction"
+				},
+				{
+					"templateId": "707aa89d-3366-4372-b508-3fa946fc4e9b",
+					"modele": "Lire la parité sur une courbe"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7450e62e-b4d8-40ba-894c-4806e13615f7",
+					"modele": "Trouver la parité d'une fonction par le calcul"
+				},
+				{
+					"templateId": "d10f1592-67fa-4c66-9d19-22b47280beb2",
+					"modele": "Trouver la parité d'une fonction sur sa courbe"
+				}
+			]
+		},
+		{
+			"content": "Trouver les extremums locaux d'une fonction",
+			"group_name": "Extremums, inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "fafe3bc9-a749-4e8e-bffe-a0631da7c216",
+					"modele": "Cours : extremum et tangente horizontale"
+				},
+				{
+					"templateId": "10d5dfa8-88fa-472a-9495-6afd040e0c11",
+					"modele": "Cours : f′(a) = 0 suffit-il pour un extremum ?"
+				},
+				{
+					"templateId": "83b1f614-95db-4d74-9fbf-d4d502ee8c01",
+					"modele": "Maximum local d'une fonction polynôme de degré 3"
+				},
+				{
+					"templateId": "47843e39-cf3c-4d19-873b-5d630177aafd",
+					"modele": "Extrémum et tangente horizontale"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6010e610-5851-477d-9230-df86aace6782",
+					"modele": "Trouver les extremums locaux : cas 1"
+				},
+				{
+					"templateId": "813d918b-750a-4e4f-9c79-f43fac516373",
+					"modele": "Trouver les extremums locaux : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le maximum et le minimum d'une fonction sur un intervalle",
+			"group_name": "Extremums, inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "c404a5ac-51f1-4ad8-9c45-a4c126b988be",
+					"modele": "Méthode : maximum et minimum sur un intervalle fermé"
+				},
+				{
+					"templateId": "f900ea05-189f-4f48-b891-c815d5447b58",
+					"modele": "Extremum d'une fonction du second degré sur un intervalle"
+				},
+				{
+					"templateId": "8f08fca1-76c3-46c5-a947-4ef342c81d19",
+					"modele": "Variations et extremums d'un polynôme de degré 3 sur un intervalle"
+				},
+				{
+					"templateId": "61c4a8ed-56c3-438b-bd41-d3300d46d6ff",
+					"modele": "Maximum et minimum de ax + b/x sur un intervalle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fbef5372-d34c-485b-8590-850882a05eee",
+					"modele": "Trouver le maximum et le minimum sur un intervalle : cas 1"
+				},
+				{
+					"templateId": "14f557f5-5eb5-4059-8b79-9d1de88a511e",
+					"modele": "Trouver le maximum et le minimum sur un intervalle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Exprimer la grandeur à optimiser en fonction de x",
+			"group_name": "Extremums, inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "1fed870f-46bc-40b9-8739-286e454ebfe4",
+					"modele": "Exprimer une aire en fonction de x"
+				},
+				{
+					"templateId": "1b51fddd-3cbe-49f1-a813-d459d8ef67d4",
+					"modele": "Exprimer un volume en fonction de x"
+				},
+				{
+					"templateId": "1516b6f5-4213-4971-935b-9386f5ab948c",
+					"modele": "Exprimer un bénéfice en fonction de x"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1fed870f-46bc-40b9-8739-286e454ebfe4",
+					"modele": "Exprimer une aire en fonction de x"
+				},
+				{
+					"templateId": "1b51fddd-3cbe-49f1-a813-d459d8ef67d4",
+					"modele": "Exprimer un volume en fonction de x"
+				},
+				{
+					"templateId": "1516b6f5-4213-4971-935b-9386f5ab948c",
+					"modele": "Exprimer un bénéfice en fonction de x"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème d'optimisation",
+			"group_name": "Extremums, inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "b7b0c27b-0c30-4297-b707-53f328d36f7a",
+					"modele": "Résoudre un problème d'optimisation"
+				},
+				{
+					"templateId": "403e409a-07ae-41b2-9fdc-6d9453a03ea2",
+					"modele": "Optimisation : bénéfice maximal"
+				},
+				{
+					"templateId": "0b4f2f83-a586-4f6f-aa79-d77b032043ad",
+					"modele": "Optimisation : rectangle d'aire maximale sous une parabole"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "56ef4e61-2e76-4907-a9a5-b96544e8f14f",
+					"modele": "Résoudre un problème d'optimisation : cas 1"
+				},
+				{
+					"templateId": "e3b57437-df01-4751-a665-04b7ea0dfd25",
+					"modele": "Résoudre un problème d'optimisation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Établir une inégalité à l'aide des variations",
+			"group_name": "Extremums, inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "4a1eb1ac-782e-4332-b9fa-6e9ca1c11de5",
+					"modele": "Méthode : établir une inégalité par les variations"
+				},
+				{
+					"templateId": "2ba6304c-8f6c-411b-ab8d-9c1157c2f1cd",
+					"modele": "Établir une inégalité : cas 1"
+				},
+				{
+					"templateId": "389a11ed-daac-487a-a757-9e9bf7b11698",
+					"modele": "Établir une inégalité : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2ba6304c-8f6c-411b-ab8d-9c1157c2f1cd",
+					"modele": "Établir une inégalité : cas 1"
+				},
+				{
+					"templateId": "389a11ed-daac-487a-a757-9e9bf7b11698",
+					"modele": "Établir une inégalité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Étudier la position relative de deux courbes",
+			"group_name": "Extremums, inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "807a99ce-2b13-4bf4-8876-df093a7569fd",
+					"modele": "Méthode : position relative de deux courbes"
+				},
+				{
+					"templateId": "1e097d3d-0fdf-4fdc-9549-836d1a0efb48",
+					"modele": "Position relative de deux courbes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ca72dd16-7458-461d-a537-f28b9468d7d7",
+					"modele": "Étudier la position relative de deux courbes : cas 1"
+				},
+				{
+					"templateId": "47299a45-ff9c-44b0-bcd3-3fd766174d55",
+					"modele": "Étudier la position relative de deux courbes : cas 2"
+				}
+			]
+		}
+	]
+}

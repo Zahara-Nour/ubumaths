@@ -1,6 +1,6 @@
 """Écrit les modèles neufs des objectifs 1 à 4 (« Probabilités conditionnelles ») de « Quantifier le hasard », 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
 
 - Titres « cas 1 », « cas 2 »… : le titre ne dit pas la réponse, le cas est dans la description.
 - Objectif 1 : mêmes situations et mêmes quatre choix dans les trois modèles « me tester ».

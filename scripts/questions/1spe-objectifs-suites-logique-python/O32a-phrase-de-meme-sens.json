@@ -1,0 +1,239 @@
+{
+	"id": "cb222699-7e35-48ee-98a3-a7eb0602815b",
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > pour tout, il existe",
+		"point": "1SPE-203"
+	},
+	"title": "Retrouver le « pour tout » caché dans une phrase",
+	"description": "« Si…, alors… » : la phrase de même sens.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère la phrase : « Si un entier est multiple de $10$, alors il est multiple de $5$. »\n\nElle veut dire exactement :\n\n```choix\n- Pour tout entier $n$, si $n$ est multiple de $10$, alors $n$ est multiple de $5$.\n- Il existe un entier $n$ multiple de $10$ et de $5$.\n- Pour tout entier $n$, si $n$ est multiple de $5$, alors $n$ est multiple de $10$.\n- Pour tout entier $n$, $n$ est multiple de $10$ et de $5$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Il existe",
+							"message": "Un exemple ne suffit pas : la phrase parle de tous les cas."
+						},
+						{
+							"answer": "2",
+							"label": "Réciproque",
+							"message": "Tu as échangé la condition et la conclusion."
+						},
+						{
+							"answer": "3",
+							"label": "Condition oubliée",
+							"message": "La phrase ne parle que des cas où la condition est vraie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle de tous les multiples de $10$.",
+					"Quand on ne le dit pas, « si…, alors… » est vrai **pour tous** les cas."
+				]
+			},
+			"hint": "De combien de cas parle la phrase : d'un seul, ou de tous ?"
+		},
+		{
+			"statement": "On considère la phrase : « Si un quadrilatère est un losange, alors ses diagonales sont perpendiculaires. »\n\nElle veut dire exactement :\n\n```choix\n- Pour tout quadrilatère $Q$, si $Q$ est un losange, alors ses diagonales sont perpendiculaires.\n- Il existe un losange dont les diagonales sont perpendiculaires.\n- Pour tout quadrilatère $Q$, si ses diagonales sont perpendiculaires, alors $Q$ est un losange.\n- Tous les quadrilatères ont des diagonales perpendiculaires.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Il existe",
+							"message": "Un exemple ne suffit pas : la phrase parle de tous les cas."
+						},
+						{
+							"answer": "2",
+							"label": "Réciproque",
+							"message": "Tu as échangé la condition et la conclusion."
+						},
+						{
+							"answer": "3",
+							"label": "Condition oubliée",
+							"message": "La phrase ne parle que des cas où la condition est vraie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle de tous les losanges.",
+					"Quand on ne le dit pas, « si…, alors… » est vrai **pour tous** les cas."
+				]
+			},
+			"hint": "De combien de cas parle la phrase : d'un seul, ou de tous ?"
+		},
+		{
+			"statement": "On considère la phrase : « Si un réel est strictement supérieur à $3$, alors son carré est strictement supérieur à $9$. »\n\nElle veut dire exactement :\n\n```choix\n- Pour tout réel $x$, si $x > 3$, alors $x^2 > 9$.\n- Il existe un réel $x > 3$ tel que $x^2 > 9$.\n- Pour tout réel $x$, si $x^2 > 9$, alors $x > 3$.\n- Pour tout réel $x$, $x^2 > 9$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Il existe",
+							"message": "Un exemple ne suffit pas : la phrase parle de tous les cas."
+						},
+						{
+							"answer": "2",
+							"label": "Réciproque",
+							"message": "Tu as échangé la condition et la conclusion."
+						},
+						{
+							"answer": "3",
+							"label": "Condition oubliée",
+							"message": "La phrase ne parle que des cas où la condition est vraie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La phrase parle de tous les réels strictement supérieurs à $3$.",
+					"Quand on ne le dit pas, « si…, alors… » est vrai **pour tous** les cas."
+				]
+			},
+			"hint": "De combien de cas parle la phrase : d'un seul, ou de tous ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exemple ne suffit pas : la phrase parle de tous les cas."
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la condition et la conclusion."
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase ne parle que des cas où la condition est vraie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exemple ne suffit pas : la phrase parle de tous les cas."
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la condition et la conclusion."
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase ne parle que des cas où la condition est vraie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Il existe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exemple ne suffit pas : la phrase parle de tous les cas."
+			}
+		},
+		{
+			"description": "Réciproque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé la condition et la conclusion."
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La phrase ne parle que des cas où la condition est vraie."
+			}
+		}
+	]
+}

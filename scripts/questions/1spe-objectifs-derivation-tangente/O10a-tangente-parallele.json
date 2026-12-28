@@ -1,0 +1,151 @@
+{
+	"id": "24cab7b2-e82f-4760-936e-b536e731cf04",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > tangente",
+		"point": "1SPE-272"
+	},
+	"title": "Trouver où la tangente a une pente donnée : cas 1",
+	"description": "Second degré, tangente parallèle à une droite.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:m*x^2+n*x+c}}$, de courbe $\\mathcal{C}_f$, et $d$ la droite d'équation $y={{eval:s*x+p}}$.\n\nLa tangente à $\\mathcal{C}_f$ est parallèle à $d$ au point d'abscisse $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "s",
+					"expression": "eval:2*m*a+n"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["s != 0", "2*m*a != -n", "n != 2*m*a", "2*m*a != -2*n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-n/(2*m)}}",
+							"label": "Tangente horizontale",
+							"message": "Tu as cherché où la tangente est horizontale : ici sa pente est celle de $d$."
+						},
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Signe",
+							"message": "Vérifie en remplaçant dans $f'(x)$ : tu dois retrouver la pente de $d$."
+						},
+						{
+							"answer": "{{eval:s/(2*m)}}",
+							"label": "Terme en x oublié",
+							"message": "Le terme en $x$ a pour dérivée son coefficient : ne l'oublie pas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux droites parallèles ont le même coefficient directeur : on cherche $x$ tel que $f'(x)={{s}}$.",
+					"$f'(x)={{eval:2*m*x+n}}$, et ${{eval:2*m*x+n}}={{s}}$ pour $x={{a}}$."
+				]
+			},
+			"hint": "Deux droites parallèles ont le même coefficient directeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"n": "2",
+				"c": "3",
+				"a": "2",
+				"s": "6",
+				"p": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tangente horizontale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"n": "2",
+				"c": "3",
+				"a": "2",
+				"s": "6",
+				"p": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché où la tangente est horizontale : ici sa pente est celle de $d$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"n": "2",
+				"c": "3",
+				"a": "2",
+				"s": "6",
+				"p": "1"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie en remplaçant dans $f'\\left( x \\right)$ : tu dois retrouver la pente de $d$."
+			}
+		},
+		{
+			"description": "Terme en x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"n": "2",
+				"c": "3",
+				"a": "2",
+				"s": "6",
+				"p": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $x$ a pour dérivée son coefficient : ne l'oublie pas."
+			}
+		}
+	]
+}

@@ -1,0 +1,224 @@
+{
+	"id": "216adb41-b459-42fb-98cf-f10e0a83142f",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limite en un point",
+		"point": "TSPE-573"
+	},
+	"title": "Reconnaître une courbe à ses limites : cas 2",
+	"description": "Avec une limite infinie en un nombre.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}\\setminus\\left\\{ {{a}} \\right\\}$ vérifie :\n\n- $\\displaystyle\\lim_{x\\to-\\infty}f(x)={{b}}$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)={{b}}$ ;\n- à gauche de ${{a}}$, $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{if:-k>0|+\\infty|-\\infty}}$ ;\n- à droite de ${{a}}$, $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{if:k>0|+\\infty|-\\infty}}$.\n\nSa courbe peut être :\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{b}}+({{k}})/(x-({{a}}))   bleu\n  taille: petite\n  description: Courbe en deux branches, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{b}}+({{eval:-k}})/(x-({{a}}))   bleu\n  taille: petite\n  description: Courbe en deux branches, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{a}}+({{k}})/(x-({{b}}))   bleu\n  taille: petite\n  description: Courbe en deux branches, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{b}}+({{k}})/(x-({{a}}))^2   bleu\n  taille: petite\n  description: Courbe en deux branches, dans une fenêtre de −6 à 6.\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signes",
+							"message": "Près de ${{a}}$, les deux branches vont dans le mauvais sens."
+						},
+						{
+							"answer": "2",
+							"label": "Asymptotes échangées",
+							"message": "Ici, les asymptotes ont pour équations $x={{b}}$ et $y={{a}}$ : ce sont les mauvaises."
+						},
+						{
+							"answer": "3",
+							"label": "Même sens des deux côtés",
+							"message": "Près de ${{a}}$, les deux limites doivent être de signes contraires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les asymptotes ont pour équations $y={{b}}$ et $x={{a}}$.",
+					"Près de ${{a}}$, la courbe {{if:k>0|descend à gauche et monte à droite|monte à gauche et descend à droite}}."
+				]
+			},
+			"hint": "Cherche d'abord les deux asymptotes, puis le sens de chaque branche près de $x={{a}}$."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}\\setminus\\left\\{ {{a}} \\right\\}$ vérifie :\n\n- $\\displaystyle\\lim_{x\\to-\\infty}f(x)={{b}}$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)={{b}}$ ;\n- à gauche de ${{a}}$, $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{if:k>0|+\\infty|-\\infty}}$ ;\n- à droite de ${{a}}$, $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{if:k>0|+\\infty|-\\infty}}$.\n\nSa courbe peut être :\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{b}}+({{k}})/(x-({{a}}))^2   bleu\n  taille: petite\n  description: Courbe en deux branches, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{b}}+({{eval:-k}})/(x-({{a}}))^2   bleu\n  taille: petite\n  description: Courbe en deux branches, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{a}}+({{k}})/(x-({{b}}))^2   bleu\n  taille: petite\n  description: Courbe en deux branches, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{b}}+({{k}})/(x-({{a}}))   bleu\n  taille: petite\n  description: Courbe en deux branches, dans une fenêtre de −6 à 6.\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signes",
+							"message": "Près de ${{a}}$, les deux branches vont dans le mauvais sens."
+						},
+						{
+							"answer": "2",
+							"label": "Asymptotes échangées",
+							"message": "Ici, les asymptotes ont pour équations $x={{b}}$ et $y={{a}}$ : ce sont les mauvaises."
+						},
+						{
+							"answer": "3",
+							"label": "Sens contraires",
+							"message": "Près de ${{a}}$, les deux limites doivent être les mêmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les asymptotes ont pour équations $y={{b}}$ et $x={{a}}$.",
+					"Près de ${{a}}$, la courbe {{if:k>0|monte|descend}} des deux côtés."
+				]
+			},
+			"hint": "Cherche d'abord les deux asymptotes, puis le sens de chaque branche près de $x={{a}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Près de $2$, les deux branches vont dans le mauvais sens."
+			}
+		},
+		{
+			"description": "Asymptotes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, les asymptotes ont pour équations $x = -1$ et $y = 2$ : ce sont les mauvaises."
+			}
+		},
+		{
+			"description": "Même sens des deux côtés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Près de $2$, les deux limites doivent être de signes contraires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Près de $2$, les deux branches vont dans le mauvais sens."
+			}
+		},
+		{
+			"description": "Asymptotes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, les asymptotes ont pour équations $x = -1$ et $y = 2$ : ce sont les mauvaises."
+			}
+		},
+		{
+			"description": "Sens contraires",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1",
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Près de $2$, les deux limites doivent être les mêmes."
+			}
+		}
+	]
+}

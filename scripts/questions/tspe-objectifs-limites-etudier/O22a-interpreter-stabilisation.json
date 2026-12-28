@@ -1,0 +1,477 @@
+{
+	"id": "8c483ac4-7680-4283-9152-e43b4b7dea91",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-581"
+	},
+	"title": "Interpréter une limite : cas 1",
+	"description": "Une grandeur qui se stabilise.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sort un yaourt du réfrigérateur. Sa température, en degrés Celsius, au bout de $t$ minutes est $T(t)={{a}}-{{d}}\\mathrm{e}^{-{{eval:k/100;d}}t}$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}T(t)=?$\n\nCela signifie que :\n\n```choix\n- le yaourt finit par prendre la température de la pièce, ${{a}}~\\unit{°C}$\n- le yaourt se réchauffe sans jamais s'arrêter\n- le yaourt garde sa température de départ\n- le yaourt finit par geler\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "19..25"
+				},
+				{
+					"name": "d",
+					"expression": "14..17"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-d}}",
+							"label": "Valeur au départ",
+							"message": "C'est la valeur pour $t=0$ : ici, $t$ devient très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "L'exponentielle tend vers $0$, mais pas toute l'expression."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "La limite est un nombre : la grandeur ne grandit pas sans fin."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "C'est la valeur de départ, pas la limite."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "La limite n'est pas $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exponentielle tend vers $0$, donc $T(t)$ tend vers ${{a}}$.",
+					"Au bout d'un long moment, le yaourt est à la température de la pièce."
+				]
+			},
+			"hint": "Que devient l'exponentielle quand $t$ devient très grand ?"
+		},
+		{
+			"statement": "Un élève apprend à taper au clavier. Après $t$ heures d'entraînement, sa vitesse, en mots par minute, est $V(t)={{a}}-{{d}}\\mathrm{e}^{-{{eval:k/100;d}}t}$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}V(t)=?$\n\nCela signifie que :\n\n```choix\n- avec beaucoup d'entraînement, sa vitesse se rapproche de ${{a}}$ mots par minute\n- sa vitesse augmente sans limite\n- sa vitesse ne change pas\n- il finit par ne plus savoir taper\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "50|60|70|80"
+				},
+				{
+					"name": "d",
+					"expression": "30|35|40"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-d}}",
+							"label": "Valeur au départ",
+							"message": "C'est la valeur pour $t=0$ : ici, $t$ devient très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "L'exponentielle tend vers $0$, mais pas toute l'expression."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "La limite est un nombre : la grandeur ne grandit pas sans fin."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "C'est la valeur de départ, pas la limite."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "La limite n'est pas $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exponentielle tend vers $0$, donc $V(t)$ tend vers ${{a}}$.",
+					"L'élève progresse de moins en moins vite, et sa vitesse se rapproche de ${{a}}$ mots par minute."
+				]
+			},
+			"hint": "Que devient l'exponentielle quand $t$ devient très grand ?"
+		},
+		{
+			"statement": "Dans une ville, le nombre de foyers équipés d'un composteur, en milliers, au bout de $t$ années est $N(t)=\\dfrac{ {{a}} }{1+{{b}}\\mathrm{e}^{-{{eval:k/10;d}}t}}$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}N(t)=?$\n\nCela signifie que :\n\n```choix\n- à long terme, environ ${{a}}$ milliers de foyers seront équipés\n- le nombre de foyers équipés augmente sans limite\n- le nombre de foyers équipés ne change pas\n- plus aucun foyer ne sera équipé\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "b",
+					"expression": "4|9|19"
+				},
+				{
+					"name": "k",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(1+b)}}",
+							"label": "Valeur au départ",
+							"message": "C'est la valeur pour $t=0$ : ici, $t$ devient très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "L'exponentielle est au dénominateur, qui tend vers $1$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Dénominateur nul",
+							"message": "Le dénominateur tend vers $1$, pas vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "La limite est un nombre : la grandeur ne grandit pas sans fin."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "C'est la valeur de départ, pas la limite."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "La limite n'est pas $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exponentielle tend vers $0$, donc le dénominateur tend vers $1$ et $N(t)$ vers ${{a}}$.",
+					"À long terme, le nombre de foyers équipés se stabilise vers ${{a}}$ milliers."
+				]
+			},
+			"hint": "Que devient l'exponentielle quand $t$ devient très grand ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "15",
+				"k": "4"
+			},
+			"answers": ["20", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur au départ (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "15",
+				"k": "4"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur pour $t = 0$ : ici, $t$ devient très grand."
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "15",
+				"k": "4"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, mais pas toute l'expression."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "15",
+				"k": "4"
+			},
+			"answers": ["20", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est un nombre : la grandeur ne grandit pas sans fin."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "15",
+				"k": "4"
+			},
+			"answers": ["20", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ, pas la limite."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"d": "15",
+				"k": "4"
+			},
+			"answers": ["20", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"d": "40",
+				"k": "4"
+			},
+			"answers": ["60", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur au départ (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"d": "40",
+				"k": "4"
+			},
+			"answers": ["20", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur pour $t = 0$ : ici, $t$ devient très grand."
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"d": "40",
+				"k": "4"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle tend vers $0$, mais pas toute l'expression."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"d": "40",
+				"k": "4"
+			},
+			"answers": ["60", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est un nombre : la grandeur ne grandit pas sans fin."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"d": "40",
+				"k": "4"
+			},
+			"answers": ["60", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ, pas la limite."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"d": "40",
+				"k": "4"
+			},
+			"answers": ["60", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["20", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur au départ (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur pour $t = 0$ : ici, $t$ devient très grand."
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est au dénominateur, qui tend vers $1$."
+			}
+		},
+		{
+			"description": "Dénominateur nul (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur tend vers $1$, pas vers $0$."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["20", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est un nombre : la grandeur ne grandit pas sans fin."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["20", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ, pas la limite."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "4",
+				"k": "5"
+			},
+			"answers": ["20", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas $0$."
+			}
+		}
+	]
+}

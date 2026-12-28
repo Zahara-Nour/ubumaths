@@ -1,0 +1,129 @@
+{
+	"id": "1fed870f-46bc-40b9-8739-286e454ebfe4",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-284"
+	},
+	"title": "Exprimer une aire en fonction de x",
+	"description": "Enclos adossé à un mur.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Avec ${{m}}~\\unit{m}$ de clôture, on ferme un enclos rectangulaire adossé à un mur : la clôture forme les trois autres côtés. On note $x$ la longueur, en mètres, de chacun des deux côtés perpendiculaires au mur.\n\nEn fonction de $x$, l'aire de l'enclos, en mètres carrés, est $A(x)=?$.",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "5..20"
+				},
+				{
+					"name": "m",
+					"expression": "eval:4*j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x({{m}}-2x)",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "x({{m}}-x)",
+							"label": "Un seul côté retiré",
+							"message": "La clôture forme deux côtés de longueur $x$ : retire-les tous les deux."
+						},
+						{
+							"answer": "x({{eval:m/2}}-x)",
+							"label": "Mur oublié",
+							"message": "Le côté le long du mur n'a pas besoin de clôture."
+						},
+						{
+							"answer": "{{m}}-2x",
+							"label": "Longueur seule",
+							"message": "C'est la longueur du côté parallèle au mur : on demande l'aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux côtés perpendiculaires au mur utilisent $2x$ mètres : il reste ${{m}}-2x$ mètres pour le troisième côté.",
+					"L'aire est $A(x)=x({{m}}-2x)$."
+				]
+			},
+			"hint": "Combien de mètres de clôture reste-t-il pour le côté parallèle au mur ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["x(40-2x)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul côté retiré",
+			"variationIndex": 0,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["x(40-x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La clôture forme deux côtés de longueur $x$ : retire-les tous les deux."
+			}
+		},
+		{
+			"description": "Mur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["x(20-x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté le long du mur n'a pas besoin de clôture."
+			}
+		},
+		{
+			"description": "Longueur seule",
+			"variationIndex": 0,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["40-2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du côté parallèle au mur : on demande l'aire."
+			}
+		},
+		{
+			"description": "forme développée",
+			"variationIndex": 0,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["40x-2x^2"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

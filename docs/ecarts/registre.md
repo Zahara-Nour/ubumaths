@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V432 · L281 · M85 · C72 · D67 · T63 · E127
+Derniers numéros : V433 · L282 · M85 · C72 · D67 · T63 · E127
 
 ## Écarts
 
@@ -934,3 +934,5 @@ Derniers numéros : V432 · L281 · M85 · C72 · D67 · T63 · E127
 - M85 · code mort · cours · cours particuliers : « la classe en cours maintenant » (tableau de bord, tiroir du tableau blanc) ne lit que les créneaux de la semaine (class_schedules), jamais les cours datés (class_lessons) : une classe de cours particulier n'est jamais proposée pendant son cours ; vu au chantier horaires-cours-particuliers (2026-12-27) · preuve : à la main · à faire
 - E127 · vérification à l'écran · blocs · Bloc traverser avec solution: oui (grille à traverser, chemin tracé) : la grille est dessinée à largeur nulle, donc illisible, dans un cadre qui se règle sur son contenu ; vu sur la fiche /aide-ecriture/blocs/traverser, exemple 4 « Le chemin tracé » : .traverser-grille mesurée à 0 px de large (container-type: inline-size, TraverserGrille.svelte:193, dans le flex de BlockHelpPage.svelte). Avec traverser: oui, le texte sous la grille donne sa largeur au cadre. Trouvé par la nuit du 2026-12-28 (pages-prof-admin #1764/#1767, les cinq navigateurs, deux essais), reproduit seul sous Chrome · preuve : à la main · à faire
 - V432 · bug visible · modèles de questions · 3fa3af6c « Établir une inégalité par les variations » (1re spé, publié), variation 2 : la fonction étudiée utilise e^x, vu dans un chapitre suivant, alors que le modèle est dans une série du chapitre « Mesurer une vitesse de variation : la dérivation » ; à voir en lisant la variation 2 en prod ; trouvé par objectifs-1spe-derivation, 2026-12-28 · preuve : à la main · à faire
+- L282 · bug latent · migrations de rangement · Le rollback généré par scripts/lib/migration-rangement.ts échoue en entier (trigger question_templates_guard_point_tags) si un tag d'un autre programme a été ajouté à la main sur un des brouillons du lot : aucune perte s'il est joué en une transaction ; trouvé par la revue de sécurité du lot objectifs-1spe-derivation, 2026-12-28 · preuve : à la main · à faire
+- V433 · bug visible · questions · « Méthode : dénombrer avec « au moins un » » (e2ccbd07, publié), variation 3 : la bonne réponse dit « compter tous les mains, puis retirer ceux qui n'ont aucun as » au lieu de « toutes les mains, puis retirer celles » · preuve : à la main · à faire

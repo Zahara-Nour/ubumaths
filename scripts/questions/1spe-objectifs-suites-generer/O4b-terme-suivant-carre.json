@@ -1,0 +1,198 @@
+{
+	"id": "21d952bf-4481-4251-8421-893b12621e4e",
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites",
+		"point": "1SPE-212"
+	},
+	"title": "Écrire le terme suivant : avec un carré",
+	"description": "uₙ = n² + bn, uₙ = an² + c.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=n^2{{b;+}}n$.\n\nEn fonction de $n$ : $u_{n+1}=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["b != -3", "b != -2"],
+			"blanks": [
+				{
+					"expectedAnswer": "n^2{{eval:b+2;+}}n{{eval:b+1;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "n^2{{b;+}}n{{eval:b+1;+}}",
+							"label": "Double produit oublié",
+							"message": "Développe bien le carré de $n + 1$ : il y a un double produit."
+						},
+						{
+							"answer": "n^2{{b;+}}n+1",
+							"label": "Terme plus 1",
+							"message": "Tu as ajouté $1$ au terme : il faut remplacer $n$ par $n + 1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}=(n+1)^2{{b;+}}(n+1)$.",
+					"$u_{n+1}=n^2+2n+1{{b;+}}n{{b;+}}=n^2{{eval:b+2;+}}n{{eval:b+1;+}}$."
+				]
+			},
+			"hint": "Remplace $n$ par $n+1$ partout, entre parenthèses."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}n^2{{c;+}}$.\n\nEn fonction de $n$ : $u_{n+1}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a+c != 0", "c != -1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}(n+1)^2{{c;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}n^2{{eval:a+c;+}}",
+							"label": "Double produit oublié",
+							"message": "Développe bien le carré de $n + 1$ : il y a un double produit."
+						},
+						{
+							"answer": "{{a}}n^2{{eval:c+1;+}}",
+							"label": "Terme plus 1",
+							"message": "Tu as ajouté $1$ au terme : il faut remplacer $n$ par $n + 1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}={{a}}(n+1)^2{{c;+}}$, ou, sous forme développée, ${{a}}n^2{{eval:2*a;+}}n{{eval:a+c;+}}$."
+				]
+			},
+			"hint": "Remplace $n$ par $n+1$ partout, entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["n^2+5n+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["n^2+3n+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe bien le carré de $n + 1$ : il y a un double produit."
+			}
+		},
+		{
+			"description": "Terme plus 1",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["n^2+3n+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $1$ au terme : il faut remplacer $n$ par $n + 1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-7"
+			},
+			"answers": ["2(n+1)^2-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-7"
+			},
+			"answers": ["2n^2-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe bien le carré de $n + 1$ : il y a un double produit."
+			}
+		},
+		{
+			"description": "Terme plus 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-7"
+			},
+			"answers": ["2n^2-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $1$ au terme : il faut remplacer $n$ par $n + 1$."
+			}
+		},
+		{
+			"description": "forme non développée",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3"
+			},
+			"answers": ["(n+1)^2+3(n+1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "forme développée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-7"
+			},
+			"answers": ["2n^2+4n-5"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

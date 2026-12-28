@@ -1,0 +1,162 @@
+{
+	"id": "1da60cc6-b156-4c94-af30-14e758de75c7",
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > terme général",
+		"point": "1SPE-224"
+	},
+	"title": "Calculer un terme d'une suite arithmétique : cas 2",
+	"description": "Deux termes donnés, sans la raison.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est arithmétique, avec $u_{ {{p}} }={{c}}$ et $u_{ {{m}} }={{f}}$.\n\n$u_{ {{k}} }=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "g",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m+g"
+				},
+				{
+					"name": "c",
+					"expression": "1..20;±"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c+d*r"
+				}
+			],
+			"conditions": ["f != 0", "g != d", "g != d+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f+g*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:f+g*d*r}}",
+							"label": "Écart pris pour la raison",
+							"message": "L'écart entre les deux termes compte ${{d}}$ fois la raison."
+						},
+						{
+							"answer": "{{eval:f+d*r}}",
+							"label": "Écart ajouté une fois",
+							"message": "Trouve la raison, puis compte les pas jusqu'au rang ${{k}}$."
+						},
+						{
+							"answer": "{{eval:f+(g-1)*r}}",
+							"label": "Un pas oublié",
+							"message": "Compte les pas : c'est la différence des deux rangs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$r=\\dfrac{ {{f}}-{{c;()}} }{ {{m}}-{{p}} }={{r}}$.",
+					"$u_{ {{k}} }=u_{ {{m}} }+{{g}}r={{f}}+{{g}}\\times{{r;()}}={{eval:f+g*r}}$."
+				]
+			},
+			"hint": "Trouve d'abord la raison."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"d": "2",
+				"g": "5",
+				"c": "5",
+				"m": "6",
+				"k": "11",
+				"f": "-1"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart pris pour la raison",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"d": "2",
+				"g": "5",
+				"c": "5",
+				"m": "6",
+				"k": "11",
+				"f": "-1"
+			},
+			"answers": ["-31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart entre les deux termes compte $2$ fois la raison."
+			}
+		},
+		{
+			"description": "Écart ajouté une fois",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"d": "2",
+				"g": "5",
+				"c": "5",
+				"m": "6",
+				"k": "11",
+				"f": "-1"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trouve la raison, puis compte les pas jusqu'au rang $11$."
+			}
+		},
+		{
+			"description": "Un pas oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"p": "4",
+				"d": "2",
+				"g": "5",
+				"c": "5",
+				"m": "6",
+				"k": "11",
+				"f": "-1"
+			},
+			"answers": ["-13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les pas : c'est la différence des deux rangs."
+			}
+		}
+	]
+}

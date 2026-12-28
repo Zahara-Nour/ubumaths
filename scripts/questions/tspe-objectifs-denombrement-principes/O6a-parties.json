@@ -1,0 +1,281 @@
+{
+	"id": "bcc62a69-1484-4e9f-b4e7-3ae6966b4e22",
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > parties d'un ensemble",
+		"point": "TSPE-308"
+	},
+	"title": "Compter les parties d'un ensemble : cas 1",
+	"description": "Toutes les parties.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$E$ est un ensemble à ${{n}}$ éléments.\n\nLe nombre de parties de $E$ est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Carré",
+							"message": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Double",
+							"message": "Les deux possibilités de chaque élément se multiplient, elles ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:2^n-1}}",
+							"label": "Rien oublié",
+							"message": "Tu as oublié un cas : celui où l'on ne prend rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour former une partie, on décide pour chacun des ${{n}}$ éléments s'il est dedans ou non : $2$ possibilités à chaque fois. L'ensemble vide et $E$ sont des parties de $E$.",
+					"$2^{ {{n}} }={{eval:2^n}}$"
+				]
+			},
+			"hint": "Pour chaque élément, combien de possibilités ?"
+		},
+		{
+			"statement": "Une crêperie propose ${{n}}$ ingrédients. Chaque client met dans sa crêpe ceux qu'il veut, ou aucun, sans en doubler.\n\nLe nombre de crêpes différentes est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Carré",
+							"message": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Double",
+							"message": "Les deux possibilités de chaque élément se multiplient, elles ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:2^n-1}}",
+							"label": "Rien oublié",
+							"message": "Tu as oublié un cas : celui où l'on ne prend rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une crêpe est une partie de l'ensemble des ${{n}}$ ingrédients : chacun est dedans ou non, soit $2$ possibilités à chaque fois.",
+					"$2^{ {{n}} }={{eval:2^n}}$"
+				]
+			},
+			"hint": "Pour chaque élément, combien de possibilités ?"
+		},
+		{
+			"statement": "Un tableau de bord a ${{n}}$ voyants. Chacun est allumé ou éteint.\n\nLe nombre d'états du tableau de bord est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Carré",
+							"message": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+						},
+						{
+							"answer": "{{eval:2*n}}",
+							"label": "Double",
+							"message": "Les deux possibilités de chaque élément se multiplient, elles ne s'additionnent pas."
+						},
+						{
+							"answer": "{{eval:2^n-1}}",
+							"label": "Rien oublié",
+							"message": "Tu as oublié un cas : celui où l'on ne prend rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un état est donné par la partie des voyants allumés : chaque voyant est dedans ou non, soit $2$ possibilités à chaque fois.",
+					"$2^{ {{n}} }={{eval:2^n}}$"
+				]
+			},
+			"hint": "Pour chaque élément, combien de possibilités ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux possibilités de chaque élément se multiplient, elles ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Rien oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un cas : celui où l'on ne prend rien."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux possibilités de chaque élément se multiplient, elles ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Rien oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un cas : celui où l'on ne prend rien."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["128"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour chaque élément, il y a deux possibilités, dedans ou dehors : elles se multiplient."
+			}
+		},
+		{
+			"description": "Double",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux possibilités de chaque élément se multiplient, elles ne s'additionnent pas."
+			}
+		},
+		{
+			"description": "Rien oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["127"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié un cas : celui où l'on ne prend rien."
+			}
+		}
+	]
+}

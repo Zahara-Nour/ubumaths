@@ -1,0 +1,43 @@
+{
+	"id": "3c93b457-dc4e-426f-8855-78e1473dabfa",
+	"rangement": {
+		"noeud": "Algorithmique > Listes > parcourir une liste",
+		"point": "1SPE-209"
+	},
+	"title": "Écrire un parcours de liste : cas 3",
+	"description": "Chercher.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Écris la fonction `contient(L, a)` qui renvoie `True` si la valeur `a` est dans la liste `L`, et `False` sinon. Utilise une boucle.\n\n```python-a-ecrire\nfonction: contient\ndepart: |\n  def contient(L, a):\n      ...\nsolution: |\n  def contient(L, a):\n      for x in L:\n          if x == a:\n              return True\n      return False\nessais: contient([3, 8, 5], 8) ; contient([3, 8, 5], 4) ; contient([], 1) ; contient([7, 2, 9], 9)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On renvoie `True` dès qu'on trouve `a`. Si la boucle finit sans l'avoir trouvé, on renvoie `False`."
+				]
+			},
+			"hint": "Quand peut-on être sûr que `a` n'est pas dans la liste ?"
+		},
+		{
+			"statement": "Écris la fonction `position(L, a)` qui renvoie l'indice de la première apparition de la valeur `a` dans la liste `L`, et $-1$ si elle n'y est pas. N'utilise pas `index`.\n\n```python-a-ecrire\nfonction: position\ndepart: |\n  def position(L, a):\n      ...\nsolution: |\n  def position(L, a):\n      for i in range(len(L)):\n          if L[i] == a:\n              return i\n      return -1\nessais: position([3, 8, 5], 5) ; position([3, 8, 3], 3) ; position([1, 2], 7) ; position([], 4)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On parcourt les indices et on renvoie le premier qui convient. Si la boucle finit, on renvoie $-1$."
+				]
+			},
+			"hint": "Parcours les indices avec `range(len(L))`."
+		}
+	]
+}

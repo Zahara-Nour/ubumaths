@@ -37,6 +37,7 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 import { checkSignupRateLimitByIP, checkSignupRateLimitByEmail } from '#lib/server/rateLimiter.ts';
 import { validateFormData, registerFormSchema } from '#lib/server/validation/index.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
+import { resolveLoginEmail } from '#lib/server/student-email.ts';
 import { lookupClassSignupLink } from '#lib/server/class-signup-link.ts';
 import { CLASS_SIGNUP_CODE_PARAM } from '#lib/utils/class-signup-link.ts';
 
@@ -133,6 +134,13 @@ export const actions = {
 		//    at the DB boundary (a direct GoTrue signup can't enroll with a bare class
 		//    UUID). `classId` is still resolved above for early UX validation only.
 		void classId;
+
+		// Adresse personnelle d'un compte à identifiant : GoTrue l'ignore et ouvrirait un second
+		// compte, qui l'emporterait à la connexion. Même réponse que pour une adresse déjà prise.
+		if ((await resolveLoginEmail(createServiceRoleClient, email)) !== email) {
+			logger.info('Registration masked: address of an existing student');
+			return { success: true, email };
+		}
 		const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
 			email,
 			password,

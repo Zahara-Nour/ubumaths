@@ -1,0 +1,141 @@
+{
+	"id": "56ef4e61-2e76-4907-a9a5-b96544e8f14f",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-284"
+	},
+	"title": "Résoudre un problème d'optimisation : cas 1",
+	"description": "Fonction donnée, sans sa dérivée.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une entreprise fabrique $x$ centaines d'objets par jour, avec $0\\leqslant x\\leqslant{{eval:3*s}}$. Son bénéfice, en centaines d'euros, est $B(x)={{eval:-x^3+3*s*x^2-c}}$.\n\nLe bénéfice est maximal pour $x=?$ ; il est alors égal à $?$ centaines d'euros.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "s",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "5|10|15|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*s}}",
+							"label": "Borne",
+							"message": "Produire le plus possible ne donne pas le bénéfice maximal : étudie le signe de $B'(x)$."
+						},
+						{
+							"answer": "{{s}}",
+							"label": "Facteur 2 oublié",
+							"message": "Résous $B'(x)=0$ : reprends le coefficient de $x$ dans $B'(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:4*s^3-c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*s^3}}",
+							"label": "Constante oubliée",
+							"message": "Il reste à retirer ${{c}}$."
+						},
+						{
+							"answer": "{{eval:2*s^3-c}}",
+							"label": "Image en s",
+							"message": "Calcule l'image de la valeur qui annule la dérivée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B'(x)={{eval:-3*x^2+6*s*x}}=3x({{eval:2*s}}-x)$ : positif entre $0$ et ${{eval:2*s}}$, négatif ensuite.",
+					"Le bénéfice est maximal pour $x={{eval:2*s}}$, et $B({{eval:2*s}})={{eval:4*s^3-c}}$."
+				]
+			},
+			"hint": "Dérive $B$, puis étudie le signe de $B'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"c": "10"
+			},
+			"answers": ["6", "98"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"c": "10"
+			},
+			"answers": ["9", "98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Produire le plus possible ne donne pas le bénéfice maximal : étudie le signe de $B'(x)$."
+			}
+		},
+		{
+			"description": "Facteur 2 oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"c": "10"
+			},
+			"answers": ["3", "98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $B'(x)=0$ : reprends le coefficient de $x$ dans $B'(x)$."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"c": "10"
+			},
+			"answers": ["6", "108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à retirer $10$."
+			}
+		},
+		{
+			"description": "Image en s (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"c": "10"
+			},
+			"answers": ["6", "44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image de la valeur qui annule la dérivée."
+			}
+		}
+	]
+}

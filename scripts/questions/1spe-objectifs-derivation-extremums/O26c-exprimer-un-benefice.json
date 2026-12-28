@@ -1,0 +1,142 @@
+{
+	"id": "1516b6f5-4213-4971-935b-9386f5ab948c",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-284"
+	},
+	"title": "Exprimer un bénéfice en fonction de x",
+	"description": "Prix de vente et coût donnés.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un artisan vend chaque objet ${{r}}~\\unit{€}$. Fabriquer $x$ objets lui coûte $x^2+{{c}}x+{{f}}$ euros.\n\nEn fonction de $x$, son bénéfice pour $x$ objets vendus, en euros, est $B(x)=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "r",
+					"expression": "50|60|70|80|90"
+				},
+				{
+					"name": "c",
+					"expression": "10|20|30"
+				},
+				{
+					"name": "f",
+					"expression": "100|150|200|300"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-x^2+(r-c)*x-f}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-x^2+(r+c)*x+f}}",
+							"label": "Parenthèses oubliées",
+							"message": "On retire tout le coût : chaque terme change de signe."
+						},
+						{
+							"answer": "{{eval:x^2+(c-r)*x+f}}",
+							"label": "Ordre",
+							"message": "Le bénéfice est ce qu'on gagne moins ce qu'on dépense."
+						},
+						{
+							"answer": "{{eval:-x^2-c*x+r-f}}",
+							"label": "Prix d'un seul objet",
+							"message": "La recette est le prix d'un objet multiplié par le nombre d'objets."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La vente de $x$ objets rapporte ${{r}}x$ euros.",
+					"$B(x)={{r}}x-(x^2+{{c}}x+{{f}})$, soit $B(x)={{eval:-x^2+(r-c)*x-f}}$."
+				]
+			},
+			"hint": "Combien rapporte la vente de $x$ objets ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["-x^2+60x-200"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["-x^2+100x+200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retire tout le coût : chaque terme change de signe."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["x^2-60x+200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le bénéfice est ce qu'on gagne moins ce qu'on dépense."
+			}
+		},
+		{
+			"description": "Prix d'un seul objet",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["-x^2-20x-120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La recette est le prix d'un objet multiplié par le nombre d'objets."
+			}
+		},
+		{
+			"description": "non réduite",
+			"variationIndex": 0,
+			"variables": {
+				"r": "80",
+				"c": "20",
+				"f": "200"
+			},
+			"answers": ["80x-(x^2+20x+200)"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

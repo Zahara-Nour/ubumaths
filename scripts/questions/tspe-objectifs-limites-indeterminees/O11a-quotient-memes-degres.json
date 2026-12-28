@@ -1,0 +1,258 @@
+{
+	"id": "34f38b48-9c43-4a9e-8469-8ee55a45deea",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > formes indéterminées",
+		"point": "TSPE-583"
+	},
+	"title": "Trouver la limite d'un quotient de polynômes : cas 1",
+	"description": "Mêmes degrés.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}x^2{{b;+}} }{ {{c}}x^2+{{d}} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["a*d != b*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/d}}",
+							"label": "Termes constants",
+							"message": "Tu as pris les termes constants : en l'infini, ce sont les termes de plus haut degré qui comptent."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Un seul étage",
+							"message": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Les deux degrés sont égaux : les termes en $x^2$ se simplifient."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise par $x^2$ en haut et en bas, puis on simplifie.",
+					"Il reste un numérateur qui tend vers ${{a}}$ et un dénominateur qui tend vers ${{c}}$ : la limite est ${{eval:a/c}}$."
+				]
+			},
+			"hint": "Factorise le numérateur et le dénominateur par leur terme de plus haut degré, puis simplifie."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie pour $x\\neq {{eval:d/c}}$ par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{ {{d}}-{{c}}x }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["-a*d != b*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a/c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/d}}",
+							"label": "Termes constants",
+							"message": "Tu as pris les termes constants : en l'infini, ce sont les termes de plus haut degré qui comptent."
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Signe",
+							"message": "Regarde le signe devant ${{c}}x$."
+						},
+						{
+							"answer": "{{eval:a/d}}",
+							"label": "Mauvais terme",
+							"message": "Au dénominateur, le terme de plus haut degré n'est pas écrit en premier."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise par $x$ en haut et en bas, puis on simplifie.",
+					"Il reste un numérateur qui tend vers ${{a}}$ et un dénominateur qui tend vers $-{{c}}$ : la limite est ${{eval:-a/c}}$."
+				]
+			},
+			"hint": "Factorise le numérateur et le dénominateur par leur terme de plus haut degré, puis simplifie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes constants",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les termes constants : en l'infini, ce sont les termes de plus haut degré qui comptent."
+			}
+		},
+		{
+			"description": "Un seul étage",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise avant de conclure."
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux degrés sont égaux : les termes en $x^2$ se simplifient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["-\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes constants",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les termes constants : en l'infini, ce sont les termes de plus haut degré qui comptent."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe devant $5 x$."
+			}
+		},
+		{
+			"description": "Mauvais terme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "5",
+				"d": "7",
+				"u": "1"
+			},
+			"answers": ["\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au dénominateur, le terme de plus haut degré n'est pas écrit en premier."
+			}
+		}
+	]
+}

@@ -1,0 +1,116 @@
+{
+	"id": "3f004aca-526c-489b-829f-2baf2d323b22",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions dérivées",
+		"point": "1SPE-266"
+	},
+	"title": "Dériver une puissance : cas 1",
+	"description": "kxⁿ, n entier positif.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "warn"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}x^{ {{n}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["k != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*n}}x^{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*n}}x^{ {{n}} }",
+							"label": "Exposant gardé",
+							"message": "L'exposant baisse de $1$ quand on dérive."
+						},
+						{
+							"answer": "{{k}}x^{ {{eval:n-1}} }",
+							"label": "Facteur n oublié",
+							"message": "L'ancien exposant descend en facteur."
+						},
+						{
+							"answer": "{{n}}x^{ {{eval:n-1}} }",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient reste en facteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$f'(x)={{k}}\\times{{n}}x^{ {{eval:n-1}} }={{eval:k*n}}x^{ {{eval:n-1}} }$."]
+			},
+			"hint": "Que deviennent l'exposant et le coefficient ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"n": "5"
+			},
+			"answers": ["20x^4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant gardé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"n": "5"
+			},
+			"answers": ["20x^5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant baisse de $1$ quand on dérive."
+			}
+		},
+		{
+			"description": "Facteur n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"n": "5"
+			},
+			"answers": ["4x^4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ancien exposant descend en facteur."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"n": "5"
+			},
+			"answers": ["5x^4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient reste en facteur."
+			}
+		}
+	]
+}

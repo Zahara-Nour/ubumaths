@@ -1,0 +1,248 @@
+{
+	"id": "e4ee0a9e-4af9-4008-b8c1-ff923f1a0135",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > opérations",
+		"point": "TSPE-401"
+	},
+	"title": "Trouver la limite d'une fonction par opérations : cas 2",
+	"description": "Produit.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}x^{ {{n}} }\\mathrm{e}^{x}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Les deux facteurs $x^{ {{n}} }$ et $\\mathrm{e}^x$ sont positifs : le signe vient de ${{k}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Croissances comparées",
+							"message": "Les deux facteurs tendent vers l'infini : le produit aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $+\\infty$, $x^{ {{n}} }$ et $\\mathrm{e}^x$ tendent vers $+\\infty$, et ${{k}}$ est {{if:k>0|positif|négatif}}.",
+					"Par produit, $f(x)$ tend vers ${{if:k>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque facteur, puis applique la règle des signes."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;+\\infty\\right[$ par $f(x)=\\left({{a}}-x\\right)\\sqrt{x}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "${{a}}-x$ tend vers $-\\infty$."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Terme en x oublié",
+							"message": "Dans la parenthèse, $x$ devient très grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}-x$ tend vers $-\\infty$ et $\\sqrt{x}$ tend vers $+\\infty$.",
+					"Par produit, $f(x)$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de chaque facteur, puis applique la règle des signes."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\left({{a}}+\\dfrac{1}{x}\\right)\\left({{b}}-x^2\\right)$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Le premier facteur tend vers ${{a}}$ et le second vers $-\\infty$ : applique la règle des signes."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Terme en x² oublié",
+							"message": "$x^2$ ne tend pas vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier facteur tend vers ${{a}}$, le second vers $-\\infty$.",
+					"Par produit, $f(x)$ tend vers ${{if:a>0|-\\infty|+\\infty}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque facteur, puis applique la règle des signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux facteurs $x^2$ et $\\mathrm{e}^x$ sont positifs : le signe vient de $-3$."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux facteurs tendent vers l'infini : le produit aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3 - x$ tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Terme en x oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la parenthèse, $x$ devient très grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"u": "-1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"u": "-1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier facteur tend vers $-3$ et le second vers $-\\infty$ : applique la règle des signes."
+			}
+		},
+		{
+			"description": "Terme en x² oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"u": "-1"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ ne tend pas vers $0$."
+			}
+		}
+	]
+}

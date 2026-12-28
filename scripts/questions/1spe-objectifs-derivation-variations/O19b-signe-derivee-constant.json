@@ -1,0 +1,240 @@
+{
+	"id": "49f7c1d6-7a85-490e-a73b-37d183ca9b4d",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-283"
+	},
+	"title": "Étudier le signe d'une dérivée : cas 2",
+	"description": "Second degré sans racine : quatre réponses proposées.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ a pour dérivée $f'(x)={{eval:a*x^2-2*a*h*x+a*h^2+m}}$.\n\n$f'(x)$ est :\n\n```choix\n- strictement {{if:a>0|positif|négatif}} pour tout réel $x$\n- strictement {{if:a>0|négatif|positif}} pour tout réel $x$\n- {{if:a>0|négatif|positif}} avant ${{h}}$, {{if:a>0|positif|négatif}} après ${{h}}$\n- {{if:a>0|positif|négatif}} partout, et nul seulement en ${{h}}$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "h",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a*j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe contraire",
+							"message": "Sans racine, le trinôme garde le signe du coefficient de $x^2$."
+						},
+						{
+							"answer": "2",
+							"label": "Change de signe",
+							"message": "Calcule le discriminant : ce trinôme ne s'annule pas."
+						},
+						{
+							"answer": "3",
+							"label": "S'annule",
+							"message": "Calcule le discriminant : ce trinôme ne s'annule pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\Delta={{eval:-2*a*h;()}}^2-4\\times{{a;()}}\\times{{eval:a*h^2+m;()}}={{eval:-4*a*m}}$ : il est strictement négatif, $f'(x)$ ne s'annule pas.",
+					"$f'(x)$ garde le signe de ${{a}}$ : $f'(x)$ est strictement {{if:a>0|positif|négatif}} pour tout réel $x$."
+				]
+			},
+			"hint": "Ce trinôme a-t-il des racines ?"
+		},
+		{
+			"statement": "Une fonction $f$ a pour dérivée $f'(x)={{eval:a*x^2+m}}$.\n\n$f'(x)$ est :\n\n```choix\n- strictement {{if:a>0|positif|négatif}} pour tout réel $x$\n- strictement {{if:a>0|négatif|positif}} pour tout réel $x$\n- {{if:a>0|négatif|positif}} avant $0$, {{if:a>0|positif|négatif}} après $0$\n- {{if:a>0|positif|négatif}} partout, et nul seulement en $0$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "j",
+					"expression": "1..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a*j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe contraire",
+							"message": "Sans racine, le trinôme garde le signe du coefficient de $x^2$."
+						},
+						{
+							"answer": "2",
+							"label": "Change de signe",
+							"message": "Calcule le discriminant : ce trinôme ne s'annule pas."
+						},
+						{
+							"answer": "3",
+							"label": "S'annule",
+							"message": "Calcule le discriminant : ce trinôme ne s'annule pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2\\geqslant0$ : ${{eval:a*x^2}}$ et ${{m}}$ ont le même signe, $f'(x)$ ne s'annule pas.",
+					"$f'(x)$ est strictement {{if:a>0|positif|négatif}} pour tout réel $x$."
+				]
+			},
+			"hint": "Quel est le signe de $x^2$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"j": "1",
+				"m": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"j": "1",
+				"m": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans racine, le trinôme garde le signe du coefficient de $x^2$."
+			}
+		},
+		{
+			"description": "Change de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"j": "1",
+				"m": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le discriminant : ce trinôme ne s'annule pas."
+			}
+		},
+		{
+			"description": "S'annule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"j": "1",
+				"m": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le discriminant : ce trinôme ne s'annule pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"j": "3",
+				"m": "-6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"j": "3",
+				"m": "-6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans racine, le trinôme garde le signe du coefficient de $x^2$."
+			}
+		},
+		{
+			"description": "Change de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"j": "3",
+				"m": "-6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le discriminant : ce trinôme ne s'annule pas."
+			}
+		},
+		{
+			"description": "S'annule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"j": "3",
+				"m": "-6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le discriminant : ce trinôme ne s'annule pas."
+			}
+		}
+	]
+}

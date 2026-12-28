@@ -1,0 +1,276 @@
+{
+	"id": "d195dbfb-126a-4081-a7b5-77ca44c70328",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TSPE-404"
+	},
+	"title": "Trouver les asymptotes d'une courbe : cas 3",
+	"description": "Deux asymptotes horizontales.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}\\mathrm{e}^{x}{{b;+}} }{\\mathrm{e}^{x}+{{d}}}$.\n\nLa courbe de $f$ a deux asymptotes horizontales. Donne leurs équations.\n\nEn $-\\infty$ : $?$\n\nEn $+\\infty$ : $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:m*d"
+				}
+			],
+			"conditions": ["a != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{m}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{a}}",
+							"label": "Côtés échangés",
+							"message": "C'est l'asymptote en $+\\infty$ : en $-\\infty$, l'exponentielle tend vers $0$."
+						},
+						{
+							"answer": "y={{b}}",
+							"label": "Dénominateur oublié",
+							"message": "Le dénominateur tend vers ${{d}}$ : il faut diviser."
+						}
+					],
+					"answerKind": "equation"
+				},
+				{
+					"expectedAnswer": "y={{a}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{m}}",
+							"label": "Côtés échangés",
+							"message": "C'est l'asymptote en $-\\infty$ : en $+\\infty$, l'exponentielle devient très grande."
+						},
+						{
+							"answer": "x={{a}}",
+							"label": "Axes échangés",
+							"message": "Une asymptote horizontale a une équation de la forme $y=k$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ : $f(x)$ tend vers ${{m}}$, quotient de ${{b}}$ par ${{d}}$. L'asymptote a pour équation $y={{m}}$.",
+					"En $+\\infty$, on factorise par $\\mathrm{e}^x$ et on simplifie : $f(x)$ tend vers ${{a}}$. L'asymptote a pour équation $y={{a}}$."
+				]
+			},
+			"hint": "Cherche la limite en $-\\infty$, puis en $+\\infty$ : l'exponentielle ne se comporte pas de la même façon."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{\\mathrm{e}^{x}+1}$.\n\nLa courbe de $f$ a deux asymptotes horizontales. Donne leurs équations.\n\nEn $-\\infty$ : $?$\n\nEn $+\\infty$ : $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:a+k}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{a}}",
+							"label": "Côtés échangés",
+							"message": "C'est l'asymptote en $+\\infty$ : en $-\\infty$, l'exponentielle tend vers $0$."
+						},
+						{
+							"answer": "x={{eval:a+k}}",
+							"label": "Axes échangés",
+							"message": "Une asymptote horizontale a une équation de la forme $y=k$."
+						}
+					],
+					"answerKind": "equation"
+				},
+				{
+					"expectedAnswer": "y={{a}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:a+k}}",
+							"label": "Côtés échangés",
+							"message": "C'est l'asymptote en $-\\infty$ : en $+\\infty$, l'exponentielle devient très grande."
+						},
+						{
+							"answer": "x={{a}}",
+							"label": "Axes échangés",
+							"message": "Une asymptote horizontale a une équation de la forme $y=k$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ : le dénominateur tend vers $1$, donc $f(x)$ tend vers ${{eval:a+k}}$. L'asymptote a pour équation $y={{eval:a+k}}$.",
+					"En $+\\infty$, le quotient tend vers $0$ : $f(x)$ tend vers ${{a}}$. L'asymptote a pour équation $y={{a}}$."
+				]
+			},
+			"hint": "Cherche la limite en $-\\infty$, puis en $+\\infty$ : l'exponentielle ne se comporte pas de la même façon."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "-2",
+				"d": "4",
+				"b": "-8"
+			},
+			"answers": ["y=-2", "y=3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "-2",
+				"d": "4",
+				"b": "-8"
+			},
+			"answers": ["y=3", "y=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'asymptote en $+\\infty$ : en $-\\infty$, l'exponentielle tend vers $0$."
+			}
+		},
+		{
+			"description": "Dénominateur oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "-2",
+				"d": "4",
+				"b": "-8"
+			},
+			"answers": ["y=-8", "y=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur tend vers $4$ : il faut diviser."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "-2",
+				"d": "4",
+				"b": "-8"
+			},
+			"answers": ["y=-2", "y=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'asymptote en $-\\infty$ : en $+\\infty$, l'exponentielle devient très grande."
+			}
+		},
+		{
+			"description": "Axes échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "-2",
+				"d": "4",
+				"b": "-8"
+			},
+			"answers": ["y=-2", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale a une équation de la forme $y = k$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-5"
+			},
+			"answers": ["y=-2", "y=3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-5"
+			},
+			"answers": ["y=3", "y=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'asymptote en $+\\infty$ : en $-\\infty$, l'exponentielle tend vers $0$."
+			}
+		},
+		{
+			"description": "Axes échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-5"
+			},
+			"answers": ["x=-2", "y=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale a une équation de la forme $y = k$."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-5"
+			},
+			"answers": ["y=-2", "y=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'asymptote en $-\\infty$ : en $+\\infty$, l'exponentielle devient très grande."
+			}
+		},
+		{
+			"description": "Axes échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-5"
+			},
+			"answers": ["y=-2", "x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale a une équation de la forme $y = k$."
+			}
+		}
+	]
+}

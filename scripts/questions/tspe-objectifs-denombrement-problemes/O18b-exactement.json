@@ -1,0 +1,284 @@
+{
+	"id": "bbd57cc1-ee87-4102-b964-8e6cd954bf48",
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Compter les cas où il y a « exactement » un nombre donné : cas 2",
+	"description": "Liste où un signe apparaît exactement deux fois.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un code est formé de ${{k}}$ chiffres de $0$ à $9$, qui peuvent se répéter.\n\nLe nombre de codes qui contiennent **exactement** deux fois le chiffre $7$ est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(k,2)*9^(k-2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:9^(k-2)}}",
+							"label": "Places oubliées",
+							"message": "Tu as oublié de choisir les places des deux signes imposés."
+						},
+						{
+							"answer": "{{eval:binom(k,2)*10^(k-2)}}",
+							"label": "Signe imposé partout permis",
+							"message": "Aux autres places, le signe imposé est interdit : sinon il apparaitrait plus de deux fois."
+						},
+						{
+							"answer": "{{eval:k*(k-1)*9^(k-2)}}",
+							"label": "Ordre compté",
+							"message": "Les deux signes imposés sont identiques : les échanger ne donne pas une autre liste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux places du chiffre $7$ : $\\dbinom{ {{k}} }{2}={{eval:binom(k,2)}}$ choix.",
+					"Chacune des ${{eval:k-2}}$ autres places a $9$ possibilités : $9^{ {{eval:k-2}} }={{eval:9^(k-2)}}$.",
+					"On multiplie : ${{eval:binom(k,2)}}\\times{{eval:9^(k-2)}}={{eval:binom(k,2)*9^(k-2)}}$."
+				]
+			},
+			"hint": "Choisis d'abord les deux places du signe imposé, puis remplis les autres places."
+		},
+		{
+			"statement": "On lance ${{k}}$ fois un dé à six faces et on note les résultats dans l'ordre.\n\nLe nombre de résultats qui contiennent **exactement** deux six est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(k,2)*5^(k-2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5^(k-2)}}",
+							"label": "Places oubliées",
+							"message": "Tu as oublié de choisir les places des deux signes imposés."
+						},
+						{
+							"answer": "{{eval:binom(k,2)*6^(k-2)}}",
+							"label": "Signe imposé partout permis",
+							"message": "Aux autres places, le signe imposé est interdit : sinon il apparaitrait plus de deux fois."
+						},
+						{
+							"answer": "{{eval:k*(k-1)*5^(k-2)}}",
+							"label": "Ordre compté",
+							"message": "Les deux signes imposés sont identiques : les échanger ne donne pas une autre liste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux places des six : $\\dbinom{ {{k}} }{2}={{eval:binom(k,2)}}$ choix.",
+					"Chacune des ${{eval:k-2}}$ autres places a $5$ possibilités : $5^{ {{eval:k-2}} }={{eval:5^(k-2)}}$.",
+					"On multiplie : ${{eval:binom(k,2)}}\\times{{eval:5^(k-2)}}={{eval:binom(k,2)*5^(k-2)}}$."
+				]
+			},
+			"hint": "Choisis d'abord les deux places du signe imposé, puis remplis les autres places."
+		},
+		{
+			"statement": "Un brin d'ADN est une suite de bases, chacune choisie parmi A, C, G et T.\n\nLe nombre de brins de ${{k}}$ bases qui contiennent **exactement** deux fois la base A est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(k,2)*3^(k-2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3^(k-2)}}",
+							"label": "Places oubliées",
+							"message": "Tu as oublié de choisir les places des deux signes imposés."
+						},
+						{
+							"answer": "{{eval:binom(k,2)*4^(k-2)}}",
+							"label": "Signe imposé partout permis",
+							"message": "Aux autres places, le signe imposé est interdit : sinon il apparaitrait plus de deux fois."
+						},
+						{
+							"answer": "{{eval:k*(k-1)*3^(k-2)}}",
+							"label": "Ordre compté",
+							"message": "Les deux signes imposés sont identiques : les échanger ne donne pas une autre liste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux places de la base A : $\\dbinom{ {{k}} }{2}={{eval:binom(k,2)}}$ choix.",
+					"Chacune des ${{eval:k-2}}$ autres places a $3$ possibilités : $3^{ {{eval:k-2}} }={{eval:3^(k-2)}}$.",
+					"On multiplie : ${{eval:binom(k,2)}}\\times{{eval:3^(k-2)}}={{eval:binom(k,2)*3^(k-2)}}$."
+				]
+			},
+			"hint": "Choisis d'abord les deux places du signe imposé, puis remplis les autres places."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["486"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Places oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de choisir les places des deux signes imposés."
+			}
+		},
+		{
+			"description": "Signe imposé partout permis",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aux autres places, le signe imposé est interdit : sinon il apparaitrait plus de deux fois."
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["972"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux signes imposés sont identiques : les échanger ne donne pas une autre liste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Places oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de choisir les places des deux signes imposés."
+			}
+		},
+		{
+			"description": "Signe imposé partout permis",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["216"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aux autres places, le signe imposé est interdit : sinon il apparaitrait plus de deux fois."
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux signes imposés sont identiques : les échanger ne donne pas une autre liste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["270"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Places oubliées",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de choisir les places des deux signes imposés."
+			}
+		},
+		{
+			"description": "Signe imposé partout permis",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["640"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aux autres places, le signe imposé est interdit : sinon il apparaitrait plus de deux fois."
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["540"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux signes imposés sont identiques : les échanger ne donne pas une autre liste."
+			}
+		}
+	]
+}

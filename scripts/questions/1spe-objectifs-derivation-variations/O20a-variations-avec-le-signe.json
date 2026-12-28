@@ -1,0 +1,350 @@
+{
+	"id": "f4aa8965-d8c7-4689-a1c9-ce5b72d5fb73",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-281"
+	},
+	"title": "Trouver les variations avec le signe de la dérivée",
+	"description": "Quatre réponses proposées, dont un zéro sans changement de signe.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le signe de la dérivée d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:w>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|-|+}}\n```\n\nLa fonction $f$ est :\n\n```choix\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|croissante|décroissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|décroissante|croissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|croissante|décroissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;+\\infty[$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-5..0"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Change à chaque zéro",
+							"message": "En l'un des deux zéros, $f'(x)$ ne change pas de signe : le sens de variation n'y change pas."
+						},
+						{
+							"answer": "1",
+							"label": "Sens inversé",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+						},
+						{
+							"answer": "3",
+							"label": "Change au premier zéro",
+							"message": "Compare le signe de $f'(x)$ avant et après chacun des deux zéros."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur chaque intervalle, $f$ est croissante si $f'(x)$ est positif, décroissante si $f'(x)$ est négatif.",
+					"En ${{p}}$, $f'(x)$ s'annule sans changer de signe : $f$ ne change de sens de variation qu'en ${{q}}$."
+				]
+			},
+			"hint": "$f$ est croissante là où sa dérivée est positive."
+		},
+		{
+			"statement": "Voici le signe de la dérivée d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:w>0|-|+}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|-|+}}\n```\n\nLa fonction $f$ est :\n\n```choix\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|croissante|décroissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|décroissante|croissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|croissante|décroissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;+\\infty[$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-5..0"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Change à chaque zéro",
+							"message": "En l'un des deux zéros, $f'(x)$ ne change pas de signe : le sens de variation n'y change pas."
+						},
+						{
+							"answer": "1",
+							"label": "Sens inversé",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+						},
+						{
+							"answer": "2",
+							"label": "Change au second zéro",
+							"message": "Compare le signe de $f'(x)$ avant et après chacun des deux zéros."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur chaque intervalle, $f$ est croissante si $f'(x)$ est positif, décroissante si $f'(x)$ est négatif.",
+					"En ${{q}}$, $f'(x)$ s'annule sans changer de signe : $f$ ne change de sens de variation qu'en ${{p}}$."
+				]
+			},
+			"hint": "$f$ est croissante là où sa dérivée est positive."
+		},
+		{
+			"statement": "Voici le signe de la dérivée d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:w>0|-|+}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|+|-}}\n```\n\nLa fonction $f$ est :\n\n```choix\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|croissante|décroissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|décroissante|croissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|croissante|décroissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;+\\infty[$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-5..0"
+				},
+				{
+					"name": "d",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens inversé",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+						},
+						{
+							"answer": "2",
+							"label": "Change au second zéro",
+							"message": "Compare le signe de $f'(x)$ avant et après chacun des deux zéros."
+						},
+						{
+							"answer": "3",
+							"label": "Change au premier zéro",
+							"message": "Compare le signe de $f'(x)$ avant et après chacun des deux zéros."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur chaque intervalle, $f$ est croissante si $f'(x)$ est positif, décroissante si $f'(x)$ est négatif.",
+					"$f'(x)$ change de signe en ${{p}}$ et en ${{q}}$ : $f$ change de sens de variation en ces deux nombres."
+				]
+			},
+			"hint": "$f$ est croissante là où sa dérivée est positive."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Change à chaque zéro",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En l'un des deux zéros, $f'\\left( x \\right)$ ne change pas de signe : le sens de variation n'y change pas."
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+			}
+		},
+		{
+			"description": "Change au premier zéro",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le signe de $f'\\left( x \\right)$ avant et après chacun des deux zéros."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Change à chaque zéro",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En l'un des deux zéros, $f'\\left( x \\right)$ ne change pas de signe : le sens de variation n'y change pas."
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+			}
+		},
+		{
+			"description": "Change au second zéro",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le signe de $f'\\left( x \\right)$ avant et après chacun des deux zéros."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+			}
+		},
+		{
+			"description": "Change au second zéro",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le signe de $f'\\left( x \\right)$ avant et après chacun des deux zéros."
+			}
+		},
+		{
+			"description": "Change au premier zéro",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2",
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le signe de $f'\\left( x \\right)$ avant et après chacun des deux zéros."
+			}
+		}
+	]
+}

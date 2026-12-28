@@ -1,0 +1,483 @@
+{
+	"id": "619728ff-a115-4944-baa6-42e3401af954",
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-269"
+	},
+	"title": "Interpréter un nombre dérivé en situation",
+	"description": "Vitesse, cout marginal, grandeur qui monte ou qui baisse.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La position d'un mobile à l'instant $t$ (en secondes) est $f(t)$ (en mètres). On a $f'({{u}})={{w}}$. Cela signifie que :\n\n```choix\n- à l'instant ${{u}}$ s, la vitesse du mobile est de ${{w}}$ m/s\n- en ${{u}}$ s, le mobile a parcouru ${{w}}$ m\n- entre $0$ et ${{u}}$ s, la vitesse moyenne du mobile est de ${{w}}$ m/s\n- à l'instant ${{w}}$ s, la vitesse du mobile est de ${{u}}$ m/s\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "w",
+					"expression": "10..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Distance",
+							"message": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+						},
+						{
+							"answer": "2",
+							"label": "Vitesse moyenne",
+							"message": "Le nombre dérivé décrit ce qui se passe à cet instant, pas l'évolution depuis le début."
+						},
+						{
+							"answer": "3",
+							"label": "Échange",
+							"message": "Tu as échangé les deux nombres : celui entre parenthèses est l'instant ou la quantité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$f'({{u}})$ est la vitesse instantanée à l'instant ${{u}}$ s : ${{w}}$ m/s."]
+			},
+			"hint": "Le nombre dérivé est une vitesse de variation."
+		},
+		{
+			"statement": "Le cout de production de $q$ objets est $C(q)$, en euros. On a $C'({{n}})={{k}}$. Cela signifie que :\n\n```choix\n- produire un objet de plus, au-delà de ${{n}}$, coute environ ${{k}}~\\unit{€}$\n- produire ${{n}}$ objets coute ${{k}}~\\unit{€}$\n- pour ${{n}}$ objets, chaque objet coute en moyenne ${{k}}~\\unit{€}$\n- produire ${{k}}$ objets coute ${{n}}~\\unit{€}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "100|200|500"
+				},
+				{
+					"name": "k",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Cout total",
+							"message": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+						},
+						{
+							"answer": "2",
+							"label": "Cout moyen",
+							"message": "Ce serait un cout moyen : le nombre dérivé concerne l'objet suivant."
+						},
+						{
+							"answer": "3",
+							"label": "Échange",
+							"message": "Tu as échangé les deux nombres : celui entre parenthèses est l'instant ou la quantité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C'({{n}})$ est le cout marginal : l'objet suivant coute environ ${{k}}~\\unit{€}$."
+				]
+			},
+			"hint": "Le nombre dérivé est une vitesse de variation."
+		},
+		{
+			"statement": "La température d'un café, en °C, est $T(t)$ au bout de $t$ minutes. On a $T'({{u}})=-{{w}}$. Cela signifie que :\n\n```choix\n- au bout de ${{u}}$ min, la température baisse d'environ ${{w}}$ °C par minute\n- au bout de ${{u}}$ min, la température est de $-{{w}}$ °C\n- en ${{u}}$ min, la température a baissé de ${{w}}$ °C\n- au bout de ${{u}}$ min, la température augmente d'environ ${{w}}$ °C par minute\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "5..12"
+				},
+				{
+					"name": "w",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Valeur",
+							"message": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+						},
+						{
+							"answer": "2",
+							"label": "Depuis le début",
+							"message": "Le nombre dérivé décrit ce qui se passe à cet instant, pas l'évolution depuis le début."
+						},
+						{
+							"answer": "3",
+							"label": "Sens",
+							"message": "Le nombre dérivé est négatif : la grandeur diminue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T'({{u}})$ est la vitesse d'évolution de la température à cet instant ; elle est négative : la température baisse d'environ ${{w}}$ °C par minute."
+				]
+			},
+			"hint": "Le nombre dérivé est une vitesse de variation."
+		},
+		{
+			"statement": "Le volume d'eau d'une cuve qui se vide, en litres, est $V(t)$ au bout de $t$ minutes. On a $V'({{u}})=-{{w}}$. Cela signifie que :\n\n```choix\n- au bout de ${{u}}$ min, la cuve perd environ ${{w}}$ L par minute\n- au bout de ${{u}}$ min, il reste ${{w}}$ L dans la cuve\n- en ${{u}}$ min, la cuve a perdu ${{w}}$ L\n- au bout de ${{u}}$ min, la cuve gagne environ ${{w}}$ L par minute\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "5..20"
+				},
+				{
+					"name": "w",
+					"expression": "25..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Valeur",
+							"message": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+						},
+						{
+							"answer": "2",
+							"label": "Depuis le début",
+							"message": "Le nombre dérivé décrit ce qui se passe à cet instant, pas l'évolution depuis le début."
+						},
+						{
+							"answer": "3",
+							"label": "Sens",
+							"message": "Le nombre dérivé est négatif : la grandeur diminue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V'({{u}})$ est la vitesse d'évolution du volume à cet instant ; elle est négative : la cuve perd environ ${{w}}$ L par minute."
+				]
+			},
+			"hint": "Le nombre dérivé est une vitesse de variation."
+		},
+		{
+			"statement": "La température d'un four, en °C, est $T(t)$ au bout de $t$ minutes. On a $T'({{u}})={{w}}$. Cela signifie que :\n\n```choix\n- au bout de ${{u}}$ min, la température augmente d'environ ${{w}}$ °C par minute\n- au bout de ${{u}}$ min, la température est de ${{w}}$ °C\n- en ${{u}}$ min, la température a augmenté de ${{w}}$ °C\n- la température augmente de ${{w}}$ °C toutes les ${{u}}$ min\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "10..20"
+				},
+				{
+					"name": "w",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Valeur",
+							"message": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+						},
+						{
+							"answer": "2",
+							"label": "Depuis le début",
+							"message": "Le nombre dérivé décrit ce qui se passe à cet instant, pas l'évolution depuis le début."
+						},
+						{
+							"answer": "3",
+							"label": "Durée",
+							"message": "La vitesse est donnée par minute."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T'({{u}})$ est la vitesse d'évolution de la température à cet instant : environ ${{w}}$ °C de plus par minute."
+				]
+			},
+			"hint": "Le nombre dérivé est une vitesse de variation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+			}
+		},
+		{
+			"description": "Vitesse moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre dérivé décrit ce qui se passe à cet instant, pas l'évolution depuis le début."
+			}
+		},
+		{
+			"description": "Échange",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : celui entre parenthèses est l'instant ou la quantité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "200",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cout total",
+			"variationIndex": 1,
+			"variables": {
+				"n": "200",
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+			}
+		},
+		{
+			"description": "Cout moyen",
+			"variationIndex": 1,
+			"variables": {
+				"n": "200",
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce serait un cout moyen : le nombre dérivé concerne l'objet suivant."
+			}
+		},
+		{
+			"description": "Échange",
+			"variationIndex": 1,
+			"variables": {
+				"n": "200",
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux nombres : celui entre parenthèses est l'instant ou la quantité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "10",
+				"w": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur",
+			"variationIndex": 2,
+			"variables": {
+				"u": "10",
+				"w": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+			}
+		},
+		{
+			"description": "Depuis le début",
+			"variationIndex": 2,
+			"variables": {
+				"u": "10",
+				"w": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre dérivé décrit ce qui se passe à cet instant, pas l'évolution depuis le début."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"u": "10",
+				"w": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre dérivé est négatif : la grandeur diminue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"u": "10",
+				"w": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur",
+			"variationIndex": 3,
+			"variables": {
+				"u": "10",
+				"w": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+			}
+		},
+		{
+			"description": "Depuis le début",
+			"variationIndex": 3,
+			"variables": {
+				"u": "10",
+				"w": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre dérivé décrit ce qui se passe à cet instant, pas l'évolution depuis le début."
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 3,
+			"variables": {
+				"u": "10",
+				"w": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre dérivé est négatif : la grandeur diminue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"u": "12",
+				"w": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur",
+			"variationIndex": 4,
+			"variables": {
+				"u": "12",
+				"w": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce serait la valeur de la fonction : le nombre dérivé dit à quelle vitesse elle varie."
+			}
+		},
+		{
+			"description": "Depuis le début",
+			"variationIndex": 4,
+			"variables": {
+				"u": "12",
+				"w": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre dérivé décrit ce qui se passe à cet instant, pas l'évolution depuis le début."
+			}
+		},
+		{
+			"description": "Durée",
+			"variationIndex": 4,
+			"variables": {
+				"u": "12",
+				"w": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La vitesse est donnée par minute."
+			}
+		}
+	]
+}

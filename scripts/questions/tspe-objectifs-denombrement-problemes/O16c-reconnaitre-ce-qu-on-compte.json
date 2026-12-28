@@ -1,0 +1,316 @@
+{
+	"id": "1eccbd68-3eca-48ff-bfc8-c1dae86aba50",
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-318"
+	},
+	"title": "Reconnaître ce qu'on compte : cas 3",
+	"description": "Ni ordre ni répétition.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une entraineuse choisit ${{k}}$ joueurs parmi ${{n}}$ pour former une équipe, sans leur donner de poste. On veut compter les équipes possibles.\n\nCe que l'on compte, ce sont :\n\n```choix\n- des combinaisons\n- des listes où une répétition est possible\n- des listes sans répétition\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..16"
+				},
+				{
+					"name": "k",
+					"expression": "5..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Des listes où une répétition est possible",
+							"message": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+						},
+						{
+							"answer": "2",
+							"label": "Des listes sans répétition",
+							"message": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une équipe est un groupe de joueurs différents, sans ordre : ce sont des combinaisons."
+				]
+			},
+			"hint": "Pose-toi deux questions : l'ordre compte-t-il ? Le même élément peut-il servir deux fois ?"
+		},
+		{
+			"statement": "On prend en même temps ${{k}}$ jetons dans un sac qui contient ${{n}}$ jetons numérotés. On veut compter les tirages possibles.\n\nCe que l'on compte, ce sont :\n\n```choix\n- des combinaisons\n- des listes où une répétition est possible\n- des listes sans répétition\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..20"
+				},
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Des listes où une répétition est possible",
+							"message": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+						},
+						{
+							"answer": "2",
+							"label": "Des listes sans répétition",
+							"message": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les jetons sont pris en même temps : ils sont différents et sans ordre. Ce sont des combinaisons."
+				]
+			},
+			"hint": "Pose-toi deux questions : l'ordre compte-t-il ? Le même élément peut-il servir deux fois ?"
+		},
+		{
+			"statement": "Une salade de fruits se fait avec ${{k}}$ fruits différents choisis parmi ${{n}}$. On veut compter les salades possibles.\n\nCe que l'on compte, ce sont :\n\n```choix\n- des combinaisons\n- des listes où une répétition est possible\n- des listes sans répétition\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..12"
+				},
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Des listes où une répétition est possible",
+							"message": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+						},
+						{
+							"answer": "2",
+							"label": "Des listes sans répétition",
+							"message": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Mélanger les mêmes fruits dans un autre ordre donne la même salade : ce sont des combinaisons."
+				]
+			},
+			"hint": "Pose-toi deux questions : l'ordre compte-t-il ? Le même élément peut-il servir deux fois ?"
+		},
+		{
+			"statement": "Dans une ville, ${{n}}$ stations de vélos sont reliées deux à deux par une piste. On veut compter les pistes.\n\nCe que l'on compte, ce sont :\n\n```choix\n- des combinaisons\n- des listes où une répétition est possible\n- des listes sans répétition\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Des listes où une répétition est possible",
+							"message": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+						},
+						{
+							"answer": "2",
+							"label": "Des listes sans répétition",
+							"message": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une piste relie deux stations différentes, et de A à B ou de B à A c'est la même : ce sont des combinaisons."
+				]
+			},
+			"hint": "Pose-toi deux questions : l'ordre compte-t-il ? Le même élément peut-il servir deux fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Des listes où une répétition est possible",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+			}
+		},
+		{
+			"description": "Des listes sans répétition",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Des listes où une répétition est possible",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+			}
+		},
+		{
+			"description": "Des listes sans répétition",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Des listes où une répétition est possible",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+			}
+		},
+		{
+			"description": "Des listes sans répétition",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Des listes où une répétition est possible",
+			"variationIndex": 3,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+			}
+		},
+		{
+			"description": "Des listes sans répétition",
+			"variationIndex": 3,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre ne compte pas : échanger deux éléments ne change rien."
+			}
+		}
+	]
+}

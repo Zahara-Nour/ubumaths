@@ -20,6 +20,10 @@
   serveur (`requireConsent`) vérifie le consentement ; aucune règle de la base ne le lit, donc un élève
   qui écrit directement à la base le contourne (prouvé pour les essais Python, étendue non mesurée).
   Phase 0 : lister les tables écrites par un élève, puis question d'accès.
+- **Fiches des élèves : ce qu'un élève lit de celles des autres** (David, 2026-12-28, sujet RGPD ;
+  suite de #4753). Commencer par un relevé, sans rien changer : quelles pages lisent quelles colonnes
+  de `profiles` pour un autre que soi (chat, amis, Marché, jeux…). Puis montrer la liste à David,
+  phase 0, et seulement après le code. Sujet proposé : `fiches-entre-eleves`.
 
 ## Élèves : travail et révision
 
@@ -191,6 +195,14 @@
 
 ## Royaume, social
 
+- **Avatar : image personnelle payée en gidouilles, validée par le prof** (David, 2026-12-28 ; son idée de
+  départ : acheter le droit de montrer son avatar Google ou celui d'un autre service). Piste proposée :
+  l'élève envoie une image depuis son appareil ; le prof l'accepte ou la refuse **avant** que quiconque la
+  voie, un refus rend les gidouilles ; Chiphre garde sa copie. Pas de lien vers un service extérieur :
+  l'image y change sans contrôle après validation (vu avec les photos Google, retirées de l'affichage par
+  #4774). À trancher en phase 0 : « pas de photo de soi », consentement parental, qui voit l'image,
+  effacement, prix. Avant, plus simple : le catalogue de la boutique d'avatars est **vide** en prod (0
+  avatar au 2026-12-28), il manque les images et les prix ([boutique-avatars](boutique-avatars-progress.md)).
 - **Le code de l'Ordre** (2026-11-17) : calcul du grade et des galons, affichage, cérémonie. Règle :
   `docs/Chiphres/lore-pataphysique.md` § VII. À trancher : qui voit le grade, galons au plus, points
   de l'année d'avant. Journal : [ordre-grande-passoire](../archive/wip/ordre-grande-passoire-progress.md).
@@ -239,7 +251,8 @@
   n'est cassé, mais Svelte 5.63 signale environ 1 900 avertissements. À faire **quand peu de
   worktrees sont ouverts** (des centaines de fichiers touchés), une PR par étape :
   1. **`prettier` 3.10 et `prettier-plugin-svelte` 4.2**, écartés de #4670 : environ 330 fichiers à
-     reformater. D'ici là, la PR Dependabot qui les contient reste rouge au lint ;
+     reformater. D'ici là, la PR Dependabot qui les contient reste rouge au lint, et retient
+     les autres paquets du même groupe (`vite` dans #4747, 2026-12-28) ;
   2. **`{@const x = …}` → `{const x = $derived(…)}`** : 1 343 dans 283 fichiers, conversion
      automatique `npx sv migrate const`. Vérifier d'abord que `prettier` met bien en forme la
      nouvelle écriture ;

@@ -1,0 +1,403 @@
+{
+	"migration": "supabase/migrations/20261228103658_questions_tspe_objectifs_denombrement_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "2f7df238-470d-4c88-b192-6d4d47d8b1b8",
+			"title": "Reconnaître les éléments d'un produit cartésien : cas 1",
+			"fichier": "tspe-objectifs-denombrement-principes/O1a-elements-produit-cartesien.json",
+			"branche": "Ensembles",
+			"notion": "Cardinal et produit cartésien",
+			"sousNotion": "produit cartésien",
+			"points": ["TSPE-540"]
+		},
+		{
+			"id": "0f524b2e-2ca7-494e-a8bc-5384dfccdb0c",
+			"title": "Reconnaître les éléments d'un produit cartésien : cas 2",
+			"fichier": "tspe-objectifs-denombrement-principes/O1b-elements-carre-cartesien.json",
+			"branche": "Ensembles",
+			"notion": "Cardinal et produit cartésien",
+			"sousNotion": "produit cartésien",
+			"points": ["TSPE-540"]
+		},
+		{
+			"id": "66252b12-7d22-4700-b7ba-6cf1b2f6e422",
+			"title": "Choisir une représentation : cas 1",
+			"fichier": "tspe-objectifs-denombrement-principes/O2a-representation.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-317"]
+		},
+		{
+			"id": "1ea7b6d7-cde8-403a-8dc3-280a315463ae",
+			"title": "Choisir une représentation : cas 2",
+			"fichier": "tspe-objectifs-denombrement-principes/O2b-representation.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-317"]
+		},
+		{
+			"id": "a7dc7384-0792-45b9-ae99-4f42e982704e",
+			"title": "Choisir une représentation : cas 3",
+			"fichier": "tspe-objectifs-denombrement-principes/O2c-representation.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-317"]
+		},
+		{
+			"id": "29cae212-8131-489e-842d-21ad93bce812",
+			"title": "Compter les éléments d'une réunion : cas 1",
+			"fichier": "tspe-objectifs-denombrement-principes/O3a-reunion.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "principes additif et multiplicatif",
+			"points": ["TSPE-305"]
+		},
+		{
+			"id": "90d99088-e6b1-4cf3-ba02-2c6927294898",
+			"title": "Compter les éléments d'une réunion : cas 2",
+			"fichier": "tspe-objectifs-denombrement-principes/O3b-reunion.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "principes additif et multiplicatif",
+			"points": ["TSPE-305"]
+		},
+		{
+			"id": "7ededff6-8cbe-48bc-8037-0d81f88400d5",
+			"title": "Compter les résultats de plusieurs choix : cas 1",
+			"fichier": "tspe-objectifs-denombrement-principes/O4a-choix-successifs.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "principes additif et multiplicatif",
+			"points": ["TSPE-306"]
+		},
+		{
+			"id": "e9f334e0-80f6-47a1-9ade-59017a4ff2ba",
+			"title": "Compter les résultats de plusieurs choix : cas 2",
+			"fichier": "tspe-objectifs-denombrement-principes/O4b-choix-successifs.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "principes additif et multiplicatif",
+			"points": ["TSPE-306"]
+		},
+		{
+			"id": "43e4c22f-c722-4964-8cc6-fe26f0267b96",
+			"title": "Compter des listes avec répétition : cas 1",
+			"fichier": "tspe-objectifs-denombrement-principes/O5a-listes-avec-repetition.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "k-uplets",
+			"points": ["TSPE-307"]
+		},
+		{
+			"id": "8a7cfeaf-c5ad-47ca-ab4c-838ec4b4faa6",
+			"title": "Compter des listes avec répétition : cas 2",
+			"fichier": "tspe-objectifs-denombrement-principes/O5b-listes-avec-repetition.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "k-uplets",
+			"points": ["TSPE-307"]
+		},
+		{
+			"id": "bcc62a69-1484-4e9f-b4e7-3ae6966b4e22",
+			"title": "Compter les parties d'un ensemble : cas 1",
+			"fichier": "tspe-objectifs-denombrement-principes/O6a-parties.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "parties d'un ensemble",
+			"points": ["TSPE-308"]
+		},
+		{
+			"id": "ae364c14-d265-4f8e-8ef4-7b9415d72dac",
+			"title": "Compter les parties d'un ensemble : cas 2",
+			"fichier": "tspe-objectifs-denombrement-principes/O6b-parties.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "parties d'un ensemble",
+			"points": ["TSPE-308"]
+		},
+		{
+			"id": "670ccd40-ea0b-40ec-8a4b-76bfa02aa190",
+			"title": "Compter les façons de choisir quand l'ordre ne compte pas",
+			"fichier": "tspe-objectifs-denombrement-listes/O10-choisir-sans-ordre.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "combinaisons",
+			"points": ["TSPE-312"]
+		},
+		{
+			"id": "b23143c0-bf45-4d63-bf4a-58bc4c65866b",
+			"title": "Compter des mots écrits avec deux lettres",
+			"fichier": "tspe-objectifs-denombrement-listes/O11a-mots-de-deux-lettres.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "combinaisons",
+			"points": ["TSPE-545"]
+		},
+		{
+			"id": "8ff58815-fc14-4fcc-a3a5-1cf4b34da2cf",
+			"title": "Compter des chemins sur un quadrillage",
+			"fichier": "tspe-objectifs-denombrement-listes/O11b-chemins-sur-un-quadrillage.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "combinaisons",
+			"points": ["TSPE-546"]
+		},
+		{
+			"id": "1a524908-7136-47d3-8fb2-fcb3c13d798b",
+			"title": "Simplifier une expression avec des factorielles : cas 1",
+			"fichier": "tspe-objectifs-denombrement-listes/O7a-simplifier-factorielles.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "factorielle",
+			"points": ["TSPE-310"]
+		},
+		{
+			"id": "9bb66e76-9c47-4010-bb9f-37deec3749b0",
+			"title": "Simplifier une expression avec des factorielles : cas 2",
+			"fichier": "tspe-objectifs-denombrement-listes/O7b-simplifier-factorielles.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "factorielle",
+			"points": ["TSPE-310"]
+		},
+		{
+			"id": "74f1add3-5530-4f1e-9d0f-954a6fc2e246",
+			"title": "Compter des listes sans répétition : cas 1",
+			"fichier": "tspe-objectifs-denombrement-listes/O8a-listes-sans-repetition.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "arrangements",
+			"points": ["TSPE-309"]
+		},
+		{
+			"id": "8355fdb4-9e6d-43a2-8c7c-8fde40e2fb42",
+			"title": "Compter des listes sans répétition : cas 2",
+			"fichier": "tspe-objectifs-denombrement-listes/O8b-listes-sans-repetition.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "arrangements",
+			"points": ["TSPE-309"]
+		},
+		{
+			"id": "2a5199ea-1267-4092-b9dd-efaf7a1dbed9",
+			"title": "Compter les façons de ranger des objets : cas 1",
+			"fichier": "tspe-objectifs-denombrement-listes/O9a-ranger.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "permutations",
+			"points": ["TSPE-311"]
+		},
+		{
+			"id": "8d539d10-aa65-4484-8418-0d229eeeeda7",
+			"title": "Compter les façons de ranger des objets : cas 2",
+			"fichier": "tspe-objectifs-denombrement-listes/O9b-ranger.json",
+			"branche": "Dénombrement",
+			"notion": "Arrangements et permutations",
+			"sousNotion": "permutations",
+			"points": ["TSPE-311"]
+		},
+		{
+			"id": "9cdc25f2-6257-454c-8201-612ef06e5968",
+			"title": "Calculer un coefficient binomial : cas 1",
+			"fichier": "tspe-objectifs-denombrement-coefficients/O12a-calculer-un-coefficient.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "coefficients binomiaux",
+			"points": ["TSPE-313"]
+		},
+		{
+			"id": "aeae81dd-1e4a-4e00-8070-6c4bf291fabb",
+			"title": "Calculer un coefficient binomial : cas 2",
+			"fichier": "tspe-objectifs-denombrement-coefficients/O12b-calculer-un-coefficient.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "coefficients binomiaux",
+			"points": ["TSPE-314"]
+		},
+		{
+			"id": "68d53698-a6fb-4010-bfcc-42f71ad6d2bf",
+			"title": "Calculer un coefficient binomial : cas 3",
+			"fichier": "tspe-objectifs-denombrement-coefficients/O12c-calculer-un-coefficient.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "coefficients binomiaux",
+			"points": ["TSPE-314"]
+		},
+		{
+			"id": "4d7c07ba-d655-460f-9f49-e6d266c716ff",
+			"title": "Trouver un coefficient binomial égal à un autre",
+			"fichier": "tspe-objectifs-denombrement-coefficients/O13-symetrie.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "coefficients binomiaux",
+			"points": ["TSPE-315"]
+		},
+		{
+			"id": "55dc4adf-dfe8-498d-935f-25586c303768",
+			"title": "Compléter le triangle de Pascal : cas 1",
+			"fichier": "tspe-objectifs-denombrement-coefficients/O14a-triangle-de-pascal.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "triangle de Pascal",
+			"points": ["TSPE-547"]
+		},
+		{
+			"id": "6b344b48-af02-4d7e-b285-4e1601546f3c",
+			"title": "Compléter le triangle de Pascal : cas 2",
+			"fichier": "tspe-objectifs-denombrement-coefficients/O14b-triangle-de-pascal.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "triangle de Pascal",
+			"points": ["TSPE-316"]
+		},
+		{
+			"id": "85d52b48-f347-4a6d-b1b4-e98d7991b27a",
+			"title": "Compléter le triangle de Pascal : cas 3",
+			"fichier": "tspe-objectifs-denombrement-coefficients/O14c-triangle-de-pascal.json",
+			"branche": "Dénombrement",
+			"notion": "Combinaisons",
+			"sousNotion": "triangle de Pascal",
+			"points": ["TSPE-316"]
+		},
+		{
+			"id": "81d45952-b058-4a05-ab7f-3b5bf867b903",
+			"title": "Calculer une somme de coefficients binomiaux : cas 1",
+			"fichier": "tspe-objectifs-denombrement-coefficients/O15a-somme-de-coefficients.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "parties d'un ensemble",
+			"points": ["TSPE-308"]
+		},
+		{
+			"id": "c3175ab4-b841-497c-94f2-a4c4b4eeee18",
+			"title": "Calculer une somme de coefficients binomiaux : cas 2",
+			"fichier": "tspe-objectifs-denombrement-coefficients/O15b-somme-de-coefficients.json",
+			"branche": "Dénombrement",
+			"notion": "Principes de dénombrement",
+			"sousNotion": "parties d'un ensemble",
+			"points": ["TSPE-308"]
+		},
+		{
+			"id": "2def6c2a-f113-45c2-aa2b-29ddb60b0500",
+			"title": "Reconnaître ce qu'on compte : cas 1",
+			"fichier": "tspe-objectifs-denombrement-problemes/O16a-reconnaitre-ce-qu-on-compte.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-318"]
+		},
+		{
+			"id": "2cd06225-94cb-42c4-a6a0-20b60cdd28ac",
+			"title": "Reconnaître ce qu'on compte : cas 2",
+			"fichier": "tspe-objectifs-denombrement-problemes/O16b-reconnaitre-ce-qu-on-compte.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-318"]
+		},
+		{
+			"id": "1eccbd68-3eca-48ff-bfc8-c1dae86aba50",
+			"title": "Reconnaître ce qu'on compte : cas 3",
+			"fichier": "tspe-objectifs-denombrement-problemes/O16c-reconnaitre-ce-qu-on-compte.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-318"]
+		},
+		{
+			"id": "8e2bd478-e70e-4bb0-9d9d-62621ea1b57a",
+			"title": "Compter les cas où il y a « au moins un » : cas 1",
+			"fichier": "tspe-objectifs-denombrement-problemes/O17a-au-moins-un.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "464eb39d-b102-4585-b69f-d4095d193282",
+			"title": "Compter les cas où il y a « au moins un » : cas 2",
+			"fichier": "tspe-objectifs-denombrement-problemes/O17b-au-moins-un.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "3b98db71-17ee-4a45-a1d0-9a011b708b78",
+			"title": "Compter les cas où il y a « exactement » un nombre donné : cas 1",
+			"fichier": "tspe-objectifs-denombrement-problemes/O18a-exactement.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "bbd57cc1-ee87-4102-b964-8e6cd954bf48",
+			"title": "Compter les cas où il y a « exactement » un nombre donné : cas 2",
+			"fichier": "tspe-objectifs-denombrement-problemes/O18b-exactement.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "5982acf3-c6ab-441e-b397-7724a6010c19",
+			"title": "Calculer une probabilité en comptant les cas : cas 1",
+			"fichier": "tspe-objectifs-denombrement-problemes/O19a-probabilite.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "c538e365-c1fd-4f11-81c9-8e6f022c2f66",
+			"title": "Calculer une probabilité en comptant les cas : cas 2",
+			"fichier": "tspe-objectifs-denombrement-problemes/O19b-probabilite.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "bbc66ff4-4cdc-48a2-854c-fe9e4f2ae261",
+			"title": "Calculer une probabilité en comptant les cas : cas 3",
+			"fichier": "tspe-objectifs-denombrement-problemes/O19c-probabilite.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "cb60108a-f759-4ffc-9637-4ad490d871b7",
+			"title": "Résoudre un problème de dénombrement : informatique",
+			"fichier": "tspe-objectifs-denombrement-problemes/O20a-probleme-informatique.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "eb76cded-28a5-4c18-9cc7-6e8b33647b95",
+			"title": "Résoudre un problème de dénombrement : génétique",
+			"fichier": "tspe-objectifs-denombrement-problemes/O20b-probleme-genetique.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		},
+		{
+			"id": "0f974cae-459e-4849-9d97-6f4f38ff495b",
+			"title": "Résoudre un problème de dénombrement : jeux",
+			"fichier": "tspe-objectifs-denombrement-problemes/O20c-probleme-jeux.json",
+			"branche": "Dénombrement",
+			"notion": "Problèmes de dénombrement",
+			"sousNotion": null,
+			"points": ["TSPE-319"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

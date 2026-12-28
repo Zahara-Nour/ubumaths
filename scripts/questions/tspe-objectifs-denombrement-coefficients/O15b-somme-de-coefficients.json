@@ -1,0 +1,304 @@
+{
+	"id": "c3175ab4-b841-497c-94f2-a4c4b4eeee18",
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > parties d'un ensemble",
+		"point": "TSPE-308"
+	},
+	"title": "Calculer une somme de coefficients binomiaux : cas 2",
+	"description": "Des termes manquent au début ou à la fin.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$\\sum_{k=1}^{ {{n}} }\\dbinom{ {{n}} }{k}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Somme complète",
+							"message": "C'est la somme complète : il manque ici un ou plusieurs termes."
+						},
+						{
+							"answer": "{{eval:2^n-n}}",
+							"label": "Mauvais compte",
+							"message": "Compte bien les termes qui manquent, et combien vaut chacun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme complète, de $k=0$ à $k={{n}}$, vaut $2^{ {{n}} }={{eval:2^n}}$.",
+					"Il manque le terme $\\dbinom{ {{n}} }{0}=1$.",
+					"${{eval:2^n}}-1={{eval:2^n-1}}$"
+				]
+			},
+			"hint": "Que compte cette somme, pour un ensemble à ${{n}}$ éléments ? Quels termes manquent ?"
+		},
+		{
+			"statement": "$$\\sum_{k=0}^{ {{eval:n-1}} }\\dbinom{ {{n}} }{k}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Somme complète",
+							"message": "C'est la somme complète : il manque ici un ou plusieurs termes."
+						},
+						{
+							"answer": "{{eval:2^n-n}}",
+							"label": "Mauvais compte",
+							"message": "Compte bien les termes qui manquent, et combien vaut chacun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme complète, de $k=0$ à $k={{n}}$, vaut $2^{ {{n}} }={{eval:2^n}}$.",
+					"Il manque le terme $\\dbinom{ {{n}} }{ {{n}} }=1$.",
+					"${{eval:2^n}}-1={{eval:2^n-1}}$"
+				]
+			},
+			"hint": "Que compte cette somme, pour un ensemble à ${{n}}$ éléments ? Quels termes manquent ?"
+		},
+		{
+			"statement": "$$\\sum_{k=1}^{ {{eval:n-1}} }\\dbinom{ {{n}} }{k}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n-2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Somme complète",
+							"message": "C'est la somme complète : il manque ici un ou plusieurs termes."
+						},
+						{
+							"answer": "{{eval:2^n-1}}",
+							"label": "Mauvais compte",
+							"message": "Compte bien les termes qui manquent, et combien vaut chacun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme complète, de $k=0$ à $k={{n}}$, vaut $2^{ {{n}} }={{eval:2^n}}$.",
+					"Il manque les termes $\\dbinom{ {{n}} }{0}=1$ et $\\dbinom{ {{n}} }{ {{n}} }=1$.",
+					"${{eval:2^n}}-2={{eval:2^n-2}}$"
+				]
+			},
+			"hint": "Que compte cette somme, pour un ensemble à ${{n}}$ éléments ? Quels termes manquent ?"
+		},
+		{
+			"statement": "$$\\sum_{k=2}^{ {{n}} }\\dbinom{ {{n}} }{k}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n-(n+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2^n}}",
+							"label": "Somme complète",
+							"message": "C'est la somme complète : il manque ici un ou plusieurs termes."
+						},
+						{
+							"answer": "{{eval:2^n-2}}",
+							"label": "Mauvais compte",
+							"message": "Compte bien les termes qui manquent, et combien vaut chacun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme complète, de $k=0$ à $k={{n}}$, vaut $2^{ {{n}} }={{eval:2^n}}$.",
+					"Il manque les termes $\\dbinom{ {{n}} }{0}=1$ et $\\dbinom{ {{n}} }{1}={{n}}$.",
+					"${{eval:2^n}}-{{eval:n+1}}={{eval:2^n-(n+1)}}$"
+				]
+			},
+			"hint": "Que compte cette somme, pour un ensemble à ${{n}}$ éléments ? Quels termes manquent ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme complète",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme complète : il manque ici un ou plusieurs termes."
+			}
+		},
+		{
+			"description": "Mauvais compte",
+			"variationIndex": 0,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte bien les termes qui manquent, et combien vaut chacun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme complète",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme complète : il manque ici un ou plusieurs termes."
+			}
+		},
+		{
+			"description": "Mauvais compte",
+			"variationIndex": 1,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte bien les termes qui manquent, et combien vaut chacun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["126"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme complète",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["128"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme complète : il manque ici un ou plusieurs termes."
+			}
+		},
+		{
+			"description": "Mauvais compte",
+			"variationIndex": 2,
+			"variables": {
+				"n": "7"
+			},
+			"answers": ["127"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte bien les termes qui manquent, et combien vaut chacun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme complète",
+			"variationIndex": 3,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme complète : il manque ici un ou plusieurs termes."
+			}
+		},
+		{
+			"description": "Mauvais compte",
+			"variationIndex": 3,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte bien les termes qui manquent, et combien vaut chacun."
+			}
+		}
+	]
+}
