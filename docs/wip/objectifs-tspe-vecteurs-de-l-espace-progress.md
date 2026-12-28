@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 date: 2026-12-28
-status: étape 1, liste des objectifs à valider par David
+status: étape 2, paquets à valider groupe par groupe
 ---
 
 # Objectifs du chapitre « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 24 objectifs proposée (§ « Étape 1 »), rien d'écrit en prod.
-- **En attente de David** : la validation de la liste.
-- **Prochaine action** : après sa validation, l'étape 2, les deux paquets, groupe par groupe.
+- **État** : relevé en prod fait, liste de 24 objectifs validée le 2026-12-28, rien d'écrit en prod.
+- **En attente de David** : rien tant qu'aucun groupe de paquets ne lui est proposé.
+- **Prochaine action** : l'étape 2, les deux paquets, groupe par groupe, en commençant par « Calculer avec des vecteurs ».
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, branche `feat/objectifs-tspe-vecteurs-de-l-espace`.
@@ -23,7 +23,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
   20 séries, aucun objectif, 22 points du programme.
 - Hors Préparation, aucun modèle de ses séries ne figure dans les fichiers de séries des autres chapitres.
 
-## Étape 1 : la liste (proposée le 2026-12-28, NON validée)
+## Étape 1 : la liste (validée par David le 2026-12-28, telle quelle)
 
 **Calculer avec des vecteurs**
 
@@ -77,6 +77,6 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 Tous les points attendus sont couverts. Approfondissements, donc jamais objectifs : 340, 341, 554 (barycentres, fonction
 de Leibniz) ; la série « Pour aller plus loin » reste.
 
-Choix à confirmer avec la liste : la coplanarité (11 à 13) se montre sur une figure **et** avec des coordonnées, comme
+Choix validé avec la liste : la coplanarité (11 à 13) se montre sur une figure **et** avec des coordonnées, comme
 dans les séries actuelles. Le BO range la résolution par système dans « Représentations paramétriques et équations
 cartésiennes », donc dans le chapitre « équations ».
