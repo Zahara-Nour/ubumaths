@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 28 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (« Calculer un produit scalaire » d'abord).
-- **En attente de David** : validation des paquets du premier groupe.
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (1 sur 6 validé).
+- **En attente de David** : validation des paquets de « Dans un repère orthonormé ».
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
@@ -90,7 +90,7 @@ droites données par une représentation paramétrique.
 
 ## Étape 2 : les deux paquets
 
-**Calculer un produit scalaire : proposé le 2026-12-28, en attente de validation.** 17 modèles à créer. Les modèles repris
+**Calculer un produit scalaire : validé par David le 2026-12-28.** 17 modèles à créer. Les modèles repris
 ne servent qu'en Tle spé, dans ce chapitre.
 
 1. Avec des longueurs et un angle
@@ -113,3 +113,20 @@ ne servent qu'en Tle spé, dans ce chapitre.
    - M'entraîner : `a684cde0`.
    - Me tester, à créer, même question et mêmes quatre choix (coordonnées, normes, angle, relation de Chasles) : données
      sans figure ; dans un solide. Une seule expression doit utiliser directement les données.
+
+**Dans un repère orthonormé : proposé le 2026-12-28, en attente de validation.** 11 modèles à créer.
+
+7. Base ou repère orthonormé ou non
+   - M'entraîner : `49fc94d2`.
+   - Me tester, à créer, même question et mêmes choix : sur une figure (cube, pavé droit), où une arête peut ne pas mesurer
+     1 et deux vecteurs ne pas être orthogonaux ; avec des coordonnées dans un repère orthonormé.
+8. Produit scalaire avec des coordonnées
+   - M'entraîner : `1277a5b6`.
+   - Me tester, à créer : deux vecteurs donnés ; vecteurs entre des points ; combinaison linéaire de vecteurs.
+9. Norme d'un vecteur
+   - M'entraîner : `119b9148`.
+   - Me tester, à créer : vecteur donné, avec des coordonnées négatives ; combinaison linéaire de deux vecteurs.
+10. Distance entre deux points
+    - M'entraîner : `62e446cb`, et un modèle neuf guidé.
+    - Me tester, à créer : distance entre deux points ; nature d'un triangle par ses trois longueurs ; coordonnée
+      inconnue d'un point à une distance donnée, avec ses deux solutions.
