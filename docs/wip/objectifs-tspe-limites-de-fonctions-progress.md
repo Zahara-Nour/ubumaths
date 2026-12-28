@@ -1,17 +1,17 @@
 ---
 title: Objectifs de « Décrire le comportement aux bords » (Tle spé)
 date: 2026-12-28
-status: étape 1 validée ; étape 2, paquets validés pour 1 groupe sur 5
+status: étape 1 validée ; étape 2, paquets validés pour 2 groupes sur 5
 ---
 
 # Objectifs du chapitre « Décrire le comportement aux bords : les limites de fonctions » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (22 objectifs). Étape 2 : « Lire des limites et des asymptotes »
-  validé ; « Calculer une limite » proposé, pas encore validé.
-- **Prochaine action** : après l'accord de David, proposer les paquets de « Lever une forme indéterminée ».
-- **En attente de David** : valider les paquets du deuxième groupe.
+- **État** : étape 1 validée par David le 2026-12-28 (22 objectifs). Étape 2 : groupes 1 et 2 validés ; « Lever une forme
+  indéterminée » proposé, pas encore validé.
+- **Prochaine action** : après l'accord de David, proposer les paquets de « Comparer et encadrer ».
+- **En attente de David** : valider les paquets du troisième groupe.
 - **Pièges** : `6d611634`, `806c10f4`, `04ec9518` et `a4d8dc52` ont aussi le niveau Tle complémentaires : ne pas les
   découper sur place. `tspe-suites` est mené en parallèle : ses objectifs 8, 10, 16 et 17 portent sur les limites de suites.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions`.
@@ -113,7 +113,7 @@ servent aussi à des séries de Tle complémentaires : repris tels quels.
    - M'entraîner et me tester, à créer, quatre courbes proposées : limites en −∞ et en +∞ données ; limites à gauche et à
      droite d'un nombre, et en l'infini.
 
-**Calculer une limite : proposé le 2026-12-28.** 12 modèles à créer. `6d611634`, `806c10f4`, `04ec9518` et `07bce646` servent
+**Calculer une limite : validé par David le 2026-12-28.** 12 modèles à créer. `6d611634`, `806c10f4`, `04ec9518` et `07bce646` servent
 aussi en Tle complémentaires : repris tels quels. Les cinq modèles « Cours : limites de la fonction… » n'ont que le niveau
 Tle complémentaires, mais sont déjà dans une série de ce chapitre.
 
@@ -133,3 +133,30 @@ Tle complémentaires, mais sont déjà dans une série de ce chapitre.
    - M'entraîner : `04ec9518`.
    - Me tester, à créer : dénominateur affine, à gauche et à droite, dont a − x (tiré de v1, v2, v5) ; dénominateur au carré,
      même signe des deux côtés (tiré de v3) ; numérateur qui dépend de x, dont x² − a² en bas (tiré de v4, v6).
+
+**Lever une forme indéterminée : proposé le 2026-12-28.** 13 modèles à créer. `7844be9a` et `94444aff` mélangent polynômes,
+quotients et exponentielles : repris tels quels à l'entraînement de plusieurs objectifs.
+
+9. Reconnaître une forme indéterminée
+   - M'entraîner : `f6415cb9`, `07bce646`.
+   - Me tester, à créer, « coche les fonctions dont la limite est une forme indéterminée », comme pour les suites : parmi des
+     sommes et des produits ; parmi des quotients.
+10. Polynôme
+    - M'entraîner : `7844be9a`, `94444aff`.
+    - Me tester, à créer : limites en −∞ et en +∞, terme de plus haut degré pas toujours écrit en premier (tiré de v1 de
+      `7844be9a`).
+11. Quotient de deux polynômes
+    - M'entraîner : `7844be9a`, `94444aff`.
+    - Me tester, à créer : mêmes degrés (tiré de v2) ; degré du bas plus grand (tiré de v3) ; degré du haut plus grand, avec
+      le signe en −∞ (tiré de v4).
+12. Exponentielle et puissances de x
+    - M'entraîner : `b97dabe1`, `e7e9472d`.
+    - Me tester, à créer : produit, en −∞ **et** en +∞, dont un côté sans forme indéterminée (tiré de v2, v3, v5) ; quotient,
+      dans un sens ou dans l'autre (tiré de v4) ; somme ou différence (tiré de v1).
+13. Quotient avec des exponentielles
+    - M'entraîner : `7844be9a` (v5), et le modèle neuf « même exponentielle ».
+    - Me tester, à créer : même exponentielle en haut et en bas, en −∞ et en +∞ (tiré de v5) ; exponentielles différentes,
+      comme e²ˣ et eˣ.
+14. Suite avec exponentielle et puissances de n
+    - M'entraîner : `0fb97bb9`.
+    - Me tester, à créer : quotient ou produit, dans un sens ou dans l'autre (tiré de v1, v2, v3) ; différence (tiré de v4).
