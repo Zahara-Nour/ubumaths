@@ -1,24 +1,24 @@
 ---
 title: Objectifs de « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 date: 2026-12-28
-status: étape 3, 62 brouillons en prod, à ranger puis à relire
+status: étape 3, 62 brouillons en prod, en relecture
 ---
 
 # Objectifs du chapitre « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 62 modèles neufs sont en prod, en **brouillon** (ids dans `scripts/questions/tspe-objectifs-espace-*`), après photos
-  iPhone et essai en base locale. Migration de rangement `20261228141343` générée, auditée (aucun finding bloquant).
-- **Accès** : la migration range des brouillons ; aucun élève ne les voit, personne ne lit rien de nouveau.
-- **Prochaine action** : test d'intégration de la migration vert, PR, merge, `db:migrate`, puis relecture par David dans `/dev/modeles`
-  et publication ; ensuite étape 4, le fichier `scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`.
-- **En attente de David** : la question d'accès de la migration (posée le 2026-12-28) ; ni merge ni `db:migrate` avant sa réponse.
+- **État** : les 62 modèles neufs sont en prod, en **brouillon**, rangés et tagués (PR #4784, migration `20261228141343` appliquée
+  et vérifiée le 2026-12-28).
+- **En attente de David** : relire les 62 brouillons, `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd`
+  (verdicts dans `question_template_reviews`), puis les publier (`publier-lot.ts --publier`, après ma simulation).
+- **Prochaine action** : après publication, étape 4 : le fichier `scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`.
+- **Accès** : tranché par David le 2026-12-28 ; aucun élève ne voit ces brouillons.
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
 - **Outils du lot** (`docs/wip/questions/`) : les générateurs `objectifs-tspe-espace-*.py` (un JSON ne se corrige jamais à la main),
   `controler-le-lot.sh <groupe> <photos> <port>`, `essai-du-lot.ts` (joue un lot créé en base locale, depuis des **copies** des JSON).
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, branche `feat/objectifs-tspe-vecteurs-de-l-espace`.
+- **Worktree** : retiré après le merge ; en rouvrir un du même nom pour l'étape 4 (ou une correction).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
