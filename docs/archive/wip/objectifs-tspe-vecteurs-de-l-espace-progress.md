@@ -1,25 +1,22 @@
 ---
 title: Objectifs de « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 date: 2026-12-28
-status: étapes 4 et 5 mergées, à écrire en prod par David
+status: terminé
 ---
 
 # Objectifs du chapitre « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 62 modèles neufs publiés ; fichier des 24 objectifs (#4788) et retrait des 6 séries « Applications » (#4790)
-  mergés le 2026-12-28. Rien de cela n'est encore écrit en prod.
-- **En attente de David**, depuis le dépôt principal à jour, dans cet ordre (`F` = `scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`) :
-  1. `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier F --publier` ;
-  2. après ma vérification : `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier F --publier`
-     (accord donné le 2026-12-28 ; ces séries ne servent nulle part ailleurs, vérifié en base).
-- **Prochaine action** : relancer les deux scripts sans `--publier` pour savoir où on en est ; quand tout est écrit, § 6 de la
-  skill (aperçu, `objectifs-lots.md`, journal archivé).
-- **Pièges** : `a45a315b` n'est dans aucun paquet ; après le retrait il reste dans les deux Bilans.
-- **Worktree** : aucun.
+**Chantier fini le 2026-12-28.** 62 modèles publiés (#4784), 24 objectifs en base (#4788), 6 séries « Applications »
+retirées du modèle de chapitre (#4790), 14 séries restent ; le tout relu en base. Aucun worktree.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+- Aucune classe liée au modèle de chapitre, encore en brouillon.
+- `a45a315b` n'est dans aucun paquet : il ne sert plus que dans les deux Bilans.
+- Non vu à l'écran : la page d'aperçu du chapitre avec ses objectifs.
+- Générateurs et outils du lot : `docs/wip/questions/` (`objectifs-tspe-espace-*.py`, `controler-le-lot.sh`, `essai-du-lot.ts`).
+
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-28)
 
