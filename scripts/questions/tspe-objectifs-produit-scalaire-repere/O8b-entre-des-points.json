@@ -90,7 +90,8 @@
 			"correction": {
 				"steps": [
 					"$\\overrightarrow{AB}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\\\{{u3}}\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\\\{{v3}}\\end{pmatrix}$.",
-					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}={{u1}}\\times{{v1;()}}+{{u2;()}}\\times{{v2;()}}+{{u3;()}}\\times{{v3;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3}} }$."
+					"On ajoute les trois produits : ${{u1}}\\times{{v1;()}}$, ${{u2}}\\times{{v2;()}}$ et ${{u3}}\\times{{v3;()}}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3}} }$."
 				]
 			},
 			"hint": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."
@@ -160,7 +161,8 @@
 			"correction": {
 				"steps": [
 					"$\\overrightarrow{AB}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\\\{{u3}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\\\{{v3}}\\end{pmatrix}$.",
-					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}={{u1}}\\times{{v1;()}}+{{u2;()}}\\times{{v2;()}}+{{u3;()}}\\times{{v3;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3}} }$."
+					"On ajoute les trois produits : ${{u1}}\\times{{v1;()}}$, ${{u2}}\\times{{v2;()}}$ et ${{u3}}\\times{{v3;()}}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3}} }$."
 				]
 			},
 			"hint": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."

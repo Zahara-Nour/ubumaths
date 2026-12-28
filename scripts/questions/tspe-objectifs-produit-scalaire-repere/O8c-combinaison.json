@@ -78,7 +78,8 @@
 			"correction": {
 				"steps": [
 					"$\\vec{v}-{{k}}\\vec{w}$ a pour coordonnées $\\begin{pmatrix}{{eval:v1-k*w1}}\\\\{{eval:v2-k*w2}}\\\\{{eval:v3-k*w3}}\\end{pmatrix}$.",
-					"$\\vec{u}\\cdot\\left(\\vec{v}-{{k}}\\vec{w}\\right)={{u1}}\\times{{eval:v1-k*w1;()}}+{{u2;()}}\\times{{eval:v2-k*w2;()}}+{{u3;()}}\\times{{eval:v3-k*w3;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3-k*(u1*w1+u2*w2+u3*w3)}} }$."
+					"On ajoute les trois produits : ${{u1}}\\times{{eval:v1-k*w1;()}}$, ${{u2}}\\times{{eval:v2-k*w2;()}}$ et ${{u3}}\\times{{eval:v3-k*w3;()}}$.",
+					"$\\vec{u}\\cdot\\left(\\vec{v}-{{k}}\\vec{w}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3-k*(u1*w1+u2*w2+u3*w3)}} }$."
 				]
 			},
 			"hint": "Calcule d'abord les coordonnées de la combinaison entre parenthèses."
@@ -148,7 +149,8 @@
 			"correction": {
 				"steps": [
 					"$\\vec{v}+{{k}}\\vec{w}$ a pour coordonnées $\\begin{pmatrix}{{eval:v1+k*w1}}\\\\{{eval:v2+k*w2}}\\\\{{eval:v3+k*w3}}\\end{pmatrix}$.",
-					"$\\vec{u}\\cdot\\left(\\vec{v}+{{k}}\\vec{w}\\right)={{u1}}\\times{{eval:v1+k*w1;()}}+{{u2;()}}\\times{{eval:v2+k*w2;()}}+{{u3;()}}\\times{{eval:v3+k*w3;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3+k*(u1*w1+u2*w2+u3*w3)}} }$."
+					"On ajoute les trois produits : ${{u1}}\\times{{eval:v1+k*w1;()}}$, ${{u2}}\\times{{eval:v2+k*w2;()}}$ et ${{u3}}\\times{{eval:v3+k*w3;()}}$.",
+					"$\\vec{u}\\cdot\\left(\\vec{v}+{{k}}\\vec{w}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3+k*(u1*w1+u2*w2+u3*w3)}} }$."
 				]
 			},
 			"hint": "Calcule d'abord les coordonnées de la combinaison entre parenthèses."
@@ -218,7 +220,8 @@
 			"correction": {
 				"steps": [
 					"$\\vec{v}-{{k}}\\vec{w}$ a pour coordonnées $\\begin{pmatrix}{{eval:v1-k*w1}}\\\\{{eval:v2-k*w2}}\\\\{{eval:v3-k*w3}}\\end{pmatrix}$.",
-					"$\\left(\\vec{v}-{{k}}\\vec{w}\\right)\\cdot\\vec{u}={{u1}}\\times{{eval:v1-k*w1;()}}+{{u2;()}}\\times{{eval:v2-k*w2;()}}+{{u3;()}}\\times{{eval:v3-k*w3;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3-k*(u1*w1+u2*w2+u3*w3)}} }$."
+					"On ajoute les trois produits : ${{u1}}\\times{{eval:v1-k*w1;()}}$, ${{u2}}\\times{{eval:v2-k*w2;()}}$ et ${{u3}}\\times{{eval:v3-k*w3;()}}$.",
+					"$\\left(\\vec{v}-{{k}}\\vec{w}\\right)\\cdot\\vec{u}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3-k*(u1*w1+u2*w2+u3*w3)}} }$."
 				]
 			},
 			"hint": "Calcule d'abord les coordonnées de la combinaison entre parenthèses."

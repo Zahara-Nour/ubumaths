@@ -103,10 +103,10 @@ def inconnue12(u, v):
     s = F(-b, a)
     ecrit = lambda x: m_tex(*x)
     p_ = lambda x: f'({ecrit(x)})' if ecrit(x)[0] == '-' or (x[0] and x[1]) else ecrit(x)
-    dev = '+'.join(f'{p_(p) if i else (ecrit(p) if not (p[0] and p[1]) else p_(p))}\\times{p_(q)}' for i, (p, q) in enumerate(zip(u, v)))
+    prod = [f'${ecrit(p)}$' if q == (0, 1) else f'${p_(p)}\\times{p_(q)}$' for p, q in zip(u, v)]
     return variation(REPERE + f'les vecteurs ${U}{col(*map(ecrit, u))}$ et ${V}{col(*map(ecrit, v))}$, où $m$ est un réel.\n\n${U}$ et ${V}$ sont orthogonaux pour $m=?$.', [],
                      [reponse(fr(s), (fr(-s), 'Signe', 'Vérifie le signe quand tu isoles $m$.'), (fr(F(a, -b)), 'Division inversée', 'Vérifie par quel nombre tu divises pour isoler $m$.'))],
-                     [f'${UV}={dev}={m_tex(a, b)}$.', f'${U}$ et ${V}$ sont orthogonaux quand ${m_tex(a, b)}=0$, soit $m={COULEUR % fr(s)}$.'], 'Écris le produit scalaire en fonction de $m$ : il doit être nul.')
+                     [f'On ajoute les trois produits : {prod[0]}, {prod[1]} et {prod[2]}.', f'On obtient ${UV}={m_tex(a, b)}$.', f'${U}$ et ${V}$ sont orthogonaux quand ${m_tex(a, b)}=0$, soit $m={COULEUR % fr(s)}$.'], 'Écris le produit scalaire en fonction de $m$ : il doit être nul.')
 
 
 V12A = [inconnue12(*x) for x in [(((1, 0), (0, 2), (0, -1)), ((0, 3), (1, 0), (0, 10))), (((0, 2), (1, 0), (0, 3)), ((1, 0), (0, -4), (0, 2))), (((1, 1), (0, 3), (0, -2)), ((0, 4), (0, -1), (1, 0))),
@@ -300,7 +300,7 @@ def demo_droites(d, plan, b, x, y):
     pourquoi = lambda z: f'$({d})$ est orthogonale à $({z})$'
     return (C.intro(f'droites: ({d}), ({b})', f'plans: ({plan})') + f'\n\nOn veut démontrer que les droites $({d})$ et $({b})$ sont orthogonales. {FIN}', [
         f'$ABCDEFGH$ est un cube : {pourquoi(x)} et à $({y})$.', f'Or $({x})$ et $({y})$ sont deux droites sécantes du plan $({plan})$.', f'Donc $({d})$ est orthogonale au plan $({plan})$.',
-        f'La droite $({b})$ est dans le plan $({plan})$.', f'Conclusion : $({d})$ est orthogonale à $({b})$.'])
+        f'La droite $({b})$ est dans ce plan : $({d})$ est donc orthogonale à $({b})$.'])
 
 
 ranger(modele, 'O16b-deux-droites', T16 % 'cas 2', 'Deux droites orthogonales, en passant par un plan.', 'TSPE-357', 'On montre d\'abord que la première droite est orthogonale à un plan.',

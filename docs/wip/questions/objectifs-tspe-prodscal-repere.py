@@ -133,7 +133,7 @@ def entre_points(meme):
     g = f'{vec("AB")}\\cdot{second}'
     return variation(REPERE + f'les points {points}.\n\n${g}=?$', [*AX, *([] if meme else CX), *PETIT],
                      [case(e(P8), [err(e(faux), 'Coordonnées des points', 'Calcule d\'abord les coordonnées des deux vecteurs : arrivée moins départ.'), err(e('-(' + P8 + ')'), 'Sens d\'un vecteur', 'Vérifie le sens de chaque vecteur : arrivée moins départ.')])],
-                     [f'${vec("AB")}{CU}$ et ${second}{CV}$.', f'${g}={{{{u1}}}}\\times{{{{v1;()}}}}+{{{{u2;()}}}}\\times{{{{v2;()}}}}+{{{{u3;()}}}}\\times{{{{v3;()}}}}={COULEUR % e(P8)}$.'],
+                     [f'${vec("AB")}{CU}$ et ${second}{CV}$.', f'On ajoute les trois produits : ${{{{u1}}}}\\times{{{{v1;()}}}}$, ${{{{u2}}}}\\times{{{{v2;()}}}}$ et ${{{{u3}}}}\\times{{{{v3;()}}}}$.', f'${g}={COULEUR % e(P8)}$.'],
                      'Calcule d\'abord les coordonnées des deux vecteurs : arrivée moins départ.', [f'{P8} != 0', f'({faux})-({P8}) != 0', f'({faux})+({P8}) != 0'])
 
 
@@ -152,7 +152,7 @@ def combinaison8(signe, gauche=False):
     coord = [e(f'v{i}{s}k*w{i}') for i in (1, 2, 3)]
     return variation(REPERE + f'les vecteurs ${U}{CU}$, ${V}{CV}$ et ${W}{col("{{w1}}", "{{w2}}", "{{w3}}")}$.\n\n${g}=?$', [*PETIT, *(var(f'w{i}', '1..4;±') for i in (1, 2, 3)), var('k', '2..4')],
                      [case(e(juste), [err(e(oubli), 'Coefficient oublié', f'Le coefficient multiplie toutes les coordonnées de ${W}$.'), err(e(oppose), 'Signe', 'Vérifie le signe devant le second vecteur de la parenthèse.')])],
-                     [f'${V}{s}{{{{k}}}}{W}$ a pour coordonnées ${col(*coord)}$.', f'${g}={{{{u1}}}}\\times{coord[0].replace("}}", ";()}}")}+{{{{u2;()}}}}\\times{coord[1].replace("}}", ";()}}")}+{{{{u3;()}}}}\\times{coord[2].replace("}}", ";()}}")}={COULEUR % e(juste)}$.'],
+                     [f'${V}{s}{{{{k}}}}{W}$ a pour coordonnées ${col(*coord)}$.', 'On ajoute les trois produits : ' + ', '.join(f'${{{{u{i}}}}}\\times{c.replace("}}", ";()}}")}$' for i, c in enumerate(coord[:2], 1)) + f' et ${{{{u3}}}}\\times{coord[2].replace("}}", ";()}}")}$.', f'${g}={COULEUR % e(juste)}$.'],
                      'Calcule d\'abord les coordonnées de la combinaison entre parenthèses.', [f'{q} != 0'])
 
 
