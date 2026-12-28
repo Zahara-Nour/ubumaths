@@ -1,0 +1,225 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-426"
+	},
+	"title": "Repérer où une fonction est continue mais pas dérivable : cas 2",
+	"description": "Une tangente verticale.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$. \n\n```courbe\nx: {{eval:c-5}} ; {{eval:c+5}}\ny: {{eval:b-4}} ; {{eval:b+4}}\ngrille: 1 ; 1\nf(x) = {{b}}+({{w}})*3*((sqrt(abs((x-({{c}})))+(x-({{c}})))-sqrt(abs((x-({{c}})))-(x-({{c}}))))/sqrt(2)-sqrt(2)*(x-({{c}}))/4) sur [{{eval:c-4}} ; {{eval:c+4}}]   bleu\ntaille: moyenne\ndescription: Courbe d'un seul tenant, avec deux sommets arrondis et une tangente verticale entre les deux.\n```\n\n$f$ est continue mais pas dérivable en $x=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-1..1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["b != c", "abs(b-c) != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c-2}}",
+							"label": "Tangente horizontale à gauche",
+							"message": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+						},
+						{
+							"answer": "{{eval:c+2}}",
+							"label": "Tangente horizontale à droite",
+							"message": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Ordonnée",
+							"message": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe se trace sans lever le crayon : $f$ est continue.",
+					"En $x={{c}}$, la tangente est verticale : elle n'a pas de coefficient directeur, donc $f$ n'est pas dérivable en ${{c}}$.",
+					"En $x={{eval:c-2}}$ et en $x={{eval:c+2}}$, la tangente est horizontale : $f$ y est dérivable."
+				]
+			},
+			"hint": "Continue : la courbe se trace sans lever le crayon. Pas dérivable : elle n'y a pas de tangente, ou sa tangente est verticale."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$. \n\n```courbe\nx: {{eval:c-5}} ; {{eval:c+5}}\ny: {{eval:b-4}} ; {{eval:b+4}}\ngrille: 1 ; 1\nf(x) = {{b}}+({{w}})*3*(sqrt(abs((x-({{c}}))))-sqrt(2)*abs((x-({{c}})))/4) sur [{{eval:c-4}} ; {{eval:c+4}}]   bleu\ntaille: moyenne\ndescription: Courbe d'un seul tenant, avec deux sommets arrondis et une pointe entre les deux.\n```\n\n$f$ est continue mais pas dérivable en $x=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-1..1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": ["b != c", "abs(b-c) != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c-2}}",
+							"label": "Tangente horizontale à gauche",
+							"message": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+						},
+						{
+							"answer": "{{eval:c+2}}",
+							"label": "Tangente horizontale à droite",
+							"message": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Ordonnée",
+							"message": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe se trace sans lever le crayon : $f$ est continue.",
+					"En $x={{c}}$, la courbe a une pointe où elle devient verticale : elle n'a pas de coefficient directeur, donc $f$ n'est pas dérivable en ${{c}}$.",
+					"En $x={{eval:c-2}}$ et en $x={{eval:c+2}}$, la tangente est horizontale : $f$ y est dérivable."
+				]
+			},
+			"hint": "Continue : la courbe se trace sans lever le crayon. Pas dérivable : elle n'y a pas de tangente, ou sa tangente est verticale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tangente horizontale à gauche",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+			}
+		},
+		{
+			"description": "Tangente horizontale à droite",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+			}
+		},
+		{
+			"description": "Ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tangente horizontale à gauche",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+			}
+		},
+		{
+			"description": "Tangente horizontale à droite",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+			}
+		},
+		{
+			"description": "Ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+			}
+		}
+	]
+}

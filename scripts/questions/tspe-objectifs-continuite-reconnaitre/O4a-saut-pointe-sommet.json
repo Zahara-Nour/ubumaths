@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-426"
+	},
+	"title": "Repérer où une fonction est continue mais pas dérivable : cas 1",
+	"description": "Un saut, une pointe et une tangente horizontale.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$. Un point plein appartient à la courbe, un point creux n'y appartient pas.\n\n```courbe\nx: {{eval:c-5}} ; {{eval:c+5}}\ny: {{eval:b-4}} ; {{eval:b+4}}\ngrille: 1 ; 1\nf(x) = {{eval:b-w}}+({{w}})*(x-({{eval:c-2}}))/2 sur [{{eval:c-4}} ; {{eval:c-2}}[   bleu\ng(x) = {{b}}+({{w}})*(-(x-({{c}}))+3*((x-({{c}}))+abs((x-({{c}}))))/2-(((x-({{c}}))+abs((x-({{c}}))))/2)^2/2) sur [{{eval:c-2}} ; {{eval:c+4}}]   bleu\ntaille: moyenne\ndescription: Courbe en deux morceaux, avec un saut, une pointe et un sommet arrondi.\n```\n\n$f$ est continue mais pas dérivable en $x=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-1..1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c-2"
+				},
+				{
+					"name": "t",
+					"expression": "eval:c+2"
+				}
+			],
+			"conditions": ["b != c", "abs(b-c) != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"label": "Saut",
+							"message": "En ce nombre, la courbe fait un saut : $f$ n'y est pas continue."
+						},
+						{
+							"answer": "{{t}}",
+							"label": "Tangente horizontale",
+							"message": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Ordonnée",
+							"message": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{s}}$, la courbe fait un saut : $f$ n'est pas continue.",
+					"En $x={{t}}$, la tangente est horizontale : $f$ est dérivable.",
+					"En $x={{c}}$, la courbe se trace sans lever le crayon, mais elle a une pointe : $f$ est continue mais pas dérivable en ${{c}}$."
+				]
+			},
+			"hint": "Continue : la courbe se trace sans lever le crayon. Pas dérivable : elle n'y a pas de tangente, ou sa tangente est verticale."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$. Un point plein appartient à la courbe, un point creux n'y appartient pas.\n\n```courbe\nx: {{eval:c-5}} ; {{eval:c+5}}\ny: {{eval:b-4}} ; {{eval:b+4}}\ngrille: 1 ; 1\nf(x) = {{b}}+({{w}})*(-(({{c}})-x)+3*((({{c}})-x)+abs((({{c}})-x)))/2-(((({{c}})-x)+abs((({{c}})-x)))/2)^2/2) sur [{{eval:c-4}} ; {{eval:c+2}}]   bleu\ng(x) = {{eval:b-w}}+({{w}})*(({{eval:c+2}})-x)/2 sur ]{{eval:c+2}} ; {{eval:c+4}}]   bleu\ntaille: moyenne\ndescription: Courbe en deux morceaux, avec un saut, une pointe et un sommet arrondi.\n```\n\n$f$ est continue mais pas dérivable en $x=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-1..1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+2"
+				},
+				{
+					"name": "t",
+					"expression": "eval:c-2"
+				}
+			],
+			"conditions": ["b != c", "abs(b-c) != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"label": "Saut",
+							"message": "En ce nombre, la courbe fait un saut : $f$ n'y est pas continue."
+						},
+						{
+							"answer": "{{t}}",
+							"label": "Tangente horizontale",
+							"message": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Ordonnée",
+							"message": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{s}}$, la courbe fait un saut : $f$ n'est pas continue.",
+					"En $x={{t}}$, la tangente est horizontale : $f$ est dérivable.",
+					"En $x={{c}}$, la courbe se trace sans lever le crayon, mais elle a une pointe : $f$ est continue mais pas dérivable en ${{c}}$."
+				]
+			},
+			"hint": "Continue : la courbe se trace sans lever le crayon. Pas dérivable : elle n'y a pas de tangente, ou sa tangente est verticale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1",
+				"s": "-1",
+				"t": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Saut",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1",
+				"s": "-1",
+				"t": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe fait un saut : $f$ n'y est pas continue."
+			}
+		},
+		{
+			"description": "Tangente horizontale",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1",
+				"s": "-1",
+				"t": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+			}
+		},
+		{
+			"description": "Ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1",
+				"b": "0",
+				"w": "1",
+				"s": "-1",
+				"t": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"s": "1",
+				"t": "-3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Saut",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"s": "1",
+				"t": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe fait un saut : $f$ n'y est pas continue."
+			}
+		},
+		{
+			"description": "Tangente horizontale",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"s": "1",
+				"t": "-3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En ce nombre, la courbe a une tangente horizontale : $f$ y est dérivable."
+			}
+		},
+		{
+			"description": "Ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"s": "1",
+				"t": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+			}
+		}
+	]
+}
