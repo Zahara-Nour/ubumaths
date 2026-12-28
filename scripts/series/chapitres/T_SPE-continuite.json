@@ -1,6 +1,6 @@
 {
 	"modeleDeChapitre": {
-		"titre": "Continuité",
+		"titre": "Parcourir sans rupture : la continuité",
 		"id": "361aad6a-afa7-4ac7-bfa1-23daad057502"
 	},
 	"grade": "T_SPE",
@@ -98,42 +98,6 @@
 			]
 		},
 		{
-			"id": "849834fd-29b0-44d5-8a1c-c0708effb5fa",
-			"title": "Term Spé · Continuité en un point · Applications",
-			"series_type": "applications",
-			"notion": "continuité en un point",
-			"notion_node_id": "27cfa383-c6aa-4119-924f-da51d50bb236",
-			"group_name": "Continuité en un point",
-			"part_name": "Continuité",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Continuité lue sur une courbe : saut ou point anguleux",
-					"templateId": "10393ff9-b797-4557-a841-6e0b4e18c52b",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Fonction définie par morceaux : continuité en a",
-					"templateId": "a94acfec-cfbf-4fd3-b203-6eaefc078279",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Prolongement par continuité en un point",
-					"templateId": "ec4fa70f-817c-4619-afc7-34c96792b78d",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Trouver le paramètre qui rend une fonction par morceaux continue",
-					"templateId": "c14ffe55-c8c9-417f-83f5-5c60c6004249",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "7a75d02f-057f-4cb5-acda-bfd893d17aa0",
 			"title": "Term Spé · Suites et fonctions continues · Cours",
 			"series_type": "course",
@@ -164,42 +128,6 @@
 				{
 					"modele": "Cours : intervalle stable et suite récurrente",
 					"templateId": "f8782027-9255-49bd-a542-f41798006593",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "336deb9c-aad3-415e-947c-ad7cce1d313d",
-			"title": "Term Spé · Suites et fonctions continues · Applications",
-			"series_type": "applications",
-			"notion": "Suites récurrentes",
-			"notion_node_id": "7112e074-dccc-47b4-bcbc-0d3c217d24a1",
-			"group_name": "Suites et fonctions continues",
-			"part_name": "Continuité",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limite de f(uₙ) quand uₙ converge et f est continue",
-					"templateId": "3603141b-ee2d-4786-9597-575e1a1a4a9d",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "uₙ₊₁ = f(uₙ) : conjecturer la limite sur l'escalier",
-					"templateId": "667a3618-fa5a-42bb-8541-046cf0e4ff03",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "uₙ₊₁ = f(uₙ) convergente : calculer la limite avec f(ℓ) = ℓ",
-					"templateId": "57063ada-a70d-442d-a8c0-5081c8402f27",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Limite d'une suite récurrente : résoudre ℓ = f(ℓ) et choisir la bonne solution",
-					"templateId": "b0dea00d-feea-46fa-90b1-c3391fd5d569",
 					"quantity": 1,
 					"delay": 0
 				}
@@ -355,114 +283,6 @@
 				{
 					"modele": "Méthode : théorème des valeurs intermédiaires sur un intervalle ouvert ou infini",
 					"templateId": "1cebdc08-eab1-43c4-945a-f1f521bdecf1",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "052148fa-83d0-45ae-9c33-fc53e98226a1",
-			"title": "Term Spé · Théorème des valeurs intermédiaires · Applications",
-			"series_type": "applications",
-			"notion": "valeurs intermédiaires",
-			"notion_node_id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
-			"group_name": "Théorème des valeurs intermédiaires",
-			"part_name": "Valeurs intermédiaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Théorème des valeurs intermédiaires sur une équation donnée",
-					"templateId": "bb7dc033-259d-4568-8dbe-bb762ea83f99",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Théorème des valeurs intermédiaires : nombre de solutions de f(x) = k",
-					"templateId": "2491dd75-f888-4b86-aff6-e969c375cb5c",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Théorème des valeurs intermédiaires : x³ + 3x − c sur un intervalle",
-					"templateId": "8edbace3-1b39-4464-a079-42cab3fb710e",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Théorème des valeurs intermédiaires sur ℝ : eˣ + x et eˣ − x",
-					"templateId": "b838be78-2d94-48dc-bee1-c6a25faafc2e",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "f2613b79-aca4-42fb-8216-729b39a5ad22",
-			"title": "Term Spé · Théorème des valeurs intermédiaires · Problèmes",
-			"series_type": "problems",
-			"notion": "valeurs intermédiaires",
-			"notion_node_id": "5e07bbe6-5657-4873-a2a1-225d3124682b",
-			"group_name": "Théorème des valeurs intermédiaires",
-			"part_name": "Valeurs intermédiaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problème : pour quelles productions le bénéfice est-il nul ?",
-					"templateId": "18d38677-078e-4c6e-91d9-913b2b6b5b99",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : la température a-t-elle valu 20 °C ?",
-					"templateId": "a476f893-47ad-40f1-ba6a-4ff3e8106a67",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : quand la population atteint-elle un seuil ?",
-					"templateId": "0c7c7952-4752-44cf-9a93-c95f93442ef6",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : à quels instants l'objet est-il à une altitude donnée ?",
-					"templateId": "86a9382a-cbe1-4243-9a6c-c077579f7d38",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "4e770d32-3b23-4cb8-8457-3ed4683686be",
-			"title": "Term Spé · Encadrer une solution · Applications",
-			"series_type": "applications",
-			"notion": "encadrement d'une solution",
-			"notion_node_id": "93e24669-703f-4080-a994-7ff79cb0fe42",
-			"group_name": "Encadrer une solution",
-			"part_name": "Valeurs intermédiaires",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Encadrer la solution de f(x) = k à l'aide d'un tableau de valeurs",
-					"templateId": "d3ae0f61-3377-4d00-896e-291aaaf6ba5d",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Encadrer une solution par balayage au pas 0,01",
-					"templateId": "d5252b76-af91-4581-85c1-86725c5527d3",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Une étape de dichotomie à la main",
-					"templateId": "2874ad8b-a562-4847-b684-2fd226e3ae0c",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Arrondi au centième d'une solution",
-					"templateId": "4e5a9b4b-f333-4b21-9c37-3c74b9811054",
 					"quantity": 1,
 					"delay": 0
 				}

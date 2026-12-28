@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Parcourir sans rupture » (Tle spé)
 date: 2026-12-28
-status: étape 3, 48 brouillons en prod, à relire par David
+status: étapes 4 et 5, objectifs et retrait des séries à écrire en prod par David
 ---
 
 # Objectifs du chapitre « Parcourir sans rupture : la continuité » (Tle spé)
@@ -10,16 +10,17 @@ status: étape 3, 48 brouillons en prod, à relire par David
 
 _Mis à jour le 2026-12-28._
 
-- **État** : étape 3, les 48 modèles neufs sont en brouillon en prod, rangés et tagués (#4782, #4783, migration
-  `20261228141330` jouée le 2026-12-28, vérifiée : 48 nœuds, 48 points).
-- **Prochaine action** : lire les verdicts et commentaires de David en base, corriger (générateurs, puis `create-questions
---publier --mettre-a-jour` par David), publication par David lot par lot ; puis étape 4 (fichier des objectifs).
-- **En attente de David** : relire les 48 brouillons.
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~923c4069-8aaf-4b21-addf-74599b601bdc` (36, objectifs 1 à 13) et
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~7112e074-dccc-47b4-bcbc-0d3c217d24a1` (12, objectifs 14 à 18).
+- **État** : les 48 modèles neufs, validés en bloc par David, sont publiés (2026-12-28). Le fichier des 18 objectifs,
+  `scripts/objectifs/chapitres/T_SPE-continuite.json`, passe la simulation sans refus.
+- **Prochaine action** : après les deux commandes de David, vérifier en base (18 objectifs, 4 groupes, section « Les
+  exercices », 8 séries restantes), relancer les deux scripts sans `--publier`, puis étape 6 de la skill.
+- **En attente de David** : après le merge de #4787, depuis le dépôt principal à jour, lancer avec
+  `--fichier scripts/objectifs/chapitres/T_SPE-continuite.json --publier` : `scripts/objectifs/creer-objectifs-chapitre.ts`,
+  puis `scripts/objectifs/retirer-series-remplacees.ts`. Retrait des 5 séries Applications et Problèmes : accord de David
+  le 2026-12-28 ; Cours, Méthodes, Algorithmes et Bilans restent.
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
-- **Worktree / branche** : aucun (retirés au merge de #4783) ; en créer un pour la suite.
+- **Worktree / branche** : aucun après le merge de #4787.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
