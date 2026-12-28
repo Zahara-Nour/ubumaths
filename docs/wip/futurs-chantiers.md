@@ -185,13 +185,9 @@
   `ubumaths-wt-evaluation-numerique`, journal sur la branche `feat/evaluation-numerique`, très en
   retard sur `main`).
 
-- **Mots proposés dans une case de texte (`pool`)** (David, 2026-12-18, écart M65 du lot
-  `questions-2`). Une case de texte peut porter `pool: [...]`, des mots proposés pendant la saisie
-  (aide, ne restreint pas la validation) ; prévu depuis le 2026-02-11 (`8c2a119783`), recopié dans
-  l'instance, mais `BlankInput.svelte` ne le lit pas : l'élève ne voit rien. Le seul modèle publié
-  qui s'en servait (« Variations et extremum d'une fonction du second degré ») passe à des choix à
-  cocher (V430, 2026-12-27) ; David confirme : garder `pool`, le brancher ici. À faire : phase 0 (affichage au clavier, téléphone, éditeur de modèle), puis
-  brancher. Détail : [ecarts-questions-2](../archive/wip/ecarts-questions-2-progress.md) § M65.
+- **Modèles de vocabulaire avec mots proposés** (David, 2026-12-28, suite de `mots-proposes`) : « cette droite est la
+  ____ du segment » (médiatrice, médiane, hauteur, bissectrice…), case de texte à `pool`. Phase 0 d'abord : notions,
+  niveaux.
 
 ## Royaume, social
 

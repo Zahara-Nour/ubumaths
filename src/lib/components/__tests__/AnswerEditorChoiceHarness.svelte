@@ -2,7 +2,7 @@
 	Banc d'essai d'AnswerEditor, texte à trous avec énoncé : lie l'énoncé et les
 	cases (`$bindable`) et les expose dans le DOM (case choix, PR 1b ; erreurs
 	prévues, idees-format PR 6 ; veto « jamais en QCM », idée 4 ; autres
-	réponses justes d'une case texte, outil 101).
+	réponses justes d'une case texte, outil 101 ; mots proposés).
 -->
 <script lang="ts">
 	import AnswerEditor from '../AnswerEditor.svelte';
@@ -58,6 +58,10 @@
 
 <output data-testid="autres">
 	{JSON.stringify(blanks.map((b) => b.alsoAccepted ?? null))}
+</output>
+
+<output data-testid="mots">
+	{JSON.stringify(blanks.map((b) => b.pool ?? null))}
 </output>
 
 <output data-testid="veto">
