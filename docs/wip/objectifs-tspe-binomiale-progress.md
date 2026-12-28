@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets de chaque objectif)
 ## Reprendre ici
 
 - **État** : liste des 25 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : proposer les paquets du groupe 4 (n° 16 à 19).
-- **En attente de David** : rien.
+- **Prochaine action** : après validation du groupe 4, proposer les paquets du groupe 5 (n° 20 à 25).
+- **En attente de David** : valider les paquets du groupe 4 (n° 16 à 19).
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -172,3 +172,21 @@ Dans aucun paquet : `12b902e5` et `9d7c4d98` (retrouver une probabilité manquan
     - Me tester : situation concrète (tiré de v2 de `a3aa8f4a`) ; « au moins un échec », « pas tous » (tiré de v3).
 
 Ajout au n° 4, validé le même jour : `f2ed0ea0` (1re, `T_COMP`), une même épreuve répétée, ordre donné, dans « M'entraîner ».
+
+**Probabilités cumulées : proposé le 2026-12-28, à valider.** 6 modèles neufs. « Me tester » des n° 17 à 19 : à la calculatrice,
+sans table, dans une situation concrète, réponse arrondie. À vérifier à l'étape 3 : comment un modèle calcule P(X ≤ k).
+
+16. Phrase et notation
+    - M'entraîner : `3bd19f82`, `9c04693a` (1re).
+    - Me tester, rien à créer : `45981bfb` (« au moins », « au plus ») et `bb974bc5` (« plus de », « moins de »), modèles de l'objectif
+      de 1re, niveau `1_SPE` seul.
+17. P(X ≤ k)
+    - M'entraîner : `1220760b`.
+    - Me tester, **2 à créer** : « au plus k » ; « moins de k », piège de k au lieu de k − 1.
+18. P(X > k) ou P(X ≥ k)
+    - M'entraîner : `796e5353`, `f7aa89d4` (`T_COMP`), `f0c8c1fc`, `1220760b`.
+    - Me tester, **2 à créer** : « plus de k » ; « au moins k », piège de 1 − P(X ≤ k).
+19. P(a ≤ X ≤ b)
+    - M'entraîner : `4943ca05`, `7a58b19e`, `1220760b`.
+    - Me tester, **2 à créer** : « entre a et b, compris », piège de P(X ≤ b) − P(X ≤ a) ; une borne exclue, comme « plus de a et au
+      plus b ».
