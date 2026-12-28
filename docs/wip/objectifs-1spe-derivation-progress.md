@@ -1,17 +1,18 @@
 ---
 title: Objectifs du chapitre « Dérivation » (1re spé)
 date: 2026-12-28
-status: 29 objectifs validés ; paquets à préparer, groupe par groupe
+status: 29 objectifs et leurs paquets validés ; 64 modèles neufs à écrire
 ---
 
 # Objectifs du chapitre « Dérivation » (1re spé)
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
-- **Prochaine action** : faire valider le dernier groupe (quatre validés), puis écrire les 64 modèles neufs
+- **État** : étapes 1 et 2 finies, 29 objectifs et leurs paquets validés par David le 2026-12-28. Étape 3 (écrire) en cours.
+- **Prochaine action** : écrire les 64 modèles neufs, un dossier par groupe
+  (`scripts/questions/1spe-objectifs-derivation-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json`)
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : les paquets du dernier groupe, « Extremums » (en bas), proposés le 2026-12-28.
+- **En attente de David** : rien.
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
@@ -186,7 +187,7 @@ objectifs 9, 10 et 11 demandent de dériver.
     - Me tester : par le calcul, f(−x) puis conclusion (tiré de `655d06ff`) ; sur une courbe (tiré de v1 à v4 de
       `707aa89d`).
 
-**Extremums, inégalités et problèmes : proposé le 2026-12-28, à valider.** 13 modèles neufs (64 en tout).
+**Extremums, inégalités et problèmes : validé par David le 2026-12-28.** 13 modèles neufs (64 en tout).
 
 24. Extremums locaux : entraînement `fafe3bc9`, `10d5dfa8`, `83b1f614`, `47843e39`. Tester : degré 3, maximum **et** minimum
     locaux (v3 de `83b1f614`) ; f′(a) = 0 sans extremum (v4 de `47843e39`, plusieurs formes).
