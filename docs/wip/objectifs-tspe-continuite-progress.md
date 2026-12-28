@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-28._
 
 - **État** : relevé en prod fait, liste de 18 objectifs validée par David le 2026-12-28.
 - **Prochaine action** : proposer les paquets, groupe par groupe (étape 2).
-- **En attente de David** : rien pour l'instant.
+- **En attente de David** : la validation des paquets du groupe « Encadrer une solution ».
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
@@ -126,3 +126,22 @@ discriminant) non plus.
 9. Remettre la démonstration dans l'ordre
    - M'entraîner : `3bc9090d`, `f3957863`.
    - Me tester, à créer : sur un intervalle [a ; b] ; sur ℝ, avec les limites.
+
+**Encadrer une solution et s'en servir : proposé le 2026-12-28, à valider.** 11 modèles à créer. `d3ae0f61`, `d5252b76`,
+`2874ad8b`, `4e5a9b4b` et `0c7c7952` servent aussi en Tle complémentaires : repris tels quels. Aucun modèle publié trouvé pour l'objectif 12.
+
+10. Encadrer avec un tableau de valeurs
+    - M'entraîner : `d3ae0f61`, `d5252b76`, `2874ad8b` (une étape de dichotomie : le mot n'est pas exigible, le geste oui).
+    - Me tester, à créer : f croissante, f(x) = k avec k non nul ; f décroissante ; f qui monte puis descend, encadrer la
+      solution d'un intervalle donné.
+11. Arrondi
+    - M'entraîner : `4e5a9b4b`, et les deux modèles neufs.
+    - Me tester, à créer : à partir d'un tableau de valeurs plus fin ; à partir du signe au milieu de l'encadrement.
+12. Signe d'une fonction à partir de la solution
+    - M'entraîner : un modèle neuf guidé (tableau de signes à compléter), et les trois autres modèles neufs.
+    - Me tester, à créer : fonction strictement monotone ; fonction non monotone qui s'annule une seule fois ; f′ a le signe de
+      g, en déduire les variations de f.
+13. Seuil dans une situation concrète
+    - M'entraîner : `0c7c7952`, et les deux modèles neufs.
+    - Me tester, à créer, contextes différents : grandeur qui ne fait que monter ou descendre ; grandeur qui monte puis descend,
+      deux instants, durée au-dessus du seuil.
