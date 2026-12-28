@@ -8,9 +8,9 @@ status: étape 1 validée ; étape 2, les paquets, en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets des groupes 1 et 2 validés, ceux du 3e proposés.
-- **Prochaine action** : après la validation du 3e groupe, proposer « Suites monotones et bornées », puis « Étudier une évolution ».
-- **En attente de David** : la validation des paquets « Définition, comparaison et encadrement ».
+- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets des groupes 1 à 3 validés, ceux du 4e proposés.
+- **Prochaine action** : après la validation du 4e groupe, proposer « Étudier une évolution », puis étape 3.
+- **En attente de David** : la validation des paquets « Suites monotones et bornées ».
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -150,7 +150,7 @@ n'ont que le niveau Tle complémentaires, mais sont déjà dans les séries Cour
     - Me tester, à créer : raison entre 0 et 1, premier terme différent de 1 ; raison entre −1 et 0 ; raison plus grande
       que 1.
 
-**Définition, comparaison et encadrement : proposé le 2026-12-28, à valider.** 16 modèles à créer. `98ba277c` sert aussi
+**Définition, comparaison et encadrement : validé par David le 2026-12-28.** 16 modèles à créer. `98ba277c` sert aussi
 en Tle complémentaires : repris tel quel.
 
 14. Rang à partir duquel tous les termes sont dans un intervalle
@@ -172,3 +172,29 @@ en Tle complémentaires : repris tel quel.
     - M'entraîner : `bf6f2cb4`.
     - Me tester, à créer, mêmes six choix partout : opérations ; factorisation ; gendarmes ; comparaison ; limite de qⁿ ;
       suite monotone et bornée.
+
+**Suites monotones et bornées : proposé le 2026-12-28, à valider.** 17 modèles à créer. `f8b8ca36` sert aussi en Tle
+complémentaires, et n'a que ce niveau : repris tel quel, il est déjà dans une série Cours de ce chapitre.
+
+19. Majorée, minorée ou bornée
+    - M'entraîner : `b59fe450`.
+    - Me tester, à créer, mêmes quatre choix : une seule borne ; bornée ; ni majorée ni minorée.
+20. Sens de variation d'une suite définie par récurrence
+    - M'entraîner : `7830c983`.
+    - Me tester, à créer : signe de uₙ₊₁ − uₙ immédiat (uₙ₊₁ = uₙ + uₙ²…) ; signe qui dépend d'une borne donnée ;
+      fonction croissante, en comparant u₀ et u₁.
+21. Converge ou non, d'après les variations et les bornes
+    - M'entraîner : `2bf6edc7`, `5063e393`.
+    - Me tester, à créer, mêmes choix : monotone et bornée du bon côté ; monotone et non bornée ; informations
+      insuffisantes (croissante et minorée, ou seulement bornée).
+22. Encadrer la limite
+    - M'entraîner : `89832f0d`, `f8b8ca36`.
+    - Me tester, à créer : croissante et majorée ; décroissante et minorée ; inégalité stricte sur les termes, large sur
+      la limite.
+23. Démonstration de la convergence à remettre dans l'ordre
+    - M'entraîner : `ed95b1fe`.
+    - Me tester, à créer, étapes plus fines : suite croissante ; suite décroissante.
+24. Contre-exemple
+    - M'entraîner : `b408ace2`.
+    - Me tester, à créer, « choisis la suite qui montre que l'affirmation est fausse » : sur « bornée » et « converge » ;
+      sur « croissante » et « tend vers +∞ » ; sur une inégalité entre deux suites.
