@@ -1,0 +1,526 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Compter sans tout énumérer : le dénombrement",
+		"id": "7fdfdb25-592f-4fc5-98c9-8ebc574e9f97"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [],
+	"objectifs": [
+		{
+			"content": "Reconnaître les éléments d'un produit cartésien",
+			"group_name": "Principes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "71a12f45-f20a-483d-ae57-539128f5e4d9",
+					"modele": "Couples, triplets, n-uplets"
+				},
+				{
+					"templateId": "db8b5dc8-2d2d-41ed-9af5-a4f5551c6aaa",
+					"modele": "Un couple appartient-il à A × B ?"
+				},
+				{
+					"templateId": "21822e75-6946-4fd5-a2df-4b2227f511d6",
+					"modele": "Cours : éléments et cardinal d'un produit cartésien"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2f7df238-470d-4c88-b192-6d4d47d8b1b8",
+					"modele": "Reconnaître les éléments d'un produit cartésien : cas 1"
+				},
+				{
+					"templateId": "0f524b2e-2ca7-494e-a8bc-5384dfccdb0c",
+					"modele": "Reconnaître les éléments d'un produit cartésien : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir entre un arbre, un tableau et un diagramme pour représenter un problème",
+			"group_name": "Principes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "ded7cf3a-0385-4858-818d-8a32a0bca68b",
+					"modele": "Méthode : choisir un arbre, un tableau ou un diagramme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "66252b12-7d22-4700-b7ba-6cf1b2f6e422",
+					"modele": "Choisir une représentation : cas 1"
+				},
+				{
+					"templateId": "1ea7b6d7-cde8-403a-8dc3-280a315463ae",
+					"modele": "Choisir une représentation : cas 2"
+				},
+				{
+					"templateId": "a7dc7384-0792-45b9-ae99-4f42e982704e",
+					"modele": "Choisir une représentation : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Compter les éléments d'une réunion, sans en compter deux fois",
+			"group_name": "Principes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "e2467b24-30bc-4a7c-88cb-bed6bd879492",
+					"modele": "Cours : quand ajouter les cardinaux de deux ensembles"
+				},
+				{
+					"templateId": "89d49fae-5f08-439d-a531-a0b1966dab99",
+					"modele": "Principe additif : « ou », sans compter deux fois"
+				},
+				{
+					"templateId": "0a1ff14f-ac73-4b9e-ab4c-a4d465c78e76",
+					"modele": "Cardinal d'une réunion"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "29cae212-8131-489e-842d-21ad93bce812",
+					"modele": "Compter les éléments d'une réunion : cas 1"
+				},
+				{
+					"templateId": "90d99088-e6b1-4cf3-ba02-2c6927294898",
+					"modele": "Compter les éléments d'une réunion : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compter les résultats de plusieurs choix successifs",
+			"group_name": "Principes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "ed01a843-e3ff-4383-8933-fe7593000693",
+					"modele": "Principe multiplicatif : produit cartésien, menus, identifiants"
+				},
+				{
+					"templateId": "a26e6e50-aa5b-42d0-ac68-1e24a646345c",
+					"modele": "Cardinal d'un produit cartésien"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7ededff6-8cbe-48bc-8037-0d81f88400d5",
+					"modele": "Compter les résultats de plusieurs choix : cas 1"
+				},
+				{
+					"templateId": "e9f334e0-80f6-47a1-9ade-59017a4ff2ba",
+					"modele": "Compter les résultats de plusieurs choix : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compter des listes où les répétitions sont permises (codes, mots)",
+			"group_name": "Principes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "67b349ab-02c1-4e06-9026-b31d918acd46",
+					"modele": "k-uplets (avec répétition) : n puissance k"
+				},
+				{
+					"templateId": "c0b45c61-a141-4ef5-8ec6-4a319f7bd75c",
+					"modele": "Nombre de mots binaires de longueur n"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "43e4c22f-c722-4964-8cc6-fe26f0267b96",
+					"modele": "Compter des listes avec répétition : cas 1"
+				},
+				{
+					"templateId": "8a7cfeaf-c5ad-47ca-ab4c-838ec4b4faa6",
+					"modele": "Compter des listes avec répétition : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compter les parties d'un ensemble",
+			"group_name": "Principes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "3ebbca97-653d-40d9-bec6-77ac67b3f93e",
+					"modele": "Nombre de parties d'un ensemble"
+				},
+				{
+					"templateId": "8ea76767-ec2e-466c-8426-7d45dc0e7386",
+					"modele": "Cours : associer les parties d'un ensemble à des mots binaires"
+				},
+				{
+					"templateId": "dfb727cd-c55b-439c-8738-0e20484369c5",
+					"modele": "Nombre de parties d'un ensemble : 2 puissance n"
+				},
+				{
+					"templateId": "6a9a3d5b-cc46-4be3-83dd-f3e5490d2794",
+					"modele": "Nombre de chemins d'un arbre à n niveaux"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bcc62a69-1484-4e9f-b4e7-3ae6966b4e22",
+					"modele": "Compter les parties d'un ensemble : cas 1"
+				},
+				{
+					"templateId": "ae364c14-d265-4f8e-8ef4-7b9415d72dac",
+					"modele": "Compter les parties d'un ensemble : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer et simplifier des expressions avec des factorielles",
+			"group_name": "Listes sans répétition et combinaisons",
+			"entrainer": [
+				{
+					"templateId": "ecc7bf70-34d1-4ca6-8c14-bdb74b1c39e5",
+					"modele": "Factorielle : calculer, simplifier"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1a524908-7136-47d3-8fb2-fcb3c13d798b",
+					"modele": "Simplifier une expression avec des factorielles : cas 1"
+				},
+				{
+					"templateId": "9bb66e76-9c47-4010-bb9f-37deec3749b0",
+					"modele": "Simplifier une expression avec des factorielles : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compter des listes sans répétition (podiums, codes à chiffres différents)",
+			"group_name": "Listes sans répétition et combinaisons",
+			"entrainer": [
+				{
+					"templateId": "290ace67-1df4-490d-9e21-ee2b81e7a7c5",
+					"modele": "Cours : la formule des k-uplets d'éléments distincts"
+				},
+				{
+					"templateId": "e76a43eb-2a92-4480-a596-0fe9a22fa6a4",
+					"modele": "Arrangements : nombre de podiums"
+				},
+				{
+					"templateId": "0965c56c-7808-4698-8c1f-8124d3a6505d",
+					"modele": "k-uplets d'éléments distincts : codes, bureaux, places, anagrammes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "74f1add3-5530-4f1e-9d0f-954a6fc2e246",
+					"modele": "Compter des listes sans répétition : cas 1"
+				},
+				{
+					"templateId": "8355fdb4-9e6d-43a2-8c7c-8fde40e2fb42",
+					"modele": "Compter des listes sans répétition : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compter les façons de ranger des objets",
+			"group_name": "Listes sans répétition et combinaisons",
+			"entrainer": [
+				{
+					"templateId": "ec108a57-d8bd-41e9-9c2f-6460063efb05",
+					"modele": "Cours : permutations d'un ensemble et 0!"
+				},
+				{
+					"templateId": "dd23bf2d-2c62-4441-9b3d-fa73c1130107",
+					"modele": "Permutations : ranger n objets"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2a5199ea-1267-4092-b9dd-efaf7a1dbed9",
+					"modele": "Compter les façons de ranger des objets : cas 1"
+				},
+				{
+					"templateId": "8d539d10-aa65-4484-8418-0d229eeeeda7",
+					"modele": "Compter les façons de ranger des objets : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compter les façons de choisir plusieurs éléments quand l'ordre ne compte pas",
+			"group_name": "Listes sans répétition et combinaisons",
+			"entrainer": [
+				{
+					"templateId": "ff26099d-e693-46bf-a24e-966ee05d0a64",
+					"modele": "Cours : combinaison ou liste ordonnée (vrai ou faux)"
+				},
+				{
+					"templateId": "3aca54e9-28c7-4ea4-930b-30be6979549b",
+					"modele": "Combinaisons en situation : délégués, mains de cartes, loto, poignées de main"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "670ccd40-ea0b-40ec-8a4b-76bfa02aa190",
+					"modele": "Compter les façons de choisir quand l'ordre ne compte pas"
+				}
+			]
+		},
+		{
+			"content": "Compter des mots de deux lettres ou des chemins sur un quadrillage",
+			"group_name": "Listes sans répétition et combinaisons",
+			"entrainer": [
+				{
+					"templateId": "a764137a-2de4-4ff1-b297-084399ee19ad",
+					"modele": "Cours : représenter une combinaison par un mot ou un chemin"
+				},
+				{
+					"templateId": "74604a26-fd67-45ae-bff7-1d095bea3e0c",
+					"modele": "Mots à deux lettres : combinaisons"
+				},
+				{
+					"templateId": "0bde6091-c122-46c0-94d5-a97cdde28d9d",
+					"modele": "Chemins sur un quadrillage : combinaisons"
+				},
+				{
+					"templateId": "07ebdcbe-dc7c-45cf-ad81-df70231719a2",
+					"modele": "Coefficients binomiaux : chemins à k succès"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b23143c0-bf45-4d63-bf4a-58bc4c65866b",
+					"modele": "Compter des mots écrits avec deux lettres"
+				},
+				{
+					"templateId": "8ff58815-fc14-4fcc-a3a5-1cf4b34da2cf",
+					"modele": "Compter des chemins sur un quadrillage"
+				}
+			]
+		},
+		{
+			"content": "Calculer un coefficient binomial",
+			"group_name": "Coefficients binomiaux",
+			"entrainer": [
+				{
+					"templateId": "4dcbae71-f935-4792-93fe-0357b18e3511",
+					"modele": "Coefficients binomiaux particuliers"
+				},
+				{
+					"templateId": "7d9d9b81-e11f-4572-8221-21e95107112d",
+					"modele": "Formule des coefficients binomiaux"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9cdc25f2-6257-454c-8201-612ef06e5968",
+					"modele": "Calculer un coefficient binomial : cas 1"
+				},
+				{
+					"templateId": "aeae81dd-1e4a-4e00-8070-6c4bf291fabb",
+					"modele": "Calculer un coefficient binomial : cas 2"
+				},
+				{
+					"templateId": "68d53698-a6fb-4010-bfcc-42f71ad6d2bf",
+					"modele": "Calculer un coefficient binomial : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver un coefficient binomial égal à un autre, par symétrie",
+			"group_name": "Coefficients binomiaux",
+			"entrainer": [
+				{
+					"templateId": "cbe5b289-b2f9-495c-9439-fbd5f5642bef",
+					"modele": "Cours : symétrie des coefficients binomiaux"
+				},
+				{
+					"templateId": "970dab52-4ded-45f7-988f-0ddf6e68c554",
+					"modele": "Symétrie des coefficients binomiaux"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4d7c07ba-d655-460f-9f49-e6d266c716ff",
+					"modele": "Trouver un coefficient binomial égal à un autre"
+				}
+			]
+		},
+		{
+			"content": "Compléter le triangle de Pascal",
+			"group_name": "Coefficients binomiaux",
+			"entrainer": [
+				{
+					"templateId": "9b11c40f-2f6f-4247-afc9-313d489d720a",
+					"modele": "Cours : reconnaître la relation de Pascal"
+				},
+				{
+					"templateId": "ef3c495c-632b-40ec-840d-fbbf7bfc879a",
+					"modele": "Relation et triangle de Pascal"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "55dc4adf-dfe8-498d-935f-25586c303768",
+					"modele": "Compléter le triangle de Pascal : cas 1"
+				},
+				{
+					"templateId": "6b344b48-af02-4d7e-b285-4e1601546f3c",
+					"modele": "Compléter le triangle de Pascal : cas 2"
+				},
+				{
+					"templateId": "85d52b48-f347-4a6d-b1b4-e98d7991b27a",
+					"modele": "Compléter le triangle de Pascal : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une somme de coefficients binomiaux",
+			"group_name": "Coefficients binomiaux",
+			"entrainer": [
+				{
+					"templateId": "2bae040c-347b-401f-a646-6cd2914b3399",
+					"modele": "Somme des coefficients binomiaux : 2 puissance n"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "81d45952-b058-4a05-ab7f-3b5bf867b903",
+					"modele": "Calculer une somme de coefficients binomiaux : cas 1"
+				},
+				{
+					"templateId": "c3175ab4-b841-497c-94f2-a4c4b4eeee18",
+					"modele": "Calculer une somme de coefficients binomiaux : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître ce qu'on compte : liste avec répétition, liste sans répétition ou combinaison",
+			"group_name": "Problèmes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "f796ffc0-d9cc-496b-97a8-9e10f07e6fc8",
+					"modele": "Quel modèle ? k-uplet, k-uplet d'éléments distincts ou combinaison"
+				},
+				{
+					"templateId": "b500b44e-af29-4a2e-a2bd-67a57ed5ab20",
+					"modele": "Tirages dans une urne : avec remise, sans remise, simultanés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2def6c2a-f113-45c2-aa2b-29ddb60b0500",
+					"modele": "Reconnaître ce qu'on compte : cas 1"
+				},
+				{
+					"templateId": "2cd06225-94cb-42c4-a6a0-20b60cdd28ac",
+					"modele": "Reconnaître ce qu'on compte : cas 2"
+				},
+				{
+					"templateId": "1eccbd68-3eca-48ff-bfc8-c1dae86aba50",
+					"modele": "Reconnaître ce qu'on compte : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Compter les cas où il y a « au moins un »",
+			"group_name": "Problèmes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "e2ccbd07-a7b9-4d80-83f5-04eb9f1bf482",
+					"modele": "Méthode : dénombrer avec « au moins un »"
+				},
+				{
+					"templateId": "4a1deda8-d1a1-4222-8763-453750dc8412",
+					"modele": "« Au moins un » : compter par le complémentaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8e2bd478-e70e-4bb0-9d9d-62621ea1b57a",
+					"modele": "Compter les cas où il y a « au moins un » : cas 1"
+				},
+				{
+					"templateId": "464eb39d-b102-4585-b69f-d4095d193282",
+					"modele": "Compter les cas où il y a « au moins un » : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Compter les cas où il y a « exactement » un nombre donné d'éléments d'un groupe",
+			"group_name": "Problèmes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "c923756d-838e-4614-ba1f-450018e81209",
+					"modele": "Méthode : dénombrer avec « exactement » dans deux groupes"
+				},
+				{
+					"templateId": "0feeabaf-e90d-45a1-b5f1-997b3da067a7",
+					"modele": "« Exactement » : produit de combinaisons"
+				},
+				{
+					"templateId": "bbd57cc1-ee87-4102-b964-8e6cd954bf48",
+					"modele": "Compter les cas où il y a « exactement » un nombre donné : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3b98db71-17ee-4a45-a1d0-9a011b708b78",
+					"modele": "Compter les cas où il y a « exactement » un nombre donné : cas 1"
+				},
+				{
+					"templateId": "bbd57cc1-ee87-4102-b964-8e6cd954bf48",
+					"modele": "Compter les cas où il y a « exactement » un nombre donné : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une probabilité en comptant les cas",
+			"group_name": "Problèmes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "c3f70ab6-930a-4641-98e6-5eadb0a7d209",
+					"modele": "Probabilité par dénombrement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5982acf3-c6ab-441e-b397-7724a6010c19",
+					"modele": "Calculer une probabilité en comptant les cas : cas 1"
+				},
+				{
+					"templateId": "c538e365-c1fd-4f11-81c9-8e6f022c2f66",
+					"modele": "Calculer une probabilité en comptant les cas : cas 2"
+				},
+				{
+					"templateId": "bbc66ff4-4cdc-48a2-854c-fe9e4f2ae261",
+					"modele": "Calculer une probabilité en comptant les cas : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème de dénombrement (informatique, génétique, jeux)",
+			"group_name": "Problèmes de dénombrement",
+			"entrainer": [
+				{
+					"templateId": "6af4b7a4-0e98-4d3b-9b10-cf8976379eaf",
+					"modele": "Dénombrer en informatique : mots binaires et mots de passe"
+				},
+				{
+					"templateId": "be10397e-5cd9-44b2-bebd-0cefd53a2d76",
+					"modele": "Dénombrer en génétique : séquences de bases"
+				},
+				{
+					"templateId": "d3d0a901-15fc-4fea-ac7f-ffdd47d8e13f",
+					"modele": "Dénombrer dans les jeux : tournois et mains de cartes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cb60108a-f759-4ffc-9637-4ad490d871b7",
+					"modele": "Résoudre un problème de dénombrement : informatique"
+				},
+				{
+					"templateId": "eb76cded-28a5-4c18-9cc7-6e8b33647b95",
+					"modele": "Résoudre un problème de dénombrement : génétique"
+				},
+				{
+					"templateId": "0f974cae-459e-4849-9d97-6f4f38ff495b",
+					"modele": "Résoudre un problème de dénombrement : jeux"
+				}
+			]
+		}
+	]
+}

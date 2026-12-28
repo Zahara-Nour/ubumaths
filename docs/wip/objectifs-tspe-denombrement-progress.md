@@ -1,26 +1,26 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 3, 44 brouillons en prod, relecture par David
+status: étape 4, publication des 44 modèles puis écriture des objectifs, par David
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 20 objectifs et leurs paquets (44 modèles neufs) **validés par David le 2026-12-28**.
-- **Fait** : les 44 modèles (115 variations) sont écrits dans 4 dossiers `scripts/questions/tspe-objectifs-denombrement-*`,
-  générés par `docs/wip/questions/objectifs-denombrement-*.py`. Specs, simulation, comptes par énumération, formules
-  et essai à l'écran (format téléphone, bonne réponse jouée sur chaque variation) verts.
-- **En prod depuis le 2026-12-28** : les 44 modèles, en brouillon, rangés et tagués (migration `20261228103658`
-  appliquée et vérifiée : 44 nœuds, 44 tags). PR #4766 et #4771 mergées.
-- **Prochaine action** : lire les verdicts de `/dev/modeles`, corriger les « À revoir », puis `publier-lot.ts` en
-  simulation sur les 4 dossiers (David lance `--publier`). Ensuite étape 4 : fichier `T_SPE-denombrement.json`.
-- **Après une régénération** : passer `pnpm format` sur les JSON, sinon tout le dossier paraît modifié.
-- **En attente de David** : la relecture des 44 brouillons (adresses ci-dessous).
+- **État** : 20 objectifs, leurs paquets et les 44 modèles neufs **validés par David le 2026-12-28** (relecture comprise,
+  dite dans la session ; aucun verdict posé dans `/dev/modeles`). Les 44 sont en prod, en brouillon, rangés et tagués.
+- **Fait** : simulation de `publier-lot.ts` sur les 4 dossiers, 0 refus. Fichier
+  `scripts/objectifs/chapitres/T_SPE-denombrement.json` généré : 20 objectifs, 4 groupes, les 44 neufs utilisés ; sa
+  simulation ne refuse que les brouillons pas encore publiés.
+- **En attente de David** : (1) `publier-lot.ts --dir … --publier` sur les 4 dossiers
+  `scripts/questions/tspe-objectifs-denombrement-*` ; (2) puis, dépôt principal à jour,
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-denombrement.json --publier`.
+- **Prochaine action** : après (1), relancer la simulation des objectifs (0 refus attendu) ; après (2), vérifier en base
+  (20, quatre groupes, section « Les exercices »), puis étape 5 : proposer les séries en double (`seriesRemplacees` est vide).
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
-- **Worktree** : aucun (retiré après #4771) ; en rouvrir un pour la suite.
+- **Worktree** : `ubumaths-wt-objectifs-tspe-denombrement` (retiré au merge).
 
 ## Relecture des 44 brouillons
 
