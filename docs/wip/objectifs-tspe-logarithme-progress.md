@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets)
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 27 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : dès que les paquets de « Résoudre » sont validés, inventaire du groupe « Courbe et limites ».
-- **En attente de David** : la validation des paquets de « Résoudre une équation ou une inéquation » (étape 2).
+- **Prochaine action** : dès que les paquets de « Courbe et limites » sont validés, inventaire du groupe « Dériver et étudier une fonction ».
+- **En attente de David** : la validation des paquets de « Courbe et limites » (étape 2).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-logarithme`, branche `feat/objectifs-tspe-logarithme`.
@@ -129,7 +129,8 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 Niveaux : `d895cd63` n'a que le niveau Tle complémentaires (déjà dans deux séries du chapitre) ; `a4272b10` et `a540eb67` ont
 la 1re spé et la Tle complémentaires. `ffd5c051` mélange les objectifs 2 et 3 : il sert à l'entraînement des deux.
 
-**Résoudre une équation ou une inéquation : PROPOSÉ le 2026-12-28, pas encore validé.** 17 modèles à créer, 30 en tout.
+**Résoudre une équation ou une inéquation : validé par David le 2026-12-28**, reprise des modèles de Tle complémentaires
+comprise. 17 modèles à créer, 30 en tout.
 
 6. Équation avec une exponentielle
    - M'entraîner : `66f033c1`, `37d08368`.
@@ -157,3 +158,28 @@ la 1re spé et la Tle complémentaires. `ffd5c051` mélange les objectifs 2 et 3
 
 Niveaux : `37d08368`, `038b23bb`, `6db86c85`, `80c48f6c` et `a9e704c1` n'ont que le niveau Tle complémentaires (les trois derniers
 sont déjà dans des séries du chapitre). `d3301f2d` (v3, v4) et `14036c68` (v3, v4) mêlent ln et exponentielle.
+
+**Courbe et limites : PROPOSÉ le 2026-12-28, pas encore validé.** 13 modèles à créer, 43 en tout.
+
+12. Ensemble de définition
+    - M'entraîner : `a6e58402`.
+    - Me tester, à créer : ln d'une expression affine, coefficient positif ou négatif (tiré de v0) ; ln d'un trinôme (tiré de
+      v1, v3, v4) ; deux conditions à réunir, comme ln x + ln(4 − x).
+13. Reconnaître la courbe
+    - M'entraîner : `74b103a8`, et les deux modèles neufs de « Me tester ».
+    - Me tester, à créer, avec ln(x) + k, ln(x − a), −ln x ou k ln x : expression donnée, quatre courbes proposées ; courbe
+      donnée, quatre expressions proposées.
+14. De la courbe de l'exponentielle à celle de ln
+    - M'entraîner : `9ad36217`.
+    - Me tester, à créer : écrire les coordonnées du point symétrique, dans les deux sens (tiré de v1) ; lire une valeur
+      approchée de ln k sur la courbe de l'exponentielle.
+15. Limite d'une fonction qui contient ln
+    - M'entraîner : `99326dee`, `a6b6db45`, `e49adb14`.
+    - Me tester, à créer : opérations, en 0 (tiré de v1, v3 de `99326dee`) ; opérations, en +∞ (tiré de v0, v2) ; ln d'une
+      fonction, limite finie ou infinie (tiré de v4, v5).
+16. Limite qui mélange ln et puissances de x
+    - M'entraîner : `2cef3442`, `d4d4ddcc`, `9fb99c64`.
+    - Me tester, à créer : quotient en +∞ (tiré de v0, v2 de `2cef3442`) ; produit en 0 (tiré de v1) ; différence en +∞, à
+      factoriser (tiré de v3).
+
+Niveaux : `e49adb14` n'a que le niveau Tle complémentaires (déjà dans deux séries du chapitre). Tous les autres ont la Tle spé.
