@@ -1,0 +1,342 @@
+{
+	"id": "3b8e5ea0-b32e-4c40-9f55-0564f34a53fa",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "TSPE-626"
+	},
+	"title": "Transformer une expression avec des exponentielles : cas 1",
+	"description": "Produit, quotient, puissance : une seule exponentielle.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ {{a}}x }\\right)^{ {{n}} }\\times \\mathrm{e}^{ {{b}}x{{c;+}} }=\\mathrm{e}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..3"
+				}
+			],
+			"conditions": ["n*a != a+n", "n*a*b != n*a+b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a+b}}x{{eval:c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+n+b}}x{{eval:c;+}}",
+							"label": "Puissance : somme",
+							"message": "Pour une puissance d'exponentielle, les exposants se multiplient."
+						},
+						{
+							"answer": "{{eval:n*a*b}}x{{eval:c;+}}",
+							"label": "Produit : exposants multipliés",
+							"message": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+						},
+						{
+							"answer": "{{eval:a+b}}x{{eval:c;+}}",
+							"label": "Puissance oubliée",
+							"message": "La puissance ${{n}}$ multiplie l'exposant ${{a}}x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\mathrm{e}^{ {{a}}x }\\right)^{ {{n}} }=\\mathrm{e}^{ {{eval:n*a}}x }$.",
+					"On ajoute les exposants : ${{eval:n*a}}x+{{b}}x{{c;+}}={{eval:n*a+b}}x{{eval:c;+}}$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{a}\\times \\mathrm{e}^{b}=\\mathrm{e}^{a+b}$, $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$ et $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$."
+		},
+		{
+			"statement": "$$\\dfrac{ \\mathrm{e}^{ {{a}}x{{c;+}} } }{ \\mathrm{e}^{ {{b}}x{{d;+}} } }=\\mathrm{e}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["c != d", "c+d != 0", "a-b != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-b}}x{{eval:c-d;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b}}x{{eval:c+d;+}}",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout l'exposant du dénominateur : ${{d}}$ change de signe aussi."
+						},
+						{
+							"answer": "{{eval:a+b}}x{{eval:c+d;+}}",
+							"label": "Exposants ajoutés",
+							"message": "Dans un quotient, les exposants se soustraient."
+						},
+						{
+							"answer": "{{eval:b-a}}x{{eval:d-c;+}}",
+							"label": "Soustraction à l'envers",
+							"message": "On soustrait l'exposant du dénominateur à celui du numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : ${{a}}x{{c;+}}-\\left({{b}}x{{d;+}}\\right)$.",
+					"L'exposant est ${{eval:a-b}}x{{eval:c-d;+}}$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{a}\\times \\mathrm{e}^{b}=\\mathrm{e}^{a+b}$, $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$ et $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$."
+		},
+		{
+			"statement": "$$\\dfrac{ \\mathrm{e}^{ {{a}}x }\\times \\mathrm{e}^{ {{c}} } }{ \\left(\\mathrm{e}^{ x }\\right)^{ {{n}} } }=\\mathrm{e}^{?}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-n}}x{{eval:c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+n}}x{{eval:c;+}}",
+							"label": "Exposants ajoutés",
+							"message": "Dans un quotient, les exposants se soustraient."
+						},
+						{
+							"answer": "{{eval:a-1}}x{{eval:c;+}}",
+							"label": "Puissance oubliée",
+							"message": "$\\left(\\mathrm{e}^{x}\\right)^{ {{n}} }=\\mathrm{e}^{ {{n}}x }$."
+						},
+						{
+							"answer": "{{eval:a*c-n}}x",
+							"label": "Produit : exposants multipliés",
+							"message": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur est $\\mathrm{e}^{ {{a}}x+{{c}} }$ et le dénominateur $\\mathrm{e}^{ {{n}}x }$.",
+					"L'exposant est ${{a}}x+{{c}}-{{n}}x={{eval:a-n}}x{{eval:c;+}}$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{a}\\times \\mathrm{e}^{b}=\\mathrm{e}^{a+b}$, $\\dfrac{\\mathrm{e}^{a}}{\\mathrm{e}^{b}}=\\mathrm{e}^{a-b}$ et $\\left(\\mathrm{e}^{a}\\right)^{n}=\\mathrm{e}^{na}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "1",
+				"n": "2"
+			},
+			"answers": ["11x+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance : somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "1",
+				"n": "2"
+			},
+			"answers": ["10x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance d'exponentielle, les exposants se multiplient."
+			}
+		},
+		{
+			"description": "Produit : exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "1",
+				"n": "2"
+			},
+			"answers": ["30x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+			}
+		},
+		{
+			"description": "Puissance oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "1",
+				"n": "2"
+			},
+			"answers": ["8x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance $2$ multiplie l'exposant $3 x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "-3"
+			},
+			"answers": ["3x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "-3"
+			},
+			"answers": ["3x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout l'exposant du dénominateur : $-3$ change de signe aussi."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "-3"
+			},
+			"answers": ["7x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un quotient, les exposants se soustraient."
+			}
+		},
+		{
+			"description": "Soustraction à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "1",
+				"d": "-3"
+			},
+			"answers": ["-3x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait l'exposant du dénominateur à celui du numérateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "4",
+				"n": "2"
+			},
+			"answers": ["3x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "4",
+				"n": "2"
+			},
+			"answers": ["7x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un quotient, les exposants se soustraient."
+			}
+		},
+		{
+			"description": "Puissance oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "4",
+				"n": "2"
+			},
+			"answers": ["4x+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left(\\mathrm{e}^{x}\\right)^{ 2 }=\\mathrm{e}^{ 2x }$."
+			}
+		},
+		{
+			"description": "Produit : exposants multipliés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"c": "4",
+				"n": "2"
+			},
+			"answers": ["18x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un produit d'exponentielles, les exposants s'ajoutent."
+			}
+		}
+	]
+}

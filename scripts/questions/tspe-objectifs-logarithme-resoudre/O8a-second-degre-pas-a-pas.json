@@ -1,0 +1,380 @@
+{
+	"id": "6c5c36d0-38df-47a1-b0a3-25c329d73312",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TSPE-445"
+	},
+	"title": "Résoudre une équation du second degré en eˣ ou en ln x : pas à pas",
+	"description": "Changement d'inconnue guidé.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ 2x }{{eval:-(p+q);+}}\\mathrm{e}^{x}{{eval:p*q;+}}=0$$\n\nOn pose $X=\\mathrm{e}^{x}$. L'équation devient $?=0$.\n\nLes solutions en $X$ : $?$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["p < q"],
+			"blanks": [
+				{
+					"expectedAnswer": "X^2{{eval:-(p+q);+}}X{{eval:p*q;+}}",
+					"expectedErrors": [
+						{
+							"answer": "X^2{{eval:-(p+q);+}}{{eval:p*q;+}}",
+							"label": "X oublié",
+							"message": "$\\mathrm{e}^{x}$ devient $X$ : le terme du milieu contient $X$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\left\\{ {{p}} ; {{q}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-p}} ; {{eval:-q}} \\right\\}",
+							"label": "Signes",
+							"message": "Vérifie les signes des racines : leur somme est ${{eval:p+q}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "\\left\\{ \\ln {{p}} ; \\ln {{q}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{p}} ; {{q}} \\right\\}",
+							"label": "X au lieu de x",
+							"message": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X^2{{eval:-(p+q);+}}X{{eval:p*q;+}}=0$ a pour racines ${{p}}$ et ${{q}}$.",
+					"$\\mathrm{e}^{x}={{p}}$ donne $x=\\ln {{p}}$, et $\\mathrm{e}^{x}={{q}}$ donne $x=\\ln {{q}}$."
+				]
+			},
+			"hint": "Pose $X=\\mathrm{e}^{x}$ ou $X=\\ln x$ : tu obtiens une équation du second degré. Reviens ensuite à $x$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ 2x }{{eval:-(p+q);+}}\\mathrm{e}^{x}{{eval:p*q;+}}=0$$\n\nOn pose $X=\\mathrm{e}^{x}$. L'équation devient $?=0$.\n\nLes solutions en $X$ : $?$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "-9..-1"
+				}
+			],
+			"conditions": ["abs(p+q) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "X^2{{eval:-(p+q);+}}X{{eval:p*q;+}}",
+					"expectedErrors": [
+						{
+							"answer": "X^2{{eval:-(p+q);+}}{{eval:p*q;+}}",
+							"label": "X oublié",
+							"message": "$\\mathrm{e}^{x}$ devient $X$ : le terme du milieu contient $X$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\left\\{ {{p}} ; {{q}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-p}} ; {{eval:-q}} \\right\\}",
+							"label": "Signes",
+							"message": "Vérifie les signes des racines : leur somme est ${{eval:p+q}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "\\left\\{ \\ln {{p}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{p}} ; {{q}} \\right\\}",
+							"label": "X au lieu de x",
+							"message": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+						},
+						{
+							"answer": "\\left\\{ \\ln {{p}} ; -\\ln {{eval:-q}} \\right\\}",
+							"label": "Racine négative gardée",
+							"message": "$\\mathrm{e}^{x}={{q}}$ est impossible : une exponentielle est toujours strictement positive."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X^2{{eval:-(p+q);+}}X{{eval:p*q;+}}=0$ a pour racines ${{p}}$ et ${{q}}$.",
+					"$\\mathrm{e}^{x}={{p}}$ donne $x=\\ln {{p}}$ ; $\\mathrm{e}^{x}={{q}}$ est impossible."
+				]
+			},
+			"hint": "Pose $X=\\mathrm{e}^{x}$ ou $X=\\ln x$ : tu obtiens une équation du second degré. Reviens ensuite à $x$."
+		},
+		{
+			"statement": "$$\\left(\\ln x\\right)^2{{eval:-(p+q);+}}\\ln x{{eval:p*q;+}}=0$$\n\nOn pose $X=\\ln x$. L'équation devient $?=0$.\n\nLes solutions en $X$ : $?$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-4..4"
+				},
+				{
+					"name": "q",
+					"expression": "-4..4"
+				}
+			],
+			"conditions": ["p < q", "p != 0", "q != 0", "p != 1", "q != 1", "abs(p+q) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "X^2{{eval:-(p+q);+}}X{{eval:p*q;+}}",
+					"expectedErrors": [
+						{
+							"answer": "X^2{{eval:-(p+q);+}}{{eval:p*q;+}}",
+							"label": "X oublié",
+							"message": "$\\ln x$ devient $X$ : le terme du milieu contient $X$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\left\\{ {{p}} ; {{q}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-p}} ; {{eval:-q}} \\right\\}",
+							"label": "Signes",
+							"message": "Vérifie les signes des racines : leur somme est ${{eval:p+q}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "\\left\\{ \\mathrm{e}^{ {{p}} } ; \\mathrm{e}^{ {{q}} } \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{p}} ; {{q}} \\right\\}",
+							"label": "X au lieu de x",
+							"message": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X^2{{eval:-(p+q);+}}X{{eval:p*q;+}}=0$ a pour racines ${{p}}$ et ${{q}}$.",
+					"$\\ln x={{p}}$ donne $x=\\mathrm{e}^{ {{p}} }$, et $\\ln x={{q}}$ donne $x=\\mathrm{e}^{ {{q}} }$."
+				]
+			},
+			"hint": "Pose $X=\\mathrm{e}^{x}$ ou $X=\\ln x$ : tu obtiens une équation du second degré. Reviens ensuite à $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": [
+				"X^2-7X+10",
+				"\\left\\{ 2 ; 5 \\right\\}",
+				"\\left\\{ \\ln 2 ; \\ln 5 \\right\\}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "X oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["X^2-7+10", "\\left\\{ 2 ; 5 \\right\\}", "\\left\\{ \\ln 2 ; \\ln 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{x}$ devient $X$ : le terme du milieu contient $X$."
+			}
+		},
+		{
+			"description": "Signes (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": [
+				"X^2-7X+10",
+				"\\left\\{ -2 ; -5 \\right\\}",
+				"\\left\\{ \\ln 2 ; \\ln 5 \\right\\}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes des racines : leur somme est $7$."
+			}
+		},
+		{
+			"description": "X au lieu de x (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["X^2-7X+10", "\\left\\{ 2 ; 5 \\right\\}", "\\left\\{ 2 ; 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["X^2-3X-10", "\\left\\{ 5 ; -2 \\right\\}", "\\left\\{ \\ln 5 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "X oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["X^2-3-10", "\\left\\{ 5 ; -2 \\right\\}", "\\left\\{ \\ln 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{x}$ devient $X$ : le terme du milieu contient $X$."
+			}
+		},
+		{
+			"description": "Signes (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["X^2-3X-10", "\\left\\{ -5 ; 2 \\right\\}", "\\left\\{ \\ln 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes des racines : leur somme est $3$."
+			}
+		},
+		{
+			"description": "X au lieu de x (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": ["X^2-3X-10", "\\left\\{ 5 ; -2 \\right\\}", "\\left\\{ 5 ; -2 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+			}
+		},
+		{
+			"description": "Racine négative gardée (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "-2"
+			},
+			"answers": [
+				"X^2-3X-10",
+				"\\left\\{ 5 ; -2 \\right\\}",
+				"\\left\\{ \\ln 5 ; -\\ln 2 \\right\\}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{x}=-2$ est impossible : une exponentielle est toujours strictement positive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"answers": [
+				"X^2-2X-8",
+				"\\left\\{ -2 ; 4 \\right\\}",
+				"\\left\\{ \\mathrm{e}^{ -2 } ; \\mathrm{e}^{ 4 } \\right\\}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "X oublié (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"answers": [
+				"X^2-2-8",
+				"\\left\\{ -2 ; 4 \\right\\}",
+				"\\left\\{ \\mathrm{e}^{ -2 } ; \\mathrm{e}^{ 4 } \\right\\}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ devient $X$ : le terme du milieu contient $X$."
+			}
+		},
+		{
+			"description": "Signes (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"answers": [
+				"X^2-2X-8",
+				"\\left\\{ 2 ; -4 \\right\\}",
+				"\\left\\{ \\mathrm{e}^{ -2 } ; \\mathrm{e}^{ 4 } \\right\\}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes des racines : leur somme est $2$."
+			}
+		},
+		{
+			"description": "X au lieu de x (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"answers": ["X^2-2X-8", "\\left\\{ -2 ; 4 \\right\\}", "\\left\\{ -2 ; 4 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+			}
+		}
+	]
+}

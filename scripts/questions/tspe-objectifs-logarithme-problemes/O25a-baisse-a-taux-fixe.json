@@ -1,0 +1,196 @@
+{
+	"id": "91a6437f-60ed-43ab-ab96-2ed6268e89c6",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes",
+		"point": "TSPE-447"
+	},
+	"title": "Trouver au bout de combien d'années un seuil est franchi : cas 1",
+	"description": "Baisse à taux fixe.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une voiture est achetée ${{p}}$ euros. Sa valeur baisse de ${{t}}$ % par an.\n\nSa valeur passe en dessous de ${{s}}$ euros au bout de $?$ années.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "15000|18000|20000|24000"
+				},
+				{
+					"name": "t",
+					"expression": "8|10|12|15|20"
+				},
+				{
+					"name": "s",
+					"expression": "3000|4000|5000|6000"
+				}
+			],
+			"conditions": [
+				"abs(ln(s/p)/ln(1-t/100)-round(ln(s/p)/ln(1-t/100))) > 0.02",
+				"floor(ln(s/p)/ln(1-t/100)) != floor(abs(p-s)/(p*t/100))",
+				"floor(ln(s/p)/ln(1-t/100)) != floor(abs(p-s)/(p*t/100))+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(s/p)/ln(1-t/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(s/p)/ln(1-t/100))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+						},
+						{
+							"answer": "{{eval:floor(abs(p-s)/(p*t/100))+1}}",
+							"label": "Évolution constante",
+							"message": "Le pourcentage s'applique chaque année à la nouvelle valeur : on multiplie chaque année par ${{eval:1-t/100;d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ années : ${{p}}\\times{{eval:1-t/100;d}}^{n}$ euros. On cherche $n$ tel que ${{p}}\\times{{eval:1-t/100;d}}^{n}<{{s}}$.",
+					"$n\\ln {{eval:1-t/100;d}}<\\ln\\dfrac{ {{s}} }{ {{p}} }$, avec $\\ln {{eval:1-t/100;d}}<0$ : le sens change.",
+					"$n>\\dfrac{ \\ln({{s}}/{{p}}) }{\\ln {{eval:1-t/100;d}}}\\approx{{eval:round(100*ln(s/p)/ln(1-t/100))/100;d}}$, donc $n={{eval:floor(ln(s/p)/ln(1-t/100))+1}}$."
+				]
+			},
+			"hint": "Écris la valeur au bout de $n$ années sous la forme $u_0\\times q^{n}$, puis résous l'inéquation avec $\\ln$."
+		},
+		{
+			"statement": "Une réserve naturelle compte ${{p}}$ oiseaux d'une espèce menacée. Leur nombre baisse de ${{t}}$ % par an.\n\nIl passe en dessous de ${{s}}$ au bout de $?$ années.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "800|1200|1500|2000"
+				},
+				{
+					"name": "t",
+					"expression": "4|5|6|8|10"
+				},
+				{
+					"name": "s",
+					"expression": "300|400|500"
+				}
+			],
+			"conditions": [
+				"abs(ln(s/p)/ln(1-t/100)-round(ln(s/p)/ln(1-t/100))) > 0.02",
+				"floor(ln(s/p)/ln(1-t/100)) != floor(abs(p-s)/(p*t/100))",
+				"floor(ln(s/p)/ln(1-t/100)) != floor(abs(p-s)/(p*t/100))+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(s/p)/ln(1-t/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(s/p)/ln(1-t/100))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+						},
+						{
+							"answer": "{{eval:floor(abs(p-s)/(p*t/100))+1}}",
+							"label": "Évolution constante",
+							"message": "Le pourcentage s'applique chaque année à la nouvelle valeur : on multiplie chaque année par ${{eval:1-t/100;d}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ années : ${{p}}\\times{{eval:1-t/100;d}}^{n}$ oiseaux. On cherche $n$ tel que ${{p}}\\times{{eval:1-t/100;d}}^{n}<{{s}}$.",
+					"$n\\ln {{eval:1-t/100;d}}<\\ln\\dfrac{ {{s}} }{ {{p}} }$, avec $\\ln {{eval:1-t/100;d}}<0$ : le sens change.",
+					"$n>\\dfrac{ \\ln({{s}}/{{p}}) }{\\ln {{eval:1-t/100;d}}}\\approx{{eval:round(100*ln(s/p)/ln(1-t/100))/100;d}}$, donc $n={{eval:floor(ln(s/p)/ln(1-t/100))+1}}$."
+				]
+			},
+			"hint": "Écris la valeur au bout de $n$ années sous la forme $u_0\\times q^{n}$, puis résous l'inéquation avec $\\ln$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20000",
+				"t": "15",
+				"s": "5000"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20000",
+				"t": "15",
+				"s": "5000"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+			}
+		},
+		{
+			"description": "Évolution constante",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20000",
+				"t": "15",
+				"s": "5000"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage s'applique chaque année à la nouvelle valeur : on multiplie chaque année par $0.85$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1200",
+				"t": "5",
+				"s": "500"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1200",
+				"t": "5",
+				"s": "500"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+			}
+		},
+		{
+			"description": "Évolution constante",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1200",
+				"t": "5",
+				"s": "500"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage s'applique chaque année à la nouvelle valeur : on multiplie chaque année par $0.95$."
+			}
+		}
+	]
+}

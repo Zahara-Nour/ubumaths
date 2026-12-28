@@ -1,0 +1,329 @@
+{
+	"id": "b1708009-a3b4-44bf-9a51-3103ca4ff648",
+	"rangement": {
+		"noeud": "Fonctions > Convexité > point d'inflexion",
+		"point": "TSPE-412"
+	},
+	"title": "Étudier la convexité d'une fonction avec ln : cas 2",
+	"description": "Coordonnées du point d'inflexion.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x^2{{eval:2*a*r^2;+}}\\ln x$.\n\nLe point d'inflexion de la courbe de $f$ a pour coordonnées $\\left(?\\,;?\\right)$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Racine oubliée",
+							"message": "Résous $x^2={{eval:r^2}}$, avec $x>0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*r^2}}{{eval:2*a*r^2;+}}\\ln {{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r^2}}",
+							"label": "ln oublié",
+							"message": "$\\ln {{r}}$ n'est pas nul."
+						},
+						{
+							"answer": "0",
+							"label": "Image par f″",
+							"message": "Calcule l'image par $f$, pas par $f''$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:2*a}}x{{if:a>0|+|-}}\\dfrac{ {{eval:abs(2*a*r^2)}} }{x}$, donc $f''(x)={{eval:2*a}}{{if:a>0|-|+}}\\dfrac{ {{eval:abs(2*a*r^2)}} }{x^2}=\\dfrac{ {{eval:2*a}}\\left(x^2-{{eval:r^2}}\\right) }{x^2}$.",
+					"$f''(x)$ s'annule en ${{r}}$ en changeant de signe.",
+					"$f({{r}})={{eval:a*r^2}}{{eval:2*a*r^2;+}}\\ln {{r}}$."
+				]
+			},
+			"hint": "Cherche où $f''(x)$ s'annule en changeant de signe, puis calcule l'image par $f$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}\\left(\\ln x\\right)^2{{c;+}}$.\n\nLe point d'inflexion de la courbe de $f$ a pour coordonnées $\\left(?\\,;?\\right)$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a+c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "ln x = 0",
+							"message": "$1-\\ln x=0$ donne $\\ln x=1$, donc $x=\\mathrm{e}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "ln e pris pour 0",
+							"message": "$\\ln \\mathrm{e}=1$."
+						},
+						{
+							"answer": "0",
+							"label": "Image par f″",
+							"message": "Calcule l'image par $f$, pas par $f''$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{eval:2*a}}\\ln x }{x}$, donc $f''(x)=\\dfrac{ {{eval:2*a}}(1-\\ln x) }{x^2}$.",
+					"$f''(x)$ s'annule en $\\mathrm{e}$ en changeant de signe.",
+					"$f(\\mathrm{e})={{a}}\\times1^2{{c;+}}={{eval:a+c}}$."
+				]
+			},
+			"hint": "Cherche où $f''(x)$ s'annule en changeant de signe, puis calcule l'image par $f$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x\\left(\\ln x\\right)^2$.\n\nLe point d'inflexion de la courbe de $f$ a pour coordonnées $\\left(?\\,;?\\right)$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ -1 }",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Exponentielle oubliée",
+							"message": "$\\ln x=-1$ donne $x=\\mathrm{e}^{ -1 }$."
+						},
+						{
+							"answer": "1",
+							"label": "ln x = 0",
+							"message": "$\\ln x+1=0$ donne $\\ln x=-1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}\\mathrm{e}^{ -1 }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}\\mathrm{e}^{ -1 }",
+							"label": "Signe du carré",
+							"message": "$\\left(-1\\right)^2=1$ : l'image a le signe de ${{a}}$."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Facteur x oublié",
+							"message": "Multiplie par $x=\\mathrm{e}^{ -1 }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\left(\\ln x\\right)^2{{eval:2*a;+}}\\ln x$, donc $f''(x)=\\dfrac{ {{eval:2*a}}(\\ln x+1) }{x}$.",
+					"$f''(x)$ s'annule en $\\mathrm{e}^{ -1 }$ en changeant de signe.",
+					"$f\\left(\\mathrm{e}^{ -1 }\\right)={{a}}\\mathrm{e}^{ -1 }\\times(-1)^2={{a}}\\mathrm{e}^{ -1 }$."
+				]
+			},
+			"hint": "Cherche où $f''(x)$ s'annule en changeant de signe, puis calcule l'image par $f$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3", "18+36\\ln 3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["9", "18+36\\ln 3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x^2 = 9$, avec $x > 0$."
+			}
+		},
+		{
+			"description": "ln oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 3$ n'est pas nul."
+			}
+		},
+		{
+			"description": "Image par f″ (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image par $f$, pas par $f''$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\mathrm{e}", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln x = 0 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1-\\ln x=0$ donne $\\ln x=1$, donc $x=\\mathrm{e}$."
+			}
+		},
+		{
+			"description": "ln e pris pour 0 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\mathrm{e}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln \\mathrm{e}=1$."
+			}
+		},
+		{
+			"description": "Image par f″ (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "1"
+			},
+			"answers": ["\\mathrm{e}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image par $f$, pas par $f''$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\mathrm{e}^{ -1 }", "2\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-1", "2\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x=-1$ donne $x=\\mathrm{e}^{ -1 }$."
+			}
+		},
+		{
+			"description": "ln x = 0 (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1", "2\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x+1=0$ donne $\\ln x=-1$."
+			}
+		},
+		{
+			"description": "Signe du carré (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\mathrm{e}^{ -1 }", "-2\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left(-1\\right)^2=1$ : l'image a le signe de $2$."
+			}
+		},
+		{
+			"description": "Facteur x oublié (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\mathrm{e}^{ -1 }", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie par $x=\\mathrm{e}^{ -1 }$."
+			}
+		}
+	]
+}

@@ -1,0 +1,336 @@
+{
+	"id": "5c029cc7-dd99-4778-817e-029bb7058b59",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes",
+		"point": "TSPE-447"
+	},
+	"title": "Calculer avec une échelle logarithmique : cas 3",
+	"description": "Effet sur le niveau d'une grandeur multipliée.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le niveau sonore, en décibels, d'un son d'intensité $I$ (en W/m²) est $L=\\dfrac{10}{\\ln 10}\\ln\\left(\\dfrac{I}{I_0}\\right)$, avec $I_0=10^{-12}$ W/m².\n\nQuand l'intensité est multipliée par ${{eval:10^n}}$, le niveau sonore augmente de $?$ décibels.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Facteur 10 oublié",
+							"message": "C'est l'exposant de $10$ : il reste à multiplier par $10$."
+						},
+						{
+							"answer": "{{eval:10^n}}",
+							"label": "Même multiplication",
+							"message": "Multiplier la grandeur ne multiplie pas le niveau : cela lui ajoute un nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left(10^{ {{n}} }\\times\\dfrac{I}{I_0}\\right)={{n}}\\ln 10+\\ln\\left(\\dfrac{I}{I_0}\\right)$.",
+					"Le niveau augmente de $\\dfrac{10}{\\ln 10}\\times{{n}}\\ln 10={{eval:10*n}}$."
+				]
+			},
+			"hint": "$\\ln(kA)=\\ln k+\\ln A$ : multiplier la grandeur ajoute un nombre au niveau."
+		},
+		{
+			"statement": "Le niveau sonore, en décibels, d'un son d'intensité $I$ (en W/m²) est $L=\\dfrac{10}{\\ln 10}\\ln\\left(\\dfrac{I}{I_0}\\right)$, avec $I_0=10^{-12}$ W/m².\n\nQuand l'intensité est multipliée par ${{m}}$, le niveau sonore augmente de $?$ décibels (valeur exacte).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ 10\\ln {{m}} }{ \\ln 10 }",
+					"expectedErrors": [
+						{
+							"answer": "\\ln {{m}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie par le coefficient $\\dfrac{10}{\\ln 10}$ de la formule."
+						},
+						{
+							"answer": "{{eval:10*m}}",
+							"label": "ln oublié",
+							"message": "Le niveau augmente de $\\dfrac{10}{\\ln 10}\\times\\ln {{m}}$."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Même multiplication",
+							"message": "Multiplier la grandeur ne multiplie pas le niveau : cela lui ajoute un nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left({{m}}\\times\\dfrac{I}{I_0}\\right)=\\ln {{m}}+\\ln\\left(\\dfrac{I}{I_0}\\right)$.",
+					"Le niveau augmente de $\\dfrac{10\\ln {{m}} }{\\ln 10}$."
+				]
+			},
+			"hint": "$\\ln(kA)=\\ln k+\\ln A$ : multiplier la grandeur ajoute un nombre au niveau."
+		},
+		{
+			"statement": "Le pH d'une solution de concentration $C$ en ions oxonium (en mol/L) est $\\mathrm{pH}=-\\dfrac{1}{\\ln 10}\\ln C$.\n\nQuand la concentration est multipliée par ${{eval:10^n}}$, le pH diminue de $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{n}}",
+							"label": "Signe compté deux fois",
+							"message": "« Diminue de » dit déjà le signe : la réponse est positive."
+						},
+						{
+							"answer": "{{eval:10^n}}",
+							"label": "Même multiplication",
+							"message": "Multiplier la grandeur ne multiplie pas le niveau : cela lui ajoute un nombre."
+						},
+						{
+							"answer": "{{eval:10*n}}",
+							"label": "Facteur 10 de trop",
+							"message": "Ici, on multiplie par $\\dfrac{1}{\\ln 10}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left(10^{ {{n}} }\\,C\\right)={{n}}\\ln 10+\\ln C$.",
+					"Le pH change de $-\\dfrac{1}{\\ln 10}\\times{{n}}\\ln 10=-{{n}}$ : il diminue de ${{n}}$."
+				]
+			},
+			"hint": "$\\ln(kA)=\\ln k+\\ln A$ : multiplier la grandeur ajoute un nombre au niveau."
+		},
+		{
+			"statement": "La magnitude d'un séisme d'amplitude $A$ est $M=\\dfrac{1}{\\ln 10}\\ln\\left(\\dfrac{A}{A_0}\\right)$, où $A_0$ est une amplitude de référence.\n\nQuand la magnitude augmente de ${{n}}$, l'amplitude est multipliée par $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Même nombre",
+							"message": "Ajouter ${{n}}$ à la magnitude multiplie l'amplitude par une puissance de $10$."
+						},
+						{
+							"answer": "{{eval:10*n}}",
+							"label": "Produit au lieu de puissance",
+							"message": "${{n}}\\ln 10=\\ln\\left(10^{ {{n}} }\\right)$ : c'est une puissance de $10$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left(\\dfrac{A}{A_0}\\right)$ augmente de ${{n}}\\ln 10=\\ln\\left(10^{ {{n}} }\\right)$.",
+					"L'amplitude est multipliée par $10^{ {{n}} }={{eval:10^n}}$."
+				]
+			},
+			"hint": "$\\ln(kA)=\\ln k+\\ln A$ : multiplier la grandeur ajoute un nombre au niveau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 10 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de $10$ : il reste à multiplier par $10$."
+			}
+		},
+		{
+			"description": "Même multiplication",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier la grandeur ne multiplie pas le niveau : cela lui ajoute un nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\dfrac{ 10\\ln 3 }{ \\ln 10 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\ln 3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie par le coefficient $\\dfrac{10}{\\ln 10}$ de la formule."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le niveau augmente de $\\dfrac{10}{\\ln 10}\\times\\ln 3$."
+			}
+		},
+		{
+			"description": "Même multiplication",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier la grandeur ne multiplie pas le niveau : cela lui ajoute un nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe compté deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Diminue de » dit déjà le signe : la réponse est positive."
+			}
+		},
+		{
+			"description": "Même multiplication",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier la grandeur ne multiplie pas le niveau : cela lui ajoute un nombre."
+			}
+		},
+		{
+			"description": "Facteur 10 de trop",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on multiplie par $\\dfrac{1}{\\ln 10}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même nombre",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter $3$ à la magnitude multiplie l'amplitude par une puissance de $10$."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3\\ln 10=\\ln\\left(10^{ 3 }\\right)$ : c'est une puissance de $10$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

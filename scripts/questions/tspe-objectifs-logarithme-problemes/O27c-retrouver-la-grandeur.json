@@ -1,0 +1,254 @@
+{
+	"id": "90ef375c-9710-467b-ac9b-6adb691a7d07",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes",
+		"point": "TSPE-447"
+	},
+	"title": "Calculer avec une échelle logarithmique : cas 2",
+	"description": "Retrouver la grandeur à partir du niveau.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le niveau sonore, en décibels, d'un son d'intensité $I$ (en W/m²) est $L=\\dfrac{10}{\\ln 10}\\ln\\left(\\dfrac{I}{I_0}\\right)$, avec $I_0=10^{-12}$ W/m².\n\nUn son de ${{eval:10*n}}$ décibels a une intensité de $?$ W/m².",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:12-m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10^{ -{{m}} }",
+					"expectedErrors": [
+						{
+							"answer": "10^{ {{n}} }",
+							"label": "Référence oubliée",
+							"message": "C'est $\\dfrac{I}{I_0}$ : il reste à multiplier par $I_0=10^{-12}$."
+						},
+						{
+							"answer": "10^{ -{{eval:12+n}} }",
+							"label": "Division au lieu de produit",
+							"message": "$I=10^{ {{n}} }\\times10^{-12}$ : les exposants s'ajoutent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left(\\dfrac{I}{I_0}\\right)=\\dfrac{ {{eval:10*n}} }{10}\\ln 10={{n}}\\ln 10$, donc $\\dfrac{I}{I_0}=10^{ {{n}} }$.",
+					"$I=10^{ {{n}} }\\times10^{-12}=10^{ -{{m}} }$."
+				]
+			},
+			"hint": "Isole d'abord $\\ln\\left(\\dfrac{I}{I_0}\\right)$, puis reviens à $I$."
+		},
+		{
+			"statement": "La magnitude d'un séisme d'amplitude $A$ est $M=\\dfrac{1}{\\ln 10}\\ln\\left(\\dfrac{A}{A_0}\\right)$, où $A_0$ est une amplitude de référence.\n\nL'amplitude d'un séisme de magnitude ${{n}}$ est $A=?\\times A_0$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10^{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Magnitude recopiée",
+							"message": "$\\ln\\left(\\dfrac{A}{A_0}\\right)={{n}}\\ln 10$ : il reste à revenir à $\\dfrac{A}{A_0}$."
+						},
+						{
+							"answer": "{{eval:10*n}}",
+							"label": "Produit au lieu de puissance",
+							"message": "${{n}}\\ln 10=\\ln\\left(10^{ {{n}} }\\right)$ : c'est une puissance de $10$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{n}} }",
+							"label": "ln 10 oublié",
+							"message": "$\\ln\\left(\\dfrac{A}{A_0}\\right)={{n}}\\ln 10$, pas ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left(\\dfrac{A}{A_0}\\right)={{n}}\\ln 10=\\ln\\left(10^{ {{n}} }\\right)$.",
+					"$A=10^{ {{n}} }\\,A_0$."
+				]
+			},
+			"hint": "Isole d'abord $\\ln\\left(\\dfrac{A}{A_0}\\right)$, puis reviens à $A$."
+		},
+		{
+			"statement": "Le pH d'une solution de concentration $C$ en ions oxonium (en mol/L) est $\\mathrm{pH}=-\\dfrac{1}{\\ln 10}\\ln C$.\n\nUne solution de pH ${{n}}$ a une concentration de $?$ mol/L.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10^{ -{{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "10^{ {{n}} }",
+							"label": "Signe oublié",
+							"message": "Il y a un signe moins dans la formule : $\\ln C=-{{n}}\\ln 10$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ -{{n}} }",
+							"label": "ln 10 oublié",
+							"message": "$\\ln C=-{{n}}\\ln 10$, pas $-{{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$\\ln C=-{{n}}\\ln 10=\\ln\\left(10^{ -{{n}} }\\right)$.", "$C=10^{ -{{n}} }$."]
+			},
+			"hint": "Isole d'abord $\\ln C$, puis reviens à $C$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"n": "7"
+			},
+			"answers": ["10^{ -5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Référence oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"n": "7"
+			},
+			"answers": ["10^{ 7 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\dfrac{I}{I_0}$ : il reste à multiplier par $I_0 = 10^{-12}$."
+			}
+		},
+		{
+			"description": "Division au lieu de produit",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"n": "7"
+			},
+			"answers": ["10^{ -19 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I=10^{ 7 }\\times10^{-12}$ : les exposants s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["10^{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Magnitude recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln\\left(\\dfrac{A}{A_0}\\right)=5\\ln 10$ : il reste à revenir à $\\dfrac{A}{A_0}$."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5\\ln 10=\\ln\\left(10^{ 5 }\\right)$ : c'est une puissance de $10$."
+			}
+		},
+		{
+			"description": "ln 10 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln\\left(\\dfrac{A}{A_0}\\right)=5\\ln 10$, pas $5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["10^{ -3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["10^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un signe moins dans la formule : $\\ln C=-3\\ln 10$."
+			}
+		},
+		{
+			"description": "ln 10 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["\\mathrm{e}^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln C=-3\\ln 10$, pas $-3$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -1,0 +1,280 @@
+{
+	"id": "fd844501-382a-45cc-9cb5-0143a85e49de",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TSPE-445"
+	},
+	"title": "Résoudre une équation avec une exponentielle : cas 2",
+	"description": "Exponentielle égale à un nombre négatif ou nul.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }=-{{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\dfrac{ -\\ln {{k}}{{eval:-b;+}} }{ {{a}} } \\right\\}",
+							"label": "ln d'un nombre négatif",
+							"message": "$\\ln(-{{k}})$ n'existe pas : ce n'est pas $-\\ln {{k}}$."
+						},
+						{
+							"answer": "\\left\\{ \\dfrac{ \\ln {{k}}{{eval:-b;+}} }{ {{a}} } \\right\\}",
+							"label": "Signe ignoré",
+							"message": "Le membre de droite est négatif. Une exponentielle est toujours strictement positive."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive.",
+					"Elle ne peut pas valoir $-{{k}}$ : l'équation n'a pas de solution."
+				]
+			},
+			"hint": "Isole l'exponentielle, puis applique $\\ln$ aux deux membres, si c'est possible."
+		},
+		{
+			"statement": "$${{m}}\\mathrm{e}^{ {{a}}x }+{{p}}={{q}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+m*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ 0 \\right\\}",
+							"label": "Exponentielle prise pour 1",
+							"message": "Pour $x=0$, le membre de gauche vaut ${{eval:m+p}}$, pas ${{q}}$."
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels",
+							"message": "Le membre de gauche est toujours strictement plus grand que ${{p}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}\\mathrm{e}^{ {{a}}x }={{q}}-{{p}}={{eval:-m*k}}$, donc $\\mathrm{e}^{ {{a}}x }={{eval:-k}}$.",
+					"Une exponentielle est toujours strictement positive. L'équation n'a pas de solution."
+				]
+			},
+			"hint": "Isole l'exponentielle, puis applique $\\ln$ aux deux membres, si c'est possible."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+							"label": "Exposant nul",
+							"message": "Quand l'exposant est nul, l'exponentielle vaut $1$, pas $0$."
+						},
+						{
+							"answer": "\\left\\{ 0 \\right\\}",
+							"label": "x = 0",
+							"message": "Pour $x=0$, l'exponentielle vaut $\\mathrm{e}{{if:abs(b-1)>0|^{ {{b}} }|}}$, pas $0$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive.",
+					"Elle ne s'annule jamais : l'équation n'a pas de solution."
+				]
+			},
+			"hint": "Isole l'exponentielle, puis applique $\\ln$ aux deux membres, si c'est possible."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln d'un nombre négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ \\dfrac{ -\\ln 5-1 }{ 2 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln(-5)$ n'existe pas : ce n'est pas $-\\ln 5$."
+			}
+		},
+		{
+			"description": "Signe ignoré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ \\dfrac{ \\ln 5-1 }{ 2 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de droite est négatif. Une exponentielle est toujours strictement positive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle prise pour 1",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\left\\{ 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 0$, le membre de gauche vaut $10$, pas $1$."
+			}
+		},
+		{
+			"description": "Tous les réels",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de gauche est toujours strictement plus grand que $7$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant nul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\left\\{ -\\frac{1}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand l'exposant est nul, l'exponentielle vaut $1$, pas $0$."
+			}
+		},
+		{
+			"description": "x = 0",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\left\\{ 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 0$, l'exponentielle vaut $\\mathrm{e}$, pas $0$."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

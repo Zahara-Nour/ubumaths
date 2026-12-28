@@ -1,0 +1,646 @@
+{
+	"migration": "supabase/migrations/20261228212614_questions_tspe_objectifs_logarithme_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "630a64b6-0a00-4c47-9d66-077bf7bc80ed",
+			"title": "Calculer une valeur exacte avec ln et exponentielle : cas 1",
+			"fichier": "tspe-objectifs-logarithme-calculer/O1a-logarithme-d-une-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "réciproque de l'exponentielle",
+			"points": ["TSPE-438"]
+		},
+		{
+			"id": "e2d18503-40ea-473a-9fe1-53c7eb74fad4",
+			"title": "Calculer une valeur exacte avec ln et exponentielle : cas 2",
+			"fichier": "tspe-objectifs-logarithme-calculer/O1b-exponentielle-d-un-logarithme.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "réciproque de l'exponentielle",
+			"points": ["TSPE-438"]
+		},
+		{
+			"id": "a262ac8c-ac23-4173-893b-bac74bca642a",
+			"title": "Exprimer un logarithme en fonction d'autres : cas 1",
+			"fichier": "tspe-objectifs-logarithme-calculer/O2a-logarithme-d-un-entier.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-444"]
+		},
+		{
+			"id": "8113cf87-653b-4fe8-a691-bfe2a08b7c1d",
+			"title": "Exprimer un logarithme en fonction d'autres : cas 2",
+			"fichier": "tspe-objectifs-logarithme-calculer/O2b-logarithme-d-un-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-444"]
+		},
+		{
+			"id": "ddfd1528-4a99-45e9-b5e5-ee69b1f975ca",
+			"title": "Exprimer un logarithme en fonction d'autres : cas 3",
+			"fichier": "tspe-objectifs-logarithme-calculer/O2c-logarithme-avec-une-racine-carree.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-444"]
+		},
+		{
+			"id": "8351767b-ebfa-4239-885a-7aa62a5e541a",
+			"title": "Écrire sous la forme d'un seul logarithme : cas 1",
+			"fichier": "tspe-objectifs-logarithme-calculer/O3a-un-seul-logarithme-nombres.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-444"]
+		},
+		{
+			"id": "76b8d363-a004-4057-9efb-e72e02d11b61",
+			"title": "Écrire sous la forme d'un seul logarithme : cas 2",
+			"fichier": "tspe-objectifs-logarithme-calculer/O3b-un-seul-logarithme-avec-x.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-444"]
+		},
+		{
+			"id": "841bba2a-5213-43aa-916f-93c0ea5a1169",
+			"title": "Écrire sous la forme d'un seul logarithme : cas 3",
+			"fichier": "tspe-objectifs-logarithme-calculer/O3c-un-seul-logarithme-avec-un-entier.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-444"]
+		},
+		{
+			"id": "3b8e5ea0-b32e-4c40-9f55-0564f34a53fa",
+			"title": "Transformer une expression avec des exponentielles : cas 1",
+			"fichier": "tspe-objectifs-logarithme-calculer/O4a-une-seule-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-626"]
+		},
+		{
+			"id": "0ea4c3dd-001c-4af7-800b-da8ddadae664",
+			"title": "Transformer une expression avec des exponentielles : cas 2",
+			"fichier": "tspe-objectifs-logarithme-calculer/O4b-factoriser-avec-une-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-626"]
+		},
+		{
+			"id": "8fde5398-9467-4a7b-927b-a49b7ee2f7b5",
+			"title": "Transformer une expression avec des exponentielles : cas 3",
+			"fichier": "tspe-objectifs-logarithme-calculer/O4c-reecrire-un-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "propriétés algébriques",
+			"points": ["TSPE-626"]
+		},
+		{
+			"id": "a165b3c6-889e-4eaf-a604-030464b1c0bf",
+			"title": "Comparer deux nombres écrits avec ln",
+			"fichier": "tspe-objectifs-logarithme-calculer/O5a-comparer-deux-logarithmes.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TSPE-593"]
+		},
+		{
+			"id": "5e07e8ad-603a-444a-b94d-802822943326",
+			"title": "Trouver le signe d'un nombre écrit avec ln",
+			"fichier": "tspe-objectifs-logarithme-calculer/O5b-signe-d-un-logarithme.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TSPE-593"]
+		},
+		{
+			"id": "e87fcf36-6e76-419f-ab78-cee1a596b821",
+			"title": "Résoudre une inéquation avec des logarithmes : cas 1",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O10a-inequation-un-logarithme.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-596"]
+		},
+		{
+			"id": "08e981de-3501-47f6-aec9-70649cf91929",
+			"title": "Résoudre une inéquation avec des logarithmes : cas 2",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O10b-inequation-deux-logarithmes.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-596"]
+		},
+		{
+			"id": "8f9dfa41-7416-4f76-830d-ed44451eb407",
+			"title": "Trouver le plus petit entier n avec un seuil : cas 1",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O11a-seuil-raison-plus-petite-que-1.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-596"]
+		},
+		{
+			"id": "f2d8be1a-077a-4967-811a-9e75327f1fde",
+			"title": "Trouver le plus petit entier n avec un seuil : cas 2",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O11b-seuil-raison-plus-grande-que-1.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-596"]
+		},
+		{
+			"id": "6899f581-889f-47b2-8b81-09e251e1c282",
+			"title": "Résoudre une équation avec une exponentielle : cas 1",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O6a-equation-exponentielle-valeur-positive.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-445"]
+		},
+		{
+			"id": "fd844501-382a-45cc-9cb5-0143a85e49de",
+			"title": "Résoudre une équation avec une exponentielle : cas 2",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O6b-equation-exponentielle-impossible.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-445"]
+		},
+		{
+			"id": "39162961-f8de-4e70-8fd8-59d94d485a13",
+			"title": "Résoudre une équation avec une exponentielle : cas 3",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O6c-equation-plusieurs-exponentielles.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-445"]
+		},
+		{
+			"id": "91e0d2ba-fca1-4f57-9af8-bc29a9ef755c",
+			"title": "Résoudre une équation avec des logarithmes : cas 1",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O7a-equation-un-seul-logarithme.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-446"]
+		},
+		{
+			"id": "221032cf-6d7d-43b8-a53a-8ed3dfa87aca",
+			"title": "Résoudre une équation avec des logarithmes : cas 2",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O7b-equation-deux-logarithmes.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-446"]
+		},
+		{
+			"id": "c8b5923d-2d4e-4792-93d8-6a0eb1870211",
+			"title": "Résoudre une équation avec des logarithmes : cas 3",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O7c-equation-somme-de-logarithmes.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-446"]
+		},
+		{
+			"id": "6c5c36d0-38df-47a1-b0a3-25c329d73312",
+			"title": "Résoudre une équation du second degré en eˣ ou en ln x : pas à pas",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O8a-second-degre-pas-a-pas.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-445"]
+		},
+		{
+			"id": "209b5905-4c57-4c7c-86fc-c35d97a4a8ab",
+			"title": "Résoudre une équation du second degré en eˣ ou en ln x : cas 1",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O8b-second-degre-cas-1.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-445"]
+		},
+		{
+			"id": "8d15b30d-bcba-4bc0-98a8-e880e4c10c08",
+			"title": "Résoudre une équation du second degré en eˣ ou en ln x : cas 2",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O8c-second-degre-cas-2.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-445"]
+		},
+		{
+			"id": "c48740cd-1da0-4aec-be47-6c54e59873b4",
+			"title": "Résoudre une équation du second degré en eˣ ou en ln x : cas 3",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O8d-second-degre-cas-3.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-446"]
+		},
+		{
+			"id": "a8bcf0ce-acbb-4415-b458-8a9f9b0f24e9",
+			"title": "Résoudre une inéquation avec une exponentielle : cas 1",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O9a-inequation-exponentielle-valeur-positive.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-595"]
+		},
+		{
+			"id": "44869432-e888-480b-a2cd-46091940be8a",
+			"title": "Résoudre une inéquation avec une exponentielle : cas 2",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O9b-inequation-exponentielle-toujours-ou-jamais.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-595"]
+		},
+		{
+			"id": "0fd649ce-57aa-45d6-84ac-a4bdac4fb36f",
+			"title": "Résoudre une inéquation avec une exponentielle : cas 3",
+			"fichier": "tspe-objectifs-logarithme-resoudre/O9c-inequation-plusieurs-exponentielles.json",
+			"branche": "Fonctions",
+			"notion": "Fonction exponentielle",
+			"sousNotion": "équations et inéquations",
+			"points": ["TSPE-595"]
+		},
+		{
+			"id": "15d8787b-08d5-469f-aa72-4b48185368ec",
+			"title": "Trouver l'ensemble de définition d'une fonction avec ln : cas 1",
+			"fichier": "tspe-objectifs-logarithme-courbe/O12a-definition-expression-affine.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "réciproque de l'exponentielle",
+			"points": ["TSPE-438"]
+		},
+		{
+			"id": "9c5767dd-5122-490d-aad4-f9bdcbe143cc",
+			"title": "Trouver l'ensemble de définition d'une fonction avec ln : cas 2",
+			"fichier": "tspe-objectifs-logarithme-courbe/O12b-definition-trinome.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "réciproque de l'exponentielle",
+			"points": ["TSPE-438"]
+		},
+		{
+			"id": "e1f204bc-1364-4d85-a195-1ad497983062",
+			"title": "Trouver l'ensemble de définition d'une fonction avec ln : cas 3",
+			"fichier": "tspe-objectifs-logarithme-courbe/O12c-definition-deux-conditions.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "réciproque de l'exponentielle",
+			"points": ["TSPE-438"]
+		},
+		{
+			"id": "490df4cd-26e4-45c1-848c-a0b132c0e0f7",
+			"title": "Reconnaître une courbe avec ln : de l'expression à la courbe",
+			"fichier": "tspe-objectifs-logarithme-courbe/O13a-de-l-expression-a-la-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "courbe",
+			"points": ["TSPE-594"]
+		},
+		{
+			"id": "2a99fcc6-6fba-4a29-926a-b29e154c925b",
+			"title": "Reconnaître une courbe avec ln : de la courbe à l'expression",
+			"fichier": "tspe-objectifs-logarithme-courbe/O13b-de-la-courbe-a-l-expression.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "courbe",
+			"points": ["TSPE-594"]
+		},
+		{
+			"id": "b0da9c6d-9703-467a-b67d-e97a030af94e",
+			"title": "Passer de la courbe de l'exponentielle à celle de ln : cas 1",
+			"fichier": "tspe-objectifs-logarithme-courbe/O14a-point-symetrique.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "courbe",
+			"points": ["TSPE-442"]
+		},
+		{
+			"id": "8fc6d049-9256-4be9-b198-cb38bff67f10",
+			"title": "Passer de la courbe de l'exponentielle à celle de ln : cas 2",
+			"fichier": "tspe-objectifs-logarithme-courbe/O14b-lire-ln-sur-la-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "courbe",
+			"points": ["TSPE-442"]
+		},
+		{
+			"id": "5bb28134-b789-45a0-bb4d-f595af559ae8",
+			"title": "Trouver la limite d'une fonction avec ln : cas 1",
+			"fichier": "tspe-objectifs-logarithme-courbe/O15a-limite-en-0.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "courbe",
+			"points": ["TSPE-441"]
+		},
+		{
+			"id": "74dd9b90-5119-4f0d-879b-298bb91247af",
+			"title": "Trouver la limite d'une fonction avec ln : cas 2",
+			"fichier": "tspe-objectifs-logarithme-courbe/O15b-limite-en-plus-infini.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "courbe",
+			"points": ["TSPE-441"]
+		},
+		{
+			"id": "f4b4d7cd-61e4-49e1-bebe-eddd59a3554b",
+			"title": "Trouver la limite d'une fonction avec ln : cas 3",
+			"fichier": "tspe-objectifs-logarithme-courbe/O15c-limite-d-un-logarithme-compose.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "courbe",
+			"points": ["TSPE-441"]
+		},
+		{
+			"id": "b0d88e4f-56c3-48a5-82bf-bd6660cf3e22",
+			"title": "Trouver la limite d'une fonction avec ln et des puissances de x : cas 1",
+			"fichier": "tspe-objectifs-logarithme-courbe/O16a-quotient-en-plus-infini.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-443"]
+		},
+		{
+			"id": "e5f672f9-a2c4-4ae0-b563-f47a89f34812",
+			"title": "Trouver la limite d'une fonction avec ln et des puissances de x : cas 2",
+			"fichier": "tspe-objectifs-logarithme-courbe/O16b-produit-en-0.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-443"]
+		},
+		{
+			"id": "d11ec9c8-01a5-4843-967d-bf420555207b",
+			"title": "Trouver la limite d'une fonction avec ln et des puissances de x : cas 3",
+			"fichier": "tspe-objectifs-logarithme-courbe/O16c-difference-en-plus-infini.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-443"]
+		},
+		{
+			"id": "d69ee6e9-2fed-4bb1-b903-2de902c9b1a9",
+			"title": "Dériver une fonction qui contient ln x : cas 1",
+			"fichier": "tspe-objectifs-logarithme-etudier/O17a-deriver-une-somme.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TSPE-440"]
+		},
+		{
+			"id": "f8f3e84a-d5b7-4172-9ce4-634eb3afa7f5",
+			"title": "Dériver une fonction qui contient ln x : cas 2",
+			"fichier": "tspe-objectifs-logarithme-etudier/O17b-deriver-un-produit.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TSPE-440"]
+		},
+		{
+			"id": "2b21ecee-6532-412d-be47-02d78dc0565a",
+			"title": "Dériver une fonction qui contient ln x : cas 3",
+			"fichier": "tspe-objectifs-logarithme-etudier/O17c-deriver-un-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TSPE-440"]
+		},
+		{
+			"id": "bfcb67fa-a2bd-4590-b0c7-dc4645716aa9",
+			"title": "Dériver une fonction de la forme ln(u(x)) : cas 1",
+			"fichier": "tspe-objectifs-logarithme-etudier/O18a-deriver-ln-d-une-expression-affine.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TSPE-440"]
+		},
+		{
+			"id": "f46fe41a-27f0-405c-8b57-af7d070f8599",
+			"title": "Dériver une fonction de la forme ln(u(x)) : cas 2",
+			"fichier": "tspe-objectifs-logarithme-etudier/O18b-deriver-ln-d-une-autre-fonction.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TSPE-440"]
+		},
+		{
+			"id": "8c7f5a60-cccc-4e1e-9087-766f44a21376",
+			"title": "Trouver l'équation d'une tangente à une courbe avec ln : cas 1",
+			"fichier": "tspe-objectifs-logarithme-etudier/O19a-tangente-avec-ln-x.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TSPE-440"]
+		},
+		{
+			"id": "4641a239-0ec2-405a-b282-a1fb2444ec3e",
+			"title": "Trouver l'équation d'une tangente à une courbe avec ln : cas 2",
+			"fichier": "tspe-objectifs-logarithme-etudier/O19b-tangente-avec-ln-de-u.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": "dérivée",
+			"points": ["TSPE-440"]
+		},
+		{
+			"id": "a3ea9303-ac29-42a2-bd36-885a3db68ef4",
+			"title": "Dresser le tableau de variations d'une fonction avec ln : cas 1",
+			"fichier": "tspe-objectifs-logarithme-etudier/O20a-variations-affine-et-ln.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "4d583cfa-de80-40ba-9876-b45d8033774e",
+			"title": "Dresser le tableau de variations d'une fonction avec ln : cas 2",
+			"fichier": "tspe-objectifs-logarithme-etudier/O20b-variations-produit-quotient-ln.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "151fdfda-f30f-4fca-95bb-daab920da4e6",
+			"title": "Dresser le tableau de variations d'une fonction avec ln : cas 3",
+			"fichier": "tspe-objectifs-logarithme-etudier/O20c-variations-ln-de-u.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "056f5460-91f3-4148-b7a1-3300733315aa",
+			"title": "Dresser le tableau de variations complet d'une fonction avec ln : cas 1",
+			"fichier": "tspe-objectifs-logarithme-etudier/O21a-tableau-complet-limites-infinies.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-443"]
+		},
+		{
+			"id": "4711d0ab-1298-494e-946f-ffae98655f2e",
+			"title": "Dresser le tableau de variations complet d'une fonction avec ln : cas 2",
+			"fichier": "tspe-objectifs-logarithme-etudier/O21b-tableau-complet-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-443"]
+		},
+		{
+			"id": "7f3df268-a1d7-4293-9028-1845bf053617",
+			"title": "Dresser le tableau de variations complet d'une fonction avec ln : cas 3",
+			"fichier": "tspe-objectifs-logarithme-etudier/O21c-tableau-complet-produit.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-443"]
+		},
+		{
+			"id": "79653773-2b76-4859-9729-a3fe3ceab827",
+			"title": "Étudier la convexité d'une fonction avec ln : dérivée seconde",
+			"fichier": "tspe-objectifs-logarithme-etudier/O22a-calculer-la-derivee-seconde.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "dérivée seconde",
+			"points": ["TSPE-409"]
+		},
+		{
+			"id": "6598ba73-1466-4d09-9207-313aa0295985",
+			"title": "Étudier la convexité d'une fonction avec ln : cas 1",
+			"fichier": "tspe-objectifs-logarithme-etudier/O22b-intervalles-de-convexite.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-420"]
+		},
+		{
+			"id": "b1708009-a3b4-44bf-9a51-3103ca4ff648",
+			"title": "Étudier la convexité d'une fonction avec ln : cas 2",
+			"fichier": "tspe-objectifs-logarithme-etudier/O22c-point-d-inflexion.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "point d'inflexion",
+			"points": ["TSPE-412"]
+		},
+		{
+			"id": "f0d26ea3-eb8b-4440-aefd-6f1e8cb045ea",
+			"title": "Trouver le nombre de solutions de f(x) = k avec ln : cas 1",
+			"fichier": "tspe-objectifs-logarithme-etudier/O23a-nombre-de-solutions-limites-infinies.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "10d80473-f7a6-4d80-a925-a13c3aaf4871",
+			"title": "Trouver le nombre de solutions de f(x) = k avec ln : cas 2",
+			"fichier": "tspe-objectifs-logarithme-etudier/O23b-nombre-de-solutions-limite-finie.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "582ace10-235a-44b4-8424-36aace89abe3",
+			"title": "Trouver une durée dans une évolution exponentielle : cas 1",
+			"fichier": "tspe-objectifs-logarithme-problemes/O24a-doublement-et-demi-vie.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		},
+		{
+			"id": "140e6b23-fe81-4fa0-b32f-ea184d3259c4",
+			"title": "Trouver une durée dans une évolution exponentielle : cas 2",
+			"fichier": "tspe-objectifs-logarithme-problemes/O24b-seuil-avec-une-constante.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		},
+		{
+			"id": "91a6437f-60ed-43ab-ab96-2ed6268e89c6",
+			"title": "Trouver au bout de combien d'années un seuil est franchi : cas 1",
+			"fichier": "tspe-objectifs-logarithme-problemes/O25a-baisse-a-taux-fixe.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		},
+		{
+			"id": "245c57b7-6abb-48ba-9785-8e4c66d05eaa",
+			"title": "Trouver au bout de combien d'années un seuil est franchi : cas 2",
+			"fichier": "tspe-objectifs-logarithme-problemes/O25b-hausse-a-taux-fixe.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		},
+		{
+			"id": "4156508b-3a8a-4f0e-a44f-8ed34d8fe4ca",
+			"title": "Trouver le maximum ou le minimum d'une grandeur avec ln : cas 1",
+			"fichier": "tspe-objectifs-logarithme-problemes/O26a-extremum-affine-et-ln.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		},
+		{
+			"id": "13c40343-b732-4df2-b000-ef53418d7a0b",
+			"title": "Trouver le maximum ou le minimum d'une grandeur avec ln : cas 2",
+			"fichier": "tspe-objectifs-logarithme-problemes/O26b-extremum-produit-ou-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		},
+		{
+			"id": "1cd371e8-c4ff-40d1-941c-7545c1afbf8e",
+			"title": "Calculer avec une échelle logarithmique : pas à pas",
+			"fichier": "tspe-objectifs-logarithme-problemes/O27a-pas-a-pas.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		},
+		{
+			"id": "1cee4377-70ed-4e2c-82a1-38ce4735876c",
+			"title": "Calculer avec une échelle logarithmique : cas 1",
+			"fichier": "tspe-objectifs-logarithme-problemes/O27b-calculer-le-niveau.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		},
+		{
+			"id": "90ef375c-9710-467b-ac9b-6adb691a7d07",
+			"title": "Calculer avec une échelle logarithmique : cas 2",
+			"fichier": "tspe-objectifs-logarithme-problemes/O27c-retrouver-la-grandeur.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		},
+		{
+			"id": "5c029cc7-dd99-4778-817e-029bb7058b59",
+			"title": "Calculer avec une échelle logarithmique : cas 3",
+			"fichier": "tspe-objectifs-logarithme-problemes/O27d-effet-d-une-multiplication.json",
+			"branche": "Fonctions",
+			"notion": "Logarithmes",
+			"sousNotion": null,
+			"points": ["TSPE-447"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

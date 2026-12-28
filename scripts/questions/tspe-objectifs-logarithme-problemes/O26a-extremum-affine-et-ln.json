@@ -1,0 +1,236 @@
+{
+	"id": "4156508b-3a8a-4f0e-a44f-8ed34d8fe4ca",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes",
+		"point": "TSPE-447"
+	},
+	"title": "Trouver le maximum ou le minimum d'une grandeur avec ln : cas 1",
+	"description": "Expression affine et logarithme.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une entreprise vend entre $1$ et $20$ centaines d'objets. Pour $x$ centaines d'objets, son bénéfice, en milliers d'euros, est $f(x)={{b}}-{{a}}x+{{eval:a*r}}\\ln x$.\n\nLe bénéfice est maximal pour $x=?$ et vaut alors $?$ milliers d'euros (valeur exacte).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "5..15"
+				}
+			],
+			"conditions": ["b != a*r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Division oubliée",
+							"message": "Résous l'équation $f'(x)=0$ jusqu'au bout : divise par ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b-a*r}}+{{eval:a*r}}\\ln {{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-a*r}}",
+							"label": "ln oublié",
+							"message": "$\\ln {{r}}$ n'est pas nul."
+						},
+						{
+							"answer": "0",
+							"label": "Image par la dérivée",
+							"message": "Calcule $f({{r}})$, pas $f'({{r}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-{{a}}+\\dfrac{ {{eval:a*r}} }{x}=\\dfrac{ {{eval:a*r}}-{{a}}x }{x}$.",
+					"$f'(x)$ est positif avant ${{r}}$, négatif après : le maximum est atteint pour $x={{r}}$.",
+					"$f({{r}})={{eval:b-a*r}}+{{eval:a*r}}\\ln {{r}}$."
+				]
+			},
+			"hint": "Dérive la fonction, cherche où la dérivée s'annule en changeant de signe, puis calcule l'image."
+		},
+		{
+			"statement": "Un atelier fabrique entre $1$ et $20$ tonnes de peinture par jour. Pour $x$ tonnes, le coût moyen, en centaines d'euros, est $f(x)={{a}}x+{{b}}-{{eval:a*r}}\\ln x$.\n\nLe coût moyen est minimal pour $x=?$ et vaut alors $?$ centaines d'euros (valeur exacte).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "30..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Division oubliée",
+							"message": "Résous l'équation $f'(x)=0$ jusqu'au bout : divise par ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*r+b}}-{{eval:a*r}}\\ln {{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r+b}}",
+							"label": "ln oublié",
+							"message": "$\\ln {{r}}$ n'est pas nul."
+						},
+						{
+							"answer": "0",
+							"label": "Image par la dérivée",
+							"message": "Calcule $f({{r}})$, pas $f'({{r}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}-\\dfrac{ {{eval:a*r}} }{x}=\\dfrac{ {{a}}x-{{eval:a*r}} }{x}$.",
+					"$f'(x)$ est négatif avant ${{r}}$, positif après : le minimum est atteint pour $x={{r}}$.",
+					"$f({{r}})={{eval:a*r+b}}-{{eval:a*r}}\\ln {{r}}$."
+				]
+			},
+			"hint": "Dérive la fonction, cherche où la dérivée s'annule en changeant de signe, puis calcule l'image."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"b": "7"
+			},
+			"answers": ["5", "-3+10\\ln 5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"b": "7"
+			},
+			"answers": ["10", "-3+10\\ln 5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ jusqu'au bout : divise par $2$."
+			}
+		},
+		{
+			"description": "ln oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"b": "7"
+			},
+			"answers": ["5", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 5$ n'est pas nul."
+			}
+		},
+		{
+			"description": "Image par la dérivée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"b": "7"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $f\\left( 5 \\right)$, pas $f'\\left( 5 \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"b": "31"
+			},
+			"answers": ["5", "41-10\\ln 5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"b": "31"
+			},
+			"answers": ["10", "41-10\\ln 5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ jusqu'au bout : divise par $2$."
+			}
+		},
+		{
+			"description": "ln oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"b": "31"
+			},
+			"answers": ["5", "41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 5$ n'est pas nul."
+			}
+		},
+		{
+			"description": "Image par la dérivée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "5",
+				"b": "31"
+			},
+			"answers": ["5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $f\\left( 5 \\right)$, pas $f'\\left( 5 \\right)$."
+			}
+		}
+	]
+}

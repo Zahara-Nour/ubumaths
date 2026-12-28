@@ -1,0 +1,244 @@
+{
+	"id": "f0d26ea3-eb8b-4440-aefd-6f1e8cb045ea",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Trouver le nombre de solutions de f(x) = k avec ln : cas 1",
+	"description": "Limites infinies.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=x-{{a}}\\ln x$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "-6..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>a-a*ln(a)|2|0}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "Compte les solutions sur chaque flèche du tableau, puis additionne."
+						},
+						{
+							"answer": "{{if:k>a-a*ln(a)|0|2}}",
+							"label": "Extremum mal comparé",
+							"message": "Compare ${{k}}$ à l'extremum de $f$ : cette valeur est-elle atteinte ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{x-{{a}} }{x}$ : $f$ décroît sur $\\left]0\\,;{{a}}\\right]$, puis croît. Elle tend vers $+\\infty$ en $0$ et en $+\\infty$.",
+					"Son minimum est $f({{a}})={{a}}-{{a}}\\ln {{a}}\\approx{{eval:round(100*(a-a*ln(a)))/100;d}}$.",
+					"{{if:k>a-a*ln(a)|${{k}}$ est plus grand que le minimum : une solution sur chaque intervalle, donc $2$.|${{k}}$ est plus petit que le minimum : aucune solution.}}"
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, limites comprises, puis place ${{k}}$ par rapport à l'extremum et aux limites."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=x-\\ln x$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>1|2|{{if:k==1|1|0}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k==1|2|1}}",
+							"label": "Extremum mal comparé",
+							"message": "Compare ${{k}}$ à l'extremum de $f$ : cette valeur est-elle atteinte ?"
+						},
+						{
+							"answer": "{{if:k>1|0|{{if:k==1|0|2}}}}",
+							"label": "Position de k",
+							"message": "Compare ${{k}}$ à l'extremum de $f$ : cette valeur est-elle atteinte ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{x-1}{x}$ : $f$ décroît sur $\\left]0\\,;1\\right]$, puis croît. Elle tend vers $+\\infty$ en $0$ et en $+\\infty$.",
+					"Son minimum est $f(1)=1$.",
+					"{{if:k>1|${{k}}>1$ : une solution sur chaque intervalle, donc $2$.|{{if:k==1|Le minimum $1$ est atteint une seule fois : $1$ solution.|${{k}}<1$ : aucune solution.}}}}"
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, limites comprises, puis place ${{k}}$ par rapport à l'extremum et aux limites."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}\\ln x-x$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "-4..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k<a*ln(a)-a|2|0}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "Compte les solutions sur chaque flèche du tableau, puis additionne."
+						},
+						{
+							"answer": "{{if:k<a*ln(a)-a|0|2}}",
+							"label": "Extremum mal comparé",
+							"message": "Compare ${{k}}$ à l'extremum de $f$ : cette valeur est-elle atteinte ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{a}}-x}{x}$ : $f$ croît sur $\\left]0\\,;{{a}}\\right]$, puis décroît. Elle tend vers $-\\infty$ en $0$ et en $+\\infty$.",
+					"Son maximum est $f({{a}})={{a}}\\ln {{a}}-{{a}}\\approx{{eval:round(100*(a*ln(a)-a))/100;d}}$.",
+					"{{if:k<a*ln(a)-a|${{k}}$ est plus petit que le maximum : une solution sur chaque intervalle, donc $2$.|${{k}}$ est plus grand que le maximum : aucune solution.}}"
+				]
+			},
+			"hint": "Dresse le tableau de variations de $f$, limites comprises, puis place ${{k}}$ par rapport à l'extremum et aux limites."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les solutions sur chaque flèche du tableau, puis additionne."
+			}
+		},
+		{
+			"description": "Extremum mal comparé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $2$ à l'extremum de $f$ : cette valeur est-elle atteinte ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum mal comparé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $3$ à l'extremum de $f$ : cette valeur est-elle atteinte ?"
+			}
+		},
+		{
+			"description": "Position de k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $3$ à l'extremum de $f$ : cette valeur est-elle atteinte ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les solutions sur chaque flèche du tableau, puis additionne."
+			}
+		},
+		{
+			"description": "Extremum mal comparé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $1$ à l'extremum de $f$ : cette valeur est-elle atteinte ?"
+			}
+		}
+	]
+}

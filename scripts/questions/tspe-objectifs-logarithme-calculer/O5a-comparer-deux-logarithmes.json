@@ -1,0 +1,230 @@
+{
+	"id": "a165b3c6-889e-4eaf-a604-030464b1c0bf",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > dérivée",
+		"point": "TSPE-593"
+	},
+	"title": "Comparer deux nombres écrits avec ln",
+	"description": "Comparer sans calculatrice.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Compare ces deux nombres.\n\n```choix\nmelanger: non\n- ${{p}}\\ln {{a}}<{{q}}\\ln {{b}}$\n- ${{p}}\\ln {{a}}>{{q}}\\ln {{b}}$\n- ${{p}}\\ln {{a}}={{q}}\\ln {{b}}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["a != b", "p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a^p<b^q|0|{{if:a^p>b^q|1|2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a<b|0|1}}",
+							"label": "Nombres seuls comparés",
+							"message": "Les coefficients comptent aussi : $n\\ln a=\\ln\\left(a^{n}\\right)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p}}\\ln {{a}}=\\ln {{eval:a^p}}$ et ${{q}}\\ln {{b}}=\\ln {{eval:b^q}}$.",
+					"${{eval:a^p}}{{if:a^p<b^q|<|{{if:a^p>b^q|>|=}}}}{{eval:b^q}}$ et $\\ln$ est strictement croissante, donc ${{p}}\\ln {{a}}{{if:a^p<b^q|<|{{if:a^p>b^q|>|=}}}}{{q}}\\ln {{b}}$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'un seul logarithme : $\\ln$ est strictement croissante, il suffit de comparer les nombres."
+		},
+		{
+			"statement": "Compare ces deux nombres.\n\n```choix\nmelanger: non\n- $\\ln {{a}}+\\ln {{b}}<\\ln {{c}}$\n- $\\ln {{a}}+\\ln {{b}}>\\ln {{c}}$\n- $\\ln {{a}}+\\ln {{b}}=\\ln {{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "-3|-2|-1|0|1|2|3"
+				},
+				{
+					"name": "c",
+					"expression": "eval:a*b+k"
+				}
+			],
+			"conditions": ["a*b+k > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*b<c|0|{{if:a*b>c|1|2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a+b<c|0|{{if:a+b>c|1|2}}}}",
+							"label": "Somme des nombres",
+							"message": "$\\ln a+\\ln b=\\ln(ab)$, pas $\\ln(a+b)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln {{a}}+\\ln {{b}}=\\ln {{eval:a*b}}$.",
+					"${{eval:a*b}}{{if:a*b<c|<|{{if:a*b>c|>|=}}}}{{eval:c}}$ et $\\ln$ est strictement croissante, donc $\\ln {{a}}+\\ln {{b}}{{if:a*b<c|<|{{if:a*b>c|>|=}}}}\\ln {{c}}$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'un seul logarithme : $\\ln$ est strictement croissante, il suffit de comparer les nombres."
+		},
+		{
+			"statement": "Compare ces deux nombres.\n\n```choix\nmelanger: non\n- $\\ln {{d}}-\\ln {{b}}<\\ln {{c}}$\n- $\\ln {{d}}-\\ln {{b}}>\\ln {{c}}$\n- $\\ln {{d}}-\\ln {{b}}=\\ln {{c}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "c",
+					"expression": "2..12"
+				}
+			],
+			"conditions": ["abs(m-c) <= 3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m<c|0|{{if:m>c|1|2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:d-b<c|0|{{if:d-b>c|1|2}}}}",
+							"label": "Différence des nombres",
+							"message": "$\\ln a-\\ln b=\\ln\\dfrac{a}{b}$, pas $\\ln(a-b)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln {{d}}-\\ln {{b}}=\\ln\\dfrac{ {{d}} }{ {{b}} }=\\ln {{m}}$.",
+					"${{eval:m}}{{if:m<c|<|{{if:m>c|>|=}}}}{{eval:c}}$ et $\\ln$ est strictement croissante, donc $\\ln {{d}}-\\ln {{b}}{{if:m<c|<|{{if:m>c|>|=}}}}\\ln {{c}}$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'un seul logarithme : $\\ln$ est strictement croissante, il suffit de comparer les nombres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"q": "4",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres seuls comparés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"q": "4",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients comptent aussi : $n\\ln a=\\ln\\left(a^{n}\\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "-2",
+				"c": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme des nombres",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "-2",
+				"c": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln a+\\ln b=\\ln(ab)$, pas $\\ln(a+b)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"m": "4",
+				"c": "6",
+				"d": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence des nombres",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"m": "4",
+				"c": "6",
+				"d": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln a-\\ln b=\\ln\\dfrac{a}{b}$, pas $\\ln(a-b)$."
+			}
+		}
+	]
+}

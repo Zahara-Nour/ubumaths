@@ -1,0 +1,304 @@
+{
+	"id": "0fd649ce-57aa-45d6-84ac-a4bdac4fb36f",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TSPE-595"
+	},
+	"title": "Résoudre une inéquation avec une exponentielle : cas 3",
+	"description": "Exponentielles à regrouper.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x }\\times \\mathrm{e}^{ {{b}} }\\geqslant \\mathrm{e}^{ {{c}}x{{d;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["d != b", "a-c > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:(d-b)/(a-c)}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:(d-b)/(a-c)}}]",
+							"label": "Sens",
+							"message": "Le sens de l'inégalité ne change que si on divise par un nombre négatif."
+						},
+						{
+							"answer": "]{{eval:(d-b)/(a-c)}};+\\infty[",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+						},
+						{
+							"answer": "[{{eval:(d+b)/(a-c)}};+\\infty[",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exponentielle est strictement croissante : ${{a}}x+{{b}}\\geqslant {{c}}x{{d;+}}$.",
+					"${{eval:a-c}}x\\geqslant {{eval:d-b}}$, donc $x\\geqslant {{eval:(d-b)/(a-c)}}$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "$$\\dfrac{ \\mathrm{e}^{ x } }{ \\mathrm{e}^{ {{a}}x{{b;+}} } }>1$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:-b/(a-1)}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:-b/(a-1)}};+\\infty[",
+							"label": "Sens",
+							"message": "On divise par un nombre négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-b/(a-1)}}]",
+							"label": "Crochet",
+							"message": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+						},
+						{
+							"answer": "]-\\infty;{{eval:b/(a-1)}}[",
+							"label": "Signe de b",
+							"message": "On soustrait tout l'exposant du dénominateur : ${{b}}$ change de signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1=\\mathrm{e}^{0}$, donc $x-\\left({{a}}x{{b;+}}\\right)>0$.",
+					"${{eval:1-a}}x>{{b}}$ ; on divise par ${{eval:1-a}}<0$, le sens change : $x<{{eval:-b/(a-1)}}$."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ x^2 }<\\mathrm{e}^{ {{eval:r+s}}x }\\times \\mathrm{e}^{ {{eval:-r*s}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-6..6"
+				},
+				{
+					"name": "s",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["r != 0", "r < s", "abs(r+s) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{r}};{{s}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}[\\cup]{{s}};+\\infty[",
+							"label": "Extérieur des racines",
+							"message": "Le trinôme doit être négatif : on se place entre les racines."
+						},
+						{
+							"answer": "[{{r}};{{s}}]",
+							"label": "Crochets",
+							"message": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compare les exposants : $x^2{{eval:-(r+s);+}}x{{eval:r*s;+}}<0$.",
+					"Les racines sont ${{r}}$ et ${{s}}$ ; le trinôme est négatif entre elles."
+				]
+			},
+			"hint": "Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sens de l'inégalité ne change que si on divise par un nombre négatif."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["[4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $2$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["]-\\infty;2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["]2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par un nombre négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Crochet",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-4"
+			},
+			"answers": ["]-\\infty;-2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout l'exposant du dénominateur : $-4$ change de signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["]-2;5["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extérieur des racines",
+			"variationIndex": 2,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["]-\\infty;-2[\\cup]5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trinôme doit être négatif : on se place entre les racines."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 2,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["[-2;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : cela décide du crochet."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

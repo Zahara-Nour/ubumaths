@@ -1,0 +1,332 @@
+{
+	"id": "8fde5398-9467-4a7b-927b-a49b7ee2f7b5",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "TSPE-626"
+	},
+	"title": "Transformer une expression avec des exponentielles : cas 3",
+	"description": "Diviser ou multiplier par une exponentielle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}}\\mathrm{e}^{x}{{b;+}} }{ {{c}}\\mathrm{e}^{x}{{d;+}} }=\\dfrac{ {{a}}{{b;+}}\\mathrm{e}^{ -x } }{ ? }$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}{{d;+}}\\mathrm{e}^{ -x }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}{{d;+}}\\mathrm{e}^{x}",
+							"label": "Signe de l'exposant",
+							"message": "Diviser par $\\mathrm{e}^{x}$ revient à multiplier par $\\mathrm{e}^{ -x }$."
+						},
+						{
+							"answer": "{{c}}{{d;+}}",
+							"label": "Terme non divisé",
+							"message": "Il faut diviser ${{d}}$ par $\\mathrm{e}^{x}$ aussi."
+						},
+						{
+							"answer": "{{c}}\\mathrm{e}^{x}{{d;+}}",
+							"label": "Dénominateur inchangé",
+							"message": "Le numérateur a été divisé par $\\mathrm{e}^{x}$ : divise aussi le dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On a divisé le numérateur par $\\mathrm{e}^{x}$.",
+					"On divise aussi le dénominateur : $\\dfrac{ {{c}}\\mathrm{e}^{x}{{d;+}} }{\\mathrm{e}^{x}}={{c}}{{d;+}}\\mathrm{e}^{ -x }$."
+				]
+			},
+			"hint": "Regarde ce qu'on a fait au numérateur, et fais la même chose au dénominateur."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{c}}+{{b}}\\mathrm{e}^{ -x } }=\\dfrac{ {{a}}\\mathrm{e}^{x} }{ ? }$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\mathrm{e}^{x}+{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}+{{b}}\\mathrm{e}^{x}",
+							"label": "Terme mal multiplié",
+							"message": "Multiplie chaque terme du dénominateur par $\\mathrm{e}^{x}$."
+						},
+						{
+							"answer": "{{c}}\\mathrm{e}^{x}+{{b}}\\mathrm{e}^{ -x }",
+							"label": "Terme non multiplié",
+							"message": "$\\mathrm{e}^{ -x }\\times \\mathrm{e}^{x}=1$ : multiplie aussi le deuxième terme."
+						},
+						{
+							"answer": "{{eval:b+c}}\\mathrm{e}^{x}",
+							"label": "Termes regroupés",
+							"message": "$\\mathrm{e}^{ -x }\\times \\mathrm{e}^{x}=1$ : il ne reste que ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On a multiplié le numérateur par $\\mathrm{e}^{x}$.",
+					"On multiplie aussi le dénominateur : ${{c}}\\mathrm{e}^{x}+{{b}}\\mathrm{e}^{ -x }\\times \\mathrm{e}^{x}={{c}}\\mathrm{e}^{x}+{{b}}$."
+				]
+			},
+			"hint": "Regarde ce qu'on a fait au numérateur, et fais la même chose au dénominateur."
+		},
+		{
+			"statement": "$$\\dfrac{ \\mathrm{e}^{x}-{{a}}\\mathrm{e}^{ -x } }{ \\mathrm{e}^{x}+{{b}}\\mathrm{e}^{ -x } }=\\dfrac{ \\mathrm{e}^{ 2x }-{{a}} }{ ? }$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ 2x }+{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{x}+{{b}}",
+							"label": "Exposant non doublé",
+							"message": "$\\mathrm{e}^{x}\\times \\mathrm{e}^{x}=\\mathrm{e}^{ 2x }$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ 2x }+{{b}}\\mathrm{e}^{x}",
+							"label": "Terme mal multiplié",
+							"message": "$\\mathrm{e}^{ -x }\\times \\mathrm{e}^{x}=1$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ 2x }-{{b}}",
+							"label": "Signe",
+							"message": "Au dénominateur, le signe entre les deux termes est un plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On a multiplié le numérateur par $\\mathrm{e}^{x}$.",
+					"On multiplie aussi le dénominateur : $\\mathrm{e}^{x}\\times \\mathrm{e}^{x}+{{b}}\\mathrm{e}^{ -x }\\times \\mathrm{e}^{x}=\\mathrm{e}^{ 2x }+{{b}}$."
+				]
+			},
+			"hint": "Regarde ce qu'on a fait au numérateur, et fais la même chose au dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["2+5\\mathrm{e}^{ -x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["2+5\\mathrm{e}^{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par $\\mathrm{e}^{x}$ revient à multiplier par $\\mathrm{e}^{ -x }$."
+			}
+		},
+		{
+			"description": "Terme non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["2+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut diviser $5$ par $\\mathrm{e}^{x}$ aussi."
+			}
+		},
+		{
+			"description": "Dénominateur inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-4",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["2\\mathrm{e}^{x}+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur a été divisé par $\\mathrm{e}^{x}$ : divise aussi le dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2\\mathrm{e}^{x}+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme mal multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2+3\\mathrm{e}^{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie chaque terme du dénominateur par $\\mathrm{e}^{x}$."
+			}
+		},
+		{
+			"description": "Terme non multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2\\mathrm{e}^{x}+3\\mathrm{e}^{ -x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ -x }\\times \\mathrm{e}^{x}=1$ : multiplie aussi le deuxième terme."
+			}
+		},
+		{
+			"description": "Termes regroupés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["5\\mathrm{e}^{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ -x }\\times \\mathrm{e}^{x}=1$ : il ne reste que $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant non doublé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\mathrm{e}^{x}+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{x}\\times \\mathrm{e}^{x}=\\mathrm{e}^{ 2x }$."
+			}
+		},
+		{
+			"description": "Terme mal multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+5\\mathrm{e}^{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ -x }\\times \\mathrm{e}^{x}=1$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au dénominateur, le signe entre les deux termes est un plus."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

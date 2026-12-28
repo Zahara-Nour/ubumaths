@@ -1,0 +1,275 @@
+{
+	"id": "f8f3e84a-d5b7-4172-9ce4-634eb3afa7f5",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > dérivée",
+		"point": "TSPE-440"
+	},
+	"title": "Dériver une fonction qui contient ln x : cas 2",
+	"description": "Produit.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=x^{ {{n}} }\\ln x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}} {{if:n==2|x|x^{ {{eval:n-1}} }}}\\ln x+ {{if:n==2|x|x^{ {{eval:n-1}} }}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}} {{if:n==2|x|x^{ {{eval:n-1}} }}}\\times\\dfrac{1}{x}",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{n}} {{if:n==2|x|x^{ {{eval:n-1}} }}}\\ln x",
+							"label": "Terme oublié",
+							"message": "Il manque un terme : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{n}} {{if:n==2|x|x^{ {{eval:n-1}} }}}\\ln x+x^{ {{n}} }",
+							"label": "Dérivée de ln x oubliée",
+							"message": "Dans $uv'$, il faut $v'(x)=\\dfrac{1}{x}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=x^{ {{n}} }$ et $v(x)=\\ln x$ : $u'(x)={{n}} {{if:n==2|x|x^{ {{eval:n-1}} }}}$ et $v'(x)=\\dfrac{1}{x}$.",
+					"$f'(x)={{n}} {{if:n==2|x|x^{ {{eval:n-1}} }}}\\ln x+x^{ {{n}} }\\times\\dfrac{1}{x}={{n}} {{if:n==2|x|x^{ {{eval:n-1}} }}}\\ln x+ {{if:n==2|x|x^{ {{eval:n-1}} }}}$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\ln x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=({{a}}x{{b;+}})\\ln x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\ln x+\\dfrac{ {{a}}x{{b;+}} }{ x }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{a}} }{ x }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{a}}\\ln x",
+							"label": "Terme oublié",
+							"message": "Il manque un terme : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{a}}\\ln x+{{a}}x{{b;+}}",
+							"label": "Dérivée de ln x oubliée",
+							"message": "Dans $uv'$, il faut $v'(x)=\\dfrac{1}{x}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x{{b;+}}$ et $v(x)=\\ln x$ : $u'(x)={{a}}$ et $v'(x)=\\dfrac{1}{x}$.",
+					"$f'(x)={{a}}\\ln x+\\dfrac{ {{a}}x{{b;+}} }{x}$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\ln x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{m}}\\mathrm{e}^{x}\\ln x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}\\mathrm{e}^{x}\\ln x+\\dfrac{ {{m}}\\mathrm{e}^{x} }{ x }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{m}}\\mathrm{e}^{x} }{ x }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{m}}\\mathrm{e}^{x}\\ln x+{{m}}\\mathrm{e}^{x}",
+							"label": "Dérivée de ln x oubliée",
+							"message": "Dans $uv'$, il faut $v'(x)=\\dfrac{1}{x}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{m}}\\mathrm{e}^{x}$ et $v(x)=\\ln x$ : $u'(x)={{m}}\\mathrm{e}^{x}$ et $v'(x)=\\dfrac{1}{x}$.",
+					"$f'(x)={{m}}\\mathrm{e}^{x}\\ln x+\\dfrac{ {{m}}\\mathrm{e}^{x} }{x}$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\ln x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2 x\\ln x+ x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2 x\\times\\dfrac{1}{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2 x\\ln x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un terme : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Dérivée de ln x oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2 x\\ln x+x^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u v'$, il faut $v'(x)=\\dfrac{1}{x}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["3\\ln x+\\dfrac{ 3x-2 }{ x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["\\dfrac{ 3 }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["3\\ln x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un terme : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Dérivée de ln x oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["3\\ln x+3x-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u v'$, il faut $v'(x)=\\dfrac{1}{x}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2\\mathrm{e}^{x}\\ln x+\\dfrac{ 2\\mathrm{e}^{x} }{ x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\dfrac{ 2\\mathrm{e}^{x} }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Dérivée de ln x oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2\\mathrm{e}^{x}\\ln x+2\\mathrm{e}^{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u v'$, il faut $v'(x)=\\dfrac{1}{x}$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

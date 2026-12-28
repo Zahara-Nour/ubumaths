@@ -1,0 +1,238 @@
+{
+	"id": "c48740cd-1da0-4aec-be47-6c54e59873b4",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TSPE-446"
+	},
+	"title": "Résoudre une équation du second degré en eˣ ou en ln x : cas 3",
+	"description": "En ln x : une valeur négative se garde.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\left(\\ln x\\right)^2{{eval:-(p+q);+}}\\ln x{{eval:p*q;+}}=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["abs(p+q) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\mathrm{e}^{ {{p}} } ; \\mathrm{e}^{ {{q}} } \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{p}} ; {{q}} \\right\\}",
+							"label": "X au lieu de x",
+							"message": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+						},
+						{
+							"answer": "\\left\\{ \\mathrm{e}^{ {{q}} } \\right\\}",
+							"label": "Racine négative rejetée",
+							"message": "$\\ln x$ peut être négatif : cette racine donne aussi une solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $X=\\ln x$ : $X^2{{eval:-(p+q);+}}X{{eval:p*q;+}}=0$, de racines ${{p}}$ et ${{q}}$.",
+					"$\\ln x={{p}}$ donne $x=\\mathrm{e}^{ {{p}} }$, et $\\ln x={{q}}$ donne $x=\\mathrm{e}^{ {{q}} }$."
+				]
+			},
+			"hint": "Pose $X=\\mathrm{e}^{x}$ ou $X=\\ln x$ : tu obtiens une équation du second degré. Reviens ensuite à $x$."
+		},
+		{
+			"statement": "$$\\left(\\ln x\\right)^2={{eval:k^2}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\mathrm{e}^{ -{{k}} } ; \\mathrm{e}^{ {{k}} } \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\mathrm{e}^{ {{k}} } \\right\\}",
+							"label": "Racine négative oubliée",
+							"message": "$X^2={{eval:k^2}}$ a deux solutions, et $\\ln x$ peut être négatif."
+						},
+						{
+							"answer": "\\left\\{ -{{k}} ; {{k}} \\right\\}",
+							"label": "X au lieu de x",
+							"message": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln x={{k}}$ ou $\\ln x=-{{k}}$.",
+					"$x=\\mathrm{e}^{ {{k}} }$ ou $x=\\mathrm{e}^{ -{{k}} }$."
+				]
+			},
+			"hint": "Pose $X=\\mathrm{e}^{x}$ ou $X=\\ln x$ : tu obtiens une équation du second degré. Reviens ensuite à $x$."
+		},
+		{
+			"statement": "$$\\left(\\ln x\\right)^2{{eval:-k;+}}\\ln x=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ 1 ; \\mathrm{e}^{ {{k}} } \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\mathrm{e}^{ {{k}} } \\right\\}",
+							"label": "Solution oubliée",
+							"message": "On ne divise pas par $\\ln x$, qui peut être nul : factorise."
+						},
+						{
+							"answer": "\\left\\{ 0 ; {{k}} \\right\\}",
+							"label": "X au lieu de x",
+							"message": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln x\\left(\\ln x{{eval:-k;+}}\\right)=0$, donc $\\ln x=0$ ou $\\ln x={{k}}$.",
+					"$x=1$ ou $x=\\mathrm{e}^{ {{k}} }$."
+				]
+			},
+			"hint": "Pose $X=\\mathrm{e}^{x}$ ou $X=\\ln x$ : tu obtiens une équation du second degré. Reviens ensuite à $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"answers": ["\\left\\{ \\mathrm{e}^{ -2 } ; \\mathrm{e}^{ 4 } \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "X au lieu de x",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"answers": ["\\left\\{ -2 ; 4 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+			}
+		},
+		{
+			"description": "Racine négative rejetée",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"q": "4"
+			},
+			"answers": ["\\left\\{ \\mathrm{e}^{ 4 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ peut être négatif : cette racine donne aussi une solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ \\mathrm{e}^{ -3 } ; \\mathrm{e}^{ 3 } \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine négative oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ \\mathrm{e}^{ 3 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X^2 = 9$ a deux solutions, et $\\ln x$ peut être négatif."
+			}
+		},
+		{
+			"description": "X au lieu de x",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ -3 ; 3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ 1 ; \\mathrm{e}^{ 3 } \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ \\mathrm{e}^{ 3 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne divise pas par $\\ln x$, qui peut être nul : factorise."
+			}
+		},
+		{
+			"description": "X au lieu de x",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ 0 ; 3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs de $X$, pas celles de $x$ : il reste à revenir à $x$."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

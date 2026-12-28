@@ -1,0 +1,427 @@
+{
+	"id": "7f3df268-a1d7-4293-9028-1845bf053617",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-443"
+	},
+	"title": "Dresser le tableau de variations complet d'une fonction avec ln : cas 3",
+	"description": "Produit, limite finie en 0.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=x\\left({{a}}\\ln x{{eval:-a*(p+1);+}}\\right)$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: 0, ?\\mathrm{e}^{ {{p}} }, +inf\n\nsign: f'(x)\n  0,\\mathrm{e}^{ {{p}} }: ?{{if:-(a)>0|+|-}}\n  \\mathrm{e}^{ {{p}} }: z\n  \\mathrm{e}^{ {{p}} },+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  0: ?0, {{if:a>0|top|bottom}}\n  \\mathrm{e}^{ {{p}} }: ?{{eval:-a}}\\mathrm{e}^{ {{p}} }, {{if:a>0|bottom|top}}\n  +inf: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  0,\\mathrm{e}^{ {{p}} }: ?flèche\n  \\mathrm{e}^{ {{p}} },+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Exponentielle oubliée",
+							"message": "$\\ln x={{p}}$ donne $x=\\mathrm{e}^{ {{p}} }$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:p+1}} }",
+							"label": "Zéro de f",
+							"message": "C'est la valeur qui annule $f(x)$ : cherche celle qui annule $f'(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+							"label": "Logarithme qui gagne",
+							"message": "En $0$, $x\\ln x$ tend vers $0$ par croissance comparée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Facteur x oublié",
+							"message": "Multiplie par $x=\\mathrm{e}^{ {{p}} }$."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ {{p}} }",
+							"label": "Signe",
+							"message": "Pour $x=\\mathrm{e}^{ {{p}} }$, la parenthèse vaut ${{eval:a*p}}{{eval:-a*(p+1);+}}={{eval:-a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$x\\ln x$ tend vers $+\\infty$ en $+\\infty$ : applique la règle des signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\ln x{{eval:-a*(p+1);+}}+x\\times\\dfrac{ {{a}} }{x}={{a}}\\ln x{{eval:-a*p;+}}$.",
+					"$f'(x)=0$ pour $\\ln x={{p}}$, soit $x=\\mathrm{e}^{ {{p}} }$ : $f'(x)$ est {{if:a>0|négatif, puis positif|positif, puis négatif}}.",
+					"En $0$, $x\\ln x$ tend vers $0$ par croissance comparée, donc $f(x)$ tend vers $0$. En $+\\infty$, les deux facteurs tendent vers l'infini : $f(x)$ tend vers ${{if:a>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: 0, \\mathrm{e}^{ {{p}} }, +inf\n\nsign: f'(x)\n  0,\\mathrm{e}^{ {{p}} }: {{if:-(a)>0|+|-}}\n  \\mathrm{e}^{ {{p}} }: z\n  \\mathrm{e}^{ {{p}} },+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  0: 0, {{if:a>0|top|bottom}}\n  \\mathrm{e}^{ {{p}} }: {{eval:-a}}\\mathrm{e}^{ {{p}} }, {{if:a>0|bottom|top}}\n  +inf: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive le produit, puis résous $f'(x)=0$ en passant par l'exponentielle."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{c}}{{a;+}}x\\ln x$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: 0, ?\\mathrm{e}^{ -1 }, +inf\n\nsign: f'(x)\n  0,\\mathrm{e}^{ -1 }: ?{{if:-(a)>0|+|-}}\n  \\mathrm{e}^{ -1 }: z\n  \\mathrm{e}^{ -1 },+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  0: ?{{c}}, {{if:a>0|top|bottom}}\n  \\mathrm{e}^{ -1 }: ?{{c}}{{if:a>0|-|+}}\\dfrac{ {{eval:abs(a)}} }{ \\mathrm{e} }, {{if:a>0|bottom|top}}\n  +inf: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  0,\\mathrm{e}^{ -1 }: ?flèche\n  \\mathrm{e}^{ -1 },+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Exponentielle oubliée",
+							"message": "$\\ln x=-1$ donne $x=\\mathrm{e}^{ -1 }$."
+						},
+						{
+							"answer": "1",
+							"label": "Terme oublié",
+							"message": "$f'(x)={{a}}\\ln x{{a;+}}$ : résous $\\ln x=-1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+							"label": "Logarithme qui gagne",
+							"message": "En $0$, $x\\ln x$ tend vers $0$ par croissance comparée."
+						},
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "$x\\ln x$ tend vers $0$, mais il reste ${{c}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c-a}}",
+							"label": "Facteur x oublié",
+							"message": "Multiplie par $x=\\mathrm{e}^{ -1 }$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$x\\ln x$ tend vers $+\\infty$ en $+\\infty$ : applique la règle des signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\ln x{{a;+}}$, nul pour $\\ln x=-1$, soit $x=\\mathrm{e}^{ -1 }$.",
+					"$f'(x)$ est {{if:a>0|négatif, puis positif|positif, puis négatif}}.",
+					"En $0$, $x\\ln x$ tend vers $0$ : $f(x)$ tend vers ${{c}}$. En $+\\infty$, $f(x)$ tend vers ${{if:a>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: 0, \\mathrm{e}^{ -1 }, +inf\n\nsign: f'(x)\n  0,\\mathrm{e}^{ -1 }: {{if:-(a)>0|+|-}}\n  \\mathrm{e}^{ -1 }: z\n  \\mathrm{e}^{ -1 },+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  0: {{c}}, {{if:a>0|top|bottom}}\n  \\mathrm{e}^{ -1 }: {{c}}{{if:a>0|-|+}}\\dfrac{ {{eval:abs(a)}} }{ \\mathrm{e} }, {{if:a>0|bottom|top}}\n  +inf: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive le produit, puis résous $f'(x)=0$ en passant par l'exponentielle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "-", "+", "0", "↘", "-2\\mathrm{e}^{ 3 }", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3"
+			},
+			"answers": ["3", "-", "+", "0", "↘", "-2\\mathrm{e}^{ 3 }", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x=3$ donne $x=\\mathrm{e}^{ 3 }$."
+			}
+		},
+		{
+			"description": "Zéro de f (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 4 }", "-", "+", "0", "↘", "-2\\mathrm{e}^{ 3 }", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur qui annule $f\\left( x \\right)$ : cherche celle qui annule $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Logarithme qui gagne (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3"
+			},
+			"answers": [
+				"\\mathrm{e}^{ 3 }",
+				"-",
+				"+",
+				"-\\infty",
+				"↘",
+				"-2\\mathrm{e}^{ 3 }",
+				"↗",
+				"+\\infty"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $0$, $x\\ln x$ tend vers $0$ par croissance comparée."
+			}
+		},
+		{
+			"description": "Facteur x oublié (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "-", "+", "0", "↘", "-2", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie par $x=\\mathrm{e}^{ 3 }$."
+			}
+		},
+		{
+			"description": "Signe (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "-", "+", "0", "↘", "2\\mathrm{e}^{ 3 }", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x=\\mathrm{e}^{ 3 }$, la parenthèse vaut $6 - 8 = -2$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "-", "+", "0", "↘", "-2\\mathrm{e}^{ 3 }", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x\\ln x$ tend vers $+\\infty$ en $+\\infty$ : applique la règle des signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": [
+				"\\mathrm{e}^{ -1 }",
+				"-",
+				"+",
+				"3",
+				"↘",
+				"3-\\dfrac{ 2 }{ \\mathrm{e} }",
+				"↗",
+				"+\\infty"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["-1", "-", "+", "3", "↘", "3-\\dfrac{ 2 }{ \\mathrm{e} }", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x=-1$ donne $x=\\mathrm{e}^{ -1 }$."
+			}
+		},
+		{
+			"description": "Terme oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["1", "-", "+", "3", "↘", "3-\\dfrac{ 2 }{ \\mathrm{e} }", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'(x)=2\\ln x+2$ : résous $\\ln x=-1$."
+			}
+		},
+		{
+			"description": "Logarithme qui gagne (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": [
+				"\\mathrm{e}^{ -1 }",
+				"-",
+				"+",
+				"-\\infty",
+				"↘",
+				"3-\\dfrac{ 2 }{ \\mathrm{e} }",
+				"↗",
+				"+\\infty"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $0$, $x\\ln x$ tend vers $0$ par croissance comparée."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": [
+				"\\mathrm{e}^{ -1 }",
+				"-",
+				"+",
+				"0",
+				"↘",
+				"3-\\dfrac{ 2 }{ \\mathrm{e} }",
+				"↗",
+				"+\\infty"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x\\ln x$ tend vers $0$, mais il reste $3$."
+			}
+		},
+		{
+			"description": "Facteur x oublié (case 6)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": ["\\mathrm{e}^{ -1 }", "-", "+", "3", "↘", "1", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie par $x=\\mathrm{e}^{ -1 }$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "3"
+			},
+			"answers": [
+				"\\mathrm{e}^{ -1 }",
+				"-",
+				"+",
+				"3",
+				"↘",
+				"3-\\dfrac{ 2 }{ \\mathrm{e} }",
+				"↗",
+				"-\\infty"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x\\ln x$ tend vers $+\\infty$ en $+\\infty$ : applique la règle des signes."
+			}
+		}
+	]
+}

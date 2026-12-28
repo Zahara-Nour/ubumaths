@@ -1,0 +1,161 @@
+{
+	"id": "f2d8be1a-077a-4967-811a-9e75327f1fde",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TSPE-596"
+	},
+	"title": "Trouver le plus petit entier n avec un seuil : cas 2",
+	"description": "q plus grand que 1.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n={{c}}\\times {{eval:1+t/100;d}}^{n}$.\n\nLe plus petit entier naturel $n$ tel que $u_n>{{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "50|100|200"
+				},
+				{
+					"name": "t",
+					"expression": "2..12|15|20|25"
+				},
+				{
+					"name": "s",
+					"expression": "500|1000|1500"
+				}
+			],
+			"conditions": ["abs(ln(s/c)/ln(1+t/100)-round(ln(s/c)/ln(1+t/100))) > 0.02"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(s/c)/ln(1+t/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(s/c)/ln(1+t/100))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+						},
+						{
+							"answer": "{{eval:floor(ln(s)/ln(1+t/100))+1}}",
+							"label": "Coefficient oublié",
+							"message": "Divise d'abord par ${{c}}$ : $\\ln$ ne s'applique qu'une fois la puissance isolée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n>{{s}}$ donne ${{eval:1+t/100;d}}^{n}>{{eval:s/c;d}}$, puis $n\\ln {{eval:1+t/100;d}}>\\ln {{eval:s/c;d}}$, avec $\\ln {{eval:1+t/100;d}}>0$.",
+					"$n>\\dfrac{\\ln {{eval:s/c;d}}}{\\ln {{eval:1+t/100;d}}}\\approx {{eval:round(100*ln(s/c)/ln(1+t/100))/100;d}}$, donc $n={{eval:floor(ln(s/c)/ln(1+t/100))+1}}$."
+				]
+			},
+			"hint": "Isole $q^{n}$, applique $\\ln$, puis divise par $\\ln q$ : quel est son signe ?"
+		},
+		{
+			"statement": "Le plus petit entier naturel $n$ tel que ${{eval:1+t/100;d}}^{n}>{{m}}$ est $?$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..12|15|20|25"
+				},
+				{
+					"name": "m",
+					"expression": "2|3|5|10|100"
+				}
+			],
+			"conditions": ["abs(ln(m)/ln(1+t/100)-round(ln(m)/ln(1+t/100))) > 0.02"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:floor(ln(m)/ln(1+t/100))+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:floor(ln(m)/ln(1+t/100))}}",
+							"label": "Arrondi du mauvais côté",
+							"message": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n\\ln {{eval:1+t/100;d}}>\\ln {{m}}$, et $\\ln {{eval:1+t/100;d}}>0$ : le sens ne change pas.",
+					"$n>\\dfrac{\\ln {{m}}}{\\ln {{eval:1+t/100;d}}}\\approx {{eval:round(100*ln(m)/ln(1+t/100))/100;d}}$, donc $n={{eval:floor(ln(m)/ln(1+t/100))+1}}$."
+				]
+			},
+			"hint": "Isole $q^{n}$, applique $\\ln$, puis divise par $\\ln q$ : quel est son signe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "100",
+				"t": "5",
+				"s": "1000"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"c": "100",
+				"t": "5",
+				"s": "1000"
+			},
+			"answers": ["47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "100",
+				"t": "5",
+				"s": "1000"
+			},
+			"answers": ["142"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise d'abord par $100$ : $\\ln$ ne s'applique qu'une fois la puissance isolée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5",
+				"m": "2"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi du mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5",
+				"m": "2"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est juste avant le seuil : prends l'entier suivant."
+			}
+		}
+	]
+}

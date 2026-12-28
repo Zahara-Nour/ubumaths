@@ -1,0 +1,324 @@
+{
+	"id": "d69ee6e9-2fed-4bb1-b903-2de902c9b1a9",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > dérivée",
+		"point": "TSPE-440"
+	},
+	"title": "Dériver une fonction qui contient ln x : cas 1",
+	"description": "Somme.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x^2{{b;+}}x{{k;+}}\\ln x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}x{{b;+}}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}x{{b;+}}+{{k}}x",
+							"label": "Dérivée de ln x",
+							"message": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+						},
+						{
+							"answer": "{{eval:2*a}}x{{b;+}}+\\dfrac{ 1 }{ {{k}}x }",
+							"label": "Coefficient mal placé",
+							"message": "Le coefficient ${{k}}$ reste devant : la dérivée de ${{k}}\\ln x$ est ${{k}}\\times\\dfrac{1}{x}$."
+						},
+						{
+							"answer": "{{eval:2*a}}x{{b;+}}+\\dfrac{ 1 }{ x }",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient ${{k}}$ reste devant $\\dfrac{1}{x}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de ${{a}}x^2{{b;+}}x$ est ${{eval:2*a}}x{{b;+}}$, celle de ${{k}}\\ln x$ est $\\dfrac{ {{k}} }{x}$.",
+					"$f'(x)={{eval:2*a}}x{{b;+}}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}$."
+				]
+			},
+			"hint": "Dérive terme à terme. La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{k}}\\ln x+\\dfrac{ {{c}} }{ x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{k}} }{ x }-\\dfrac{ {{c}} }{ x^2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{k}} }{ x }+\\dfrac{ {{c}} }{ x^2 }",
+							"label": "Dérivée de l'inverse",
+							"message": "La dérivée de $\\dfrac{1}{x}$ est $-\\dfrac{1}{x^2}$."
+						},
+						{
+							"answer": "{{k}}x-\\dfrac{ {{c}} }{ x^2 }",
+							"label": "Dérivée de ln x",
+							"message": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+						},
+						{
+							"answer": "\\dfrac{ {{k}} }{ x }+{{c}}\\ln x",
+							"label": "Primitive au lieu de dérivée",
+							"message": "$\\ln x$ a pour dérivée $\\dfrac{1}{x}$, et pas l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de ${{k}}\\ln x$ est $\\dfrac{ {{k}} }{x}$, celle de $\\dfrac{ {{c}} }{x}$ est $-\\dfrac{ {{c}} }{x^2}$.",
+					"$f'(x)=\\dfrac{ {{k}} }{x}-\\dfrac{ {{c}} }{x^2}$."
+				]
+			},
+			"hint": "Dérive terme à terme. La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{m}}\\mathrm{e}^{x}{{k;+}}\\ln x{{c;+}}$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}\\mathrm{e}^{x}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}\\mathrm{e}^{x}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}{{c;+}}",
+							"label": "Constante gardée",
+							"message": "La dérivée d'une constante est $0$."
+						},
+						{
+							"answer": "{{m}}\\mathrm{e}^{x}+{{k}}x",
+							"label": "Dérivée de ln x",
+							"message": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+						},
+						{
+							"answer": "{{m}}x\\mathrm{e}^{x}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}",
+							"label": "Dérivée de l'exponentielle",
+							"message": "La dérivée de $\\mathrm{e}^{x}$ est $\\mathrm{e}^{x}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de ${{m}}\\mathrm{e}^{x}$ est ${{m}}\\mathrm{e}^{x}$, celle de ${{k}}\\ln x$ est $\\dfrac{ {{k}} }{x}$.",
+					"$f'(x)={{m}}\\mathrm{e}^{x}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}$."
+				]
+			},
+			"hint": "Dérive terme à terme. La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["4x+3+\\dfrac{ 5 }{x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de ln x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["4x+3+5x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+			}
+		},
+		{
+			"description": "Coefficient mal placé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["4x+3+\\dfrac{ 1 }{ 5x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $5$ reste devant : la dérivée de $5\\ln x$ est $5\\times\\dfrac{1}{x}$."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["4x+3+\\dfrac{ 1 }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $5$ reste devant $\\dfrac{1}{x}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ 2 }{ x }-\\dfrac{ 3 }{ x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de l'inverse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ 2 }{ x }+\\dfrac{ 3 }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\dfrac{1}{x}$ est $-\\dfrac{1}{x^2}$."
+			}
+		},
+		{
+			"description": "Dérivée de ln x",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["2x-\\dfrac{ 3 }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+			}
+		},
+		{
+			"description": "Primitive au lieu de dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ 2 }{ x }+3\\ln x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ a pour dérivée $\\dfrac{1}{x}$, et pas l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"k": "3",
+				"c": "4"
+			},
+			"answers": ["2\\mathrm{e}^{x}+\\dfrac{ 3 }{x}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante gardée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"k": "3",
+				"c": "4"
+			},
+			"answers": ["2\\mathrm{e}^{x}+\\dfrac{ 3 }{x}+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'une constante est $0$."
+			}
+		},
+		{
+			"description": "Dérivée de ln x",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"k": "3",
+				"c": "4"
+			},
+			"answers": ["2\\mathrm{e}^{x}+3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
+			}
+		},
+		{
+			"description": "Dérivée de l'exponentielle",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"k": "3",
+				"c": "4"
+			},
+			"answers": ["2x\\mathrm{e}^{x}+\\dfrac{ 3 }{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{x}$ est $\\mathrm{e}^{x}$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

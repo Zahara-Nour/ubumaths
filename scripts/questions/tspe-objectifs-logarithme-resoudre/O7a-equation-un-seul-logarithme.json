@@ -1,0 +1,311 @@
+{
+	"id": "91e0d2ba-fca1-4f57-9af8-bc29a9ef755c",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > équations et inéquations",
+		"point": "TSPE-446"
+	},
+	"title": "Résoudre une équation avec des logarithmes : cas 1",
+	"description": "Un logarithme égal à un nombre.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\ln\\left({{a}}x{{b;+}}\\right)={{c}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "-3|-2|2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} } \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\dfrac{ \\mathrm{e}^{ {{c}} }{{b;+}} }{ {{a}} } \\right\\}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						},
+						{
+							"answer": "\\left\\{ {{eval:(c-b)/a}} \\right\\}",
+							"label": "Exponentielle oubliée",
+							"message": "$\\ln A=c$ donne $A=\\mathrm{e}^{c}$ : applique l'exponentielle aux deux membres."
+						},
+						{
+							"answer": "\\left\\{ \\dfrac{ \\mathrm{e}^{ {{c}} } }{ {{a}} }{{eval:-b;+}} \\right\\}",
+							"label": "Division partielle",
+							"message": "On divise tout le membre de droite par ${{a}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x{{b;+}}=\\mathrm{e}^{ {{c}} }$, qui est bien strictement positif.",
+					"$x=\\dfrac{ \\mathrm{e}^{ {{c}} }{{eval:-b;+}} }{ {{a}} }$."
+				]
+			},
+			"hint": "Isole le logarithme, puis applique l'exponentielle aux deux membres."
+		},
+		{
+			"statement": "$${{m}}\\ln x{{eval:-m*k;+}}=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\mathrm{e}^{ {{k}} } \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\mathrm{e}^{ {{eval:-k}} } \\right\\}",
+							"label": "Signe",
+							"message": "En passant ${{eval:-m*k}}$ dans l'autre membre, on change son signe."
+						},
+						{
+							"answer": "\\left\\{ {{k}} \\right\\}",
+							"label": "Exponentielle oubliée",
+							"message": "$\\ln A=c$ donne $A=\\mathrm{e}^{c}$ : applique l'exponentielle aux deux membres."
+						},
+						{
+							"answer": "\\left\\{ \\mathrm{e}^{ {{eval:m*k}} } \\right\\}",
+							"label": "Division oubliée",
+							"message": "Divise par ${{m}}$ pour isoler $\\ln x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": ["${{m}}\\ln x={{eval:m*k}}$, donc $\\ln x={{k}}$.", "$x=\\mathrm{e}^{ {{k}} }$."]
+			},
+			"hint": "Isole le logarithme, puis applique l'exponentielle aux deux membres."
+		},
+		{
+			"statement": "$$\\ln\\left({{a}}x{{b;+}}\\right)=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["b != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:(1-b)/a}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+							"label": "ln A = 0 lu A = 0",
+							"message": "$\\ln A=0$ quand $A=1$, pas quand $A=0$."
+						},
+						{
+							"answer": "\\emptyset",
+							"label": "Aucune solution",
+							"message": "$\\ln$ s'annule : $\\ln 1=0$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:(1+b)/a}} \\right\\}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln A=0$ quand $A=1$, donc ${{a}}x{{b;+}}=1$.",
+					"${{a}}x={{eval:1-b}}$, donc $x={{eval:(1-b)/a}}$."
+				]
+			},
+			"hint": "Isole le logarithme, puis applique l'exponentielle aux deux membres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"answers": ["\\left\\{ \\dfrac{ \\mathrm{e}^{ 3 }-1 }{ 2 } \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"answers": ["\\left\\{ \\dfrac{ \\mathrm{e}^{ 3 }+1 }{ 2 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $1$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"answers": ["\\left\\{ 1 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln A=c$ donne $A=\\mathrm{e}^{c}$ : applique l'exponentielle aux deux membres."
+			}
+		},
+		{
+			"description": "Division partielle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"c": "3"
+			},
+			"answers": ["\\left\\{ \\dfrac{ \\mathrm{e}^{ 3 } }{ 2 }-1 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise tout le membre de droite par $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ \\mathrm{e}^{ 2 } \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ \\mathrm{e}^{ -2 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $-6$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ 2 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln A=c$ donne $A=\\mathrm{e}^{c}$ : applique l'exponentielle aux deux membres."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["\\left\\{ \\mathrm{e}^{ 6 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par $3$ pour isoler $\\ln x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"answers": ["\\left\\{ 3 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln A = 0 lu A = 0",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"answers": ["\\left\\{ \\frac{5}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln A=0$ quand $A = 1$, pas quand $A = 0$."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln$ s'annule : $\\ln 1=0$."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-5"
+			},
+			"answers": ["\\left\\{ -2 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $-5$ dans l'autre membre, on change son signe."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

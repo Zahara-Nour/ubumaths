@@ -1,0 +1,288 @@
+{
+	"id": "b0d88e4f-56c3-48a5-82bf-bd6660cf3e22",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-443"
+	},
+	"title": "Trouver la limite d'une fonction avec ln et des puissances de x : cas 1",
+	"description": "Quotient, en +∞.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{c}}{{k;+}}\\dfrac{ \\ln x }{  {{if:n==1|x|x^{ {{n}} }}} }$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|+\\infty|-\\infty}}",
+							"label": "Logarithme qui gagne",
+							"message": "Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						},
+						{
+							"answer": "{{eval:c+k}}",
+							"label": "Quotient pris pour 1",
+							"message": "Le quotient ne tend pas vers $1$. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\ln x}{ {{if:n==1|x|x^{ {{n}} }}}}=0$, par croissance comparée.",
+					"La limite est ${{c}}$."
+				]
+			},
+			"hint": "C'est une forme indéterminée : par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}}\\ln x{{b;+}} }{  {{if:n==1|x|x^{ {{n}} }}} }$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|+\\infty|-\\infty}}",
+							"label": "Logarithme qui gagne",
+							"message": "Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Quotient pris pour 1",
+							"message": "$\\dfrac{\\ln x}{ {{if:n==1|x|x^{ {{n}} }}}}$ ne tend pas vers $1$. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)={{a}}\\times\\dfrac{\\ln x}{ {{if:n==1|x|x^{ {{n}} }}}}{{b;+}}\\times\\dfrac{1}{ {{if:n==1|x|x^{ {{n}} }}}}$.",
+					"Les deux termes tendent vers $0$ : la limite est $0$."
+				]
+			},
+			"hint": "C'est une forme indéterminée : par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}}x{{b;+}}\\ln x }{ {{c}}x }$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a+b != 0", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/c}}",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Indétermination non levée",
+							"message": "Divise le numérateur par $x$ : $\\dfrac{\\ln x}{x}$ tend vers $0$."
+						},
+						{
+							"answer": "{{eval:(a+b)/c}}",
+							"label": "Quotient pris pour 1",
+							"message": "$\\dfrac{\\ln x}{x}$ ne tend pas vers $1$. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						},
+						{
+							"answer": "0",
+							"label": "Dénominateur qui gagne",
+							"message": "Le numérateur contient ${{a}}x$, du même ordre que le dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)={{eval:a/c}}{{if:b>0|+|-}}\\dfrac{ {{eval:abs(b)}} }{ {{c}} }\\times\\dfrac{\\ln x}{x}$, et $\\dfrac{\\ln x}{x}$ tend vers $0$.",
+					"La limite est ${{eval:a/c}}$."
+				]
+			},
+			"hint": "C'est une forme indéterminée : par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2",
+				"c": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Logarithme qui gagne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2",
+				"c": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "Quotient pris pour 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2",
+				"c": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient ne tend pas vers $1$. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Logarithme qui gagne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "Quotient pris pour 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{\\ln x}{ x}$ ne tend pas vers $1$. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Indétermination non levée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise le numérateur par $x$ : $\\dfrac{\\ln x}{x}$ tend vers $0$."
+			}
+		},
+		{
+			"description": "Quotient pris pour 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["\\frac{8}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{\\ln x}{x}$ ne tend pas vers $1$. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "Dénominateur qui gagne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur contient $6 x$, du même ordre que le dénominateur."
+			}
+		}
+	]
+}

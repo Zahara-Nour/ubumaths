@@ -1,0 +1,425 @@
+{
+	"id": "ddfd1528-4a99-45e9-b5e5-ee69b1f975ca",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+		"point": "TSPE-444"
+	},
+	"title": "Exprimer un logarithme en fonction d'autres : cas 3",
+	"description": "Logarithme d'un nombre avec une racine carrée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\ln\\left({{eval:b^q}}\\sqrt{ {{a}} }\\right)=?\\ln {{a}}+?\\ln {{b}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "1|1"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Multiplié par 2",
+							"message": "Prendre la racine carrée divise le logarithme par $2$."
+						},
+						{
+							"answer": "-\\dfrac{1}{2}",
+							"label": "Signe",
+							"message": "La racine carrée est au numérateur : le coefficient est positif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{q}} }{2}",
+							"label": "Racine sur les deux",
+							"message": "La racine carrée ne porte que sur ${{a}}$."
+						},
+						{
+							"answer": "{{eval:b^q}}",
+							"label": "Puissance au lieu de l'exposant",
+							"message": "C'est l'exposant de ${{b}}$ qui passe devant $\\ln {{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left({{eval:b^q}}\\sqrt{ {{a}} }\\right)=\\ln\\sqrt{ {{a}} }+\\ln {{eval:b^q}}$.",
+					"$\\ln\\left({{eval:b^q}}\\sqrt{ {{a}} }\\right)=\\dfrac{1}{2}\\ln {{a}}+{{if:q==1||{{q}}}}\\ln {{b}}$."
+				]
+			},
+			"hint": "Une racine carrée est une puissance $1/2$ : $\\ln\\sqrt{A}=\\dfrac{1}{2}\\ln A$."
+		},
+		{
+			"statement": "$$\\ln\\sqrt{ {{eval:a^p*b^q}} }=?\\ln {{a}}+?\\ln {{b}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "1|3"
+				},
+				{
+					"name": "q",
+					"expression": "1|3"
+				}
+			],
+			"conditions": ["a != b", "p*q < 9"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{p}} }{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Racine oubliée",
+							"message": "Prendre la racine carrée divise le logarithme par $2$."
+						},
+						{
+							"answer": "{{eval:2*p}}",
+							"label": "Multiplié par 2",
+							"message": "Prendre la racine carrée divise le logarithme par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\dfrac{ {{q}} }{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Racine oubliée",
+							"message": "Prendre la racine carrée divise le logarithme par $2$."
+						},
+						{
+							"answer": "{{eval:2*q}}",
+							"label": "Multiplié par 2",
+							"message": "Prendre la racine carrée divise le logarithme par $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\sqrt{ {{eval:a^p*b^q}} }=\\dfrac{1}{2}\\ln {{eval:a^p*b^q}}$ et ${{eval:a^p*b^q}}={{a}}{{if:p==1||^{ {{p}} }}}\\times {{b}}{{if:q==1||^{ {{q}} }}}$.",
+					"$\\ln\\sqrt{ {{eval:a^p*b^q}} }=\\dfrac{ {{p}} }{2}\\ln {{a}}+\\dfrac{ {{q}} }{2}\\ln {{b}}$."
+				]
+			},
+			"hint": "Une racine carrée est une puissance $1/2$ : $\\ln\\sqrt{A}=\\dfrac{1}{2}\\ln A$."
+		},
+		{
+			"statement": "$$\\ln\\left(\\dfrac{ {{eval:b^q}} }{ \\sqrt{ {{a}} } }\\right)=?\\ln {{a}}+?\\ln {{b}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "1|1"
+				},
+				{
+					"name": "q",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{2}",
+							"label": "Signe oublié",
+							"message": "Au dénominateur, l'exposant passe devant avec un signe moins."
+						},
+						{
+							"answer": "-2",
+							"label": "Multiplié par 2",
+							"message": "Prendre la racine carrée divise le logarithme par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-q}}",
+							"label": "Signe",
+							"message": "${{eval:b^q}}$ est au numérateur : le coefficient est positif."
+						},
+						{
+							"answer": "{{eval:b^q}}",
+							"label": "Puissance au lieu de l'exposant",
+							"message": "C'est l'exposant de ${{b}}$ qui passe devant $\\ln {{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left(\\dfrac{ {{eval:b^q}} }{ \\sqrt{ {{a}} } }\\right)=\\ln {{eval:b^q}}-\\ln\\sqrt{ {{a}} }$.",
+					"$\\ln\\left(\\dfrac{ {{eval:b^q}} }{ \\sqrt{ {{a}} } }\\right)=-\\dfrac{1}{2}\\ln {{a}}+{{if:q==1||{{q}}}}\\ln {{b}}$."
+				]
+			},
+			"hint": "Une racine carrée est une puissance $1/2$ : $\\ln\\sqrt{A}=\\dfrac{1}{2}\\ln A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["\\dfrac{1}{2}", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par 2 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée divise le logarithme par $2$."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["-\\dfrac{1}{2}", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée est au numérateur : le coefficient est positif."
+			}
+		},
+		{
+			"description": "Racine sur les deux (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["\\dfrac{1}{2}", "\\dfrac{ 2 }{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée ne porte que sur $2$."
+			}
+		},
+		{
+			"description": "Puissance au lieu de l'exposant (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["\\dfrac{1}{2}", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de $3$ qui passe devant $\\ln 3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["\\dfrac{ 3 }{2}", "\\dfrac{ 1 }{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["3", "\\dfrac{ 1 }{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée divise le logarithme par $2$."
+			}
+		},
+		{
+			"description": "Multiplié par 2 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["6", "\\dfrac{ 1 }{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée divise le logarithme par $2$."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["\\dfrac{ 3 }{2}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée divise le logarithme par $2$."
+			}
+		},
+		{
+			"description": "Multiplié par 2 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["\\dfrac{ 3 }{2}", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée divise le logarithme par $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["-\\dfrac{1}{2}", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["\\dfrac{1}{2}", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au dénominateur, l'exposant passe devant avec un signe moins."
+			}
+		},
+		{
+			"description": "Multiplié par 2 (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["-2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée divise le logarithme par $2$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["-\\dfrac{1}{2}", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$9$ est au numérateur : le coefficient est positif."
+			}
+		},
+		{
+			"description": "Puissance au lieu de l'exposant (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "1",
+				"q": "2"
+			},
+			"answers": ["-\\dfrac{1}{2}", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de $3$ qui passe devant $\\ln 3$."
+			}
+		}
+	]
+}

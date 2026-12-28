@@ -1,0 +1,293 @@
+{
+	"id": "e2d18503-40ea-473a-9fe1-53c7eb74fad4",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > réciproque de l'exponentielle",
+		"point": "TSPE-438"
+	},
+	"title": "Calculer une valeur exacte avec ln et exponentielle : cas 2",
+	"description": "Exponentielle d'une expression avec ln.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{n}}\\ln {{b}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*b}}",
+							"label": "Produit au lieu de puissance",
+							"message": "${{n}}\\ln {{b}}=\\ln\\left({{b}}^{ {{n}} }\\right)$ : c'est une puissance, pas un produit."
+						},
+						{
+							"answer": "{{eval:n+b}}",
+							"label": "Somme",
+							"message": "${{n}}\\ln {{b}}=\\ln\\left({{b}}^{ {{n}} }\\right)$ : c'est une puissance, pas une somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\ln {{b}}=\\ln\\left({{b}}^{ {{n}} }\\right)=\\ln {{eval:b^n}}$.",
+					"$\\mathrm{e}^{ \\ln {{eval:b^n}} }={{eval:b^n}}$."
+				]
+			},
+			"hint": "Range l'exposant sous la forme $\\ln A$ : $n\\ln b=\\ln\\left(b^{n}\\right)$, puis $\\mathrm{e}^{\\ln A}=A$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ -{{if:n==1||{{n}}}}\\ln {{b}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..2"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{ {{eval:b^n}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-b^n}}",
+							"label": "Opposé",
+							"message": "Le signe moins de l'exposant donne un inverse, pas un nombre négatif : une exponentielle est toujours positive."
+						},
+						{
+							"answer": "{{eval:b^n}}",
+							"label": "Signe oublié",
+							"message": "L'exposant est négatif : on obtient un inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{if:n==1||{{n}}}}\\ln {{b}}=\\ln\\left(\\dfrac{1}{ {{eval:b^n}} }\\right)$.",
+					"$\\mathrm{e}^{ -{{if:n==1||{{n}}}}\\ln {{b}} }=\\dfrac{1}{ {{eval:b^n}} }$."
+				]
+			},
+			"hint": "Range l'exposant sous la forme $\\ln A$ : $n\\ln b=\\ln\\left(b^{n}\\right)$, puis $\\mathrm{e}^{\\ln A}=A$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{p}}+\\ln {{b}} }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}\\mathrm{e}^{ {{p}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{p}} }+{{b}}",
+							"label": "Somme",
+							"message": "L'exponentielle d'une somme est un produit : $\\mathrm{e}^{a+b}=\\mathrm{e}^{a}\\times \\mathrm{e}^{b}$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:p+b}} }",
+							"label": "ln ignoré",
+							"message": "Il reste $\\ln$ dans l'exposant : $\\mathrm{e}^{ \\ln {{b}} }={{b}}$."
+						},
+						{
+							"answer": "{{eval:p*b}}",
+							"label": "Exponentielle perdue",
+							"message": "Seul $\\ln {{b}}$ se simplifie avec l'exponentielle : $\\mathrm{e}^{ {{p}} }$ reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{p}}+\\ln {{b}} }=\\mathrm{e}^{ {{p}} }\\times \\mathrm{e}^{ \\ln {{b}} }$.",
+					"$\\mathrm{e}^{ \\ln {{b}} }={{b}}$, donc le résultat est ${{b}}\\mathrm{e}^{ {{p}} }$."
+				]
+			},
+			"hint": "Sépare l'exponentielle d'une somme en un produit de deux exponentielles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"b": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"b": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2\\ln 3=\\ln\\left(3^{ 2 }\\right)$ : c'est une puissance, pas un produit."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"b": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2\\ln 3=\\ln\\left(3^{ 2 }\\right)$ : c'est une puissance, pas une somme."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"b": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 2\\ln 3 }"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{1}{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opposé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"b": "5"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins de l'exposant donne un inverse, pas un nombre négatif : une exponentielle est toujours positive."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "1",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : on obtient un inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "4"
+			},
+			"answers": ["4\\mathrm{e}^{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 2 }+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle d'une somme est un produit : $\\mathrm{e}^{a+b}=\\mathrm{e}^{a}\\times \\mathrm{e}^{b}$."
+			}
+		},
+		{
+			"description": "ln ignoré",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste $\\ln$ dans l'exposant : $\\mathrm{e}^{ \\ln 4 }=4$."
+			}
+		},
+		{
+			"description": "Exponentielle perdue",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $\\ln 4$ se simplifie avec l'exponentielle : $\\mathrm{e}^{ 2 }$ reste."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"b": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 2+\\ln 4 }"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	],
+	"exerciseInstruction": "Calcule."
+}

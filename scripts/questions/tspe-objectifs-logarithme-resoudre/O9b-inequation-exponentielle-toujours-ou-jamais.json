@@ -1,0 +1,266 @@
+{
+	"id": "44869432-e888-480b-a2cd-46091940be8a",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TSPE-595"
+	},
+	"title": "Résoudre une inéquation avec une exponentielle : cas 2",
+	"description": "Exponentielle comparée à un nombre négatif ou nul.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }>-{{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\emptyset",
+							"label": "Aucune solution",
+							"message": "Une exponentielle est toujours strictement positive. Elle est donc plus grande que $-{{k}}$."
+						},
+						{
+							"answer": "]\\dfrac{ -\\ln {{k}}{{eval:-b;+}} }{ {{a}} };+\\infty[",
+							"label": "ln d'un nombre négatif",
+							"message": "$\\ln(-{{k}})$ n'existe pas."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive.",
+					"Elle est toujours plus grande que $-{{k}}$ : tous les réels sont solutions."
+				]
+			},
+			"hint": "Avant d'appliquer $\\ln$, regarde le signe du nombre auquel tu compares l'exponentielle."
+		},
+		{
+			"statement": "$${{m}}\\mathrm{e}^{ {{a}}x }+{{p}}\\leqslant {{q}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+m*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels",
+							"message": "Le membre de gauche est toujours plus grand que ${{p}}$, donc que ${{q}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{a}}x }\\leqslant {{eval:-k}}$ est impossible.",
+					"Une exponentielle est toujours strictement positive. Il n'y a pas de solution."
+				]
+			},
+			"hint": "Avant d'appliquer $\\ln$, regarde le signe du nombre auquel tu compares l'exponentielle."
+		},
+		{
+			"statement": "$$-{{m}}\\mathrm{e}^{ {{a}}x{{b;+}} }<0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "\\emptyset",
+							"label": "Aucune solution",
+							"message": "Une exponentielle est positive, multipliée par $-{{m}}$ elle devient négative."
+						},
+						{
+							"answer": "]{{eval:-b/a}};+\\infty[",
+							"label": "Exposant étudié",
+							"message": "Le signe de l'exposant ne donne pas le signe de l'exponentielle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive.",
+					"Multipliée par $-{{m}}$, elle est toujours strictement négative : tous les réels sont solutions."
+				]
+			},
+			"hint": "Avant d'appliquer $\\ln$, regarde le signe du nombre auquel tu compares l'exponentielle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours strictement positive. Elle est donc plus grande que $-5$."
+			}
+		},
+		{
+			"description": "ln d'un nombre négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["]\\dfrac{ -\\ln 5-1 }{ 2 };+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln(-5)$ n'existe pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les réels",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de gauche est toujours plus grand que $7$, donc que $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"b": "-1"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"b": "-1"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est positive, multipliée par $-3$ elle devient négative."
+			}
+		},
+		{
+			"description": "Exposant étudié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"b": "-1"
+			},
+			"answers": ["]\\frac{1}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de l'exposant ne donne pas le signe de l'exponentielle."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

@@ -1,0 +1,322 @@
+{
+	"id": "6899f581-889f-47b2-8b81-09e251e1c282",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "TSPE-445"
+	},
+	"title": "Résoudre une équation avec une exponentielle : cas 1",
+	"description": "Exponentielle égale à un nombre positif.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }={{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\dfrac{ \\ln {{k}}{{eval:-b;+}} }{ {{a}} } \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\dfrac{ \\ln {{k}}{{b;+}} }{ {{a}} } \\right\\}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						},
+						{
+							"answer": "\\left\\{ \\dfrac{\\ln {{k}}}{ {{a}} }{{eval:-b;+}} \\right\\}",
+							"label": "Division partielle",
+							"message": "On divise tout le membre de droite par ${{a}}$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:(k-b)/a}} \\right\\}",
+							"label": "ln oublié",
+							"message": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}>0$ : on applique $\\ln$ aux deux membres, ${{a}}x{{b;+}}=\\ln {{k}}$.",
+					"${{a}}x=\\ln {{k}}{{eval:-b;+}}$, donc $x=\\dfrac{ \\ln {{k}}{{eval:-b;+}} }{ {{a}} }$."
+				]
+			},
+			"hint": "Isole l'exponentielle, puis applique $\\ln$ aux deux membres, si c'est possible."
+		},
+		{
+			"statement": "$${{m}}\\mathrm{e}^{ {{a}}x }-{{eval:m*k}}=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\dfrac{\\ln {{k}}}{ {{a}} } \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\dfrac{\\ln {{eval:m*k}}}{ {{eval:a*m}} } \\right\\}",
+							"label": "Division trop tôt",
+							"message": "Isole d'abord l'exponentielle : divise par ${{m}}$ avant d'appliquer $\\ln$."
+						},
+						{
+							"answer": "\\left\\{ \\dfrac{ {{k}} }{ {{a}} } \\right\\}",
+							"label": "ln oublié",
+							"message": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+						},
+						{
+							"answer": "\\left\\{ {{a}}\\ln {{k}} \\right\\}",
+							"label": "Multiplié au lieu de divisé",
+							"message": "On divise par ${{a}}$, on ne multiplie pas."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}\\mathrm{e}^{ {{a}}x }={{eval:m*k}}$, donc $\\mathrm{e}^{ {{a}}x }={{k}}$.",
+					"${{a}}x=\\ln {{k}}$, donc $x=\\dfrac{\\ln {{k}}}{ {{a}} }$."
+				]
+			},
+			"hint": "Isole l'exponentielle, puis applique $\\ln$ aux deux membres, si c'est possible."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{b}}-x }={{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|5|6|7|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{b}}-\\ln {{k}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\ln {{k}}-{{b}} \\right\\}",
+							"label": "Signe",
+							"message": "On cherche $x$, pas $-x$ : change tous les signes."
+						},
+						{
+							"answer": "\\left\\{ {{b}}+\\ln {{k}} \\right\\}",
+							"label": "Signe de ln",
+							"message": "${{b}}-x=\\ln {{k}}$ donne $x={{b}}-\\ln {{k}}$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:b-k}} \\right\\}",
+							"label": "ln oublié",
+							"message": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}>0$ : on applique $\\ln$ aux deux membres, ${{b}}-x=\\ln {{k}}$.",
+					"$x={{b}}-\\ln {{k}}$."
+				]
+			},
+			"hint": "Isole l'exponentielle, puis applique $\\ln$ aux deux membres, si c'est possible."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ \\dfrac{ \\ln 5-1 }{ 2 } \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ \\dfrac{ \\ln 5+1 }{ 2 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $1$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "Division partielle",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ \\dfrac{\\ln 5}{ 2 }-1 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise tout le membre de droite par $2$."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ 2 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ \\dfrac{\\ln 5}{ 2 } \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ \\dfrac{\\ln 15}{ 6 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Isole d'abord l'exponentielle : divise par $3$ avant d'appliquer $\\ln$."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ \\dfrac{ 5 }{ 2 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+			}
+		},
+		{
+			"description": "Multiplié au lieu de divisé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ 2\\ln 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $2$, on ne multiplie pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"k": "3"
+			},
+			"answers": ["\\left\\{ 4-\\ln 3 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"k": "3"
+			},
+			"answers": ["\\left\\{ \\ln 3-4 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On cherche $x$, pas $-x$ : change tous les signes."
+			}
+		},
+		{
+			"description": "Signe de ln",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"k": "3"
+			},
+			"answers": ["\\left\\{ 4+\\ln 3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$4-x=\\ln 3$ donne $x=4-\\ln 3$."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"k": "3"
+			},
+			"answers": ["\\left\\{ 1 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

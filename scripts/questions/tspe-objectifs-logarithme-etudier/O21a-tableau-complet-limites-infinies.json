@@ -1,0 +1,393 @@
+{
+	"id": "056f5460-91f3-4148-b7a1-3300733315aa",
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-443"
+	},
+	"title": "Dresser le tableau de variations complet d'une fonction avec ln : cas 1",
+	"description": "Limites infinies.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x{{b;+}}{{eval:-a*r;+}}\\ln x$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: 0, ?{{r}}, +inf\n\nsign: f'(x)\n  0,{{r}}: ?{{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  0: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  {{r}}: ?{{eval:a*r+b}}{{eval:-a*r;+}}\\ln {{r}}, {{if:a>0|bottom|top}}\n  +inf: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  0,{{r}}: ?flèche\n  {{r}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a*r+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous $f'(x)=0$ : attention au signe. Ici, $x>0$."
+						},
+						{
+							"answer": "{{eval:a*r}}",
+							"label": "Coefficient oublié",
+							"message": "Résous ${{a}}x{{eval:-a*r;+}}=0$ : divise par ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$\\ln x$ tend vers $-\\infty$ en $0$ : applique la règle des signes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r+b}}",
+							"label": "ln oublié",
+							"message": "$\\ln {{r}}$ n'est pas nul : garde le terme ${{eval:-a*r}}\\ln {{r}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+							"label": "Logarithme qui gagne",
+							"message": "En $+\\infty$, une puissance de $x$ l'emporte sur $\\ln x$."
+						},
+						{
+							"answer": "0",
+							"label": "Compensation",
+							"message": "Les termes ne se compensent pas : une puissance de $x$ l'emporte sur $\\ln x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}{{if:a>0|-|+}}\\dfrac{ {{eval:abs(a*r)}} }{x}=\\dfrac{ {{a}}x{{eval:-a*r;+}} }{x}$.",
+					"Comme $x>0$, $f'(x)$ est du signe de ${{a}}x{{eval:-a*r;+}}$ : {{if:a>0|négatif, puis positif|positif, puis négatif}}, nul en ${{r}}$.",
+					"En $0$, $\\ln x$ tend vers $-\\infty$ : $f(x)$ tend vers ${{if:a>0|+\\infty|-\\infty}}$. En $+\\infty$, $f(x)=x\\left({{a}}{{if:b>0|+|-}}\\dfrac{ {{eval:abs(b)}} }{x}{{eval:-a*r;+}}\\times\\dfrac{\\ln x}{x}\\right)$ tend vers ${{if:a>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: 0, {{r}}, +inf\n\nsign: f'(x)\n  0,{{r}}: {{if:-(a)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  0: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  {{r}}: {{eval:a*r+b}}{{eval:-a*r;+}}\\ln {{r}}, {{if:a>0|bottom|top}}\n  +inf: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Mets $f'(x)$ au même dénominateur, puis étudie le signe du numérateur : ici, $x>0$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x^2-{{eval:2*a*r^2}}\\ln x$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$, limites comprises.\n\n```variation\nvariable: x\ndomain: 0, ?{{r}}, +inf\n\nsign: f'(x)\n  0,{{r}}: ?{{if:-(1)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:1>0|+|-}}\n\nvariation: f(x)\n  0: ?{{if:1>0|+inf|-inf}}, {{if:1>0|top|bottom}}\n  {{r}}: ?{{eval:a*r^2}}-{{eval:2*a*r^2}}\\ln {{r}}, {{if:1>0|bottom|top}}\n  +inf: ?{{if:1>0|+inf|-inf}}, {{if:1>0|top|bottom}}\n  0,{{r}}: ?flèche\n  {{r}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Racine oubliée",
+							"message": "Résous $x^2={{eval:r^2}}$, avec $x>0$."
+						},
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "$f$ n'est définie que pour $x>0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(1)>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$\\ln x$ tend vers $-\\infty$ en $0$ : applique la règle des signes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*r^2}}",
+							"label": "ln oublié",
+							"message": "$\\ln {{r}}$ n'est pas nul."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(1)>0|+\\infty|-\\infty}}",
+							"label": "Logarithme qui gagne",
+							"message": "En $+\\infty$, une puissance de $x$ l'emporte sur $\\ln x$."
+						},
+						{
+							"answer": "0",
+							"label": "Compensation",
+							"message": "Les termes ne se compensent pas : une puissance de $x$ l'emporte sur $\\ln x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:2*a}}x-\\dfrac{ {{eval:2*a*r^2}} }{x}=\\dfrac{ {{eval:2*a}}\\left(x^2-{{eval:r^2}}\\right) }{x}$.",
+					"Pour $x>0$, $f'(x)$ est du signe de $x^2-{{eval:r^2}}$ : négatif, puis positif, nul en ${{r}}$.",
+					"En $0$, $-{{eval:2*a*r^2}}\\ln x$ tend vers $+\\infty$. En $+\\infty$, $f(x)=x^2\\left({{a}}-{{eval:2*a*r^2}}\\times\\dfrac{\\ln x}{x^2}\\right)$ tend vers $+\\infty$.",
+					"```variation\nvariable: x\ndomain: 0, {{r}}, +inf\n\nsign: f'(x)\n  0,{{r}}: {{if:-(1)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:1>0|+|-}}\n\nvariation: f(x)\n  0: {{if:1>0|+inf|-inf}}, {{if:1>0|top|bottom}}\n  {{r}}: {{eval:a*r^2}}-{{eval:2*a*r^2}}\\ln {{r}}, {{if:1>0|bottom|top}}\n  +inf: {{if:1>0|+inf|-inf}}, {{if:1>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Mets $f'(x)$ au même dénominateur, puis étudie le signe du numérateur : ici, $x>0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["3", "-", "+", "+\\infty", "↘", "7-6\\ln 3", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["-3", "-", "+", "+\\infty", "↘", "7-6\\ln 3", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $f'\\left( x \\right) = 0$ : attention au signe. Ici, $x > 0$."
+			}
+		},
+		{
+			"description": "Coefficient oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["6", "-", "+", "+\\infty", "↘", "7-6\\ln 3", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x - 6 = 0$ : divise par $2$."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["3", "-", "+", "-\\infty", "↘", "7-6\\ln 3", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ tend vers $-\\infty$ en $0$ : applique la règle des signes."
+			}
+		},
+		{
+			"description": "ln oublié (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["3", "-", "+", "+\\infty", "↘", "7", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 3$ n'est pas nul : garde le terme $-6\\ln 3$."
+			}
+		},
+		{
+			"description": "Logarithme qui gagne (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["3", "-", "+", "+\\infty", "↘", "7-6\\ln 3", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $+\\infty$, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "Compensation (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3",
+				"b": "1"
+			},
+			"answers": ["3", "-", "+", "+\\infty", "↘", "7-6\\ln 3", "↗", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se compensent pas : une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3", "-", "+", "+\\infty", "↘", "18-36\\ln 3", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["9", "-", "+", "+\\infty", "↘", "18-36\\ln 3", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x^2 = 9$, avec $x > 0$."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["-3", "-", "+", "+\\infty", "↘", "18-36\\ln 3", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est définie que pour $x > 0$."
+			}
+		},
+		{
+			"description": "Signe (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3", "-", "+", "-\\infty", "↘", "18-36\\ln 3", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ tend vers $-\\infty$ en $0$ : applique la règle des signes."
+			}
+		},
+		{
+			"description": "ln oublié (case 6)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3", "-", "+", "+\\infty", "↘", "18", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 3$ n'est pas nul."
+			}
+		},
+		{
+			"description": "Logarithme qui gagne (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3", "-", "+", "+\\infty", "↘", "18-36\\ln 3", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $+\\infty$, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "Compensation (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3", "-", "+", "+\\infty", "↘", "18-36\\ln 3", "↗", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se compensent pas : une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		}
+	]
+}

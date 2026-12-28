@@ -1,0 +1,313 @@
+{
+	"id": "15d8787b-08d5-469f-aa72-4b48185368ec",
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > réciproque de l'exponentielle",
+		"point": "TSPE-438"
+	},
+	"title": "Trouver l'ensemble de définition d'une fonction avec ln : cas 1",
+	"description": "Logarithme d'une expression affine.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)=\\ln\\left({{a}}x{{b;+}}\\right)$.\n\nSon ensemble de définition est $D=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:-b/a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:-b/a}}[",
+							"label": "Sens",
+							"message": "Vérifie le sens de l'inégalité : le signe du coefficient de $x$ compte."
+						},
+						{
+							"answer": "[{{eval:-b/a}};+\\infty[",
+							"label": "Borne gardée",
+							"message": "$\\ln 0$ n'existe pas : la borne est exclue."
+						},
+						{
+							"answer": "]0;+\\infty[",
+							"label": "x > 0",
+							"message": "C'est ${{a}}x{{b;+}}$ qui doit être strictement positif, pas $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut ${{a}}x{{b;+}}>0$, soit ${{a}}x>{{eval:-b}}$.",
+					"$x>{{eval:-b/a}}$, donc $D=\\left]{{eval:-b/a}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "$\\ln A$ existe seulement si $A>0$ : écris cette inéquation, puis résous-la."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)=\\ln\\left({{b}}-{{a}}x\\right)$.\n\nSon ensemble de définition est $D=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{eval:b/a}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{eval:b/a}};+\\infty[",
+							"label": "Sens",
+							"message": "On divise par $-{{a}}$, qui est négatif : le sens de l'inégalité change."
+						},
+						{
+							"answer": "]-\\infty;{{eval:b/a}}]",
+							"label": "Borne gardée",
+							"message": "$\\ln 0$ n'existe pas : la borne est exclue."
+						},
+						{
+							"answer": "]0;+\\infty[",
+							"label": "x > 0",
+							"message": "C'est ${{b}}-{{a}}x$ qui doit être strictement positif, pas $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut ${{b}}-{{a}}x>0$, soit $-{{a}}x>-{{b}}$.",
+					"On divise par $-{{a}}<0$ : $x<{{eval:b/a}}$, donc $D=\\left]-\\infty\\,;{{eval:b/a}}\\right[$."
+				]
+			},
+			"hint": "$\\ln A$ existe seulement si $A>0$ : écris cette inéquation, puis résous-la."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)={{m}}x{{c;+}}-\\ln\\left(x{{b;+}}\\right)$.\n\nSon ensemble de définition est $D=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:-b}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Condition oubliée",
+							"message": "$f(x)$ contient un logarithme : il faut $x{{b;+}}>0$."
+						},
+						{
+							"answer": "[{{eval:-b}};+\\infty[",
+							"label": "Borne gardée",
+							"message": "$\\ln 0$ n'existe pas : la borne est exclue."
+						},
+						{
+							"answer": "]{{b}};+\\infty[",
+							"label": "Signe",
+							"message": "$x{{b;+}}>0$ donne $x>{{eval:-b}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Seul le logarithme impose une condition : $x{{b;+}}>0$.",
+					"$x>{{eval:-b}}$, donc $D=\\left]{{eval:-b}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "$\\ln A$ existe seulement si $A>0$ : écris cette inéquation, puis résous-la."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["]\\frac{3}{2};+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["]-\\infty;\\frac{3}{2}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de l'inégalité : le signe du coefficient de $x$ compte."
+			}
+		},
+		{
+			"description": "Borne gardée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["[\\frac{3}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 0$ n'existe pas : la borne est exclue."
+			}
+		},
+		{
+			"description": "x > 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $2 x - 3$ qui doit être strictement positif, pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["]-\\infty;\\frac{5}{2}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["]\\frac{5}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $-2$, qui est négatif : le sens de l'inégalité change."
+			}
+		},
+		{
+			"description": "Borne gardée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["]-\\infty;\\frac{5}{2}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 0$ n'existe pas : la borne est exclue."
+			}
+		},
+		{
+			"description": "x > 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $5 - 2 x$ qui doit être strictement positif, pas $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "1",
+				"b": "3"
+			},
+			"answers": ["]-3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "1",
+				"b": "3"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ contient un logarithme : il faut $x + 3 > 0$."
+			}
+		},
+		{
+			"description": "Borne gardée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "1",
+				"b": "3"
+			},
+			"answers": ["[-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 0$ n'existe pas : la borne est exclue."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2",
+				"c": "1",
+				"b": "3"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x + 3 > 0$ donne $x > -3$."
+			}
+		}
+	]
+}
