@@ -3,9 +3,9 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
-- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; les quatre premiers groupes (n° 1 à 22) sont
-  validés, « Espérance, variance et écart type » suit, puis « Simulations avec Python ».
-- **En attente de David** : valider les paquets du groupe « Espérance, variance et écart type » (n° 23 à 29).
+- **Prochaine action** : étape 2 : les cinq premiers groupes (n° 1 à 29) sont validés, le dernier est proposé. Ensuite,
+  étape 3 : écrire les 61 modèles à créer (11 + 11 + 15 + 13 + 4 + 7), un dossier par groupe.
+- **En attente de David** : valider les paquets du groupe « Simulations avec Python » (n° 30 à 33).
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -187,7 +187,7 @@ Terminale (Préparation) : les 13 nouveaux se créent à côté.
     - M'entraîner : `b83f1392`, `f3addbe3`, `7e9b9b32`.
     - Me tester, **2 à créer** : une probabilité manque ; plusieurs s'écrivent avec p (p, 2p, 3p…).
 
-**Espérance, variance et écart type : proposé le 2026-12-28, à valider.** Beaucoup de modèles existants ne posent qu'un
+**Espérance, variance et écart type : validé par David le 2026-12-28.** Beaucoup de modèles existants ne posent qu'un
 type de question, sans indice écrit : ils servent tels quels dans « Me tester ». 4 à créer.
 
 23. Calculer une espérance
@@ -209,3 +209,20 @@ type de question, sans indice écrit : ils servent tels quels dans « Me tester 
     - Me tester : `2af6296f`, toute méthode. Rien à créer.
 29. Écart type
     - M'entraîner et me tester : `bad86bec` (valeur exacte), `35ad8891` (valeur arrondie). Rien à créer.
+
+**Simulations avec Python : proposé le 2026-12-28, à valider.** 7 à créer. L'élève écrit du vrai code (`python-a-ecrire`),
+essayé avec les mêmes tirages que la solution : le départ doit fixer `u = random()` et l'énoncé dire quel intervalle donne
+quelle valeur, sinon une réponse juste écrite autrement serait refusée.
+
+30. Écrire une fonction qui simule une variable aléatoire
+    - M'entraîner : `fba4bd3c` (`1_TECHNO` seulement, pas encore dans ce chapitre), `2bf630e5`.
+    - Me tester, **2 à créer** : deux valeurs ; trois valeurs (seuils qui se cumulent).
+31. Écrire une fonction qui renvoie la moyenne d'un échantillon
+    - M'entraîner : `5192e88a`.
+    - Me tester, **1 à créer** : `X()` est donnée, écrire `moyenne(n)`.
+32. Écart entre la moyenne d'un échantillon et l'espérance
+    - M'entraîner : `006fce09`.
+    - Me tester, **2 à créer** : la moyenne est donnée ; les valeurs de l'échantillon sont données.
+33. Proportion d'échantillons dont la moyenne est proche de l'espérance
+    - M'entraîner : `dacb796f`.
+    - Me tester, **2 à créer** : à la main, sur une dizaine de moyennes données ; écrire la fonction Python.
