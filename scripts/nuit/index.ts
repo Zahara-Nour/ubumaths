@@ -87,6 +87,9 @@ import {
 	auditFixFailed,
 	overrideChanges,
 	coveredOverrides,
+	liftedPins,
+	pinnedLines,
+	restorePins,
 	removeOverrides,
 	lockVersions,
 	lockRegressions,
@@ -749,17 +752,19 @@ async function mustRun(
 
 /**
  * `pnpm audit --fix`, puis la PR des failles. Rend `preview` (essai) ou `opened`, ou rien si
- * `audit --fix` ne change rien. Le worktree est remis propre par l'appelant.
+ * `audit --fix` ne change rien. Un épinglage exact n'est jamais relevé : `pinned` le nomme.
+ * Le worktree est remis propre par l'appelant.
  */
 async function proposeFailles(
 	worktree: string,
 	date: string,
 	trial: boolean
-): Promise<Pick<FaillesData, 'opened' | 'preview'>> {
+): Promise<Pick<FaillesData, 'opened' | 'preview' | 'pinned'>> {
 	const workspace = join(worktree, 'pnpm-workspace.yaml');
 	const lockFile = join(worktree, 'pnpm-lock.yaml');
 	const lockBefore = lockMajors(readFileSync(lockFile, 'utf8'));
-	const before = parseOverrides(readFileSync(workspace, 'utf8'));
+	const beforeYaml = readFileSync(workspace, 'utf8');
+	const before = parseOverrides(beforeYaml);
 	const found = await readAudit(worktree);
 
 	const fix = await run('pnpm', ['--silent', 'audit', '--fix'], worktree, {
@@ -772,12 +777,25 @@ async function proposeFailles(
 	}
 	if (status.output.trim() === '') return trial ? { preview: [] } : {};
 
-	const fullYaml = readFileSync(workspace, 'utf8');
+	const fixedYaml = readFileSync(workspace, 'utf8');
+	const pins = liftedPins(before, parseOverrides(fixedYaml));
+	const fullYaml = restorePins(
+		beforeYaml,
+		fixedYaml,
+		pins.map((pin) => pin.key)
+	);
 	const full = parseOverrides(fullYaml);
+	if (liftedPins(before, full).length > 0) throw new Error('épinglages mal remis');
+	const pinned = pins.length === 0 ? {} : { pinned: pinnedLines(pins, found) };
+	// Seuls des épinglages étaient touchés : rien à proposer, le bilan les nomme.
+	if (pins.length > 0 && overrideChanges(before, full).length === 0) {
+		return trial ? { preview: [], ...pinned } : pinned;
+	}
+	writeFileSync(workspace, fullYaml);
 	// `audit --fix` écrit un plancher par avis : ceux qu'un autre couvre sont retirés.
 	const covered = coveredOverrides(before, full);
 	const compactYaml = removeOverrides(fullYaml, covered);
-	if (trial) return { preview: overrideChanges(before, parseOverrides(compactYaml)) };
+	if (trial) return { preview: overrideChanges(before, parseOverrides(compactYaml)), ...pinned };
 
 	const install = (): Promise<unknown> =>
 		mustRun(
@@ -788,7 +806,7 @@ async function proposeFailles(
 			FAILLES_MINUTES
 		);
 	await install();
-	const notes: string[] = [];
+	const notes = (pinned.pinned ?? []).map((pin) => `Épinglé, laissé tel quel, à trier : ${pin}.`);
 	if (covered.length > 0) {
 		// Fusion gardée si elle n'apporte aucune version et ne fait que relever (lockRegressions).
 		// Refusée ou en échec : les deux fichiers de la liste complète, tels quels.
@@ -866,7 +884,7 @@ async function proposeFailles(
 	const number = Number(/\/pull\/(\d+)/.exec(url)?.[1]);
 	if (!Number.isInteger(number)) throw new Error(`gh pr create : adresse de PR illisible (${url})`);
 
-	if (review.length > 0) return { opened: { number, url, review } };
+	if (review.length > 0) return { opened: { number, url, review }, ...pinned };
 	const merge = await run('gh', ['pr', 'merge', '--auto', '--merge', url], worktree, {
 		minutes: 2
 	});
@@ -876,7 +894,8 @@ async function proposeFailles(
 			number,
 			url,
 			review: merge.status === 0 ? [] : [`auto-merge refusé (${cause(merge)})`]
-		}
+		},
+		...pinned
 	};
 }
 

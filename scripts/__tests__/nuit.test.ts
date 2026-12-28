@@ -71,6 +71,9 @@ import {
 	parseOverrides,
 	coveredOverrides,
 	overrideChanges,
+	liftedPins,
+	pinnedLines,
+	restorePins,
 	removeOverrides,
 	lockVersions,
 	lockRegressions,
@@ -1259,6 +1262,85 @@ describe('failles : la 4e étape de la nuit', () => {
 				'tar@<8.0.2 : (aucun) → ^8.0.2',
 				'tar : >=7.5.21 → (retiré)'
 			]);
+		});
+	});
+
+	describe('épinglages exacts respectés (parse5, #4746 du 2026-12-28)', () => {
+		const yamlBefore = [
+			'overrides:',
+			'  # parse5 et jsdom : ne pas relever sans essai sur Vercel',
+			'  parse5: 7.2.1',
+			'  jsdom: 26.1.0',
+			'  semver@>=7.0.0 <7.8.6: ^7.8.6',
+			'',
+			'minimumReleaseAge: 4320'
+		].join('\n');
+		const withLine = (...lines: string[]): string =>
+			yamlBefore.replace('^7.8.6\n', `^7.8.6\n${lines.join('\n')}\n`);
+		const lifted = (yaml: string) => liftedPins(parseOverrides(yamlBefore), parseOverrides(yaml));
+
+		it('#4746 : le plancher de parse5 est retiré, le fichier redevient celui d’avant', () => {
+			const yaml = withLine('  parse5@>=7.0.0 <8.1.1: ^8.1.1');
+			expect(lifted(yaml)).toEqual([
+				{ key: 'parse5@>=7.0.0 <8.1.1', name: 'parse5', pin: '7.2.1' }
+			]);
+			expect(restorePins(yamlBefore, yaml, ['parse5@>=7.0.0 <8.1.1'])).toBe(yamlBefore);
+		});
+		it('le plancher d’un autre paquet, posé la même nuit, reste', () => {
+			const yaml = withLine('  parse5@>=7.0.0 <8.1.1: ^8.1.1', '  tar@<8.0.2: ^8.0.2');
+			const keys = lifted(yaml).map((l) => l.key);
+			expect(restorePins(yamlBefore, yaml, keys)).toBe(withLine('  tar@<8.0.2: ^8.0.2'));
+		});
+		it('épinglage réécrit sur place : sa ligne d’avant revient', () => {
+			const yaml = yamlBefore.replace('parse5: 7.2.1', 'parse5: ^8.1.1');
+			expect(lifted(yaml)).toEqual([{ key: 'parse5', name: 'parse5', pin: '7.2.1' }]);
+			expect(restorePins(yamlBefore, yaml, ['parse5'])).toBe(yamlBefore);
+		});
+		it('un plancher (^, >=) n’est pas un épinglage : il se relève', () => {
+			expect(lifted(withLine('  semver@>=7.0.0 <7.9.0: ^7.9.0'))).toEqual([]);
+			expect(liftedPins({ tar: '>=7.5.21' }, { tar: '>=8.0.2' })).toEqual([]);
+		});
+		it('épinglage d’une seule majeure : le plancher d’une autre majeure passe', () => {
+			const before = { 'x@3': '3.3.1' };
+			expect(liftedPins(before, { ...before, 'x@>=4.0.0 <4.2.0': '^4.2.0' })).toEqual([]);
+			expect(liftedPins(before, { ...before, 'x@<3.4.0': '^3.4.0' })).toHaveLength(1);
+		});
+		it('sélecteur illisible, préversion épinglée : dans le doute, l’épinglage gagne', () => {
+			const before = { q: '1.0.0-beta.1' };
+			expect(liftedPins(before, { ...before, 'q@<1.0.0 || >=2.0.0 <2.1.0': '^2.1.0' })).toEqual([
+				{ key: 'q@<1.0.0 || >=2.0.0 <2.1.0', name: 'q', pin: '1.0.0-beta.1' }
+			]);
+		});
+		it('rien de changé : aucun', () => {
+			expect(lifted(yamlBefore)).toEqual([]);
+		});
+
+		it('ligne du bilan : paquet, version épinglée, avis, une seule fois par paquet', () => {
+			const advisory = {
+				module: 'parse5',
+				severity: 'high',
+				patched: '>=8.1.1',
+				ghsa: 'GHSA-wp8c-jm64-5g84',
+				title: '',
+				installed: ['7.2.1']
+			};
+			const pins = [
+				{ key: 'parse5@>=7.0.0 <8.1.1', name: 'parse5', pin: '7.2.1' },
+				{ key: 'parse5@<8.0.0', name: 'parse5', pin: '7.2.1' }
+			];
+			const pinned = pinnedLines(pins, [advisory, { ...advisory, module: 'tar' }]);
+			expect(pinned).toEqual(['parse5 7.2.1 (high, GHSA-wp8c-jm64-5g84)']);
+			const current = night({
+				failles: { ok: true, data: { open: 0, severe: 0, pr: null, pinned } }
+			});
+			expect(isNight(JSON.parse(JSON.stringify(current)))).toBe(true);
+			expect(formatSummary(current, [night()])).toContain(
+				'  épinglé, à trier : parse5 7.2.1 (high, GHSA-wp8c-jm64-5g84)'
+			);
+		});
+		it('champ abîmé : la nuit n’est pas relue', () => {
+			const data = { open: 0, severe: 0, pr: null, pinned: 'parse5' };
+			expect(isNight({ ...night(), failles: { ok: true, data } })).toBe(false);
 		});
 	});
 
