@@ -1,21 +1,21 @@
 ---
 title: Objectifs de « Décrire le comportement aux bords » (Tle spé)
 date: 2026-12-28
-status: étapes 1 et 2 validées ; étape 3, les 54 modèles écrits, brouillons à créer
+status: étapes 1 et 2 validées ; étape 3, les 54 modèles écrits, modèles en relecture
 ---
 
 # Objectifs du chapitre « Décrire le comportement aux bords : les limites de fonctions » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 54 modèles neufs sont écrits, vérifiés et
-  mergés (#4765, fichiers seuls).
-- **Prochaine action** : merger la PR de rangement, `pnpm db:migrate` depuis le dépôt principal, puis relecture par David
-  dans `/dev/modeles` et publication lot par lot (`publier-lot.ts`, simulé d'abord).
-- **En attente de David** : rien (54 brouillons créés en prod le 2026-12-28, ids dans les fichiers).
+- **État** : étapes 1 et 2 validées. Étape 3 : les 54 modèles sont en brouillon en prod, rangés et tagués (#4765, #4769,
+  migration appliquée le 2026-12-28).
+- **Prochaine action** : après la relecture, simuler puis faire publier les cinq lots (`publier-lot.ts`) ; étape 4 : générer
+  `scripts/objectifs/chapitres/T_SPE-limites-de-fonctions.json`.
+- **En attente de David** : la relecture des 54 modèles dans `/dev/modeles` (nœud `e6e7e3e3` : 52 ; nœud `679e87e3` : 2).
 - **Pièges** : `6d611634`, `806c10f4`, `04ec9518` et `a4d8dc52` ont aussi le niveau Tle complémentaires : ne pas les
   découper sur place. `tspe-suites` est mené en parallèle : ses objectifs 8, 10, 16 et 17 portent sur les limites de suites.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions-ids`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
