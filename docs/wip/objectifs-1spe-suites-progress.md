@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 en cours.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; « Générer une suite » validé, préparer « Graphique, variations et limite ».
-- **En attente de David** : rien.
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; « Graphique, variations et limite » proposé, puis « Suites arithmétiques ».
+- **En attente de David** : valider les paquets du groupe « Graphique, variations et limite ».
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
@@ -123,3 +123,31 @@ Tle complémentaires). Donc rien n'est découpé sur place : les « Me tester »
    - M'entraîner : `37c78d5e`, `45da9678`.
    - Me tester, à créer : prix ou quantité au bout de n (formule explicite) ; premier terme u₁ (décalage de rang) ;
      pourcentage puis ajout ou retrait (récurrence).
+
+**Graphique, variations et limite : PROPOSÉ le 2026-12-28.** 19 modèles à créer.
+
+7. Placer les premiers termes
+   - M'entraîner : `b2aead94`.
+   - Me tester, à créer : formule explicite ; récurrence.
+8. Lire un terme : `a430a698` (nuage) et `baefb288` (escalier), dans les deux paquets.
+9. Nuage et formule
+   - M'entraîner : `4f8f420a`.
+   - Me tester : `4f8f420a` (nuage → formule explicite) ; à créer : formule → nuage ; nuage → récurrence.
+10. Étudier le sens de variation
+    - M'entraîner : `9371f836`, `1bbfa5f2`, `ecba8a9e`, `cdb5a1cf`, `bf3e3211`, `77cbab8d`, et le modèle neuf « fonction
+      associée ».
+    - Me tester, à créer, même énoncé et mêmes choix : formule avec n² ; récurrence uₙ₊₁ = uₙ + … ; produit ou quotient
+      avec une puissance ; fonction associée (racine carrée, inverse) ; ni croissante ni décroissante.
+11. Choisir la méthode
+    - M'entraîner : `102fd5f2`.
+    - Me tester, à créer, mêmes trois choix : différence ; quotient ; fonction associée.
+12. Rang à partir duquel une suite est monotone
+    - M'entraîner : `63791bb6`.
+    - Me tester, à créer : formule avec n² ; récurrence.
+13. Conjecturer la limite
+    - M'entraîner : `43f277b2`, `849aabbc`, `494426b8`, `146a7c79`.
+    - Me tester, à créer, même question et mêmes choix : par la formule, limite infinie, limite finie, pas de limite ;
+      par un tableau de valeurs ; par un nuage de points.
+
+`97ef3367` (fonction associée) n'est dans aucun paquet : deux variations sur trois donnent f′, et la dérivation vient
+après les suites dans l'année. Il reste dans la préparation de Tle spé.
