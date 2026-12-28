@@ -181,7 +181,7 @@ async function demande(...args: Parameters<typeof demander>) {
 function accepter(token: string) {
 	return acceptTransfer(
 		service,
-		{ done: final, studentEmail: versEleve },
+		{ done: final, studentEmail: versEleve, loginId: async () => ({ success: true }) },
 		{ token, ip: IP, userAgent: 'Navigateur de test' }
 	);
 }
@@ -436,7 +436,7 @@ describe('passage en cours particulier d’un compte existant (base locale)', ()
 		});
 		const outcome = await acceptTransfer(
 			perdu,
-			{ done: final, studentEmail: versEleve },
+			{ done: final, studentEmail: versEleve, loginId: async () => ({ success: true }) },
 			{ token, ip: IP, userAgent: null }
 		);
 		expect(outcome).toMatchObject({ ok: true, carnetSent: true });

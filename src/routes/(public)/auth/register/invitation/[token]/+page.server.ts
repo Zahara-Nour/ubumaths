@@ -30,6 +30,7 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 import { checkSignupRateLimitByIP } from '#lib/server/rateLimiter.ts';
 import { createServiceRoleClient } from '#lib/server/serviceRoleClient.ts';
 import {
+	sendLoginIdCreated,
 	sendPrivateLessonTransferDone,
 	sendPrivateLessonWelcomeEmail,
 	sendStudentEmailConfirmation
@@ -180,7 +181,11 @@ export const actions = {
 
 		const outcome = await acceptTransfer(
 			createServiceRoleClient(),
-			{ done: sendPrivateLessonTransferDone, studentEmail: sendStudentEmailConfirmation },
+			{
+				done: sendPrivateLessonTransferDone,
+				studentEmail: sendStudentEmailConfirmation,
+				loginId: sendLoginIdCreated
+			},
 			{ token: token.data, ip, userAgent: request.headers.get('user-agent') }
 		);
 		if (outcome.ok) {

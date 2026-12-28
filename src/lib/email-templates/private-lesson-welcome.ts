@@ -104,21 +104,25 @@ ${carnetText(data)}
 ${PRIVATE_LESSON_SIGNATURE_TEXT}`;
 }
 
+/** Encadré de l'identifiant, commun aux courriels ; tout est échappé. */
+export function loginIdBox(loginId: string, passwordNote: string): string {
+	return `<div style="text-align: center; margin: 24px 0; padding: 16px; background-color: #f9f7f3; border-radius: 8px;">
+          <p style="margin: 0; ${PRIVATE_LESSON_STYLES.muted}">Identifiant de connexion</p>
+          <p style="margin: 4px 0 0; font-family: monospace; font-size: 28px; font-weight: bold; letter-spacing: 0.05em; color: #1f1d1a;">${escapeHtml(loginId)}</p>
+          <p style="margin: 8px 0 0; ${PRIVATE_LESSON_STYLES.muted}">${escapeHtml(passwordNote)}</p>
+        </div>`;
+}
+
 /** Version HTML : prénom et identifiant échappés. */
 export function getPrivateLessonWelcomeEmailHtml(data: PrivateLessonWelcomeEmailData): string {
 	const firstname = escapeHtml(data.childFirstname);
-	const loginId = escapeHtml(data.loginId);
 	const loginLink = getPrivateLessonLoginLink();
 
 	return wrapPrivateLessonEmail(
 		`L'espace de ${firstname} est prêt`,
 		`<p>Bonjour,</p>
         <p>${escapeHtml(introSentence(data))}</p>
-        <div style="text-align: center; margin: 24px 0; padding: 16px; background-color: #f9f7f3; border-radius: 8px;">
-          <p style="margin: 0; ${PRIVATE_LESSON_STYLES.muted}">Identifiant de connexion</p>
-          <p style="margin: 4px 0 0; font-family: monospace; font-size: 28px; font-weight: bold; letter-spacing: 0.05em; color: #1f1d1a;">${loginId}</p>
-          <p style="margin: 8px 0 0; ${PRIVATE_LESSON_STYLES.muted}">Mot de passe : celui que vous venez de choisir.</p>
-        </div>
+        ${loginIdBox(data.loginId, 'Mot de passe : celui que vous venez de choisir.')}
         <div style="text-align: center; margin: 28px 0;">
           ${privateLessonButton(loginLink, 'Se connecter')}
           <p style="${PRIVATE_LESSON_STYLES.faint} margin-top: 8px;">${escapeHtml(loginLink)}</p>

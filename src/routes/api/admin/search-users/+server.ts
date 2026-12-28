@@ -6,6 +6,32 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/admin/search-users/+server');
 
+/**
+ * Adresse personnelle d'un élève à identifiant → l'adresse de son compte, la seule que cherche
+ * la fonction SQL ; sinon, le texte tel quel. L'adresse entière : un morceau ne suffit pas.
+ */
+async function accountEmailOf(
+	supabase: Awaited<ReturnType<typeof requireAdmin>>['supabase'],
+	searchTerm: string
+): Promise<string> {
+	const email = searchTerm.trim().toLowerCase();
+	if (!email.includes('@')) return searchTerm;
+	const owner = await supabase
+		.from('student_emails')
+		.select('student_id')
+		.eq('email', email)
+		.maybeSingle();
+	const account = owner.data
+		? await supabase.from('profiles').select('email').eq('id', owner.data.student_id).maybeSingle()
+		: null;
+	const readError = owner.error ?? account?.error;
+	if (readError) {
+		logger.error('Student email lookup error:', readError.code);
+		throw error(500, 'La recherche a échoué');
+	}
+	return account?.data?.email ?? searchTerm;
+}
+
 export const GET: RequestHandler = async ({ url, locals }) => {
 	// ✅ SECURITY: admin elevation OR real admin login. Privileged search runs via the
 	// returned admin-context client so RLS attributes it to the admin.
@@ -32,7 +58,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 
 	// Use RPC function for accent-insensitive search (e.g., "zoe" finds "Zoé")
 	const { data: users, error: searchError } = await supabase.rpc('search_users_unaccent', {
-		search_term: searchTerm,
+		search_term: await accountEmailOf(supabase, searchTerm),
 		result_limit: limit
 	});
 

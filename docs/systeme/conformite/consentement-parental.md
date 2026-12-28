@@ -42,7 +42,8 @@ verifie: 2026-12-08
 > l'identifiant et donne le lien du carnet de liaison ; il ne porte aucun lien de consentement.
 > Élève qui a **déjà un compte** (2026-12-27) : même case, même texte, même preuve, sur la même page ;
 > l'accord est enregistré par `apply_private_lesson_transfer`, avec le changement d'école et de classe.
-> Rien ne change avant le clic. Courriel final : `sendPrivateLessonTransferDone`, sans l'identifiant.
+> Rien ne change avant le clic. Courriel final : `sendPrivateLessonTransferDone`, avec l'identifiant
+> de l'élève (2026-12-28), sauf s'il n'a pas d'adresse confirmée : « Mot de passe oublié » écrirait alors au parent.
 > [comptes-classes-ecoles.md § Admin : cours particuliers](../comptes-classes-ecoles.md#admin--cours-particuliers).
 
 > **Adresse du parent et lien (2026-10-21, PR 3 de l'inscription par le parent)** : l'adresse
