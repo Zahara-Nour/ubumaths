@@ -97,3 +97,69 @@ it('« Actualiser la liste » fait apparaître un dossier partagé entre-temps',
 	await screen.getByRole('button', { name: 'Actualiser la liste' }).click();
 	await expect.element(screen.getByText('Choisir un dossier')).toBeVisible();
 });
+
+it('garde les étapes et l’adresse du robot quand l’actualisation échoue', async () => {
+	let down = false;
+	vi.stubGlobal('fetch', async () =>
+		down
+			? new Response(null, { status: 503 })
+			: Response.json({ robotEmail: 'robot@example.com', folders: [] })
+	);
+	const screen = await render(ClassNotesCard, {
+		classId: CLASS_ID,
+		studentCount: 1,
+		folderName: null,
+		notes: null
+	});
+	await screen.getByRole('button', { name: 'Associer un dossier' }).click();
+	await expect.element(screen.getByText('robot@example.com')).toBeVisible();
+	down = true;
+	await screen.getByRole('button', { name: 'Actualiser la liste' }).click();
+	await expect.element(screen.getByText(/Google Drive ne répond pas/)).toBeVisible();
+	await expect.element(screen.getByText('robot@example.com')).toBeVisible();
+});
+
+it('« Annuler » pendant l’actualisation : la réponse tardive ne rouvre pas le choix', async () => {
+	const reply = () => Response.json({ robotEmail: 'robot@example.com', folders: [] });
+	let finish: (value: Response) => void = () => {};
+	let slow = false;
+	vi.stubGlobal('fetch', () =>
+		slow ? new Promise<Response>((resolve) => (finish = resolve)) : Promise.resolve(reply())
+	);
+	const screen = await render(ClassNotesCard, {
+		classId: CLASS_ID,
+		studentCount: 1,
+		folderName: null,
+		notes: null
+	});
+	await screen.getByRole('button', { name: 'Associer un dossier' }).click();
+	slow = true;
+	await screen.getByRole('button', { name: 'Actualiser la liste' }).click();
+	await screen.getByRole('button', { name: 'Annuler' }).click();
+	finish(reply());
+	await expect.element(screen.getByRole('button', { name: 'Associer un dossier' })).toBeEnabled();
+	expect(screen.getByText('robot@example.com').query()).toBeNull();
+});
+
+it.each([
+	[0, /Aucun élève dans cette classe/],
+	[28, '28 élèves verront ces notes :']
+])('annonce qui verra les notes : %i élève(s)', async (studentCount, sentence) => {
+	vi.stubGlobal('fetch', async (url: string) =>
+		Response.json(
+			url.includes('folderId=')
+				? { notes: [note('Tangentes')] }
+				: { robotEmail: 'robot@example.com', folders: [{ id: 'dossierFictif', name: '1re A' }] }
+		)
+	);
+	const screen = await render(ClassNotesCard, {
+		classId: CLASS_ID,
+		studentCount,
+		folderName: null,
+		notes: null
+	});
+	await screen.getByRole('button', { name: 'Associer un dossier' }).click();
+	await screen.getByText('Choisir un dossier').click();
+	await screen.getByRole('option', { name: '1re A' }).click();
+	await expect.element(screen.getByText(sentence)).toBeVisible();
+});

@@ -83,10 +83,16 @@
 		}
 	}
 
+	// Numéro de la dernière demande de liste ; « Annuler » le change aussi.
+	let listRequest = 0;
+
 	async function openChoice() {
 		folderId = '';
 		preview = null;
-		choices = await read(foldersSchema);
+		const request = ++listRequest;
+		const list = await read(foldersSchema);
+		// Échec : garder la liste et les étapes déjà affichées. Annulé entre-temps : ne rien rouvrir.
+		if (list && request === listRequest) choices = list;
 	}
 
 	async function choose(id: string) {
@@ -98,6 +104,7 @@
 	}
 
 	function cancel() {
+		listRequest++;
 		choices = null;
 		folderId = '';
 		preview = null;
