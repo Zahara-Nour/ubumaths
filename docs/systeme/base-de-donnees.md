@@ -703,7 +703,8 @@ point_id)`, CASCADE des deux côtés). RLS : l'auteur du modèle et l'admin ; ni
   Test : `tests/integration/mon-travail-fiche-citee.test.ts`.
 - `class_journal_entries.assessment_worksheet_ids` (`20261209000829`) : fiches citées dans un
   encadré Évaluation (sujets), 50 au plus, écrites par l'application avec le texte. Fonctions
-  internes, sans droit pour `anon` ni `authenticated` : `journal_session_end_at` (fin du cours),
+  internes, sans droit pour `anon` ni `authenticated` : `journal_session_end_at` (fin du cours ;
+  `infinity` pour un cours particulier annulé ou sauté que rien ne suit, `20261228050538`),
   `assessment_release_at`, `unreleased_assessment_worksheets`, `strip_worksheet_references`,
   `cited_worksheet_ids`, `worksheet_reader_payload` (ce que lit un lecteur d'une fiche, partagé par
   les deux fonctions qui suivent). `SECURITY DEFINER` pour `authenticated` :
