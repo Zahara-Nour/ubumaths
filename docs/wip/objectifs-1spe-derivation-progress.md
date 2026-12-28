@@ -9,9 +9,11 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 ## Reprendre ici
 
 - **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
-- **Prochaine action** : proposer les paquets du groupe « Tangente » (le premier groupe est validé)
+- **Prochaine action** : proposer les paquets de « Calculer une dérivée » (deux groupes validés)
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : les paquets du groupe « Tangente » (en bas) et sa place après « Calculer une dérivée ».
+- **En attente de David** : rien.
+- **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
+  Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-derivation`, branche `feat/objectifs-1spe-derivation`.
 
@@ -108,8 +110,8 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
    - Me tester, **2 à créer** : sur une courbe, donner le nombre où f n'est pas dérivable ; pour f(x) = k|x − a| + b,
      taux à gauche, taux à droite, conclusion.
 
-**Tangente : proposé le 2026-12-28, à valider.** 10 modèles neufs. Les objectifs 9, 10 et 11 demandent de dériver :
-proposer de placer ce groupe **après** « Calculer une dérivée » (numéros inchangés dans ce journal).
+**Tangente : validé par David le 2026-12-28.** 10 modèles neufs. Groupe placé après « Calculer une dérivée », car les
+objectifs 9, 10 et 11 demandent de dériver.
 
 7. Tracer une tangente
    - M'entraîner : `6b218346`, `dc5d7cb6` (aussi 1re générale : pris tel quel), `edb094bd`.
