@@ -1,0 +1,307 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Écrire la propriété au rang k + 1 : cas 1",
+	"description": "Formule du terme général.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, on note $P(n)$ : « $u_n={{a}}\\times{{b}}^n{{c;+}}$ ».\n\nAu rang $k + 1$, la propriété s'écrit : $u_{k+1}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != b", "c != -1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{b}}^{k+1}{{c;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times{{b}}^k{{eval:c+1;+}}",
+							"label": "Ajout hors de l'exposant",
+							"message": "C'est l'exposant qui augmente de $1$."
+						},
+						{
+							"answer": "{{a}}\\times{{b}}^k{{c;+}}",
+							"label": "Rang k",
+							"message": "C'est la propriété au rang $k$."
+						},
+						{
+							"answer": "{{a}}\\times{{b}}^{k+1}{{eval:c+1;+}}",
+							"label": "Constante changée",
+							"message": "Seul $n$ est remplacé : les autres nombres ne changent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par $k + 1$ dans l'exposant : $u_{k+1}={{a}}\\times{{b}}^{k+1}{{c;+}}$."
+				]
+			},
+			"hint": "Remplace $n$ par $(k + 1)$, avec ses parenthèses, partout où il apparaît."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on note $P(n)$ : « $u_n=n^2+{{b}}n{{c;+}}$ ».\n\nAu rang $k + 1$, la propriété s'écrit : $u_{k+1}=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(k+1)^2+{{b}}(k+1){{c;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "(k+1)^2+{{b}}k{{c;+}}",
+							"label": "Un seul n remplacé",
+							"message": "Remplace $n$ partout, sans oublier les parenthèses."
+						},
+						{
+							"answer": "k^2+1+{{b}}(k+1){{c;+}}",
+							"label": "Carré sans parenthèses",
+							"message": "C'est $k + 1$ tout entier qui est au carré."
+						},
+						{
+							"answer": "k^2+{{b}}k{{c;+}}",
+							"label": "Rang k",
+							"message": "C'est la propriété au rang $k$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On remplace $n$ par $(k + 1)$ partout : $u_{k+1}=(k+1)^2+{{b}}(k+1){{c;+}}$."]
+			},
+			"hint": "Remplace $n$ par $(k + 1)$, avec ses parenthèses, partout où il apparaît."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on note $P(n)$ : « $u_n=\\dfrac{ {{a}} }{ {{b}}n+{{c}}}$ ».\n\nAu rang $k + 1$, la propriété s'écrit : $u_{k+1}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{a}} }{ {{b}}(k+1)+{{c}}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{a}} }{ {{b}}k+{{eval:c+1}}}",
+							"label": "Parenthèses oubliées",
+							"message": "${{b}}$ multiplie $k + 1$ tout entier."
+						},
+						{
+							"answer": "\\frac{ {{a}} }{ {{b}}k+{{c}}}",
+							"label": "Rang k",
+							"message": "C'est la propriété au rang $k$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par $(k + 1)$ : $u_{k+1}=\\dfrac{ {{a}} }{ {{b}}(k+1)+{{c}}}=\\dfrac{ {{a}} }{ {{b}}k+{{eval:b+c}}}$."
+				]
+			},
+			"hint": "Remplace $n$ par $(k + 1)$, avec ses parenthèses, partout où il apparaît."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "-4"
+			},
+			"answers": ["3\\times5^{k+1}-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajout hors de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "-4"
+			},
+			"answers": ["3\\times5^k-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant qui augmente de $1$."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "-4"
+			},
+			"answers": ["3\\times5^k-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la propriété au rang $k$."
+			}
+		},
+		{
+			"description": "Constante changée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "-4"
+			},
+			"answers": ["3\\times5^{k+1}-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $n$ est remplacé : les autres nombres ne changent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["(k+1)^2+3(k+1)+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul n remplacé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["(k+1)^2+3k+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $n$ partout, sans oublier les parenthèses."
+			}
+		},
+		{
+			"description": "Carré sans parenthèses",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["k^2+1+3(k+1)+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $k + 1$ tout entier qui est au carré."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["k^2+3k+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la propriété au rang $k$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["\\frac{ 2 }{ 3(k+1)+4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["\\frac{ 2 }{ 3k+5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ multiplie $k + 1$ tout entier."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["\\frac{ 2 }{ 3k+4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la propriété au rang $k$."
+			}
+		}
+	]
+}

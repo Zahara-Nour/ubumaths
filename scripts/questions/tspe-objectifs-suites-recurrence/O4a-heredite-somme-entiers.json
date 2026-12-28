@@ -1,0 +1,174 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Démontrer la formule d'une somme par récurrence : cas 1",
+	"description": "Somme d'entiers, somme de carrés.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant1$, ${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant1$, la somme jusqu'au rang $k$ vaut $\\dfrac{ {{a}}k(k+1)}{2}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{ {{a}}k(k+1)}{2}+{{a}}(k+1)=\\dfrac{ {{a}}(k+1)\\left(?\\right)}{2}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "k+2",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k+1",
+							"label": "Même dénominateur oublié",
+							"message": "Mets le terme ajouté au même dénominateur avant de factoriser."
+						},
+						{
+							"answer": "2k",
+							"label": "Produit au lieu d'une somme",
+							"message": "Les deux termes s'ajoutent."
+						},
+						{
+							"answer": "3k",
+							"label": "Somme mal réduite",
+							"message": "$k$ et $2$ ne se regroupent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}(k+1)=\\dfrac{2\\times{{a}}(k+1)}{2}$.",
+					"On factorise par ${{a}}(k+1)$ : $\\dfrac{ {{a}}(k+1)(k+2)}{2}$. C'est la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Mets les deux termes au même dénominateur, puis factorise par $k + 1$."
+		},
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant1$, $1^2+2^2+\\cdots+n^2=\\dfrac{n(n+1)(2n+1)}{6}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant1$, la somme jusqu'au rang $k$ vaut $\\dfrac{k(k+1)(2k+1)}{6}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{k(k+1)(2k+1)}{6}+(k+1)^2=\\dfrac{(k+1)\\left(?\\right)}{6}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2k^2+7k+6",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2k^2+k+6",
+							"label": "Facteur k + 1 oublié",
+							"message": "$(k+1)^2$ contient deux facteurs $k + 1$ : il en reste un."
+						},
+						{
+							"answer": "2k^2+2k+1",
+							"label": "Même dénominateur oublié",
+							"message": "Mets le terme ajouté au même dénominateur avant de factoriser."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise par $k + 1$ : $\\dfrac{(k+1)\\big(k(2k+1)+6(k+1)\\big)}{6}=\\dfrac{(k+1)(2k^2+7k+6)}{6}$.",
+					"$(k+2)(2k+3)=2k^2+7k+6$ : c'est la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Mets les deux termes au même dénominateur, puis factorise par $k + 1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["k+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mets le terme ajouté au même dénominateur avant de factoriser."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2k"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes s'ajoutent."
+			}
+		},
+		{
+			"description": "Somme mal réduite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["3k"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$k$ et $2$ ne se regroupent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k^2+7k+6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur k + 1 oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k^2+k+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( k + 1 \\right)^2$ contient deux facteurs $k + 1$ : il en reste un."
+			}
+		},
+		{
+			"description": "Même dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k^2+2k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mets le terme ajouté au même dénominateur avant de factoriser."
+			}
+		}
+	]
+}

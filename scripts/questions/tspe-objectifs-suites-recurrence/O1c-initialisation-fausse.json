@@ -1,0 +1,293 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Initialiser une récurrence : cas 3",
+	"description": "Hérédité vraie, initialisation fausse.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n\\geqslant1$, on note $P(n)$ : « $1+2+\\cdots+n=\\dfrac{n(n+1)}{2}+{{c}}$ ».\n\nOn a démontré que, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nOn peut en conclure :\n\n```choix\n- rien : l'initialisation manque\n- $P(n)$ est vraie pour tout entier $n$ annoncé\n- $P(n)$ est vraie à partir d'un certain rang\n- $P(n)$ est vraie seulement au premier rang\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Initialisation oubliée",
+							"message": "L'hérédité ne suffit pas : vérifie la propriété au premier rang."
+						},
+						{
+							"answer": "2",
+							"label": "Vraie plus tard",
+							"message": "Il faudrait trouver un rang où la propriété est vraie."
+						},
+						{
+							"answer": "3",
+							"label": "Premier rang",
+							"message": "Fais le calcul au premier rang : la propriété y est fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au rang $1$, la somme vaut $1$ et le membre de droite vaut ${{eval:1+c}}$ : $P(1)$ est fausse.",
+					"Sans initialisation, on ne peut rien conclure."
+				]
+			},
+			"hint": "Une récurrence a deux étapes. Fais le calcul au premier rang."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=2u_n-{{c}}$. On note $P(n)$ : « $u_n\\geqslant{{c}}$ ».\n\nOn a démontré que, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nOn peut en conclure :\n\n```choix\n- rien : l'initialisation manque\n- $P(n)$ est vraie pour tout entier $n$ annoncé\n- $P(n)$ est vraie à partir d'un certain rang\n- $P(n)$ est vraie seulement au premier rang\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "5..20"
+				},
+				{
+					"name": "a",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Initialisation oubliée",
+							"message": "L'hérédité ne suffit pas : vérifie la propriété au premier rang."
+						},
+						{
+							"answer": "2",
+							"label": "Vraie plus tard",
+							"message": "Il faudrait trouver un rang où la propriété est vraie."
+						},
+						{
+							"answer": "3",
+							"label": "Premier rang",
+							"message": "Fais le calcul au premier rang : la propriété y est fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au rang $0$, $u_0={{a}}<{{c}}$ : $P(0)$ est fausse.",
+					"Sans initialisation, on ne peut rien conclure."
+				]
+			},
+			"hint": "Une récurrence a deux étapes. Fais le calcul au premier rang."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on note $P(n)$ : « ${{a}}^n+{{c}}$ est un multiple de ${{eval:a-1}}$ ».\n\nOn a démontré que, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nOn peut en conclure :\n\n```choix\n- rien : l'initialisation manque\n- $P(n)$ est vraie pour tout entier $n$ annoncé\n- $P(n)$ est vraie à partir d'un certain rang\n- $P(n)$ est vraie seulement au premier rang\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["mod(c+1,a-1) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Initialisation oubliée",
+							"message": "L'hérédité ne suffit pas : vérifie la propriété au premier rang."
+						},
+						{
+							"answer": "2",
+							"label": "Vraie plus tard",
+							"message": "Il faudrait trouver un rang où la propriété est vraie."
+						},
+						{
+							"answer": "3",
+							"label": "Premier rang",
+							"message": "Fais le calcul au premier rang : la propriété y est fausse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au rang $0$, ${{a}}^0+{{c}}={{eval:1+c}}$ n'est pas un multiple de ${{eval:a-1}}$ : $P(0)$ est fausse.",
+					"Sans initialisation, on ne peut rien conclure."
+				]
+			},
+			"hint": "Une récurrence a deux étapes. Fais le calcul au premier rang."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Initialisation oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'hérédité ne suffit pas : vérifie la propriété au premier rang."
+			}
+		},
+		{
+			"description": "Vraie plus tard",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait trouver un rang où la propriété est vraie."
+			}
+		},
+		{
+			"description": "Premier rang",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais le calcul au premier rang : la propriété y est fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Initialisation oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'hérédité ne suffit pas : vérifie la propriété au premier rang."
+			}
+		},
+		{
+			"description": "Vraie plus tard",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait trouver un rang où la propriété est vraie."
+			}
+		},
+		{
+			"description": "Premier rang",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7",
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais le calcul au premier rang : la propriété y est fausse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Initialisation oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'hérédité ne suffit pas : vérifie la propriété au premier rang."
+			}
+		},
+		{
+			"description": "Vraie plus tard",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait trouver un rang où la propriété est vraie."
+			}
+		},
+		{
+			"description": "Premier rang",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Fais le calcul au premier rang : la propriété y est fausse."
+			}
+		}
+	]
+}

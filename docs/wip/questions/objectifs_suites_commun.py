@@ -28,7 +28,7 @@ def case(attendu, erreurs=None, forme=None, **options):
 
 def err(answer, label, message):
     """Le juge réécrit `$n+1$` en `$n + 1$` : le message est écrit d'emblée ainsi."""
-    return _err(answer, label, re.sub(r'\$n([+-])(\d)\$', r'$n \1 \2$', message))
+    return _err(answer, label, re.sub(r'\$([nk])([+-])(\d)\$', r'$\1 \2 \3$', message))
 
 
 def choix(options, plusieurs=False, melanger=True):
@@ -114,7 +114,20 @@ def rendre(gabarit, valeurs):
 def _message(texte):
     """Le message tel que le juge le réécrit : `u_{ 4 }` → `u_4`, `u_{ 12 }` → `u_{12}`, `$(-3)$` → `\\left( -3 \\right)`."""
     texte = re.sub(r'_\{ (\d+) \}', lambda m: '_' + m[1] if len(m[1]) == 1 else '_{' + m[1] + '}', texte)
-    return re.sub(r'\$\((-\d+)\)\$', r'$\\left( \1 \\right)$', texte)
+    texte = re.sub(r'\$\((-\d+)\)\$', r'$\\left( \1 \\right)$', texte)
+    return re.sub(r'\$([^$]+)\$', lambda m: '$' + _espacer(m[1]) + '$', texte)
+
+
+def _espacer(formule):
+    """Les espaces que le juge met dans une formule : `2k+3` → `2 k + 3`, `k(k+1)` → `k \\left( k + 1 \\right)`."""
+    if '\\times' in formule:
+        return formule
+    if '\\left' not in formule:
+        formule = re.sub(r'(?<=[\da-zP}])\((?=[^)]*\))', r' \\left( ', formule)
+        formule = re.sub(r'(?<!\\left)\(', r'\\left( ', formule)
+        formule = re.sub(r'\)', r' \\right)', formule).replace('f \\left', 'f\\left')
+    formule = re.sub(r'(?<=\d)(?=[a-z])', ' ', formule)
+    return re.sub(r'(?<=[\da-z)}])([+=-])(?=[\da-z\\{(-])', r' \1 ', formule)
 
 
 def tester(variations, valeurs, en_plus=()):
@@ -142,12 +155,12 @@ def tester(variations, valeurs, en_plus=()):
     return specs + list(en_plus)
 
 
-def groupe(chemin, noeud_defaut):
+def groupe(chemin, noeud_defaut, grades=('1_SPE',)):
     """Rend la fonction `modele` d'un groupe : elle écrit le fichier et ses specs.
 
     Une formule en n à trouver : la remarque « symbole de multiplication » (½ point) est coupée.
     """
-    ecrire = dossier(chemin, noeud_defaut)
+    ecrire = dossier(chemin, noeud_defaut, grades)
 
     def sans_specs(nom):
         chemin_fichier = os.path.join(chemin, nom + '.json')

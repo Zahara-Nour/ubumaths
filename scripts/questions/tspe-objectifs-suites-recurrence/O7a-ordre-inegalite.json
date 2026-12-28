@@ -1,0 +1,100 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Remettre dans l'ordre une démonstration par récurrence : cas 1",
+	"description": "Inégalité.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=5$ et $u_{n+1}=3u_n-4$. On démontre que $u_n\\geqslant2$ pour tout entier naturel $n$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On note $P(n)$ : « $u_n\\geqslant2$ ».\n- $u_0=5\\geqslant2$, donc $P(0)$ est vraie.\n- Soit $k$ un entier naturel tel que $u_k\\geqslant2$.\n- On multiplie par $3$ : $3u_k\\geqslant6$.\n- On retranche $4$ : $u_{k+1}\\geqslant2$, donc $P(k+1)$ est vraie.\n- Donc $P(n)$ est vraie pour tout entier naturel $n$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On énonce la propriété, puis on l'initialise.",
+					"L'hérédité part de l'hypothèse au rang $k$ et arrive au rang $k + 1$ ; la conclusion réunit les deux étapes."
+				]
+			},
+			"hint": "D'abord la propriété, puis le premier rang. Ensuite, on part du rang $k$ pour arriver au rang $k + 1$."
+		},
+		{
+			"statement": "On démontre que $4^n\\geqslant3n+1$ pour tout entier naturel $n$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On note $P(n)$ : « $4^n\\geqslant3n+1$ ».\n- $4^0=1$ et $3\\times0+1=1$, donc $P(0)$ est vraie.\n- Soit $k$ un entier naturel tel que $4^k\\geqslant3k+1$.\n- On multiplie par $4$ : $4^{k+1}\\geqslant12k+4$.\n- Or $12k+4\\geqslant3k+4=3(k+1)+1$, donc $P(k+1)$ est vraie.\n- Donc $P(n)$ est vraie pour tout entier naturel $n$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On énonce la propriété, puis on l'initialise.",
+					"L'hérédité part de l'hypothèse au rang $k$ et arrive au rang $k + 1$ ; la conclusion réunit les deux étapes."
+				]
+			},
+			"hint": "D'abord la propriété, puis le premier rang. Ensuite, on part du rang $k$ pour arriver au rang $k + 1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "4", "1", "2", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5", "4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5", "4", "1", "2", "0", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4", "5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

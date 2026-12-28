@@ -1,0 +1,237 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Démontrer un encadrement par récurrence : cas 1",
+	"description": "Fonction croissante.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=f(u_n)$, où $f(x)=\\sqrt{x+{{eval:l*(l-1)}}}$ est croissante sur $[0\\,;+\\infty[$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $0\\leqslantu_n\\leqslant{{l}}$.\n\nHérédité : on suppose que $0\\leqslantu_k\\leqslant{{l}}$. En appliquant $f$, on obtient : $?\\leqslantu_{k+1}\\leqslant?$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2|3|6|7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{eval:l*(l-1)}} }",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Image de 0",
+							"message": "Calcule $f(0)$ : ce n'est pas $0$."
+						},
+						{
+							"answer": "{{eval:l*(l-1)}}",
+							"label": "Racine oubliée",
+							"message": "N'oublie pas la racine carrée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l^2}}",
+							"label": "Racine oubliée",
+							"message": "N'oublie pas la racine carrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est croissante, donc $f(0)\\leqslantf(u_k)\\leqslantf({{l}})$.",
+					"$f(0)=\\sqrt{ {{eval:l*(l-1)}} }$ et $f({{l}})=\\sqrt{ {{eval:l^2}} }={{l}}$.",
+					"Comme $\\sqrt{ {{eval:l*(l-1)}} }\\geqslant0$, on a bien $0\\leqslantu_{k+1}\\leqslant{{l}}$."
+				]
+			},
+			"hint": "$f$ est croissante : elle garde l'ordre. Calcule l'image de chaque borne."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:a+1}}$ et $u_{n+1}=f(u_n)$, où $f(x)=\\dfrac{x^2+{{eval:a*b}}}{ {{eval:a+b}} }$ est croissante sur $[0\\,;+\\infty[$. On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}\\leqslantu_n\\leqslant{{b}}$.\n\nHérédité : on suppose que ${{a}}\\leqslantu_k\\leqslant{{b}}$. En appliquant $f$, on obtient : $?\\leqslantu_{k+1}\\leqslant?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*a+a*b)/(a+b)}}",
+							"label": "Double au lieu du carré",
+							"message": "Le carré n'est pas le double."
+						},
+						{
+							"answer": "{{eval:a*b/(a+b)}}",
+							"label": "Image de 0",
+							"message": "Calcule l'image de ${{a}}$, pas celle de $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*b+a*b)/(a+b)}}",
+							"label": "Double au lieu du carré",
+							"message": "Le carré n'est pas le double."
+						},
+						{
+							"answer": "{{eval:b^2+a*b}}",
+							"label": "Division oubliée",
+							"message": "N'oublie pas de diviser par ${{eval:a+b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est croissante, donc $f({{a}})\\leqslantf(u_k)\\leqslantf({{b}})$.",
+					"$f({{a}})=\\dfrac{ {{eval:a^2+a*b}} }{ {{eval:a+b}} }={{a}}$ et $f({{b}})=\\dfrac{ {{eval:b^2+a*b}} }{ {{eval:a+b}} }={{b}}$ : ${{a}}\\leqslantu_{k+1}\\leqslant{{b}}$."
+				]
+			},
+			"hint": "$f$ est croissante : elle garde l'ordre. Calcule l'image de chaque borne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "6"
+			},
+			"answers": ["\\sqrt{ 30 }", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image de 0",
+			"variationIndex": 0,
+			"variables": {
+				"l": "6"
+			},
+			"answers": ["0", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $f\\left( 0 \\right)$ : ce n'est pas $0$."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"l": "6"
+			},
+			"answers": ["30", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la racine carrée."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"l": "6"
+			},
+			"answers": ["\\sqrt{ 30 }", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["3", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{21}{8}", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré n'est pas le double."
+			}
+		},
+		{
+			"description": "Image de 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{15}{8}", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image de $3$, pas celle de $0$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["3", "\\frac{25}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré n'est pas le double."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "2",
+				"b": "5"
+			},
+			"answers": ["3", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser par $8$."
+			}
+		}
+	]
+}

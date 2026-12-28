@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Démontrer la formule d'une suite par récurrence : cas 2",
+	"description": "Relation uₙ₊₁ = uₙ + une expression de n.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+2n+{{b}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n=n^2+{{eval:b-1}}n+{{a}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k=k^2+{{eval:b-1}}k+{{a}}$. Complète :\n\n$u_{k+1}=u_k+2k+{{b}}=k^2+?\\times k+?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["(b+1) - (2*(b-1)) != 0", "(a+b) - (a*b) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-1}}",
+							"label": "Ajout oublié",
+							"message": "On ajoute aussi $2k$ : regroupe les termes en $k$."
+						},
+						{
+							"answer": "{{eval:2*(b-1)}}",
+							"label": "Produit au lieu d'une somme",
+							"message": "Les termes en $k$ s'ajoutent."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Ajout oublié",
+							"message": "On ajoute aussi ${{b}}$."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Produit au lieu d'une somme",
+							"message": "Les deux constantes s'ajoutent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{k+1}=k^2+{{eval:b-1}}k+{{a}}+2k+{{b}}=k^2+{{eval:b+1}}k+{{eval:a+b}}$.",
+					"La formule au rang $k + 1$ donne $(k+1)^2+{{eval:b-1}}(k+1)+{{a}}=k^2+{{eval:b+1}}k+{{eval:a+b}}$ : c'est bien la même expression."
+				]
+			},
+			"hint": "Remplace $u_k$ par la formule supposée vraie, puis développe."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+{{c}}\\times{{b}}^n$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n={{eval:c/(b-1)}}\\times{{b}}^n{{eval:a-c/(b-1);+}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k={{eval:c/(b-1)}}\\times{{b}}^k{{eval:a-c/(b-1);+}}$. Complète :\n\n$u_{k+1}=u_k+{{c}}\\times{{b}}^k=?\\times{{b}}^k+?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:m*(b-1)"
+				},
+				{
+					"name": "a",
+					"expression": "1..12"
+				}
+			],
+			"conditions": ["a != m", "(m*b) - (m*c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:m*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Ajout oublié",
+							"message": "On ajoute aussi ${{c}}\\times{{b}}^k$ : regroupe les puissances."
+						},
+						{
+							"answer": "{{eval:m*c}}",
+							"label": "Produit au lieu d'une somme",
+							"message": "Les coefficients s'ajoutent."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a-m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-m+c}}",
+							"label": "Constante changée",
+							"message": "On n'ajoute rien à la constante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{k+1}={{m}}\\times{{b}}^k{{eval:a-m;+}}+{{c}}\\times{{b}}^k={{eval:m*b}}\\times{{b}}^k{{eval:a-m;+}}$.",
+					"${{eval:m*b}}\\times{{b}}^k={{m}}\\times{{b}}^{k+1}$ : on retrouve la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Remplace $u_k$ par la formule supposée vraie, puis développe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["6", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["4", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute aussi $2 k$ : regroupe les termes en $k$."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["8", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes en $k$ s'ajoutent."
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["6", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute aussi $5$."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["6", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux constantes s'ajoutent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"a": "7",
+				"c": "4"
+			},
+			"answers": ["6", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"a": "7",
+				"c": "4"
+			},
+			"answers": ["2", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute aussi $4\\times3^k$ : regroupe les puissances."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une somme",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"a": "7",
+				"c": "4"
+			},
+			"answers": ["8", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients s'ajoutent."
+			}
+		},
+		{
+			"description": "Constante changée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"m": "2",
+				"a": "7",
+				"c": "4"
+			},
+			"answers": ["6", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute rien à la constante."
+			}
+		}
+	]
+}
