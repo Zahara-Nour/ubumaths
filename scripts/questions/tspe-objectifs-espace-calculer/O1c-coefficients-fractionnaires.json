@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$, $J$ est le milieu de $[CD]$, $K$ est le milieu de $[EF]$ et $L$ est le milieu de $[GH]$. Représente le vecteur $\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AB}$ en partant de $A$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF, L milieu GH\ntracer: vecteur AD + 1/2 AB depuis A\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$, $K$ et $L$ sont les milieux respectifs de $[AB]$, $[CD]$, $[EF]$ et $[GH]$. Représente le vecteur $\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AB}$ en partant de $A$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF, L milieu GH\ntracer: vecteur AD + 1/2 AB depuis A\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
@@ -26,7 +26,7 @@
 			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$, $J$ est le milieu de $[CD]$, $K$ est le milieu de $[EF]$ et $L$ est le milieu de $[GH]$. Représente le vecteur $\\overrightarrow{AE}-\\dfrac{1}{2}\\overrightarrow{AB}$ en partant de $B$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF, L milieu GH\ntracer: vecteur AE - 1/2 AB depuis B\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$, $K$ et $L$ sont les milieux respectifs de $[AB]$, $[CD]$, $[EF]$ et $[GH]$. Représente le vecteur $\\overrightarrow{AE}-\\dfrac{1}{2}\\overrightarrow{AB}$ en partant de $B$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF, L milieu GH\ntracer: vecteur AE - 1/2 AB depuis B\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
@@ -38,7 +38,7 @@
 			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$, $J$ est le milieu de $[CD]$, $K$ est le milieu de $[EF]$ et $L$ est le milieu de $[GH]$. Représente le vecteur $-\\dfrac{1}{2}\\overrightarrow{HG}+\\overrightarrow{AE}$ en partant de $C$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF, L milieu GH\ntracer: vecteur -1/2 HG + AE depuis C\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$, $K$ et $L$ sont les milieux respectifs de $[AB]$, $[CD]$, $[EF]$ et $[GH]$. Représente le vecteur $-\\dfrac{1}{2}\\overrightarrow{HG}+\\overrightarrow{AE}$ en partant de $C$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF, L milieu GH\ntracer: vecteur -1/2 HG + AE depuis C\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {

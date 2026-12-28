@@ -179,7 +179,7 @@ def guide4(f, arete, p):
     fig = cube(('I', 'milieu', arete), forme=f)
     fin = coefficients(fig, p + 'I', H4)
     s = arete[0]
-    ligne = fin['statement'].split('\n\n')[-1]
+    ligne = '\n\n'.join(fin['statement'].split('\n\n')[-2:])
     enonce = fig.intro() + f'\n\nPar la relation de Chasles, ${vec(p + "I")}={vec(p + s)}+?\\,{vec(arete)}$.\n\nDonc {ligne}'
     demi = case('1/2', [err('2', 'Inverse', f'$I$ est au milieu : ${vec(s + "I")}$ est plus court que ${vec(arete)}$.'), err('1', 'Arête entière', '$I$ est au milieu : on ne parcourt que la moitié de l\'arête.'), err('-1/2', 'Signe', f'De ${s}$ à $I$, on va dans le sens de ${vec(arete)}$.')], acceptDecimal=True)
     return variation(enonce, [], [demi, *fin['blanks']], [f'$I$ est le milieu de $[{arete}]$ : ${vec(p + "I")}={vec(p + s)}+\\dfrac{{1}}{{2}}{vec(arete)}$.', f'${vec(p + s)}={fig.dec(fig.v(p + s))}$ et ${vec(arete)}={fig.dec(fig.v(arete))}$.', f'Donc ${vec(p + "I")}={COULEUR % fig.dec(fig.v(p + "I"))}$.'],

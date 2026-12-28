@@ -73,6 +73,8 @@ class Figure:
 
     def definitions(self):
         r = []
+        if len(self.points) > 2 and all(g == 'milieu' for _, g, _ in self.points):
+            return f'{liste([n for n, _, _ in self.points])} sont les milieux respectifs de {liste([f"[{s}]" for _, _, s in self.points])}.'
         for n, g, s in self.points:
             if g == 'milieu':
                 r.append(f'${n}$ est le milieu de $[{s}]$')
@@ -103,7 +105,7 @@ class Figure:
         if self.tetra:
             p, q = pq
             if p == 'A':
-                return self._isobarycentre(q) or [f'${vec(pq)}={COULEUR % self.dec(self.v(pq))}$.']
+                return [f'${vec(pq)}={COULEUR % self.dec(self.v(pq))}$.']
             morceaux = [f'${vec("A" + x)}={self.dec(self.v("A" + x))}$' for x in (p, q) if x not in TETRA]
             return [f'${vec(pq)}={vec(p + "A")}+{vec("A" + q)}$ (relation de Chasles).', *([' et '.join(morceaux) + '.'] if morceaux else []), f'Donc ${vec(pq)}={COULEUR % self.dec(self.v(pq))}$.']
         c = self.chemin(*pq)
@@ -116,11 +118,14 @@ class Figure:
             r.append(', '.join(trad) + '.')
         return [*r, f'Donc ${vec(pq)}={COULEUR % self.dec(self.v(pq))}$.']
 
-    def _isobarycentre(self, q):
-        return None
-
 
 # Écriture
+
+def liste(noms, mot='et'):
+    """`$A$, $B$ et $C$`."""
+    t = [f'${n}$' for n in noms]
+    return ', '.join(t[:-1]) + f' {mot} ' + t[-1] if len(t) > 1 else t[0]
+
 
 def vec(xy):
     return '\\overrightarrow{' + xy + '}'
@@ -186,4 +191,4 @@ def coefficients(fig, pq, hint, avant='', lignes=()):
                 e.append(err('1' if x > 0 else '-1', 'Point pris pour un sommet', f'On ne parcourt qu\'une partie de {n}.'))
         cases.append(case(rep(x), e, acceptDecimal=True))
     a, b, c = fig.base
-    return variation(fig.intro(*lignes) + '\n\n' + avant + f'${vec(pq)}=?\\,{vec(a)}+?\\,{vec(b)}+?\\,{vec(c)}$', [], cases, fig.chasles(pq), hint)
+    return variation(fig.intro(*lignes) + '\n\n' + avant + f'${vec(pq)}=a\\,{vec(a)}+b\\,{vec(b)}+c\\,{vec(c)}$, avec :\n\n$a=?$, $b=?$ et $c=?$', [], cases, fig.chasles(pq), hint)

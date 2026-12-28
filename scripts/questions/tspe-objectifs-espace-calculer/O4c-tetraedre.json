@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[CD]$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: I milieu AB, J milieu CD\n```\n\n$\\overrightarrow{IJ}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}+?\\,\\overrightarrow{AD}$",
+			"statement": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[CD]$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: I milieu AB, J milieu CD\n```\n\n$\\overrightarrow{IJ}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}+c\\,\\overrightarrow{AD}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -92,7 +92,7 @@
 			"hint": "Passe par le point $A$ : relation de Chasles, puis écris chaque vecteur avec $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$."
 		},
 		{
-			"statement": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[BC]$ et $J$ est le milieu de $[AD]$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: I milieu BC, J milieu AD\n```\n\n$\\overrightarrow{IJ}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}+?\\,\\overrightarrow{AD}$",
+			"statement": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[BC]$ et $J$ est le milieu de $[AD]$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: I milieu BC, J milieu AD\n```\n\n$\\overrightarrow{IJ}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}+c\\,\\overrightarrow{AD}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -170,7 +170,7 @@
 			"hint": "Passe par le point $A$ : relation de Chasles, puis écris chaque vecteur avec $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$."
 		},
 		{
-			"statement": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[CD]$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: I milieu CD\n```\n\n$\\overrightarrow{BI}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}+?\\,\\overrightarrow{AD}$",
+			"statement": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[CD]$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: I milieu CD\n```\n\n$\\overrightarrow{BI}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}+c\\,\\overrightarrow{AD}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -243,7 +243,7 @@
 			"hint": "Passe par le point $A$ : relation de Chasles, puis écris chaque vecteur avec $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$."
 		},
 		{
-			"statement": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[BD]$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: I milieu BD\n```\n\n$\\overrightarrow{CI}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}+?\\,\\overrightarrow{AD}$",
+			"statement": "$ABCD$ est un tétraèdre. $I$ est le milieu de $[BD]$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: I milieu BD\n```\n\n$\\overrightarrow{CI}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}+c\\,\\overrightarrow{AD}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -316,7 +316,7 @@
 			"hint": "Passe par le point $A$ : relation de Chasles, puis écris chaque vecteur avec $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$."
 		},
 		{
-			"statement": "$ABCD$ est un tétraèdre. $G$ est le centre de gravité du triangle $BCD$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: G centre BCD\n```\n\n$\\overrightarrow{DG}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AC}+?\\,\\overrightarrow{AD}$",
+			"statement": "$ABCD$ est un tétraèdre. $G$ est le centre de gravité du triangle $BCD$.\n\n```solide\nforme: pyramide triangle 4 3.27\nsommets: A B C D\npoints: G centre BCD\n```\n\n$\\overrightarrow{DG}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AC}+c\\,\\overrightarrow{AD}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

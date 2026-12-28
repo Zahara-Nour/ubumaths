@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nsegments: [EC]\n```\n\n$\\overrightarrow{EC}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}+?\\,\\overrightarrow{AE}$",
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nsegments: [EC]\n```\n\n$\\overrightarrow{EC}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -77,7 +77,7 @@
 			"hint": "Va du premier point au second en suivant les arêtes. Un trajet dans le sens contraire d'un vecteur donne un signe moins."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nsegments: [HB]\n```\n\n$\\overrightarrow{HB}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}+?\\,\\overrightarrow{AE}$",
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nsegments: [HB]\n```\n\n$\\overrightarrow{HB}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -140,7 +140,7 @@
 			"hint": "Va du premier point au second en suivant les arêtes. Un trajet dans le sens contraire d'un vecteur donne un signe moins."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nsegments: [DF]\n```\n\n$\\overrightarrow{DF}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}+?\\,\\overrightarrow{AE}$",
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nsegments: [DF]\n```\n\n$\\overrightarrow{DF}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -203,7 +203,7 @@
 			"hint": "Va du premier point au second en suivant les arêtes. Un trajet dans le sens contraire d'un vecteur donne un signe moins."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nsegments: [CE]\n```\n\n$\\overrightarrow{CE}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}+?\\,\\overrightarrow{AE}$",
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nsegments: [CE]\n```\n\n$\\overrightarrow{CE}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -266,7 +266,7 @@
 			"hint": "Va du premier point au second en suivant les arêtes. Un trajet dans le sens contraire d'un vecteur donne un signe moins."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nsegments: [FD]\n```\n\n$\\overrightarrow{FD}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}+?\\,\\overrightarrow{AE}$",
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nsegments: [FD]\n```\n\n$\\overrightarrow{FD}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -329,7 +329,7 @@
 			"hint": "Va du premier point au second en suivant les arêtes. Un trajet dans le sens contraire d'un vecteur donne un signe moins."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nsegments: [BH]\n```\n\n$\\overrightarrow{BH}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}+?\\,\\overrightarrow{AE}$",
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nsegments: [BH]\n```\n\n$\\overrightarrow{BH}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
