@@ -8,15 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, ouverture._
+_Mis à jour le 2026-12-28, après #4777._
 
-- **État** : récapitulatif validé par David le 2026-12-28 ; outil codé, testé et vu à l'écran ; modèle `b80d1619` prêt
-  (`scripts/questions/mots-proposes/`).
-- **Prochaine action** : PR, puis, **après la mise en prod de l'outil**, publication du modèle.
-- **En attente de David** : `deploy:prod`, puis
-  `pnpm tsx scripts/update-published-questions.ts --lot mots-proposes --publier` (d'abord sans `--publier`).
+- **État** : outil mergé (#4777), **pas encore en prod** ; modèle `b80d1619` prêt, pas publié.
+- **Prochaine action** : après la mise en prod, publier le modèle, relire en prod (lecture seule), puis clore : archiver
+  ce journal.
+- **En attente de David** : `deploy:prod`, puis depuis le dépôt principal
+  `pnpm tsx scripts/update-published-questions.ts --lot mots-proposes --publier` ; essai sur l'iPhone.
 - **Pièges en cours** : publier le modèle avant l'outil n'afficherait rien ; clavier réel de l'iPhone non vu.
-- **Worktree / branche** : `../ubumaths-wt-mots-proposes`, `feat/mots-proposes`.
+- **Worktree / branche** : retirés.
 
 ## Constat (2026-12-28)
 
