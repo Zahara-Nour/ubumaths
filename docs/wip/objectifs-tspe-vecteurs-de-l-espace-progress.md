@@ -9,8 +9,8 @@ status: étape 2, paquets à valider groupe par groupe
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée le 2026-12-28, rien d'écrit en prod.
-- **En attente de David** : la validation des paquets du groupe « Droites et alignement » (§ « Étape 2 »).
-- **Prochaine action** : après sa validation, les paquets du groupe « Plans et coplanarité ».
+- **En attente de David** : la validation des paquets du groupe « Plans et coplanarité » (§ « Étape 2 »).
+- **Prochaine action** : après sa validation, les paquets du groupe « Bases et repères ».
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, branche `feat/objectifs-tspe-vecteurs-de-l-espace`.
@@ -111,7 +111,7 @@ qu'en Tle spé, dans ce chapitre.
 
 `158e5e1a` (translations avec des coordonnées) est gardé pour l'objectif 19. `c5f2f4b4` reste dans la série Cours.
 
-**Droites et alignement : proposé le 2026-12-28, NON validé.** 11 modèles à créer. Un objectif prend un modèle entier,
+**Droites et alignement : validé par David le 2026-12-28.** 11 modèles à créer. Un objectif prend un modèle entier,
 jamais une seule de ses variations.
 
 6. Reconnaître un vecteur directeur
@@ -132,3 +132,23 @@ jamais une seule de ses variations.
 
 `97639918` mêle alignement et coplanarité : il n'est dans aucun paquet et reste dans la série « Configurations de
 l'espace · Problèmes ».
+
+**Plans et coplanarité : proposé le 2026-12-28, NON validé.** 10 modèles à créer.
+
+10. Deux vecteurs qui dirigent un plan
+    - M'entraîner, à créer : un modèle guidé.
+    - Me tester, à créer, « coche tous les couples de vecteurs qui dirigent le plan » : plan d'une face, avec des vecteurs
+      dessinés ailleurs ; plan qui coupe le solide.
+11. Trois vecteurs coplanaires ou non
+    - M'entraîner : `bd038c3e`.
+    - Me tester, à créer, même question et mêmes choix : sur une figure, vecteurs d'origines différentes ; avec des
+      coordonnées.
+12. Quatre points coplanaires ou non
+    - M'entraîner, à créer : un modèle guidé.
+    - Me tester, à créer, même question et mêmes choix : sur une figure, avec des milieux ; avec des coordonnées.
+13. Point d'un plan donné par un point et deux vecteurs
+    - M'entraîner : `ac94a453`.
+    - Me tester, à créer : avec des coordonnées ; sur une figure.
+
+`a45a315b` mêle « quatre points coplanaires ? » et « droite parallèle à un plan ? » : dans aucun paquet. Il n'est que dans
+deux séries Applications et deux Bilans : y penser à l'étape 5.
