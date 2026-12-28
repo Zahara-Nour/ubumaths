@@ -178,7 +178,10 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   dépôt (total, et graves = `high` + `critical`) et de la PR des failles ouverte (branche
   `chore/failles-*`) avec l'état de sa CI : verte, rouge, en cours. **Le lundi** (jour de la
   nuit), **si aucune PR des failles n'est ouverte** : `pnpm audit --fix` écrit des planchers
-  `overrides` dans `pnpm-workspace.yaml` ; rien de changé : rien d'autre. Sinon `pnpm install
+  `overrides` dans `pnpm-workspace.yaml` ; rien de changé : rien d'autre. Un paquet **épinglé à une
+  version exacte** (`parse5: 7.2.1`) n'est jamais relevé (`liftedPins`, `restorePins`) : le plancher
+  qui l'annulerait est retiré, et le bilan dit « épinglé, à trier : parse5 7.2.1 (high, GHSA-…) » ;
+  s'il ne reste rien d'autre, aucune PR (#4746, 2026-12-28). Sinon `pnpm install
 --no-frozen-lockfile`, puis **fusion des planchers** (`audit --fix` en écrit un par avis : 7 pour
   `tar` une fois) : dans un paquet qu'il a touché, un plancher est retiré quand un autre couvre
   les versions qu'il relève et mène au moins aussi haut (`coveredOverrides`), ancien plancher

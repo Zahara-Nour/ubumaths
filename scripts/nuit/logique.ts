@@ -109,6 +109,8 @@ export interface FaillesData {
 	opened?: { number: number; url: string; review: string[] };
 	/** Essai : ce que `pnpm audit --fix` changerait (rien n'est commité). */
 	preview?: string[];
+	/** Le lundi : paquets épinglés exactement, touchés par une faille et laissés tels quels. */
+	pinned?: string[];
 	/** Absent des bilans d'avant le 2026-12-26. */
 	dependencies?: DependenciesData;
 }
@@ -376,6 +378,7 @@ function isFaillesData(data: unknown): boolean {
 				typeof opened.url === 'string' &&
 				isStringArray(opened.review))) &&
 		(data.preview === undefined || isStringArray(data.preview)) &&
+		(data.pinned === undefined || isStringArray(data.pinned)) &&
 		(data.dependencies === undefined || isDependenciesData(data.dependencies))
 	);
 }
@@ -816,6 +819,7 @@ function faillesBlock(current: Night): string | null {
 				: `  audit --fix changerait : ${preview.join(' · ')}`
 		);
 	}
+	for (const pin of step.data.pinned ?? []) lines.push(`  épinglé, à trier : ${pin}`);
 	return lines.join('\n');
 }
 
@@ -1192,7 +1196,7 @@ export function installedVersions(advisories: Advisory[]): Record<string, string
 	return installed;
 }
 
-/** Les planchers de la section `overrides:` de pnpm-workspace.yaml (clé → valeur, sans guillemets). */
+/** Les planchers de la section `overrides:` de pnpm-workspace.yaml (clé → valeur, sans guillemets ni commentaire). */
 export function parseOverrides(yaml: string): Record<string, string> {
 	const overrides: Record<string, string> = {};
 	let inside = false;
@@ -1204,7 +1208,7 @@ export function parseOverrides(yaml: string): Record<string, string> {
 		if (!inside) continue;
 		// Une ligne sans retrait (ni commentaire ni vide) ferme la section.
 		if (/^\S/.test(line) && !line.startsWith('#')) break;
-		const found = /^\s+(['"]?)([^'":\s#][^'":]*?)\1:\s*(['"]?)(.+?)\3\s*$/.exec(line);
+		const found = /^\s+(['"]?)([^'":\s#][^'":]*?)\1:\s*(['"]?)(.+?)\3(?:\s+#.*)?\s*$/.exec(line);
 		if (found !== null) overrides[found[2]] = found[4];
 	}
 	return overrides;
@@ -1441,6 +1445,79 @@ export function removeOverrides(yaml: string, keys: string[]): string {
 		for (let j = i - 1; j >= 0 && /^\s+#/.test(lines[j]); j--) drop.add(j);
 	}
 	return lines.filter((_, i) => !drop.has(i)).join('\n');
+}
+
+// ----------------------------------------------------------------------------
+// Épinglages exacts (`parse5: 7.2.1`) : posés à la main, avec leur raison en commentaire.
+// `audit --fix` les annule par un plancher de plus (#4746, 2026-12-28 : parse5 8, qui n'existe
+// qu'en ESM, alors que jsdom 26 le charge par `require`). La nuit les garde et le dit au bilan.
+// ----------------------------------------------------------------------------
+
+/** Un plancher posé par `audit --fix` qui annulerait l'épinglage `pin` du paquet `name`. */
+export interface LiftedPin {
+	key: string;
+	name: string;
+	pin: string;
+}
+
+/** Une version exacte (`7.2.1`, `=7.2.1`, `1.0.0-beta.1`), pas un plancher. */
+function isExactVersion(value: string): boolean {
+	return /^=?v?\d+\.\d+\.\d+(?:[-+]\S+)?$/.test(value.trim());
+}
+
+/**
+ * Les clés posées ou changées qui annuleraient un épinglage exact d'avant : la clé épinglée
+ * elle-même, ou une autre du même paquet dont le sélecteur recoupe le sien. Sélecteur illisible :
+ * dans le doute, l'épinglage gagne.
+ */
+export function liftedPins(
+	before: Record<string, string>,
+	after: Record<string, string>
+): LiftedPin[] {
+	const pins = Object.entries(before).filter(([, value]) => isExactVersion(value));
+	return Object.entries(after).flatMap(([key, value]) => {
+		if (before[key] === value) return [];
+		const name = overridePackage(key);
+		const selector = selectorOf(key);
+		const pin = pins.find(([pinKey]) => {
+			if (overridePackage(pinKey) !== name) return false;
+			const pinned = selectorOf(pinKey);
+			return selector === null || pinned === null || !isEmpty(intersect(selector, pinned));
+		});
+		return pin === undefined ? [] : [{ key, name, pin: pin[1] }];
+	});
+}
+
+/** pnpm-workspace.yaml sans les clés neuves `keys` ; une clé déjà là reprend sa ligne d'avant. */
+export function restorePins(beforeYaml: string, yaml: string, keys: string[]): string {
+	const before = parseOverrides(beforeYaml);
+	const lineOf = (text: string, key: string): string | undefined =>
+		text.split('\n').find((line) => parseOverrides(`overrides:\n${line}`)[key] !== undefined);
+	let restored = removeOverrides(
+		yaml,
+		keys.filter((key) => before[key] === undefined)
+	);
+	for (const key of keys) {
+		const original = lineOf(beforeYaml, key);
+		const current = lineOf(restored, key);
+		if (before[key] === undefined || original === undefined || current === undefined) continue;
+		restored = restored
+			.split('\n')
+			.map((line) => (line === current ? original : line))
+			.join('\n');
+	}
+	return restored;
+}
+
+/** Une ligne par paquet épinglé laissé tel quel : `parse5 7.2.1 (high, GHSA-…)`. */
+export function pinnedLines(pins: LiftedPin[], advisories: Advisory[]): string[] {
+	const lines = pins.map(({ name, pin }) => {
+		const found = advisories
+			.filter((a) => a.module === name)
+			.map((a) => `${a.severity}, ${a.ghsa}`);
+		return found.length === 0 ? `${name} ${pin}` : `${name} ${pin} (${found.join(' ; ')})`;
+	});
+	return [...new Set(lines)];
 }
 
 /**
