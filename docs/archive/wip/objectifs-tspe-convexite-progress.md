@@ -1,24 +1,19 @@
 ---
 title: Objectifs du chapitre « Convexité » (Tle spé)
 date: 2026-12-28
-status: étapes 4 et 5, objectifs et retrait de 7 séries prêts à écrire en prod
+status: terminé le 2026-12-28
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 54 modèles neufs sont publiés (2026-12-28) ; la simulation des 23 objectifs passe (0 refus). Le retrait
-  de 7 séries en double (6 Applications et « Convexité en situation · Problèmes ») est validé par David le
-  2026-12-28 ; 14 restent. Fichiers dans #4786.
-- **En attente de David**, une fois #4786 mergée, depuis le dépôt principal à jour, dans cet ordre, avec
-  `--fichier scripts/objectifs/chapitres/T_SPE-convexite.json --publier` : `creer-objectifs-chapitre.ts`, puis
-  `retirer-series-remplacees.ts` (tous deux dans `scripts/objectifs/`).
-- **Prochaine action** : vérifier en base (23 objectifs, 5 groupes, une section, 14 séries), puis étape 6 : aperçu,
-  `objectifs-lots.md`, journal archivé.
+- **État** : terminé le 2026-12-28. En prod : 54 modèles neufs publiés, 23 objectifs en cinq groupes dans « Les
+  exercices », sept séries en double détachées du modèle de chapitre, 14 restent (vérifié en base). PR #4781, #4785, #4786.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
-- **Worktree** : aucun (retiré au merge) ; en rouvrir un depuis `origin/main`.
+- **Worktree** : aucun.
 
 ## Étape 3 : ce qui a été contrôlé (2026-12-28)
 
