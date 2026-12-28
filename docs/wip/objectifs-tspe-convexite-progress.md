@@ -8,10 +8,10 @@ status: étape 2, les deux paquets de chaque objectif, groupe par groupe
 
 ## Reprendre ici
 
-- **État** : liste de 23 objectifs validée par David le 2026-12-28, telle quelle. Étape 2 commencée : inventaire du
-  groupe « Composer et dériver ».
-- **En attente de David** : rien tant que les paquets de ce groupe ne lui sont pas proposés.
-- **Prochaine action** : proposer les paquets, une validation par groupe (étape 2 du skill `/objectifs-chapitre`).
+- **État** : liste de 23 objectifs validée par David le 2026-12-28, telle quelle. Étape 2 : paquets du premier groupe,
+  « Composer et dériver », proposés, § « Étape 2 ».
+- **En attente de David** : la validation des paquets de « Composer et dériver ».
+- **Prochaine action** : après son accord, l'inventaire et les paquets de « Étudier une fonction ».
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
@@ -89,3 +89,35 @@ status: étape 2, les deux paquets de chaque objectif, groupe par groupe
 - Approfondissements, donc jamais objectifs : 422 (courbe de Lorenz), 423 (dérivée n-ième), 424 (inégalité
   arithmético-géométrique). La série « Pour aller plus loin » reste.
 - Composées avec ln, sin ou cos : laissées aux chapitres « logarithme » et « trigonométrie ».
+
+## Étape 2 : les deux paquets
+
+(vN = variation N.) Un objectif prend un modèle **entier**, jamais une partie de ses variations : un modèle dont une
+variation contient ln, sin ou cos ne peut donc servir ici. Écartés pour cela : `bc1807a1` (v3), `50feeefd` (v2, v3, v8,
+v9), `f52b93c4` (v3, v4), `9eec2c3e` (v4).
+
+**Composer et dériver : proposé, pas encore validé.** 13 modèles à créer.
+
+1. Calculer l'expression d'une fonction composée
+   - M'entraîner, à créer : calculer (v∘u)(k) ou (u∘v)(k) (tiré de v1, v2 de `bc1807a1`) ; et le modèle neuf de « Me tester ».
+   - Me tester, à créer : donner (v∘u)(x) **et** (u∘v)(x), avec une fonction affine et un carré, un cube ou une exponentielle.
+2. Écrire une fonction comme la composée de deux fonctions
+   - M'entraîner : `958cc990` (trois questions fixes).
+   - Me tester, à créer : même question, nombres variables, quatre couples u et v proposés dont un seul convient.
+3. Dériver une fonction composée
+   - M'entraîner : `8b599a53`, `48a87e2f`, `fda3dc0b`.
+   - Me tester, à créer : puissance (tiré de v2, v5 de `f52b93c4`) ; exponentielle (tiré de v1, v6 de `50feeefd`) ; racine
+     carrée (tiré de v1, v6 de `f52b93c4`).
+4. Dériver un produit ou un quotient qui contient une fonction composée
+   - M'entraîner : `2f0add65`.
+   - Me tester, à créer : produit avec une exponentielle ; produit avec une puissance ; quotient.
+5. Choisir la formule adaptée pour dériver
+   - M'entraîner : `e2d6f4c3`, `1da5e8f9`.
+   - Me tester, **4 à créer**, mêmes quatre choix partout, plusieurs formes d'expression chacun : somme, produit, quotient,
+     composée.
+6. Tangente à la courbe d'une fonction composée
+   - M'entraîner et me tester : `da157de6` tel quel (puissance, exponentielle, racine carrée), sans indice pour « Me tester ».
+
+Niveaux : `48a87e2f`, `fda3dc0b` et `1da5e8f9` n'ont que le niveau Tle complémentaires (`48a87e2f` est déjà dans deux séries
+du chapitre) ; `2f0add65` n'a que la 1re spé (déjà dans une « Préparation » de Tle spé). `8b599a53` sert aussi à des séries de
+Tle complémentaires. Tous repris tels quels.
