@@ -5,7 +5,7 @@
 - **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
 - **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; « Probabilités conditionnelles »
   est validé, « Arbres pondérés et probabilités totales » suit.
-- **En attente de David** : rien.
+- **En attente de David** : valider les paquets du groupe « Arbres pondérés et probabilités totales » (n° 5 à 10).
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -111,3 +111,27 @@ en 2de et en 1re générale, plusieurs en Terminale : aucun ne se découpe, les 
 
 Dans aucun paquet : `289a085b` (mélange les n° 3 et 4 ; reste dans le Bilan) et `cf548ea1` (P(A) et P(A et B) dans un
 tableau, programme de 2de).
+
+**Arbres pondérés et probabilités totales : proposé le 2026-12-28, à valider.** Tous les modèles existants servent aussi en
+1re générale ou en Terminale, sauf `e0520082` : les 11 nouveaux se créent à côté.
+
+5. Construire un arbre pondéré à partir d'un énoncé
+   - M'entraîner : `1317fe6f`, `6dd2f133` (ne corrige que P(D), pas l'arbre).
+   - Me tester : que mettre au premier niveau, `1317fe6f` ; **2 à créer**, compléter les pondérations de l'arbre : données
+     directes ; une donnée porte sur le contraire (« ne prennent pas… »).
+6. Reconnaître une partition de l'univers
+   - M'entraîner : `e0520082` (v4 : P(C) par complément).
+   - Me tester, **3 à créer** d'après v1 à v3 de `e0520082`, même énoncé et mêmes choix : partition ; deux évènements se
+     recoupent ; une issue oubliée.
+7. Évènement au bout de plusieurs branches
+   - M'entraîner : `ca014a7e`, `57847ca4`, `5ba712bc`.
+   - Me tester, **2 à créer** : arbre à deux branches de départ ; à trois branches de départ.
+8. Probabilité manquante dans un arbre
+   - M'entraîner : `12b902e5`, `0bcf9fae` (v5 sort un peu du sujet : quelle égalité est vraie).
+   - Me tester, **2 à créer** : P(A) inconnue au premier niveau (v2) ; inconnue au second niveau (v4).
+9. A sachant B quand l'arbre donne B sachant A
+   - M'entraîner : `209861fb`, `69a05f98`.
+   - Me tester, **2 à créer** : P_B(A) ; sachant le contraire de B.
+10. Problème concret
+    - M'entraîner et me tester : `2c116f4d` (données directes), `a9c71276` (donnée sur le contraire, faux positifs),
+      `201e64fd` (P(A et B) donnée ou demandée). Rien à créer.
