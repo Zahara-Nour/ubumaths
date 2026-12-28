@@ -33,30 +33,6 @@
 			]
 		},
 		{
-			"id": "1b8fd42e-02c4-4e98-90f6-4ece26ec11ae",
-			"title": "Term Spé · Limite en l'infini · Applications",
-			"series_type": "applications",
-			"notion": "Limites de fonctions",
-			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
-			"group_name": "Limite en l'infini",
-			"part_name": "Limites et asymptotes",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Conjecturer la limite en +∞ d'une fonction sur sa courbe",
-					"templateId": "1b97da49-7eda-4b32-aa3b-21b0c07bfd90",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Conjecturer la limite en −∞ d'une fonction sur sa courbe",
-					"templateId": "5ab2aee2-7891-46d8-ba09-eccc9cbefb7a",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "0fcf5cf7-8182-4972-90cc-c913300044ca",
 			"title": "Term Spé · Limite en un point · Cours",
 			"series_type": "course",
@@ -75,30 +51,6 @@
 				{
 					"modele": "Cours : vrai ou faux sur la limite en un point",
 					"templateId": "8862e724-c3fb-4ef6-8b86-337560844428",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "fbbf08c3-a609-4d27-bfe1-dc4400756162",
-			"title": "Term Spé · Limite en un point · Applications",
-			"series_type": "applications",
-			"notion": "limite en un point",
-			"notion_node_id": "9910b648-e692-4e78-a5b4-ea82bd3da38c",
-			"group_name": "Limite en un point",
-			"part_name": "Limites et asymptotes",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limite en un point : dénominateur qui tend vers 0",
-					"templateId": "04ec9518-1d43-461c-beb0-aa38d62b6835",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Compléter les limites dans le tableau de variations d'une fonction homographique",
-					"templateId": "d6eaa761-e8ff-4c08-a8c8-c3de1c4bbd83",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -124,24 +76,6 @@
 					"modele": "Cours : quelle asymptote donne cette limite",
 					"templateId": "072cd561-b979-4a32-8824-864870671b84",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "07191d92-3018-4f11-81fd-894ea235dfe2",
-			"title": "Term Spé · Asymptotes · Applications",
-			"series_type": "applications",
-			"notion": "asymptotes",
-			"notion_node_id": "5162a5d5-6926-4aba-8c97-d534c11455d8",
-			"group_name": "Asymptotes",
-			"part_name": "Limites et asymptotes",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Asymptote parallèle à un axe : équation à partir d'une limite",
-					"templateId": "a4d8dc52-30c4-4414-b9d7-b1a0d13f6ae9",
-					"quantity": 5,
 					"delay": 0
 				}
 			]
@@ -279,24 +213,6 @@
 			]
 		},
 		{
-			"id": "9f2f3b95-2716-4fdd-830f-981b95608030",
-			"title": "Term Spé · Limites des fonctions de référence · Applications",
-			"series_type": "applications",
-			"notion": "limites usuelles",
-			"notion_node_id": "d4b6eedb-c034-44f3-b37e-02f203fbb228",
-			"group_name": "Limites des fonctions de référence",
-			"part_name": "Calculer une limite",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limites usuelles d'une fonction",
-					"templateId": "6d611634-f7a1-4100-b931-9035ea5c0d29",
-					"quantity": 5,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "d73eb37a-31cd-4ed9-ba1d-31a2c8532d1d",
 			"title": "Term Spé · Opérations sur les limites · Cours",
 			"series_type": "course",
@@ -316,30 +232,6 @@
 					"modele": "Cours : opérations sur les limites et formes indéterminées",
 					"templateId": "ab482f21-3026-469c-91d8-15cad268301c",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "a54826f2-8d59-4e11-8954-6f6182acf70d",
-			"title": "Term Spé · Opérations sur les limites · Applications",
-			"series_type": "applications",
-			"notion": "opérations",
-			"notion_node_id": "8cb01be9-5277-4b8d-ad84-49f504a2d611",
-			"group_name": "Opérations sur les limites",
-			"part_name": "Calculer une limite",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limite d'une fonction par opérations, sans forme indéterminée",
-					"templateId": "806c10f4-d04c-44c2-9af1-84a65b636aca",
-					"quantity": 5,
-					"delay": 0
-				},
-				{
-					"modele": "Limite d'une fonction par composition",
-					"templateId": "a1e540c9-041f-4c68-9c7b-75b8c11fa950",
-					"quantity": 3,
 					"delay": 0
 				}
 			]
@@ -375,30 +267,6 @@
 			]
 		},
 		{
-			"id": "f1c007ad-4322-40d1-81ca-dc71398074af",
-			"title": "Term Spé · Formes indéterminées · Applications",
-			"series_type": "applications",
-			"notion": "formes indéterminées",
-			"notion_node_id": "3192673a-3aa3-4d7c-a26c-4425a5fccbb9",
-			"group_name": "Formes indéterminées",
-			"part_name": "Calculer une limite",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limite d'une fonction : lever une forme indéterminée par le terme prépondérant",
-					"templateId": "7844be9a-36f9-4f27-8c6a-34529c3e6523",
-					"quantity": 5,
-					"delay": 0
-				},
-				{
-					"modele": "Lever une forme indéterminée avec la quantité conjuguée",
-					"templateId": "ec040806-37f0-45e1-9858-472a902d8f75",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "af564369-a4ea-450f-b9f5-9c19753c70d6",
 			"title": "Term Spé · Limites par comparaison · Cours",
 			"series_type": "course",
@@ -418,24 +286,6 @@
 					"modele": "Cours : théorèmes de comparaison et des gendarmes pour les fonctions",
 					"templateId": "a5d0401c-cec6-4a71-ad53-22d0f276d0d9",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "53ca003e-ceee-4844-8023-b2d661f38c2d",
-			"title": "Term Spé · Limites par comparaison · Applications",
-			"series_type": "applications",
-			"notion": "comparaison et encadrement",
-			"notion_node_id": "e48121fd-dc80-46d0-9735-3f01e61896a9",
-			"group_name": "Limites par comparaison",
-			"part_name": "Calculer une limite",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limite d'une fonction par comparaison ou encadrement",
-					"templateId": "ae70373c-8135-4c3b-bf17-74ca1e265c68",
-					"quantity": 6,
 					"delay": 0
 				}
 			]
@@ -465,30 +315,6 @@
 			]
 		},
 		{
-			"id": "4902a2e1-fc88-41ea-8d19-caeb1bca2cd7",
-			"title": "Term Spé · Croissances comparées · Applications",
-			"series_type": "applications",
-			"notion": "croissances comparées",
-			"notion_node_id": "c1f3c530-0799-4937-9909-d54bcf8112d1",
-			"group_name": "Croissances comparées",
-			"part_name": "Calculer une limite",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Croissances comparées : exponentielle et puissances",
-					"templateId": "b97dabe1-0c52-483e-a738-e62386d5a638",
-					"quantity": 5,
-					"delay": 0
-				},
-				{
-					"modele": "Croissances comparées : suites",
-					"templateId": "0fb97bb9-f5fd-4c5e-b220-8d6bdb6da662",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "9bad126f-5105-4c66-b864-aa1e43a06c55",
 			"title": "Term Spé · Limites de l'exponentielle · Démonstrations",
 			"series_type": "proofs",
@@ -508,36 +334,6 @@
 					"modele": "Démontrer la croissance comparée de xⁿ et de l'exponentielle en +∞",
 					"templateId": "c8571d78-ed50-4e25-b055-5acef075b591",
 					"quantity": 4,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "abb5b46f-fe13-4a31-9284-aeb1c7953a8a",
-			"title": "Term Spé · Comportement à long terme · Problèmes",
-			"series_type": "problems",
-			"notion": "Limites de fonctions",
-			"notion_node_id": "e6e7e3e3-bf3c-482c-8e47-275a639b9bfe",
-			"group_name": "Comportement à long terme",
-			"part_name": "Calculer une limite",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Limites en contexte : le comportement à long terme",
-					"templateId": "c7aa6bcf-82ce-4dc4-90f9-d51105d7f42c",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Limite en contexte : croissance logistique",
-					"templateId": "2264c9b4-89d3-4aaf-bfb7-95749ddab71d",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Limite en contexte : vitesse limite et charge d'un condensateur",
-					"templateId": "d5dc0cd2-713f-45bc-80f9-318c15d4ad2b",
-					"quantity": 1,
 					"delay": 0
 				}
 			]
