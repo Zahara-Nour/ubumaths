@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets de chaque objectif)
 ## Reprendre ici
 
 - **État** : liste des 25 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : proposer les paquets du groupe 3 (n° 10 à 15).
-- **En attente de David** : rien.
+- **Prochaine action** : après validation du groupe 3, proposer les paquets du groupe 4 (n° 16 à 19).
+- **En attente de David** : valider les paquets du groupe 3 (n° 10 à 15).
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -144,3 +144,31 @@ existants sont ceux de 1re ou de 2de, déjà dans les séries du chapitre : pris
      (tiré de `a9c71276`).
 
 Dans aucun paquet : `12b902e5` et `9d7c4d98` (retrouver une probabilité manquante, objectif de 1re) ; ils restent dans le Bilan.
+
+**Loi de Bernoulli et loi binomiale : proposé le 2026-12-28, à valider.** 12 modèles neufs.
+
+10. Loi d'une variable de Bernoulli
+    - M'entraîner : `ef34cc66` (`T_COMP`, 1re techno), `77498f1b`.
+    - Me tester : donner P(X = 1) et P(X = 0) dans une situation où le pourcentage porte parfois sur le contraire
+      (**à créer**).
+11. Schéma de Bernoulli ou non
+    - M'entraîner : `c9413261` (`T_COMP`).
+    - Me tester, **3 à créer**, même énoncé et mêmes choix (oui ; non, pas indépendantes ; non, la probabilité change ; non, plus
+      de deux issues) : c'est un schéma ; tirages sans remise ; probabilité qui change.
+12. Loi binomiale ou non, n et p
+    - M'entraîner : `9fa1b0e9` (`T_COMP`, Tle techno), `50fec39e` (`T_COMP`), `30b597c3`, `4ff9d049`.
+    - Me tester : donner n et p, données directes (tiré de v1 à v3 de `4ff9d049`) ; donner n et p quand le pourcentage porte sur le
+      contraire (tiré de v4) ; dire si X suit une loi binomiale, piège d'un X qui ne compte pas des succès, comme le rang du
+      premier (**à créer**).
+13. Chemins à k succès
+    - M'entraîner : `4d0ee639` (`T_COMP`), `07ebdcbe`.
+    - Me tester, un seul modèle, dans une situation concrète, arbre trop grand pour être dessiné (tiré de `07ebdcbe`).
+14. Exactement k succès
+    - M'entraîner : `e56be9b5`, `d8c9cb60` (1re, `T_COMP`), `a95a9c0d`, `a3aa8f4a`, `bacd052e` (`T_COMP`, Tle techno).
+    - Me tester : valeur exacte, n ≤ 5, piège du coefficient oublié (tiré de v1 et v2 de `a95a9c0d`) ; situation concrète à la
+      calculatrice, n et p à trouver (tiré de v4 de `a3aa8f4a`).
+15. Au moins un succès
+    - M'entraîner : `d8c9cb60`, `a95a9c0d`, `a3aa8f4a`.
+    - Me tester : situation concrète (tiré de v2 de `a3aa8f4a`) ; « au moins un échec », « pas tous » (tiré de v3).
+
+Ajout proposé au n° 4, déjà validé : `f2ed0ea0` (1re, `T_COMP`), une même épreuve répétée, ordre donné, dans « M'entraîner ».
