@@ -1,0 +1,136 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TSPE-511"
+	},
+	"title": "Trouver des valeurs qui encadrent X avec une probabilité donnée : cas 2",
+	"description": "Plus grand k tel que P(X ⩾ k) atteint un seuil, sans table.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.\n\nLe plus grand entier $k$ tel que $P(X\\geqslant k)\\geqslant0{,}95$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..7"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|30|{{if:c==1|50|{{if:c==2|40|{{if:c==3|80|{{if:c==4|60|{{if:c==5|25|{{if:c==6|100|45}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.4|{{if:c==1|0.3|{{if:c==2|0.25|{{if:c==3|0.1|{{if:c==4|0.35|{{if:c==5|0.6|{{if:c==6|0.2|0.7}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|8|{{if:c==1|10|{{if:c==2|6|{{if:c==3|4|{{if:c==4|15|{{if:c==5|11|{{if:c==6|14|26}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "m",
+					"expression": "{{if:c==0|16|{{if:c==1|20|{{if:c==2|15|{{if:c==3|13|{{if:c==4|27|{{if:c==5|19|{{if:c==6|27|36}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.956|{{if:c==1|0.960|{{if:c==2|0.957|{{if:c==3|0.965|{{if:c==4|0.964|{{if:c==5|0.966|{{if:c==6|0.953|0.972}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.906|{{if:c==1|0.921|{{if:c==2|0.904|{{if:c==3|0.912|{{if:c==4|0.934|{{if:c==5|0.922|{{if:c==6|0.920|0.945}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-1}}",
+							"label": "Contraire mal écrit",
+							"message": "Le contraire de $X\\geqslant k$ est $X\\leqslant k-1$, pas $X\\leqslant k$."
+						},
+						{
+							"answer": "{{eval:k+1}}",
+							"label": "Un rang trop loin",
+							"message": "Pour cette valeur, $P(X\\geqslant k)$ est déjà passée sous $0{,}95$."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "P(X ⩽ k)",
+							"message": "Tu as cherché avec $P(X\\leqslant k)$ : ici, c'est $P(X\\geqslant k)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\geqslant k)=1-P(X\\leqslant k-1)$.",
+					"$P(X\\geqslant{{k}})\\approx{{u}}$ et $P(X\\geqslant{{eval:k+1}})\\approx{{v}}$ : le plus grand entier est ${{k}}$."
+				]
+			},
+			"hint": "Écris $P(X\\geqslant k)$ avec l'évènement contraire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire mal écrit",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de $X\\geqslant k$ est $X\\leqslant k-1$, pas $X\\leqslant k$."
+			}
+		},
+		{
+			"description": "Un rang trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette valeur, $P(X\\geqslant k)$ est déjà passée sous $0{,}95$."
+			}
+		},
+		{
+			"description": "P(X ⩽ k)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché avec $P(X\\leqslant k)$ : ici, c'est $P(X\\geqslant k)$."
+			}
+		}
+	]
+}

@@ -1,0 +1,140 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TSPE-511"
+	},
+	"title": "Résoudre un problème avec une loi binomiale : cas 2",
+	"description": "Stock à prévoir.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Il entre ${{n}}$ clients par jour dans une boutique. Chacun achète un vase avec la probabilité ${{p}}$, indépendamment des autres. $X$ est le nombre de vases demandés dans la journée.\n\nLe plus petit stock de vases pour satisfaire toute la demande de la journée avec une probabilité d'au moins ${{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..4"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|60|{{if:c==1|80|{{if:c==2|50|{{if:c==3|120|40}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.3|{{if:c==1|0.2|{{if:c==2|0.1|{{if:c==3|0.15|0.25}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|0.95|{{if:c==1|0.9|{{if:c==2|0.95|{{if:c==3|0.95|0.9}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|24|{{if:c==1|21|{{if:c==2|9|{{if:c==3|25|14}}}}}}}}"
+				},
+				{
+					"name": "m",
+					"expression": "{{if:c==0|18|{{if:c==1|16|{{if:c==2|5|{{if:c==3|18|10}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.937|{{if:c==1|0.893|{{if:c==2|0.942|{{if:c==3|0.947|0.897}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.964|{{if:c==1|0.934|{{if:c==2|0.975|{{if:c==3|0.968|0.946}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-1}}",
+							"label": "Rang juste avant",
+							"message": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Nombre moyen",
+							"message": "C'est la demande moyenne : une fois sur deux environ, elle est dépassée."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Tous",
+							"message": "Il est très peu probable que tous les clients achètent un vase : un stock plus petit suffit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$. On cherche le plus petit entier $k$ tel que $P(X\\leqslant k)\\geqslant{{s}}$.",
+					"$P(X\\leqslant{{eval:k-1}})\\approx{{u}}$ et $P(X\\leqslant{{k}})\\approx{{v}}$ : il en faut ${{k}}$."
+				]
+			},
+			"hint": "Quelle loi suit $X$ ? Traduis la phrase par une condition sur $P(X\\leqslant k)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+			}
+		},
+		{
+			"description": "Nombre moyen",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la demande moyenne : une fois sur deux environ, elle est dépassée."
+			}
+		},
+		{
+			"description": "Tous",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il est très peu probable que tous les clients achètent un vase : un stock plus petit suffit."
+			}
+		}
+	]
+}

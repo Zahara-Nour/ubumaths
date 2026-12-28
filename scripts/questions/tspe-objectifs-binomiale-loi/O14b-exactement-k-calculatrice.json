@@ -1,0 +1,249 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-510"
+	},
+	"title": "Calculer la probabilité d'avoir exactement k succès : cas 2",
+	"description": "Situation concrète, n et p à trouver, calculatrice.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une graine germe avec la probabilité ${{eval:t/20;d}}$, indépendamment des autres. On en sème ${{n}}$. Arrondis au millième.\n\nLa probabilité qu'exactement ${{k}}$ graines germent est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "5|6|7|8|12|13|14|15"
+				}
+			],
+			"conditions": [
+				"binom(n,k)*(t/20)^k*(1-(t/20))^(n-k) >= 0.02",
+				"(t/20)^k*(1-(t/20))^(n-k) >= 0.002",
+				"2*k != n",
+				"k < n"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)*(t/20)^k*(1-(t/20))^(n-k);a3}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((t/20)^k*(1-(t/20))^(n-k)))/1000}}",
+							"label": "Coefficient oublié",
+							"message": "C'est la probabilité d'un seul chemin : multiplie par le nombre de chemins."
+						},
+						{
+							"answer": "{{eval:round(1000*(binom(n,k)*(1-(t/20))^k*(t/20)^(n-k)))/1000}}",
+							"label": "Succès et échecs échangés",
+							"message": "Tu as échangé les probabilités du succès et de l'échec : relis ce que l'on compte."
+						},
+						{
+							"answer": "{{eval:round(1000*(binom(n,k)*(t/20)^k))/1000}}",
+							"label": "Échecs oubliés",
+							"message": "Les autres épreuves sont des échecs : leur probabilité compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de graines qui germent suit la loi $\\mathcal{B}({{n}}\\,;{{eval:t/20;d}})$.",
+					"$P(X={{k}})=\\dbinom{ {{n}} }{ {{k}} }\\times{{eval:(t/20);d}}^{ {{k}} }\\times{{eval:1-(t/20);d}}^{ {{eval:n-k}} }\\approx{{eval:binom(n,k)*(t/20)^k*(1-(t/20))^(n-k);a3}}$."
+				]
+			},
+			"hint": "Nomme $X$ : que compte-t-on ? Donne ensuite $n$ et $p$."
+		},
+		{
+			"statement": "Un joueur **rate** un tir avec la probabilité ${{eval:t/20;d}}$, indépendamment des autres tirs. Il fait ${{n}}$ tirs. Arrondis au millième.\n\nLa probabilité qu'il réussisse exactement ${{k}}$ tirs est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "5|6|7|8|12|13"
+				}
+			],
+			"conditions": [
+				"binom(n,k)*(1-t/20)^k*(1-(1-t/20))^(n-k) >= 0.02",
+				"(1-t/20)^k*(1-(1-t/20))^(n-k) >= 0.002",
+				"2*k != n",
+				"k < n"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)*(1-t/20)^k*(1-(1-t/20))^(n-k);a3}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-t/20)^k*(1-(1-t/20))^(n-k)))/1000}}",
+							"label": "Coefficient oublié",
+							"message": "C'est la probabilité d'un seul chemin : multiplie par le nombre de chemins."
+						},
+						{
+							"answer": "{{eval:round(1000*(binom(n,k)*(1-(1-t/20))^k*(1-t/20)^(n-k)))/1000}}",
+							"label": "Succès et échecs échangés",
+							"message": "Tu as échangé les probabilités du succès et de l'échec : relis ce que l'on compte."
+						},
+						{
+							"answer": "{{eval:round(1000*(binom(n,k)*(1-t/20)^k))/1000}}",
+							"label": "Échecs oubliés",
+							"message": "Les autres épreuves sont des échecs : leur probabilité compte aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On compte les tirs réussis : $p=1-{{eval:t/20;d}}={{eval:1-t/20;d}}$.",
+					"Le nombre $X$ de tirs réussis suit la loi $\\mathcal{B}({{n}}\\,;{{eval:1-t/20;d}})$.",
+					"$P(X={{k}})=\\dbinom{ {{n}} }{ {{k}} }\\times{{eval:(1-t/20);d}}^{ {{k}} }\\times{{eval:1-(1-t/20);d}}^{ {{eval:n-k}} }\\approx{{eval:binom(n,k)*(1-t/20)^k*(1-(1-t/20))^(n-k);a3}}$."
+				]
+			},
+			"hint": "Nomme $X$ : que compte-t-on ? Donne ensuite $n$ et $p$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "11",
+				"k": "2",
+				"t": "6"
+			},
+			"answers": ["0{,}200"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "11",
+				"k": "2",
+				"t": "6"
+			},
+			"answers": ["0{,}004"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul chemin : multiplie par le nombre de chemins."
+			}
+		},
+		{
+			"description": "Succès et échecs échangés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "11",
+				"k": "2",
+				"t": "6"
+			},
+			"answers": ["0{,}001"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les probabilités du succès et de l'échec : relis ce que l'on compte."
+			}
+		},
+		{
+			"description": "Échecs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "11",
+				"k": "2",
+				"t": "6"
+			},
+			"answers": ["4{,}950"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les autres épreuves sont des échecs : leur probabilité compte aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"k": "5",
+				"t": "13"
+			},
+			"answers": ["0{,}047"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"k": "5",
+				"t": "13"
+			},
+			"answers": ["0{,}002"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul chemin : multiplie par le nombre de chemins."
+			}
+		},
+		{
+			"description": "Succès et échecs échangés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"k": "5",
+				"t": "13"
+			},
+			"answers": ["0{,}298"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les probabilités du succès et de l'échec : relis ce que l'on compte."
+			}
+		},
+		{
+			"description": "Échecs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"k": "5",
+				"t": "13"
+			},
+			"answers": ["0{,}110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les autres épreuves sont des échecs : leur probabilité compte aussi."
+			}
+		}
+	]
+}

@@ -1,0 +1,395 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-506"
+	},
+	"title": "Compléter l'arbre d'épreuves indépendantes",
+	"description": "Trois épreuves différentes, probabilités à trouver dans l'énoncé.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance une pièce truquée qui tombe sur pile avec la probabilité ${{eval:a/10;d}}$, puis un dé équilibré à six faces, puis on tire une boule dans une urne qui contient ${{r}}$ boules rouges et ${{b}}$ boules noires. On note $P$ « pile », $S$ « obtenir $6$ » et $R$ « la boule est rouge ».\n\n```probtree\nP:{{eval:a/10;d}}\n  S:x\n    R:y\n    \\overline{R}:?\n  \\overline{S}:?\n    R:y\n    \\overline{R}:?\n\\overline{P}:z\n  S:t\n    R:y\n    \\overline{R}:?\n  \\overline{S}:?\n    R:y\n    \\overline{R}:?\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$x=?$\n\n$y=?$\n\n$z=?$\n\n$t=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["a != 5", "r != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5/6}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de ne pas obtenir 6."
+						},
+						{
+							"answer": "{{eval:a/60}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r/(r+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/b}}",
+							"label": "Rouges sur noires",
+							"message": "Divise par le nombre total de boules, pas par le nombre de noires."
+						},
+						{
+							"answer": "{{eval:b/(r+b)}}",
+							"label": "Mauvaise couleur",
+							"message": "C'est la probabilité de tirer une boule noire."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-a/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/10}}",
+							"label": "Branche recopiée",
+							"message": "Les deux branches d'un même nœud ont pour somme 1."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5/6}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de ne pas obtenir 6."
+						},
+						{
+							"answer": "{{eval:(10-a)/60}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pièce : $z=1-{{eval:a/10;d}}={{eval:1-a/10;d}}$.",
+					"Dé : le résultat de la pièce n'y change rien, donc $x=t=\\dfrac{1}{6}$.",
+					"Urne : ${{r}}$ boules rouges parmi ${{eval:r+b}}$, donc $y={{eval:r/(r+b)}}$."
+				]
+			},
+			"hint": "Les épreuves sont indépendantes : que peux-tu dire des branches d'un même niveau ?"
+		},
+		{
+			"statement": "Inès tire un penalty, puis un lancer franc, puis une fléchette ; les trois épreuves sont indépendantes. Elle réussit le penalty avec la probabilité ${{eval:a/10;d}}$, elle **rate** le lancer franc avec la probabilité ${{eval:b/10;d}}$, et elle met la fléchette au centre une fois sur ${{k}}$. On note $F$, $L$ et $C$ ses trois réussites.\n\n```probtree\nF:{{eval:a/10;d}}\n  L:x\n    C:y\n    \\overline{C}:?\n  \\overline{L}:?\n    C:y\n    \\overline{C}:?\n\\overline{F}:z\n  L:t\n    C:y\n    \\overline{C}:?\n  \\overline{L}:?\n    C:y\n    \\overline{C}:?\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$x=?$\n\n$y=?$\n\n$z=?$\n\n$t=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "4|5|8"
+				}
+			],
+			"conditions": ["a != 5", "a+b != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-b/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/10}}",
+							"label": "Échec au lieu de réussite",
+							"message": "L'énoncé donne la probabilité de rater : la branche L porte celle de réussir."
+						},
+						{
+							"answer": "{{eval:a*(10-b)/100}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1/k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-1/k}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de ne pas toucher le centre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-a/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/10}}",
+							"label": "Branche recopiée",
+							"message": "Les deux branches d'un même nœud ont pour somme 1."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-b/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/10}}",
+							"label": "Échec au lieu de réussite",
+							"message": "L'énoncé donne la probabilité de rater : la branche L porte celle de réussir."
+						},
+						{
+							"answer": "{{eval:(10-a)*(10-b)/100}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Penalty : $z=1-{{eval:a/10;d}}={{eval:1-a/10;d}}$.",
+					"Lancer franc : elle le rate avec la probabilité ${{eval:b/10;d}}$, donc elle le réussit avec la probabilité $x=t={{eval:1-b/10;d}}$.",
+					"Fléchette : une fois sur ${{k}}$, donc $y={{eval:1/k}}$."
+				]
+			},
+			"hint": "Les épreuves sont indépendantes : que peux-tu dire des branches d'un même niveau ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{1}{3}", "\\frac{3}{5}", "\\frac{1}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{5}{6}", "\\frac{1}{3}", "\\frac{3}{5}", "\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne pas obtenir 6."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{15}", "\\frac{1}{3}", "\\frac{3}{5}", "\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+			}
+		},
+		{
+			"description": "Rouges sur noires",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{1}{2}", "\\frac{3}{5}", "\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par le nombre total de boules, pas par le nombre de noires."
+			}
+		},
+		{
+			"description": "Mauvaise couleur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{2}{3}", "\\frac{3}{5}", "\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule noire."
+			}
+		},
+		{
+			"description": "Branche recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{1}{3}", "\\frac{2}{5}", "\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux branches d'un même nœud ont pour somme 1."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{1}{3}", "\\frac{3}{5}", "\\frac{5}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne pas obtenir 6."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"r": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{1}{6}", "\\frac{1}{3}", "\\frac{3}{5}", "\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{1}{5}", "\\frac{7}{10}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Échec au lieu de réussite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\frac{3}{10}", "\\frac{1}{5}", "\\frac{7}{10}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé donne la probabilité de rater : la branche L porte celle de réussir."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\frac{21}{100}", "\\frac{1}{5}", "\\frac{7}{10}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{4}{5}", "\\frac{7}{10}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne pas toucher le centre."
+			}
+		},
+		{
+			"description": "Branche recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{1}{5}", "\\frac{3}{10}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux branches d'un même nœud ont pour somme 1."
+			}
+		},
+		{
+			"description": "Échec au lieu de réussite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{1}{5}", "\\frac{7}{10}", "\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé donne la probabilité de rater : la branche L porte celle de réussir."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{1}{5}", "\\frac{7}{10}", "\\frac{49}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+			}
+		}
+	]
+}

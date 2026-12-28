@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-615"
+	},
+	"title": "Probabilité d'une issue, épreuves qui ne sont pas indépendantes : cas 1",
+	"description": "Trois tirages sans remise, sans arbre donné.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges ($R$) et ${{b}}$ boules blanches ($B$). On tire trois boules, l'une après l'autre, **sans remise**. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de l'issue $(R\\,;R\\,;B)$ est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..7"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["r != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*(r-1)*b/((r+b)*(r+b-1)*(r+b-2))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2*b/(r+b)^3}}",
+							"label": "Avec remise",
+							"message": "Sans remise, il reste un élément de moins après chaque tirage."
+						},
+						{
+							"answer": "{{eval:r*(r-1)*b/(r+b)^3}}",
+							"label": "Total inchangé",
+							"message": "Le nombre total diminue aussi à chaque tirage."
+						},
+						{
+							"answer": "{{eval:3*r*(r-1)*b/((r+b)*(r+b-1)*(r+b-2))}}",
+							"label": "Tous les ordres",
+							"message": "L'ordre est imposé : un seul chemin convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rouge : ${{r}}$ parmi ${{eval:r+b}}$. Puis rouge : ${{eval:r-1}}$ parmi ${{eval:r+b-1}}$. Puis blanche : ${{b}}$ parmi ${{eval:r+b-2}}$.",
+					"$\\dfrac{ {{r}} }{ {{eval:r+b}} }\\times\\dfrac{ {{eval:r-1}} }{ {{eval:r+b-1}} }\\times\\dfrac{ {{b}} }{ {{eval:r+b-2}} }={{eval:r*(r-1)*b/((r+b)*(r+b-1)*(r+b-2))}}$."
+				]
+			},
+			"hint": "Après chaque tirage, combien d'éléments reste-t-il, et combien de chaque sorte ?"
+		},
+		{
+			"statement": "Une boîte contient ${{r}}$ chocolats noirs ($N$) et ${{b}}$ chocolats au lait ($L$). Lou en mange trois, pris au hasard l'un après l'autre. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de l'issue $(N\\,;L\\,;L)$ est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..7"
+				},
+				{
+					"name": "b",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["r != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*b*(b-1)/((r+b)*(r+b-1)*(r+b-2))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*b^2/(r+b)^3}}",
+							"label": "Avec remise",
+							"message": "Sans remise, il reste un élément de moins après chaque tirage."
+						},
+						{
+							"answer": "{{eval:r*b*(b-1)/(r+b)^3}}",
+							"label": "Total inchangé",
+							"message": "Le nombre total diminue aussi à chaque tirage."
+						},
+						{
+							"answer": "{{eval:3*r*b*(b-1)/((r+b)*(r+b-1)*(r+b-2))}}",
+							"label": "Tous les ordres",
+							"message": "L'ordre est imposé : un seul chemin convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Noir : ${{r}}$ parmi ${{eval:r+b}}$. Puis au lait : ${{b}}$ parmi ${{eval:r+b-1}}$. Puis au lait : ${{eval:b-1}}$ parmi ${{eval:r+b-2}}$.",
+					"$\\dfrac{ {{r}} }{ {{eval:r+b}} }\\times\\dfrac{ {{b}} }{ {{eval:r+b-1}} }\\times\\dfrac{ {{eval:b-1}} }{ {{eval:r+b-2}} }={{eval:r*b*(b-1)/((r+b)*(r+b-1)*(r+b-2))}}$."
+				]
+			},
+			"hint": "Après chaque tirage, combien d'éléments reste-t-il, et combien de chaque sorte ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"answers": ["\\frac{10}{63}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"answers": ["\\frac{100}{729}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans remise, il reste un élément de moins après chaque tirage."
+			}
+		},
+		{
+			"description": "Total inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"answers": ["\\frac{80}{729}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre total diminue aussi à chaque tirage."
+			}
+		},
+		{
+			"description": "Tous les ordres",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "4"
+			},
+			"answers": ["\\frac{10}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre est imposé : un seul chemin convient."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "5"
+			},
+			"answers": ["\\frac{10}{63}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "5"
+			},
+			"answers": ["\\frac{100}{729}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans remise, il reste un élément de moins après chaque tirage."
+			}
+		},
+		{
+			"description": "Total inchangé",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "5"
+			},
+			"answers": ["\\frac{80}{729}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre total diminue aussi à chaque tirage."
+			}
+		},
+		{
+			"description": "Tous les ordres",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "5"
+			},
+			"answers": ["\\frac{10}{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre est imposé : un seul chemin convient."
+			}
+		}
+	]
+}

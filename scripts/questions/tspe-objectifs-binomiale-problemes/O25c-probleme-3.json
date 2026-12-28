@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TSPE-511"
+	},
+	"title": "Résoudre un problème avec une loi binomiale : cas 3",
+	"description": "Tester une pièce, puis conclure.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour tester une pièce, on la lance ${{n}}$ fois. Si elle est équilibrée, le nombre $X$ de « pile » suit la loi $\\mathcal{B}({{n}}\\,;0{,}5)$. On appelle $a$ le plus petit entier tel que $P(X\\leqslant a)>0{,}025$ et $b$ le plus petit entier tel que $P(X\\leqslant b)\\geqslant0{,}975$. Si le nombre de « pile » n'est pas dans $[a\\,;b]$, on juge la pièce truquée.\n\n$a=?$ et $b=?$\n\nOn obtient ${{o}}$ fois « pile ». Que conclure ?\n\n```choix\n- On juge la pièce truquée, avec un petit risque de se tromper.\n- Rien ne permet de juger la pièce truquée.\n- La pièce est équilibrée, c'est prouvé.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..11"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|50|{{if:c==1|50|{{if:c==2|80|{{if:c==3|80|{{if:c==4|100|{{if:c==5|100|{{if:c==6|150|{{if:c==7|150|{{if:c==8|200|{{if:c==9|200|{{if:c==10|400|400}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|18|{{if:c==1|18|{{if:c==2|31|{{if:c==3|31|{{if:c==4|40|{{if:c==5|40|{{if:c==6|63|{{if:c==7|63|{{if:c==8|86|{{if:c==9|86|{{if:c==10|180|180}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{if:c==0|32|{{if:c==1|32|{{if:c==2|49|{{if:c==3|49|{{if:c==4|60|{{if:c==5|60|{{if:c==6|87|{{if:c==7|87|{{if:c==8|114|{{if:c==9|114|{{if:c==10|220|220}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "o",
+					"expression": "{{if:c==0|34|{{if:c==1|30|{{if:c==2|51|{{if:c==3|47|{{if:c==4|62|{{if:c==5|58|{{if:c==6|89|{{if:c==7|85|{{if:c==8|116|{{if:c==9|112|{{if:c==10|222|218}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0|{{if:c==1|1|{{if:c==2|0|{{if:c==3|1|{{if:c==4|0|{{if:c==5|1|{{if:c==6|0|{{if:c==7|1|{{if:c==8|0|{{if:c==9|1|{{if:c==10|0|1}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-1}}",
+							"label": "Rang juste avant",
+							"message": "À ce rang, $P(X\\leqslant a)$ ne dépasse pas encore $0{,}025$."
+						},
+						{
+							"answer": "{{eval:n/2}}",
+							"label": "Milieu",
+							"message": "C'est le nombre moyen de « pile » : l'intervalle l'entoure."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-1}}",
+							"label": "Rang juste avant",
+							"message": "À ce rang, $P(X\\leqslant b)$ n'atteint pas encore $0{,}975$."
+						},
+						{
+							"answer": "{{eval:b+1}}",
+							"label": "Un rang trop loin",
+							"message": "Ce rang convient, mais un entier plus petit convient déjà."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-w}}",
+							"label": "Mauvaise décision",
+							"message": "Regarde si le nombre observé est dans l'intervalle ou en dehors."
+						},
+						{
+							"answer": "2",
+							"label": "Preuve",
+							"message": "Un test ne prouve pas que la pièce est équilibrée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À la calculatrice, $a={{a}}$ et $b={{b}}$.",
+					"On compare ${{o}}$ à l'intervalle $[{{a}}\\,;{{b}}]$ : {{if:w==0|il n'y est pas, on juge la pièce truquée. Le risque de se tromper est d'au plus $5~\\%$|il y est, donc rien ne permet de juger la pièce truquée. Cela ne prouve pas qu'elle est équilibrée}}."
+				]
+			},
+			"hint": "Cherche d'abord les deux bornes. Le nombre observé est-il entre elles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["40", "60", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["39", "60", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, $P(X\\leqslant a)$ ne dépasse pas encore $0{,}025$."
+			}
+		},
+		{
+			"description": "Milieu",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["50", "60", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de « pile » : l'intervalle l'entoure."
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["40", "59", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, $P(X\\leqslant b)$ n'atteint pas encore $0{,}975$."
+			}
+		},
+		{
+			"description": "Un rang trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["40", "61", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rang convient, mais un entier plus petit convient déjà."
+			}
+		},
+		{
+			"description": "Mauvaise décision",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["40", "60", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si le nombre observé est dans l'intervalle ou en dehors."
+			}
+		},
+		{
+			"description": "Preuve",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["40", "60", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un test ne prouve pas que la pièce est équilibrée."
+			}
+		}
+	]
+}

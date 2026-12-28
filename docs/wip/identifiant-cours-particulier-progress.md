@@ -14,10 +14,15 @@ _Mis à jour le 2026-12-28, après la mise en ligne._
 - **Fait depuis** : l'élève déjà passé en cours particulier a son identifiant, connexion vérifiée par David.
   Photos Google plus affichées (#4774, en ligne, v0.188.0) ; leurs liens effacés en prod pour les 70 élèves
   (#4779, migration `20261228130154` jouée le 2026-12-28).
-- **Prochaine action** : réponses de David ci-dessous, puis clore et archiver ce journal.
-- **En attente de David** : (1) effacer aussi les liens de 3 lignes d'`audit_logs` de comptes supprimés
-  (petite migration à part ; sinon purge à 730 jours) ; (2) une question de sécurité sur un cas plus
-  ancien, à lui reposer seule, avec un exemple (détail hors du dépôt, public).
+- **Prochaine action** : après la mise en ligne de #4792 (au prochain `deploy:prod`, sur demande de David),
+  clore et archiver ce journal ; tout le durable est déjà dans `docs/systeme/`.
+- **Fait aussi** : liens de 3 lignes d'audit de comptes supprimés effacés (#4791, migration `20261228163946`
+  jouée le 2026-12-28, accord de David).
+  Une ligne de création (2026-12-08) garde l'adresse et le nom d'un compte supprimé avant la règle D50 :
+  rien à faire, la purge hebdomadaire l'efface à 60 jours (février 2027). Le « 730 jours » noté avant était faux.
+- **Mergée** : #4792, « mot de passe oublié » reste au parent qui a inscrit l'élève (décision de David,
+  2026-12-28) ; aucune migration ; pas encore en ligne.
+- **En attente de David** : rien, sinon la mise en ligne.
 - **Pièges en cours** : ne jamais dire l'identifiant au parent d'un compte sans adresse d'élève confirmée (voir plus bas).
 - **Worktree / branche** : retirés.
 

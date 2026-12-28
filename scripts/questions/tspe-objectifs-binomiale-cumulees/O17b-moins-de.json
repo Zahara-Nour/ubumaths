@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-619"
+	},
+	"title": "Calculer P(X ⩽ k) à la calculatrice : cas 2",
+	"description": "« Moins de k », sans table.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une usine fabrique des ampoules ; chacune a un défaut avec la probabilité ${{p}}$, indépendamment des autres. On en prélève ${{n}}$. Arrondis au millième.\n\nLa probabilité que **moins de** ${{k}}$ ampoules aient un défaut est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..15"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|50|{{if:c==1|50|{{if:c==2|50|{{if:c==3|50|{{if:c==4|80|{{if:c==5|80|{{if:c==6|80|{{if:c==7|80|{{if:c==8|60|{{if:c==9|60|{{if:c==10|60|{{if:c==11|60|{{if:c==12|100|{{if:c==13|100|{{if:c==14|100|100}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.1|{{if:c==1|0.1|{{if:c==2|0.1|{{if:c==3|0.1|{{if:c==4|0.05|{{if:c==5|0.05|{{if:c==6|0.05|{{if:c==7|0.05|{{if:c==8|0.08|{{if:c==9|0.08|{{if:c==10|0.08|{{if:c==11|0.08|{{if:c==12|0.04|{{if:c==13|0.04|{{if:c==14|0.04|0.04}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|3|{{if:c==1|4|{{if:c==2|6|{{if:c==3|7|{{if:c==4|2|{{if:c==5|3|{{if:c==6|5|{{if:c==7|6|{{if:c==8|3|{{if:c==9|4|{{if:c==10|6|{{if:c==11|7|{{if:c==12|2|{{if:c==13|3|{{if:c==14|5|6}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.112|{{if:c==1|0.250|{{if:c==2|0.616|{{if:c==3|0.770|{{if:c==4|0.086|{{if:c==5|0.231|{{if:c==6|0.629|{{if:c==7|0.789|{{if:c==8|0.132|{{if:c==9|0.283|{{if:c==10|0.653|{{if:c==11|0.798|{{if:c==12|0.087|{{if:c==13|0.232|{{if:c==14|0.629|0.788}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.250|{{if:c==1|0.431|{{if:c==2|0.770|{{if:c==3|0.878|{{if:c==4|0.231|{{if:c==5|0.428|{{if:c==6|0.789|{{if:c==7|0.895|{{if:c==8|0.283|{{if:c==9|0.470|{{if:c==10|0.798|{{if:c==11|0.896|{{if:c==12|0.232|{{if:c==13|0.429|{{if:c==14|0.788|0.894}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.888|{{if:c==1|0.750|{{if:c==2|0.384|{{if:c==3|0.230|{{if:c==4|0.914|{{if:c==5|0.769|{{if:c==6|0.371|{{if:c==7|0.211|{{if:c==8|0.868|{{if:c==9|0.717|{{if:c==10|0.347|{{if:c==11|0.202|{{if:c==12|0.913|{{if:c==13|0.768|{{if:c==14|0.371|0.212}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.139|{{if:c==1|0.181|{{if:c==2|0.154|{{if:c==3|0.108|{{if:c==4|0.145|{{if:c==5|0.198|{{if:c==6|0.160|{{if:c==7|0.105|{{if:c==8|0.151|{{if:c==9|0.187|{{if:c==10|0.145|{{if:c==11|0.098|{{if:c==12|0.145|{{if:c==13|0.197|{{if:c==14|0.160|0.105}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Décalage d'un rang",
+							"message": "« Moins de » ne compte pas la valeur elle-même."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité d'en avoir au moins ce nombre."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité d'en avoir exactement ce nombre : on veut les valeurs plus petites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de succès suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"« Moins de ${{k}}$ » : $X<{{k}}$, c'est-à-dire $X\\leqslant{{eval:k-1}}$.",
+					"À la calculatrice, $P(X\\leqslant{{eval:k-1}})\\approx{{r}}$."
+				]
+			},
+			"hint": "La valeur ${{k}}$ est-elle comprise ? Écris l'évènement avec $X$ avant de calculer."
+		},
+		{
+			"statement": "Un archer touche la cible avec la probabilité ${{p}}$ à chaque tir, indépendamment des autres tirs. Il tire ${{n}}$ flèches. Arrondis au millième.\n\nLa probabilité que **moins de** ${{k}}$ flèches touchent la cible est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..15"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|20|{{if:c==1|20|{{if:c==2|20|{{if:c==3|20|{{if:c==4|25|{{if:c==5|25|{{if:c==6|25|{{if:c==7|25|{{if:c==8|30|{{if:c==9|30|{{if:c==10|30|{{if:c==11|30|{{if:c==12|24|{{if:c==13|24|{{if:c==14|24|24}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.7|{{if:c==1|0.7|{{if:c==2|0.7|{{if:c==3|0.7|{{if:c==4|0.6|{{if:c==5|0.6|{{if:c==6|0.6|{{if:c==7|0.6|{{if:c==8|0.8|{{if:c==9|0.8|{{if:c==10|0.8|{{if:c==11|0.8|{{if:c==12|0.75|{{if:c==13|0.75|{{if:c==14|0.75|0.75}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|12|{{if:c==1|13|{{if:c==2|15|{{if:c==3|16|{{if:c==4|13|{{if:c==5|14|{{if:c==6|16|{{if:c==7|17|{{if:c==8|22|{{if:c==9|23|{{if:c==10|25|{{if:c==11|26|{{if:c==12|16|{{if:c==13|17|{{if:c==14|19|20}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.113|{{if:c==1|0.228|{{if:c==2|0.584|{{if:c==3|0.762|{{if:c==4|0.154|{{if:c==5|0.268|{{if:c==6|0.575|{{if:c==7|0.726|{{if:c==8|0.129|{{if:c==9|0.239|{{if:c==10|0.572|{{if:c==11|0.745|{{if:c==12|0.121|{{if:c==13|0.234|{{if:c==14|0.578|0.753}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.228|{{if:c==1|0.392|{{if:c==2|0.762|{{if:c==3|0.893|{{if:c==4|0.268|{{if:c==5|0.414|{{if:c==6|0.726|{{if:c==7|0.846|{{if:c==8|0.239|{{if:c==9|0.393|{{if:c==10|0.745|{{if:c==11|0.877|{{if:c==12|0.234|{{if:c==13|0.393|{{if:c==14|0.753|0.885}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.887|{{if:c==1|0.772|{{if:c==2|0.416|{{if:c==3|0.238|{{if:c==4|0.846|{{if:c==5|0.732|{{if:c==6|0.425|{{if:c==7|0.274|{{if:c==8|0.871|{{if:c==9|0.761|{{if:c==10|0.428|{{if:c==11|0.255|{{if:c==12|0.879|{{if:c==13|0.766|{{if:c==14|0.422|0.247}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.114|{{if:c==1|0.164|{{if:c==2|0.179|{{if:c==3|0.130|{{if:c==4|0.114|{{if:c==5|0.147|{{if:c==6|0.151|{{if:c==7|0.120|{{if:c==8|0.111|{{if:c==9|0.154|{{if:c==10|0.172|{{if:c==11|0.133|{{if:c==12|0.112|{{if:c==13|0.159|{{if:c==14|0.176|0.132}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Décalage d'un rang",
+							"message": "« Moins de » ne compte pas la valeur elle-même."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité d'en avoir au moins ce nombre."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité d'en avoir exactement ce nombre : on veut les valeurs plus petites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de succès suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"« Moins de ${{k}}$ » : $X<{{k}}$, c'est-à-dire $X\\leqslant{{eval:k-1}}$.",
+					"À la calculatrice, $P(X\\leqslant{{eval:k-1}})\\approx{{r}}$."
+				]
+			},
+			"hint": "La valeur ${{k}}$ est-elle comprise ? Écris l'évènement avec $X$ avant de calculer."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}653"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}798"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Moins de » ne compte pas la valeur elle-même."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}347"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir au moins ce nombre."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir exactement ce nombre : on veut les valeurs plus petites."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}726"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}846"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Moins de » ne compte pas la valeur elle-même."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}274"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir au moins ce nombre."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir exactement ce nombre : on veut les valeurs plus petites."
+			}
+		}
+	]
+}

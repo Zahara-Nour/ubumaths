@@ -380,7 +380,7 @@ export async function acceptTransfer(
 	// Échec : l'élève garde sa connexion par adresse, la fiche propose « Créer un identifiant ».
 	const login = await giveLoginId(service, { studentId, firstname });
 	if (!login.ok) logger.warn(`[Élève ${studentId}] Sans identifiant : ${login.reason}`);
-	// Sans adresse d'élève, « mot de passe oublié » écrirait à ce parent : ne pas lui dire l'identifiant.
+	// Sans adresse d'élève : ne pas dire l'identifiant à une adresse peut-être mal tapée.
 	const loginIdForParent = login.ok && login.personalEmail ? login.loginId : null;
 	const carnet = await openCarnet(service, applied.class_id, {
 		id: applied.consent_id,

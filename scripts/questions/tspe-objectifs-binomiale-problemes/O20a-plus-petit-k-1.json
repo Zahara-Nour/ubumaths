@@ -1,0 +1,140 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TSPE-511"
+	},
+	"title": "Trouver le plus petit entier qui atteint un seuil : cas 1",
+	"description": "P(X ⩽ k) au moins égale à un seuil, sans table.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.\n\nLe plus petit entier $k$ tel que $P(X\\leqslant k)\\geqslant{{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..7"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|30|{{if:c==1|50|{{if:c==2|40|{{if:c==3|80|{{if:c==4|60|{{if:c==5|25|{{if:c==6|100|45}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.4|{{if:c==1|0.3|{{if:c==2|0.25|{{if:c==3|0.1|{{if:c==4|0.35|{{if:c==5|0.6|{{if:c==6|0.2|0.7}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|0.95|{{if:c==1|0.9|{{if:c==2|0.95|{{if:c==3|0.99|{{if:c==4|0.95|{{if:c==5|0.9|{{if:c==6|0.95|0.99}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|16|{{if:c==1|19|{{if:c==2|15|{{if:c==3|15|{{if:c==4|27|{{if:c==5|18|{{if:c==6|27|38}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "m",
+					"expression": "{{if:c==0|12|{{if:c==1|15|{{if:c==2|10|{{if:c==3|8|{{if:c==4|21|{{if:c==5|15|{{if:c==6|20|31}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.903|{{if:c==1|0.859|{{if:c==2|0.946|{{if:c==3|0.988|{{if:c==4|0.930|{{if:c==5|0.846|{{if:c==6|0.944|0.979}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.952|{{if:c==1|0.915|{{if:c==2|0.974|{{if:c==3|0.995|{{if:c==4|0.959|{{if:c==5|0.926|{{if:c==6|0.966|0.992}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-1}}",
+							"label": "Rang juste avant",
+							"message": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+						},
+						{
+							"answer": "{{eval:k+1}}",
+							"label": "Un rang trop loin",
+							"message": "Ce rang convient, mais un entier plus petit convient déjà."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Espérance",
+							"message": "C'est la valeur moyenne de $X$ : la probabilité de ne pas la dépasser est proche de $0{,}5$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À la calculatrice, on calcule $P(X\\leqslant k)$ pour des valeurs de $k$ de plus en plus grandes.",
+					"$P(X\\leqslant{{eval:k-1}})\\approx{{u}}$ et $P(X\\leqslant{{k}})\\approx{{v}}$ : le seuil ${{s}}$ est atteint pour $k={{k}}$."
+				]
+			},
+			"hint": "Affiche $P(X\\leqslant k)$ pour plusieurs valeurs de $k$ : quand passe-t-elle le seuil ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+			}
+		},
+		{
+			"description": "Un rang trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rang convient, mais un entier plus petit convient déjà."
+			}
+		},
+		{
+			"description": "Espérance",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur moyenne de $X$ : la probabilité de ne pas la dépasser est proche de $0{,}5$."
+			}
+		}
+	]
+}

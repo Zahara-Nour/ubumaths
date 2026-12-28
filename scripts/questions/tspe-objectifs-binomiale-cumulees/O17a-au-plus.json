@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-619"
+	},
+	"title": "Calculer P(X ⩽ k) à la calculatrice : cas 1",
+	"description": "« Au plus k », sans table.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Chaque client d'un magasin fait un achat avec la probabilité ${{p}}$, indépendamment des autres. Il entre ${{n}}$ clients. Arrondis au millième.\n\nLa probabilité qu'**au plus** ${{k}}$ clients fassent un achat est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..15"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|40|{{if:c==1|40|{{if:c==2|40|{{if:c==3|40|{{if:c==4|50|{{if:c==5|50|{{if:c==6|50|{{if:c==7|50|{{if:c==8|30|{{if:c==9|30|{{if:c==10|30|{{if:c==11|30|{{if:c==12|60|{{if:c==13|60|{{if:c==14|60|60}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.3|{{if:c==1|0.3|{{if:c==2|0.3|{{if:c==3|0.3|{{if:c==4|0.2|{{if:c==5|0.2|{{if:c==6|0.2|{{if:c==7|0.2|{{if:c==8|0.4|{{if:c==9|0.4|{{if:c==10|0.4|{{if:c==11|0.4|{{if:c==12|0.25|{{if:c==13|0.25|{{if:c==14|0.25|0.25}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|9|{{if:c==1|11|{{if:c==2|13|{{if:c==3|15|{{if:c==4|7|{{if:c==5|9|{{if:c==6|11|{{if:c==7|13|{{if:c==8|9|{{if:c==9|11|{{if:c==10|13|{{if:c==11|15|{{if:c==12|12|{{if:c==13|14|{{if:c==14|17|18}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.196|{{if:c==1|0.441|{{if:c==2|0.703|{{if:c==3|0.885|{{if:c==4|0.190|{{if:c==5|0.444|{{if:c==6|0.711|{{if:c==7|0.889|{{if:c==8|0.176|{{if:c==9|0.431|{{if:c==10|0.715|{{if:c==11|0.903|{{if:c==12|0.232|{{if:c==13|0.451|{{if:c==14|0.775|0.851}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.111|{{if:c==1|0.309|{{if:c==2|0.577|{{if:c==3|0.807|{{if:c==4|0.103|{{if:c==5|0.307|{{if:c==6|0.584|{{if:c==7|0.814|{{if:c==8|0.094|{{if:c==9|0.291|{{if:c==10|0.578|{{if:c==11|0.825|{{if:c==12|0.148|{{if:c==13|0.335|{{if:c==14|0.680|0.775}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.085|{{if:c==1|0.132|{{if:c==2|0.126|{{if:c==3|0.077|{{if:c==4|0.087|{{if:c==5|0.136|{{if:c==6|0.127|{{if:c==7|0.075|{{if:c==8|0.082|{{if:c==9|0.140|{{if:c==10|0.136|{{if:c==11|0.078|{{if:c==12|0.084|{{if:c==13|0.116|{{if:c==14|0.096|0.076}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.804|{{if:c==1|0.559|{{if:c==2|0.297|{{if:c==3|0.115|{{if:c==4|0.810|{{if:c==5|0.556|{{if:c==6|0.289|{{if:c==7|0.111|{{if:c==8|0.824|{{if:c==9|0.569|{{if:c==10|0.285|{{if:c==11|0.097|{{if:c==12|0.768|{{if:c==13|0.549|{{if:c==14|0.225|0.149}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Décalage d'un rang",
+							"message": "« Au plus » compte aussi la valeur elle-même."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité d'en avoir exactement ce nombre : additionne aussi les valeurs plus petites."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité d'en avoir plus : relis « au plus »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de succès suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"« Au plus ${{k}}$ » : $X\\leqslant{{k}}$.",
+					"À la calculatrice, $P(X\\leqslant{{k}})\\approx{{r}}$."
+				]
+			},
+			"hint": "La valeur ${{k}}$ est-elle comprise ? Écris l'évènement avec $X$ avant de calculer."
+		},
+		{
+			"statement": "Un archer touche la cible avec la probabilité ${{p}}$ à chaque tir, indépendamment des autres tirs. Il tire ${{n}}$ flèches. Arrondis au millième.\n\nLa probabilité qu'**au plus** ${{k}}$ flèches touchent la cible est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..15"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|20|{{if:c==1|20|{{if:c==2|20|{{if:c==3|20|{{if:c==4|25|{{if:c==5|25|{{if:c==6|25|{{if:c==7|25|{{if:c==8|30|{{if:c==9|30|{{if:c==10|30|{{if:c==11|30|{{if:c==12|24|{{if:c==13|24|{{if:c==14|24|24}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.7|{{if:c==1|0.7|{{if:c==2|0.7|{{if:c==3|0.7|{{if:c==4|0.6|{{if:c==5|0.6|{{if:c==6|0.6|{{if:c==7|0.6|{{if:c==8|0.8|{{if:c==9|0.8|{{if:c==10|0.8|{{if:c==11|0.8|{{if:c==12|0.75|{{if:c==13|0.75|{{if:c==14|0.75|0.75}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|12|{{if:c==1|13|{{if:c==2|15|{{if:c==3|16|{{if:c==4|13|{{if:c==5|14|{{if:c==6|16|{{if:c==7|17|{{if:c==8|22|{{if:c==9|23|{{if:c==10|25|{{if:c==11|26|{{if:c==12|16|{{if:c==13|17|{{if:c==14|19|20}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.228|{{if:c==1|0.392|{{if:c==2|0.762|{{if:c==3|0.893|{{if:c==4|0.268|{{if:c==5|0.414|{{if:c==6|0.726|{{if:c==7|0.846|{{if:c==8|0.239|{{if:c==9|0.393|{{if:c==10|0.745|{{if:c==11|0.877|{{if:c==12|0.234|{{if:c==13|0.393|{{if:c==14|0.753|0.885}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.113|{{if:c==1|0.228|{{if:c==2|0.584|{{if:c==3|0.762|{{if:c==4|0.154|{{if:c==5|0.268|{{if:c==6|0.575|{{if:c==7|0.726|{{if:c==8|0.129|{{if:c==9|0.239|{{if:c==10|0.572|{{if:c==11|0.745|{{if:c==12|0.121|{{if:c==13|0.234|{{if:c==14|0.578|0.753}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.114|{{if:c==1|0.164|{{if:c==2|0.179|{{if:c==3|0.130|{{if:c==4|0.114|{{if:c==5|0.147|{{if:c==6|0.151|{{if:c==7|0.120|{{if:c==8|0.111|{{if:c==9|0.154|{{if:c==10|0.172|{{if:c==11|0.133|{{if:c==12|0.112|{{if:c==13|0.159|{{if:c==14|0.176|0.132}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.772|{{if:c==1|0.608|{{if:c==2|0.238|{{if:c==3|0.107|{{if:c==4|0.732|{{if:c==5|0.586|{{if:c==6|0.274|{{if:c==7|0.154|{{if:c==8|0.761|{{if:c==9|0.607|{{if:c==10|0.255|{{if:c==11|0.123|{{if:c==12|0.766|{{if:c==13|0.607|{{if:c==14|0.247|0.115}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Décalage d'un rang",
+							"message": "« Au plus » compte aussi la valeur elle-même."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité d'en avoir exactement ce nombre : additionne aussi les valeurs plus petites."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité d'en avoir plus : relis « au plus »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de succès suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"« Au plus ${{k}}$ » : $X\\leqslant{{k}}$.",
+					"À la calculatrice, $P(X\\leqslant{{k}})\\approx{{r}}$."
+				]
+			},
+			"hint": "La valeur ${{k}}$ est-elle comprise ? Écris l'évènement avec $X$ avant de calculer."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}715"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}578"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au plus » compte aussi la valeur elle-même."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}136"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir exactement ce nombre : additionne aussi les valeurs plus petites."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}285"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir plus : relis « au plus »."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}846"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}726"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au plus » compte aussi la valeur elle-même."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir exactement ce nombre : additionne aussi les valeurs plus petites."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}154"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir plus : relis « au plus »."
+			}
+		}
+	]
+}

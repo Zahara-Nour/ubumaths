@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "TSPE-507"
+	},
+	"title": "Évènement et épreuves indépendantes : cas 2",
+	"description": "Au moins un succès, trois probabilités différentes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une maison a trois alarmes, qui fonctionnent indépendamment les unes des autres. En cas de vol, elles se déclenchent avec les probabilités ${{eval:a/10;d}}$, ${{eval:b/10;d}}$ et ${{eval:k/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'**au moins une** alarme se déclenche est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b", "b != k", "a != k", "a != 5", "b != 5", "k != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(10-a)*(10-b)*(10-k)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b*k/1000}}",
+							"label": "Les trois",
+							"message": "C'est la probabilité que cela arrive les trois fois."
+						},
+						{
+							"answer": "{{eval:(10-a)*(10-b)*(10-k)/1000}}",
+							"label": "Aucun",
+							"message": "C'est la probabilité de « aucun » : « au moins un » est son contraire."
+						},
+						{
+							"answer": "{{eval:1-a*b*k/1000}}",
+							"label": "Mauvais contraire",
+							"message": "Le contraire de « au moins un » est « aucun », pas « les trois »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins un » est « aucun ».",
+					"Aucun : ${{eval:1-a/10;d}}\\times{{eval:1-b/10;d}}\\times{{eval:1-k/10;d}}={{eval:(10-a)*(10-b)*(10-k)/1000;d}}$.",
+					"Au moins un : $1-{{eval:(10-a)*(10-b)*(10-k)/1000;d}}={{eval:1-(10-a)*(10-b)*(10-k)/1000;d}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		},
+		{
+			"statement": "Trois élèves cherchent un problème, chacun de son côté. Ils le résolvent avec les probabilités ${{eval:a/10;d}}$, ${{eval:b/10;d}}$ et ${{eval:k/10;d}}$, indépendamment les uns des autres. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que le problème soit résolu par **au moins un** élève est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b", "b != k", "a != k", "a != 5", "b != 5", "k != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(10-a)*(10-b)*(10-k)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b*k/1000}}",
+							"label": "Les trois",
+							"message": "C'est la probabilité que cela arrive les trois fois."
+						},
+						{
+							"answer": "{{eval:(10-a)*(10-b)*(10-k)/1000}}",
+							"label": "Aucun",
+							"message": "C'est la probabilité de « aucun » : « au moins un » est son contraire."
+						},
+						{
+							"answer": "{{eval:1-a*b*k/1000}}",
+							"label": "Mauvais contraire",
+							"message": "Le contraire de « au moins un » est « aucun », pas « les trois »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire de « au moins un » est « aucun ».",
+					"Aucun : ${{eval:1-a/10;d}}\\times{{eval:1-b/10;d}}\\times{{eval:1-k/10;d}}={{eval:(10-a)*(10-b)*(10-k)/1000;d}}$.",
+					"Au moins un : $1-{{eval:(10-a)*(10-b)*(10-k)/1000;d}}={{eval:1-(10-a)*(10-b)*(10-k)/1000;d}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{229}{250}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les trois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{63}{500}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que cela arrive les trois fois."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{21}{250}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de « aucun » : « au moins un » est son contraire."
+			}
+		},
+		{
+			"description": "Mauvais contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{437}{500}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins un » est « aucun », pas « les trois »."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"k": "7"
+			},
+			"answers": ["\\frac{116}{125}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les trois",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"k": "7"
+			},
+			"answers": ["\\frac{21}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que cela arrive les trois fois."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"k": "7"
+			},
+			"answers": ["\\frac{9}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de « aucun » : « au moins un » est son contraire."
+			}
+		},
+		{
+			"description": "Mauvais contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"k": "7"
+			},
+			"answers": ["\\frac{104}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins un » est « aucun », pas « les trois »."
+			}
+		}
+	]
+}

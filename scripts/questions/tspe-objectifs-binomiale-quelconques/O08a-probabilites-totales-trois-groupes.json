@@ -1,0 +1,262 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "TSPE-617"
+	},
+	"title": "Probabilités totales : cas 1",
+	"description": "Trois groupes, sans arbre donné.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une usine a trois machines. La machine $A$ fabrique ${{eval:10*v}}~\\%$ des pièces, la machine $B$ en fabrique ${{eval:10*w}}~\\%$ et la machine $C$ le reste. ${{d}}~\\%$ des pièces de $A$ sont défectueuses, ${{t}}~\\%$ de celles de $B$ et ${{u}}~\\%$ de celles de $C$. On prend une pièce au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que la pièce soit défectueuse est $?$.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "t",
+					"expression": "5..8"
+				},
+				{
+					"name": "u",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["v+w <= 8", "v != w", "u != d", "u != t", "v != 10-v-w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(v*d+w*t+(10-v-w)*u)/(10*100)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v*d/(10*100)}}",
+							"label": "Un seul chemin",
+							"message": "Tu n'as pris qu'un chemin : l'évènement est au bout de trois branches."
+						},
+						{
+							"answer": "{{eval:(d+t+u)/100}}",
+							"label": "Somme des pourcentages",
+							"message": "Multiplie d'abord chaque pourcentage par la part du groupe auquel il s'applique."
+						},
+						{
+							"answer": "{{eval:(d+t+u)/(3*100)}}",
+							"label": "Moyenne",
+							"message": "Les trois groupes n'ont pas la même taille : la moyenne simple ne convient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le troisième groupe représente ${{eval:100-10*v-10*w}}~\\%$ du total.",
+					"Formule des probabilités totales : ${{eval:v/10;d}}\\times{{eval:d/100;d}}+{{eval:w/10;d}}\\times{{eval:t/100;d}}+{{eval:(10-v-w)/10;d}}\\times{{eval:u/100;d}}={{eval:(v*d+w*t+(10-v-w)*u)/(10*100);d}}$."
+				]
+			},
+			"hint": "Combien de chemins mènent à cet évènement ? Dessine l'arbre si besoin."
+		},
+		{
+			"statement": "Dans un lycée, ${{eval:10*v}}~\\%$ des élèves sont en Seconde, ${{eval:10*w}}~\\%$ en Première et les autres en Terminale. ${{eval:10*d}}~\\%$ des élèves de Seconde viennent en bus, ${{eval:10*t}}~\\%$ de ceux de Première et ${{eval:10*u}}~\\%$ de ceux de Terminale. On choisit un élève au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que l'élève vienne en bus est $?$.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "t",
+					"expression": "5..6"
+				},
+				{
+					"name": "u",
+					"expression": "7..9"
+				}
+			],
+			"conditions": ["v+w <= 8", "v != w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(v*d+w*t+(10-v-w)*u)/(10*10)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v*d/(10*10)}}",
+							"label": "Un seul chemin",
+							"message": "Tu n'as pris qu'un chemin : l'évènement est au bout de trois branches."
+						},
+						{
+							"answer": "{{eval:(d+t+u)/10}}",
+							"label": "Somme des pourcentages",
+							"message": "Multiplie d'abord chaque pourcentage par la part du groupe auquel il s'applique."
+						},
+						{
+							"answer": "{{eval:(d+t+u)/(3*10)}}",
+							"label": "Moyenne",
+							"message": "Les trois groupes n'ont pas la même taille : la moyenne simple ne convient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le troisième groupe représente ${{eval:100-10*v-10*w}}~\\%$ du total.",
+					"Formule des probabilités totales : ${{eval:v/10;d}}\\times{{eval:d/10;d}}+{{eval:w/10;d}}\\times{{eval:t/10;d}}+{{eval:(10-v-w)/10;d}}\\times{{eval:u/10;d}}={{eval:(v*d+w*t+(10-v-w)*u)/(10*10);d}}$."
+				]
+			},
+			"hint": "Combien de chemins mènent à cet évènement ? Dessine l'arbre si besoin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"v": "2",
+				"w": "4",
+				"d": "1",
+				"t": "6",
+				"u": "2"
+			},
+			"answers": ["\\frac{17}{500}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 0,
+			"variables": {
+				"v": "2",
+				"w": "4",
+				"d": "1",
+				"t": "6",
+				"u": "2"
+			},
+			"answers": ["\\frac{1}{500}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pris qu'un chemin : l'évènement est au bout de trois branches."
+			}
+		},
+		{
+			"description": "Somme des pourcentages",
+			"variationIndex": 0,
+			"variables": {
+				"v": "2",
+				"w": "4",
+				"d": "1",
+				"t": "6",
+				"u": "2"
+			},
+			"answers": ["\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie d'abord chaque pourcentage par la part du groupe auquel il s'applique."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"v": "2",
+				"w": "4",
+				"d": "1",
+				"t": "6",
+				"u": "2"
+			},
+			"answers": ["\\frac{3}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois groupes n'ont pas la même taille : la moyenne simple ne convient pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "2",
+				"w": "1",
+				"d": "2",
+				"t": "5",
+				"u": "9"
+			},
+			"answers": ["\\frac{18}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 1,
+			"variables": {
+				"v": "2",
+				"w": "1",
+				"d": "2",
+				"t": "5",
+				"u": "9"
+			},
+			"answers": ["\\frac{1}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pris qu'un chemin : l'évènement est au bout de trois branches."
+			}
+		},
+		{
+			"description": "Somme des pourcentages",
+			"variationIndex": 1,
+			"variables": {
+				"v": "2",
+				"w": "1",
+				"d": "2",
+				"t": "5",
+				"u": "9"
+			},
+			"answers": ["\\frac{8}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie d'abord chaque pourcentage par la part du groupe auquel il s'applique."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 1,
+			"variables": {
+				"v": "2",
+				"w": "1",
+				"d": "2",
+				"t": "5",
+				"u": "9"
+			},
+			"answers": ["\\frac{8}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois groupes n'ont pas la même taille : la moyenne simple ne convient pas."
+			}
+		}
+	]
+}

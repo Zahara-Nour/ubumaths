@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TSPE-508"
+	},
+	"title": "Schéma de Bernoulli ou non : cas 1",
+	"description": "Une épreuve répétée de façon indépendante.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{n}}$ fois de suite un dé équilibré à six faces. On appelle succès « obtenir un $6$ ».\n\nEst-ce un schéma de Bernoulli ?\n\n```choix\n- Oui.\n- Non : les épreuves ne sont pas indépendantes.\n- Non : la probabilité du succès n'est pas la même à chaque épreuve.\n- Non : une épreuve a plus de deux issues possibles.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dépendance inexistante",
+							"message": "Le résultat d'une épreuve change-t-il les chances de la suivante ? Ici, non."
+						},
+						{
+							"answer": "2",
+							"label": "Changement inexistant",
+							"message": "La probabilité du succès reste la même d'une épreuve à l'autre."
+						},
+						{
+							"answer": "3",
+							"label": "Plus de deux issues",
+							"message": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque lancer a deux issues : « obtenir un $6$ » ou non. La probabilité du succès est toujours $\\dfrac{1}{6}$.",
+					"Les lancers sont indépendants : c'est un schéma de Bernoulli."
+				]
+			},
+			"hint": "Vérifie trois choses : deux issues, une même probabilité de succès, des épreuves indépendantes."
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges, ${{b}}$ boules vertes et $4$ boules bleues. On tire ${{n}}$ fois une boule, en la **remettant** à chaque fois. On appelle succès « la boule est rouge ».\n\nEst-ce un schéma de Bernoulli ?\n\n```choix\n- Oui.\n- Non : les épreuves ne sont pas indépendantes.\n- Non : la probabilité du succès n'est pas la même à chaque épreuve.\n- Non : une épreuve a plus de deux issues possibles.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "4..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dépendance inexistante",
+							"message": "La boule est remise : chaque tirage se fait dans la même urne."
+						},
+						{
+							"answer": "2",
+							"label": "Changement inexistant",
+							"message": "La boule est remise : la probabilité de tirer une rouge reste la même."
+						},
+						{
+							"answer": "3",
+							"label": "Plus de deux issues",
+							"message": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque tirage a deux issues : « rouge » ou « pas rouge », même s'il y a trois couleurs.",
+					"Avec remise, la probabilité du succès ne change pas et les tirages sont indépendants : c'est un schéma de Bernoulli."
+				]
+			},
+			"hint": "Vérifie trois choses : deux issues, une même probabilité de succès, des épreuves indépendantes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dépendance inexistante",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat d'une épreuve change-t-il les chances de la suivante ? Ici, non."
+			}
+		},
+		{
+			"description": "Changement inexistant",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité du succès reste la même d'une épreuve à l'autre."
+			}
+		},
+		{
+			"description": "Plus de deux issues",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "4",
+				"n": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dépendance inexistante",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "4",
+				"n": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est remise : chaque tirage se fait dans la même urne."
+			}
+		},
+		{
+			"description": "Changement inexistant",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "4",
+				"n": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est remise : la probabilité de tirer une rouge reste la même."
+			}
+		},
+		{
+			"description": "Plus de deux issues",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "4",
+				"n": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+			}
+		}
+	]
+}
