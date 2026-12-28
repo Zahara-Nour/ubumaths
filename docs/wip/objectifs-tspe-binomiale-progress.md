@@ -8,14 +8,14 @@ status: en cours, étape 3 (52 modèles écrits, brouillons à créer)
 
 ## Reprendre ici
 
-- **État** : liste des 25 objectifs et paquets des cinq groupes validés par David le 2026-12-28. Les 52 modèles neufs sont
-  écrits, simulés sans refus et joués en base locale ; PR des fichiers seuls.
-- **Prochaine action** : après le merge, David crée les brouillons dossier par dossier (`create-questions --dir <chemin absolu>
---publier`) ; puis commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : le lancement de la création des brouillons.
+- **État** : liste des 25 objectifs et paquets validés par David le 2026-12-28. Les 52 modèles neufs sont écrits et mergés
+  (#4793), pas encore en base de prod.
+- **Prochaine action** : une fois les brouillons créés par David, commiter les ids écrits dans les fichiers du worktree,
+  migration de rangement (`scripts/questions/migration-rangement.ts`), PR, puis relecture dans `/dev/modeles`.
+- **En attente de David** : lancer `create-questions --dir <chemin absolu du worktree> --publier` pour les cinq dossiers.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
