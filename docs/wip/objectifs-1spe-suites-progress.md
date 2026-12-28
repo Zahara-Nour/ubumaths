@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 en cours.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 et 2 validés, préparer « Suites arithmétiques ».
-- **En attente de David** : rien.
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 et 2 validés, « Suites arithmétiques » proposé, puis « Suites géométriques » (en miroir).
+- **En attente de David** : valider les paquets du groupe « Suites arithmétiques ».
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
@@ -151,3 +151,28 @@ Tle complémentaires). Donc rien n'est découpé sur place : les « Me tester »
 
 `97ef3367` (fonction associée) n'est dans aucun paquet : deux variations sur trois donnent f′, et la dérivation vient
 après les suites dans l'année. Il reste dans la préparation de Tle spé.
+
+**Suites arithmétiques : PROPOSÉ le 2026-12-28.** 16 modèles à créer.
+
+14. Reconnaître
+    - M'entraîner : `61e2ac1f`, `f63408c5`, `d2943133`, `55bb8507`, `86db3cc4`, `2e6b5733`.
+    - Me tester, à créer (les oui / non se devinent), « coche les suites arithmétiques » : parmi des formules
+      explicites ; parmi des relations de récurrence ; parmi des listes de premiers termes.
+15. Raison
+    - M'entraîner : `1315d326`, `c23840b6`, `8d4e5302`.
+    - Me tester : `c23840b6` (deux termes éloignés), `8d4e5302` (graphique) ; à créer : par la formule explicite.
+16. Terme général
+    - M'entraîner : `65e96f31`, `373fc5b4`, `0af4bf32`.
+    - Me tester, à créer : u₀ et la récurrence ; un terme de rang p ≥ 1 et la raison ; deux termes.
+17. N'importe quel terme
+    - M'entraîner : `7247dbb0`, `337d31c3`, `8ed02829`, `a8b51d16`.
+    - Me tester : `8ed02829` (rang plus grand) ; à créer : rang plus petit ; deux termes donnés, sans la raison.
+18. Sens de variation
+    - M'entraîner : `5cb7f6ce`.
+    - Me tester, à créer : premier terme et raison de signes contraires ; formule explicite b − an.
+19. Fonction affine
+    - M'entraîner : `bd27e002`.
+    - Me tester, à créer : de la fonction à u₀ et r ; de la suite à l'équation de la droite.
+20. Somme
+    - M'entraîner : `ef807ee9`, `252e85d9`, `d5f82a95`, `44b32cad`.
+    - Me tester : `ef807ee9` (1 + 2 + … + n) ; à créer : de u₀ à uₙ ; de uₚ à uₘ ; somme écrite avec ses termes.
