@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "1SPE-362"
+	},
+	"title": "Simuler une variable aléatoire en Python : cas 1",
+	"description": "Deux valeurs.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ prend la valeur ${{a}}$ avec la probabilité $0{,}{{p}}$ et la valeur $-{{b}}$ sinon. `random()` renvoie un nombre au hasard dans $[0\\,;\\,1[$. \n\nComplète la fonction `echantillon(n)`, qui simule $n$ fois $X$ et renvoie la liste des valeurs. Donne la valeur ${{a}}$ quand `u` est petit, $-{{b}}$ quand `u` est grand. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: echantillon\ndepart: |\n  from random import random\n\n  def echantillon(n):\n      L = []\n      for k in range(n):\n          u = random()\n          ...\n      return L\nsolution: |\n  from random import random\n\n  def echantillon(n):\n      L = []\n      for k in range(n):\n          u = random()\n          if u < 0.{{p}}:\n              L.append({{a}})\n          else:\n              L.append(-{{b}})\n      return L\nessais: echantillon(1) ; echantillon(5) ; echantillon(20) ; echantillon(200)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "2|3|4|6|7|8"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`u` est inférieur à $0{,}{{p}}$ avec la probabilité $0{,}{{p}}$ : `if u < 0.{{p}}:` puis `L.append({{a}})`.",
+					"Sinon : `else:` puis `L.append(-{{b}})`."
+				]
+			},
+			"hint": "Avec quelle probabilité `u` est-il inférieur à un nombre donné entre $0$ et $1$ ?"
+		}
+	],
+	"testSpecs": []
+}

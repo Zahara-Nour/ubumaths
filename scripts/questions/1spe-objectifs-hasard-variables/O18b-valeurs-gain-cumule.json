@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires",
+		"point": "1SPE-354"
+	},
+	"title": "Valeurs possibles d'une variable aléatoire : cas 2",
+	"description": "Gain cumulé sur deux épreuves.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On fait tourner deux fois une roue. À chaque tour, on gagne ${{a}}$ points ou on perd ${{b}}$ points. On note $G$ le total des points obtenus.\n\nL'ensemble des valeurs possibles de $G$ est $?$ (écris-le entre accolades).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-2*b}} ; {{eval:a-b}} ; {{eval:2*a}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:-b}} ; {{eval:a}} \\}",
+							"label": "Un seul tour",
+							"message": "Ce sont les valeurs pour un seul tour : la roue tourne deux fois."
+						},
+						{
+							"answer": "\\{ {{eval:-2*b}} ; {{eval:2*a}} \\}",
+							"label": "Résultats différents oubliés",
+							"message": "On peut aussi gagner à un tour et perdre à l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux gains : $2\\times{{a}}={{eval:2*a}}$. Un gain et une perte : ${{a}}-{{b}}={{eval:a-b}}$. Deux pertes : $-2\\times{{b}}={{eval:-2*b}}$.",
+					"Les valeurs possibles sont $\\{ {{eval:-2*b}} ; {{eval:a-b}} ; {{eval:2*a}} \\}$."
+				]
+			},
+			"hint": "Fais la liste des résultats des deux tours, puis le total de chacun."
+		},
+		{
+			"statement": "On fait tourner deux fois une roue. À chaque tour, elle s'arrête sur $0$, ${{a}}$ ou ${{b}}$ points. On note $G$ le total des points obtenus.\n\nL'ensemble des valeurs possibles de $G$ est $?$ (écris-le entre accolades).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "5..9"
+				}
+			],
+			"conditions": ["b != 2*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:0}} ; {{eval:a}} ; {{eval:2*a}} ; {{eval:b}} ; {{eval:a+b}} ; {{eval:2*b}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:0}} ; {{eval:a}} ; {{eval:b}} \\}",
+							"label": "Un seul tour",
+							"message": "Ce sont les valeurs pour un seul tour : la roue tourne deux fois."
+						},
+						{
+							"answer": "\\{ {{eval:0}} ; {{eval:2*a}} ; {{eval:2*b}} \\}",
+							"label": "Résultats différents oubliés",
+							"message": "Les deux tours peuvent donner des résultats différents."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On fait le tableau des totaux.\n\n| $+$ | $0$ | ${{a}}$ | ${{b}}$ |\n|---|---|---|---|\n| $0$ | $0$ | ${{a}}$ | ${{b}}$ |\n| ${{a}}$ | ${{a}}$ | ${{eval:2*a}}$ | ${{eval:a+b}}$ |\n| ${{b}}$ | ${{b}}$ | ${{eval:a+b}}$ | ${{eval:2*b}}$ |",
+					"Les valeurs possibles sont $\\{ {{eval:0}} ; {{eval:a}} ; {{eval:2*a}} ; {{eval:b}} ; {{eval:a+b}} ; {{eval:2*b}} \\}$."
+				]
+			},
+			"hint": "Fais un tableau : premier tour en ligne, second tour en colonne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["\\{ -4 ; 3 ; 10 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul tour",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["\\{ -2 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs pour un seul tour : la roue tourne deux fois."
+			}
+		},
+		{
+			"description": "Résultats différents oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["\\{ -4 ; 10 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On peut aussi gagner à un tour et perdre à l'autre."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\{ 0 ; 2 ; 4 ; 5 ; 7 ; 10 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul tour",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\{ 0 ; 2 ; 5 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les valeurs pour un seul tour : la roue tourne deux fois."
+			}
+		},
+		{
+			"description": "Résultats différents oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\{ 0 ; 4 ; 10 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux tours peuvent donner des résultats différents."
+			}
+		}
+	]
+}

@@ -1,0 +1,403 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-355"
+	},
+	"title": "Donner la loi d'une variable aléatoire : cas 1",
+	"description": "Gain après une mise.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient $20$ boules : ${{r}}$ rouges, ${{v}}$ vertes et des noires. On mise ${{m}}~\\unit{€}$, puis on tire une boule au hasard. Une rouge rapporte ${{a}}~\\unit{€}$, une verte ${{b}}~\\unit{€}$, une noire ne rapporte rien. On note $G$ le gain algébrique en euros, mise déduite.\n\nComplète la loi de $G$, valeurs dans l'ordre croissant. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n| $g$ | $?$ | $?$ | $?$ |\n|---|---|---|---|\n| $P(G=g)$ | $?$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "5..8"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "6..9"
+				},
+				{
+					"name": "a",
+					"expression": "10..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-m}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mise oubliée",
+							"message": "Avec une boule noire, le joueur a quand même perdu sa mise."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Signe",
+							"message": "Perdre sa mise donne un gain négatif."
+						},
+						{
+							"answer": "{{eval:a-m}}",
+							"label": "Ordre décroissant",
+							"message": "Range les valeurs de G dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b-m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Mise oubliée",
+							"message": "Tu as oublié de retirer la mise."
+						},
+						{
+							"answer": "{{eval:a-m}}",
+							"label": "Ordre",
+							"message": "Range les valeurs de G dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a-m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Mise oubliée",
+							"message": "Tu as oublié de retirer la mise."
+						},
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Ordre décroissant",
+							"message": "Range les valeurs de G dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(20-r-v)/20}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/20}}",
+							"label": "Boules rouges",
+							"message": "C'est la probabilité de tirer une boule rouge."
+						},
+						{
+							"answer": "{{eval:1/3}}",
+							"label": "Couleurs équiprobables",
+							"message": "Les trois couleurs n'ont pas la même probabilité : compte les boules."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:v/20}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/3}}",
+							"label": "Couleurs équiprobables",
+							"message": "Les trois couleurs n'ont pas la même probabilité : compte les boules."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r/20}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(20-r-v)/20}}",
+							"label": "Boules noires",
+							"message": "C'est la probabilité de tirer une boule noire."
+						},
+						{
+							"answer": "{{eval:1/3}}",
+							"label": "Couleurs équiprobables",
+							"message": "Les trois couleurs n'ont pas la même probabilité : compte les boules."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Noire : $0-{{m}}=-{{m}}$. Verte : ${{b}}-{{m}}={{eval:b-m}}$. Rouge : ${{a}}-{{m}}={{eval:a-m}}$.",
+					"Il y a $20-{{r}}-{{v}}={{eval:20-r-v}}$ boules noires.\n\n| $g$ | $-{{m}}$ | ${{eval:b-m}}$ | ${{eval:a-m}}$ |\n|---|---|---|---|\n| $P(G=g)$ | ${{eval:(20-r-v)/20}}$ | ${{eval:v/20}}$ | ${{eval:r/20}}$ |"
+				]
+			},
+			"hint": "Commence par le gain de chaque couleur, mise déduite, puis compte les boules."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "13", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mise oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["0", "5", "13", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec une boule noire, le joueur a quand même perdu sa mise."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["2", "5", "13", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Perdre sa mise donne un gain négatif."
+			}
+		},
+		{
+			"description": "Ordre décroissant",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["13", "5", "13", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs de G dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Mise oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "7", "13", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la mise."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "13", "13", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs de G dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Mise oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "15", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la mise."
+			}
+		},
+		{
+			"description": "Ordre décroissant",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "-2", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les valeurs de G dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "13", "0{,}55", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boules rouges",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "13", "\\frac{3}{20}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule rouge."
+			}
+		},
+		{
+			"description": "Couleurs équiprobables",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "13", "\\frac{1}{3}", "\\frac{3}{10}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois couleurs n'ont pas la même probabilité : compte les boules."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "13", "\\frac{11}{20}", "0{,}3", "\\frac{3}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Couleurs équiprobables",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "13", "\\frac{11}{20}", "\\frac{1}{3}", "\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois couleurs n'ont pas la même probabilité : compte les boules."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "13", "\\frac{11}{20}", "\\frac{3}{10}", "0{,}15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Boules noires",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "13", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{11}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule noire."
+			}
+		},
+		{
+			"description": "Couleurs équiprobables",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"v": "6",
+				"m": "2",
+				"b": "7",
+				"a": "15"
+			},
+			"answers": ["-2", "5", "13", "\\frac{11}{20}", "\\frac{3}{10}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois couleurs n'ont pas la même probabilité : compte les boules."
+			}
+		}
+	]
+}

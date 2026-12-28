@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-358"
+	},
+	"title": "Un jeu est-il favorable au joueur ?",
+	"description": "Calculer E(G), puis conclure.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient $10$ boules : une rouge, ${{b}}$ vertes et des noires. On mise ${{m}}~\\unit{€}$, puis on tire une boule au hasard. La rouge rapporte ${{a}}~\\unit{€}$, une verte ${{h}}~\\unit{€}$, une noire ne rapporte rien. On note $G$ le gain algébrique en euros, mise déduite. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(G)=?$\n\nCe jeu est :\n\n```choix\nmelanger: non\n- favorable au joueur\n- équitable\n- défavorable au joueur\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "h",
+					"expression": "2..4"
+				},
+				{
+					"name": "t",
+					"expression": "-1..1"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:10*m-b*h+t*k"
+				}
+			],
+			"conditions": ["a > 4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b*h-10*m)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b*h)/10}}",
+							"label": "Mise oubliée",
+							"message": "Tu as oublié de retirer la mise, payée à chaque partie."
+						},
+						{
+							"answer": "{{eval:a+h-m}}",
+							"label": "Probabilités oubliées",
+							"message": "Chaque gain doit être multiplié par sa probabilité."
+						},
+						{
+							"answer": "{{eval:(a+h-3*m)/3}}",
+							"label": "Couleurs équiprobables",
+							"message": "Les trois couleurs n'ont pas la même probabilité."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-(abs((a+b*h-10*m)+1)-abs((a+b*h-10*m)-1))/2}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Favorable",
+							"message": "Le jeu est favorable seulement si l'espérance du gain est strictement positive."
+						},
+						{
+							"answer": "1",
+							"label": "Équitable",
+							"message": "Le jeu est équitable seulement si l'espérance du gain est nulle."
+						},
+						{
+							"answer": "2",
+							"label": "Défavorable",
+							"message": "Le jeu est défavorable seulement si l'espérance du gain est strictement négative."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G$ vaut ${{eval:a-m}}$ (rouge, probabilité $0.1$), ${{eval:h-m}}$ (verte, ${{eval:b/10;d}}$) ou $-{{m}}$ (noire, ${{eval:(9-b)/10;d}}$).",
+					"$E(G)={{eval:a-m}}\\times0.1+{{eval:h-m;()}}\\times{{eval:b/10;d}}+(-{{m}})\\times{{eval:(9-b)/10;d}}={{eval:(a+b*h-10*m)/10;d}}$.",
+					"{{if:t>0|$E(G)>0$ : le jeu est favorable au joueur.}}{{if:t=0|$E(G)=0$ : le jeu est équitable.}}{{if:t<0|$E(G)<0$ : le jeu est défavorable au joueur.}}"
+				]
+			},
+			"hint": "Fais la loi de $G$, mise déduite, puis regarde le signe de l'espérance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "4",
+				"h": "2",
+				"t": "1",
+				"k": "5",
+				"a": "27"
+			},
+			"answers": ["\\frac{1}{2}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "4",
+				"h": "2",
+				"t": "1",
+				"k": "5",
+				"a": "27"
+			},
+			"answers": ["0{,}5", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mise oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "4",
+				"h": "2",
+				"t": "1",
+				"k": "5",
+				"a": "27"
+			},
+			"answers": ["\\frac{7}{2}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la mise, payée à chaque partie."
+			}
+		},
+		{
+			"description": "Probabilités oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "4",
+				"h": "2",
+				"t": "1",
+				"k": "5",
+				"a": "27"
+			},
+			"answers": ["26", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque gain doit être multiplié par sa probabilité."
+			}
+		},
+		{
+			"description": "Couleurs équiprobables",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "4",
+				"h": "2",
+				"t": "1",
+				"k": "5",
+				"a": "27"
+			},
+			"answers": ["\\frac{20}{3}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois couleurs n'ont pas la même probabilité."
+			}
+		},
+		{
+			"description": "Équitable",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "4",
+				"h": "2",
+				"t": "1",
+				"k": "5",
+				"a": "27"
+			},
+			"answers": ["\\frac{1}{2}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le jeu est équitable seulement si l'espérance du gain est nulle."
+			}
+		},
+		{
+			"description": "Défavorable",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "4",
+				"h": "2",
+				"t": "1",
+				"k": "5",
+				"a": "27"
+			},
+			"answers": ["\\frac{1}{2}", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le jeu est défavorable seulement si l'espérance du gain est strictement négative."
+			}
+		}
+	]
+}

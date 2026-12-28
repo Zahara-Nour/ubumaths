@@ -1,0 +1,129 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires",
+		"point": "1SPE-354"
+	},
+	"title": "Valeurs possibles d'une variable aléatoire : cas 1",
+	"description": "Gain dont il faut retirer la mise.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "À un jeu, on mise ${{m}}~\\unit{€}$ puis on tire une boule dans une urne. Une boule rouge rapporte ${{a}}~\\unit{€}$, une boule verte rapporte ${{b}}~\\unit{€}$ et une boule noire ne rapporte rien. On note $G$ le gain algébrique du joueur en euros, mise déduite.\n\nL'ensemble des valeurs possibles de $G$ est $?$ (écris-le entre accolades).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "10..20"
+				}
+			],
+			"conditions": ["b != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{eval:-m}} ; {{eval:b-m}} ; {{eval:a-m}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{eval:0}} ; {{eval:b}} ; {{eval:a}} \\}",
+							"label": "Mise oubliée",
+							"message": "Tu as oublié de retirer la mise, payée à chaque partie."
+						},
+						{
+							"answer": "\\{ {{eval:b-m}} ; {{eval:a-m}} \\}",
+							"label": "Perte oubliée",
+							"message": "Avec une boule noire, le joueur perd sa mise : c'est aussi un gain, négatif."
+						},
+						{
+							"answer": "\\{ {{eval:0}} ; {{eval:b-m}} ; {{eval:a-m}} \\}",
+							"label": "Zéro au lieu de la perte",
+							"message": "Avec une boule noire, le joueur ne reçoit rien, mais il a payé sa mise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Rouge : ${{a}}-{{m}}={{eval:a-m}}$. Verte : ${{b}}-{{m}}={{eval:b-m}}$. Noire : $0-{{m}}=-{{m}}$.",
+					"Les valeurs possibles sont $\\{ {{eval:-m}} ; {{eval:b-m}} ; {{eval:a-m}} \\}$."
+				]
+			},
+			"hint": "Pour chaque couleur, calcule ce que le joueur reçoit, moins ce qu'il a payé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "5",
+				"a": "12"
+			},
+			"answers": ["\\{ -3 ; 2 ; 9 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mise oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "5",
+				"a": "12"
+			},
+			"answers": ["\\{ 0 ; 5 ; 12 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la mise, payée à chaque partie."
+			}
+		},
+		{
+			"description": "Perte oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "5",
+				"a": "12"
+			},
+			"answers": ["\\{ 2 ; 9 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec une boule noire, le joueur perd sa mise : c'est aussi un gain, négatif."
+			}
+		},
+		{
+			"description": "Zéro au lieu de la perte",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3",
+				"b": "5",
+				"a": "12"
+			},
+			"answers": ["\\{ 0 ; 2 ; 9 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec une boule noire, le joueur ne reçoit rien, mais il a payé sa mise."
+			}
+		}
+	]
+}

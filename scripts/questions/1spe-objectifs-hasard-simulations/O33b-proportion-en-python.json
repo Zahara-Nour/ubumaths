@@ -1,0 +1,32 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "1SPE-365"
+	},
+	"title": "Écrire en Python la proportion de moyennes proches de l'espérance",
+	"description": "`moyenne(n)` est donnée, écrire `proportion(N, n)`.",
+	"grades": ["1_SPE"],
+	"level": 4,
+	"delay": 300,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ vaut $1$ avec la probabilité $0{,}5$ et $0$ sinon : son espérance est $\\mu=0{,}5$ et son écart type $\\sigma=0{,}5$. La fonction `moyenne(n)` ci-dessous simule un échantillon de taille $n$ de $X$ et renvoie sa moyenne $m$.\n\nÉcris la fonction `proportion(N, n)`, qui simule $N$ échantillons de taille $n$ et renvoie la proportion de ceux pour lesquels $|m-\\mu|\\leqslant\\dfrac{2\\sigma}{\\sqrt{n}}$. Appelle `moyenne(n)` une seule fois par échantillon. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: proportion\ndepart: |\n  from random import random\n  from math import sqrt\n\n  def moyenne(n):\n      S = 0\n      for k in range(n):\n          if random() < 0.5:\n              S = S + 1\n      return S / n\n\n  def proportion(N, n):\n      ...\nsolution: |\n  from random import random\n  from math import sqrt\n\n  def moyenne(n):\n      S = 0\n      for k in range(n):\n          if random() < 0.5:\n              S = S + 1\n      return S / n\n\n  def proportion(N, n):\n      c = 0\n      for j in range(N):\n          m = moyenne(n)\n          if abs(m - 0.5) <= 2 * 0.5 / sqrt(n):\n              c = c + 1\n      return c / N\nessais: proportion(1, 10) ; proportion(20, 10) ; proportion(100, 30) ; proportion(300, 50)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On compte les échantillons qui conviennent : `c = 0`, puis `for j in range(N):` et `m = moyenne(n)`.",
+					"La condition s'écrit `abs(m - 0.5) <= 2 * 0.5 / sqrt(n)` : on ajoute alors $1$ à `c`.",
+					"À la fin, la proportion est `c / N`."
+				]
+			},
+			"hint": "Utilise un compteur ; `abs` donne la valeur absolue et `sqrt` la racine carrée."
+		}
+	],
+	"testSpecs": []
+}

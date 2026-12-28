@@ -40,6 +40,16 @@ def variation(enonce, variables, cases, etapes, hint, conditions=None):
             'blanks': cases, 'correction': {'steps': etapes}, 'hint': hint}
 
 
+def programme(enonce, fonction, depart, solution, essais, etapes, hint, variables=(), exiger='boucle'):
+    """Variation où l'élève écrit une fonction Python (bloc `python-a-ecrire`, sans `blanks`)."""
+    def retrait(code):
+        return ''.join('  %s\n' % ligne if ligne else '\n' for ligne in code.strip('\n').split('\n'))
+    bloc = ('```python-a-ecrire\nfonction: %s\ndepart: |\n%ssolution: |\n%sessais: %s\nexiger: %s\ntolérance: 1e-9\n```'
+            % (fonction, retrait(depart), retrait(solution), ' ; '.join(essais), exiger))
+    return {'statement': enonce + '\n\n' + bloc, 'variables': list(variables), 'conditions': [],
+            'correction': {'steps': etapes}, 'hint': hint}
+
+
 def valeur(expression, valeurs):
     """Valeur exacte (Fraction) d'une expression + − × ÷ ^ abs mod sur les variables tirées."""
     def calcul(n):
@@ -100,6 +110,8 @@ def spec(desc, vi, reponses, statut, valeurs, message=None):
 
 def specs_de(v, vi, valeurs):
     """La réponse juste (et en décimal s'il est exact), puis chaque erreur prévue, case par case."""
+    if 'blanks' not in v:  # programme Python : jugé dans le navigateur, aucune spec
+        return []
     justes = [resolu(b['expectedAnswer'], valeurs) for b in v['blanks']]
     specs = [spec('réponse juste', vi, justes, 'correct', valeurs)]
     for i, b in enumerate(v['blanks']):
@@ -110,6 +122,8 @@ def specs_de(v, vi, valeurs):
         vues = {justes[i]}
         for e in b.get('expectedErrors', []):
             r = resolu(e['answer'], valeurs)
+            if r == justes[i]:  # ce tirage-là rend l'erreur juste : le site l'ignore aussi
+                continue
             assert r not in vues, ('deux réponses de même valeur', e['label'], r)
             vues.add(r)
             specs.append(spec(e['label'], vi, justes[:i] + [r] + justes[i + 1:], 'incorrect', valeurs, e['message']))
@@ -120,7 +134,7 @@ def dossier(chemin_dossier):
     os.makedirs(chemin_dossier, exist_ok=True)
 
     def ecrire(nom, titre, description, noeud, point, variations, tirages, consigne=None, level=1, delay=60,
-               grades=('1_SPE',), specs=()):
+               grades=('1_SPE',), specs=(), options=None):
         """`tirages` : un dictionnaire de valeurs par variation ; `specs` : celles qu'on ajoute à la main."""
         assert len(tirages) == len(variations), nom
         chemin = os.path.join(chemin_dossier, nom + '.json')
@@ -131,8 +145,8 @@ def dossier(chemin_dossier):
                 m['id'] = ancien['id']
         m.update({'rangement': {'noeud': noeud, 'point': point}, 'title': titre, 'description': description,
                   'grades': list(grades), 'level': level, 'delay': delay, 'status': 'draft',
-                  'options': {'constraints': {'spaces': 'off'}}, 'shared': {}})
-        if any('{{eval:' in str(b['expectedAnswer']) for v in variations for b in v['blanks']):
+                  'options': options or {'constraints': {'spaces': 'off'}}, 'shared': {}})
+        if any('{{eval:' in str(b['expectedAnswer']) for v in variations for b in v.get('blanks', [])):
             m['shared'] = {'blankDefaults': {'acceptDecimal': True}}
         if consigne:
             m['exerciseInstruction'] = consigne
