@@ -3,9 +3,9 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
-- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; les trois premiers groupes (n° 1 à 17) sont
-  validés, « Variables aléatoires et lois » suit.
-- **En attente de David** : valider les paquets du groupe « Variables aléatoires et lois » (n° 18 à 22).
+- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; les quatre premiers groupes (n° 1 à 22) sont
+  validés, « Espérance, variance et écart type » suit, puis « Simulations avec Python ».
+- **En attente de David** : rien.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -165,7 +165,7 @@ chapitre.
     - M'entraîner : `f2ed0ea0`, `d8c9cb60`.
     - Me tester, **3 à créer** : succès et échecs dans un ordre donné ; exactement k succès ; au moins un succès.
 
-**Variables aléatoires et lois : proposé le 2026-12-28, à valider.** Plusieurs modèles existants servent aussi en
+**Variables aléatoires et lois : validé par David le 2026-12-28.** Plusieurs modèles existants servent aussi en
 Terminale (Préparation) : les 13 nouveaux se créent à côté.
 
 18. Valeurs possibles d'une variable aléatoire
