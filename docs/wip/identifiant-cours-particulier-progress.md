@@ -8,14 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, avant la PR._
+_Mis à jour le 2026-12-28, après la mise en ligne._
 
-- **État** : codé, revues faites et corrigées, écran vu. Aucune migration.
-- **Prochaine action** : CI de la PR, merge, puis clôture après la mise en ligne.
-- **En attente de David** : la mise en ligne (`deploy:prod`), puis le bouton « Créer un identifiant » sur la
-  fiche de l'élève déjà passé en cours particulier.
+- **État** : #4768 mergée, en ligne (v0.187.0) ; la route du bouton répond en prod. Aucune migration.
+- **Prochaine action** : vérifier en prod (lecture seule) que l'élève déjà passé en cours particulier a son
+  identifiant, puis clore : statut, journal archivé.
+- **En attente de David** : cliquer « Créer un identifiant » sur la fiche de cet élève ; et une question de
+  sécurité sur un cas plus ancien, à lui reposer seule, avec un exemple (détail hors du dépôt, public).
 - **Pièges en cours** : ne jamais dire l'identifiant au parent d'un compte sans adresse d'élève confirmée (voir plus bas).
-- **Worktree / branche** : `../ubumaths-wt-identifiant-cours-particulier` · `feat/identifiant-cours-particulier`
+- **Worktree / branche** : retirés.
 
 ## Le défaut
 
