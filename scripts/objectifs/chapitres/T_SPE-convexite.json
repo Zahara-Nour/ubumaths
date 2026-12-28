@@ -1,0 +1,619 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire la courbure d'une courbe : la convexité",
+		"id": "05e90f1f-0310-4b18-b275-d3c76b8078ed"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "76cd0530-59f1-4c0e-ae90-833e6a10fab2",
+			"titre": "Term Spé · Composée de deux fonctions · Applications"
+		},
+		{
+			"id": "207f1e3a-0c22-4ff2-898b-8d722e5e16d6",
+			"titre": "Term Spé · Étude de fonctions · Applications"
+		},
+		{
+			"id": "8d6c402f-e6a4-4c5c-94bc-1d11a4ff1f74",
+			"titre": "Term Spé · Dérivée seconde · Applications"
+		},
+		{
+			"id": "24dfbfa4-2e36-42b1-b3ed-892323f73456",
+			"titre": "Term Spé · Point d'inflexion · Applications"
+		},
+		{
+			"id": "b2ec14f8-79ed-40dc-8f24-d7bb2544ff6a",
+			"titre": "Term Spé · Lectures graphiques · Applications"
+		},
+		{
+			"id": "8a07d7bd-af4a-4fc9-bc12-b1c1c71a6121",
+			"titre": "Term Spé · Inégalités de convexité · Applications"
+		},
+		{
+			"id": "7ae3129f-ebee-4803-a90e-87540ac592f4",
+			"titre": "Term Spé · Convexité en situation · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer l'expression d'une fonction composée",
+			"group_name": "Composer et dériver",
+			"entrainer": [
+				{
+					"templateId": "ebfcf21a-8e15-4f07-906f-23cd089a97e5",
+					"modele": "Calculer l'image d'un nombre par une fonction composée"
+				},
+				{
+					"templateId": "0a447bb5-9d37-4d5d-a914-1b96948e644d",
+					"modele": "Calculer l'expression d'une fonction composée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0a447bb5-9d37-4d5d-a914-1b96948e644d",
+					"modele": "Calculer l'expression d'une fonction composée"
+				}
+			]
+		},
+		{
+			"content": "Écrire une fonction comme la composée de deux fonctions",
+			"group_name": "Composer et dériver",
+			"entrainer": [
+				{
+					"templateId": "958cc990-704d-4a91-8a4d-6361b37a92ec",
+					"modele": "Cours : écrire une fonction comme une composée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "35e1c3af-acb3-4991-86c7-63d12b3c17b0",
+					"modele": "Écrire une fonction comme une composée"
+				}
+			]
+		},
+		{
+			"content": "Dériver une fonction composée : puissance, exponentielle ou racine carrée",
+			"group_name": "Composer et dériver",
+			"entrainer": [
+				{
+					"templateId": "8b599a53-7e46-44a1-8e48-860c4d501b14",
+					"modele": "Dériver g(ax + b)"
+				},
+				{
+					"templateId": "48a87e2f-b91d-4504-a3b9-e3a8ef89611b",
+					"modele": "Vrai ou faux : dériver une composée"
+				},
+				{
+					"templateId": "fda3dc0b-3e60-4b32-aaf7-e87c78fc3032",
+					"modele": "Dériver x ↦ e^(u(x))"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d6f12662-a642-4f88-885a-f197f7428f67",
+					"modele": "Dériver une fonction composée : cas 1"
+				},
+				{
+					"templateId": "fd7a0b0f-974f-47bf-a672-b7d55cedacc3",
+					"modele": "Dériver une fonction composée : cas 2"
+				},
+				{
+					"templateId": "7dd11c4a-d7b1-4be4-8d0c-ba5168e5891f",
+					"modele": "Dériver une fonction composée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dériver un produit ou un quotient qui contient une fonction composée",
+			"group_name": "Composer et dériver",
+			"entrainer": [
+				{
+					"templateId": "2f0add65-4ac6-4f63-87a6-fc8ba0e6bce6",
+					"modele": "Dériver un produit avec une exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6712f5a5-a3b6-4218-9be4-61c89a97d836",
+					"modele": "Dériver un produit ou un quotient avec une composée : cas 1"
+				},
+				{
+					"templateId": "0bd46999-95aa-4c55-9bbe-5187db85b6ab",
+					"modele": "Dériver un produit ou un quotient avec une composée : cas 2"
+				},
+				{
+					"templateId": "14b9595c-a4d9-4334-a099-ee15cdafd9f9",
+					"modele": "Dériver un produit ou un quotient avec une composée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Choisir la formule adaptée pour dériver une fonction",
+			"group_name": "Composer et dériver",
+			"entrainer": [
+				{
+					"templateId": "e2d6f4c3-12b4-4eed-989c-ef110c9464b0",
+					"modele": "Méthode : produit, quotient ou composée pour dériver ?"
+				},
+				{
+					"templateId": "1da5e8f9-16b9-4b88-9c93-b9d8767b0e68",
+					"modele": "Méthode : quelle formule pour dériver cette fonction (composées) ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "33236272-e1ca-4511-90f6-0bb20483308c",
+					"modele": "Choisir la formule pour dériver avec une composée : cas 1"
+				},
+				{
+					"templateId": "b0fbb17e-8adc-4a0d-8db4-6adefbe439c3",
+					"modele": "Choisir la formule pour dériver avec une composée : cas 2"
+				},
+				{
+					"templateId": "398f8c0c-efa8-4d4b-bf36-6f11ff9874cb",
+					"modele": "Choisir la formule pour dériver avec une composée : cas 3"
+				},
+				{
+					"templateId": "3322fee7-184a-4ce4-92e7-d89179c09250",
+					"modele": "Choisir la formule pour dériver avec une composée : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'équation d'une tangente à la courbe d'une fonction composée",
+			"group_name": "Composer et dériver",
+			"entrainer": [
+				{
+					"templateId": "da157de6-0283-42bb-9886-a5c7c3fe3ec5",
+					"modele": "Équation de la tangente à la courbe d'une fonction composée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "da157de6-0283-42bb-9886-a5c7c3fe3ec5",
+					"modele": "Équation de la tangente à la courbe d'une fonction composée"
+				}
+			]
+		},
+		{
+			"content": "Étudier le signe de la dérivée d'une fonction composée",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "04493ccf-8595-4f73-94ac-f13eecb95fe3",
+					"modele": "Méthode : de quoi dépend le signe de la dérivée d'une composée ?"
+				},
+				{
+					"templateId": "9a04eb9f-18f7-413e-97b7-7ce41a899747",
+					"modele": "Intervalle où f est croissante, f′ de la forme (ax + b)eˣ"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aa458e18-d919-4136-b135-f051100dc639",
+					"modele": "Étudier le signe de la dérivée d'une fonction composée : cas 1"
+				},
+				{
+					"templateId": "364df526-363b-44de-8f41-f52c8d84ec7e",
+					"modele": "Étudier le signe de la dérivée d'une fonction composée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations d'une fonction composée",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "1a82084b-e8c8-4482-8826-8f4a4ed1619a",
+					"modele": "Variations d'une fonction uⁿ, eᵘ ou √u"
+				},
+				{
+					"templateId": "f61ddbbb-d952-4b9b-9f1e-28335a508b32",
+					"modele": "Tableau de variations d'une fonction avec exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1a82084b-e8c8-4482-8826-8f4a4ed1619a",
+					"modele": "Variations d'une fonction uⁿ, eᵘ ou √u"
+				},
+				{
+					"templateId": "216889c0-a430-4384-a2ba-9cb007434931",
+					"modele": "Dresser le tableau de variations d'une fonction composée"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations complet d'une fonction composée, limites comprises",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "ba9f0b21-e31a-4530-b9fd-ffc3777c5348",
+					"modele": "Dresser le tableau de variation complet, limites comprises (sans ln)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c45fa77c-6cac-4435-8b6a-60d703c61062",
+					"modele": "Dresser un tableau de variations complet d'une fonction composée : cas 1"
+				},
+				{
+					"templateId": "498800dc-dd26-4c32-8f89-91b8b032b4bb",
+					"modele": "Dresser un tableau de variations complet d'une fonction composée : cas 2"
+				},
+				{
+					"templateId": "b7f9767f-f247-41d2-a451-35bd85fdce85",
+					"modele": "Dresser un tableau de variations complet d'une fonction composée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver le signe d'une dérivée à l'aide d'une fonction auxiliaire",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "2c94f312-2fb7-44a0-ad1a-c34f41c83192",
+					"modele": "Étudier une fonction auxiliaire pour trouver le signe d'une dérivée"
+				},
+				{
+					"templateId": "4d5f8e8e-f9e6-4df1-b736-2879015b02d8",
+					"modele": "Trouver le signe d'une dérivée avec une fonction auxiliaire : cas 1"
+				},
+				{
+					"templateId": "875a94f1-f6e0-4488-a655-274ef6f5e325",
+					"modele": "Trouver le signe d'une dérivée avec une fonction auxiliaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4d5f8e8e-f9e6-4df1-b736-2879015b02d8",
+					"modele": "Trouver le signe d'une dérivée avec une fonction auxiliaire : cas 1"
+				},
+				{
+					"templateId": "875a94f1-f6e0-4488-a655-274ef6f5e325",
+					"modele": "Trouver le signe d'une dérivée avec une fonction auxiliaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une dérivée seconde",
+			"group_name": "Étudier la convexité par le calcul",
+			"entrainer": [
+				{
+					"templateId": "9c1f9dfb-1121-44e6-bea0-a5b371e422eb",
+					"modele": "Calculer une dérivée seconde avec une exponentielle simple"
+				},
+				{
+					"templateId": "60a450e8-54aa-4078-8183-cce15b77f787",
+					"modele": "Calculer une dérivée seconde : cas 1"
+				},
+				{
+					"templateId": "c2660625-262c-49ef-949c-94fa02b19744",
+					"modele": "Calculer une dérivée seconde : cas 2"
+				},
+				{
+					"templateId": "9aed0954-54dc-4948-b34f-306db22f3e7f",
+					"modele": "Calculer une dérivée seconde : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "60a450e8-54aa-4078-8183-cce15b77f787",
+					"modele": "Calculer une dérivée seconde : cas 1"
+				},
+				{
+					"templateId": "c2660625-262c-49ef-949c-94fa02b19744",
+					"modele": "Calculer une dérivée seconde : cas 2"
+				},
+				{
+					"templateId": "9aed0954-54dc-4948-b34f-306db22f3e7f",
+					"modele": "Calculer une dérivée seconde : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver où une fonction est convexe ou concave à partir des variations de f′ ou du signe de f″",
+			"group_name": "Étudier la convexité par le calcul",
+			"entrainer": [
+				{
+					"templateId": "cfd13223-e81b-427b-8a99-f7c126b9ad19",
+					"modele": "Convexité et croissance de la dérivée"
+				},
+				{
+					"templateId": "bf866011-2684-4a39-8c12-d9d127afbee4",
+					"modele": "Méthode : que regarder pour étudier la convexité ?"
+				},
+				{
+					"templateId": "a80a780f-bed5-404c-b5fe-db4211437ac8",
+					"modele": "Caractérisations de la convexité et du point d'inflexion"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d523f6da-25d5-416a-b963-bf43b7e4a144",
+					"modele": "Trouver où une fonction est convexe ou concave : cas 1"
+				},
+				{
+					"templateId": "0ad69c95-8237-48e6-b279-3c21246c20d6",
+					"modele": "Trouver où une fonction est convexe ou concave : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Étudier la convexité d'une fonction à partir de son expression",
+			"group_name": "Étudier la convexité par le calcul",
+			"entrainer": [
+				{
+					"templateId": "c4775a3a-114f-41bb-a469-d29c5484dde7",
+					"modele": "Intervalle de convexité ou de concavité par le signe de f″"
+				},
+				{
+					"templateId": "11c4907f-f86b-4fad-b5eb-0354568f9814",
+					"modele": "Méthode : les étapes pour étudier la convexité"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d9f597dc-b721-46ae-ab0c-6b0ed57841ce",
+					"modele": "Étudier la convexité d'une fonction : cas 1"
+				},
+				{
+					"templateId": "cad038fd-84bb-47cd-b494-7011b6e0961a",
+					"modele": "Étudier la convexité d'une fonction : cas 2"
+				},
+				{
+					"templateId": "eb6084f6-cd2e-4e2c-a757-092e5ff45009",
+					"modele": "Étudier la convexité d'une fonction : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver les points d'inflexion d'une courbe par le calcul",
+			"group_name": "Étudier la convexité par le calcul",
+			"entrainer": [
+				{
+					"templateId": "08f9ad7b-7885-474f-b0a1-630a8847140e",
+					"modele": "Abscisse d'un point d'inflexion"
+				},
+				{
+					"templateId": "ec3e3311-403f-4e88-aa8c-f0fbb174eae0",
+					"modele": "Cours : vrai ou faux sur les points d'inflexion"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1eeac545-6155-418b-98a0-105b1f5d588d",
+					"modele": "Trouver un point d'inflexion par le calcul : cas 1"
+				},
+				{
+					"templateId": "411dfa4c-f595-4949-aa71-7e9fd6c011f6",
+					"modele": "Trouver un point d'inflexion par le calcul : cas 2"
+				},
+				{
+					"templateId": "78a5543a-1d0b-4e05-bad7-d03081c6e052",
+					"modele": "Trouver un point d'inflexion par le calcul : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Lire sur la courbe de f où f est convexe ou concave, et ses points d'inflexion",
+			"group_name": "Lire la convexité sur un graphique",
+			"entrainer": [
+				{
+					"templateId": "37ce7759-c2fa-4353-a726-f0c942284053",
+					"modele": "Convexité : lecture sur la courbe de f"
+				},
+				{
+					"templateId": "98f9d4b2-ebdd-4ed9-81a4-deb2e5b58c07",
+					"modele": "Point d'inflexion : lecture graphique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d6455135-757d-40f8-8338-d8a1c6316375",
+					"modele": "Lire la convexité sur la courbe de f : cas 1"
+				},
+				{
+					"templateId": "4b10bd45-584c-4ed1-ad57-68fab47f4f09",
+					"modele": "Lire la convexité sur la courbe de f : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire sur la courbe de f′ où f est convexe ou concave, et ses points d'inflexion",
+			"group_name": "Lire la convexité sur un graphique",
+			"entrainer": [
+				{
+					"templateId": "e3e19d28-b41b-48f3-9aaa-bc8bfeeacea7",
+					"modele": "Convexité : lecture sur la courbe de f′"
+				},
+				{
+					"templateId": "9102bbb0-1e20-45d0-9af6-575a6a6f1f86",
+					"modele": "Point d'inflexion lu sur la courbe de f′"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "199b8cd7-1072-43b3-8215-6210107abc29",
+					"modele": "Lire la convexité sur la courbe de f′ : cas 1"
+				},
+				{
+					"templateId": "b4b84999-29bb-4b4c-8f86-3b3118b8a4ea",
+					"modele": "Lire la convexité sur la courbe de f′ : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire sur la courbe de f″ où f est convexe ou concave, et ses points d'inflexion",
+			"group_name": "Lire la convexité sur un graphique",
+			"entrainer": [
+				{
+					"templateId": "225c8682-ad81-44c1-b821-e94af0530958",
+					"modele": "Convexité : lecture sur la courbe de f″"
+				},
+				{
+					"templateId": "5ffe398a-1f35-4681-8b47-e123e3ee03f7",
+					"modele": "Point d'inflexion lu sur la courbe de f″"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bd914893-083c-4864-8816-8692cf6dccaf",
+					"modele": "Lire la convexité sur la courbe de f″ : cas 1"
+				},
+				{
+					"templateId": "536f3960-07f5-42b5-8ea7-e5fc6f64db76",
+					"modele": "Lire la convexité sur la courbe de f″ : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire sur la courbe de f le signe de f′(a) et celui de f″(a)",
+			"group_name": "Lire la convexité sur un graphique",
+			"entrainer": [
+				{
+					"templateId": "91841156-6c8a-47db-9bd1-d0d317f3a5fd",
+					"modele": "Signe de f′(a) ou de f″(a) lu sur la courbe de f"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0f5241e8-00f0-43d0-9900-ab9467981389",
+					"modele": "Lire les signes de f′(a) et de f″(a) sur la courbe de f"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître l'allure d'une courbe à partir du tableau de f, de f′ ou de f″",
+			"group_name": "Lire la convexité sur un graphique",
+			"entrainer": [
+				{
+					"templateId": "21840f6c-e705-4ce7-b400-af9ca3ca195b",
+					"modele": "Reconnaître l'allure d'une courbe à partir de tableaux"
+				},
+				{
+					"templateId": "02253f0a-6357-4c06-be35-4982684860e2",
+					"modele": "Reconnaître une courbe à partir de celle de f″"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e97611e1-c119-41ec-a81d-d65759e1718f",
+					"modele": "Reconnaître l'allure d'une courbe à partir d'un tableau : cas 1"
+				},
+				{
+					"templateId": "e4f1c843-4bde-4f90-a8b7-d1be50ef14e1",
+					"modele": "Reconnaître l'allure d'une courbe à partir d'un tableau : cas 2"
+				},
+				{
+					"templateId": "3e012314-8bc3-446b-9470-e64407c8485e",
+					"modele": "Reconnaître l'allure d'une courbe à partir d'un tableau : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire où une courbe est au-dessus ou en dessous d'une tangente ou d'une sécante",
+			"group_name": "Inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "12ed13ec-d4d8-43e2-9da0-48eff48effc9",
+					"modele": "Convexité : position par rapport aux sécantes"
+				},
+				{
+					"templateId": "eeb72d3a-8a31-494a-afcf-6a6a580dfe69",
+					"modele": "Convexité : position par rapport aux tangentes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "221ebc11-ebab-43f4-9ef6-b93d0662bb4f",
+					"modele": "Situer une courbe par rapport à ses tangentes et à ses sécantes : cas 1"
+				},
+				{
+					"templateId": "c79ce0b9-d56c-48ec-aa52-d4120ee4b32c",
+					"modele": "Situer une courbe par rapport à ses tangentes et à ses sécantes : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Établir une inégalité à l'aide d'une tangente",
+			"group_name": "Inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "0dedd3de-b8a1-4849-bee1-d0b9db75a10e",
+					"modele": "Méthode : quelle propriété pour démontrer une inégalité de convexité ?"
+				},
+				{
+					"templateId": "84fa055a-e096-40e1-9f68-14ac4e887e80",
+					"modele": "Méthode : les étapes d'une inégalité de convexité"
+				},
+				{
+					"templateId": "1589e890-e402-439d-8886-69cb57d7264d",
+					"modele": "Trouver l'inégalité donnée par une tangente"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c64e54b3-85bc-4a4f-a632-dde8852ba9f1",
+					"modele": "Établir une inégalité à l'aide d'une tangente : cas 1"
+				},
+				{
+					"templateId": "05085868-38eb-4f3b-b50c-aac276c736c8",
+					"modele": "Établir une inégalité à l'aide d'une tangente : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Établir une inégalité à l'aide d'une sécante",
+			"group_name": "Inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "4e0cb642-dda5-4759-aca4-de92354bb9ad",
+					"modele": "Trouver l'inégalité donnée par une sécante"
+				},
+				{
+					"templateId": "42217b3d-83e9-4b93-81e9-28539f015d6e",
+					"modele": "Établir une inégalité à l'aide d'une sécante : cas 1"
+				},
+				{
+					"templateId": "dd07a2e5-2f2c-4332-99fb-b657b064f429",
+					"modele": "Établir une inégalité à l'aide d'une sécante : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "42217b3d-83e9-4b93-81e9-28539f015d6e",
+					"modele": "Établir une inégalité à l'aide d'une sécante : cas 1"
+				},
+				{
+					"templateId": "dd07a2e5-2f2c-4332-99fb-b657b064f429",
+					"modele": "Établir une inégalité à l'aide d'une sécante : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Interpréter la convexité ou un point d'inflexion dans une situation concrète",
+			"group_name": "Inégalités et problèmes",
+			"entrainer": [
+				{
+					"templateId": "7b5a733c-eeca-400b-bfef-350e2a1810fa",
+					"modele": "Convexité en situation : coût de production et coût marginal"
+				},
+				{
+					"templateId": "08a60264-bc14-40df-a10f-406c8c578a14",
+					"modele": "Convexité en situation : le point d'inflexion d'une propagation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "de3f41f9-263a-4ebc-97b2-1600ab7b681d",
+					"modele": "Interpréter la convexité dans une situation concrète : cas 1"
+				},
+				{
+					"templateId": "dd6d2b44-84cb-45d6-aeb8-d3d867d908d2",
+					"modele": "Interpréter la convexité dans une situation concrète : cas 2"
+				}
+			]
+		}
+	]
+}
