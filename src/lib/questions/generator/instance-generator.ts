@@ -57,6 +57,7 @@ import {
 import { shuffleChoices } from './choice-shuffler';
 import { assignBlankIndices, isTypedTextCase } from './assign-blank-indices';
 import { normalizeForFuzzy } from '#lib/utils/text-answer.ts';
+import { buildWordPool, hasEnoughWords, NOT_ENOUGH_WORDS_MESSAGE } from '../word-pool';
 import { isTextBlankMatch } from '#lib/utils/answer-validator.ts';
 import { parseOperationContent } from '#lib/ubumark/parser/operation-parser.ts';
 import {
@@ -1988,7 +1989,6 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 					...(answerKind === undefined && angleModulo && { angleModulo }),
 					...(impossibleLabel !== undefined && { impossibleLabel }),
 					...calculusFields,
-					pool: blank.pool,
 					...(expressionName !== undefined && { expressionName })
 				};
 				if (blank.prefilled) {
@@ -2189,6 +2189,20 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 					});
 					if (textErrors.length > 0) resolved.expectedErrors = textErrors;
 				}
+				// Mots proposés : case texte tapée seulement (refus plus bas pour les autres).
+				// Résolus en dernier : leur hasard ne déplace aucun autre tirage
+				if ((templateBlank.pool?.length ?? 0) > 0 && typedText) {
+					const words = (templateBlank.pool ?? []).map((entry) => {
+						const raw = resolveVariableConditionals(entry, resolvedVariables, { strict: true });
+						return raw.includes('{{')
+							? resolveExpression(raw, resolvedVariables, errorRandom)
+							: raw;
+					});
+					if (!hasEnoughWords(words, expectedAnswer)) {
+						throw new Error(`Case ${i + 1} : ${NOT_ENOUGH_WORDS_MESSAGE}`);
+					}
+					resolved.pool = buildWordPool(words, expectedAnswer);
+				}
 				return resolved;
 			});
 			// Erreur prévue sur une case sortie plus tôt (figure, tableau de signes)
@@ -2196,6 +2210,11 @@ function generateInstanceUnchecked(template: QuestionTemplate, seed?: number): G
 				if ((templateBlank.alsoAccepted?.length ?? 0) > 0 && !isTypedTextCase(blankResult, i)) {
 					throw new Error(
 						`Case ${i + 1} : les autres réponses justes (alsoAccepted) ne vont que dans une case texte tapée`
+					);
+				}
+				if ((templateBlank.pool?.length ?? 0) > 0 && !isTypedTextCase(blankResult, i)) {
+					throw new Error(
+						`Case ${i + 1} : les mots proposés (pool) ne vont que dans une case texte tapée`
 					);
 				}
 				if (

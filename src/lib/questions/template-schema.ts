@@ -34,6 +34,7 @@ import { capitalPairsSchema } from './capital-pairs';
 import { hintSchema, refineHints } from './hint';
 import { IMPOSSIBLE_LABEL_MAX, IMPOSSIBLE_LABEL_PATTERN } from './impossible-answer';
 import { RESOLUTION_MAX_LINES } from './resolution/resolution-lines';
+import { hasEnoughWords, NOT_ENOUGH_WORDS_MESSAGE } from './word-pool';
 import { calculatorOptionSchema } from '#lib/calculator/question.ts';
 
 // ============================================================================
@@ -188,6 +189,25 @@ const ALSO_ACCEPTED_TEXT_MAX = 500;
 const alsoAcceptedSchema = z
 	.array(z.string().trim().min(1).max(ALSO_ACCEPTED_TEXT_MAX))
 	.max(ALSO_ACCEPTED_MAX);
+
+/** Mots proposés pendant la frappe dans une case texte (`pool`) */
+const WORD_POOL_MAX = 30;
+const WORD_POOL_TEXT_MAX = 200;
+const wordPoolSchema = z
+	.array(z.string().trim().min(1).max(WORD_POOL_TEXT_MAX))
+	.max(WORD_POOL_MAX, `Mots proposés : ${WORD_POOL_MAX} au maximum`);
+
+/**
+ * Trop peu de mots proposés, bonne réponse comprise. Sur les textes écrits : deux
+ * entrées à `{{…}}` différentes comptent pour deux, le tirage refait le compte.
+ */
+function refineWordPool(
+	blank: { expectedAnswer: string; pool?: string[] },
+	ctx: z.RefinementCtx
+): void {
+	if (!blank.pool?.length || hasEnoughWords(blank.pool, blank.expectedAnswer)) return;
+	ctx.addIssue({ code: 'custom', message: NOT_ENOUGH_WORDS_MESSAGE, path: ['pool'] });
+}
 
 /** Erreur prévue d'une case (cf. `ExpectedError`) ; message et réponse non vides */
 const expectedErrorSchema = z
@@ -422,29 +442,31 @@ export const blankDefaultsSchema = z.object({
 	unit: unitSchema.optional()
 });
 
-export const blankSchema = z.object({
-	expectedAnswer: z.string(),
-	alsoAccepted: alsoAcceptedSchema.optional(),
-	prefilled: z.string().optional(),
-	pool: z.array(z.string()).optional(),
-	precision: precisionSchema.optional(),
-	requiredForm: requiredFormSchema.optional(),
-	removeSpaces: z.boolean().optional(),
-	validationRules: z.array(validationRuleSchema).optional(),
-	rulesSuffice: z.boolean().optional(),
-	acceptDecimal: z.boolean().optional(),
-	acceptCombinatorialNotation: z.boolean().optional(),
-	acceptPercent: z.boolean().optional(),
-	answerKind: z.enum(ANSWER_KINDS).optional(),
-	impossibleLabel: impossibleLabelSchema.optional(),
-	vectorMode: z.enum(VECTOR_MODES).optional(),
-	openableBounds: z.boolean().optional(),
-	angleModulo: z.enum(ANGLE_MODULOS).optional(),
-	expectedErrors: expectedErrorsSchema.optional(),
-	neverChoice: z.boolean().optional(),
-	...calculusFieldsShape,
-	unit: unitSchema.optional()
-});
+export const blankSchema = z
+	.object({
+		expectedAnswer: z.string(),
+		alsoAccepted: alsoAcceptedSchema.optional(),
+		prefilled: z.string().optional(),
+		pool: wordPoolSchema.optional(),
+		precision: precisionSchema.optional(),
+		requiredForm: requiredFormSchema.optional(),
+		removeSpaces: z.boolean().optional(),
+		validationRules: z.array(validationRuleSchema).optional(),
+		rulesSuffice: z.boolean().optional(),
+		acceptDecimal: z.boolean().optional(),
+		acceptCombinatorialNotation: z.boolean().optional(),
+		acceptPercent: z.boolean().optional(),
+		answerKind: z.enum(ANSWER_KINDS).optional(),
+		impossibleLabel: impossibleLabelSchema.optional(),
+		vectorMode: z.enum(VECTOR_MODES).optional(),
+		openableBounds: z.boolean().optional(),
+		angleModulo: z.enum(ANGLE_MODULOS).optional(),
+		expectedErrors: expectedErrorsSchema.optional(),
+		neverChoice: z.boolean().optional(),
+		...calculusFieldsShape,
+		unit: unitSchema.optional()
+	})
+	.superRefine(refineWordPool);
 
 export const constraintsSchema = z.object({
 	// Une clé par règle de superflu (`mathAST/superflu/rules.ts`)
@@ -700,7 +722,7 @@ const blankStrictZ = z
 		expectedAnswer: z.string(),
 		alsoAccepted: alsoAcceptedSchema.optional(),
 		prefilled: z.string().optional(),
-		pool: z.array(z.string()).optional(),
+		pool: wordPoolSchema.optional(),
 		precision: precisionStrictZ.optional(),
 		requiredForm: requiredFormStrictZ.optional(),
 		removeSpaces: z.boolean().optional(),
@@ -719,7 +741,8 @@ const blankStrictZ = z
 		...calculusFieldsShape,
 		unit: unitStrictZ.optional()
 	})
-	.strict();
+	.strict()
+	.superRefine(refineWordPool);
 
 const constraintsStrictZ = constraintsSchema.strict();
 

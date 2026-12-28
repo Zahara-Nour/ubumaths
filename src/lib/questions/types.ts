@@ -337,7 +337,10 @@ export interface TemplateBlank extends CalculusBlankFields {
 	expectedAnswer: string;
 	/** Pre-filled value (template expression) */
 	prefilled?: string;
-	/** Text blank: word pool for autocompletion only (does NOT restrict validation) */
+	/**
+	 * Case texte tapée seulement : mots proposés pendant la frappe (`word-pool.ts`). Ne
+	 * restreint pas la correction ; la bonne réponse y est ajoutée au tirage.
+	 */
 	pool?: string[];
 	/**
 	 * Case texte seulement (outil 101) : autres réponses justes, jugées comme l'attendu
@@ -1015,8 +1018,10 @@ export interface InstanceBlank extends CalculusBlankFields {
 		required?: string;
 	};
 
-	// --- Text blank autocompletion ---
-	/** Word pool for autocompletion only (does NOT restrict validation) */
+	/**
+	 * Mots proposés pendant la frappe, résolus pour ce tirage : bonne réponse comprise, par
+	 * ordre alphabétique. Ne restreint pas la correction.
+	 */
 	pool?: string[];
 
 	// --- Graphical input configuration ---

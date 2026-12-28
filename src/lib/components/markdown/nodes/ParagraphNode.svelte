@@ -305,6 +305,7 @@
 					disabled={inputsDisabled}
 					isCorrect={state?.isCorrect ?? null}
 					unoptimal={state?.unoptimal ?? false}
+					suggestions={state?.suggestions}
 					onValueChange={(value) => onInputChange?.(child.index, value)}
 					onSubmit={() => onInputSubmit?.(child.index)}
 				/>
