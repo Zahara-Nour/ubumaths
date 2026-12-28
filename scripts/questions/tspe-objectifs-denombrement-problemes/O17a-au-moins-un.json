@@ -1,0 +1,362 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Compter les cas où il y a « au moins un » : cas 1",
+	"description": "Choix sans ordre.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une chorale compte ${{f}}$ altos et ${{g}}$ sopranos. On choisit ${{k}}$ de ces personnes pour un voyage.\n\nLe nombre de groupes qui comptent **au moins une** alto est $?$.",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "4..8"
+				},
+				{
+					"name": "g",
+					"expression": "6..10"
+				},
+				{
+					"name": "k",
+					"expression": "3..4"
+				}
+			],
+			"conditions": ["f*k != f+g"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom((f+g),k)-binom((f+g)-f,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom((f+g),k)}}",
+							"label": "Tous les cas",
+							"message": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:binom((f+g)-f,k)}}",
+							"label": "Aucun",
+							"message": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+						},
+						{
+							"answer": "{{eval:f*binom((f+g)-1,k-1)}}",
+							"label": "Un choisi puis les autres",
+							"message": "En choisissant d'abord un élément qui convient, tu comptes plusieurs fois les cas où il y en a plusieurs."
+						},
+						{
+							"answer": "{{eval:f*binom((f+g)-f,k-1)}}",
+							"label": "Exactement un",
+							"message": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au total : $\\dbinom{ {{eval:(f+g)}} }{ {{k}} }={{eval:binom((f+g),k)}}$ possibilités. Sans aucune alto : $\\dbinom{ {{eval:(f+g)-f}} }{ {{k}} }={{eval:binom((f+g)-f,k)}}$.",
+					"On retire : ${{eval:binom((f+g),k)}}-{{eval:binom((f+g)-f,k)}}={{eval:binom((f+g),k)-binom((f+g)-f,k)}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		},
+		{
+			"statement": "On prend en même temps ${{k}}$ cartes dans un jeu de $32$ cartes, qui contient $4$ rois.\n\nLe nombre de mains qui contiennent **au moins un** roi est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(32,k)-binom(32-4,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(32,k)}}",
+							"label": "Tous les cas",
+							"message": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:binom(32-4,k)}}",
+							"label": "Aucun",
+							"message": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+						},
+						{
+							"answer": "{{eval:4*binom(32-1,k-1)}}",
+							"label": "Un choisi puis les autres",
+							"message": "En choisissant d'abord un élément qui convient, tu comptes plusieurs fois les cas où il y en a plusieurs."
+						},
+						{
+							"answer": "{{eval:4*binom(32-4,k-1)}}",
+							"label": "Exactement un",
+							"message": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au total : $\\dbinom{ {{eval:32}} }{ {{k}} }={{eval:binom(32,k)}}$ possibilités. Sans aucun roi : $\\dbinom{ {{eval:32-4}} }{ {{k}} }={{eval:binom(32-4,k)}}$.",
+					"On retire : ${{eval:binom(32,k)}}-{{eval:binom(32-4,k)}}={{eval:binom(32,k)-binom(32-4,k)}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		},
+		{
+			"statement": "Un lot de ${{n}}$ ampoules en contient $3$ défectueuses. On prend en même temps ${{k}}$ ampoules.\n\nLe nombre de prises qui contiennent **au moins une** ampoule défectueuse est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..20"
+				},
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": ["n != 3*k", "n != 4*k+2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)-binom(n-3,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n,k)}}",
+							"label": "Tous les cas",
+							"message": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:binom(n-3,k)}}",
+							"label": "Aucun",
+							"message": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+						},
+						{
+							"answer": "{{eval:3*binom(n-1,k-1)}}",
+							"label": "Un choisi puis les autres",
+							"message": "En choisissant d'abord un élément qui convient, tu comptes plusieurs fois les cas où il y en a plusieurs."
+						},
+						{
+							"answer": "{{eval:3*binom(n-3,k-1)}}",
+							"label": "Exactement un",
+							"message": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au total : $\\dbinom{ {{eval:n}} }{ {{k}} }={{eval:binom(n,k)}}$ possibilités. Sans aucune ampoule défectueuse : $\\dbinom{ {{eval:n-3}} }{ {{k}} }={{eval:binom(n-3,k)}}$.",
+					"On retire : ${{eval:binom(n,k)}}-{{eval:binom(n-3,k)}}={{eval:binom(n,k)-binom(n-3,k)}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"f": "4",
+				"g": "6",
+				"k": "3"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les cas",
+			"variationIndex": 0,
+			"variables": {
+				"f": "4",
+				"g": "6",
+				"k": "3"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 0,
+			"variables": {
+				"f": "4",
+				"g": "6",
+				"k": "3"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+			}
+		},
+		{
+			"description": "Un choisi puis les autres",
+			"variationIndex": 0,
+			"variables": {
+				"f": "4",
+				"g": "6",
+				"k": "3"
+			},
+			"answers": ["144"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En choisissant d'abord un élément qui convient, tu comptes plusieurs fois les cas où il y en a plusieurs."
+			}
+		},
+		{
+			"description": "Exactement un",
+			"variationIndex": 0,
+			"variables": {
+				"f": "4",
+				"g": "6",
+				"k": "3"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1684"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les cas",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["4960"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3276"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+			}
+		},
+		{
+			"description": "Un choisi puis les autres",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1860"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En choisissant d'abord un élément qui convient, tu comptes plusieurs fois les cas où il y en a plusieurs."
+			}
+		},
+		{
+			"description": "Exactement un",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1512"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "13",
+				"k": "3"
+			},
+			"answers": ["166"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les cas",
+			"variationIndex": 2,
+			"variables": {
+				"n": "13",
+				"k": "3"
+			},
+			"answers": ["286"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 2,
+			"variables": {
+				"n": "13",
+				"k": "3"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+			}
+		},
+		{
+			"description": "Un choisi puis les autres",
+			"variationIndex": 2,
+			"variables": {
+				"n": "13",
+				"k": "3"
+			},
+			"answers": ["198"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En choisissant d'abord un élément qui convient, tu comptes plusieurs fois les cas où il y en a plusieurs."
+			}
+		},
+		{
+			"description": "Exactement un",
+			"variationIndex": 2,
+			"variables": {
+				"n": "13",
+				"k": "3"
+			},
+			"answers": ["135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+			}
+		}
+	]
+}

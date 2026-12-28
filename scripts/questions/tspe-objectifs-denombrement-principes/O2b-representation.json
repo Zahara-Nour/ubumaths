@@ -1,0 +1,267 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-317"
+	},
+	"title": "Choisir une représentation : cas 2",
+	"description": "Deux critères croisés.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un dé rouge et un dé vert en même temps, et on calcule la somme des deux nombres obtenus. On veut voir toutes les sommes d'un seul coup d'œil. Quelle représentation choisir ?\n\n```choix\n- un tableau à double entrée\n- un arbre\n- un diagramme de deux ensembles qui se chevauchent\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Arbre",
+							"message": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Diagramme",
+							"message": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+						},
+						{
+							"answer": "3",
+							"label": "Liste",
+							"message": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque somme dépend de **deux** nombres : un **tableau à double entrée**, une ligne par résultat du dé rouge, une colonne par résultat du dé vert.",
+					"Il a $6\\times6=36$ cases."
+				]
+			},
+			"hint": "Cherche ce qui organise la situation : des étapes, deux critères, ou deux groupes ?"
+		},
+		{
+			"statement": "Une entreprise a trois sites. On répartit ses ${{n}}$ salariés selon leur site et selon leur contrat (à durée déterminée ou indéterminée). Quelle représentation choisir ?\n\n```choix\n- un tableau à double entrée\n- un arbre\n- un diagramme de deux ensembles qui se chevauchent\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "120|150|180|240"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Arbre",
+							"message": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Diagramme",
+							"message": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+						},
+						{
+							"answer": "3",
+							"label": "Liste",
+							"message": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque salarié est classé selon **deux critères** : un **tableau à double entrée**, une ligne par site, une colonne par contrat.",
+					"Les totaux se lisent au bout des lignes et des colonnes."
+				]
+			},
+			"hint": "Cherche ce qui organise la situation : des étapes, deux critères, ou deux groupes ?"
+		},
+		{
+			"statement": "Une médiathèque classe ses ${{n}}$ documents selon leur genre (livre, film, disque) et selon le public (enfants, adultes). Quelle représentation choisir ?\n\n```choix\n- un tableau à double entrée\n- un arbre\n- un diagramme de deux ensembles qui se chevauchent\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2000|3500|5000"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Arbre",
+							"message": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Diagramme",
+							"message": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+						},
+						{
+							"answer": "3",
+							"label": "Liste",
+							"message": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque document est classé selon **deux critères** : un **tableau à double entrée**, une ligne par genre, une colonne par public.",
+					"Les totaux se lisent au bout des lignes et des colonnes."
+				]
+			},
+			"hint": "Cherche ce qui organise la situation : des étapes, deux critères, ou deux groupes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arbre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Diagramme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+			}
+		},
+		{
+			"description": "Liste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "120"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arbre",
+			"variationIndex": 1,
+			"variables": {
+				"n": "120"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Diagramme",
+			"variationIndex": 1,
+			"variables": {
+				"n": "120"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+			}
+		},
+		{
+			"description": "Liste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "120"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2000"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arbre",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2000"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un arbre sert à représenter des choix faits l'un après l'autre : ce n'est pas le cas ici."
+			}
+		},
+		{
+			"description": "Diagramme",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2000"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+			}
+		},
+		{
+			"description": "Liste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2000"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+			}
+		}
+	]
+}

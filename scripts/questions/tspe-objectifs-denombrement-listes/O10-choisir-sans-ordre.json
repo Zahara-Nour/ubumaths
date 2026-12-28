@@ -1,0 +1,330 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > combinaisons",
+		"point": "TSPE-312"
+	},
+	"title": "Compter les façons de choisir quand l'ordre ne compte pas",
+	"description": "Délégation, cartes, grille, poignées de main.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptCombinatorialNotation": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans une classe de ${{n}}$ élèves, on choisit ${{k}}$ élèves pour visiter une exposition.\n\nLe nombre de groupes possibles est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "24..35"
+				},
+				{
+					"name": "k",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n,k)*factorial(k)}}",
+							"label": "Ordre compté",
+							"message": "Tu as compté l'ordre : ici, le même groupe pris dans un autre ordre ne donne rien de nouveau."
+						},
+						{
+							"answer": "{{eval:n^k}}",
+							"label": "Ordre et répétitions",
+							"message": "Tu as compté l'ordre et permis les répétitions : ici, ni l'un ni l'autre ne convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un groupe est une partie à ${{k}}$ éléments de la classe : l'ordre ne compte pas.",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n,k)}}$"
+				]
+			},
+			"hint": "Changer l'ordre dans lequel on choisit donne-t-il un autre résultat ?"
+		},
+		{
+			"statement": "On prend en même temps ${{k}}$ cartes dans un jeu de ${{n}}$ cartes.\n\nLe nombre de mains possibles est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "32|52"
+				},
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n,k)*factorial(k)}}",
+							"label": "Ordre compté",
+							"message": "Tu as compté l'ordre : ici, le même groupe pris dans un autre ordre ne donne rien de nouveau."
+						},
+						{
+							"answer": "{{eval:n^k}}",
+							"label": "Ordre et répétitions",
+							"message": "Tu as compté l'ordre et permis les répétitions : ici, ni l'un ni l'autre ne convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une main est une partie à ${{k}}$ éléments du jeu : l'ordre ne compte pas.",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n,k)}}$"
+				]
+			},
+			"hint": "Changer l'ordre dans lequel on choisit donne-t-il un autre résultat ?"
+		},
+		{
+			"statement": "Sur une grille de loterie, on coche ${{k}}$ numéros parmi ${{n}}$.\n\nLe nombre de grilles possibles est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20..49"
+				},
+				{
+					"name": "k",
+					"expression": "4..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n,k)*factorial(k)}}",
+							"label": "Ordre compté",
+							"message": "Tu as compté l'ordre : ici, le même groupe pris dans un autre ordre ne donne rien de nouveau."
+						},
+						{
+							"answer": "{{eval:n^k}}",
+							"label": "Ordre et répétitions",
+							"message": "Tu as compté l'ordre et permis les répétitions : ici, ni l'un ni l'autre ne convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une grille est une partie à ${{k}}$ éléments de l'ensemble des numéros : l'ordre ne compte pas.",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n,k)}}$"
+				]
+			},
+			"hint": "Changer l'ordre dans lequel on choisit donne-t-il un autre résultat ?"
+		},
+		{
+			"statement": "${{n}}$ personnes se retrouvent. Chacune serre une fois la main de chacune des autres.\n\nLe nombre de poignées de main est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..20"
+				},
+				{
+					"name": "k",
+					"expression": "2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:binom(n,k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:binom(n,k)*factorial(k)}}",
+							"label": "Ordre compté",
+							"message": "Tu as compté l'ordre : ici, le même groupe pris dans un autre ordre ne donne rien de nouveau."
+						},
+						{
+							"answer": "{{eval:n^k}}",
+							"label": "Ordre et répétitions",
+							"message": "Tu as compté l'ordre et permis les répétitions : ici, ni l'un ni l'autre ne convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une poignée de main est une paire de personnes : « A avec B » et « B avec A », c'est la même.",
+					"$\\dbinom{ {{n}} }{ {{k}} }={{eval:binom(n,k)}}$"
+				]
+			},
+			"hint": "Changer l'ordre dans lequel on choisit donne-t-il un autre résultat ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"k": "3"
+			},
+			"answers": ["4060"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"k": "3"
+			},
+			"answers": ["24360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'ordre : ici, le même groupe pris dans un autre ordre ne donne rien de nouveau."
+			}
+		},
+		{
+			"description": "Ordre et répétitions",
+			"variationIndex": 0,
+			"variables": {
+				"n": "30",
+				"k": "3"
+			},
+			"answers": ["27000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'ordre et permis les répétitions : ici, ni l'un ni l'autre ne convient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "32",
+				"k": "4"
+			},
+			"answers": ["35960"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "32",
+				"k": "4"
+			},
+			"answers": ["863040"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'ordre : ici, le même groupe pris dans un autre ordre ne donne rien de nouveau."
+			}
+		},
+		{
+			"description": "Ordre et répétitions",
+			"variationIndex": 1,
+			"variables": {
+				"n": "32",
+				"k": "4"
+			},
+			"answers": ["1048576"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'ordre et permis les répétitions : ici, ni l'un ni l'autre ne convient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "20",
+				"k": "5"
+			},
+			"answers": ["15504"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 2,
+			"variables": {
+				"n": "20",
+				"k": "5"
+			},
+			"answers": ["1860480"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'ordre : ici, le même groupe pris dans un autre ordre ne donne rien de nouveau."
+			}
+		},
+		{
+			"description": "Ordre et répétitions",
+			"variationIndex": 2,
+			"variables": {
+				"n": "20",
+				"k": "5"
+			},
+			"answers": ["3200000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'ordre et permis les répétitions : ici, ni l'un ni l'autre ne convient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "8",
+				"k": "2"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre compté",
+			"variationIndex": 3,
+			"variables": {
+				"n": "8",
+				"k": "2"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'ordre : ici, le même groupe pris dans un autre ordre ne donne rien de nouveau."
+			}
+		},
+		{
+			"description": "Ordre et répétitions",
+			"variationIndex": 3,
+			"variables": {
+				"n": "8",
+				"k": "2"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté l'ordre et permis les répétitions : ici, ni l'un ni l'autre ne convient."
+			}
+		}
+	]
+}

@@ -1,0 +1,270 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-317"
+	},
+	"title": "Choisir une représentation : cas 1",
+	"description": "Étapes successives.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance une pièce trois fois de suite et on note la suite des résultats. On veut représenter toutes les suites possibles. Quelle représentation choisir ?\n\n```choix\n- un arbre\n- un tableau à double entrée\n- un diagramme de deux ensembles qui se chevauchent\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Tableau",
+							"message": "Un tableau à double entrée croise deux critères : ici, il y a trois étapes."
+						},
+						{
+							"answer": "2",
+							"label": "Diagramme",
+							"message": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+						},
+						{
+							"answer": "3",
+							"label": "Liste",
+							"message": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a trois étapes, l'une après l'autre : un **arbre** à trois niveaux.",
+					"Il a $2\\times2\\times2=8$ chemins, un par suite de résultats."
+				]
+			},
+			"hint": "Cherche ce qui organise la situation : des étapes, deux critères, ou deux groupes ?"
+		},
+		{
+			"statement": "Pour s'habiller, on choisit un pantalon parmi ${{a}}$, puis un haut parmi ${{b}}$, puis une paire de chaussures parmi ${{c}}$. On veut représenter toutes les tenues possibles. Quelle représentation choisir ?\n\n```choix\n- un arbre\n- un tableau à double entrée\n- un diagramme de deux ensembles qui se chevauchent\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "3..4"
+				},
+				{
+					"name": "c",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Tableau",
+							"message": "Un tableau à double entrée croise deux critères : ici, il y a trois étapes."
+						},
+						{
+							"answer": "2",
+							"label": "Diagramme",
+							"message": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+						},
+						{
+							"answer": "3",
+							"label": "Liste",
+							"message": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a trois choix, l'un après l'autre : un **arbre** à trois niveaux.",
+					"Il a ${{a}}\\times{{b}}\\times{{c}}={{eval:a*b*c}}$ chemins, un par tenue."
+				]
+			},
+			"hint": "Cherche ce qui organise la situation : des étapes, deux critères, ou deux groupes ?"
+		},
+		{
+			"statement": "On tire l'une après l'autre trois boules d'une urne qui contient des boules rouges et des boules bleues, et on note les couleurs dans l'ordre. On veut représenter tous les résultats possibles. Quelle représentation choisir ?\n\n```choix\n- un arbre\n- un tableau à double entrée\n- un diagramme de deux ensembles qui se chevauchent\n- une liste de tous les cas, sans organisation\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Tableau",
+							"message": "Un tableau à double entrée croise deux critères : ici, il y a trois étapes."
+						},
+						{
+							"answer": "2",
+							"label": "Diagramme",
+							"message": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+						},
+						{
+							"answer": "3",
+							"label": "Liste",
+							"message": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a trois tirages, l'un après l'autre : un **arbre** à trois niveaux.",
+					"Chaque chemin donne une suite de trois couleurs."
+				]
+			},
+			"hint": "Cherche ce qui organise la situation : des étapes, deux critères, ou deux groupes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tableau à double entrée croise deux critères : ici, il y a trois étapes."
+			}
+		},
+		{
+			"description": "Diagramme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+			}
+		},
+		{
+			"description": "Liste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tableau à double entrée croise deux critères : ici, il y a trois étapes."
+			}
+		},
+		{
+			"description": "Diagramme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+			}
+		},
+		{
+			"description": "Liste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tableau",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un tableau à double entrée croise deux critères : ici, il y a trois étapes."
+			}
+		},
+		{
+			"description": "Diagramme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun groupe n'est donné avec une partie commune : le diagramme ne montrerait pas la situation."
+			}
+		},
+		{
+			"description": "Liste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans organisation, on risque d'oublier un cas ou de le compter deux fois."
+			}
+		}
+	]
+}

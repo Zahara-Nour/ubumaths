@@ -1,0 +1,98 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > coefficients binomiaux",
+		"point": "TSPE-315"
+	},
+	"title": "Trouver un coefficient binomial égal à un autre",
+	"description": "Compléter le nombre du bas.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Complète par un autre nombre que ${{k}}$.\n\n$$\\dbinom{ {{n}} }{ {{k}} }=\\dbinom{ {{n}} }{ ? }$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..40"
+				},
+				{
+					"name": "k",
+					"expression": "2..15"
+				}
+			],
+			"conditions": ["2*k != n", "k < n-1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n-k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Même nombre",
+							"message": "C'est le même coefficient : on te demande un autre nombre."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Nombre du haut",
+							"message": "Ce coefficient vaut un : il n'est pas égal au premier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Choisir les ${{k}}$ éléments que l'on prend, c'est choisir les ${{eval:n-k}}$ éléments que l'on laisse.",
+					"${{n}}-{{k}}={{eval:n-k}}$, donc $\\dbinom{ {{n}} }{ {{k}} }=\\dbinom{ {{n}} }{ {{eval:n-k}} }$."
+				]
+			},
+			"hint": "Quand on prend ${{k}}$ éléments parmi ${{n}}$, combien en laisse-t-on ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"k": "7"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même nombre",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"k": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le même coefficient : on te demande un autre nombre."
+			}
+		},
+		{
+			"description": "Nombre du haut",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"k": "7"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce coefficient vaut un : il n'est pas égal au premier."
+			}
+		}
+	]
+}
