@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 en cours.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; commencer par « Générer une suite ».
-- **En attente de David** : rien.
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; « Générer une suite » proposé, puis « Graphique, variations et limite ».
+- **En attente de David** : valider les paquets du groupe « Générer une suite ».
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
@@ -94,3 +94,32 @@ Attendus sans objectif :
 Approfondissements, donc jamais objectifs : 236 à 242, 380, 381 (algorithmes de termes, de sommes, de seuil, de
 factorielle, Syracuse et Fibonacci, Hanoï, sommes de carrés et de cubes, emprunt). **Le seuil** n'est au programme que
 par ce point : pas d'objectif, les séries « Seuil » restent (liste validée ainsi par David le 2026-12-28).
+
+## Étape 2 : les deux paquets
+
+Relevé du 2026-12-28 : presque tous les modèles du chapitre servent aussi ailleurs (1re générale, préparation de Tle spé,
+Tle complémentaires). Donc rien n'est découpé sur place : les « Me tester » sont des modèles neufs, à côté.
+
+**Générer une suite : PROPOSÉ le 2026-12-28.** 19 modèles à créer. (vN = variation N)
+
+1. Terme, formule explicite
+   - M'entraîner : `7703e625`.
+   - Me tester, à créer : second degré avec signes ; quotient ; puissance de −1.
+2. Terme, récurrence
+   - M'entraîner : `79d69593` (u₁ seulement), `1239554b`, `f36ce3ff`.
+   - Me tester, à créer : au + b, jusqu'à u₃ ; relation où n intervient ; premier terme u₁, avec un carré.
+3. Valeur calculée par un algorithme
+   - M'entraîner : `4a51f887`, `31a77ba9`, `81322162`.
+   - Me tester, à créer : nombre de tours de boucle (`range(n)`, `range(1, n)`, `range(n + 1)`) ; compteur utilisé
+     dans le calcul.
+4. Terme suivant en fonction de n
+   - M'entraîner : `158ecaa4`, et le modèle neuf avec une puissance.
+   - Me tester, à créer : an + b ; avec n² ; quotient ; puissance (a × qⁿ).
+5. Motif
+   - M'entraîner : `9cbe0e49`, `89594aa7`, `41100a51`, `05edc72b`.
+   - Me tester, à créer, avec d'autres motifs : récurrence, ajout constant ; récurrence, ajout qui dépend de n ;
+     formule explicite, ajout constant ; formule explicite avec n².
+6. Situation
+   - M'entraîner : `37c78d5e`, `45da9678`.
+   - Me tester, à créer : prix ou quantité au bout de n (formule explicite) ; premier terme u₁ (décalage de rang) ;
+     pourcentage puis ajout ou retrait (récurrence).
