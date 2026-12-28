@@ -9,9 +9,9 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 ## Reprendre ici
 
 - **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
-- **Prochaine action** : proposer les paquets de « Calculer une dérivée » (deux groupes validés)
+- **Prochaine action** : proposer les paquets de « Variations » (trois groupes validés)
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : les paquets du groupe « Calculer une dérivée » (en bas), proposés le 2026-12-28.
+- **En attente de David** : rien.
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
@@ -134,7 +134,7 @@ objectifs 9, 10 et 11 demandent de dériver.
     - Me tester : f(a) et f′(a) donnés (tiré de v1 de `2067f7a4`) ; fonction et point à trouver soi-même : racine,
       inverse ou carré (tiré de v2 à v4).
 
-**Calculer une dérivée : proposé le 2026-12-28, à valider.** 16 modèles neufs. `74d77343`, `1666b8e9`, `8997f7c6`,
+**Calculer une dérivée : validé par David le 2026-12-28.** 16 modèles neufs. `74d77343`, `1666b8e9`, `8997f7c6`,
 `f1440b52`, `685c7096` servent aussi à la Préparation de Terminale : pris tels quels, jamais découpés.
 
 12. Dériver une puissance
