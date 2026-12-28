@@ -39,13 +39,26 @@ async function readHiddenIds(client: Client, classId: string): Promise<Set<strin
 	return new Set(data.map((row) => row.drive_file_id));
 }
 
+/** Dossiers associés à d'autres classes que celle-ci (toutes, si `classId` est `null`). */
+export async function readOtherClassFolders(
+	client: Client,
+	classId: string | null
+): Promise<Set<string>> {
+	const { data, error } = await client
+		.from('class_note_folders')
+		.select('class_id, drive_folder_id');
+	// Une panne ici ne doit JAMAIS montrer les notes d'une autre classe : on échoue.
+	if (error) throw new Error(`Dossiers des autres classes illisibles : ${error.message}`);
+	return new Set(data.filter((row) => row.class_id !== classId).map((row) => row.drive_folder_id));
+}
+
 async function notesWithHidden(
 	client: Client,
 	classId: string,
 	folderId: string
 ): Promise<TeacherClassNote[]> {
 	const [notes, hidden] = await Promise.all([
-		listFolderNotes(folderId),
+		readOtherClassFolders(client, classId).then((others) => listFolderNotes(folderId, others)),
 		readHiddenIds(client, classId)
 	]);
 	return notes.map((note) => ({ ...note, hidden: hidden.has(note.id) }));

@@ -3,7 +3,8 @@ import type { ClassNote } from '#lib/types/class-notes.ts';
 
 const CLASS_A = 'classe-a';
 const CLASS_B = 'classe-b';
-const listFolderNotes = vi.fn<(folderId: string) => Promise<ClassNote[]>>();
+const listFolderNotes =
+	vi.fn<(folderId: string, others: ReadonlySet<string>) => Promise<ClassNote[]>>();
 
 type Row = Record<string, string>;
 let tables: Record<string, Row[]>;
@@ -39,7 +40,9 @@ function fakeClient() {
 	};
 }
 
-vi.mock('../drive.ts', () => ({ listFolderNotes: (id: string) => listFolderNotes(id) }));
+vi.mock('../drive.ts', () => ({
+	listFolderNotes: (id: string, others: ReadonlySet<string>) => listFolderNotes(id, others)
+}));
 vi.mock('#lib/server/serviceRoleClient.ts', () => ({
 	createServiceRoleClient: () => fakeClient()
 }));
@@ -65,7 +68,11 @@ beforeEach(() => {
 			{ class_id: CLASS_A, drive_folder_id: 'dossier-a' },
 			{ class_id: CLASS_B, drive_folder_id: 'dossier-b' }
 		],
-		class_note_hidden_files: [{ class_id: CLASS_A, drive_file_id: 'a-masquee' }]
+		class_note_hidden_files: [
+			{ class_id: CLASS_A, drive_file_id: 'a-masquee' },
+			// Masquée en B seulement : ne doit rien changer en A.
+			{ class_id: CLASS_B, drive_file_id: 'a-visible' }
+		]
 	};
 	listFolderNotes.mockImplementation(async (id) =>
 		id === 'dossier-a' ? [note('a-visible'), note('a-masquee')] : [note('b-visible')]
@@ -94,6 +101,12 @@ describe('ouvrir une note', () => {
 		['rôle inconnu', 'eleve-a', 'visiteur', 'a-visible', CLASS_A]
 	])('refuse : %s', async (_cas, id, role, fileId, classId) => {
 		expect(await open(id, role, fileId, classId)).toBeNull();
+	});
+
+	it('écarte les dossiers des autres classes, jamais le sien', async () => {
+		listFolderNotes.mockClear();
+		await open('eleve-a', 'student', 'a-visible');
+		expect(listFolderNotes).toHaveBeenCalledWith('dossier-a', new Set(['dossier-b']));
 	});
 
 	it('ne lit pas Drive pour qui n’est pas inscrit', async () => {

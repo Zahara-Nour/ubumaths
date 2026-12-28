@@ -1,7 +1,7 @@
-import { generateKeyPairSync } from 'node:crypto';
+import { createVerify, generateKeyPairSync } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { privateKey } = generateKeyPairSync('rsa', {
+const { privateKey, publicKey } = generateKeyPairSync('rsa', {
 	modulusLength: 2048,
 	publicKeyEncoding: { type: 'spki', format: 'pem' },
 	privateKeyEncoding: { type: 'pkcs8', format: 'pem' }
@@ -11,6 +11,7 @@ const KEY = JSON.stringify({
 	private_key: privateKey
 });
 const ROOT = 'dossierRacine1';
+const NONE = new Set<string>();
 const FOLDER = 'application/vnd.google-apps.folder';
 const PDF = 'application/pdf';
 
@@ -30,7 +31,23 @@ type File = {
 	mimeType: string;
 	modifiedTime?: string;
 	parents?: string[];
+	trashed?: boolean;
 };
+
+/** Vérifie la demande de jeton comme Google : signature, destinataire, portée. */
+function checkAssertion(body: URLSearchParams) {
+	expect(body.get('grant_type')).toBe('urn:ietf:params:oauth:grant-type:jwt-bearer');
+	const [header, claims, signature] = (body.get('assertion') ?? '').split('.');
+	const verifier = createVerify('RSA-SHA256').update(`${header}.${claims}`);
+	expect(verifier.verify(publicKey, signature, 'base64url')).toBe(true);
+	const parsed = JSON.parse(Buffer.from(claims, 'base64url').toString());
+	expect(parsed).toMatchObject({
+		iss: 'robot@example.com',
+		aud: 'https://oauth2.googleapis.com/token',
+		scope: 'https://www.googleapis.com/auth/drive.readonly'
+	});
+	expect(parsed.exp - parsed.iat).toBe(3600);
+}
 
 /** Drive simulé : filtre VRAIMENT sur les parents demandés, comme l'API. */
 function fakeDrive(files: File[], root: { status?: number; trashed?: boolean } = {}) {
@@ -40,6 +57,7 @@ function fakeDrive(files: File[], root: { status?: number; trashed?: boolean } =
 		const url = new URL(String(input));
 		if (url.hostname === 'oauth2.googleapis.com') {
 			tokens++;
+			checkAssertion(init?.body as URLSearchParams);
 			return Response.json({ access_token: 'jeton', expires_in: 3600 });
 		}
 		expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer jeton');
@@ -50,8 +68,16 @@ function fakeDrive(files: File[], root: { status?: number; trashed?: boolean } =
 			return Response.json({ id: ROOT, name: '1re A', mimeType: FOLDER, trashed: !!root.trashed });
 		}
 		queries.push(query);
+		const found = files.filter(
+			(f) =>
+				f.parents?.some((p) => query.includes(`'${p}' in parents`)) &&
+				!(f.trashed && query.includes('trashed = false'))
+		);
+		// Pages de 40 : la pagination est toujours exercée au-delà.
+		const start = Number(url.searchParams.get('pageToken') ?? 0);
 		return Response.json({
-			files: files.filter((f) => f.parents?.some((p) => query.includes(`'${p}' in parents`)))
+			files: found.slice(start, start + 40),
+			...(found.length > start + 40 ? { nextPageToken: String(start + 40) } : {})
 		});
 	});
 	vi.stubGlobal('fetch', fetchMock);
@@ -116,7 +142,7 @@ describe('notes d’un dossier', () => {
 
 	it('descend dans les sous-dossiers, ignore le reste', async () => {
 		fakeDrive(files);
-		expect(await listFolderNotes(ROOT)).toEqual([
+		expect(await listFolderNotes(ROOT, NONE)).toEqual([
 			{ id: 'noteRacine01', title: 'Bilan', modifiedAt: '2026-12-20T10:00:00Z', section: '' },
 			{
 				id: 'noteProfonde',
@@ -127,31 +153,64 @@ describe('notes d’un dossier', () => {
 		]);
 	});
 
+	it('n’ouvre jamais le dossier d’une autre classe, rangé dans celui-ci', async () => {
+		fakeDrive(files);
+		const notes = await listFolderNotes(ROOT, new Set(['sousDossier1']));
+		expect(notes.map((n) => n.id)).toEqual(['noteRacine01']);
+	});
+
+	it('lit toutes les pages et tous les sous-dossiers, sans la corbeille', async () => {
+		const many: File[] = Array.from({ length: 70 }, (_, i) => [
+			{ id: `sousDossier${i + 100}`, name: `S${i}`, mimeType: FOLDER, parents: [ROOT] },
+			{
+				id: `noteNumero${i + 100}`,
+				name: `N${i}.pdf`,
+				mimeType: PDF,
+				modifiedTime: '2026-12-20T10:00:00Z',
+				parents: [`sousDossier${i + 100}`]
+			}
+		]).flat();
+		fakeDrive([
+			...many,
+			{
+				id: 'noteCorbeille',
+				name: 'X.pdf',
+				mimeType: PDF,
+				modifiedTime: '2026-12-20T10:00:00Z',
+				parents: [ROOT],
+				trashed: true
+			}
+		]);
+		const notes = await listFolderNotes(ROOT, NONE);
+		expect(new Set(notes.map((n) => n.id)).size).toBe(70);
+		expect(notes.map((n) => n.id)).not.toContain('noteCorbeille');
+	});
+
 	it('ne tourne pas en rond sur un dossier qui se contient', async () => {
 		fakeDrive([
 			{ id: 'boucleDossier', name: 'A', mimeType: FOLDER, parents: [ROOT, 'boucleDossier'] }
 		]);
-		expect(await listFolderNotes(ROOT)).toEqual([]);
+		expect(await listFolderNotes(ROOT, NONE)).toEqual([]);
 	});
 
 	it('partage retiré (404) ou dossier à la corbeille : une erreur, pas une liste vide', async () => {
 		fakeDrive([], { status: 404 });
-		await expect(listFolderNotes(ROOT)).rejects.toThrow('404');
+		await expect(listFolderNotes(ROOT, NONE)).rejects.toThrow('404');
 		fakeDrive([], { trashed: true });
-		await expect(listFolderNotes(ROOT)).rejects.toThrow('introuvable');
+		await expect(listFolderNotes(ROOT, NONE)).rejects.toThrow('introuvable');
 	});
 
 	it('refuse un identifiant qui casserait la requête, sans appeler Google', async () => {
 		const { fetchMock } = fakeDrive([]);
-		await expect(listFolderNotes("x' or name contains 'a")).rejects.toThrow();
+		await expect(listFolderNotes("x' or name contains 'a", NONE)).rejects.toThrow();
 		await expect(openNoteContent('../secret')).rejects.toThrow();
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 
 	it('garde le jeton d’un appel à l’autre', async () => {
 		const drive = fakeDrive(files);
-		await listFolderNotes(ROOT);
-		await listFolderNotes(ROOT);
+		await listFolderNotes(ROOT, NONE);
+		await listFolderNotes(ROOT, NONE);
 		expect(drive.tokens()).toBe(1);
 	});
 });
@@ -166,4 +225,22 @@ it('ne propose que les dossiers partagés avec le robot', async () => {
 it('rend le PDF au fil de l’eau', async () => {
 	fakeDrive([]);
 	expect(await new Response(await openNoteContent('noteRacine01')).text()).toBe('%PDF-contenu');
+});
+
+it('ne coupe pas un long téléchargement une fois les en-têtes reçus', async () => {
+	vi.useFakeTimers();
+	try {
+		let signal: AbortSignal | null | undefined;
+		fakeDrive([]);
+		const drive = globalThis.fetch;
+		vi.stubGlobal('fetch', (input: string | URL, init?: RequestInit) => {
+			signal = init?.signal;
+			return drive(input, init);
+		});
+		await openNoteContent('noteRacine01');
+		await vi.advanceTimersByTimeAsync(10 * 60_000);
+		expect(signal?.aborted).toBe(false);
+	} finally {
+		vi.useRealTimers();
+	}
 });

@@ -10,12 +10,16 @@ import { error } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
+import { rateLimit } from '#lib/server/middleware/rateLimit.ts';
 import { driveIdSchema, openNoteContent } from '#lib/server/class-notes/drive.ts';
 import { findReadableNote } from '#lib/server/class-notes/notes.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import type { ClassNote } from '#lib/types/class-notes.ts';
 
 const logger = createServerLogger('api/class-notes/[classId]/[fileId]/+server');
+
+/** Le quota Google est commun à toutes les classes : une boucle les priverait toutes. */
+const OPENINGS_PER_MINUTE = 30;
 
 const paramsSchema = z.object({ classId: z.string().uuid(), fileId: driveIdSchema });
 
@@ -24,6 +28,9 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 
 	const parsed = paramsSchema.safeParse(params);
 	if (!parsed.success) error(400, 'Adresse de note invalide');
+
+	// Hors du `try` : un 429 ne doit pas devenir un 503.
+	await rateLimit(`class-notes:${profile.id}`, OPENINGS_PER_MINUTE, 60_000);
 
 	let note: ClassNote | null;
 	let content: ReadableStream<Uint8Array> | null = null;

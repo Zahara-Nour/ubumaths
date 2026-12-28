@@ -48,19 +48,19 @@
 				<ul class="divide-y">
 					{#each section.notes as note (note.id)}
 						{@const href = `/api/class-notes/${classId}/${note.id}`}
-						<li class="flex items-center gap-2 py-1">
+						<li class="flex flex-wrap items-center justify-end gap-x-2 py-1">
 							{#if openable}
 								<a
 									{href}
 									target="_blank"
 									rel="noopener"
-									class="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-md hover:underline"
+									class="flex min-h-11 min-w-40 flex-1 items-center gap-3 rounded-md hover:underline"
 								>
 									<FileText class="h-5 w-5 shrink-0 text-red-500" />
 									<span class="min-w-0 flex-1 break-words">{note.title}</span>
 								</a>
 							{:else}
-								<span class="flex min-h-11 min-w-0 flex-1 items-center gap-3">
+								<span class="flex min-h-11 min-w-40 flex-1 items-center gap-3">
 									<FileText class="h-5 w-5 shrink-0 text-red-500" />
 									<span class="min-w-0 flex-1 break-words">{note.title}</span>
 								</span>

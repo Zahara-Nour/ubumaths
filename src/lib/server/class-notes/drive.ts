@@ -21,7 +21,6 @@ const FOLDER_MIME = 'application/vnd.google-apps.folder';
 const PDF_MIME = 'application/pdf';
 
 const METADATA_TIMEOUT_MS = 8_000;
-const CONTENT_TIMEOUT_MS = 50_000;
 /** Un jeton Google vaut une heure ; on le renouvelle une minute avant. */
 const TOKEN_MARGIN_MS = 60_000;
 /** Profondeur de sous-dossiers lue : au-delà, un rangement d'élève n'a plus de sens. */
@@ -120,10 +119,10 @@ async function accessToken(): Promise<string> {
 	return token.access_token;
 }
 
-async function driveGet(url: string, timeoutMs = METADATA_TIMEOUT_MS): Promise<Response> {
+async function driveGet(url: string): Promise<Response> {
 	const response = await fetch(url, {
 		headers: { Authorization: `Bearer ${await accessToken()}` },
-		signal: AbortSignal.timeout(timeoutMs)
+		signal: AbortSignal.timeout(METADATA_TIMEOUT_MS)
 	});
 	if (!response.ok) throw new ClassNotesDriveError(`Drive a répondu ${response.status}`);
 	return response;
@@ -172,8 +171,16 @@ export async function getNoteFolder(folderId: string): Promise<SharedNoteFolder>
 	return { id: folder.id, name: folder.name };
 }
 
-/** Tous les PDF du dossier et de ses sous-dossiers. Tout autre fichier est ignoré. */
-export async function listFolderNotes(folderId: string): Promise<ClassNote[]> {
+/**
+ * Tous les PDF du dossier et de ses sous-dossiers. Tout autre fichier est ignoré.
+ *
+ * @param otherClassFolders dossiers associés à d'AUTRES classes : jamais ouverts, même rangés
+ * dans celui-ci. Sans cela, un élève lirait les notes d'un camarade.
+ */
+export async function listFolderNotes(
+	folderId: string,
+	otherClassFolders: ReadonlySet<string>
+): Promise<ClassNote[]> {
 	const root = driveIdSchema.parse(folderId);
 	await getNoteFolder(root);
 
@@ -202,7 +209,7 @@ export async function listFolderNotes(folderId: string): Promise<ClassNote[]> {
 			if (parent === undefined) continue;
 			const section = sectionByFolder.get(parent) ?? '';
 			if (file.mimeType === FOLDER_MIME) {
-				if (sectionByFolder.has(file.id)) continue;
+				if (sectionByFolder.has(file.id) || otherClassFolders.has(file.id)) continue;
 				sectionByFolder.set(file.id, section ? `${section} / ${file.name}` : file.name);
 				nextLevel.push(file.id);
 			} else if (file.mimeType === PDF_MIME && file.modifiedTime) {
@@ -222,7 +229,20 @@ export async function listFolderNotes(folderId: string): Promise<ClassNote[]> {
 /** Le contenu d'un PDF, au fil de l'eau : jamais gardé en mémoire ni recopié. */
 export async function openNoteContent(fileId: string): Promise<ReadableStream<Uint8Array>> {
 	const id = driveIdSchema.parse(fileId);
-	const response = await driveGet(`${FILES_URL}/${id}?alt=media`, CONTENT_TIMEOUT_MS);
-	if (!response.body) throw new ClassNotesDriveError('Contenu vide');
-	return response.body;
+	const token = await accessToken();
+	// Le délai ne vaut que jusqu'aux en-têtes : gardé pendant la lecture du corps, il
+	// couperait un gros PDF sur un réseau lent, après un 200 déjà parti.
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), METADATA_TIMEOUT_MS);
+	try {
+		const response = await fetch(`${FILES_URL}/${id}?alt=media`, {
+			headers: { Authorization: `Bearer ${token}` },
+			signal: controller.signal
+		});
+		if (!response.ok) throw new ClassNotesDriveError(`Drive a répondu ${response.status}`);
+		if (!response.body) throw new ClassNotesDriveError('Contenu vide');
+		return response.body;
+	} finally {
+		clearTimeout(timer);
+	}
 }

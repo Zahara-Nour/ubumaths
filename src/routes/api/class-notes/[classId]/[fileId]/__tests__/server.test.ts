@@ -3,10 +3,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const CLASS_ID = '22222222-2222-4222-8222-222222222222';
 const findReadableNote = vi.fn();
 const openNoteContent = vi.fn();
+const rateLimit = vi.fn();
 
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireAuth: vi.fn(async () => ({ profile: { id: 'eleve', role: 'student' } }))
 }));
+vi.mock('#lib/server/middleware/rateLimit.ts', () => ({ rateLimit }));
 vi.mock('#lib/server/class-notes/notes.ts', () => ({ findReadableNote }));
 vi.mock('#lib/server/class-notes/drive.ts', async () => {
 	const { z } = await import('zod');
@@ -48,6 +50,12 @@ describe('GET une note de cours', () => {
 		findReadableNote.mockResolvedValue(null);
 		await expect(call()).rejects.toMatchObject({ status: 404 });
 		expect(openNoteContent).not.toHaveBeenCalled();
+	});
+
+	it('trop d’ouvertures : 429 rendu tel quel, Drive n’est pas lu', async () => {
+		rateLimit.mockRejectedValueOnce({ status: 429 });
+		await expect(call()).rejects.toMatchObject({ status: 429 });
+		expect(findReadableNote).not.toHaveBeenCalled();
 	});
 
 	it('Google en panne : 503', async () => {

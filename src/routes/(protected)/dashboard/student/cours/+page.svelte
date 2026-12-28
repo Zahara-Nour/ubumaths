@@ -39,12 +39,14 @@
 			</div>
 			<div>
 				<h1 class="text-3xl font-bold tracking-tight">Mes cours</h1>
-				<p class="text-muted-foreground">
-					{data.totalChapters} chapitre{data.totalChapters > 1 ? 's' : ''} disponible{data.totalChapters >
-					1
-						? 's'
-						: ''}
-				</p>
+				{#if data.totalChapters > 0}
+					<p class="text-muted-foreground">
+						{data.totalChapters} chapitre{data.totalChapters > 1 ? 's' : ''} disponible{data.totalChapters >
+						1
+							? 's'
+							: ''}
+					</p>
+				{/if}
 			</div>
 		</div>
 	</div>
@@ -84,9 +86,11 @@
 							<h2 class="text-xl font-semibold">{classData.className}</h2>
 							<p class="text-sm text-muted-foreground">{classData.teacherName}</p>
 						</div>
-						<Badge variant="outline">
-							{classData.chapters.length} chapitre{classData.chapters.length > 1 ? 's' : ''}
-						</Badge>
+						{#if classData.chapters.length > 0}
+							<Badge variant="outline">
+								{classData.chapters.length} chapitre{classData.chapters.length > 1 ? 's' : ''}
+							</Badge>
+						{/if}
 					</div>
 
 					{#if classData.notes}

@@ -69,6 +69,7 @@ contourner en silence.
 | 0058 | [Classement des exercices : thèmes, catégorie, format, sujet d'examen, niveau calculé](0058-classement-des-exercices.md)                                  | 2026-12-21 |
 | 0059 | [Dans une formule d'énoncé en français, une virgule entre deux chiffres est décimale](0059-virgule-decimale-dans-les-formules-des-enonces.md)             | 2026-12-21 |
 | 0060 | [Toute réponse compte ; un acquis se prouve sur deux jours](0060-reponses-comptees-partout-acquis-sur-deux-jours.md)                                      | 2026-12-23 |
+| 0061 | [Les notes de cours restent dans le Google Drive du prof](0061-notes-de-cours-dans-le-drive-du-prof.md)                                                   | 2026-12-28 |
 
 ## Écrire un ADR
 

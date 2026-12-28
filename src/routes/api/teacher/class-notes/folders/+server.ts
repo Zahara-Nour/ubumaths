@@ -12,6 +12,7 @@ import {
 	listSharedNoteFolders,
 	notesRobotEmail
 } from '#lib/server/class-notes/drive.ts';
+import { readOtherClassFolders } from '#lib/server/class-notes/notes.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/teacher/class-notes/folders/+server');
@@ -24,7 +25,9 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		const folderId = driveIdSchema.safeParse(requested);
 		if (!folderId.success) error(400, 'Dossier invalide');
 		try {
-			return json({ notes: await listFolderNotes(folderId.data) });
+			// Même lecture qu'après l'association : un sous-dossier d'une autre classe n'y est pas.
+			const others = await readOtherClassFolders(locals.supabase, null);
+			return json({ notes: await listFolderNotes(folderId.data, others) });
 		} catch (cause) {
 			logger.error('Dossier illisible :', cause);
 			error(503, 'Google Drive ne répond pas pour l’instant');
