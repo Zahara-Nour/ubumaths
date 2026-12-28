@@ -1,0 +1,240 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "TSPE-616"
+	},
+	"title": "Remonter un arbre : une donnée sur le contraire",
+	"description": "Test de dépistage, filtre de messages.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans une population, ${{p}}~\\%$ des personnes ont une maladie. Un test est positif chez ${{s}}~\\%$ des personnes malades et **négatif** chez ${{t}}~\\%$ des personnes saines. On choisit une personne au hasard : son test est positif.\n\nLa probabilité qu'elle soit malade est $?$ (arrondis au millième).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..20"
+				},
+				{
+					"name": "s",
+					"expression": "90..98"
+				},
+				{
+					"name": "t",
+					"expression": "91..98"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*s/(p*s+(100-p)*(100-t))}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*p*s/(p*s+(100-p)*t))/1000}}",
+							"label": "Donnée sur le contraire",
+							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à 100 %."
+						},
+						{
+							"answer": "{{eval:round(p*s/10)/1000}}",
+							"label": "Probabilité du chemin",
+							"message": "C'est la probabilité du chemin entier : divise par la probabilité de la condition."
+						},
+						{
+							"answer": "{{eval:s/100}}",
+							"label": "Conditionnelle à l'envers",
+							"message": "C'est la probabilité donnée dans l'énoncé, avec la condition dans l'autre sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour le second groupe, il faut le contraire de la donnée : $100-{{t}}={{eval:100-t}}~\\%$.",
+					"Condition réalisée : ${{eval:p/100;d}}\\times{{eval:s/100;d}}+{{eval:1-p/100;d}}\\times{{eval:1-t/100;d}}={{eval:(p*s+(100-p)*(100-t))/10000;d}}$.",
+					"On divise : $\\dfrac{ {{eval:p*s/10000;d}} }{ {{eval:(p*s+(100-p)*(100-t))/10000;d}} }\\approx{{eval:p*s/(p*s+(100-p)*(100-t));a3}}$."
+				]
+			},
+			"hint": "Attention, une des données porte sur le contraire. Combien de chemins mènent à la condition ?"
+		},
+		{
+			"statement": "Dans une boite mail, ${{p}}~\\%$ des messages sont indésirables. Un filtre bloque ${{s}}~\\%$ des messages indésirables et **laisse passer** ${{t}}~\\%$ des autres. On choisit un message au hasard : il est bloqué.\n\nLa probabilité qu'il soit indésirable est $?$ (arrondis au millième).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..20"
+				},
+				{
+					"name": "s",
+					"expression": "90..98"
+				},
+				{
+					"name": "t",
+					"expression": "91..98"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p*s/(p*s+(100-p)*(100-t))}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*p*s/(p*s+(100-p)*t))/1000}}",
+							"label": "Donnée sur le contraire",
+							"message": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à 100 %."
+						},
+						{
+							"answer": "{{eval:round(p*s/10)/1000}}",
+							"label": "Probabilité du chemin",
+							"message": "C'est la probabilité du chemin entier : divise par la probabilité de la condition."
+						},
+						{
+							"answer": "{{eval:s/100}}",
+							"label": "Conditionnelle à l'envers",
+							"message": "C'est la probabilité donnée dans l'énoncé, avec la condition dans l'autre sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour le second groupe, il faut le contraire de la donnée : $100-{{t}}={{eval:100-t}}~\\%$.",
+					"Condition réalisée : ${{eval:p/100;d}}\\times{{eval:s/100;d}}+{{eval:1-p/100;d}}\\times{{eval:1-t/100;d}}={{eval:(p*s+(100-p)*(100-t))/10000;d}}$.",
+					"On divise : $\\dfrac{ {{eval:p*s/10000;d}} }{ {{eval:(p*s+(100-p)*(100-t))/10000;d}} }\\approx{{eval:p*s/(p*s+(100-p)*(100-t));a3}}$."
+				]
+			},
+			"hint": "Attention, une des données porte sur le contraire. Combien de chemins mènent à la condition ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"s": "92",
+				"t": "97"
+			},
+			"answers": ["0{,}807"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Donnée sur le contraire",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"s": "92",
+				"t": "97"
+			},
+			"answers": ["0{,}115"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à 100 %."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"s": "92",
+				"t": "97"
+			},
+			"answers": ["0{,}110"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du chemin entier : divise par la probabilité de la condition."
+			}
+		},
+		{
+			"description": "Conditionnelle à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"p": "12",
+				"s": "92",
+				"t": "97"
+			},
+			"answers": ["0{,}920"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité donnée dans l'énoncé, avec la condition dans l'autre sens."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"s": "95",
+				"t": "97"
+			},
+			"answers": ["0{,}758"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Donnée sur le contraire",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"s": "95",
+				"t": "97"
+			},
+			"answers": ["0{,}088"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé donne un pourcentage pour le résultat contraire : prends ce qui reste jusqu'à 100 %."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"s": "95",
+				"t": "97"
+			},
+			"answers": ["0{,}086"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du chemin entier : divise par la probabilité de la condition."
+			}
+		},
+		{
+			"description": "Conditionnelle à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"p": "9",
+				"s": "95",
+				"t": "97"
+			},
+			"answers": ["0{,}950"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité donnée dans l'énoncé, avec la condition dans l'autre sens."
+			}
+		}
+	]
+}

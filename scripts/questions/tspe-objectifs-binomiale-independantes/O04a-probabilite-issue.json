@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-501"
+	},
+	"title": "Probabilité d'une issue, épreuves indépendantes : cas 1",
+	"description": "Trois épreuves différentes.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à six faces, puis une pièce truquée qui tombe sur face ($F$) avec la probabilité ${{eval:a/10;d}}$, puis on tire une boule dans une urne qui contient ${{r}}$ boules rouges ($R$) et ${{b}}$ boules blanches. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de l'issue $({{f}}\\,;F\\,;R)$ est $?$.",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "1..6"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a != 5", "r != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*r/(60*(r+b))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/6+a/10+r/(r+b)}}",
+							"label": "Somme",
+							"message": "Tu as additionné : les épreuves sont indépendantes, on multiplie."
+						},
+						{
+							"answer": "1/24",
+							"label": "Issues équiprobables",
+							"message": "Les issues n'ont pas toutes la même probabilité : la pièce est truquée."
+						},
+						{
+							"answer": "{{eval:a*r/(60*b)}}",
+							"label": "Rouges sur blanches",
+							"message": "Pour la boule, divise par le nombre total de boules."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les épreuves sont indépendantes : on multiplie les probabilités.",
+					"$\\dfrac{1}{6}\\times{{eval:a/10;d}}\\times{{eval:r/(r+b)}}={{eval:a*r/(60*(r+b))}}$."
+				]
+			},
+			"hint": "Quelle est la probabilité de chacun des trois résultats ?"
+		},
+		{
+			"statement": "Sur son trajet, Tom passe trois feux, qui fonctionnent indépendamment les uns des autres. Ils sont verts ($V$) avec les probabilités ${{eval:a/10;d}}$, ${{eval:b/10;d}}$ et ${{eval:k/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de l'issue $(V\\,;V\\,;\\overline{V})$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				},
+				{
+					"name": "k",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["a != b", "k != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b*(10-k)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b*k/1000}}",
+							"label": "Trois feux verts",
+							"message": "Le troisième feu n'est pas vert : prends la probabilité du contraire."
+						},
+						{
+							"answer": "{{eval:a*b/100}}",
+							"label": "Troisième feu oublié",
+							"message": "Il manque le troisième feu : une issue donne le résultat des trois épreuves."
+						},
+						{
+							"answer": "{{eval:(a+b+10-k)/10}}",
+							"label": "Somme",
+							"message": "Tu as additionné : les épreuves sont indépendantes, on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le troisième feu n'est pas vert avec la probabilité $1-{{eval:k/10;d}}={{eval:1-k/10;d}}$.",
+					"Les épreuves sont indépendantes : ${{eval:a/10;d}}\\times{{eval:b/10;d}}\\times{{eval:1-k/10;d}}={{eval:a*b*(10-k)/1000;d}}$."
+				]
+			},
+			"hint": "Quelle est la probabilité que le troisième feu ne soit pas vert ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"f": "3",
+				"a": "3",
+				"r": "5",
+				"b": "2"
+			},
+			"answers": ["\\frac{1}{28}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"f": "3",
+				"a": "3",
+				"r": "5",
+				"b": "2"
+			},
+			"answers": ["\\frac{124}{105}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : les épreuves sont indépendantes, on multiplie."
+			}
+		},
+		{
+			"description": "Issues équiprobables",
+			"variationIndex": 0,
+			"variables": {
+				"f": "3",
+				"a": "3",
+				"r": "5",
+				"b": "2"
+			},
+			"answers": ["\\frac{1}{24}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les issues n'ont pas toutes la même probabilité : la pièce est truquée."
+			}
+		},
+		{
+			"description": "Rouges sur blanches",
+			"variationIndex": 0,
+			"variables": {
+				"f": "3",
+				"a": "3",
+				"r": "5",
+				"b": "2"
+			},
+			"answers": ["\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la boule, divise par le nombre total de boules."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "6"
+			},
+			"answers": ["\\frac{12}{125}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trois feux verts",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "6"
+			},
+			"answers": ["\\frac{18}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le troisième feu n'est pas vert : prends la probabilité du contraire."
+			}
+		},
+		{
+			"description": "Troisième feu oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "6"
+			},
+			"answers": ["\\frac{6}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le troisième feu : une issue donne le résultat des trois épreuves."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"k": "6"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : les épreuves sont indépendantes, on multiplie."
+			}
+		}
+	]
+}

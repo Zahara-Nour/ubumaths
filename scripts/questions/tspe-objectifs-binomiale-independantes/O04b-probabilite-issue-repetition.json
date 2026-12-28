@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-501"
+	},
+	"title": "Probabilité d'une issue, épreuves indépendantes : cas 2",
+	"description": "Une même épreuve répétée 5 à 7 fois.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Lina tire ${{eval:m+5}}$ penaltys indépendants. À chaque tir, elle marque ($S$) avec la probabilité ${{eval:a/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de l'issue ${{if:m==0|(S\\,;\\overline{S}\\,;S\\,;S\\,;\\overline{S})|{{if:m==1|(\\overline{S}\\,;S\\,;S\\,;\\overline{S}\\,;S\\,;S)|(S\\,;S\\,;\\overline{S}\\,;S\\,;S\\,;S\\,;\\overline{S})}}}}$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "2|3|4|6|7|8|9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a/10)^(m+3)*(1-a/10)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a/10)^(m+3)}}",
+							"label": "Échecs oubliés",
+							"message": "Les échecs comptent aussi dans la probabilité de l'issue."
+						},
+						{
+							"answer": "{{eval:binom(m+5,2)*(a/10)^(m+3)*(1-a/10)^2}}",
+							"label": "Tous les ordres",
+							"message": "L'ordre est imposé : il n'y a qu'un seul chemin."
+						},
+						{
+							"answer": "{{eval:(a/10)^2*(1-a/10)^(m+3)}}",
+							"label": "Succès et échecs échangés",
+							"message": "Tu as échangé le nombre de succès et le nombre d'échecs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'issue contient ${{eval:m+3}}$ succès et $2$ échecs ; un échec a pour probabilité ${{eval:1-a/10;d}}$.",
+					"Les épreuves sont indépendantes : ${{eval:a/10;d}}^{ {{eval:m+3}} }\\times{{eval:1-a/10;d}}^{2}={{eval:(a/10)^(m+3)*(1-a/10)^2;d}}$."
+				]
+			},
+			"hint": "Combien de succès et combien d'échecs dans cette liste ?"
+		},
+		{
+			"statement": "On sème ${{eval:m+5}}$ graines. Chacune germe ($G$) avec la probabilité ${{eval:a/10;d}}$, indépendamment des autres. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité de l'issue ${{if:m==0|(\\overline{G}\\,;G\\,;G\\,;\\overline{G}\\,;G)|{{if:m==1|(G\\,;G\\,;\\overline{G}\\,;G\\,;G\\,;\\overline{G})|(G\\,;\\overline{G}\\,;G\\,;G\\,;G\\,;\\overline{G}\\,;G)}}}}$ est $?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..2"
+				},
+				{
+					"name": "a",
+					"expression": "2|3|4|6|7|8|9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a/10)^(m+3)*(1-a/10)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a/10)^(m+3)}}",
+							"label": "Échecs oubliés",
+							"message": "Les échecs comptent aussi dans la probabilité de l'issue."
+						},
+						{
+							"answer": "{{eval:binom(m+5,2)*(a/10)^(m+3)*(1-a/10)^2}}",
+							"label": "Tous les ordres",
+							"message": "L'ordre est imposé : il n'y a qu'un seul chemin."
+						},
+						{
+							"answer": "{{eval:(a/10)^2*(1-a/10)^(m+3)}}",
+							"label": "Succès et échecs échangés",
+							"message": "Tu as échangé le nombre de succès et le nombre d'échecs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'issue contient ${{eval:m+3}}$ succès et $2$ échecs ; un échec a pour probabilité ${{eval:1-a/10;d}}$.",
+					"Les épreuves sont indépendantes : ${{eval:a/10;d}}^{ {{eval:m+3}} }\\times{{eval:1-a/10;d}}^{2}={{eval:(a/10)^(m+3)*(1-a/10)^2;d}}$."
+				]
+			},
+			"hint": "Combien de succès et combien d'échecs dans cette liste ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"a": "3"
+			},
+			"answers": ["\\frac{3969}{1000000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Échecs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"a": "3"
+			},
+			"answers": ["\\frac{81}{10000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les échecs comptent aussi dans la probabilité de l'issue."
+			}
+		},
+		{
+			"description": "Tous les ordres",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"a": "3"
+			},
+			"answers": ["\\frac{11907}{200000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre est imposé : il n'y a qu'un seul chemin."
+			}
+		},
+		{
+			"description": "Succès et échecs échangés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"a": "3"
+			},
+			"answers": ["\\frac{21609}{1000000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le nombre de succès et le nombre d'échecs."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"a": "4"
+			},
+			"answers": ["\\frac{72}{3125}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Échecs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"a": "4"
+			},
+			"answers": ["\\frac{8}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les échecs comptent aussi dans la probabilité de l'issue."
+			}
+		},
+		{
+			"description": "Tous les ordres",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"a": "4"
+			},
+			"answers": ["\\frac{144}{625}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre est imposé : il n'y a qu'un seul chemin."
+			}
+		},
+		{
+			"description": "Succès et échecs échangés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0",
+				"a": "4"
+			},
+			"answers": ["\\frac{108}{3125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le nombre de succès et le nombre d'échecs."
+			}
+		}
+	]
+}

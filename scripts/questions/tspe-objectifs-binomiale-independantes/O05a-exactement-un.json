@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "TSPE-507"
+	},
+	"title": "Évènement et épreuves indépendantes : cas 1",
+	"description": "Exactement un succès, trois probabilités différentes.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Sam passe trois épreuves indépendantes. Il réussit la première avec la probabilité ${{eval:a/10;d}}$, la deuxième avec la probabilité ${{eval:b/10;d}}$ et la troisième avec la probabilité ${{eval:k/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il réussisse **exactement une** épreuve est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b", "b != k", "a != k", "a != 5", "b != 5", "k != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*(10-b)*(10-k)+(10-a)*b*(10-k)+(10-a)*(10-b)*k)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(10-b)*(10-k)/1000}}",
+							"label": "Un seul chemin",
+							"message": "C'est la probabilité d'un seul chemin : le succès peut arriver à la première, à la deuxième ou à la troisième épreuve."
+						},
+						{
+							"answer": "{{eval:1-(10-a)*(10-b)*(10-k)/1000}}",
+							"label": "Au moins un",
+							"message": "C'est la probabilité d'au moins un : ici, on veut exactement un."
+						},
+						{
+							"answer": "{{eval:(a+b+k)/10}}",
+							"label": "Somme",
+							"message": "Tu as additionné les trois probabilités : dans chaque chemin, les deux échecs comptent aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois chemins conviennent : le succès est à la première, à la deuxième ou à la troisième épreuve.",
+					"${{eval:a/10;d}}\\times{{eval:1-b/10;d}}\\times{{eval:1-k/10;d}}={{eval:a*(10-b)*(10-k)/1000;d}}$ ; ${{eval:1-a/10;d}}\\times{{eval:b/10;d}}\\times{{eval:1-k/10;d}}={{eval:(10-a)*b*(10-k)/1000;d}}$ ; ${{eval:1-a/10;d}}\\times{{eval:1-b/10;d}}\\times{{eval:k/10;d}}={{eval:(10-a)*(10-b)*k/1000;d}}$.",
+					"On additionne : ${{eval:(a*(10-b)*(10-k)+(10-a)*b*(10-k)+(10-a)*(10-b)*k)/1000;d}}$."
+				]
+			},
+			"hint": "Écris toutes les issues où il y a exactement un succès : combien y en a-t-il ?"
+		},
+		{
+			"statement": "Trois bus passent devant le lycée, indépendamment les uns des autres. Ils sont en retard avec les probabilités ${{eval:a/10;d}}$, ${{eval:b/10;d}}$ et ${{eval:k/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'**un seul** des trois bus soit en retard est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b", "b != k", "a != k", "a != 5", "b != 5", "k != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*(10-b)*(10-k)+(10-a)*b*(10-k)+(10-a)*(10-b)*k)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(10-b)*(10-k)/1000}}",
+							"label": "Un seul chemin",
+							"message": "C'est la probabilité d'un seul chemin : le succès peut arriver à la première, à la deuxième ou à la troisième épreuve."
+						},
+						{
+							"answer": "{{eval:1-(10-a)*(10-b)*(10-k)/1000}}",
+							"label": "Au moins un",
+							"message": "C'est la probabilité d'au moins un : ici, on veut exactement un."
+						},
+						{
+							"answer": "{{eval:(a+b+k)/10}}",
+							"label": "Somme",
+							"message": "Tu as additionné les trois probabilités : dans chaque chemin, les deux échecs comptent aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois chemins conviennent : le succès est à la première, à la deuxième ou à la troisième épreuve.",
+					"${{eval:a/10;d}}\\times{{eval:1-b/10;d}}\\times{{eval:1-k/10;d}}={{eval:a*(10-b)*(10-k)/1000;d}}$ ; ${{eval:1-a/10;d}}\\times{{eval:b/10;d}}\\times{{eval:1-k/10;d}}={{eval:(10-a)*b*(10-k)/1000;d}}$ ; ${{eval:1-a/10;d}}\\times{{eval:1-b/10;d}}\\times{{eval:k/10;d}}={{eval:(10-a)*(10-b)*k/1000;d}}$.",
+					"On additionne : ${{eval:(a*(10-b)*(10-k)+(10-a)*b*(10-k)+(10-a)*(10-b)*k)/1000;d}}$."
+				]
+			},
+			"hint": "Écris toutes les issues où il y a exactement un succès : combien y en a-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{179}{500}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{63}{500}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul chemin : le succès peut arriver à la première, à la deuxième ou à la troisième épreuve."
+			}
+		},
+		{
+			"description": "Au moins un",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{229}{250}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'au moins un : ici, on veut exactement un."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{8}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les trois probabilités : dans chaque chemin, les deux échecs comptent aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"k": "7"
+			},
+			"answers": ["\\frac{81}{250}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"k": "7"
+			},
+			"answers": ["\\frac{6}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul chemin : le succès peut arriver à la première, à la deuxième ou à la troisième épreuve."
+			}
+		},
+		{
+			"description": "Au moins un",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"k": "7"
+			},
+			"answers": ["\\frac{116}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'au moins un : ici, on veut exactement un."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"k": "7"
+			},
+			"answers": ["\\frac{17}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les trois probabilités : dans chaque chemin, les deux échecs comptent aussi."
+			}
+		}
+	]
+}

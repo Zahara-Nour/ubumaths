@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-612"
+	},
+	"title": "Issues d'une succession d'épreuves : cas 2",
+	"description": "Compter les issues de trois épreuves différentes.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé à ${{f}}$ faces, puis une pièce, puis on tire une boule dans une urne et on note sa couleur ; l'urne contient des boules de ${{k}}$ couleurs différentes.\n\nLe nombre d'issues de cette expérience est $?$.",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "4|6|8|10|12"
+				},
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f*2*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:f+2+k}}",
+							"label": "Somme",
+							"message": "Tu as additionné : chaque résultat d'une épreuve va avec chaque résultat des autres, on multiplie."
+						},
+						{
+							"answer": "{{eval:f*k}}",
+							"label": "Pièce oubliée",
+							"message": "La pièce est aussi une épreuve : elle a deux résultats possibles."
+						},
+						{
+							"answer": "{{eval:f*2}}",
+							"label": "Boule oubliée",
+							"message": "Il manque la troisième épreuve : la couleur de la boule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une issue est une liste (numéro ; côté ; couleur).",
+					"${{f}}$ numéros, $2$ côtés et ${{k}}$ couleurs : ${{f}}\\times2\\times{{k}}={{eval:f*2*k}}$ issues."
+				]
+			},
+			"hint": "Combien de résultats a chaque épreuve ? Pense aux chemins d'un arbre."
+		},
+		{
+			"statement": "Pour gagner un lot, on fait tourner une roue de ${{f}}$ secteurs numérotés, puis on lance un dé à six faces, puis on tire une carte parmi ${{k}}$ cartes différentes.\n\nLe nombre d'issues de cette expérience est $?$.",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "5|8|9|10"
+				},
+				{
+					"name": "k",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:f*6*k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:f+6+k}}",
+							"label": "Somme",
+							"message": "Tu as additionné : chaque résultat d'une épreuve va avec chaque résultat des autres, on multiplie."
+						},
+						{
+							"answer": "{{eval:f*6}}",
+							"label": "Carte oubliée",
+							"message": "Il manque la troisième épreuve : la carte tirée."
+						},
+						{
+							"answer": "{{eval:f*k}}",
+							"label": "Dé oublié",
+							"message": "Le dé est aussi une épreuve : il a six résultats possibles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une issue est une liste (secteur ; numéro ; carte).",
+					"${{f}}\\times6\\times{{k}}={{eval:f*6*k}}$ issues."
+				]
+			},
+			"hint": "Combien de résultats a chaque épreuve ? Pense aux chemins d'un arbre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"f": "8",
+				"k": "3"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"f": "8",
+				"k": "3"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque résultat d'une épreuve va avec chaque résultat des autres, on multiplie."
+			}
+		},
+		{
+			"description": "Pièce oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"f": "8",
+				"k": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pièce est aussi une épreuve : elle a deux résultats possibles."
+			}
+		},
+		{
+			"description": "Boule oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"f": "8",
+				"k": "3"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la troisième épreuve : la couleur de la boule."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"f": "8",
+				"k": "4"
+			},
+			"answers": ["192"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"f": "8",
+				"k": "4"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : chaque résultat d'une épreuve va avec chaque résultat des autres, on multiplie."
+			}
+		},
+		{
+			"description": "Carte oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"f": "8",
+				"k": "4"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la troisième épreuve : la carte tirée."
+			}
+		},
+		{
+			"description": "Dé oublié",
+			"variationIndex": 1,
+			"variables": {
+				"f": "8",
+				"k": "4"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dé est aussi une épreuve : il a six résultats possibles."
+			}
+		}
+	]
+}
