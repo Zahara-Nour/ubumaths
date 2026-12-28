@@ -58,5 +58,20 @@
 	"C'est une valeur de $f(x)$ : $\\alpha$ est une valeur de $x$.": "C'est une valeur de $f\\left( x \\right)$ : $\\alpha$ est une valeur de $x$.",
 	"Tu as regardé le sens des flèches. Le signe de $f(x)$ se lit en comparant ses valeurs à $0$.": "Tu as regardé le sens des flèches. Le signe de $f\\left( x \\right)$ se lit en comparant ses valeurs à $0$.",
 	"Trouve le signe de $g(x)$ avant $\\alpha$, puis celui de $f'(x)$.": "Trouve le signe de $g\\left( x \\right)$ avant $\\alpha$, puis celui de $f'\\left( x \\right)$.",
-	"$g$ s'annule en $\\alpha$ en changeant de signe : $f'(x)$ aussi, donc $f$ change de sens de variation.": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'\\left( x \\right)$ aussi, donc $f$ change de sens de variation."
+	"$g$ s'annule en $\\alpha$ en changeant de signe : $f'(x)$ aussi, donc $f$ change de sens de variation.": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'\\left( x \\right)$ aussi, donc $f$ change de sens de variation.",
+	"Compare $u_1=f(u_0)$ et $u_0$ : en $x=0$, la courbe est-elle au-dessus de la droite ?": "Compare $u_1 = f\\left( u_0 \\right)$ et $u_0$ : en $x = 0$, la courbe est-elle au-dessus de la droite ?",
+	"Compare $u_1=f(u_0)$ et $u_0$ : en $x=6$, la courbe est-elle au-dessus de la droite ?": "Compare $u_1 = f\\left( u_0 \\right)$ et $u_0$ : en $x = 6$, la courbe est-elle au-dessus de la droite ?",
+	"Compare $u_1=f(u_0)$ et $u_0$ : en $x=2$, la courbe est-elle au-dessus de la droite ?": "Compare $u_1 = f\\left( u_0 \\right)$ et $u_0$ : en $x = 2$, la courbe est-elle au-dessus de la droite ?",
+	"Compare $u_1=f(u_0)$ et $u_0$ : en $x=5$, la courbe est-elle au-dessus de la droite ?": "Compare $u_1 = f\\left( u_0 \\right)$ et $u_0$ : en $x = 5$, la courbe est-elle au-dessus de la droite ?",
+	"$u_0=-1$ n'est pas dans cet intervalle.": "$u_0 = -1$ n'est pas dans cet intervalle.",
+	"Calcule $u_1$, puis place $u_2=f(u_1)$ : il dépasse $0$.": "Calcule $u_1$, puis place $u_2 = f\\left( u_1 \\right)$ : il dépasse $0$.",
+	"$u_0=3$ n'est pas dans cet intervalle.": "$u_0 = 3$ n'est pas dans cet intervalle.",
+	"Calcule $u_1$, puis place $u_2=f(u_1)$ : il est plus petit que $2$.": "Calcule $u_1$, puis place $u_2 = f\\left( u_1 \\right)$ : il est plus petit que $2$.",
+	"Calcule $u_1=f(-1)$ : il n'est pas dans cet intervalle.": "Calcule $u_1 = f\\left( -1 \\right)$ : il n'est pas dans cet intervalle.",
+	"Calcule $u_1$, puis place $u_2=f(u_1)$ : il dépasse $1$.": "Calcule $u_1$, puis place $u_2 = f\\left( u_1 \\right)$ : il dépasse $1$.",
+	"Calcule $f'(x)$ et cherche son signe sur $\\left[0\\,;2\\right]$.": "Calcule $f'\\left( x \\right)$ et cherche son signe sur $\\left[0\\,;2\\right]$.",
+	"Calcule $f'(x)$ et cherche son signe sur $\\left[3\\,;5\\right]$.": "Calcule $f'\\left( x \\right)$ et cherche son signe sur $\\left[3\\,;5\\right]$.",
+	"C'est $\\dfrac{ 10 }{ 5 }$ : il reste à le soustraire de $7$.": "C'est $\\dfrac{10}{5}$ : il reste à le soustraire de $7$.",
+	"Calcule $f'(x)$ et cherche son signe sur $\\left[2\\,;4\\right]$.": "Calcule $f'\\left( x \\right)$ et cherche son signe sur $\\left[2\\,;4\\right]$.",
+	"Calcule $f'(x)$ et cherche son signe sur $\\left[5\\,;7\\right]$.": "Calcule $f'\\left( x \\right)$ et cherche son signe sur $\\left[5\\,;7\\right]$."
 }

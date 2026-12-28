@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Trouver la limite d'une suite convergente : cas 2",
+	"description": "Deux solutions : choisir avec l'intervalle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=\\dfrac{u_n^2+{{eval:p*q}} }{ {{eval:p+q}} }$. On admet que tous ses termes sont dans $\\left[0\\,;{{p}}\\right]$ et qu'elle converge.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Autre solution",
+							"message": "Cette solution n'est pas dans l'intervalle qui contient tous les termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite $\\ell$ vérifie $\\ell=\\dfrac{\\ell^2+{{eval:p*q}} }{ {{eval:p+q}} }$, donc $\\ell^2-{{eval:p+q}}\\ell+{{eval:p*q}}=0$.",
+					"Les solutions sont ${{p}}$ et ${{q}}$. Seule ${{p}}$ est dans $\\left[0\\,;{{p}}\\right]$ : $\\ell={{p}}$."
+				]
+			},
+			"hint": "Résous $f(\\ell)=\\ell$ : une seule des deux solutions est dans l'intervalle."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:q+2}}$ et $u_{n+1}={{eval:p+q}}-\\dfrac{ {{eval:p*q}} }{u_n}$. On admet que tous ses termes sont dans $\\left[{{eval:p+1}}\\,;{{eval:q+2}}\\right]$ et qu'elle converge.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Autre solution",
+							"message": "Cette solution n'est pas dans l'intervalle qui contient tous les termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite $\\ell$ vérifie $\\ell={{eval:p+q}}-\\dfrac{ {{eval:p*q}} }{\\ell}$, donc $\\ell^2-{{eval:p+q}}\\ell+{{eval:p*q}}=0$.",
+					"Les solutions sont ${{p}}$ et ${{q}}$. Seule ${{q}}$ est dans $\\left[{{eval:p+1}}\\,;{{eval:q+2}}\\right]$ : $\\ell={{q}}$."
+				]
+			},
+			"hint": "Résous $f(\\ell)=\\ell$ : une seule des deux solutions est dans l'intervalle."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:q-1}}$ et $u_{n+1}=\\dfrac{u_n^2}{ {{q}} }$. On admet que tous ses termes sont dans $\\left[0\\,;{{eval:q-1}}\\right]$ et qu'elle converge.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Autre solution",
+							"message": "Cette solution n'est pas dans l'intervalle qui contient tous les termes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite $\\ell$ vérifie $\\ell=\\dfrac{\\ell^2}{ {{q}} }$, donc $\\ell(\\ell-{{q}})=0$.",
+					"Les solutions sont $0$ et ${{q}}$. Seule $0$ est dans $\\left[0\\,;{{eval:q-1}}\\right]$ : $\\ell=0$."
+				]
+			},
+			"hint": "Résous $f(\\ell)=\\ell$ : une seule des deux solutions est dans l'intervalle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre solution",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette solution n'est pas dans l'intervalle qui contient tous les termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre solution",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette solution n'est pas dans l'intervalle qui contient tous les termes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre solution",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette solution n'est pas dans l'intervalle qui contient tous les termes."
+			}
+		}
+	]
+}

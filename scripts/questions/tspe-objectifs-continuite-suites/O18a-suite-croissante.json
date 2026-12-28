@@ -1,0 +1,343 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Mener l'étude complète d'une suite : cas 1",
+	"description": "Suite croissante majorée, questions enchaînées.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=f(u_n)$, avec $f(x)=\\dfrac{x^2+{{eval:p*q}} }{ {{eval:p+q}} }$.\n\n**1.** Sur $\\left[0\\,;{{p}}\\right]$, la fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```\n\n**2.** $f({{p}})=?$. Avec les variations de $f$, on démontre alors par récurrence que tous les termes de la suite sont dans $\\left[0\\,;{{p}}\\right]$.\n\n**3.** La suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```\n\n**4.** Elle converge, car elle est :\n\n```choix\nmelanger: non\n- croissante et majorée\n- décroissante et minorée\n```\n\n**5.** $\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Variations de f",
+							"message": "Calcule $f'(x)$ et cherche son signe sur $\\left[0\\,;{{p}}\\right]$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p^2+p*q}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{eval:p+q}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de variation",
+							"message": "Compare $u_1$ et $u_0$ : comme $f$ est croissante, tous les termes suivants se rangent dans le même ordre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise borne",
+							"message": "Reprends le sens de variation : une suite croissante doit être majorée, une suite décroissante doit être minorée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Autre solution",
+							"message": "Cette solution de $f(\\ell)=\\ell$ n'est pas dans $\\left[0\\,;{{p}}\\right]$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{2x}{ {{eval:p+q}} }$ est positif sur $\\left[0\\,;{{p}}\\right]$ : $f$ est croissante.",
+					"$f({{p}})={{p}}$ et $f(0)$ est dans $\\left[0\\,;{{p}}\\right]$. Comme $f$ est croissante, si $x$ est dans $\\left[0\\,;{{p}}\\right]$, $f(x)$ y est aussi ; et $u_0$ y est.",
+					"$u_1=f(0)>u_0$ et $f$ est croissante : par récurrence, la suite est croissante. Elle est majorée par ${{p}}$, donc elle converge.",
+					"$f$ est continue, donc $\\ell=f(\\ell)$, soit $\\ell^2-{{eval:p+q}}\\ell+{{eval:p*q}}=0$ : les solutions sont ${{p}}$ et ${{q}}$. Seule ${{p}}$ est dans $\\left[0\\,;{{p}}\\right]$."
+				]
+			},
+			"hint": "Suis l'ordre des questions : chaque réponse sert à la suivante."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:p+1}}$ et $u_{n+1}=f(u_n)$, avec $f(x)={{eval:p+q}}-\\dfrac{ {{eval:p*q}} }{x}$.\n\n**1.** Sur $\\left[{{eval:p+1}}\\,;{{q}}\\right]$, la fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```\n\n**2.** $f({{q}})=?$. Avec les variations de $f$, on démontre alors par récurrence que tous les termes de la suite sont dans $\\left[{{eval:p+1}}\\,;{{q}}\\right]$.\n\n**3.** La suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n```\n\n**4.** Elle converge, car elle est :\n\n```choix\nmelanger: non\n- croissante et majorée\n- décroissante et minorée\n```\n\n**5.** $\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Variations de f",
+							"message": "Calcule $f'(x)$ et cherche son signe sur $\\left[{{eval:p+1}}\\,;{{q}}\\right]$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Soustraction oubliée",
+							"message": "C'est $\\dfrac{ {{eval:p*q}} }{ {{q}} }$ : il reste à le soustraire de ${{eval:p+q}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de variation",
+							"message": "Compare $u_1$ et $u_0$ : comme $f$ est croissante, tous les termes suivants se rangent dans le même ordre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise borne",
+							"message": "Reprends le sens de variation : une suite croissante doit être majorée, une suite décroissante doit être minorée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Autre solution",
+							"message": "Cette solution de $f(\\ell)=\\ell$ n'est pas dans $\\left[{{eval:p+1}}\\,;{{q}}\\right]$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{eval:p*q}} }{x^2}$ est positif sur $\\left[{{eval:p+1}}\\,;{{q}}\\right]$ : $f$ est croissante.",
+					"$f({{q}})={{q}}$ et $f({{eval:p+1}})$ est dans $\\left[{{eval:p+1}}\\,;{{q}}\\right]$. Comme $f$ est croissante, si $x$ est dans $\\left[{{eval:p+1}}\\,;{{q}}\\right]$, $f(x)$ y est aussi ; et $u_0$ y est.",
+					"$u_1=f({{eval:p+1}})>u_0$ et $f$ est croissante : par récurrence, la suite est croissante. Elle est majorée par ${{q}}$, donc elle converge.",
+					"$f$ est continue, donc $\\ell=f(\\ell)$, soit $\\ell^2-{{eval:p+q}}\\ell+{{eval:p*q}}=0$ : les solutions sont ${{p}}$ et ${{q}}$. Seule ${{q}}$ est dans $\\left[{{eval:p+1}}\\,;{{q}}\\right]$."
+				]
+			},
+			"hint": "Suis l'ordre des questions : chaque réponse sert à la suivante."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "2", "0", "0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variations de f (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["1", "2", "0", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $f'\\left( x \\right)$ et cherche son signe sur $\\left[0\\,;2\\right]$."
+			}
+		},
+		{
+			"description": "Division oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "14", "0", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $7$."
+			}
+		},
+		{
+			"description": "Sens de variation (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "2", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_1$ et $u_0$ : comme $f$ est croissante, tous les termes suivants se rangent dans le même ordre."
+			}
+		},
+		{
+			"description": "Mauvaise borne (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "2", "0", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Reprends le sens de variation : une suite croissante doit être majorée, une suite décroissante doit être minorée."
+			}
+		},
+		{
+			"description": "Autre solution (case 5)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "2", "0", "0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette solution de $f(\\ell)=\\ell$ n'est pas dans $\\left[0\\,;2\\right]$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "5", "0", "0", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variations de f (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["1", "5", "0", "0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $f'\\left( x \\right)$ et cherche son signe sur $\\left[3\\,;5\\right]$."
+			}
+		},
+		{
+			"description": "Soustraction oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "2", "0", "0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\dfrac{10}{5}$ : il reste à le soustraire de $7$."
+			}
+		},
+		{
+			"description": "Sens de variation (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "5", "1", "0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_1$ et $u_0$ : comme $f$ est croissante, tous les termes suivants se rangent dans le même ordre."
+			}
+		},
+		{
+			"description": "Mauvaise borne (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "5", "0", "1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Reprends le sens de variation : une suite croissante doit être majorée, une suite décroissante doit être minorée."
+			}
+		},
+		{
+			"description": "Autre solution (case 5)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["0", "5", "0", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette solution de $f(\\ell)=\\ell$ n'est pas dans $\\left[3\\,;5\\right]$."
+			}
+		}
+	]
+}
