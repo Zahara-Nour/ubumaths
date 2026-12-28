@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3, les 71 modèles sont mergés (#4795), contrôlés, simulation en prod sans refus ; pas encore en base.
-- **Prochaine action** : dès que David a créé les brouillons, commiter les ids écrits dans les fichiers de CE worktree,
-  générer la migration de rangement (`scripts/questions/migration-rangement.ts`, les 6 dossiers), PR, puis donner les
-  adresses de relecture dans `/dev/modeles`. Ensuite étape 4 (fichier des objectifs).
-- **En attente de David** : la commande `create-questions … --publier` sur les 6 dossiers (chemins absolus).
+- **État** : étape 3, les 71 modèles sont en prod en brouillon (ids dans les fichiers) ; migration de rangement
+  `20261228212620` écrite, test d'intégration vert.
+- **Prochaine action** : PR mergée → `pnpm exec supabase migration list --linked` (rien d'une autre session en attente),
+  `pnpm db:migrate`, vérifier en base 71 modèles rangés et tagués, donner les adresses de `/dev/modeles`. Ensuite étape 4.
+- **En attente de David** : rien avant le rangement ; puis la relecture des 71 modèles, puis leur publication.
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire-suite`.
