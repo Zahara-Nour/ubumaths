@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets de chaque objectif)
 ## Reprendre ici
 
 - **État** : liste des 25 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : après validation du groupe 3, proposer les paquets du groupe 4 (n° 16 à 19).
-- **En attente de David** : valider les paquets du groupe 3 (n° 10 à 15).
+- **Prochaine action** : proposer les paquets du groupe 4 (n° 16 à 19).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -145,7 +145,7 @@ existants sont ceux de 1re ou de 2de, déjà dans les séries du chapitre : pris
 
 Dans aucun paquet : `12b902e5` et `9d7c4d98` (retrouver une probabilité manquante, objectif de 1re) ; ils restent dans le Bilan.
 
-**Loi de Bernoulli et loi binomiale : proposé le 2026-12-28, à valider.** 12 modèles neufs.
+**Loi de Bernoulli et loi binomiale : validé par David le 2026-12-28.** 12 modèles neufs.
 
 10. Loi d'une variable de Bernoulli
     - M'entraîner : `ef34cc66` (`T_COMP`, 1re techno), `77498f1b`.
@@ -171,4 +171,4 @@ Dans aucun paquet : `12b902e5` et `9d7c4d98` (retrouver une probabilité manquan
     - M'entraîner : `d8c9cb60`, `a95a9c0d`, `a3aa8f4a`.
     - Me tester : situation concrète (tiré de v2 de `a3aa8f4a`) ; « au moins un échec », « pas tous » (tiré de v3).
 
-Ajout proposé au n° 4, déjà validé : `f2ed0ea0` (1re, `T_COMP`), une même épreuve répétée, ordre donné, dans « M'entraîner ».
+Ajout au n° 4, validé le même jour : `f2ed0ea0` (1re, `T_COMP`), une même épreuve répétée, ordre donné, dans « M'entraîner ».
