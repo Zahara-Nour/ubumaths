@@ -537,6 +537,9 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 	expect(
 		otherBranches.filter((text) => /Nombres et calculs|Géométrie|Grandeurs/.test(text))
 	).toEqual([]);
+	// Cocher relit les données de la page (`refreshAll`) : sous WebKit, un `goto` qui coupe cette
+	// lecture fait recharger la page, et le rechargement interrompt le `goto`
+	const reread = page.waitForResponse((r) => r.url().includes('__data.json'));
 	await box.click();
 	await expect(box).toBeChecked();
 	await expect
@@ -546,6 +549,7 @@ test('#1581 — exercice rangé : « Points de programme » ne montre que les po
 					.length
 		)
 		.toBe(1);
+	await (await reread).finished();
 	await open(page, `/dashboard/teacher/contenu/exercices/${ranked}`);
 	await fifth
 		.getByRole('button', { name: new RegExp(`^${escapeRegExp(equationPoint.branch)}`) })

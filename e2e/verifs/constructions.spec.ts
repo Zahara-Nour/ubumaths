@@ -977,6 +977,9 @@ test.describe('pages et droits', () => {
 			expect(reponse?.status(), compte.email).toBe(403);
 			await expect(page.getByLabel('Nom du script')).toHaveCount(0);
 			await expect(page.getByRole('button', { name: 'Enregistrer' })).toHaveCount(0);
+			// Page au repos avant la connexion suivante : sous WebKit, un `goto` qui coupe ses
+			// imports la fait recharger, et le rechargement interrompt le `goto`
+			await page.waitForLoadState('networkidle');
 			await page.context().clearCookies();
 		}
 		// Sans être connecté : renvoyé à la connexion, aucun champ

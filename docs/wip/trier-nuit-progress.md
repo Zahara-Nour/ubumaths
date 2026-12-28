@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-26, tri de la nuit du 2026-12-26, PR #4652 mergée._
+_Mis à jour le 2026-12-28, tri de la nuit du 2026-12-28._
 
-- **État** : nuit du 2026-12-26 triée : 15 rouges nouveaux, quatre tests, tous périmés par des changements voulus et recalés ; deux rouges anciens recalés aussi (#1659, #2898 #2900 au téléphone). Aucun vrai défaut neuf. Les cinq tests recalés le 25 sont verts sur les cinq navigateurs. E125 (#4577) et V369 (#4546) corrigés, en attente de `deploy:prod`.
-- **Prochaine action** : à la prochaine nuit, vérifier que les six tests recalés sont verts sous WebKit (pas rejoué de jour), et lire #2550 sur iPhone (sauté cette nuit derrière #2554). L273 (décor de `fiches.spec` partagé entre navigateurs) se prend par `/prendre-lot`.
-- **En attente de David** : rien.
-- **Rouges à ne pas retrier** : E107, E120, `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
+- **État** : nuit du 2026-12-28 triée : 21 rouges nouveaux, dix tests. Un vrai défaut, E127 (grille à traverser, chemin tracé à largeur nulle ; test laissé rouge). Q30 recalé. Sept tests rouges sous WebKit seulement : même cause (page rechargée par SvelteKit en dev), attentes corrigées. Un rouge Android non reproduit (`atelier-cartes`, lot 4a).
+- **Prochaine action** : à la prochaine nuit, vérifier sous WebKit `defilement-pages` V423, `constructions` #1750/#1619, `pages-prof-admin` #1675, `programme` #1581 (pas rejoués de jour) ; relire `atelier-cartes` lot 4a sur Android. E127 se prend par `/prendre-lot`.
+- **En attente de David** : merger la PR du tri (`pnpm pr:merger <n>`).
+- **Rouges à ne pas retrier** : E107, E120, E127 (`pages-prof-admin` #1764/#1767), `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : aucun pour la nuit du 26 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-28`, `test/verifs-nuit-2026-12-28`. `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
 - **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -30,6 +30,39 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-28
+
+_Main joué : 7caaa28207. 21 rouges nouveaux (dix tests), 0 preuve cassée ; 6517 verts, 26 rouges,
+9 instables, 648 sautés. Vérifications en panne la nuit du 27 : deux jours de changements d'un coup.
+La nuit a ouvert le tri. Rejoué sur 7caaa28207 (Chrome, Firefox, Android ; WebKit jamais de jour),
+PR `test/verifs-nuit-2026-12-28`._
+
+- **pages-prof-admin › #1764/#1767 catalogue des blocs** (cinq navigateurs, deux essais) : **vrai
+  défaut, E127**. Fiche « Grille à traverser », exemple 4 (`solution: oui`) : la grille est dessinée
+  à 0 px de large (mesuré), à cause de `container-type: inline-size` dans un cadre qui se règle sur
+  son contenu. Reproduit seul sous Chrome. Test laissé rouge.
+  Cadre élargi à l'essai (`w-full`, retiré ensuite) : cette fiche et toutes les autres passent.
+- **atelier-calcul › #1673 (Q30)** (cinq navigateurs, deux essais) : **défaut du test, changement
+  voulu** 9197f0ed5a (V276) : `.dériver log_2(x)` dit sa condition, « pour x > 0 » (son test unitaire
+  a changé dans le même commit). Attendu recalé ; vert sur les trois.
+- **defilement-pages › V423** (Safari et iPhone, quatre tests, deux essais ; première nuit de ces
+  tests), **constructions › #1750/#1619**, **pages-prof-admin › #1675 prof non élevé** et
+  **programme › #1581** (Safari, deux essais ; #1581 déjà instable les 25 et 26) : **défaut du test,
+  course WebKit**. Une navigation lancée pendant que la page importe ses modules, ou relit ses
+  données, coupe ces requêtes ; le client SvelteKit tombe en erreur (« Importing a module script
+  failed », « Load failed » dans les traces) et la page se recharge : le `goto` est « interrupted by
+  another navigation », l'envoi du formulaire de connexion est perdu (V423, champs vides sur la
+  capture). Le test attend maintenant la page au repos (`networkidle` ; pour #1581, la relecture
+  `__data.json` qui suit la case cochée). Attendus inchangés. Verts sur les trois ; la nuit dira
+  pour WebKit.
+- **atelier-cartes › cartes valeur, suite, liste (lot 4a)** (Android, deux essais ; instable les 21
+  et 25) : **pas reproduit, cause inconnue**. Après « Simuler avec probabilités M », le champ de la
+  console est rempli mais n'a pas le focus. Vert 42 fois : seul, à six en même temps, processeur
+  ralenti (× 3, × 4, × 8), MathLive retardé (0,4 et 1,5 s). Rangé en charge faute de mieux, rien
+  changé ; s'il revient, relever `document.activeElement` à l'échec.
+- **Vu en rejouant, pas un rouge de la nuit** : V423 « un exercice » a rougi une fois sous Firefox (la
+  liste revient à 16 px de sa place), puis vert 16 fois. Cause non établie, rien changé.
 
 ## Nuit du 2026-12-26
 
