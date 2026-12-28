@@ -1,17 +1,18 @@
 ---
 title: Objectifs du chapitre « Loi binomiale » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 3 (écriture des 52 modèles neufs)
+status: en cours, étape 3 (52 modèles écrits, brouillons à créer)
 ---
 
 # Objectifs du chapitre « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste des 25 objectifs et paquets des cinq groupes validés par David le 2026-12-28. Aucun modèle neuf écrit.
-- **Prochaine action** : écrire les 52 modèles neufs (étape 3), un dossier `scripts/questions/tspe-objectifs-binomiale-<groupe>/`
-  par groupe ; d'abord vérifier comment un modèle calcule P(X ≤ k).
-- **En attente de David** : rien.
+- **État** : liste des 25 objectifs et paquets des cinq groupes validés par David le 2026-12-28. Les 52 modèles neufs sont
+  écrits, simulés sans refus et joués en base locale ; PR des fichiers seuls.
+- **Prochaine action** : après le merge, David crée les brouillons dossier par dossier (`create-questions --dir <chemin absolu>
+--publier`) ; puis commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
+- **En attente de David** : le lancement de la création des brouillons.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -220,3 +221,22 @@ calculatrice, sans table.
       puis conclure à partir d'un résultat observé (v2).
 
 Tous les modèles des séries « Applications » et « Problèmes » sont dans au moins un paquet, sauf `9d7c4d98`.
+
+## Étape 3 : les 52 modèles neufs (2026-12-28)
+
+| Dossier `scripts/questions/tspe-objectifs-binomiale-…` | Objectifs | Modèles |
+| ------------------------------------------------------ | --------- | ------- |
+| `independantes`                                        | 1 à 5     | 10      |
+| `quelconques`                                          | 6 à 9     | 9       |
+| `loi`                                                  | 10 à 15   | 12      |
+| `cumulees`                                             | 17 à 19   | 6       |
+| `problemes`                                            | 20 à 25   | 15      |
+
+- P(X ≤ k) : aucun calcul dans le modèle. Les valeurs sont calculées exactement à l'écriture, puis rangées en listes de cas ;
+  les cas trop proches d'un seuil (écart sous 0,0005) sont écartés.
+- Contrôles : simulation sans refus pour les cinq dossiers ; 47 004 formules tirées, 0 erreur ; les 52 énoncés vus au format
+  iPhone (Chrome, base locale), un tirage chacun ; réponse attendue saisie dans les 42 modèles sans choix ; pour les 10 qui ont un
+  choix, une proposition prise au hasard (bonne réponse et messages couverts par les essais écrits).
+- Corrigé grâce au jeu : une réponse à arrondir donnée par une fraction dans `eval` s'affiche en fraction à l'élève (972/3125 au
+  lieu de 0,311). Écrire `;a3`. Le modèle publié `a3aa8f4a` a ce défaut : inscrit au registre des écarts.
+- Arbres à trois niveaux : ils défilent vers la droite sur téléphone, comme dans `883c9922`.

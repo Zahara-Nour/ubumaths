@@ -35,7 +35,7 @@
 			"conditions": ["(t/20)^n >= 0.01"],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:1-(t/20)^n}}",
+					"expectedAnswer": "{{eval:1-(t/20)^n;a3}}",
 					"precision": {
 						"type": "decimal",
 						"digits": 3
@@ -83,7 +83,7 @@
 			"conditions": ["(t/20)^n >= 0.01"],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:1-(t/20)^n}}",
+					"expectedAnswer": "{{eval:1-(t/20)^n;a3}}",
 					"precision": {
 						"type": "decimal",
 						"digits": 3

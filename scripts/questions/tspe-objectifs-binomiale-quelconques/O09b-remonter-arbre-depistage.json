@@ -39,7 +39,7 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:p*s/(p*s+(100-p)*(100-t))}}",
+					"expectedAnswer": "{{eval:p*s/(p*s+(100-p)*(100-t));a3}}",
 					"precision": {
 						"type": "decimal",
 						"digits": 3
@@ -91,7 +91,7 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:p*s/(p*s+(100-p)*(100-t))}}",
+					"expectedAnswer": "{{eval:p*s/(p*s+(100-p)*(100-t));a3}}",
 					"precision": {
 						"type": "decimal",
 						"digits": 3

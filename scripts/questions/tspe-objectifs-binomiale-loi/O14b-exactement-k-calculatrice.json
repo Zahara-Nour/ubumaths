@@ -44,7 +44,7 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:binom(n,k)*(t/20)^k*(1-(t/20))^(n-k)}}",
+					"expectedAnswer": "{{eval:binom(n,k)*(t/20)^k*(1-(t/20))^(n-k);a3}}",
 					"precision": {
 						"type": "decimal",
 						"digits": 3
@@ -100,7 +100,7 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:binom(n,k)*(1-t/20)^k*(1-(1-t/20))^(n-k)}}",
+					"expectedAnswer": "{{eval:binom(n,k)*(1-t/20)^k*(1-(1-t/20))^(n-k);a3}}",
 					"precision": {
 						"type": "decimal",
 						"digits": 3
