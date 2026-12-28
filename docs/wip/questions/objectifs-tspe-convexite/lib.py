@@ -67,7 +67,7 @@ def M(dossier,fich,titre,desc,noeud,point,level,delay,vars_,options=None):
             for x in b.get('expectedErrors',[]):
                 a=res(x['answer'],d)
                 if a==justes[n]: raise Exception(('erreur = juste',fich,i,n,x['label']))
-                if ';' in justes[n]: a=justes[n]+';'+a
+                if ';' in justes[n] and b.get('answerKind')!='intervalles': a=justes[n]+';'+a
                 m=res(x['message'],d); m=MSG.get(m,m)
                 spec(x['label']+(' (case %d)'%(n+1) if len(justes)>1 else ''),justes[:n]+[a]+justes[n+1:],{'status':'incorrect','expectedErrorMessage':m})
         for de,a in v['extra']: spec(de,a,{'status':'incorrect'})
@@ -112,3 +112,16 @@ e='\\mathrm{e}'
 def ex(p): return e+'^{ '+p+' }'
 def fr(n,d): return '\\dfrac{ '+n+' }{ '+d+' }'
 X={'x':'x|x'}
+# --- intervalles et derivees secondes ---
+DS='Convexité > dérivée seconde'; CA='Convexité > caractérisations'; PIF="Convexité > point d'inflexion"
+def I(a,*errs): return B(a,*errs,answerKind='intervalles',openableBounds=True)
+def g_(r): return ']-\\infty;%s]'%r
+def d_(r): return '[%s;+\\infty['%r
+def si(c,a,b): return '{{if:%s>0|%s|%s}}'%(c,a,b)
+AUTRE="C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+OPT={'constraints':{'spaces':'off'}}
+CCV="$f$ est convexe sur $?$\n\n$f$ est concave sur $?$"
+def deux(c,r,*e):
+    "cases « convexe » et « concave » quand f'' est du signe de c apres r"
+    return [I(si(c,d_(r),g_(r)),('' or si(c,g_(r),d_(r)),'Autre côté',AUTRE),*[(si(c,d_(x),g_(x)),l,m) for x,l,m in e]),
+            I(si(c,g_(r),d_(r)),(si(c,d_(r),g_(r)),'Autre côté',AUTRE),*[(si(c,g_(x),d_(x)),l,m) for x,l,m in e])]

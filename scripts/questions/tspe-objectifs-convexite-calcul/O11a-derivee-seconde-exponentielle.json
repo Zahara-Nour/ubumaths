@@ -1,0 +1,184 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > dérivée seconde",
+		"point": "TSPE-409"
+	},
+	"title": "Calculer une dérivée seconde avec une exponentielle simple",
+	"description": "Fonctions a·e^(kx) et a·e^(kx) + bx².",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\mathrm{e}^{ {{k}}x }$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "-4|-3|-2|2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k^2}}\\mathrm{e}^{ {{k}}x }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Coefficient k oublié",
+							"message": "Chaque dérivation multiplie par ${{k}}$ : la dérivée de $\\mathrm{e}^{ {{k}}x }$ est ${{k}}\\mathrm{e}^{ {{k}}x }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:a*k}}\\mathrm{e}^{ {{k}}x }$.",
+					"On dérive encore : $f''(x)={{eval:a*k^2}}\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "Calcule d'abord $f'(x)$, puis dérive encore une fois."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\mathrm{e}^{ {{k}}x }{{b;+}}x^2$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "-4|-3|-2|2|3|4"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k^2}}\\mathrm{e}^{ {{k}}x }{{eval:2*b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k}}\\mathrm{e}^{ {{k}}x }{{eval:2*b;+}}x",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{eval:a*k^2}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Terme en x² oublié",
+							"message": "La dérivée de ${{b}}x^2$ est ${{eval:2*b}}x$, puis ${{eval:2*b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:a*k}}\\mathrm{e}^{ {{k}}x }{{eval:2*b;+}}x$.",
+					"On dérive encore : $f''(x)={{eval:a*k^2}}\\mathrm{e}^{ {{k}}x }{{eval:2*b;+}}$."
+				]
+			},
+			"hint": "Calcule d'abord $f'(x)$, puis dérive encore une fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "-2"
+			},
+			"answers": ["12\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "-2"
+			},
+			"answers": ["-6\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Coefficient k oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "-2"
+			},
+			"answers": ["3\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque dérivation multiplie par $-2$ : la dérivée de $\\mathrm{e}^{ -2x }$ est $-2\\mathrm{e}^{ -2x }$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2",
+				"b": "4"
+			},
+			"answers": ["12\\mathrm{e}^{ -2x }+8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2",
+				"b": "4"
+			},
+			"answers": ["-6\\mathrm{e}^{ -2x }+8x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Terme en x² oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2",
+				"b": "4"
+			},
+			"answers": ["12\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $4 x^2$ est $8 x$, puis $8$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

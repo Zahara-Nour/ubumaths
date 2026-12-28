@@ -75,7 +75,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f'(x)={{eval:k*c}}\\mathrm{e}^{ {{k}}x }+{{k;()}}\\left({{eval:k*c*x-c*(k*z+1)}}\\right)\\mathrm{e}^{ {{k}}x }=\\left({{eval:c*k^2*x-c*k^2*z}}\\right)\\mathrm{e}^{ {{k}}x }$, du signe de ${{eval:c*k^2*x-c*k^2*z}}$, qui s'annule en ${{z}}$.",
+					"$f'(x)={{eval:k*c}}\\mathrm{e}^{ {{k}}x }{{k;+}}\\left({{eval:k*c*x-c*(k*z+1)}}\\right)\\mathrm{e}^{ {{k}}x }=\\left({{eval:c*k^2*x-c*k^2*z}}\\right)\\mathrm{e}^{ {{k}}x }$, du signe de ${{eval:c*k^2*x-c*k^2*z}}$, qui s'annule en ${{z}}$.",
 					"```variation\nvariable: x\ndomain: -inf, {{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: {{if:-c>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: {{if:c>0|+|-}}\n\nvariation: f(x)\n  {{z}}: {{eval:-c}}\\mathrm{e}^{ {{eval:k*z}} }, {{if:c>0|bottom|top}}\n```"
 				]
 			},

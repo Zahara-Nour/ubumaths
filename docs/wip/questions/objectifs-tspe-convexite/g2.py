@@ -24,7 +24,7 @@ M(D,'O7b-signe-derivee-selon-u-aussi',P7%2,"Le signe de u compte aussi.",VE,'TSP
   ["$f=u^4$ avec $u(x)={{eval:a*x-a*r}}$, donc $f'(x)=4\\times{{a;()}}\\times\\left({{eval:a*x-a*r}}\\right)^3={{eval:4*a}}\\left({{eval:a*x-a*r}}\\right)^3$.","$\\left({{eval:a*x-a*r}}\\right)^3$ a le signe de ${{eval:a*x-a*r}}$, {{if:a>0|négatif avant ${{r}}$, positif après|positif avant ${{r}}$, négatif après}}. On multiplie par ${{eval:4*a}}$, qui est {{if:a>0|positif|négatif}}."],"Un cube a le même signe que le nombre élevé au cube. N'oublie pas le facteur $u'(x)$.",extra=[('signes inversés',['3','+','-'])])])
 # O8 : f(x)=(kc x - c(kz+1)) e^{kx}, f' = c k^2 (x-z) e^{kx}, f(z) = -c e^{kz}
 F8='\\left({{eval:k*c*x-c*(k*z+1)}}\\right)'+ex('{{k}}x')
-D8="$f'(x)={{eval:k*c}}"+ex('{{k}}x')+"+{{k;()}}"+F8+"=\\left({{eval:c*k^2*x-c*k^2*z}}\\right)"+ex('{{k}}x')+"$, du signe de ${{eval:c*k^2*x-c*k^2*z}}$, qui s'annule en ${{z}}$."
+D8="$f'(x)={{eval:k*c}}"+ex('{{k}}x')+"{{k;+}}"+F8+"=\\left({{eval:c*k^2*x-c*k^2*z}}\\right)"+ex('{{k}}x')+"$, du signe de ${{eval:c*k^2*x-c*k^2*z}}$, qui s'annule en ${{z}}$."
 zf=('{{eval:z+1/k}}','Zéro de f',"C'est la valeur qui annule $f(x)$ : cherche celle qui annule $f'(x)$.")
 ez=('{{eval:-c}}','Exponentielle oubliée',"Multiplie par l'exponentielle : $"+ex('{{eval:k*z}}')+"$.")
 sg=['-inf,{{z}}: ?'+s_('-c'),'{{z}}: z','{{z}},+inf: ?'+s_('c')]

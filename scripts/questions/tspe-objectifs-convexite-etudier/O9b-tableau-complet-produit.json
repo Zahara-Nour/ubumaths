@@ -104,7 +104,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f'(x)={{eval:k*c}}\\mathrm{e}^{ {{k}}x }+{{k;()}}\\left({{eval:k*c*x-c*(k*z+1)}}\\right)\\mathrm{e}^{ {{k}}x }=\\left({{eval:c*k^2*x-c*k^2*z}}\\right)\\mathrm{e}^{ {{k}}x }$, du signe de ${{eval:c*k^2*x-c*k^2*z}}$, qui s'annule en ${{z}}$.",
+					"$f'(x)={{eval:k*c}}\\mathrm{e}^{ {{k}}x }{{k;+}}\\left({{eval:k*c*x-c*(k*z+1)}}\\right)\\mathrm{e}^{ {{k}}x }=\\left({{eval:c*k^2*x-c*k^2*z}}\\right)\\mathrm{e}^{ {{k}}x }$, du signe de ${{eval:c*k^2*x-c*k^2*z}}$, qui s'annule en ${{z}}$.",
 					"En $-\\infty$, $\\mathrm{e}^{ {{k}}x }$ tend vers $+\\infty$ et l'autre facteur vers ${{if:c>0|+\\infty|-\\infty}}$ : $f(x)$ tend vers ${{if:c>0|+\\infty|-\\infty}}$.",
 					"En $+\\infty$, par croissances comparées, $f(x)$ tend vers $0$.",
 					"```variation\nvariable: x\ndomain: -inf, {{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: {{if:-c>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: {{if:c>0|+|-}}\n\nvariation: f(x)\n  -inf: {{if:c>0|+inf|-inf}}, {{if:c>0|top|bottom}}\n  {{z}}: {{eval:-c}}\\mathrm{e}^{ {{eval:k*z}} }, {{if:c>0|bottom|top}}\n  +inf: 0, {{if:c>0|top|bottom}}\n```"

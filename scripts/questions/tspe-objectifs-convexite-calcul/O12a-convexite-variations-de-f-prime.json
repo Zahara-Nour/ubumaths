@@ -1,0 +1,369 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-585"
+	},
+	"title": "Trouver où une fonction est convexe ou concave : cas 1",
+	"description": "Tableau de variations de f′.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\left[{{A}}\\,;{{Z}}\\right]$. Voici le tableau de variations de sa dérivée $f'$.\n\n```variation\nvariable: x\ndomain: {{A}}, {{r}}, {{Z}}\n\nvariation: f'(x)\n  {{A}}: {{u}}, {{if:w>0|top|bottom}}\n  {{r}}: {{m}}, {{if:w>0|bottom|top}}\n  {{Z}}: {{v}}, {{if:w>0|top|bottom}}\n```\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-2..3"
+				},
+				{
+					"name": "g",
+					"expression": "2..5"
+				},
+				{
+					"name": "j",
+					"expression": "2..5"
+				},
+				{
+					"name": "A",
+					"expression": "eval:r-g"
+				},
+				{
+					"name": "Z",
+					"expression": "eval:r+j"
+				},
+				{
+					"name": "m",
+					"expression": "-4..4"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				},
+				{
+					"name": "l",
+					"expression": "5..7"
+				},
+				{
+					"name": "u",
+					"expression": "eval:m+w*h"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m+w*l"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|[{{r}};{{Z}}]|[{{A}};{{r}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|[{{A}};{{r}}]|[{{r}};{{Z}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+						},
+						{
+							"answer": "[{{A}};{{Z}}]",
+							"label": "Tout l'intervalle",
+							"message": "$f'$ change de sens de variation en ${{r}}$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:w>0|[{{A}};{{r}}]|[{{r}};{{Z}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|[{{r}};{{Z}}]|[{{A}};{{r}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+						},
+						{
+							"answer": "[{{A}};{{Z}}]",
+							"label": "Tout l'intervalle",
+							"message": "$f'$ change de sens de variation en ${{r}}$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'$ est croissante sur ${{if:w>0|[{{r}};{{Z}}]|[{{A}};{{r}}]}}$ : $f$ y est convexe.",
+					"$f'$ est décroissante sur ${{if:w>0|[{{A}};{{r}}]|[{{r}};{{Z}}]}}$ : $f$ y est concave."
+				]
+			},
+			"hint": "$f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+		},
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$. Voici le tableau de variations de sa dérivée $f'$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nvariation: f'(x)\n  -inf: {{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}\n  {{p}}: {{u}}, {{if:w>0|top|bottom}}\n  {{q}}: {{v}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```\n\nLe plus grand intervalle sur lequel $f$ est {{if:w>0|concave|convexe}} est $?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-5..1"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "m",
+					"expression": "-3..3"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				},
+				{
+					"name": "u",
+					"expression": "eval:m+w*h"
+				},
+				{
+					"name": "v",
+					"expression": "eval:m-w*h"
+				}
+			],
+			"conditions": ["p != m-h", "p != 0", "q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{q}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}]",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+						},
+						{
+							"answer": "[{{q}};+\\infty[",
+							"label": "Autre côté, à droite",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+						},
+						{
+							"answer": "{{if:w>0|[{{v}};{{u}}]|[{{u}};{{v}}]}}",
+							"label": "Valeurs de f′",
+							"message": "Un intervalle se lit sur la ligne de $x$, pas sur celle de $f'(x)$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'$ est {{if:w>0|décroissante|croissante}} sur $[{{p}};{{q}}]$ : $f$ y est {{if:w>0|concave|convexe}}."
+				]
+			},
+			"hint": "$f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"g": "3",
+				"j": "4",
+				"m": "-1",
+				"h": "2",
+				"l": "5",
+				"A": "-2",
+				"Z": "5",
+				"u": "1",
+				"v": "4"
+			},
+			"answers": ["[1;5]", "[-2;1]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"g": "3",
+				"j": "4",
+				"m": "-1",
+				"h": "2",
+				"l": "5",
+				"A": "-2",
+				"Z": "5",
+				"u": "1",
+				"v": "4"
+			},
+			"answers": ["[-2;1]", "[-2;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+			}
+		},
+		{
+			"description": "Tout l'intervalle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"g": "3",
+				"j": "4",
+				"m": "-1",
+				"h": "2",
+				"l": "5",
+				"A": "-2",
+				"Z": "5",
+				"u": "1",
+				"v": "4"
+			},
+			"answers": ["[-2;5]", "[-2;1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'$ change de sens de variation en $1$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"g": "3",
+				"j": "4",
+				"m": "-1",
+				"h": "2",
+				"l": "5",
+				"A": "-2",
+				"Z": "5",
+				"u": "1",
+				"v": "4"
+			},
+			"answers": ["[1;5]", "[1;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+			}
+		},
+		{
+			"description": "Tout l'intervalle (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"g": "3",
+				"j": "4",
+				"m": "-1",
+				"h": "2",
+				"l": "5",
+				"A": "-2",
+				"Z": "5",
+				"u": "1",
+				"v": "4"
+			},
+			"answers": ["[1;5]", "[-2;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'$ change de sens de variation en $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"m": "1",
+				"h": "4",
+				"q": "2",
+				"u": "5",
+				"v": "-3"
+			},
+			"answers": ["[-1;2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"m": "1",
+				"h": "4",
+				"q": "2",
+				"u": "5",
+				"v": "-3"
+			},
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+			}
+		},
+		{
+			"description": "Autre côté, à droite",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"m": "1",
+				"h": "4",
+				"q": "2",
+				"u": "5",
+				"v": "-3"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f'$ est croissante, concave quand $f'$ est décroissante."
+			}
+		},
+		{
+			"description": "Valeurs de f′",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"m": "1",
+				"h": "4",
+				"q": "2",
+				"u": "5",
+				"v": "-3"
+			},
+			"answers": ["[-3;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un intervalle se lit sur la ligne de $x$, pas sur celle de $f'\\left( x \\right)$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

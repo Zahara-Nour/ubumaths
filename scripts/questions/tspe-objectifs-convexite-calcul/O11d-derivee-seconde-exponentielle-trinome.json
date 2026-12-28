@@ -1,0 +1,205 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > dérivée seconde",
+		"point": "TSPE-409"
+	},
+	"title": "Calculer une dérivée seconde : cas 3",
+	"description": "Exponentielle d'un trinôme.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{a}}x^2 }$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{eval:4*a^2}}x^2{{eval:2*a;+}}\\right)\\mathrm{e}^{ {{a}}x^2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\left({{eval:2*a}}x\\right)\\mathrm{e}^{ {{a}}x^2 }",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{eval:2*a}}\\mathrm{e}^{ {{a}}x^2 }",
+							"label": "Produit des dérivées",
+							"message": "$f'(x)$ est un produit : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\left({{eval:2*a}}x\\right)^2\\mathrm{e}^{ {{a}}x^2 }",
+							"label": "Terme oublié",
+							"message": "Il manque la dérivée du facteur ${{eval:2*a}}x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\left({{eval:2*a}}x\\right)\\mathrm{e}^{ {{a}}x^2 }$.",
+					"C'est un produit : $f''(x)={{eval:2*a}}\\mathrm{e}^{ {{a}}x^2 }+\\left({{eval:2*a}}x\\right)^2\\mathrm{e}^{ {{a}}x^2 }=\\left({{eval:4*a^2}}x^2{{eval:2*a;+}}\\right)\\mathrm{e}^{ {{a}}x^2 }$."
+				]
+			},
+			"hint": "Dérive $\\mathrm{e}^u$, puis dérive le produit obtenu."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{a}}x^2{{b;+}}x }$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{eval:4*a^2}}x^2{{eval:4*a*b;+}}x{{eval:b^2+2*a;+}}\\right)\\mathrm{e}^{ {{a}}x^2{{b;+}}x }",
+					"expectedErrors": [
+						{
+							"answer": "\\left({{eval:2*a}}x{{b;+}}\\right)\\mathrm{e}^{ {{a}}x^2{{b;+}}x }",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{eval:2*a}}\\mathrm{e}^{ {{a}}x^2{{b;+}}x }",
+							"label": "Produit des dérivées",
+							"message": "$f'(x)$ est un produit : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\left({{eval:2*a}}x{{b;+}}\\right)^2\\mathrm{e}^{ {{a}}x^2{{b;+}}x }",
+							"label": "Terme oublié",
+							"message": "Il manque la dérivée du facteur ${{eval:2*a}}x{{b;+}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\left({{eval:2*a}}x{{b;+}}\\right)\\mathrm{e}^{ {{a}}x^2{{b;+}}x }$.",
+					"C'est un produit : $f''(x)={{eval:2*a}}\\mathrm{e}^{ {{a}}x^2{{b;+}}x }+\\left({{eval:2*a}}x{{b;+}}\\right)^2\\mathrm{e}^{ {{a}}x^2{{b;+}}x }=\\left({{eval:4*a^2}}x^2{{eval:4*a*b;+}}x{{eval:b^2+2*a;+}}\\right)\\mathrm{e}^{ {{a}}x^2{{b;+}}x }$."
+				]
+			},
+			"hint": "Dérive $\\mathrm{e}^u$, puis dérive le produit obtenu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["\\left(16x^2-4\\right)\\mathrm{e}^{ -2x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["\\left(-4x\\right)\\mathrm{e}^{ -2x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["-4\\mathrm{e}^{ -2x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ est un produit : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["\\left(-4x\\right)^2\\mathrm{e}^{ -2x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la dérivée du facteur $-4 x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["\\left(16x^2-24x+5\\right)\\mathrm{e}^{ -2x^2+3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["\\left(-4x+3\\right)\\mathrm{e}^{ -2x^2+3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["-4\\mathrm{e}^{ -2x^2+3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ est un produit : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["\\left(-4x+3\\right)^2\\mathrm{e}^{ -2x^2+3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la dérivée du facteur $-4 x + 3$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}
