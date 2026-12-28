@@ -20,6 +20,10 @@
   serveur (`requireConsent`) vérifie le consentement ; aucune règle de la base ne le lit, donc un élève
   qui écrit directement à la base le contourne (prouvé pour les essais Python, étendue non mesurée).
   Phase 0 : lister les tables écrites par un élève, puis question d'accès.
+- **Fiches des élèves : ce qu'un élève lit de celles des autres** (David, 2026-12-28, sujet RGPD ;
+  suite de #4753). Commencer par un relevé, sans rien changer : quelles pages lisent quelles colonnes
+  de `profiles` pour un autre que soi (chat, amis, Marché, jeux…). Puis montrer la liste à David,
+  phase 0, et seulement après le code. Sujet proposé : `fiches-entre-eleves`.
 
 ## Élèves : travail et révision
 
