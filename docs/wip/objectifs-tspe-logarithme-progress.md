@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets)
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 27 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : dès que les paquets de « Dériver et étudier une fonction » sont validés, proposer ceux du groupe « Résoudre un problème ».
-- **En attente de David** : la validation des paquets de « Dériver et étudier une fonction » (étape 2).
+- **Prochaine action** : dès que les paquets de « Résoudre un problème » sont validés, étape 3 : écrire les modèles du groupe « Calculer avec ln ».
+- **En attente de David** : la validation des paquets de « Résoudre un problème » (étape 2, dernier groupe).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-logarithme`, branche `feat/objectifs-tspe-logarithme`.
@@ -184,7 +184,8 @@ sont déjà dans des séries du chapitre). `d3301f2d` (v3, v4) et `14036c68` (v3
 
 Niveaux : `e49adb14` n'a que le niveau Tle complémentaires (déjà dans deux séries du chapitre). Tous les autres ont la Tle spé.
 
-**Dériver et étudier une fonction : PROPOSÉ le 2026-12-28, pas encore validé.** 18 modèles à créer, 61 en tout.
+**Dériver et étudier une fonction : validé par David le 2026-12-28**, reprise des modèles de Tle complémentaires comprise.
+18 modèles à créer, 61 en tout.
 
 17. Dériver une somme, un produit ou un quotient avec ln x
     - M'entraîner : `9de80159`, `723779c8`.
@@ -213,3 +214,23 @@ Niveaux : `e49adb14` n'a que le niveau Tle complémentaires (déjà dans deux s�
 Écartés : `50feeefd` (cinq de ses neuf variations n'ont pas de ln, les autres sont presque toutes dans `ae42147e`), `a3fa892a` (une
 seule variation avec ln). Niveaux : `ae42147e`, `00290647` et `447167a7` n'ont que le niveau Tle complémentaires (déjà dans des
 séries du chapitre). La v4 de `7f13ca89` demande déjà les limites, une croissance comparée étant admise.
+
+**Résoudre un problème : PROPOSÉ le 2026-12-28, pas encore validé.** 10 modèles à créer, 71 en tout.
+
+24. Durée dans une évolution exponentielle
+    - M'entraîner : `28ede1b8`, `28359b03`.
+    - Me tester, à créer, autres contextes : doublement ou demi-vie, valeur exacte (tiré de v0, v2 de `28ede1b8`) ; seuil avec
+      une constante, comme 20 + 60e^(−0,1t) < 35 (tiré de v1 de `28359b03`).
+25. Nombre d'années d'une évolution à taux fixe
+    - M'entraîner : `4f1e938f`.
+    - Me tester, à créer, expression non donnée : baisse (tiré de v1) ; hausse.
+26. Maximum ou minimum d'une grandeur
+    - M'entraîner : `58845f60`.
+    - Me tester, à créer, valeur de x et extremum : ax + b + k ln x (tiré de v0, v1) ; produit ou quotient avec ln x.
+27. Échelle logarithmique, formule donnée (aucun modèle publié)
+    - M'entraîner, à créer : pas à pas ; et les trois modèles neufs de « Me tester ».
+    - Me tester, à créer : calculer le niveau ; retrouver la grandeur à partir du niveau ; effet sur le niveau d'une grandeur
+      multipliée par un nombre.
+    - La formule est écrite avec ln, comme L = (10/ln 10) × ln(I/I₀), sans parler de logarithme décimal.
+
+Niveaux : `28359b03`, `4f1e938f` et `58845f60` n'ont que le niveau Tle complémentaires (déjà dans des séries du chapitre).
