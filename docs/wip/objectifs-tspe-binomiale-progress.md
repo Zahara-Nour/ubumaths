@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets de chaque objectif)
 ## Reprendre ici
 
 - **État** : liste des 25 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : après validation du groupe 4, proposer les paquets du groupe 5 (n° 20 à 25).
-- **En attente de David** : valider les paquets du groupe 4 (n° 16 à 19).
+- **Prochaine action** : après validation du groupe 5, écrire les modèles neufs (étape 3), un dossier par groupe.
+- **En attente de David** : valider les paquets du groupe 5 (n° 20 à 25).
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -173,7 +173,7 @@ Dans aucun paquet : `12b902e5` et `9d7c4d98` (retrouver une probabilité manquan
 
 Ajout au n° 4, validé le même jour : `f2ed0ea0` (1re, `T_COMP`), une même épreuve répétée, ordre donné, dans « M'entraîner ».
 
-**Probabilités cumulées : proposé le 2026-12-28, à valider.** 6 modèles neufs. « Me tester » des n° 17 à 19 : à la calculatrice,
+**Probabilités cumulées : validé par David le 2026-12-28.** 6 modèles neufs. « Me tester » des n° 17 à 19 : à la calculatrice,
 sans table, dans une situation concrète, réponse arrondie. À vérifier à l'étape 3 : comment un modèle calcule P(X ≤ k).
 
 16. Phrase et notation
@@ -190,3 +190,32 @@ sans table, dans une situation concrète, réponse arrondie. À vérifier à l'�
     - M'entraîner : `4943ca05`, `7a58b19e`, `1220760b`.
     - Me tester, **2 à créer** : « entre a et b, compris », piège de P(X ≤ b) − P(X ≤ a) ; une borne exclue, comme « plus de a et au
       plus b ».
+
+**Seuils, comparaisons et problèmes : proposé le 2026-12-28, à valider.** 15 modèles neufs (52 en tout). « Me tester » : à la
+calculatrice, sans table.
+
+20. Plus petit k pour lequel P(X ≤ k) atteint une valeur
+    - M'entraîner : `9c6e9e04` (`T_COMP`), `72bd0a54`, `6c80b4ec`.
+    - Me tester : P(X ≤ k) ≥ 0,95 (tiré de v1 de `6c80b4ec`) ; P(X > k) ≤ 0,05, à ramener à P(X ≤ k) (**à créer**).
+21. Intervalle qui contient X
+    - M'entraîner : `9c6e9e04`, `72bd0a54`, `6c80b4ec`.
+    - Me tester : [a ; b] avec au plus 0,025 de chaque côté (tiré de v2 de `6c80b4ec`) ; plus grand k tel que
+      P(X ≥ k) ≥ 0,95 (**à créer**).
+22. Nombre d'épreuves
+    - M'entraîner : `72bd0a54`, `4ee9a359`.
+    - Me tester : plus petit n pour « au moins un succès » (tiré de v2 de `4ee9a359`) ; plus grand n pour que « aucun échec » garde
+      une probabilité donnée (**à créer**).
+23. Comparer deux situations
+    - M'entraîner : `4ee9a359`, `6167c3f3`.
+    - Me tester, calculer les deux probabilités puis conclure : « au moins un » (tiré de v3 de `4ee9a359`) ; « exactement k » (tiré
+      de v2 de `6167c3f3`).
+24. Valeur qui rend une probabilité la plus grande possible. Aucun modèle existant.
+    - M'entraîner, **1 à créer** : les trois cas ci-dessous, avec coup de pouce.
+    - Me tester, **3 à créer** : la valeur de k la plus probable ; la valeur de n qui rend P(X = 1) la plus grande ; la valeur de p
+      qui rend P(X = k) la plus grande (étude d'une fonction).
+25. Problème concret
+    - M'entraîner : `ac0b2c8f` (`T_COMP`).
+    - Me tester, un par situation, tirés de `ac0b2c8f` : places d'avion (v1) ; stock (v3) ; test d'une pièce, trouver l'intervalle
+      puis conclure à partir d'un résultat observé (v2).
+
+Tous les modèles des séries « Applications » et « Problèmes » sont dans au moins un paquet, sauf `9d7c4d98`.
