@@ -1,19 +1,18 @@
 ---
 title: Objectifs du chapitre « Dérivation » (1re spé)
 date: 2026-12-28
-status: 64 modèles neufs publiés ; fichier des 29 objectifs mergé, à écrire en prod
+status: 29 objectifs écrits en prod ; reste le retrait des 11 séries en double
 ---
 
 # Objectifs du chapitre « Dérivation » (1re spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies, 64 modèles neufs publiés. Étape 4 : `scripts/objectifs/chapitres/1_SPE-derivation.json`
-  mergé (#4761), section « Les exercices » validée par David (2026-12-28).
-- **Prochaine action** : après l'écriture par David, vérifier en base (29 objectifs, 5 groupes, une section), puis étape 5.
-- **En attente de David** : lancer `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier
-scripts/objectifs/chapitres/1_SPE-derivation.json --publier`.
-- **À demander ensuite** : le retrait des 9 séries Applications et des 2 Problèmes (elles ne servent nulle part ailleurs :
+- **État** : étapes 1 à 4 finies. Les 29 objectifs sont écrits en prod et conformes au fichier (#4761, 2026-12-28).
+- **Prochaine action** : étape 5, après l'accord de David : PR qui ôte les 11 séries de
+  `scripts/series/chapitres/1_SPE-derivation.json`, puis `retirer-series-remplacees.ts --publier` (David) ; puis étape 6.
+- **En attente de David** : l'accord pour retirer les 11 séries.
+- **Séries à retirer** : les 9 séries Applications et les 2 Problèmes (elles ne servent nulle part ailleurs :
   ni autre chapitre, ni évaluation, ni devoir) ; les ôter aussi de `scripts/series/chapitres/1_SPE-derivation.json`.
   Trois de leurs modèles ne sont repris par aucun objectif : « Établir une inégalité par les variations » (V432), « Allure
   de la parabole selon le signe de a », « Déterminer la nature de l'extremum ».
