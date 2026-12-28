@@ -11,7 +11,7 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 - **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
 - **Prochaine action** : proposer les paquets de « Variations » (trois groupes validés)
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : rien.
+- **En attente de David** : les paquets du groupe « Variations » (en bas), proposés le 2026-12-28.
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
@@ -163,3 +163,39 @@ objectifs 9, 10 et 11 demandent de dériver.
       de `e9fe1a28`).
 
 « Ensemble de dérivabilité » (`d2bca2d8`) reste dans la série de cours : quatre questions fixes, une connaissance.
+
+**Variations : proposé le 2026-12-28, à valider.** 12 modèles neufs.
+
+19. Signe d'une dérivée
+    - M'entraîner : `51354292`, `2b382069`.
+    - Me tester, f′(x) donnée, tableau de signes à compléter, **3 à créer** : trinôme à deux racines ; signe constant ;
+      quotient dont le dénominateur est un carré.
+20. Du signe ou de la courbe de f′ aux variations de f
+    - M'entraîner : `17f64f63`, `782bf7f8`, `8556b0dd`, `75b2aa08` (dérivée nulle ; aussi Préparation de Terminale).
+    - Me tester, **2 à créer** : tableau de signes de f′ donné, flèches à compléter (dont f′ nulle sans changer de
+      signe) ; courbe de f′ donnée, écrire où f est croissante.
+21. Tableau de variations
+    - M'entraîner : `d9b413d1`, `0113c53d` (partagé avec le second degré), `80c43412`, `8f08fca1`.
+    - Me tester, f′ jamais donnée : second degré (**à créer**, valeurs différentes du chapitre second degré) ; degré 3
+      (tiré de v1 de `8f08fca1`) ; ax + b/x sur ]0 ; +∞[ (**à créer**).
+22. Associer les courbes de f et de f′ : aucun modèle existant
+    - **2 à créer**, dans les deux paquets : courbe de f donnée, choisir celle de f′ ; l'inverse. Plus `782bf7f8` à
+      l'entraînement.
+23. Parité
+    - M'entraîner : `655d06ff`, `707aa89d` (dans aucune série du chapitre).
+    - Me tester : par le calcul, f(−x) puis conclusion (tiré de `655d06ff`) ; sur une courbe (tiré de v1 à v4 de
+      `707aa89d`).
+
+**Extremums, inégalités et problèmes : ébauche, pas encore proposée.** Modèles lus le 2026-12-28.
+
+24. Extremums locaux : entraînement `fafe3bc9`, `10d5dfa8`, `83b1f614`, `47843e39`. Tester : degré 3, maximum **et** minimum
+    locaux (v3 de `83b1f614`) ; f′(a) = 0 sans extremum (v4 de `47843e39`, plusieurs formes).
+25. Maximum et minimum sur un intervalle : entraînement `c404a5ac`, `f900ea05`, `8f08fca1`, `61c4a8ed`. Tester : deux racines
+    de f′ dans l'intervalle (v2 de `8f08fca1`, f′ non donnée) ; une racine hors de l'intervalle (v3).
+26. Exprimer la grandeur : seule v1 de `b7b0c27b` le fait. Tester et entraîner : aire (tiré de v1), volume, bénéfice
+    (**à créer**).
+27. Optimisation : entraînement `b7b0c27b`, `403e409a`, `0b4f2f83`. Tester : fonction donnée, sans sa dérivée ; situation
+    complète, fonction à trouver.
+28. Inégalité : entraînement `4a1eb1ac`. ⚠️ v2 de `3fa3af6c` utilise eˣ, vu plus tard : ne pas prendre ce modèle, en tirer
+    v1 (degré 3) et v3 (a²/x) dans les deux paquets.
+29. Position relative : entraînement `807a99ce`, `1e097d3d`. Tester : différence du second degré (v1) ; du degré 3.
