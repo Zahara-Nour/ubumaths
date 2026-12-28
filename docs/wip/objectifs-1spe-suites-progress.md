@@ -6,9 +6,9 @@
   (`scripts/questions/1spe-objectifs-suites-<groupe>/`, produits par `docs/wip/questions/objectifs-suites-<groupe>.py`),
   specs vertes, simulation contre la prod sans refus, 86 modèles vus à l'écran en base locale (172 variations, une
   réponse juste jouée pour six types de saisie).
-- **Prochaine action** : une fois les brouillons créés, commiter les ids écrits dans les fichiers, PR de contenu, puis
-  migration de rangement (`scripts/questions/migration-rangement.ts`, les six dossiers en une seule migration).
-- **En attente de David** : créer les 86 brouillons en prod (`create-questions.ts --dir <dossier> --publier`, six dossiers).
+- **Prochaine action** : les 86 brouillons sont en prod (2026-12-28, ids dans les fichiers) ; merger la PR de contenu et de
+  rangement, `pnpm db:migrate`, vérifier en prod, puis donner à David les adresses de relecture.
+- **En attente de David** : la relecture des 86 brouillons dans `/dev/modeles`, une fois la migration passée.
 - **À dire à la relecture** : O32b coche les phrases qui veulent dire « pour tout » ou « il existe » au lieu de les
   associer (le bloc `associer` exige trois étiquettes).
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
