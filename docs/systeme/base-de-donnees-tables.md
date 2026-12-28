@@ -4,7 +4,7 @@
 > (`pnpm db:types` régénère les deux, depuis les **migrations du dépôt**). Ne pas éditer à la main :
 > le texte explicatif vit dans [base-de-donnees.md](base-de-donnees.md).
 
-277 tables · 25 vues · 432 fonctions. Colonne suivie de `?` : peut être nulle.
+279 tables · 25 vues · 432 fonctions. Colonne suivie de `?` : peut être nulle.
 
 ## Établissement et personnes (36)
 
@@ -1631,6 +1631,20 @@ Liens : `teacher_id` → `profiles`
 ### `web_vital_samples`
 
 `created_at` · `device_type` · `id` · `metric` · `route` · `value`
+
+## ⚠️ Sans domaine (2)
+
+### `class_note_folders`
+
+`class_id` · `created_at` · `drive_folder_id` · `folder_name`
+
+Liens : `class_id` → `classes`
+
+### `class_note_hidden_files`
+
+`class_id` · `created_at` · `drive_file_id`
+
+Liens : `class_id` → `class_note_folders`
 
 ## Vues (25)
 

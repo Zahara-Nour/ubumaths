@@ -64,6 +64,10 @@ const envSchema = z
 			.min(32, 'Token encryption key must be at least 32 characters')
 			.optional(),
 
+		// Clé du compte robot qui lit les notes de cours dans Drive (JSON ou base64).
+		// Illisible : la rubrique est indisponible, le site démarre quand même.
+		GOOGLE_NOTES_SERVICE_ACCOUNT_KEY: z.string().optional(),
+
 		// ====================================================================
 		// AI Chatbot Configuration (Groq API)
 		// ====================================================================

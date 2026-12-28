@@ -75,6 +75,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// avec le client de l'utilisateur (RLS : chapitre visible, document publié) ; le
 	// fichier d'un élément de modèle vit sous `templates/…`, sans règle de stockage élève
 	'/api/documents/[id]/+server',
+	// Notes de cours : dossier Drive de la classe (aucun droit à l'élève), lu APRÈS la
+	// vérification de l'inscription active avec les droits de la personne
+	'lib/server/class-notes/',
 	// Suppression d'un modèle (ADR 0029) : ses fichiers `templates/<id>/` après la
 	// suppression VÉRIFIÉE de sa ligne, quand la règle de stockage ne s'applique plus
 	'lib/server/chapter-templates.ts',

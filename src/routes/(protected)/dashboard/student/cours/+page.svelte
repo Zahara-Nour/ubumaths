@@ -11,7 +11,7 @@
 	import { navigating } from '$app/state';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
-	import { ChapterCard } from '#lib/components/cours/index.ts';
+	import { ChapterCard, ClassNotesSection } from '#lib/components/cours/index.ts';
 	import { Book, FolderOpen, GraduationCap } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
@@ -23,7 +23,7 @@
 
 	// Derived values
 	let isNavigating = $derived(!!navigating.to);
-	let hasChapters = $derived(data.totalChapters > 0);
+	let hasContent = $derived(data.classesWithChapters.length > 0);
 </script>
 
 <svelte:head>
@@ -59,7 +59,7 @@
 				<p class="text-muted-foreground">Chargement...</p>
 			</div>
 		</div>
-	{:else if !hasChapters}
+	{:else if !hasContent}
 		<!-- Empty state -->
 		<Card.Root>
 			<Card.Content class="py-16 text-center">
@@ -88,6 +88,10 @@
 							{classData.chapters.length} chapitre{classData.chapters.length > 1 ? 's' : ''}
 						</Badge>
 					</div>
+
+					{#if classData.notes}
+						<ClassNotesSection classId={classData.classId} notes={classData.notes} />
+					{/if}
 
 					<!-- Chapter cards grid -->
 					<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
