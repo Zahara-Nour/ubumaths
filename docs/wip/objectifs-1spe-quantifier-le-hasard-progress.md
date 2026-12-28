@@ -5,7 +5,7 @@
 - **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
 - **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; « Probabilités conditionnelles »
   et « Arbres pondérés et probabilités totales » sont validés, « Indépendance et répétitions » suit.
-- **En attente de David** : rien.
+- **En attente de David** : valider les paquets du groupe « Indépendance et répétitions » (n° 11 à 17).
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -135,3 +135,32 @@ tableau, programme de 2de).
 10. Problème concret
     - M'entraîner et me tester : `2c116f4d` (données directes), `a9c71276` (donnée sur le contraire, faux positifs),
       `201e64fd` (P(A et B) donnée ou demandée). Rien à créer.
+
+**Indépendance et répétitions : proposé le 2026-12-28, à valider.** Tous les modèles existants servent aussi en 1re
+générale : les 15 nouveaux se créent à côté. `3b882e87` et `f213edb3` n'ont que `1_GEN` et ne sont pas encore dans ce
+chapitre.
+
+11. Dire si deux évènements sont indépendants
+    - M'entraîner : `3b882e87`, `ebe7e788` (oui / non), `ab35bb06`.
+    - Me tester : tableau d'effectifs, `ab35bb06` ; **3 à créer**, même énoncé (calculer P(A) × P(B), puis conclure) :
+      indépendants ; non indépendants ; incompatibles.
+12. Calculer avec deux évènements indépendants
+    - M'entraîner : `f213edb3`, `36010981`.
+    - Me tester : intersection et réunion, `36010981` ; **2 à créer** : retrouver P(B) ; avec un évènement contraire.
+13. Deux épreuves indépendantes, arbre
+    - M'entraîner : `fe6f5606`.
+    - Me tester : deux épreuves différentes, `fe6f5606` ; **à créer** deux tirages avec remise.
+14. Deux épreuves indépendantes, tableau
+    - M'entraîner : `82e6baff`.
+    - Me tester, **2 à créer** : tableau des issues ; tableau des probabilités.
+15. Probabilité dans une succession de deux épreuves
+    - M'entraîner : `2f4f4ae0`, `22332630`, `d5780995`.
+    - Me tester : deux fois et au moins une fois, `d5780995` ; **2 à créer** : exactement une fois, sans arbre donné ; somme
+      de deux dés, tableau à faire soi-même.
+16. Arbre d'une épreuve de Bernoulli répétée
+    - M'entraîner : `42bb2d66`.
+    - Me tester, **2 à créer** : trois épreuves, compléter les pondérations ; quatre épreuves, compter les chemins qui
+      donnent k succès (vérifier à l'écran si un arbre à 16 chemins tient sur un téléphone).
+17. Probabilité d'une répétition, jusqu'à quatre fois
+    - M'entraîner : `f2ed0ea0`, `d8c9cb60`.
+    - Me tester, **3 à créer** : succès et échecs dans un ordre donné ; exactement k succès ; au moins un succès.
