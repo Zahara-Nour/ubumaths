@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-28, ouverture._
 
 - **État** : phase 0 commencée, rien de codé.
-- **Prochaine action** : réponse de David à Q5, puis les questions suivantes, une à la fois.
-- **En attente de David** : Q5 (nombre minimal de mots).
+- **Prochaine action** : réponse de David à Q6, puis récapitulatif à valider.
+- **En attente de David** : Q6 (modèles à équiper).
 - **Pièges en cours** : `pool` n'est lu par aucun composant ; la recopie dans l'instance ne résout pas les `{{…}}`.
 - **Worktree / branche** : `../ubumaths-wt-mots-proposes`, `feat/mots-proposes`.
 
@@ -40,5 +40,9 @@ _Mis à jour le 2026-12-28, ouverture._
 - **Q4**, bonne réponse absente des mots proposés ? **Tranché par David le 2026-12-28 : le site l'ajoute tout seul**, à
   chaque tirage, une seule fois si le prof l'a déjà écrite. L'éditeur le dit sous le champ : « La bonne réponse est
   toujours ajoutée aux mots proposés. »
-- **Q5** : combien de mots au minimum ? _Posée._
-- À poser ensuite : champ de l'éditeur de modèle, modèles à équiper.
+- **Q5**, combien de mots au minimum ? **Tranché par David le 2026-12-28 : 3 mots différents, bonne réponse
+  comprise** ; en dessous, enregistrement refusé avec la raison. Le champ conseille 5 mots ou plus.
+- **Éditeur** (proposé avec Q6, à confirmer au récapitulatif) : champ « Mots proposés » sous « Autres réponses justes »,
+  mots séparés par « ; », `{{…}}` permis, seulement sur une case de texte tapée.
+- **Q6** : quels modèles équiper dans ce chantier ? _Posée._
+- À faire ensuite : récapitulatif des comportements (nominal, limite, erreur), validation de David, puis tests.
