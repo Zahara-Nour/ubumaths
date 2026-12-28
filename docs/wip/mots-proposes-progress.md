@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-28, ouverture._
 
 - **État** : phase 0 commencée, rien de codé.
-- **Prochaine action** : réponse de David à Q4, puis les questions suivantes, une à la fois.
-- **En attente de David** : Q4 (bonne réponse absente des mots proposés).
+- **Prochaine action** : réponse de David à Q5, puis les questions suivantes, une à la fois.
+- **En attente de David** : Q5 (nombre minimal de mots).
 - **Pièges en cours** : `pool` n'est lu par aucun composant ; la recopie dans l'instance ne résout pas les `{{…}}`.
 - **Worktree / branche** : `../ubumaths-wt-mots-proposes`, `feat/mots-proposes`.
 
@@ -37,5 +37,8 @@ _Mis à jour le 2026-12-28, ouverture._
   pas la place), par-dessus le texte, la même sur téléphone, tablette et ordinateur. Toucher un mot remplit la case et
   ferme la liste, sans valider. Flèches pour choisir, Entrée prend le mot choisi ; sans mot choisi, Entrée valide comme
   aujourd'hui ; Échap ferme. Aucun mot ne correspond : rien ne s'affiche, aucun message.
-- **Q4** : le prof oublie la bonne réponse dans les mots proposés, que fait-on ? _Posée._
-- À poser ensuite : nombre minimal de mots, champ de l'éditeur de modèle, modèles à équiper.
+- **Q4**, bonne réponse absente des mots proposés ? **Tranché par David le 2026-12-28 : le site l'ajoute tout seul**, à
+  chaque tirage, une seule fois si le prof l'a déjà écrite. L'éditeur le dit sous le champ : « La bonne réponse est
+  toujours ajoutée aux mots proposés. »
+- **Q5** : combien de mots au minimum ? _Posée._
+- À poser ensuite : champ de l'éditeur de modèle, modèles à équiper.
