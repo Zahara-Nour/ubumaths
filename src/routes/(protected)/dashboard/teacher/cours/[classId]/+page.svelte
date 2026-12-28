@@ -292,6 +292,7 @@
 	{#key data.classData.id}
 		<ClassNotesCard
 			classId={data.classData.id}
+			studentCount={data.students.length}
 			folderName={data.noteFolderName}
 			notes={data.classNotes}
 		/>

@@ -23,12 +23,13 @@
 
 	interface Props {
 		classId: string;
+		studentCount: number;
 		/** Dossier associé, `null` s'il n'y en a pas. */
 		folderName: string | null;
 		notes: Promise<ClassNotesResult<TeacherClassNote>> | null;
 	}
 
-	let { classId, folderName, notes }: Props = $props();
+	let { classId, studentCount, folderName, notes }: Props = $props();
 
 	let showUnlink = $state(false);
 
@@ -100,7 +101,7 @@
 				Dissocier le dossier
 			</Button>
 		{:else}
-			<ClassNotesFolderPicker {classId} />
+			<ClassNotesFolderPicker {classId} {studentCount} />
 		{/if}
 	</Card.Content>
 </Card.Root>

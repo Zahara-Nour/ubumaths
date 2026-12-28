@@ -162,8 +162,9 @@ construction ou d'une série, et depuis la carte d'un contrôle, **« Ajouter au
 **Le prof — Notes de cours**, sur la page Mon cours d'une classe :
 
 1. Dans Google Drive, partager le dossier de l'élève, en « Lecteur », avec l'adresse du compte robot
-   (la page la donne quand aucun dossier n'est disponible). Jamais le dossier « Goodnotes » entier.
-2. « Associer un dossier », choisir, vérifier le contenu affiché, puis « Associer ce dossier ».
+   (la carte rappelle ces étapes et donne l'adresse à copier). Le dossier peut mettre deux ou trois
+   minutes à apparaître : « Actualiser la liste ». Jamais le dossier « Goodnotes » entier.
+2. « Associer un dossier », choisir, vérifier le contenu affiché et le nombre d'élèves qui le verront, puis « Associer ce dossier ».
 3. Une note est lisible par l'élève dès qu'elle arrive dans Drive. « Masquer » la lui retire,
    « Réafficher » la rend. « Dissocier le dossier » retire toute la rubrique ; rien n'est effacé dans
    Drive.
