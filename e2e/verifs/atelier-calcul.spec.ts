@@ -855,7 +855,11 @@ test('#1663 — valeur exacte affichée (console)', async ({ page }) => {
 });
 
 test('#1673 (Q30) — la valeur avant la lettre dans un produit', async ({ page }) => {
-	expectLatex(await calc(page, '.dériver log_2(x)'), '\\dfrac{1}{\\ln(2) x}');
+	// La dérivée dit sa condition depuis 9197f0ed5a (V276)
+	expectLatex(
+		await calc(page, '.dériver log_2(x)'),
+		'\\dfrac{1}{\\ln(2) x}\\text{,}\\quad\\text{pour }x > 0'
+	);
 	expectLatex(await calc(page, '.dériver 2^(x^2)'), '2 \\ln(2) x \\times 2^{x^2}');
 	expectLatex(await calc(page, '.développer sqrt(2)(x+1)'), '\\sqrt{2} x + \\sqrt{2}');
 });

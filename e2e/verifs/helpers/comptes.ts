@@ -33,6 +33,9 @@ export async function login(page: Page, role: Role): Promise<void> {
 	if (!/http:\/\/(127\.0\.0\.1|localhost):54321(\s|;|$)/.test(csp)) {
 		throw new Error('Comptes locaux refusés : ce serveur ne sert pas la base Supabase locale');
 	}
+	// Envoyé pendant que la page importe ses modules, le formulaire coupe ces imports : sous WebKit,
+	// SvelteKit recharge la page et l'envoi est perdu (nuit du 2026-12-28)
+	await page.waitForLoadState('networkidle');
 	const email = page.locator('#email');
 	// Connexion Google proposée : le formulaire par email est replié
 	if (!(await email.isVisible())) {
