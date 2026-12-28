@@ -10,15 +10,14 @@ status: étape 3, 48 modèles écrits, brouillons à créer en prod
 
 _Mis à jour le 2026-12-28._
 
-- **État** : étape 3, les 48 modèles neufs sont écrits (10, 15, 11, 12), contrôles verts, énoncés vus à l'écran (format
-  téléphone, base locale). PR des fichiers : voir `gh pr list --search "head:feat/objectifs-tspe-continuite" --state all`.
-- **Prochaine action** : une fois la PR mergée, David crée les brouillons en prod (4 commandes, § Étape 3) ; puis je commite
-  les `id` écrits dans les fichiers, migration de rangement (nœud et point : champ `rangement` de chaque fichier), adresses
-  de relecture dans `/dev/modeles`.
-- **En attente de David** : les 4 commandes de création des brouillons, après le merge.
+- **État** : étape 3, les 48 modèles neufs sont écrits et mergés (#4782) ; aucun brouillon créé en prod par cette session.
+- **Prochaine action** : après les commandes de David, les `id` sont écrits dans les 48 fichiers du dépôt principal, non
+  commités : les porter **sans les perdre** sur une branche neuve (worktree), avec la migration de rangement (nœud et point :
+  champ `rangement` de chaque fichier). Puis adresses de relecture dans `/dev/modeles`.
+- **En attente de David** : lancer les 4 commandes de création des brouillons (§ Étape 3), depuis le dépôt principal.
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
+- **Worktree / branche** : aucun (retirés au merge de #4782) ; en créer un pour la suite.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
