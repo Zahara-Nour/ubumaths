@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > principes additif et multiplicatif",
+		"point": "TSPE-306"
+	},
+	"title": "Compter les résultats de plusieurs choix : cas 2",
+	"description": "Deux possibilités qui s'excluent, deux choix dans chacune.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un restaurant propose ${{a}}$ entrées, ${{b}}$ plats et ${{c}}$ desserts. Le menu du midi est **soit** une entrée et un plat, **soit** un plat et un dessert.\n\nLe nombre de menus possibles est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "4..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b+b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b*b*c}}",
+							"label": "Tout multiplié",
+							"message": "Les deux possibilités s'excluent : on additionne leurs nombres de cas."
+						},
+						{
+							"answer": "{{eval:a+b+b+c}}",
+							"label": "Tout additionné",
+							"message": "Dans chaque possibilité, on fait deux choix à la suite : il faut les multiplier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entrée et plat : ${{a}}\\times{{b}}={{eval:a*b}}$ menus. Plat et dessert : ${{b}}\\times{{c}}={{eval:b*c}}$ menus.",
+					"Un menu est de l'une **ou** de l'autre sorte : ${{eval:a*b}}+{{eval:b*c}}={{eval:a*b+b*c}}$."
+				]
+			},
+			"hint": "Combien de choix à chaque étape ? Faut-il faire toutes les étapes ?"
+		},
+		{
+			"statement": "Pour rejoindre une ile, on prend **soit** l'un des ${{a}}$ trains puis l'un des ${{b}}$ bateaux, **soit** l'un des ${{c}}$ avions puis l'un des ${{d}}$ bus.\n\nLe nombre de trajets possibles est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "5..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b+c*d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b*c*d}}",
+							"label": "Tout multiplié",
+							"message": "Les deux possibilités s'excluent : on additionne leurs nombres de cas."
+						},
+						{
+							"answer": "{{eval:a+b+c+d}}",
+							"label": "Tout additionné",
+							"message": "Dans chaque possibilité, on fait deux choix à la suite : il faut les multiplier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Train puis bateau : ${{a}}\\times{{b}}={{eval:a*b}}$ trajets. Avion puis bus : ${{c}}\\times{{d}}={{eval:c*d}}$ trajets.",
+					"Un trajet est de l'une **ou** de l'autre sorte : ${{eval:a*b}}+{{eval:c*d}}={{eval:a*b+c*d}}$."
+				]
+			},
+			"hint": "Combien de choix à chaque étape ? Faut-il faire toutes les étapes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux possibilités s'excluent : on additionne leurs nombres de cas."
+			}
+		},
+		{
+			"description": "Tout additionné",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "2"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans chaque possibilité, on fait deux choix à la suite : il faut les multiplier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tout multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux possibilités s'excluent : on additionne leurs nombres de cas."
+			}
+		},
+		{
+			"description": "Tout additionné",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "2",
+				"d": "5"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans chaque possibilité, on fait deux choix à la suite : il faut les multiplier."
+			}
+		}
+	]
+}
