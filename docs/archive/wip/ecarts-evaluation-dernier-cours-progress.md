@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, aucune PR._
+_Clos le 2026-12-28, après #4751._
 
-- **État** : migration `20261228050538` écrite, tests rouges sans elle puis verts (70), typecheck à 0
-- **Prochaine action** : revues (code, sécurité), PR, merge, `db:migrate`, clôture du lot
-- **En attente de David** : rien
-- **Pièges** : `skipped` est posé par la base seule ; repartir du corps de `journal_session_end_at` de `20261227102225` ; lister les migrations en attente avant `db:migrate` (`horaires-cours-particuliers` PR 5)
-- **Worktree / branche** : `ubumaths-wt-ecarts-evaluation-dernier-cours`, `fix/ecarts-evaluation-dernier-cours`
+- **État** : lot fini ; #4751 mergée, migration `20261228050538` en prod (0 séance touchée, compté avant)
+- **Prochaine action** : aucune
+- **Limite connue** : s'il ne reste aucun cours créé au plus tard le jour de la séance (tous effacés), la règle d'origine s'applique ; écrite dans `docs/systeme/cours-et-chapitres.md`, pas au registre (aucun cas réel)
 
 ## Écart L281, vérifié
 
