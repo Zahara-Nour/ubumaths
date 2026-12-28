@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets)
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 27 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : dès que les paquets de « Courbe et limites » sont validés, inventaire du groupe « Dériver et étudier une fonction ».
-- **En attente de David** : la validation des paquets de « Courbe et limites » (étape 2).
+- **Prochaine action** : dès que les paquets de « Dériver et étudier une fonction » sont validés, proposer ceux du groupe « Résoudre un problème ».
+- **En attente de David** : la validation des paquets de « Dériver et étudier une fonction » (étape 2).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-logarithme`, branche `feat/objectifs-tspe-logarithme`.
@@ -159,7 +159,7 @@ comprise. 17 modèles à créer, 30 en tout.
 Niveaux : `37d08368`, `038b23bb`, `6db86c85`, `80c48f6c` et `a9e704c1` n'ont que le niveau Tle complémentaires (les trois derniers
 sont déjà dans des séries du chapitre). `d3301f2d` (v3, v4) et `14036c68` (v3, v4) mêlent ln et exponentielle.
 
-**Courbe et limites : PROPOSÉ le 2026-12-28, pas encore validé.** 13 modèles à créer, 43 en tout.
+**Courbe et limites : validé par David le 2026-12-28.** 13 modèles à créer, 43 en tout.
 
 12. Ensemble de définition
     - M'entraîner : `a6e58402`.
@@ -183,3 +183,33 @@ sont déjà dans des séries du chapitre). `d3301f2d` (v3, v4) et `14036c68` (v3
       factoriser (tiré de v3).
 
 Niveaux : `e49adb14` n'a que le niveau Tle complémentaires (déjà dans deux séries du chapitre). Tous les autres ont la Tle spé.
+
+**Dériver et étudier une fonction : PROPOSÉ le 2026-12-28, pas encore validé.** 18 modèles à créer, 61 en tout.
+
+17. Dériver une somme, un produit ou un quotient avec ln x
+    - M'entraîner : `9de80159`, `723779c8`.
+    - Me tester, à créer : somme (tiré de v0 de `723779c8`) ; produit, comme x² ln x (tiré de v1) ; quotient (tiré de v2).
+18. Dériver ln(u(x))
+    - M'entraîner : `ae42147e`, `00290647`.
+    - Me tester, à créer : u affine (tiré de v0 de `ae42147e`) ; u trinôme ou avec une exponentielle (tiré de v2, v3).
+19. Équation d'une tangente
+    - M'entraîner : les deux modèles neufs de « Me tester » (aucun modèle publié).
+    - Me tester, à créer : f contient ln x, au point d'abscisse 1 ou e ; f de la forme ln(u(x)).
+20. Tableau de variations
+    - M'entraîner : `447167a7`, `7f13ca89`.
+    - Me tester, à créer, sans les limites : ax + b + k ln x (tiré de v4 de `7f13ca89`) ; produit ou quotient, le signe de f′
+      dépend de ln x ; ln(u(x)), u trinôme.
+21. Tableau complet, limites comprises
+    - M'entraîner : `7f13ca89`, et les trois modèles neufs de « Me tester ».
+    - Me tester, à créer : ax + b + k ln x, limites infinies ; quotient comme (ln x)/x, limite finie en +∞ ; produit comme
+      x ln x, limite finie en 0.
+22. Convexité
+    - M'entraîner, à créer : calculer f″ (tiré de v2 de `a3fa892a`) ; et les deux modèles neufs de « Me tester ».
+    - Me tester, à créer : intervalles où f est convexe ou concave ; point d'inflexion.
+23. Nombre de solutions de f(x) = k
+    - M'entraîner : `2491dd75`.
+    - Me tester, à créer, tableau non donné : x − a ln x = k (tiré de v3) ; (ln x)/x = k, où la limite 0 compte.
+
+Écartés : `50feeefd` (cinq de ses neuf variations n'ont pas de ln, les autres sont presque toutes dans `ae42147e`), `a3fa892a` (une
+seule variation avec ln). Niveaux : `ae42147e`, `00290647` et `447167a7` n'ont que le niveau Tle complémentaires (déjà dans des
+séries du chapitre). La v4 de `7f13ca89` demande déjà les limites, une croissance comparée étant admise.
