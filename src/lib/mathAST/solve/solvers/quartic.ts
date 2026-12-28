@@ -291,7 +291,7 @@ function solveBiquadratic(
 	// Record substitution u = x²
 	recorder.recordStep(
 		'biquadratic-substitution',
-		'On pose u = x² pour ramener a une equation quadratique en u',
+		'On pose u = x² pour ramener à une équation quadratique en u',
 		equals(varNode(variable), number('0')),
 		equals(varNode(variable), number('0')),
 		'detailed'
@@ -310,7 +310,7 @@ function solveBiquadratic(
 			equationType: 'polynomial',
 			strategy: 'algebraic',
 			steps: recorder.getStepsFiltered(options.verbosity),
-			error: 'Coefficients biquadratiques non numeriques'
+			error: 'Coefficients biquadratiques non numériques'
 		};
 	}
 
@@ -321,7 +321,7 @@ function solveBiquadratic(
 		// No real u solutions
 		recorder.recordStep(
 			'biquadratic-no-positive-u',
-			"Le discriminant de l'equation en u est negatif, pas de solution reelle",
+			"Le discriminant de l'équation en u est négatif, pas de solution réelle",
 			equals(varNode(variable), number('0')),
 			equals(varNode(variable), number('0')),
 			'summarized'
@@ -370,7 +370,7 @@ function solveBiquadratic(
 	if (solutions.length === 0) {
 		recorder.recordStep(
 			'biquadratic-no-positive-u',
-			"Aucune valeur de u n'est positive, donc il n'y a pas de solution reelle",
+			"Aucune valeur de u n'est positive, donc il n'y a pas de solution réelle",
 			equals(varNode(variable), number('0')),
 			equals(varNode(variable), number('0')),
 			'summarized'
@@ -388,7 +388,7 @@ function solveBiquadratic(
 	// Record back-substitution
 	recorder.recordStep(
 		'biquadratic-back-substitution',
-		'On revient a la variable originale: x = ±√u pour chaque solution positive u',
+		'On revient à la variable originale: x = ±√u pour chaque solution positive u',
 		equals(varNode(variable), number('0')),
 		equals(varNode(variable), number('0')),
 		'detailed'
@@ -537,13 +537,13 @@ function solveQuarticGeneral(
 			equationType: 'polynomial',
 			strategy: 'algebraic',
 			steps: recorder.getStepsFiltered(options.verbosity),
-			error: 'Coefficients quartiques non numeriques'
+			error: 'Coefficients quartiques non numériques'
 		};
 	}
 
 	recorder.recordStep(
 		'quartic-ferrari',
-		"On utilise la methode de Ferrari pour resoudre l'equation quartique",
+		"On utilise la méthode de Ferrari pour résoudre l'équation quartique",
 		equals(varNode(variable), number('0')),
 		equals(varNode(variable), number('0')),
 		'detailed'
@@ -551,7 +551,7 @@ function solveQuarticGeneral(
 
 	recorder.recordStep(
 		'quartic-depress',
-		'On effectue la substitution pour obtenir la forme deprimee',
+		'On effectue la substitution pour obtenir la forme déprimée',
 		equals(varNode(variable), number('0')),
 		equals(varNode(variable), number('0')),
 		'detailed'
@@ -559,7 +559,7 @@ function solveQuarticGeneral(
 
 	recorder.recordStep(
 		'quartic-resolvent-cubic',
-		'On resout la cubique resolvante',
+		'On résout la cubique résolvante',
 		equals(varNode(variable), number('0')),
 		equals(varNode(variable), number('0')),
 		'detailed'
@@ -567,7 +567,7 @@ function solveQuarticGeneral(
 
 	recorder.recordStep(
 		'quartic-factor-quadratics',
-		'On factorise en deux equations quadratiques',
+		'On factorise en deux équations quadratiques',
 		equals(varNode(variable), number('0')),
 		equals(varNode(variable), number('0')),
 		'detailed'
@@ -579,7 +579,7 @@ function solveQuarticGeneral(
 	if (numericRoots.length === 0) {
 		recorder.recordStep(
 			'no-real-solution',
-			"L'equation quartique n'a pas de solution reelle",
+			"L'équation quartique n'a pas de solution réelle",
 			equals(varNode(variable), number('0')),
 			equals(varNode(variable), number('0')),
 			'summarized'

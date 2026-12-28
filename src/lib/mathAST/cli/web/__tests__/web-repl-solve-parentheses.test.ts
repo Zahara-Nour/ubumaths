@@ -52,7 +52,7 @@ describe('.solve — membre entre parenthèses', () => {
 	])('%s identifie %s', (input, coefficients) => {
 		const output = solveOutput(input);
 		expect(output).toContain(coefficients);
-		expect(output).not.toContain('pas de solution reelle');
+		expect(output).not.toContain('pas de solution réelle');
 	});
 
 	it('témoin sans parenthèses : x^2-3x=0 inchangé', () => {

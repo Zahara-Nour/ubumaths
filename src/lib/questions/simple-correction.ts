@@ -120,7 +120,6 @@ export interface ExpectedChoice {
 export interface ExpectedChoiceCase {
 	/** Case de la question (`case: N` du bloc) */
 	index: number;
-	multiple: boolean;
 	choices: ExpectedChoice[];
 	/** Résultat attendu (R4) : le bloc ne montre que les bons choix, lettres d'origine */
 	onlyCorrect?: boolean;
@@ -1280,7 +1279,6 @@ function choiceCaseOf(
 	const nothingChecked = checked.size === 0;
 	return {
 		index,
-		multiple,
 		choices: order.flatMap((originalIndex) => {
 			const content = choices[originalIndex];
 			if (content === undefined) return [];

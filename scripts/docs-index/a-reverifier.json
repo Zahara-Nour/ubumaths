@@ -4,7 +4,7 @@
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 268
+			"count": 270
 		},
 		{
 			"doc": "systeme/ubumark.md",
@@ -12,19 +12,19 @@
 			"count": 268
 		},
 		{
-			"doc": "systeme/questions.md",
-			"verifie": "2026-12-13",
-			"count": 266
-		},
-		{
 			"doc": "systeme/mathast/README.md",
 			"verifie": "2026-12-08",
-			"count": 238
+			"count": 267
+		},
+		{
+			"doc": "systeme/questions.md",
+			"verifie": "2026-12-13",
+			"count": 267
 		},
 		{
 			"doc": "systeme/jeux-et-economie.md",
 			"verifie": "2026-12-08",
-			"count": 196
+			"count": 201
 		},
 		{
 			"doc": "systeme/fiches-et-pdf.md",
@@ -44,12 +44,12 @@
 		{
 			"doc": "systeme/atelier.md",
 			"verifie": "2026-12-08",
-			"count": 110
+			"count": 115
 		},
 		{
 			"doc": "systeme/comptes-classes-ecoles.md",
 			"verifie": "2026-12-11",
-			"count": 91
+			"count": 99
 		},
 		{
 			"doc": "systeme/exercices.md",
@@ -159,7 +159,7 @@
 		{
 			"doc": "pratiques/skills-claude.md",
 			"verifie": "2026-12-08",
-			"count": 15
+			"count": 16
 		},
 		{
 			"doc": "systeme/blockly.md",

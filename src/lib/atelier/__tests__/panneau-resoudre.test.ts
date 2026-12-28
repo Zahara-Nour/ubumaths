@@ -62,7 +62,7 @@ describe('le bouton et la commande s’accordent', () => {
 		const titres = (clic.steps ?? []).map((st) => st.title).join(' ');
 		// « Equation quadratique » sans accent, c'était la sortie du terminal.
 		expect(titres).toContain('Équation du second degré');
-		expect(titres).not.toContain('Equation quadratique');
+		expect(titres).not.toContain('Équation quadratique');
 	});
 });
 

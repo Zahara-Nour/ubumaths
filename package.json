@@ -1,7 +1,7 @@
 {
 	"name": "chiphre",
 	"private": true,
-	"version": "0.185.0",
+	"version": "0.186.0",
 	"type": "module",
 	"imports": {
 		"#lib/*": "./src/lib/*",
@@ -68,6 +68,7 @@
 		"nuit": "tsx scripts/nuit/index.ts",
 		"outils": "tsx scripts/outils/index.ts",
 		"classiques": "tsx scripts/classiques/index.ts",
+		"objectifs": "tsx scripts/objectifs/index.ts",
 		"classiques:creer": "tsx scripts/classiques/creer.ts",
 		"ecarts": "tsx scripts/ecarts/index.ts",
 		"annales": "tsx scripts/annales/index.ts",
@@ -260,6 +261,7 @@
 		"elkjs": "^0.12.1",
 		"glob": "^14.0.6",
 		"highlight.js": "^11.12.0",
+		"ical.js": "2.2.1",
 		"isomorphic-dompurify": "^4.7.0",
 		"jspdf": "^4.2.1",
 		"jszip": "^3.10.2",

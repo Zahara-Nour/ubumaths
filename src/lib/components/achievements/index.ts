@@ -11,8 +11,7 @@
  *     AchievementCard,
  *     AchievementList,
  *     AchievementProgress,
- *     AchievementToast,
- *     AchievementLeaderboard
+ *     AchievementToast
  *   } from '#lib/components/achievements/index.ts';
  * </script>
  * ```
@@ -23,4 +22,3 @@ export { default as AchievementList } from './AchievementList.svelte';
 export { default as AchievementNotifications } from './AchievementNotifications.svelte';
 export { default as AchievementProgress } from './AchievementProgress.svelte';
 export { default as AchievementToast } from './AchievementToast.svelte';
-export { default as AchievementLeaderboard } from './AchievementLeaderboard.svelte';

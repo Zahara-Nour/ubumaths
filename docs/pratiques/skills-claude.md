@@ -217,6 +217,17 @@ au modèle de chapitre et les publie dans les chapitres de classe qui lui sont l
 Les pièges rencontrés sont à part, dans [series-chapitre-pieges.md](series-chapitre-pieges.md), rangés par étape :
 la session lit la section au début de l'étape, et y ajoute ses leçons en fin de chapitre (2026-12-22).
 
+## `objectifs-chapitre` — les objectifs d'un chapitre et leurs questions
+
+`/objectifs-chapitre <niveau>` (ex. `1spe`) prend le prochain chapitre libre de l'année ; `/objectifs-chapitre
+1spe-derivation` prend celui-là. Pour en mener plusieurs de front, `pnpm objectifs lancer 1spe` ouvre jusqu'à trois
+sessions, chacune sur son chapitre ; [`objectifs-lots.md`](../wip/objectifs-lots.md) dit qui fait quoi. La session
+refait pour un autre chapitre ce qui a été fait pour le second degré de 1re spé. Elle te soumet la liste des
+objectifs, puis leurs deux paquets de modèles (« M'entraîner » et « Me tester »), la relecture des modèles neufs,
+et enfin le retrait des séries que les objectifs remplacent. Tu lances les écritures en prod :
+`publier-lot.ts`, `creer-objectifs-chapitre.ts` et `retirer-series-remplacees.ts` (dans `scripts/objectifs/`),
+chacune après une simulation. Skill à part de `/series-chapitre` (décision du 2026-12-27) : il passe après elle.
+
 ## `reprendre` — repartir d'un chantier après un `/clear`
 
 `/reprendre <sujet>` (ou « reprends », « on en était où ? ») : la session retrouve le journal

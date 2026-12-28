@@ -66,7 +66,11 @@ function attendre(ms: number): void {
 }
 
 function aRangerSurOrigine(principal: string): string[] {
-	return ecartsARanger(lireSurOrigine(principal, REGISTRE), lireSurOrigine(principal, LOTS));
+	const base = recupererMain(principal);
+	return ecartsARanger(
+		lireSurOrigine(principal, base, REGISTRE),
+		lireSurOrigine(principal, base, LOTS)
+	);
 }
 
 function prevenirDavid(texte: string, principal: string): void {
@@ -75,7 +79,6 @@ function prevenirDavid(texte: string, principal: string): void {
 
 /** Étape 1 : une session Claude range, la commande attend que `main` n'ait plus rien à ranger. */
 function ranger(principal: string, essai: boolean): void {
-	recupererMain(principal);
 	const aRanger = aRangerSurOrigine(principal);
 	if (aRanger.length === 0) {
 		console.log('À ranger : rien.');
@@ -100,7 +103,6 @@ function ranger(principal: string, essai: boolean): void {
 	const debut = Date.now();
 	while (Date.now() - debut < ATTENTE_MAX_MS) {
 		attendre(ATTENTE_ENTRE_DEUX_LECTURES_MS);
-		recupererMain(principal);
 		const reste = aRangerSurOrigine(principal);
 		if (reste.length === 0) {
 			console.log('Rangement poussé sur main.');
@@ -129,8 +131,8 @@ function ranger(principal: string, essai: boolean): void {
  */
 function reserverSurMain(principal: string, noms: string[], essai: boolean): Lot[] {
 	for (let essaiDePush = 1; essaiDePush <= ESSAIS_DE_PUSH; essaiDePush++) {
-		recupererMain(principal);
-		const texte = lireSurOrigine(principal, LOTS);
+		const base = recupererMain(principal);
+		const texte = lireSurOrigine(principal, base, LOTS);
 		const { pris, refus } = choisir(lireLots(texte), noms);
 		for (const r of refus) console.log(`- ${r.nom} : ${r.raison}`);
 		if (pris.length === 0) {
@@ -142,6 +144,7 @@ function reserverSurMain(principal: string, noms: string[], essai: boolean): Lot
 
 		const commit = commitSurOrigine(
 			principal,
+			base,
 			LOTS,
 			reserver(texte, pris, aujourdhui()),
 			messageDeCommit(pris)

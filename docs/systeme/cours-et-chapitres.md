@@ -562,7 +562,8 @@ un objectif qui a au moins un modèle « me tester » **publié** n'a plus de ca
 des élèves », mais « 2/4 » en gris, orange ou vert. Même règle que les séries (deux derniers jours),
 sauf que ne comptent que les réponses corrigées par l'application, sans coup de pouce (`provenOnly` :
 `source = 'auto'`, `with_help` faux) : les flash-cards, en série ou en révision (`student_self`), sont ignorées, réussies ou ratées. Une carte de cours, toujours auto-évaluée, n'est pas proposée dans « me tester » et n'y compte pas. Sans modèle publié,
-la case cochée par l'élève. Les pourcentages comptent les objectifs verts et les cases cochées ;
+la case cochée par l'élève. Le tableau ne montre et ne compte que les objectifs **publiés** (ni préparés, ni
+masqués) ; aucun publié → « Aucun objectif publié dans ce chapitre. ». Les pourcentages comptent les objectifs verts et les cases cochées ;
 réponses ou modèles illisibles → « – » et « Progression indisponible », jamais 0 %.
 
 **Côté élève** (`loadStudentObjectives`, même fichier ; `ChecklistSection.svelte`) : même état, même

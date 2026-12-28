@@ -927,27 +927,26 @@ test.describe('#2626 — Erreurs d’une question', () => {
 		// L'énoncé au-dessus des choix, hors de la correction simple, réduite aux lignes à case
 		// depuis dfc37bb222 (chantier corrections-modeles)
 		await expect(panel).toContainText('Quelle est la valeur de');
-		// Les trois choix dans leurs libellés rendus : le coché à tort, la bonne réponse, le neutre
+		// Le choix coché à tort et la bonne réponse ; le mauvais choix non coché (C, 9) n'est pas montré
+		// (David, 2026-12-27)
 		const choices = panel.locator('ul.choice-list > li');
-		await expect(choices).toHaveCount(3);
-		// Lettre, valeur rendue dans sa formule et mention de chaque choix
+		await expect(choices).toHaveCount(2);
+		// Lettre, valeur rendue dans sa formule et mention (lecteur d'écran) de chaque choix
 		const expectChoice = async (
 			index: number,
 			status: string,
 			letter: string,
 			value: string,
-			mention: string | null
+			mention: string
 		): Promise<void> => {
 			const item = choices.nth(index);
 			await expect(item).toHaveAttribute('data-status', status);
 			await expect(item.locator('span.font-semibold')).toHaveText(letter);
 			await expect(item.locator('math-span')).toContainText(value);
-			if (mention === null) await expect(item.locator('.status-tag')).toHaveCount(0);
-			else await expect(item.locator('.status-tag')).toHaveText(mention);
+			await expect(item.locator('[data-choice-label]')).toHaveText(mention);
 		};
 		await expectChoice(0, 'incorrect', 'A', '5', 'coché à tort');
 		await expectChoice(1, 'solution', 'B', '7', 'bonne réponse');
-		await expectChoice(2, 'neutral', 'C', '9', null);
 		await shoot(page, '2626-qcm', projectName());
 		if (isPhone()) await expectLegible(page, panel, '#2626 QCM');
 	});

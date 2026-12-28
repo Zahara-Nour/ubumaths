@@ -248,7 +248,7 @@ function handleConstantEquation(
 		// 0 = 0: infinite solutions
 		recorder.recordStep(
 			'infinite-solutions',
-			"L'equation 0 = 0 est toujours vraie",
+			"L'équation 0 = 0 est toujours vraie",
 			expr,
 			expr,
 			'summarized'
@@ -266,7 +266,7 @@ function handleConstantEquation(
 	// c = 0 where c ≠ 0: no solution
 	recorder.recordStep(
 		'no-solution',
-		"L'equation est une contradiction (constante non nulle = 0)",
+		"L'équation est une contradiction (constante non nulle = 0)",
 		expr,
 		expr,
 		'summarized'
@@ -953,7 +953,7 @@ function tryTrigRecursiveDecomposition(
 		const recorder = createStepRecorder();
 		recorder.recordStep(
 			'no-real-solution',
-			`L'equation ${funcName}(f(x)) = ${constantNumeric} n'a pas de solution car ${constantNumeric} n'est pas dans [-1, 1]`,
+			`L'équation ${funcName}(f(x)) = ${constantNumeric} n'a pas de solution car ${constantNumeric} n'est pas dans [-1, 1]`,
 			expr,
 			expr,
 			'summarized'
@@ -1112,7 +1112,7 @@ function tryExpLogRecursiveDecomposition(
 			const recorder = createStepRecorder();
 			recorder.recordStep(
 				'no-real-solution',
-				`L'equation exponentielle n'a pas de solution reelle car la valeur cible est negative ou nulle`,
+				`L'équation exponentielle n'a pas de solution réelle car la valeur cible est négative ou nulle`,
 				expr,
 				expr,
 				'summarized'
@@ -1529,7 +1529,7 @@ function tryRadicalDecomposition(
 	if (q % 2 === 0 && c < 0) {
 		recorder.recordStep(
 			'no-real-solution',
-			`L'equation n'a pas de solution reelle car une racine d'indice pair ne peut etre negative`,
+			`L'équation n'a pas de solution réelle car une racine d'indice pair ne peut être négative`,
 			expr,
 			expr,
 			'summarized'
@@ -1551,7 +1551,7 @@ function tryRadicalDecomposition(
 
 	recorder.recordStep(
 		'radical-decomposition',
-		`On eleve les deux membres a la puissance ${q}/${p}`,
+		`On élève les deux membres à la puissance ${q}/${p}`,
 		expr,
 		expr,
 		'summarized'
@@ -2321,9 +2321,9 @@ export function solve(equation: RelationNode, options?: SolveOptions): SolveResu
 
 	if (equation.relation !== '=') {
 		throw new SolveError(
-			'Seules les egalites peuvent etre resolues',
+			'Seules les égalités peuvent être résolues',
 			'unknown',
-			`Relation recue: ${equation.relation}`
+			`Relation reçue: ${equation.relation}`
 		);
 	}
 
@@ -2603,7 +2603,7 @@ export function solve(equation: RelationNode, options?: SolveOptions): SolveResu
 				equationType: classification.type,
 				strategy,
 				steps: recorder.getStepsFiltered(opts.verbosity),
-				error: `Type d'equation non supporte: ${classification.type}`
+				error: `Type d'équation non supporté: ${classification.type}`
 			};
 		} else {
 			const solverResult = solver.solve(expr, variable, opts, recorder);
@@ -2710,7 +2710,7 @@ export function solveEquation(node: MathNode, options?: SolveOptions): SolveResu
 		throw new SolveError(
 			"L'entrée doit être une équation (ex: 2x + 3 = 0)",
 			'unknown',
-			`Type recu: ${node.type}`
+			`Type reçu: ${node.type}`
 		);
 	}
 

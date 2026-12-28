@@ -179,7 +179,7 @@ export function nothingFoundMessage(missing: MissingStudy): string {
 export class VariationsCommand extends BaseCommand {
 	readonly name = 'variations';
 	readonly aliases = ['var', 'monotone', 'etude'] as const;
-	readonly description = "Etude des variations d'une expression : .variations expr[ ; variable]";
+	readonly description = "Étude des variations d'une expression : .variations expr[ ; variable]";
 	readonly usage = 'variations <expression>[ ; <variable>]';
 	readonly requiresAst = false;
 
@@ -432,7 +432,7 @@ export class VariationsCommand extends BaseCommand {
 					error: { code: 'VARIATIONS_UNSUPPORTED', message: err.message }
 				};
 			}
-			const message = err instanceof Error ? err.message : "Erreur lors de l'etude des variations";
+			const message = err instanceof Error ? err.message : "Erreur lors de l'étude des variations";
 			return {
 				success: false,
 				output: '',

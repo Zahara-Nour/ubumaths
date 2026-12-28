@@ -5,16 +5,21 @@
 - **État** : étapes 1 et 2 validées ; étape 3 (le site) finie et **en prod** (0.185.0, 2026-12-27). Les 103 modèles
   neufs des 32 objectifs sont écrits, simulation verte, joués en base locale, vus à l'écran par sondage (12 modèles) :
   Formes 13, Racines 28, Parabole 18, Équations 20, Signe et inéquations 17, Problèmes et raisonnement 7.
-- **Prochaine action** : une fois les brouillons créés en prod par David, commiter les `id` écrits dans les fichiers,
-  générer la migration de rangement (`migration-rangement.ts`, un `--dir` par groupe), puis relecture dans `/dev/modeles`,
-  publication par David, remplissage des objectifs, retrait des 7 séries en double.
-- **En attente de David** : lancer `create-questions --publier` sur les six dossiers
-  `scripts/questions/1spe-objectifs-second-degre-<groupe>`, en **chemin absolu du worktree de la suite**.
+- **Prochaine action** : le pilote est en place en prod (2026-12-27) : 103 modèles publiés, 32 objectifs dans
+  « Les exercices » (#4739), 7 séries en double retirées (#4742). Reste l'étape 4, l'essai par quelques élèves, puis
+  l'étape 5 : les 110 autres chapitres, par le skill `/objectifs-chapitre`, un chapitre par
+  session, réservé dans [objectifs-lots.md](objectifs-lots.md) (`pnpm objectifs`).
+- **En attente de David** : regarder l'aperçu
+  `/dashboard/teacher/contenu/templates/0be4f7e7-9e33-48b8-857c-417dcc974dae/apercu` ; dire dans quelle classe et par
+  quel modèle de chapitre faire l'essai.
+- **Deux modèles de chapitre en 1re spé** : les objectifs sont dans « Sortir du modèle linéaire : le second degré »
+  (`0be4f7e7`, aucune classe). Les PDF de David et ses classes 1SPE 1 et 1SPE 2 sont sur « Le modèle quadratique »
+  (`f74e72c8`). David n'a pas voulu y ajouter les objectifs le 2026-12-27 ; à lui reposer pour l'étape 4.
 - **Pièges** : une carte de cours ne compte jamais dans « me tester » ; ranger les objectifs d'un chapitre dans
   une seule section ; un modèle partagé ne se découpe pas sur place (voir plus bas) ; `pool` n'est jamais montré à
   l'élève : un choix de mots s'écrit en bloc `choix`.
-- **Worktree** : après la PR des modèles, `../ubumaths-wt-objectifs-chapitre-rangement`,
-  branche `feat/objectifs-chapitre-rangement`.
+- **Worktree** : aucun (celui du remplissage est retiré au merge de sa PR).
+- `9adefa88` (1re techno) n'est dans aucun paquet : O8i et les modèles neufs le remplacent.
 
 ## Tranché par David (2026-12-27)
 
@@ -47,7 +52,7 @@ Pilote : le second degré de 1re spé en entier, avant les 110 autres chapitres.
 2. Pour chaque objectif, ses deux paquets : modèles à découper, à créer, à retirer.
 3. Le site : lien objectif ↔ modèles, état calculé, boutons « M'entraîner » et « Me tester ».
 4. Essai par quelques élèves (le modèle de chapitre est en brouillon : il faudra le rendre visible à une classe).
-5. Étape ajoutée à `/series-chapitre`, puis les autres chapitres.
+5. Les 110 autres chapitres, par le skill `/objectifs-chapitre` (à part de `/series-chapitre`, David, 2026-12-27).
 
 ## Second degré (1re spé) : les 32 objectifs (validés par David le 2026-12-27)
 

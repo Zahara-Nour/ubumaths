@@ -68,7 +68,6 @@ describe('case choix seule : les statuts du QCM, à leur place dans l’énoncé
 		expect(choiceCasesOf(r.lines)).toEqual([
 			{
 				index: 0,
-				multiple: true,
 				choices: [
 					{ originalIndex: 0, content: 'a', checked: true, isCorrect: true, status: 'correct' },
 					{ originalIndex: 1, content: 'b', checked: true, isCorrect: false, status: 'incorrect' },

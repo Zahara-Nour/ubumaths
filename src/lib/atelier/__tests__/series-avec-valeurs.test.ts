@@ -211,7 +211,7 @@ describe('ce qui n’a pas de valeur est refusé (C8-E1)', () => {
 describe('les phrases du registre sont celles de l’Atelier', () => {
 	it('des abscisses toutes égales', () => {
 		expect(registry('.ajustement 1 ; 1 ; 1 : 2 ; 4 ; 7').error?.message).toBe(
-			'les valeurs X sont toutes identiques (regression impossible)'
+			'les valeurs X sont toutes identiques (régression impossible)'
 		);
 	});
 });

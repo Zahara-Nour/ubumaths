@@ -88,6 +88,9 @@ test.describe('#1675 — accès aux espaces /dev et /aide-ecriture', { tag: '@bu
 		await openAs(browser, TEACHER, page);
 		await page.goto('/aide-ecriture');
 		await expect(page.getByRole('heading', { level: 1, name: "Aide à l'écriture" })).toBeVisible();
+		// Page au repos avant le `goto` suivant : sous WebKit, couper ses imports la fait recharger,
+		// et le rechargement interrompt la navigation
+		await page.waitForLoadState('networkidle');
 		await page.goto('/dev');
 		await page.waitForURL(/\/dashboard\/elevate/);
 		expect(decodeURIComponent(new URL(page.url()).searchParams.get('redirect') ?? '')).toBe('/dev');

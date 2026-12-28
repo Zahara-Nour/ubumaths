@@ -180,7 +180,7 @@ describe('les options ne mangent jamais l’expression', () => {
 		// Revue #888 : en tête seulement (en fin, `x = -v` perdait son -v)
 		const quiet = run('.solve -q x^2-1=0');
 		expect(quiet.success).toBe(true);
-		expect(quiet.output).not.toContain('Equation');
+		expect(quiet.output).not.toContain('Équation');
 		expect(run('.solve --quiet x^2-1=0').output).toBe(quiet.output);
 
 		const verbose = run('.solve --verbose 2x+1=5');
@@ -206,7 +206,7 @@ describe('revue #888 : les options seulement EN TÊTE', () => {
 	});
 
 	it('une option en tête marche toujours', () => {
-		expect(run('.solve -q x^2-1=0').output).not.toContain('Equation');
+		expect(run('.solve -q x^2-1=0').output).not.toContain('Équation');
 		expect(run('.solve --verbose 2x+1=5').output).toBe(run('.solve -v 2x+1=5').output);
 	});
 });

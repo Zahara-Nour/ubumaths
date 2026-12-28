@@ -34,11 +34,11 @@ export class DomainError extends Error {
 	 * Format a pedagogical message in French.
 	 *
 	 * @example
-	 * // Returns: "sqrt(x) requiert x >= 0, valeur recue : x = -1"
+	 * // Returns: "sqrt(x) requiert x >= 0, valeur reçue : x = -1"
 	 */
 	toFrenchMessage(): string {
 		const valueStr = this.formatValue(this.violatingValue);
-		return `${this.functionName}(${this.parameter}) requiert ${this.constraint}, valeur recue : ${this.parameter} = ${valueStr}`;
+		return `${this.functionName}(${this.parameter}) requiert ${this.constraint}, valeur reçue : ${this.parameter} = ${valueStr}`;
 	}
 
 	/**
@@ -89,7 +89,7 @@ export function createDomainViolation(
 		parameter,
 		constraint,
 		value,
-		messageFr: `${source}(${parameter}) requiert ${constraint}, valeur recue : ${parameter} = ${value}`,
+		messageFr: `${source}(${parameter}) requiert ${constraint}, valeur reçue : ${parameter} = ${value}`,
 		messageEn: `${source}(${parameter}) requires ${constraint}, got ${parameter} = ${value}`
 	};
 }

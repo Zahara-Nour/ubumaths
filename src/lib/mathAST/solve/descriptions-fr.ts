@@ -103,7 +103,7 @@ export type SolvingRule =
  */
 const RULE_DESCRIPTIONS: Record<SolvingRule, string> = {
 	// Linear solving
-	'identify-linear': "L'equation est lineaire (degre 1)",
+	'identify-linear': "L'équation est linéaire (degré 1)",
 	'identify-linear-coefficients': 'On identifie les coefficients a et b',
 	'subtract-constant': 'On soustrait la constante des deux membres',
 	'add-constant': 'On ajoute la constante aux deux membres',
@@ -112,79 +112,79 @@ const RULE_DESCRIPTIONS: Record<SolvingRule, string> = {
 	'isolate-variable': "On isole l'inconnue",
 
 	// Quadratic solving
-	'identify-quadratic': "L'equation est quadratique (degre 2)",
+	'identify-quadratic': "L'équation est quadratique (degré 2)",
 	'identify-coefficients': 'On identifie les coefficients a, b et c',
 	'compute-discriminant': 'On calcule le discriminant: Delta = b^2 - 4ac',
-	'discriminant-positive': "Delta > 0, l'equation a deux solutions distinctes",
-	'discriminant-zero': "Delta = 0, l'equation a une solution double",
-	'discriminant-negative': "Delta < 0, l'equation n'a pas de solution reelle",
+	'discriminant-positive': "Delta > 0, l'équation a deux solutions distinctes",
+	'discriminant-zero': "Delta = 0, l'équation a une solution double",
+	'discriminant-negative': "Delta < 0, l'équation n'a pas de solution réelle",
 	'apply-quadratic-formula': 'On applique la formule: x = (-b +/- sqrt(Delta)) / (2a)',
 	'quadratic-formula': 'On applique la formule quadratique',
 	'double-solution': 'Le discriminant est nul, il y a une solution double',
-	'no-real-solution': "Le discriminant est negatif, il n'y a pas de solution reelle",
+	'no-real-solution': "Le discriminant est négatif, il n'y a pas de solution réelle",
 	'simplify-solution': 'On simplifie la solution',
 
 	// Transcendental solving
-	'apply-logarithm': 'On applique le logarithme neperien aux deux membres',
+	'apply-logarithm': 'On applique le logarithme népérien aux deux membres',
 	'apply-exponential': "On applique l'exponentielle aux deux membres",
 	'apply-arcsin': 'On applique la fonction arcsinus',
 	'apply-arccos': 'On applique la fonction arccosinus',
 	'apply-arctan': 'On applique la fonction arctangente',
 	'domain-restriction': 'Restriction de domaine',
 	'periodicity-note':
-		'Note: les solutions trigonometriques sont periodiques (+ 2k*pi pour k entier)',
+		'Note: les solutions trigonométriques sont périodiques (+ 2k*pi pour k entier)',
 
 	// Numeric solving
-	'newton-iteration': 'Iteration de Newton-Raphson',
+	'newton-iteration': 'Itération de Newton-Raphson',
 	'convergence-achieved': 'Convergence atteinte',
-	'convergence-failed': "La methode numerique n'a pas converge",
+	'convergence-failed': "La méthode numérique n'a pas convergé",
 
 	// Polynomial (power equations)
-	'identify-power-equation': "L'equation est de la forme x^n = k",
-	'extract-nth-root': 'On extrait la racine n-ieme des deux membres',
+	'identify-power-equation': "L'équation est de la forme x^n = k",
+	'extract-nth-root': 'On extrait la racine n-ième des deux membres',
 	'extract-nth-root-both-signs':
-		'On extrait la racine n-ieme des deux membres (deux solutions: + et -)',
+		'On extrait la racine n-ième des deux membres (deux solutions: + et -)',
 	'even-negative-no-solution':
-		"Un exposant pair avec une constante negative n'a pas de solution reelle",
+		"Un exposant pair avec une constante négative n'a pas de solution réelle",
 
 	// Cubic (Cardano)
-	'identify-cubic': "L'equation est cubique (degre 3)",
+	'identify-cubic': "L'équation est cubique (degré 3)",
 	'compute-depressed-cubic':
-		'On effectue la substitution pour obtenir la forme deprimee t³ + pt + q = 0',
+		'On effectue la substitution pour obtenir la forme déprimée t³ + pt + q = 0',
 	'compute-cubic-discriminant': 'On calcule le discriminant cubique',
-	'discriminant-one-real': 'Le discriminant indique une seule racine reelle',
+	'discriminant-one-real': 'Le discriminant indique une seule racine réelle',
 	'discriminant-triple-root': 'Le discriminant est nul: racine(s) multiple(s)',
-	'discriminant-three-real': 'Le discriminant indique trois racines reelles distinctes',
+	'discriminant-three-real': 'Le discriminant indique trois racines réelles distinctes',
 	'apply-cardano-formula': 'On applique la formule de Cardano',
-	'apply-trigonometric-form': 'On utilise la forme trigonometrique',
+	'apply-trigonometric-form': 'On utilise la forme trigonométrique',
 	'factor-common-root': 'On factorise par la racine commune',
 
 	// Quartic
-	'identify-quartic': "L'equation est quartique (degre 4)",
-	'identify-biquadratic': "L'equation est biquadratique: ax⁴ + bx² + c = 0",
-	'biquadratic-substitution': 'On pose u = x² pour ramener a une equation quadratique',
+	'identify-quartic': "L'équation est quartique (degré 4)",
+	'identify-biquadratic': "L'équation est biquadratique: ax⁴ + bx² + c = 0",
+	'biquadratic-substitution': 'On pose u = x² pour ramener à une équation quadratique',
 	'biquadratic-back-substitution':
-		'On revient a la variable originale: x = ±√u pour chaque solution positive u',
+		'On revient à la variable originale: x = ±√u pour chaque solution positive u',
 	'biquadratic-no-positive-u':
-		"Aucune valeur de u n'est positive, donc il n'y a pas de solution reelle",
-	'quartic-common-factor': 'On factorise par x (racine evidente: x = 0)',
-	'quartic-ferrari': "On utilise la methode de Ferrari pour resoudre l'equation quartique",
+		"Aucune valeur de u n'est positive, donc il n'y a pas de solution réelle",
+	'quartic-common-factor': 'On factorise par x (racine évidente: x = 0)',
+	'quartic-ferrari': "On utilise la méthode de Ferrari pour résoudre l'équation quartique",
 	'quartic-depress':
-		'On effectue la substitution pour obtenir la forme deprimee t⁴ + At² + Bt + C = 0',
-	'quartic-resolvent-cubic': 'On resout la cubique resolvante',
+		'On effectue la substitution pour obtenir la forme déprimée t⁴ + At² + Bt + C = 0',
+	'quartic-resolvent-cubic': 'On résout la cubique résolvante',
 	'quartic-factor-quadratics':
-		"On factorise en deux equations quadratiques et on resout chacune d'elles",
+		"On factorise en deux équations quadratiques et on résout chacune d'elles",
 
 	// Product decomposition (zero-product property)
-	'zero-product-property': 'Par la propriete du produit nul: si A × B = 0 alors A = 0 ou B = 0',
-	'solve-factor': 'On resout chaque facteur separement',
+	'zero-product-property': 'Par la propriété du produit nul: si A × B = 0 alors A = 0 ou B = 0',
+	'solve-factor': 'On résout chaque facteur séparément',
 	'common-factor': 'On factorise par le facteur commun à tous les termes',
 	'difference-of-squares': 'On factorise avec l’identité a² − b² = (a + b)(a − b)',
 
 	// Exp/log recursive decomposition
 	'exp-log-recursive-decomposition':
-		'On decompose en resolvant f(x) = u pour chaque u-valeur exponentielle/logarithmique',
-	'equal-exponentials': "L'exponentielle est injective : e^A = e^B equivaut a A = B",
+		'On décompose en résolvant f(x) = u pour chaque u-valeur exponentielle/logarithmique',
+	'equal-exponentials': "L'exponentielle est injective : e^A = e^B équivaut à A = B",
 
 	// Valeur absolue
 	'absolute-value': '|A| = c, avec c ≥ 0, équivaut à A = c ou A = −c',
@@ -194,15 +194,15 @@ const RULE_DESCRIPTIONS: Record<SolvingRule, string> = {
 	'absolute-value-expression': '|A| = B équivaut à A = B ou A = −B, avec B ≥ 0',
 
 	// Changement de variable
-	'change-of-variable': 'On pose u pour ramener a une equation polynomiale en u',
-	'change-of-variable-back': 'On revient a x en resolvant chaque equation obtenue pour u',
+	'change-of-variable': 'On pose u pour ramener à une équation polynomiale en u',
+	'change-of-variable-back': 'On revient à x en résolvant chaque équation obtenue pour u',
 
 	// General
-	'to-standard-form': "On met l'equation sous forme standard (... = 0)",
+	'to-standard-form': "On met l'équation sous forme standard (... = 0)",
 	'simplify-expression': "On simplifie l'expression",
-	'verify-solution': 'On verifie la solution par substitution',
-	'no-solution': "L'equation n'a pas de solution",
-	'infinite-solutions': "L'equation a une infinite de solutions (identite)"
+	'verify-solution': 'On vérifie la solution par substitution',
+	'no-solution': "L'équation n'a pas de solution",
+	'infinite-solutions': "L'équation a une infinité de solutions (identité)"
 };
 
 /**
@@ -261,11 +261,11 @@ export function describeDiscriminant(value: MathNode, numericValue?: number | nu
 	const valueStr = toCustom(value);
 	if (numericValue !== null && numericValue !== undefined) {
 		if (numericValue > 0) {
-			return `Le discriminant vaut Delta = ${valueStr} > 0, donc il y a deux solutions reelles distinctes`;
+			return `Le discriminant vaut Delta = ${valueStr} > 0, donc il y a deux solutions réelles distinctes`;
 		} else if (numericValue === 0) {
 			return `Le discriminant vaut Delta = ${valueStr} = 0, donc il y a une solution double`;
 		} else {
-			return `Le discriminant vaut Delta = ${valueStr} < 0, donc il n'y a pas de solution reelle`;
+			return `Le discriminant vaut Delta = ${valueStr} < 0, donc il n'y a pas de solution réelle`;
 		}
 	}
 	return `Le discriminant vaut Delta = ${valueStr}`;
@@ -289,7 +289,7 @@ export function describeNewtonIteration(
 	value: number,
 	precision: number
 ): string {
-	return `Iteration ${iteration}: x = ${value.toPrecision(precision)}`;
+	return `Itération ${iteration}: x = ${value.toPrecision(precision)}`;
 }
 
 /**
@@ -310,7 +310,7 @@ export function describeVerification(
 	success: boolean
 ): string {
 	const symbol = success ? '=' : '!=';
-	return `Verification: en substituant ${variable} = ${toCustom(value)}, on obtient ${leftResult} ${symbol} ${rightResult}`;
+	return `Vérification: en substituant ${variable} = ${toCustom(value)}, on obtient ${leftResult} ${symbol} ${rightResult}`;
 }
 
 // =============================================================================
@@ -321,7 +321,7 @@ export function describeVerification(
  * Create a description for identifying a power equation x^n = k.
  */
 export function describeIdentifyPowerEquation(variable: string, n: number, k: MathNode): string {
-	return `L'equation est de la forme ${variable}^${n} = ${toCustom(k)}`;
+	return `L'équation est de la forme ${variable}^${n} = ${toCustom(k)}`;
 }
 
 /**
@@ -331,7 +331,7 @@ export function describeExtractNthRoot(n: number): string {
 	if (n === 3) {
 		return 'On prend la racine cubique des deux membres';
 	}
-	return `On prend la racine ${n}-ieme des deux membres`;
+	return `On prend la racine ${n}-ième des deux membres`;
 }
 
 /**
@@ -339,20 +339,20 @@ export function describeExtractNthRoot(n: number): string {
  */
 export function describeExtractNthRootBothSigns(n: number): string {
 	if (n === 2) {
-		return 'On prend la racine carree des deux membres (deux solutions: + et -)';
+		return 'On prend la racine carrée des deux membres (deux solutions: + et -)';
 	}
 	if (n === 4) {
-		return 'On prend la racine quatrieme des deux membres (deux solutions: + et -)';
+		return 'On prend la racine quatrième des deux membres (deux solutions: + et -)';
 	}
-	return `On prend la racine ${n}-ieme des deux membres (deux solutions car ${n} est pair)`;
+	return `On prend la racine ${n}-ième des deux membres (deux solutions car ${n} est pair)`;
 }
 
 /**
  * Create a description for no real solution (even exponent, negative constant).
  */
 export function describeNoRealSolutionEvenNegative(n: number): string {
-	const rootName = n === 2 ? 'carree' : n === 4 ? 'quatrieme' : `${n}-ieme`;
-	return `Il n'y a pas de solution reelle: on ne peut pas extraire une racine ${rootName} d'un nombre negatif`;
+	const rootName = n === 2 ? 'carrée' : n === 4 ? 'quatrième' : `${n}-ième`;
+	return `Il n'y a pas de solution réelle: on ne peut pas extraire une racine ${rootName} d'un nombre négatif`;
 }
 
 // =============================================================================
@@ -363,14 +363,14 @@ export function describeNoRealSolutionEvenNegative(n: number): string {
  * Create a description for identifying a cubic equation.
  */
 export function describeIdentifyCubic(a: MathNode, b: MathNode, c: MathNode, d: MathNode): string {
-	return `L'equation est cubique: ${toCustom(a)}x³ + ${toCustom(b)}x² + ${toCustom(c)}x + ${toCustom(d)} = 0`;
+	return `L'équation est cubique: ${toCustom(a)}x³ + ${toCustom(b)}x² + ${toCustom(c)}x + ${toCustom(d)} = 0`;
 }
 
 /**
  * Create a description for the depressed cubic form.
  */
 export function describeDepressedCubic(p: MathNode, q: MathNode): string {
-	return `Forme deprimee: t³ + (${toCustom(p)})t + (${toCustom(q)}) = 0`;
+	return `Forme déprimée: t³ + (${toCustom(p)})t + (${toCustom(q)}) = 0`;
 }
 
 /**
@@ -380,11 +380,11 @@ export function describeCubicDiscriminant(delta: MathNode, numericValue?: number
 	const deltaStr = toCustom(delta);
 	if (numericValue !== null && numericValue !== undefined) {
 		if (numericValue < 0) {
-			return `Discriminant Δ = ${deltaStr} < 0: une seule racine reelle (deux complexes conjuguees)`;
+			return `Discriminant Δ = ${deltaStr} < 0: une seule racine réelle (deux complexes conjugués)`;
 		} else if (numericValue === 0) {
 			return `Discriminant Δ = ${deltaStr} = 0: racines multiples`;
 		} else {
-			return `Discriminant Δ = ${deltaStr} > 0: trois racines reelles distinctes`;
+			return `Discriminant Δ = ${deltaStr} > 0: trois racines réelles distinctes`;
 		}
 	}
 	return `Discriminant Δ = ${deltaStr}`;
@@ -395,7 +395,7 @@ export function describeCubicDiscriminant(delta: MathNode, numericValue?: number
  */
 export function describeFactorCommonRoot(variable: string, power: 1 | 2 = 1): string {
 	const factor = power === 1 ? variable : `${variable}^2`;
-	return `On factorise par ${factor} (racine evidente: ${variable} = 0)`;
+	return `On factorise par ${factor} (racine évidente: ${variable} = 0)`;
 }
 
 // =============================================================================
@@ -412,21 +412,21 @@ export function describeIdentifyQuartic(
 	d: MathNode,
 	e: MathNode
 ): string {
-	return `L'equation est quartique: ${toCustom(a)}x⁴ + ${toCustom(b)}x³ + ${toCustom(c)}x² + ${toCustom(d)}x + ${toCustom(e)} = 0`;
+	return `L'équation est quartique: ${toCustom(a)}x⁴ + ${toCustom(b)}x³ + ${toCustom(c)}x² + ${toCustom(d)}x + ${toCustom(e)} = 0`;
 }
 
 /**
  * Create a description for identifying a biquadratic equation.
  */
 export function describeIdentifyBiquadratic(a: MathNode, c: MathNode, e: MathNode): string {
-	return `L'equation est biquadratique: ${toCustom(a)}x⁴ + ${toCustom(c)}x² + ${toCustom(e)} = 0`;
+	return `L'équation est biquadratique: ${toCustom(a)}x⁴ + ${toCustom(c)}x² + ${toCustom(e)} = 0`;
 }
 
 /**
  * Create a description for quartic common factor.
  */
 export function describeQuarticCommonFactor(variable: string): string {
-	return `On factorise par ${variable} (racine evidente: ${variable} = 0)`;
+	return `On factorise par ${variable} (racine évidente: ${variable} = 0)`;
 }
 
 // =============================================================================
@@ -437,8 +437,8 @@ export function describeQuarticCommonFactor(variable: string): string {
  * Domain restriction messages.
  */
 export const DOMAIN_MESSAGES = {
-	divisionByZero: (expr: string) => `Restriction: ${expr} != 0 (division par zero interdite)`,
-	squareRoot: (expr: string) => `Restriction: ${expr} >= 0 (argument de la racine carree)`,
+	divisionByZero: (expr: string) => `Restriction: ${expr} != 0 (division par zéro interdite)`,
+	squareRoot: (expr: string) => `Restriction: ${expr} >= 0 (argument de la racine carrée)`,
 	logarithm: (expr: string) => `Restriction: ${expr} > 0 (argument du logarithme)`,
 	arcsine: () => 'Restriction: -1 <= argument <= 1 (domaine de arcsinus)',
 	arccosine: () => 'Restriction: -1 <= argument <= 1 (domaine de arccosinus)'

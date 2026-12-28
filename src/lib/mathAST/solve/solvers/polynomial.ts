@@ -348,7 +348,7 @@ export const polynomialSolver: EquationSolver = {
 			equationType: 'polynomial',
 			strategy: 'algebraic',
 			steps: recorder.getStepsFiltered(options.verbosity),
-			error: "Type d'equation polynomiale non supporte"
+			error: "Type d'équation polynomiale non supporté"
 		};
 	}
 };
@@ -814,7 +814,7 @@ export function solveCubicCardano(
 			equationType: 'polynomial',
 			strategy: 'algebraic',
 			steps: recorder.getStepsFiltered(options.verbosity),
-			error: 'Coefficients cubiques non numeriques'
+			error: 'Coefficients cubiques non numériques'
 		};
 	}
 
@@ -966,7 +966,7 @@ function handleCubicOneReal(
 	},
 	recorder: SolveStepRecorder
 ): SolveResult {
-	recorder.recordStep('discriminant-one-real', 'Δ < 0: une seule racine reelle', p, p, 'detailed');
+	recorder.recordStep('discriminant-one-real', 'Δ < 0: une seule racine réelle', p, p, 'detailed');
 
 	// Compute discriminant inside radical: (q/2)² + (p/3)³
 	const two = number('2');
@@ -1168,7 +1168,7 @@ function handleCubicThreeReal(
 ): SolveResult {
 	recorder.recordStep(
 		'discriminant-three-real',
-		'Δ > 0: trois racines reelles distinctes',
+		'Δ > 0: trois racines réelles distinctes',
 		p,
 		p,
 		'detailed'
@@ -1176,7 +1176,7 @@ function handleCubicThreeReal(
 
 	recorder.recordStep(
 		'apply-trigonometric-form',
-		'On utilise la forme trigonometrique',
+		'On utilise la forme trigonométrique',
 		p,
 		p,
 		'detailed'
