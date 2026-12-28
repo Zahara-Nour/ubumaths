@@ -961,14 +961,14 @@ test unitaire ne couvre `(protected)/+layout.server.ts`. `userProfileHandle`,
   [mono-prof](../archive/wip/single-teacher-refactor.md),
   [inscription autonome](../archive/wip/student-self-registration-progress.md).
 
-## Avatars Google (CDN)
+## Photos Google : jamais affichées
 
-Les avatars `lh3.googleusercontent.com` exigent, sur le `<img>` de
-`src/lib/components/UserAvatar.svelte`, **`referrerpolicy="no-referrer"`** (sinon 429/403 du
-CDN) et **`loading="lazy"`** par défaut (sinon une liste de 25 avatars dépasse le débit). Un
-échec est mémorisé dans `failedUrls` (`SvelteSet` de module) jusqu'au rechargement complet.
-Symptôme : une ou deux vraies photos, toutes les autres par défaut → vérifier ces deux
-attributs, puis l'onglet réseau filtré sur `googleusercontent.com`, puis recharger (Cmd+Maj+R).
+Depuis le 2026-12-28 (décision de David), aucune photo `googleusercontent.com` n'est montrée :
+`displayedAvatarUrl` (`src/lib/utils/avatar.ts`), appelée par `src/lib/components/UserAvatar.svelte`, l'écarte,
+et l'élève a l'avatar de la boutique qu'il porte, sinon l'image de son rôle. Pourquoi : la connexion Google est
+coupée, ces photos ne suivent plus, et Google rend une silhouette barrée, en réponse 200, quand la photo
+n'existe plus. Les adresses restent en base (`avatar_url`, `google_avatar_url`). Tout avatar passe par
+`UserAvatar`, jamais par les primitives Shadcn.
 
 ## Glossaire technique
 

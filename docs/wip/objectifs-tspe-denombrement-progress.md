@@ -1,26 +1,21 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 3, 44 brouillons en prod, relecture par David
+status: étape 5, retrait des séries en double, à valider par David
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 20 objectifs et leurs paquets (44 modèles neufs) **validés par David le 2026-12-28**.
-- **Fait** : les 44 modèles (115 variations) sont écrits dans 4 dossiers `scripts/questions/tspe-objectifs-denombrement-*`,
-  générés par `docs/wip/questions/objectifs-denombrement-*.py`. Specs, simulation, comptes par énumération, formules
-  et essai à l'écran (format téléphone, bonne réponse jouée sur chaque variation) verts.
-- **En prod depuis le 2026-12-28** : les 44 modèles, en brouillon, rangés et tagués (migration `20261228103658`
-  appliquée et vérifiée : 44 nœuds, 44 tags). PR #4766 et #4771 mergées.
-- **Prochaine action** : lire les verdicts de `/dev/modeles`, corriger les « À revoir », puis `publier-lot.ts` en
-  simulation sur les 4 dossiers (David lance `--publier`). Ensuite étape 4 : fichier `T_SPE-denombrement.json`.
-- **Après une régénération** : passer `pnpm format` sur les JSON, sinon tout le dossier paraît modifié.
-- **En attente de David** : la relecture des 44 brouillons (adresses ci-dessous).
+- **État** : les 44 modèles neufs sont publiés et les **20 objectifs écrits en prod le 2026-12-28**, vérifiés en base :
+  quatre groupes, section « Les exercices », 0 modèle non publié, « conformes » au fichier (#4773).
+- **En attente de David** : son accord pour retirer les sept séries en double, § « Étape 5 ».
+- **Prochaine action** : après son accord, remplir `seriesRemplacees`, ôter les sept séries de
+  `scripts/series/chapitres/T_SPE-denombrement.json`, simuler `retirer-series-remplacees.ts`, PR ; puis David lance `--publier`.
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
-- **Worktree** : aucun (retiré après #4771) ; en rouvrir un pour la suite.
+- **Worktree** : aucun (retiré après #4773) ; en rouvrir un pour l'étape 5.
 
 ## Relecture des 44 brouillons
 
@@ -194,3 +189,19 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
     - Me tester, un par domaine : mots de passe de k ou k + 1 caractères, lettres et chiffres (tiré de v2 de `6af4b7a4`) ; séquences
       d'ADN, première et dernière bases imposées (tiré de v2 de `be10397e`) ; tournoi, aller simple ou aller-retour (tiré de v1
       et v2 de `d3d0a901`).
+
+## Étape 5 : séries à retirer (proposition, pas encore validée)
+
+Tous leurs modèles sont dans au moins un objectif ; rattachées à ce seul chapitre, dans aucune classe (relevé du 2026-12-28).
+`seriesRemplacees` reste vide tant que David n'a pas tranché.
+
+- Principes additif et multiplicatif · Applications : `a0cd1985`
+- k-uplets et parties d'un ensemble · Applications : `b6103d4a`
+- Arrangements et permutations · Applications : `0ee6bbd1`
+- Combinaisons · Applications : `505e2a7e`
+- Coefficients binomiaux et triangle de Pascal · Applications : `93433043`
+- Tirages et dénombrements · Applications : `547d2590`
+- Dénombrer en situation · Problèmes : `a25fab7d`
+
+Restent : Cours, Méthodes, Démonstrations, Algorithmes, Bilans, Pour aller plus loin, Préparation. La série Méthodes (`369886a8`)
+et les trois Bilans sont eux aussi entièrement couverts, mais gardés, comme pour les Suites.

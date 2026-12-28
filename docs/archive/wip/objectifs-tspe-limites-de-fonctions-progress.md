@@ -1,23 +1,19 @@
 ---
 title: Objectifs de « Décrire le comportement aux bords » (Tle spé)
 date: 2026-12-28
-status: étapes 1 et 2 validées ; étape 3, les 54 modèles écrits, brouillons à créer
+status: fini le 2026-12-28 ; 22 objectifs en base, 54 modèles neufs, 9 séries retirées
 ---
 
 # Objectifs du chapitre « Décrire le comportement aux bords : les limites de fonctions » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 54 modèles neufs sont écrits, vérifiés et
-  mergés (#4765, fichiers seuls).
-- **Prochaine action** : merger la PR de rangement, `pnpm db:migrate` depuis le dépôt principal, puis relecture par David
-  dans `/dev/modeles` et publication lot par lot (`publier-lot.ts`, simulé d'abord).
-- **En attente de David** : rien (54 brouillons créés en prod le 2026-12-28, ids dans les fichiers).
-- **Pièges** : `6d611634`, `806c10f4`, `04ec9518` et `a4d8dc52` ont aussi le niveau Tle complémentaires : ne pas les
-  découper sur place. `tspe-suites` est mené en parallèle : ses objectifs 8, 10, 16 et 17 portent sur les limites de suites.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions-ids`.
+- **État** : fini le 2026-12-28. 22 objectifs dans la section « Les exercices » du modèle de chapitre `d3215410` (#4772),
+  54 modèles neufs publiés (#4765, #4769), 9 séries remplacées retirées, 14 restent.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-28)
 

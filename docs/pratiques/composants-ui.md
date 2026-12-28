@@ -359,9 +359,9 @@ import UserAvatar from '#lib/components/UserAvatar.svelte';
 />
 ```
 
-Props : `avatar_url`, `role` (`'student'` par défaut), `firstname`, `lastname`, `class` (`h-10 w-10` par défaut), `decorative`, `loading`. `loading="lazy"` par défaut (`'eager'` possible pour un avatar toujours visible ; évite les batchs 429 sur l'API Google avatars quand de nombreux avatars sont montés en même temps).
+Props : `avatar_url`, `role` (`'student'` par défaut), `firstname`, `lastname`, `class` (`h-10 w-10` par défaut), `decorative`, `loading`. `loading="lazy"` par défaut (`'eager'` possible pour un avatar toujours visible). Une photo Google n'est jamais affichée : l'image du rôle la remplace ([auth.md](../systeme/auth.md)).
 
-_Vérifié le 2026-12-08._
+_Vérifié le 2026-12-28._
 
 ---
 

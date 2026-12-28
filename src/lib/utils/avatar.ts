@@ -19,6 +19,16 @@ export function getAvatarFallback(role: UserRole): string {
 	}
 }
 
+/**
+ * L'avatar à montrer : jamais une photo Google (décision de David, 2026-12-28). La connexion Google
+ * est coupée, ces photos ne suivent plus, et Google rend une silhouette barrée (réponse 200) quand
+ * la photo n'existe plus. Reste l'avatar de la boutique ; sinon null → image du rôle.
+ */
+export function displayedAvatarUrl(avatarUrl: string | null | undefined): string | null {
+	if (!avatarUrl || /^https?:\/\/[^/]*\.googleusercontent\.com\//i.test(avatarUrl)) return null;
+	return avatarUrl;
+}
+
 /** Two-letter initials from first/last name, or '?' if unavailable */
 export function getAvatarInitials(firstname: string | null, lastname: string | null): string {
 	const first = firstname?.charAt(0)?.toUpperCase() || '';

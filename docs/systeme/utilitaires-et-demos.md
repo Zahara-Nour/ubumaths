@@ -555,7 +555,7 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 ### `src/lib/utils/`
 
 - `auth.ts` — Ce qu'il fait : `submitLogoutForm()` : efface les données de travail de l'élève du navigateur (`work-data.ts`, T17), puis POST d'un formulaire caché vers `/auth/logout` · Appelants : `Header`, layout du dashboard, profil · Doc du domaine : [auth.md](auth.md)
-- `avatar.ts` — Ce qu'il fait : Image par défaut selon le rôle, initiales · Appelants : `UserAvatar.svelte` · Doc du domaine : [composants-ui.md](../pratiques/composants-ui.md)
+- `avatar.ts` — Ce qu'il fait : Image par défaut selon le rôle, initiales, photo Google écartée · Appelants : `UserAvatar.svelte` · Doc du domaine : [composants-ui.md](../pratiques/composants-ui.md)
 - `dates.ts` — Ce qu'il fait : Échéances : passée, proche (`DEADLINE_WARNING_DAYS`), formats compact / complet (date-fns, `fr`) · Appelants : évaluations, séries de chapitre, exercices élève, affectation · Doc du domaine : [evaluations.md](evaluations.md)
 - `file-upload.ts` — Ce qu'il fait : Pièces jointes du chat (`chat-attachments`, 1 Mo) et de la messagerie (`message-attachments`, privé : lien d'envoi demandé au serveur, règles dans `message-attachment-rules.ts`, [messagerie-et-moderation.md](messagerie-et-moderation.md)) · Appelants : `ChatWindow`, `/messages/compose` · Doc du domaine : —
 - `filename.ts` — Ce qu'il fait : Nom de fichier : version slug, version stockage, nom unique, extension · Appelants : `exercises/markdown-frontmatter.ts`, `file-upload.ts`, `server/message-attachments.ts` · Doc du domaine : —
