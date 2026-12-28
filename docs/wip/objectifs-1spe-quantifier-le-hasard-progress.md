@@ -3,9 +3,9 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
-- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; « Probabilités conditionnelles »
-  et « Arbres pondérés et probabilités totales » sont validés, « Indépendance et répétitions » suit.
-- **En attente de David** : valider les paquets du groupe « Indépendance et répétitions » (n° 11 à 17).
+- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; les trois premiers groupes (n° 1 à 17) sont
+  validés, « Variables aléatoires et lois » suit.
+- **En attente de David** : rien.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -136,7 +136,7 @@ tableau, programme de 2de).
     - M'entraîner et me tester : `2c116f4d` (données directes), `a9c71276` (donnée sur le contraire, faux positifs),
       `201e64fd` (P(A et B) donnée ou demandée). Rien à créer.
 
-**Indépendance et répétitions : proposé le 2026-12-28, à valider.** Tous les modèles existants servent aussi en 1re
+**Indépendance et répétitions : validé par David le 2026-12-28.** Tous les modèles existants servent aussi en 1re
 générale : les 15 nouveaux se créent à côté. `3b882e87` et `f213edb3` n'ont que `1_GEN` et ne sont pas encore dans ce
 chapitre.
 
