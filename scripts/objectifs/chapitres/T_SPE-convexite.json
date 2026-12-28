@@ -4,7 +4,36 @@
 		"id": "05e90f1f-0310-4b18-b275-d3c76b8078ed"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "76cd0530-59f1-4c0e-ae90-833e6a10fab2",
+			"titre": "Term Spé · Composée de deux fonctions · Applications"
+		},
+		{
+			"id": "207f1e3a-0c22-4ff2-898b-8d722e5e16d6",
+			"titre": "Term Spé · Étude de fonctions · Applications"
+		},
+		{
+			"id": "8d6c402f-e6a4-4c5c-94bc-1d11a4ff1f74",
+			"titre": "Term Spé · Dérivée seconde · Applications"
+		},
+		{
+			"id": "24dfbfa4-2e36-42b1-b3ed-892323f73456",
+			"titre": "Term Spé · Point d'inflexion · Applications"
+		},
+		{
+			"id": "b2ec14f8-79ed-40dc-8f24-d7bb2544ff6a",
+			"titre": "Term Spé · Lectures graphiques · Applications"
+		},
+		{
+			"id": "8a07d7bd-af4a-4fc9-bc12-b1c1c71a6121",
+			"titre": "Term Spé · Inégalités de convexité · Applications"
+		},
+		{
+			"id": "7ae3129f-ebee-4803-a90e-87540ac592f4",
+			"titre": "Term Spé · Convexité en situation · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Calculer l'expression d'une fonction composée",

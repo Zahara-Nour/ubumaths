@@ -1,20 +1,21 @@
 ---
 title: Objectifs du chapitre « Convexité » (Tle spé)
 date: 2026-12-28
-status: étape 4, 54 modèles validés par David, à publier ; fichier des 23 objectifs écrit
+status: étapes 4 et 5, objectifs et retrait de 7 séries prêts à écrire en prod
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 54 modèles neufs, en prod en brouillon, sont **validés par David le 2026-12-28** (aucun commentaire), et
-  la simulation de leur publication passe (13 + 9 + 12 + 10 + 10). Fichier des 23 objectifs écrit :
-  `scripts/objectifs/chapitres/T_SPE-convexite.json`.
-- **En attente de David** : lancer la publication des cinq lots, depuis le dépôt principal :
-  `for g in composer etudier calcul graphique inegalites; do pnpm tsx scripts/questions/publier-lot.ts --dir scripts/questions/tspe-objectifs-convexite-$g --publier; done`
-- **Prochaine action** : vérifier en base les 54 publiés ; simuler `creer-objectifs-chapitre.ts --fichier …` (0 refus
-  attendu), que David lance avec `--publier` ; puis étape 5 (séries en double, `seriesRemplacees` est encore vide).
+- **État** : les 54 modèles neufs sont publiés (2026-12-28) ; la simulation des 23 objectifs passe (0 refus). Le retrait
+  de 7 séries en double (6 Applications et « Convexité en situation · Problèmes ») est validé par David le
+  2026-12-28 ; 14 restent. Fichiers dans #4786.
+- **En attente de David**, une fois #4786 mergée, depuis le dépôt principal à jour, dans cet ordre, avec
+  `--fichier scripts/objectifs/chapitres/T_SPE-convexite.json --publier` : `creer-objectifs-chapitre.ts`, puis
+  `retirer-series-remplacees.ts` (tous deux dans `scripts/objectifs/`).
+- **Prochaine action** : vérifier en base (23 objectifs, 5 groupes, une section, 14 séries), puis étape 6 : aperçu,
+  `objectifs-lots.md`, journal archivé.
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : aucun (retiré au merge) ; en rouvrir un depuis `origin/main`.
