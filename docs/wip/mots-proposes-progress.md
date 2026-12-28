@@ -8,13 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, après #4777._
+_Mis à jour le 2026-12-28, après la mise en prod (0.188.0)._
 
-- **État** : outil mergé (#4777), **pas encore en prod** (prod en 0.187.0) ; modèle `b80d1619` publié par David avec ses
-  huit mots le 2026-12-28, relu en prod. D'ici la mise en prod, les mots ne s'affichent pas et rien d'autre ne change.
-- **Prochaine action** : après la mise en prod, vérifier que l'outil y est, puis clore : archiver ce journal.
-- **En attente de David** : `deploy:prod`, puis essai sur l'iPhone.
-- **Pièges en cours** : clavier réel de l'iPhone non vu.
+- **État** : fini. Outil (#4777) en prod en 0.188.0 ; modèle `b80d1619` publié par David avec ses huit mots, relu en prod.
+- **Prochaine action** : après l'essai sur l'iPhone, clore : archiver ce journal.
+- **En attente de David** : essai avec le vrai clavier de l'iPhone (`verifications-manuelles.md`, #4777).
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : retirés.
 
 ## Constat (2026-12-28)
