@@ -1,0 +1,93 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > courbe",
+		"point": "TSPE-442"
+	},
+	"title": "Passer de la courbe de l'exponentielle à celle de ln : cas 2",
+	"description": "Lire une valeur approchée de ln k sur la courbe de l'exponentielle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe de la fonction exponentielle.\n\n```courbe\nx: -2 ; 3\ny: 0 ; 8\ngrille: 0.5 ; 1\nf(x) = exp(x)   bleu\ntaille: grande\ndescription: Courbe de la fonction exponentielle, croissante, qui passe par le point (0 ; 1).\n```\n\nPar lecture graphique, une valeur approchée de $\\ln {{k}}$ est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*ln(k))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Nombre recopié",
+							"message": "${{k}}$ se lit sur l'axe des ordonnées ; $\\ln {{k}}$ se lit sur l'axe des abscisses."
+						},
+						{
+							"answer": "{{eval:round(e^k)}}",
+							"label": "Image de k",
+							"message": "Tu as calculé $\\mathrm{e}^{ {{k}} }$. On cherche au contraire le nombre dont l'exponentielle vaut ${{k}}$."
+						}
+					],
+					"precision": {
+						"type": "tolerance",
+						"mode": "absolute",
+						"tolerance": 0.2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln {{k}}$ est le nombre $x$ tel que $\\mathrm{e}^{x}={{k}}$ : c'est l'abscisse du point de la courbe d'ordonnée ${{k}}$.",
+					"On lit $\\ln {{k}}\\approx {{eval:round(10*ln(k))/10;d}}$."
+				]
+			},
+			"hint": "$\\ln {{k}}$ est le nombre $x$ tel que $\\mathrm{e}^{x}={{k}}$ : pars de l'axe des ordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ se lit sur l'axe des ordonnées ; $\\ln 3$ se lit sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Image de k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé $\\mathrm{e}^{ 3 }$. On cherche au contraire le nombre dont l'exponentielle vaut $3$."
+			}
+		}
+	]
+}

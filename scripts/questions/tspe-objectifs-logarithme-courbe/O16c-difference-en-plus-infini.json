@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-443"
+	},
+	"title": "Trouver la limite d'une fonction avec ln et des puissances de x : cas 3",
+	"description": "Différence, en +∞.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}} {{if:n==1|x|x^{ {{n}} }}}-{{k}}\\ln x$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..3"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Logarithme qui gagne",
+							"message": "Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						},
+						{
+							"answer": "0",
+							"label": "Compensation",
+							"message": "Les deux termes ne se compensent pas. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)= {{if:n==1|x|x^{ {{n}} }}}\\left({{a}}-{{k}}\\times\\dfrac{\\ln x}{ {{if:n==1|x|x^{ {{n}} }}}}\\right)$.",
+					"La parenthèse tend vers ${{a}}>0$ : la limite est $+\\infty$."
+				]
+			},
+			"hint": "C'est une forme indéterminée : factorise par la puissance de $x$, puis utilise $\\dfrac{\\ln x}{x^{n}}\\to0$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{k}}\\ln x-{{a}} {{if:n==1|x|x^{ {{n}} }}}{{c;+}}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..3"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Logarithme qui gagne",
+							"message": "Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Compensation",
+							"message": "Les deux premiers termes ne se compensent pas. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)= {{if:n==1|x|x^{ {{n}} }}}\\left({{k}}\\times\\dfrac{\\ln x}{ {{if:n==1|x|x^{ {{n}} }}}}-{{a}}\\right){{c;+}}$.",
+					"La parenthèse tend vers $-{{a}}<0$ : la limite est $-\\infty$."
+				]
+			},
+			"hint": "C'est une forme indéterminée : factorise par la puissance de $x$, puis utilise $\\dfrac{\\ln x}{x^{n}}\\to0$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=x^2-{{b}}x-{{k}}\\ln x$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Termes négatifs",
+							"message": "Factorise par $x^2$ : le terme de plus haut degré l'emporte."
+						},
+						{
+							"answer": "0",
+							"label": "Compensation",
+							"message": "Les termes ne se compensent pas. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=x^2\\left(1-\\dfrac{ {{b}} }{x}-{{k}}\\times\\dfrac{\\ln x}{x^2}\\right)$.",
+					"La parenthèse tend vers $1$ : la limite est $+\\infty$."
+				]
+			},
+			"hint": "C'est une forme indéterminée : factorise par la puissance de $x$, puis utilise $\\dfrac{\\ln x}{x^{n}}\\to0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "1",
+				"k": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Logarithme qui gagne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "1",
+				"k": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "Compensation",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"n": "1",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes ne se compensent pas. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "1",
+				"k": "5",
+				"c": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Logarithme qui gagne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "1",
+				"k": "5",
+				"c": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "Compensation",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"n": "1",
+				"k": "5",
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux premiers termes ne se compensent pas. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes négatifs",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Factorise par $x^2$ : le terme de plus haut degré l'emporte."
+			}
+		},
+		{
+			"description": "Compensation",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se compensent pas. Par croissance comparée, une puissance de $x$ l'emporte sur $\\ln x$."
+			}
+		}
+	]
+}

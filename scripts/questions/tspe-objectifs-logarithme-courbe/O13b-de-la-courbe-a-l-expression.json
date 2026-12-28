@@ -1,0 +1,363 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > courbe",
+		"point": "TSPE-594"
+	},
+	"title": "Reconnaître une courbe avec ln : de la courbe à l'expression",
+	"description": "Quatre expressions au choix.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -4 ; 6\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ln(x){{k;+}}   bleu\ntaille: moyenne\ndescription: Courbe croissante, définie pour x > 0, qui passe par le point (1 ; {{k}}).\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $\\ln x{{k;+}}$\n- $\\ln x{{eval:-k;+}}$\n- $\\ln\\left(x{{k;+}}\\right)$\n- $\\ln\\left(x{{eval:-k;+}}\\right)$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de k",
+							"message": "Pour $x=1$, $\\ln x=0$ : la courbe passe par $(1\\,;{{k}})$."
+						},
+						{
+							"answer": "2",
+							"label": "k dans le logarithme",
+							"message": "${{k}}$ est ajouté au logarithme : la courbe se déplace verticalement, pas horizontalement."
+						},
+						{
+							"answer": "3",
+							"label": "k dans le logarithme",
+							"message": "${{k}}$ est ajouté au logarithme : la courbe se déplace verticalement, pas horizontalement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ existe pour $x>0$ et $f(1)=\\ln 1{{k;+}}={{k}}$.",
+					"La courbe s'approche de l'axe des ordonnées et passe par le point $(1\\,;{{k}})$."
+				]
+			},
+			"hint": "Cherche où la courbe s'approche d'une droite verticale, puis par quel point simple elle passe : $\\ln 1=0$."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -4 ; 6\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = ln(x{{eval:-a;+}})   bleu\ntaille: moyenne\ndescription: Courbe croissante, définie pour x > {{a}}, qui coupe l'axe des abscisses en {{eval:1+a}}.\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $\\ln\\left(x{{eval:-a;+}}\\right)$\n- $\\ln\\left(x{{a;+}}\\right)$\n- $\\ln x{{a;+}}$\n- $\\ln x{{eval:-a;+}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens du décalage",
+							"message": "$x{{eval:-a;+}}>0$ donne $x>{{a}}$ : la courbe commence à droite de ${{a}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Décalage vertical",
+							"message": "${{eval:-a}}$ est dans le logarithme : la courbe se déplace horizontalement, pas verticalement."
+						},
+						{
+							"answer": "3",
+							"label": "Décalage vertical",
+							"message": "${{eval:-a}}$ est dans le logarithme : la courbe se déplace horizontalement, pas verticalement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ existe pour $x>{{a}}$ et $f({{eval:1+a}})=\\ln 1=0$.",
+					"La courbe s'approche de la droite d'équation $x={{a}}$ et passe par le point $({{eval:1+a}}\\,;0)$."
+				]
+			},
+			"hint": "Cherche où la courbe s'approche d'une droite verticale, puis par quel point simple elle passe : $\\ln 1=0$."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -4 ; 6\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = -ln(x)   bleu\ntaille: moyenne\ndescription: Courbe décroissante, définie pour x > 0, qui passe par le point (1 ; 0).\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $-\\ln x$\n- $\\ln x$\n- $\\ln\\left(-x\\right)$\n- $\\mathrm{e}^{ -x }$\n```",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe oublié",
+							"message": "Le signe moins change le sens de variation."
+						},
+						{
+							"answer": "2",
+							"label": "Signe dans le logarithme",
+							"message": "Le signe moins est devant le logarithme, pas dedans : il faut toujours $x>0$."
+						},
+						{
+							"answer": "3",
+							"label": "Exponentielle",
+							"message": "Cette courbe existe aussi pour $x<0$ : c'est celle d'une exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ existe pour $x>0$, et $f(1)=0$.",
+					"Le signe moins change le sens de variation : la courbe est décroissante."
+				]
+			},
+			"hint": "Cherche où la courbe s'approche d'une droite verticale, puis par quel point simple elle passe : $\\ln 1=0$."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -4 ; 6\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{m}}*ln(x)   bleu\ntaille: moyenne\ndescription: Courbe croissante, définie pour x > 0, qui passe par les points (1 ; 0) et (e ; {{m}}).\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- ${{m}}\\ln x$\n- $-{{m}}\\ln x$\n- $\\ln x+{{m}}$\n- $\\ln\\left(x+{{m}}\\right)$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "${{m}}$ est positif : la courbe est croissante, comme celle de $\\ln$."
+						},
+						{
+							"answer": "2",
+							"label": "Somme au lieu de produit",
+							"message": "${{m}}\\ln 1=0$ : la courbe passe par $(1\\,;0)$."
+						},
+						{
+							"answer": "3",
+							"label": "Nombre dans le logarithme",
+							"message": "${{m}}$ multiplie le logarithme : il faut toujours $x>0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ existe pour $x>0$, et $f(1)={{m}}\\ln 1=0$.",
+					"${{m}}>0$ : la courbe est croissante, comme celle de $\\ln$, mais elle monte plus vite."
+				]
+			},
+			"hint": "Cherche où la courbe s'approche d'une droite verticale, puis par quel point simple elle passe : $\\ln 1=0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 1$, $\\ln x=0$ : la courbe passe par $(1\\,;2)$."
+			}
+		},
+		{
+			"description": "k dans le logarithme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est ajouté au logarithme : la courbe se déplace verticalement, pas horizontalement."
+			}
+		},
+		{
+			"description": "k dans le logarithme",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est ajouté au logarithme : la courbe se déplace verticalement, pas horizontalement."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du décalage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x - 2 > 0$ donne $x > 2$ : la courbe commence à droite de $2$."
+			}
+		},
+		{
+			"description": "Décalage vertical",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2$ est dans le logarithme : la courbe se déplace horizontalement, pas verticalement."
+			}
+		},
+		{
+			"description": "Décalage vertical",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2$ est dans le logarithme : la courbe se déplace horizontalement, pas verticalement."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins change le sens de variation."
+			}
+		},
+		{
+			"description": "Signe dans le logarithme",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins est devant le logarithme, pas dedans : il faut toujours $x > 0$."
+			}
+		},
+		{
+			"description": "Exponentielle",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette courbe existe aussi pour $x < 0$ : c'est celle d'une exponentielle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est positif : la courbe est croissante, comme celle de $\\ln$."
+			}
+		},
+		{
+			"description": "Somme au lieu de produit",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2\\ln 1=0$ : la courbe passe par $(1\\,;0)$."
+			}
+		},
+		{
+			"description": "Nombre dans le logarithme",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ multiplie le logarithme : il faut toujours $x > 0$."
+			}
+		}
+	]
+}

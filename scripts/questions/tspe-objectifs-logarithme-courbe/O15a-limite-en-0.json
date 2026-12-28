@@ -1,0 +1,348 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > courbe",
+		"point": "TSPE-441"
+	},
+	"title": "Trouver la limite d'une fonction avec ln : cas 1",
+	"description": "Opérations sur les limites, en 0.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{b}}x{{c;+}}{{a;+}}\\ln x$.\n\n$\\displaystyle\\lim_{x\\to0}f(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$\\ln x$ tend vers $-\\infty$ en $0$, puis applique la règle des signes."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "ln x pris pour 0",
+							"message": "$\\ln x$ ne tend pas vers $0$ : c'est en $1$ que $\\ln$ s'annule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to0}\\ln x=-\\infty$, donc ${{a}}\\ln x$ tend vers ${{if:-(a)>0|+\\infty|-\\infty}}$.",
+					"${{b}}x{{c;+}}$ tend vers ${{c}}$ : la limite est ${{if:-(a)>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Commence par la limite de $\\ln x$ : $-\\infty$ en $0$, $+\\infty$ en $+\\infty$. Applique ensuite les règles sur les limites."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}\\ln x{{if:a>0|-|+}}\\dfrac{ {{b}} }{ x }$.\n\n$\\displaystyle\\lim_{x\\to0}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$\\ln x$ tend vers $-\\infty$ en $0$, puis applique la règle des signes."
+						},
+						{
+							"answer": "0",
+							"label": "Compensation",
+							"message": "Les deux termes tendent vers le même infini : ils ne se compensent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to0}\\ln x=-\\infty$ et $\\displaystyle\\lim_{x\\to0}\\dfrac{ {{b}} }{x}=+\\infty$, avec $x>0$.",
+					"Les deux termes tendent vers ${{if:-(a)>0|+\\infty|-\\infty}}$ : la somme aussi."
+				]
+			},
+			"hint": "Commence par la limite de $\\ln x$ : $-\\infty$ en $0$, $+\\infty$ en $+\\infty$. Applique ensuite les règles sur les limites."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}}\\ln x{{b;+}} }{ x }$.\n\n$\\displaystyle\\lim_{x\\to0}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "$\\ln x$ tend vers $-\\infty$ en $0$, puis applique la règle des signes."
+						},
+						{
+							"answer": "0",
+							"label": "Croissance comparée",
+							"message": "La croissance comparée donne la limite en $+\\infty$, pas en $0$ : ici, aucune indétermination."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur tend vers ${{if:-(a)>0|+\\infty|-\\infty}}$.",
+					"Le dénominateur tend vers $0$ en restant positif : le quotient tend vers ${{if:-(a)>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Commence par la limite de $\\ln x$ : $-\\infty$ en $0$, $+\\infty$ en $+\\infty$. Applique ensuite les règles sur les limites."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;1\\right[$ par $f(x)={{c}}+\\dfrac{ {{a}} }{ \\ln x }$.\n\n$\\displaystyle\\lim_{x\\to0}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(a)>0|+\\infty|-\\infty}}",
+							"label": "Inverse mal pris",
+							"message": "Quand le dénominateur tend vers $-\\infty$, le quotient tend vers $0$."
+						},
+						{
+							"answer": "{{if:a>0|+\\infty|-\\infty}}",
+							"label": "Inverse mal pris",
+							"message": "Quand le dénominateur tend vers $-\\infty$, le quotient tend vers $0$."
+						},
+						{
+							"answer": "{{eval:a+c}}",
+							"label": "ln x pris pour 1",
+							"message": "$\\ln x$ tend vers $-\\infty$ en $0$ : cherche la limite du quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{x\\to0}\\ln x=-\\infty$, donc $\\dfrac{ {{a}} }{\\ln x}$ tend vers $0$.",
+					"La limite est ${{c}}$."
+				]
+			},
+			"hint": "Commence par la limite de $\\ln x$ : $-\\infty$ en $0$, $+\\infty$ en $+\\infty$. Applique ensuite les règles sur les limites."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"c": "1",
+				"a": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"c": "1",
+				"a": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ tend vers $-\\infty$ en $0$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "ln x pris pour 0",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"c": "1",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ ne tend pas vers $0$ : c'est en $1$ que $\\ln$ s'annule."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ tend vers $-\\infty$ en $0$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Compensation",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes tendent vers le même infini : ils ne se compensent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ tend vers $-\\infty$ en $0$, puis applique la règle des signes."
+			}
+		},
+		{
+			"description": "Croissance comparée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La croissance comparée donne la limite en $+\\infty$, pas en $0$ : ici, aucune indétermination."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse mal pris",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "4"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand le dénominateur tend vers $-\\infty$, le quotient tend vers $0$."
+			}
+		},
+		{
+			"description": "Inverse mal pris",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand le dénominateur tend vers $-\\infty$, le quotient tend vers $0$."
+			}
+		},
+		{
+			"description": "ln x pris pour 1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"c": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln x$ tend vers $-\\infty$ en $0$ : cherche la limite du quotient."
+			}
+		}
+	]
+}

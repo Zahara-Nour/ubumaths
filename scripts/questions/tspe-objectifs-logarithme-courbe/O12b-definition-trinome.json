@@ -1,0 +1,348 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > réciproque de l'exponentielle",
+		"point": "TSPE-438"
+	},
+	"title": "Trouver l'ensemble de définition d'une fonction avec ln : cas 2",
+	"description": "Logarithme d'un trinôme.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)=\\ln\\left(x^2{{eval:-(r+s);+}}x{{eval:r*s;+}}\\right)$.\n\nSon ensemble de définition est $D=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-6..6"
+				},
+				{
+					"name": "s",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["r != 0", "r < s", "abs(r+s) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{r}}[\\cup]{{s}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};{{s}}[",
+							"label": "Entre les racines",
+							"message": "Le trinôme doit être strictement positif : regarde son signe de chaque côté des racines."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]\\cup[{{s}};+\\infty[",
+							"label": "Bornes gardées",
+							"message": "$\\ln 0$ n'existe pas : la borne est exclue."
+						},
+						{
+							"answer": "]{{s}};+\\infty[",
+							"label": "Intervalle oublié",
+							"message": "Le trinôme est aussi positif avant la plus petite racine."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le trinôme a pour racines ${{r}}$ et ${{s}}$.",
+					"Le coefficient de $x^2$ est positif : le trinôme est strictement positif à l'extérieur des racines."
+				]
+			},
+			"hint": "$\\ln A$ existe seulement si $A>0$ : écris cette inéquation, puis résous-la."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)=\\ln\\left(-x^2{{eval:r+s;+}}x{{eval:-r*s;+}}\\right)$.\n\nSon ensemble de définition est $D=?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-6..6"
+				},
+				{
+					"name": "s",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["r != 0", "r < s", "abs(r+s) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{r}};{{s}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{r}}[\\cup]{{s}};+\\infty[",
+							"label": "Extérieur des racines",
+							"message": "Le trinôme doit être strictement positif : regarde son signe de chaque côté des racines."
+						},
+						{
+							"answer": "[{{r}};{{s}}]",
+							"label": "Bornes gardées",
+							"message": "$\\ln 0$ n'existe pas : la borne est exclue."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le trinôme a pour racines ${{r}}$ et ${{s}}$.",
+					"Le coefficient de $x^2$ est négatif : le trinôme est strictement positif entre les racines."
+				]
+			},
+			"hint": "$\\ln A$ existe seulement si $A>0$ : écris cette inéquation, puis résous-la."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)=\\ln\\left(x^2+{{k}}\\right)$.\n\nSon ensemble de définition est $D=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathbb{R}",
+					"expectedErrors": [
+						{
+							"answer": "]0;+\\infty[",
+							"label": "x > 0",
+							"message": "C'est $x^2+{{k}}$ qui doit être strictement positif, pas $x$."
+						},
+						{
+							"answer": "]-\\infty;0[\\cup]0;+\\infty[",
+							"label": "0 exclu",
+							"message": "Pour $x=0$, $x^2+{{k}}$ vaut ${{k}}$, qui est strictement positif."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un carré est positif, donc $x^2+{{k}}\\geqslant {{k}}>0$.",
+					"La condition est toujours vérifiée : $D=\\mathbb{R}$."
+				]
+			},
+			"hint": "$\\ln A$ existe seulement si $A>0$ : écris cette inéquation, puis résous-la."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)=\\ln\\left(x^2-{{eval:k^2}}\\right)$.\n\nSon ensemble de définition est $D=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;-{{k}}[\\cup]{{k}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{k}};+\\infty[",
+							"label": "Intervalle oublié",
+							"message": "$x^2>{{eval:k^2}}$ est aussi vrai pour $x<-{{k}}$."
+						},
+						{
+							"answer": "]-{{k}};{{k}}[",
+							"label": "Entre les racines",
+							"message": "Le trinôme doit être strictement positif : regarde son signe de chaque côté des racines."
+						},
+						{
+							"answer": "]{{eval:k^2}};+\\infty[",
+							"label": "Racine oubliée",
+							"message": "$x^2>{{eval:k^2}}$ : compare $x$ à ${{k}}$ et à $-{{k}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2-{{eval:k^2}}=(x-{{k}})(x+{{k}})$ a pour racines $-{{k}}$ et ${{k}}$.",
+					"Il est strictement positif à l'extérieur des racines."
+				]
+			},
+			"hint": "$\\ln A$ existe seulement si $A>0$ : écris cette inéquation, puis résous-la."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["]-\\infty;-2[\\cup]5;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Entre les racines",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["]-2;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trinôme doit être strictement positif : regarde son signe de chaque côté des racines."
+			}
+		},
+		{
+			"description": "Bornes gardées",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["]-\\infty;-2]\\cup[5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 0$ n'existe pas : la borne est exclue."
+			}
+		},
+		{
+			"description": "Intervalle oublié",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["]5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trinôme est aussi positif avant la plus petite racine."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["]-2;5["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extérieur des racines",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["]-\\infty;-2[\\cup]5;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trinôme doit être strictement positif : regarde son signe de chaque côté des racines."
+			}
+		},
+		{
+			"description": "Bornes gardées",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["[-2;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln 0$ n'existe pas : la borne est exclue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x > 0",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $x^2 + 4$ qui doit être strictement positif, pas $x$."
+			}
+		},
+		{
+			"description": "0 exclu",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["]-\\infty;0[\\cup]0;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 0$, $x^2 + 4$ vaut $4$, qui est strictement positif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\infty;-3[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intervalle oublié",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 > 9$ est aussi vrai pour $x<-3$."
+			}
+		},
+		{
+			"description": "Entre les racines",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-3;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trinôme doit être strictement positif : regarde son signe de chaque côté des racines."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]9;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 > 9$ : compare $x$ à $3$ et à $-3$."
+			}
+		}
+	]
+}

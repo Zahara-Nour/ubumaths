@@ -6,7 +6,7 @@ def _ev(x,d):
     x=x.replace('^','**').replace('&&',' and ').replace('||',' or ')
     env={k:(F(v) if re.fullmatch(r'-?\d+',str(v)) else v) for k,v in d.items()}
     env.update(abs=abs,min=min,max=max,gcd=lambda a,b:math.gcd(int(a),int(b)),
-      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b,ln=lambda a:math.log(a),floor=lambda a:F(math.floor(a)),round=lambda a:F(round(a)))
+      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b,ln=lambda a:math.log(a),e=math.e,floor=lambda a:F(math.floor(a)),round=lambda a:F(round(a)))
     x=re.sub(r'(?<![\w.])(\d+)(?![\w.])',r'F(\1)',x); env['F']=F
     return eval(x,env)
 def tex(v):
