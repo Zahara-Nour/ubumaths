@@ -1,0 +1,168 @@
+{
+	"id": "8f108f06-a8b5-48ff-9b8d-2777de955064",
+	"rangement": {
+		"noeud": "Suites > Suites géométriques",
+		"point": "1SPE-229"
+	},
+	"title": "Trouver le sens de variation d'une suite géométrique : cas 2",
+	"description": "Premier terme négatif.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est géométrique, de premier terme $u_0=-{{a}}$ et de raison ${{q}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Calcule $u_1$ et compare-le à $u_0$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Les termes gardent tous le même signe : le sens ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_1=-{{eval:a*q}}$ est plus petit que $u_0=-{{a}}$ : la suite est décroissante."
+				]
+			},
+			"hint": "Écris les trois premiers termes, puis compare-les."
+		},
+		{
+			"statement": "La suite $(u_n)$ est géométrique, de premier terme $u_0=-{{a}}$ et de raison $0{,}{{q}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..20"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Calcule $u_1$ et compare-le à $u_0$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Les termes gardent tous le même signe : le sens ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les termes sont négatifs et se rapprochent de $0$ : la suite est croissante."]
+			},
+			"hint": "Écris les trois premiers termes, puis compare-les."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $u_1$ et compare-le à $u_0$."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes gardent tous le même signe : le sens ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $u_1$ et compare-le à $u_0$."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes gardent tous le même signe : le sens ne change pas."
+			}
+		}
+	]
+}

@@ -1,0 +1,344 @@
+{
+	"id": "b417a5ea-eab5-4c34-bff1-4ecb5d22274c",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > définition",
+		"point": "1SPE-231"
+	},
+	"title": "Conjecturer la limite d'une suite : cas 3",
+	"description": "Par la formule : pas de limite.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{l}}\\times(-1)^n$.\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- $0$\n- ${{l}}$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus l'infini",
+							"message": "Les termes ne deviennent pas aussi grands qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Moins l'infini",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro",
+							"message": "Les termes ne se rapprochent pas de $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "Les termes ne se rapprochent pas de ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les termes valent ${{l}}$, puis $-{{l}}$, tour à tour. Les termes ne se rapprochent d'aucun nombre : la suite n'a pas de limite."
+				]
+			},
+			"hint": "Que font les termes quand $n$ devient très grand ? Essaie $n$ égal à $10$, $100$, $1\\,000$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{l}}{{b;+}}\\times(-1)^n$.\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- $0$\n- ${{l}}$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus l'infini",
+							"message": "Les termes ne deviennent pas aussi grands qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Moins l'infini",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro",
+							"message": "Les termes ne se rapprochent pas de $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "Les termes ne se rapprochent pas de ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les termes valent ${{eval:l+b}}$, puis ${{eval:l-b}}$, tour à tour. Les termes ne se rapprochent d'aucun nombre : la suite n'a pas de limite."
+				]
+			},
+			"hint": "Que font les termes quand $n$ devient très grand ? Essaie $n$ égal à $10$, $100$, $1\\,000$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{l}}\\times(-{{q}})^n$.\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- $0$\n- ${{l}}$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus l'infini",
+							"message": "Les termes ne deviennent pas aussi grands qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Moins l'infini",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro",
+							"message": "Les termes ne se rapprochent pas de $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "Les termes ne se rapprochent pas de ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les termes s'éloignent de $0$ en changeant de signe à chaque rang : la suite n'a pas de limite."
+				]
+			},
+			"hint": "Que font les termes quand $n$ devient très grand ? Essaie $n$ égal à $10$, $100$, $1\\,000$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus l'infini",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne deviennent pas aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Moins l'infini",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de $0$."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus l'infini",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne deviennent pas aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Moins l'infini",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de $0$."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"q": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus l'infini",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"q": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne deviennent pas aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Moins l'infini",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"q": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"q": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de $0$."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"q": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de ce nombre."
+			}
+		}
+	]
+}

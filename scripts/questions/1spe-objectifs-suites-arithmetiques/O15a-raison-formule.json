@@ -1,0 +1,299 @@
+{
+	"id": "3a0720ae-4929-4db4-8f06-bf92bf13baca",
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques",
+		"point": "1SPE-228"
+	},
+	"title": "Trouver la raison d'une suite arithmétique",
+	"description": "Par la formule explicite.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est arithmétique et $u_n={{b}}{{r;+}}n$ pour tout entier naturel $n$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [
+				"(r) - (b) != 0",
+				"(r) - (-r) != 0",
+				"(r) - (b+r) != 0",
+				"(b) - (-r) != 0",
+				"(b) - (b+r) != 0",
+				"(-r) - (b+r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Premier terme",
+							"message": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+						},
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Garde le signe du nombre qui multiplie $n$."
+						},
+						{
+							"answer": "{{eval:b+r}}",
+							"label": "Deuxième terme",
+							"message": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La formule est de la forme $u_0+nr$ : la raison est ${{r}}$."]
+			},
+			"hint": "De combien change $u_n$ quand $n$ augmente de $1$ ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est arithmétique et $u_n=\\dfrac{ {{r}}n{{b;+}} }{ {{k}} }$ pour tout entier naturel $n$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["gcd(abs(r),k) == 1", "r != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r/k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Dénominateur oublié",
+							"message": "Tout est divisé par ${{k}}$, la raison aussi."
+						},
+						{
+							"answer": "{{eval:b/k}}",
+							"label": "Premier terme",
+							"message": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=\\dfrac{ {{r}} }{ {{k}} }n{{if:b>0|+|-}}\\dfrac{ {{eval:abs(b)}} }{ {{k}} }$ : la raison est ${{eval:r/k}}$."
+				]
+			},
+			"hint": "De combien change $u_n$ quand $n$ augmente de $1$ ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est arithmétique et $u_n={{b}}{{r;+}}(n-1)$ pour tout entier naturel $n$.\n\nSa raison est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [
+				"(r) - (b) != 0",
+				"(r) - (-r) != 0",
+				"(r) - (b-r) != 0",
+				"(b) - (-r) != 0",
+				"(b) - (b-r) != 0",
+				"(-r) - (b-r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Terme",
+							"message": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+						},
+						{
+							"answer": "{{eval:b-r}}",
+							"label": "Premier terme",
+							"message": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+						},
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Garde le signe du nombre qui multiplie $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$u_n={{eval:b-r}}{{r;+}}n$ : la raison est ${{r}}$."]
+			},
+			"hint": "De combien change $u_n$ quand $n$ augmente de $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"r": "-3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"r": "-3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"r": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du nombre qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Deuxième terme",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"r": "-3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"b": "-4",
+				"k": "3"
+			},
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"b": "-4",
+				"k": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tout est divisé par $3$, la raison aussi."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"b": "-4",
+				"k": "3"
+			},
+			"answers": ["-\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "7",
+				"r": "-3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme",
+			"variationIndex": 2,
+			"variables": {
+				"b": "7",
+				"r": "-3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 2,
+			"variables": {
+				"b": "7",
+				"r": "-3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un terme, pas la raison : la raison est le nombre qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"b": "7",
+				"r": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du nombre qui multiplie $n$."
+			}
+		}
+	]
+}

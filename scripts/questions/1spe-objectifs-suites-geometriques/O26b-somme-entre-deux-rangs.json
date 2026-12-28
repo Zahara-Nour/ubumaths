@@ -1,0 +1,117 @@
+{
+	"id": "4b203a52-9733-4307-b746-bbb9826c25a3",
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > somme des termes",
+		"point": "1SPE-227"
+	},
+	"title": "Calculer une somme de termes d'une suite géométrique : cas 2",
+	"description": "De uₚ à uₘ.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est géométrique de raison ${{q}}$, et $u_{ {{p}} }={{c}}$.\n\n$u_{ {{p}} }+u_{ {{eval:p+1}} }+\\cdots+u_{ {{m}} }=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|3"
+				},
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "4..6"
+				},
+				{
+					"name": "m",
+					"expression": "eval:p+k-1"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*(q^k-1)/(q-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*(q^(k-1)-1)/(q-1)}}",
+							"label": "Un terme oublié",
+							"message": "De $u_{ {{p}} }$ à $u_{ {{m}} }$, il y a ${{k}}$ termes : compte aussi le premier."
+						},
+						{
+							"answer": "{{eval:c*(q^(m+1)-1)/(q-1)}}",
+							"label": "Trop de termes",
+							"message": "La somme commence au rang ${{p}}$, pas au rang $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a ${{m}}-{{p}}+1={{k}}$ termes, et le premier vaut ${{c}}$.",
+					"$S={{c}}\\times\\dfrac{1-{{q}}^{ {{k}} }}{1-{{q}}}={{eval:c*(q^k-1)/(q-1)}}$."
+				]
+			},
+			"hint": "Combien y a-t-il de termes ? C'est l'exposant à utiliser."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"p": "4",
+				"k": "5",
+				"c": "3",
+				"m": "8"
+			},
+			"answers": ["93"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"p": "4",
+				"k": "5",
+				"c": "3",
+				"m": "8"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $u_4$ à $u_8$, il y a $5$ termes : compte aussi le premier."
+			}
+		},
+		{
+			"description": "Trop de termes",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"p": "4",
+				"k": "5",
+				"c": "3",
+				"m": "8"
+			},
+			"answers": ["1533"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La somme commence au rang $4$, pas au rang $0$."
+			}
+		}
+	]
+}

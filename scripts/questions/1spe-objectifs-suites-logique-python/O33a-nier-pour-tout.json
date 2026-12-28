@@ -1,0 +1,208 @@
+{
+	"id": "cf2473fc-ded4-4524-afad-9e668ec81ee4",
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > négation d'une proposition",
+		"point": "1SPE-204"
+	},
+	"title": "Écrire la négation d'une proposition : cas 1",
+	"description": "« Pour tout ».",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La négation de la proposition « pour tout réel $x$, ${{a}}x{{b;+}} < {{c}}$ » est :\n\n```choix\n- il existe un réel $x$ tel que ${{a}}x{{b;+}}\\geqslant{{c}}$\n- pour tout réel $x$, ${{a}}x{{b;+}}\\geqslant{{c}}$\n- il existe un réel $x$ tel que ${{a}}x{{b;+}} > {{c}}$\n- il existe un réel $x$ tel que ${{a}}x{{b;+}} < {{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantificateur gardé",
+							"message": "Change aussi le début : « pour tout » devient « il existe », et inversement."
+						},
+						{
+							"answer": "2",
+							"label": "Contraire mal formé",
+							"message": "Le contraire de $<$ est $\\geqslant$ : l'égalité change de côté."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion gardée",
+							"message": "Tu as changé le début, mais pas la suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Elle est fausse dès qu'un seul réel ne vérifie pas l'inégalité : « il existe ».",
+					"Le contraire de $<$ est $\\geqslant$."
+				]
+			},
+			"hint": "Quand cette proposition est-elle fausse ?"
+		},
+		{
+			"statement": "La négation de la proposition « pour tout entier naturel $n$, $u_n\\geqslant{{c}}$ » est :\n\n```choix\n- il existe un entier naturel $n$ tel que $u_n < {{c}}$\n- pour tout entier naturel $n$, $u_n < {{c}}$\n- il existe un entier naturel $n$ tel que $u_n\\leqslant{{c}}$\n- il existe un entier naturel $n$ tel que $u_n\\geqslant{{c}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantificateur gardé",
+							"message": "Change aussi le début : « pour tout » devient « il existe », et inversement."
+						},
+						{
+							"answer": "2",
+							"label": "Contraire mal formé",
+							"message": "Le contraire de $\\geqslant$ est $<$ : l'égalité change de côté."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion gardée",
+							"message": "Tu as changé le début, mais pas la suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Elle est fausse dès qu'un seul terme est strictement inférieur à ${{c}}$ : « il existe ».",
+					"Le contraire de $\\geqslant$ est $<$."
+				]
+			},
+			"hint": "Quand cette proposition est-elle fausse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantificateur gardé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Change aussi le début : « pour tout » devient « il existe », et inversement."
+			}
+		},
+		{
+			"description": "Contraire mal formé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de $<$ est $\\geqslant$ : l'égalité change de côté."
+			}
+		},
+		{
+			"description": "Conclusion gardée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le début, mais pas la suite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantificateur gardé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Change aussi le début : « pour tout » devient « il existe », et inversement."
+			}
+		},
+		{
+			"description": "Contraire mal formé",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de $\\geqslant$ est $<$ : l'égalité change de côté."
+			}
+		},
+		{
+			"description": "Conclusion gardée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le début, mais pas la suite."
+			}
+		}
+	]
+}

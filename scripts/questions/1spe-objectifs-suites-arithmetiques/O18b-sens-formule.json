@@ -1,0 +1,166 @@
+{
+	"id": "e953e528-a569-4308-9ae7-68442825787a",
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques",
+		"point": "1SPE-228"
+	},
+	"title": "Trouver le sens de variation d'une suite arithmétique : cas 2",
+	"description": "Formule b − an ou −b + an.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{b}}-{{a}}n$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "10..90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "La raison est négative : on retranche à chaque pas."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "La raison garde toujours le même signe : le sens ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La suite est arithmétique de raison $-{{a}}$, négative : elle est décroissante."]
+			},
+			"hint": "Quelle est la raison de cette suite ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=-{{b}}+{{a}}n$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "10..90"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "La raison est positive : on ajoute à chaque pas, même en partant d'un nombre négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "La raison garde toujours le même signe : le sens ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La suite est arithmétique de raison ${{a}}$, positive : elle est croissante."]
+			},
+			"hint": "Quelle est la raison de cette suite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est négative : on retranche à chaque pas."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison garde toujours le même signe : le sens ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est positive : on ajoute à chaque pas, même en partant d'un nombre négatif."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison garde toujours le même signe : le sens ne change pas."
+			}
+		}
+	]
+}

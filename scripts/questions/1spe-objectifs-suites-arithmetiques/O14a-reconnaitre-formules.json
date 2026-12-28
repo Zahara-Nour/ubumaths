@@ -1,0 +1,225 @@
+{
+	"id": "4804425a-d0c5-4a37-b2df-f6c5719ff3f9",
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > définition",
+		"point": "1SPE-213"
+	},
+	"title": "Reconnaître les suites arithmétiques : cas 1",
+	"description": "Formules explicites.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les suites arithmétiques.\n\n```choix\nplusieurs: oui\n- $u_n={{a}}-{{b}}n$\n- $u_n=\\dfrac{n}{ {{c}} }+{{a}}$\n- $u_n=n^2+{{b}}$\n- $u_n={{a}}\\times{{c}}^n$\n- $u_n=\\dfrac{ {{b}} }{n+1}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Carré",
+							"message": "Avec $n^2$, l'écart entre deux termes change."
+						},
+						{
+							"answer": "3",
+							"label": "Suite géométrique",
+							"message": "Ici, on multiplie toujours par le même nombre."
+						},
+						{
+							"answer": "4",
+							"label": "n au dénominateur",
+							"message": "Avec $n$ au dénominateur, l'écart entre deux termes change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n={{a}}-{{b}}n$ et $u_n=\\dfrac{n}{ {{c}} }+{{a}}$ sont de la forme $u_0+nr$, avec $r=-{{b}}$ et $r=\\dfrac{1}{ {{c}} }$.",
+					"Pour les autres, l'écart entre deux termes qui se suivent change."
+				]
+			},
+			"hint": "Une suite est arithmétique quand on ajoute toujours le même nombre pour passer d'un terme au suivant."
+		},
+		{
+			"statement": "Coche les suites arithmétiques.\n\n```choix\nplusieurs: oui\n- $u_n=(n+{{a}})^2-n^2$\n- $u_n=\\dfrac{ {{b}}n+1}{ {{c}} }$\n- $u_n=n(n+{{a}})$\n- $u_n={{b}}+(-1)^n$\n- $u_n={{c}}^n-{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "Développe : il reste un terme en $n^2$."
+						},
+						{
+							"answer": "3",
+							"label": "Alternance",
+							"message": "Les termes montent et descendent tour à tour."
+						},
+						{
+							"answer": "4",
+							"label": "Puissance",
+							"message": "Calcule trois termes : l'écart change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(n+{{a}})^2-n^2={{eval:2*a}}n+{{eval:a^2}}$ : raison ${{eval:2*a}}$.",
+					"$\\dfrac{ {{b}}n+1}{ {{c}} }=\\dfrac{ {{b}} }{ {{c}} }n+\\dfrac{1}{ {{c}} }$ : raison ${{eval:b/c}}$.",
+					"Pour les autres, l'écart entre deux termes qui se suivent change."
+				]
+			},
+			"hint": "Une suite est arithmétique quand on ajoute toujours le même nombre pour passer d'un terme au suivant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $n^2$, l'écart entre deux termes change."
+			}
+		},
+		{
+			"description": "Suite géométrique",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on multiplie toujours par le même nombre."
+			}
+		},
+		{
+			"description": "n au dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec $n$ au dénominateur, l'écart entre deux termes change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe : il reste un terme en $n^2$."
+			}
+		},
+		{
+			"description": "Alternance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes montent et descendent tour à tour."
+			}
+		},
+		{
+			"description": "Puissance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "3",
+				"c": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule trois termes : l'écart change."
+			}
+		}
+	]
+}

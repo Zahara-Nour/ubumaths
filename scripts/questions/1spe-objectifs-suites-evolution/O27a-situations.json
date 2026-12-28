@@ -1,0 +1,118 @@
+{
+	"id": "36ca5001-9c4b-44f5-bb52-8b603ea28449",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-230"
+	},
+	"title": "Reconnaître le type de suite de quatre situations",
+	"description": "Arithmétique, géométrique, ni l'une ni l'autre.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Associe chaque situation au type de suite qui la modélise.\n\n```associer\ngeste: étiquettes\n- Un loyer augmente de ${{m}}~\\unit{€}$ chaque année. -> arithmétique\n- Une voiture perd ${{t}}\\,\\%$ de sa valeur chaque année. -> géométrique\n- Chaque année, un lac perd ${{t}}\\,\\%$ de ses poissons, puis on en ajoute ${{v}}$. -> ni l'une ni l'autre\n- On lit ${{m}}$ pages d'un livre par jour ; on compte les pages qui restent. -> arithmétique\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..20"
+				},
+				{
+					"name": "t",
+					"expression": "3..15"
+				},
+				{
+					"name": "v",
+					"expression": "50|100|200"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Loyer et livre : on ajoute ou on retire toujours le même nombre, la suite est arithmétique.",
+					"Voiture : perdre ${{t}}\\,\\%$, c'est multiplier toujours par le même nombre, la suite est géométrique.",
+					"Lac : on multiplie, puis on ajoute, donc ni l'une ni l'autre."
+				]
+			},
+			"hint": "Ajoute-t-on toujours le même nombre ? Multiplie-t-on toujours par le même nombre ?"
+		},
+		{
+			"statement": "Associe chaque situation au type de suite qui la modélise.\n\n```associer\ngeste: étiquettes\n- Toutes les heures, la moitié d'un médicament disparaît. -> géométrique\n- Le côté d'un carré augmente de $1~\\unit{cm}$ par jour ; on note son aire. -> ni l'une ni l'autre\n- Le prix d'un abonnement augmente de ${{t}}\\,\\%$ par an. -> géométrique\n- Une plante grandit de ${{m}}~\\unit{mm}$ par jour. -> arithmétique\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "5..20"
+				},
+				{
+					"name": "t",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Médicament et abonnement : on multiplie toujours par le même nombre, la suite est géométrique.",
+					"Plante : on ajoute toujours ${{m}}~\\unit{mm}$, la suite est arithmétique.",
+					"Aire du carré : $1$, $4$, $9$, $16$… ni l'une ni l'autre."
+				]
+			},
+			"hint": "Ajoute-t-on toujours le même nombre ? Multiplie-t-on toujours par le même nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"t": "5",
+				"v": "100"
+			},
+			"answers": ["2", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "lac pris pour une suite géométrique",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"t": "5",
+				"v": "100"
+			},
+			"answers": ["2", "0", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"t": "5"
+			},
+			"answers": ["2", "0", "2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "aire prise pour une suite arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10",
+				"t": "5"
+			},
+			"answers": ["2", "1", "2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,254 @@
+{
+	"id": "baffdda7-8bd0-4bfe-ab8a-2ef52c093784",
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques",
+		"point": "1SPE-372"
+	},
+	"title": "Passer d'une droite à une suite arithmétique",
+	"description": "Fonction affine → u₀ et r.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points qui représentent la suite $(u_n)$ sont sur la droite d'équation $y={{b}}{{r;+}}x$.\n\nSon premier terme est $u_0=?$ et sa raison est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..12;±"
+				}
+			],
+			"conditions": ["b != r", "b+r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Raison",
+							"message": "Le premier terme est l'image de $0$."
+						},
+						{
+							"answer": "{{eval:b+r}}",
+							"label": "u₁",
+							"message": "Le premier terme est l'image de $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Premier terme",
+							"message": "La raison est le coefficient directeur de la droite."
+						},
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "La raison est le coefficient directeur de la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse $0$ a pour ordonnée ${{b}}$ : $u_0={{b}}$.",
+					"Quand $n$ augmente de $1$, $u_n$ varie de ${{r}}$ : la raison est ${{r}}$."
+				]
+			},
+			"hint": "Le terme $u_n$ est l'ordonnée du point d'abscisse $n$."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n=f(n)$, avec $f(x)={{k}}(x{{c;+}})$.\n\nLa suite $(u_n)$ est arithmétique.\n\nSon premier terme est $u_0=?$ et sa raison est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["c != 1", "c != k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Parenthèse non développée",
+							"message": "Le premier terme est l'image de $0$."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Raison",
+							"message": "Le premier terme est l'image de $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*c}}",
+							"label": "Premier terme",
+							"message": "La raison est le coefficient directeur de la droite."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Nombre de la parenthèse",
+							"message": "La raison est le coefficient directeur de la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)={{k}}x{{eval:k*c;+}}$.",
+					"$u_0=f(0)={{eval:k*c}}$ et la raison est ${{k}}$."
+				]
+			},
+			"hint": "Calcule $f(0)$ et $f(1)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"b": "7"
+			},
+			"answers": ["7", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Raison",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"b": "7"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est l'image de $0$."
+			}
+		},
+		{
+			"description": "u₁",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"b": "7"
+			},
+			"answers": ["4", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est l'image de $0$."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"b": "7"
+			},
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le coefficient directeur de la droite."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"r": "-3",
+				"b": "7"
+			},
+			"answers": ["7", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le coefficient directeur de la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"c": "-2"
+			},
+			"answers": ["-6", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèse non développée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"c": "-2"
+			},
+			"answers": ["-2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est l'image de $0$."
+			}
+		},
+		{
+			"description": "Raison",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"c": "-2"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est l'image de $0$."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"c": "-2"
+			},
+			"answers": ["-6", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le coefficient directeur de la droite."
+			}
+		},
+		{
+			"description": "Nombre de la parenthèse",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"c": "-2"
+			},
+			"answers": ["-6", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le coefficient directeur de la droite."
+			}
+		}
+	]
+}

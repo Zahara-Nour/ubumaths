@@ -1,0 +1,781 @@
+{
+	"migration": "supabase/migrations/20261228061107_questions_1spe_objectifs_suites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "86905c22-2c46-4704-a05d-1e6de10c06d7",
+			"title": "Calculer un terme avec un carré",
+			"fichier": "1spe-objectifs-suites-generer/O1a-terme-second-degre.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-223"]
+		},
+		{
+			"id": "f4f09886-b4aa-4175-acf4-716abf2cc0a6",
+			"title": "Calculer un terme avec un quotient",
+			"fichier": "1spe-objectifs-suites-generer/O1b-terme-quotient.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-223"]
+		},
+		{
+			"id": "86959294-7060-419e-bc60-0832524e48c2",
+			"title": "Calculer un terme avec une puissance de −1",
+			"fichier": "1spe-objectifs-suites-generer/O1c-terme-puissance.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-223"]
+		},
+		{
+			"id": "378f3b7d-ef91-47bb-b90d-e9edb0c49b4e",
+			"title": "Calculer un terme par récurrence",
+			"fichier": "1spe-objectifs-suites-generer/O2a-recurrence-affine.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-377"]
+		},
+		{
+			"id": "b85f689b-88d4-48a6-8428-f3345e070002",
+			"title": "Calculer un terme quand n intervient",
+			"fichier": "1spe-objectifs-suites-generer/O2b-recurrence-avec-n.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-377"]
+		},
+		{
+			"id": "e6d72f94-ea96-4290-8636-42d1685afed9",
+			"title": "Calculer un terme à partir de u₁",
+			"fichier": "1spe-objectifs-suites-generer/O2c-recurrence-depart-un.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-377"]
+		},
+		{
+			"id": "dd8c0b64-ae04-4b63-8080-d9f2de3d2f89",
+			"title": "Trouver la valeur renvoyée par une boucle",
+			"fichier": "1spe-objectifs-suites-generer/O3a-nombre-de-tours.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-378"]
+		},
+		{
+			"id": "84cfc074-a35a-4c13-94f9-3e13ca035168",
+			"title": "Suivre un compteur dans une boucle",
+			"fichier": "1spe-objectifs-suites-generer/O3b-compteur-dans-le-calcul.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-378"]
+		},
+		{
+			"id": "0b8e8bdf-f083-40e5-9317-f555266cd794",
+			"title": "Écrire le terme suivant : forme an + b",
+			"fichier": "1spe-objectifs-suites-generer/O4a-terme-suivant-affine.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": null,
+			"points": ["1SPE-212"]
+		},
+		{
+			"id": "21d952bf-4481-4251-8421-893b12621e4e",
+			"title": "Écrire le terme suivant : avec un carré",
+			"fichier": "1spe-objectifs-suites-generer/O4b-terme-suivant-carre.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": null,
+			"points": ["1SPE-212"]
+		},
+		{
+			"id": "3f3d6bcf-08e7-4a22-b3ce-6c30578c985b",
+			"title": "Écrire le terme suivant : avec un quotient",
+			"fichier": "1spe-objectifs-suites-generer/O4c-terme-suivant-quotient.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": null,
+			"points": ["1SPE-212"]
+		},
+		{
+			"id": "1eb77a7b-71ad-44c4-925e-1970c690a3a8",
+			"title": "Écrire le terme suivant : avec une puissance",
+			"fichier": "1spe-objectifs-suites-generer/O4d-terme-suivant-puissance.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": null,
+			"points": ["1SPE-212"]
+		},
+		{
+			"id": "ea7f907f-1f13-4616-becf-adbdf70f65ac",
+			"title": "Motif : trouver la relation de récurrence",
+			"fichier": "1spe-objectifs-suites-generer/O5a-motif-recurrence.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-376"]
+		},
+		{
+			"id": "a473ba24-01ca-4b41-97ba-374f5b99ecf8",
+			"title": "Motif : trouver la relation de récurrence (suite)",
+			"fichier": "1spe-objectifs-suites-generer/O5b-motif-recurrence-variable.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-376"]
+		},
+		{
+			"id": "212e9bf5-accc-432d-8601-d3503f80dd01",
+			"title": "Motif : trouver la formule explicite",
+			"fichier": "1spe-objectifs-suites-generer/O5c-motif-explicite.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-222"]
+		},
+		{
+			"id": "b2d07384-0d63-49dd-975b-4c75dc29bc2d",
+			"title": "Motif : trouver la formule explicite (suite)",
+			"fichier": "1spe-objectifs-suites-generer/O5d-motif-explicite-carre.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-222"]
+		},
+		{
+			"id": "d571ea93-2eb0-4ab2-9a47-2961c62679ce",
+			"title": "Traduire une situation par une formule",
+			"fichier": "1spe-objectifs-suites-generer/O6a-situation-explicite.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-375"]
+		},
+		{
+			"id": "7873a333-36ce-4484-bbb8-9fccd9380d54",
+			"title": "Traduire une situation qui commence au rang 1",
+			"fichier": "1spe-objectifs-suites-generer/O6b-situation-premier-rang.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-375"]
+		},
+		{
+			"id": "78ca54d5-92be-4cab-b9b6-be6a4f9f00e4",
+			"title": "Traduire une situation par une relation de récurrence",
+			"fichier": "1spe-objectifs-suites-generer/O6c-situation-pourcentage.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "explicite ou par récurrence",
+			"points": ["1SPE-375"]
+		},
+		{
+			"id": "f1974309-a2d8-4b8f-86de-5f607045c319",
+			"title": "Étudier le sens de variation d'une suite : cas 1",
+			"fichier": "1spe-objectifs-suites-variations/O10a-sens-carre.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "3a3a5c51-c0eb-4f79-81fc-d3e95038db71",
+			"title": "Étudier le sens de variation d'une suite : cas 2",
+			"fichier": "1spe-objectifs-suites-variations/O10b-sens-recurrence.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "8d1e1bd3-1cab-4b89-a1e4-c2c5a32dd9d8",
+			"title": "Étudier le sens de variation d'une suite : cas 3",
+			"fichier": "1spe-objectifs-suites-variations/O10c-sens-puissance.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "9c3cc619-d82d-4431-9fb6-0a83889b2a99",
+			"title": "Étudier le sens de variation d'une suite : cas 4",
+			"fichier": "1spe-objectifs-suites-variations/O10d-sens-fonction.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "463296ab-e886-42cf-a687-2acbedc714da",
+			"title": "Étudier le sens de variation d'une suite : cas 5",
+			"fichier": "1spe-objectifs-suites-variations/O10e-sens-ni-ni.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "0c1951b5-ab8b-47b2-a775-cbf0229790fa",
+			"title": "Choisir la méthode pour le sens de variation : cas 1",
+			"fichier": "1spe-objectifs-suites-variations/O11a-methode-difference.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "c066d969-8cb5-4a75-900f-0b6fc7ad12cc",
+			"title": "Choisir la méthode pour le sens de variation : cas 2",
+			"fichier": "1spe-objectifs-suites-variations/O11b-methode-quotient.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "d6299e7e-ebd7-4c2b-bf5a-a5824f012377",
+			"title": "Choisir la méthode pour le sens de variation : cas 3",
+			"fichier": "1spe-objectifs-suites-variations/O11c-methode-fonction.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "30f7be91-5ab7-4246-aa91-778053be1cec",
+			"title": "Trouver le rang où une suite devient monotone : cas 1",
+			"fichier": "1spe-objectifs-suites-variations/O12a-rang-carre.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "6266c245-a292-46e9-94bb-d5ce3e394080",
+			"title": "Trouver le rang où une suite devient monotone : cas 2",
+			"fichier": "1spe-objectifs-suites-variations/O12b-rang-recurrence.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "sens de variation",
+			"points": ["1SPE-219"]
+		},
+		{
+			"id": "f2163619-cbe3-4c40-842c-7c3ee109873c",
+			"title": "Conjecturer la limite d'une suite : cas 1",
+			"fichier": "1spe-objectifs-suites-variations/O13a-limite-infinie.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["1SPE-231"]
+		},
+		{
+			"id": "e019165a-fc66-4b94-aed9-6cf0cc2e4cb2",
+			"title": "Conjecturer la limite d'une suite : cas 2",
+			"fichier": "1spe-objectifs-suites-variations/O13b-limite-finie.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["1SPE-231"]
+		},
+		{
+			"id": "b417a5ea-eab5-4c34-bff1-4ecb5d22274c",
+			"title": "Conjecturer la limite d'une suite : cas 3",
+			"fichier": "1spe-objectifs-suites-variations/O13c-pas-de-limite.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["1SPE-231"]
+		},
+		{
+			"id": "44b599aa-c2d6-45cd-8388-f2e565246430",
+			"title": "Conjecturer la limite d'une suite : cas 4",
+			"fichier": "1spe-objectifs-suites-variations/O13d-limite-tableau.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["1SPE-231"]
+		},
+		{
+			"id": "e32668ce-c4ff-4cd9-9ba8-a70b090e4da5",
+			"title": "Conjecturer la limite d'une suite : cas 5",
+			"fichier": "1spe-objectifs-suites-variations/O13e-limite-nuage.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "définition",
+			"points": ["1SPE-231"]
+		},
+		{
+			"id": "073b4c03-410e-4665-ab3e-e14d187346b6",
+			"title": "Placer quatre termes d'une suite : cas 1",
+			"fichier": "1spe-objectifs-suites-variations/O7a-placer-explicite.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1SPE-221"]
+		},
+		{
+			"id": "41cd1259-418a-449f-b0b1-bff8b8c34e10",
+			"title": "Placer quatre termes d'une suite : cas 2",
+			"fichier": "1spe-objectifs-suites-variations/O7b-placer-recurrence.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1SPE-221"]
+		},
+		{
+			"id": "d0b1db83-cae6-4218-8cf4-14f220fca559",
+			"title": "Choisir le nuage de points d'une suite",
+			"fichier": "1spe-objectifs-suites-variations/O9a-formule-vers-nuage.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1SPE-221"]
+		},
+		{
+			"id": "390528a3-7a53-4f10-8e53-aa302e0f411b",
+			"title": "Choisir la relation de récurrence d'un nuage",
+			"fichier": "1spe-objectifs-suites-variations/O9b-nuage-vers-recurrence.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1SPE-221"]
+		},
+		{
+			"id": "4804425a-d0c5-4a37-b2df-f6c5719ff3f9",
+			"title": "Reconnaître les suites arithmétiques : cas 1",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O14a-reconnaitre-formules.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "définition",
+			"points": ["1SPE-213"]
+		},
+		{
+			"id": "262525dd-63b6-463e-9308-a5379921edf9",
+			"title": "Reconnaître les suites arithmétiques : cas 2",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O14b-reconnaitre-recurrences.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "définition",
+			"points": ["1SPE-213"]
+		},
+		{
+			"id": "0ed78a9f-c6de-45a1-98fd-b328337db4fa",
+			"title": "Reconnaître les suites arithmétiques : cas 3",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O14c-reconnaitre-listes.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "définition",
+			"points": ["1SPE-213"]
+		},
+		{
+			"id": "3a0720ae-4929-4db4-8f06-bf92bf13baca",
+			"title": "Trouver la raison d'une suite arithmétique",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O15a-raison-formule.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": null,
+			"points": ["1SPE-228"]
+		},
+		{
+			"id": "ad77ee99-5b4c-462f-8fe4-a88666db6dd4",
+			"title": "Écrire le terme général d'une suite arithmétique : cas 1",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O16a-terme-general-u0.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-224"]
+		},
+		{
+			"id": "c5b892da-0c17-43c8-bc16-04ade0938771",
+			"title": "Écrire le terme général d'une suite arithmétique : cas 2",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O16b-terme-general-rang-p.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-224"]
+		},
+		{
+			"id": "eab3089a-787e-4ccf-8264-617a2a56f23d",
+			"title": "Écrire le terme général d'une suite arithmétique : cas 3",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O16c-terme-general-deux-termes.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-224"]
+		},
+		{
+			"id": "5844f452-80eb-4650-b02c-225144e25b35",
+			"title": "Calculer un terme d'une suite arithmétique : cas 1",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O17a-terme-rang-plus-petit.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-224"]
+		},
+		{
+			"id": "1da60cc6-b156-4c94-af30-14e758de75c7",
+			"title": "Calculer un terme d'une suite arithmétique : cas 2",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O17b-terme-sans-la-raison.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-224"]
+		},
+		{
+			"id": "306b2644-acec-49ef-84f0-8ca167dd5c5c",
+			"title": "Trouver le sens de variation d'une suite arithmétique : cas 1",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O18a-sens-signes-contraires.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": null,
+			"points": ["1SPE-228"]
+		},
+		{
+			"id": "e953e528-a569-4308-9ae7-68442825787a",
+			"title": "Trouver le sens de variation d'une suite arithmétique : cas 2",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O18b-sens-formule.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": null,
+			"points": ["1SPE-228"]
+		},
+		{
+			"id": "baffdda7-8bd0-4bfe-ab8a-2ef52c093784",
+			"title": "Passer d'une droite à une suite arithmétique",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O19a-de-la-droite-a-la-suite.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": null,
+			"points": ["1SPE-372"]
+		},
+		{
+			"id": "43dfabd8-4439-4cd6-b4a4-476555c6af52",
+			"title": "Passer d'une suite arithmétique à une droite",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O19b-de-la-suite-a-la-droite.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": null,
+			"points": ["1SPE-372"]
+		},
+		{
+			"id": "6ccc9e6a-55e9-4c78-88b7-90ce4e9510a5",
+			"title": "Calculer une somme de termes d'une suite arithmétique : cas 1",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O20a-somme-depuis-u0.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-226"]
+		},
+		{
+			"id": "876626f7-7f3d-4fe6-8d3d-c13a5183bcf3",
+			"title": "Calculer une somme de termes d'une suite arithmétique : cas 2",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O20b-somme-entre-deux-rangs.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-226"]
+		},
+		{
+			"id": "e68e0fd1-21a8-4df0-a7e2-9ba390993931",
+			"title": "Calculer une somme de termes d'une suite arithmétique : cas 3",
+			"fichier": "1spe-objectifs-suites-arithmetiques/O20c-somme-ecrite.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-226"]
+		},
+		{
+			"id": "a8b03ac3-edb4-4cbc-b0a1-a4b697ab6a7b",
+			"title": "Reconnaître les suites géométriques : cas 1",
+			"fichier": "1spe-objectifs-suites-geometriques/O21a-reconnaitre-formules.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1SPE-216"]
+		},
+		{
+			"id": "f379c24a-ae55-4ffb-adf6-7671e94edb18",
+			"title": "Reconnaître les suites géométriques : cas 2",
+			"fichier": "1spe-objectifs-suites-geometriques/O21b-reconnaitre-recurrences.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1SPE-216"]
+		},
+		{
+			"id": "491b989a-0682-42ee-b015-d1b3634cf20a",
+			"title": "Reconnaître les suites géométriques : cas 3",
+			"fichier": "1spe-objectifs-suites-geometriques/O21c-reconnaitre-listes.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "définition",
+			"points": ["1SPE-216"]
+		},
+		{
+			"id": "fa0fdde8-e92d-45c9-a598-44ecbb5ec62f",
+			"title": "Trouver la raison d'une suite géométrique : cas 1",
+			"fichier": "1spe-objectifs-suites-geometriques/O22a-raison-rangs-ecartes.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": null,
+			"points": ["1SPE-229"]
+		},
+		{
+			"id": "92a02bba-caf7-4820-89e6-4afd04178fa5",
+			"title": "Trouver la raison d'une suite géométrique : cas 2",
+			"fichier": "1spe-objectifs-suites-geometriques/O22b-raison-formule.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": null,
+			"points": ["1SPE-229"]
+		},
+		{
+			"id": "49081340-4d14-4ba4-97ac-45395014a85d",
+			"title": "Écrire le terme général d'une suite géométrique : cas 1",
+			"fichier": "1spe-objectifs-suites-geometriques/O23a-terme-general-u0.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-225"]
+		},
+		{
+			"id": "c1d86ac4-c0e5-4fca-8e56-1d26771db007",
+			"title": "Écrire le terme général d'une suite géométrique : cas 2",
+			"fichier": "1spe-objectifs-suites-geometriques/O23b-terme-general-rang-p.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-225"]
+		},
+		{
+			"id": "3f287b6c-40ad-4583-8497-c17fce588de9",
+			"title": "Écrire le terme général d'une suite géométrique : cas 3",
+			"fichier": "1spe-objectifs-suites-geometriques/O23c-terme-general-deux-termes.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-225"]
+		},
+		{
+			"id": "43f8fc94-50c0-4a27-a62f-0efee4d5ea87",
+			"title": "Calculer un terme d'une suite géométrique : cas 1",
+			"fichier": "1spe-objectifs-suites-geometriques/O24a-terme-rang-plus-grand.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-225"]
+		},
+		{
+			"id": "4328b604-f5ab-4d83-bc7e-0936aa274a9f",
+			"title": "Calculer un terme d'une suite géométrique : cas 2",
+			"fichier": "1spe-objectifs-suites-geometriques/O24b-terme-rang-plus-petit.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-225"]
+		},
+		{
+			"id": "8c24fc25-49c6-44ab-b666-f7b068a4a60f",
+			"title": "Calculer un terme d'une suite géométrique : cas 3",
+			"fichier": "1spe-objectifs-suites-geometriques/O24c-terme-sans-la-raison.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "terme général",
+			"points": ["1SPE-225"]
+		},
+		{
+			"id": "acdf2fc5-4f42-40cb-8168-9b145783c50c",
+			"title": "Trouver le sens de variation d'une suite géométrique : cas 1",
+			"fichier": "1spe-objectifs-suites-geometriques/O25a-sens-terme-positif.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": null,
+			"points": ["1SPE-229"]
+		},
+		{
+			"id": "8f108f06-a8b5-48ff-9b8d-2777de955064",
+			"title": "Trouver le sens de variation d'une suite géométrique : cas 2",
+			"fichier": "1spe-objectifs-suites-geometriques/O25b-sens-terme-negatif.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": null,
+			"points": ["1SPE-229"]
+		},
+		{
+			"id": "c252e755-716b-40ee-9fee-33451daa0c2b",
+			"title": "Trouver le sens de variation d'une suite géométrique : cas 3",
+			"fichier": "1spe-objectifs-suites-geometriques/O25c-sens-raison-negative.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": null,
+			"points": ["1SPE-229"]
+		},
+		{
+			"id": "a5749d8f-03e9-4190-a0ca-a5a46e7b0cfa",
+			"title": "Calculer une somme de termes d'une suite géométrique : cas 1",
+			"fichier": "1spe-objectifs-suites-geometriques/O26a-somme-depuis-u0.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-227"]
+		},
+		{
+			"id": "4b203a52-9733-4307-b746-bbb9826c25a3",
+			"title": "Calculer une somme de termes d'une suite géométrique : cas 2",
+			"fichier": "1spe-objectifs-suites-geometriques/O26b-somme-entre-deux-rangs.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-227"]
+		},
+		{
+			"id": "9c71e36a-36bd-47cc-93c6-d894b7a684f0",
+			"title": "Calculer une somme de termes d'une suite géométrique : cas 3",
+			"fichier": "1spe-objectifs-suites-geometriques/O26c-somme-ecrite.json",
+			"branche": "Suites",
+			"notion": "Suites géométriques",
+			"sousNotion": "somme des termes",
+			"points": ["1SPE-227"]
+		},
+		{
+			"id": "36ca5001-9c4b-44f5-bb52-8b603ea28449",
+			"title": "Reconnaître le type de suite de quatre situations",
+			"fichier": "1spe-objectifs-suites-evolution/O27a-situations.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-230"]
+		},
+		{
+			"id": "381b8f53-2524-4dee-b8a2-2252f0e5f19e",
+			"title": "Reconnaître le type de suite d'un tableau de relevés",
+			"fichier": "1spe-objectifs-suites-evolution/O27b-releves.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-230"]
+		},
+		{
+			"id": "01b03726-f037-4d30-8928-7fd8af659b6b",
+			"title": "Passer d'un pourcentage à une raison : cas 1",
+			"fichier": "1spe-objectifs-suites-evolution/O28a-hausse-vers-raison.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-230"]
+		},
+		{
+			"id": "ed83b73a-18cb-4bc6-9964-fece0b7a9c84",
+			"title": "Passer d'un pourcentage à une raison : cas 2",
+			"fichier": "1spe-objectifs-suites-evolution/O28b-baisse-vers-raison.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-230"]
+		},
+		{
+			"id": "84f9823c-b49b-49f6-bc13-bb1fb275a2fc",
+			"title": "Passer d'une raison à un pourcentage",
+			"fichier": "1spe-objectifs-suites-evolution/O28c-raison-vers-pourcentage.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-230"]
+		},
+		{
+			"id": "10464606-8a91-443e-af15-cd66c0f09b09",
+			"title": "Calculer un total avec une évolution en pourcentage",
+			"fichier": "1spe-objectifs-suites-evolution/O30a-total-pourcentage.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1SPE-230"]
+		},
+		{
+			"id": "cb222699-7e35-48ee-98a3-a7eb0602815b",
+			"title": "Retrouver le « pour tout » caché dans une phrase",
+			"fichier": "1spe-objectifs-suites-logique-python/O32a-phrase-de-meme-sens.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "pour tout, il existe",
+			"points": ["1SPE-203"]
+		},
+		{
+			"id": "25449f2b-3d06-4bde-9a74-3534ecedcb55",
+			"title": "Reconnaître un « pour tout » ou un « il existe » caché",
+			"fichier": "1spe-objectifs-suites-logique-python/O32b-pour-tout-ou-il-existe.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "pour tout, il existe",
+			"points": ["1SPE-203"]
+		},
+		{
+			"id": "5be54667-7b4e-4859-b4c0-ddd482dc0fd9",
+			"title": "Choisir un contre-exemple",
+			"fichier": "1spe-objectifs-suites-logique-python/O32c-contre-exemple.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "pour tout, il existe",
+			"points": ["1SPE-203"]
+		},
+		{
+			"id": "cf2473fc-ded4-4524-afad-9e668ec81ee4",
+			"title": "Écrire la négation d'une proposition : cas 1",
+			"fichier": "1spe-objectifs-suites-logique-python/O33a-nier-pour-tout.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "négation d'une proposition",
+			"points": ["1SPE-204"]
+		},
+		{
+			"id": "8020090c-69e4-4f13-8552-1842d77cd6f8",
+			"title": "Écrire la négation d'une proposition : cas 2",
+			"fichier": "1spe-objectifs-suites-logique-python/O33b-nier-il-existe.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "négation d'une proposition",
+			"points": ["1SPE-204"]
+		},
+		{
+			"id": "a8acd922-bc37-4a6f-b8c1-233bc655cd00",
+			"title": "Écrire la négation d'une proposition : cas 3",
+			"fichier": "1spe-objectifs-suites-logique-python/O33c-nier-si-alors.json",
+			"branche": "Logique",
+			"notion": "Quantificateurs et négation",
+			"sousNotion": "négation d'une proposition",
+			"points": ["1SPE-204"]
+		},
+		{
+			"id": "378b6012-e680-429a-8792-ac2f67ac420b",
+			"title": "Écrire un parcours de liste : cas 1",
+			"fichier": "1spe-objectifs-suites-logique-python/O36a-compter.json",
+			"branche": "Algorithmique",
+			"notion": "Listes",
+			"sousNotion": "parcourir une liste",
+			"points": ["1SPE-210"]
+		},
+		{
+			"id": "67000335-3285-4cae-b6e9-fa725967e7d1",
+			"title": "Écrire un parcours de liste : cas 2",
+			"fichier": "1spe-objectifs-suites-logique-python/O36b-additionner.json",
+			"branche": "Algorithmique",
+			"notion": "Listes",
+			"sousNotion": "parcourir une liste",
+			"points": ["1SPE-210"]
+		},
+		{
+			"id": "3c93b457-dc4e-426f-8855-78e1473dabfa",
+			"title": "Écrire un parcours de liste : cas 3",
+			"fichier": "1spe-objectifs-suites-logique-python/O36c-chercher.json",
+			"branche": "Algorithmique",
+			"notion": "Listes",
+			"sousNotion": "parcourir une liste",
+			"points": ["1SPE-209"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

@@ -1,0 +1,260 @@
+{
+	"id": "5be54667-7b4e-4859-b4c0-ddd482dc0fd9",
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > pour tout, il existe",
+		"point": "1SPE-203"
+	},
+	"title": "Choisir un contre-exemple",
+	"description": "« Si…, alors… » fausse.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La phrase « Si un entier est multiple de $3$, alors il est multiple de $6$. » est fausse.\n\nUn contre-exemple est :\n\n```choix\n- ${{eval:6*k+3}}$\n- ${{eval:6*k}}$\n- ${{eval:6*k+2}}$\n- ${{eval:6*k+1}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exemple qui marche",
+							"message": "Ici, la phrase est vraie : ce n'est pas un contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Condition non remplie",
+							"message": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+						},
+						{
+							"answer": "3",
+							"label": "Condition non remplie",
+							"message": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:6*k+3}}$ est multiple de $3$, mais il est impair, donc pas multiple de $6$."
+				]
+			},
+			"hint": "Un contre-exemple rend vraie la condition, et fausse la conclusion."
+		},
+		{
+			"statement": "La phrase « Si $x^2 > {{eval:a^2}}$, alors $x > {{a}}$. » est fausse.\n\nUn contre-exemple est :\n\n```choix\n- $x=-{{eval:a+1}}$\n- $x={{eval:a+1}}$\n- $x=-{{eval:a-1}}$\n- $x=0$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exemple qui marche",
+							"message": "Ici, la phrase est vraie : ce n'est pas un contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Condition non remplie",
+							"message": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+						},
+						{
+							"answer": "3",
+							"label": "Condition non remplie",
+							"message": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-{{eval:a+1}})^2={{eval:(a+1)^2}}$ est supérieur à ${{eval:a^2}}$, mais $-{{eval:a+1}}$ est inférieur à ${{a}}$."
+				]
+			},
+			"hint": "Un contre-exemple rend vraie la condition, et fausse la conclusion."
+		},
+		{
+			"statement": "La phrase « Si un entier est premier, alors il est impair. » est fausse.\n\nUn contre-exemple est :\n\n```choix\n- $2$\n- $7$\n- $9$\n- $15$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exemple qui marche",
+							"message": "Ici, la phrase est vraie : ce n'est pas un contre-exemple."
+						},
+						{
+							"answer": "2",
+							"label": "Condition non remplie",
+							"message": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+						},
+						{
+							"answer": "3",
+							"label": "Condition non remplie",
+							"message": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$2$ est premier, et il est pair."]
+			},
+			"hint": "Un contre-exemple rend vraie la condition, et fausse la conclusion."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple qui marche",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, la phrase est vraie : ce n'est pas un contre-exemple."
+			}
+		},
+		{
+			"description": "Condition non remplie",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+			}
+		},
+		{
+			"description": "Condition non remplie",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple qui marche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, la phrase est vraie : ce n'est pas un contre-exemple."
+			}
+		},
+		{
+			"description": "Condition non remplie",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+			}
+		},
+		{
+			"description": "Condition non remplie",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple qui marche",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, la phrase est vraie : ce n'est pas un contre-exemple."
+			}
+		},
+		{
+			"description": "Condition non remplie",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+			}
+		},
+		{
+			"description": "Condition non remplie",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition après « si » n'est pas remplie : ce cas ne compte pas."
+			}
+		}
+	]
+}

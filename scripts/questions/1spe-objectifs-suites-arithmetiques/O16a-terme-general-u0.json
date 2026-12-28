@@ -1,0 +1,122 @@
+{
+	"id": "ad77ee99-5b4c-462f-8fe4-a88666db6dd4",
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > terme général",
+		"point": "1SPE-224"
+	},
+	"title": "Écrire le terme général d'une suite arithmétique : cas 1",
+	"description": "Premier terme et récurrence.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n{{r;+}}$.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a != r", "a+r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}{{r;+}}n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{r}}{{a;+}}n",
+							"label": "Nombres échangés",
+							"message": "C'est la raison qui multiplie $n$."
+						},
+						{
+							"answer": "{{a}}{{r;+}}(n+1)",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule avec le terme donné."
+						},
+						{
+							"answer": "{{a}}{{r;+}}",
+							"label": "n oublié",
+							"message": "On ajoute la raison $n$ fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est arithmétique de premier terme $u_0={{a}}$ et de raison ${{r}}$.",
+					"$u_n=u_0+nr={{a}}{{r;+}}n$."
+				]
+			},
+			"hint": "De $u_0$ à $u_n$, combien de fois ajoute-t-on la raison ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"r": "-3"
+			},
+			"answers": ["7-3n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"r": "-3"
+			},
+			"answers": ["-3+7n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la raison qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"r": "-3"
+			},
+			"answers": ["7-3(n+1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le terme donné."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"r": "-3"
+			},
+			"answers": ["7-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute la raison $n$ fois."
+			}
+		}
+	]
+}

@@ -1,0 +1,130 @@
+{
+	"id": "9c71e36a-36bd-47cc-93c6-d894b7a684f0",
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > somme des termes",
+		"point": "1SPE-227"
+	},
+	"title": "Calculer une somme de termes d'une suite géométrique : cas 3",
+	"description": "Somme écrite avec ses termes.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$${{a}}+{{eval:a*q}}+{{eval:a*q^2}}+\\cdots+{{z}}=?$$\n\n(On multiplie toujours par ${{q}}$ pour passer d'un terme au suivant.)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				},
+				{
+					"name": "k",
+					"expression": "6..8"
+				},
+				{
+					"name": "z",
+					"expression": "eval:a*q^(k-1)"
+				}
+			],
+			"conditions": ["a*q^(k-1) < 2000", "(a*(q^(k-1)-1)) - (q^k-1) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(q^k-1)/(q-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(q^(k-1)-1)/(q-1)}}",
+							"label": "Un terme oublié",
+							"message": "Compte les termes : il y en a un de plus que de pas."
+						},
+						{
+							"answer": "{{eval:a*(q^(k+1)-1)/(q-1)}}",
+							"label": "Un terme de trop",
+							"message": "Compte les termes jusqu'à ${{z}}$."
+						},
+						{
+							"answer": "{{eval:(q^k-1)/(q-1)}}",
+							"label": "Premier terme oublié",
+							"message": "N'oublie pas de multiplier par le premier terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{z}}={{a}}\\times{{q}}^{ {{eval:k-1}} }$ : il y a ${{k}}$ termes.",
+					"$S={{a}}\\times\\dfrac{1-{{q}}^{ {{k}} }}{1-{{q}}}={{eval:a*(q^k-1)/(q-1)}}$."
+				]
+			},
+			"hint": "Combien de fois multiplie-t-on par ${{q}}$ pour aller de ${{a}}$ à ${{z}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "2",
+				"k": "8",
+				"z": "384"
+			},
+			"answers": ["765"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "2",
+				"k": "8",
+				"z": "384"
+			},
+			"answers": ["381"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les termes : il y en a un de plus que de pas."
+			}
+		},
+		{
+			"description": "Un terme de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "2",
+				"k": "8",
+				"z": "384"
+			},
+			"answers": ["1533"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les termes jusqu'à $384$."
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"q": "2",
+				"k": "8",
+				"z": "384"
+			},
+			"answers": ["255"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de multiplier par le premier terme."
+			}
+		}
+	]
+}

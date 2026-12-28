@@ -1,0 +1,460 @@
+{
+	"id": "e019165a-fc66-4b94-aed9-6cf0cc2e4cb2",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > définition",
+		"point": "1SPE-231"
+	},
+	"title": "Conjecturer la limite d'une suite : cas 2",
+	"description": "Par la formule : limite finie.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{l}}{{b;+}}\\times0{,}5^n$.\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- $0$\n- ${{l}}$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["b != -l"],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus l'infini",
+							"message": "Les termes ne deviennent pas aussi grands qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Moins l'infini",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro",
+							"message": "Les termes ne se rapprochent pas de $0$."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Regarde les termes quand $n$ devient très grand : ils se comportent tous de la même façon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$0{,}5^n$ se rapproche de $0$ : les termes se rapprochent de ${{l}}$."]
+			},
+			"hint": "Que font les termes quand $n$ devient très grand ? Essaie $n$ égal à $10$, $100$, $1\\,000$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{l}} }{n+{{c}}}$.\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- $0$\n- ${{l}}$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus l'infini",
+							"message": "Les termes ne deviennent pas aussi grands qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Moins l'infini",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "Les termes ne se rapprochent pas de ce nombre."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Regarde les termes quand $n$ devient très grand : ils se comportent tous de la même façon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise ${{l}}$ par un nombre de plus en plus grand : les termes se rapprochent de $0$."
+				]
+			},
+			"hint": "Que font les termes quand $n$ devient très grand ? Essaie $n$ égal à $10$, $100$, $1\\,000$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n={{l}}-\\dfrac{ {{b}} }{n}$.\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- $0$\n- ${{l}}$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus l'infini",
+							"message": "Les termes ne deviennent pas aussi grands qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Moins l'infini",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Zéro",
+							"message": "Les termes ne se rapprochent pas de $0$."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Regarde les termes quand $n$ devient très grand : ils se comportent tous de la même façon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{b}} }{n}$ se rapproche de $0$ : les termes se rapprochent de ${{l}}$."
+				]
+			},
+			"hint": "Que font les termes quand $n$ devient très grand ? Essaie $n$ égal à $10$, $100$, $1\\,000$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{l}}\\times0{,}{{q}}^n$.\n\nLa limite de la suite $(u_n)$ semble être :\n\n```choix\nmelanger: non\n- $+\\infty$\n- $-\\infty$\n- $0$\n- ${{l}}$\n- la suite n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plus l'infini",
+							"message": "Les termes ne deviennent pas aussi grands qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Moins l'infini",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "3",
+							"label": "Autre nombre",
+							"message": "Les termes ne se rapprochent pas de ce nombre."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Regarde les termes quand $n$ devient très grand : ils se comportent tous de la même façon."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On multiplie par $0{,}{{q}}$ à chaque rang : les termes se rapprochent de $0$."]
+			},
+			"hint": "Que font les termes quand $n$ devient très grand ? Essaie $n$ égal à $10$, $100$, $1\\,000$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"b": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus l'infini",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"b": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne deviennent pas aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Moins l'infini",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"b": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"b": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de $0$."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 0,
+			"variables": {
+				"l": "5",
+				"b": "-3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les termes quand $n$ devient très grand : ils se comportent tous de la même façon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus l'infini",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne deviennent pas aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Moins l'infini",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de ce nombre."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 1,
+			"variables": {
+				"l": "5",
+				"c": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les termes quand $n$ devient très grand : ils se comportent tous de la même façon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus l'infini",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne deviennent pas aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Moins l'infini",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de $0$."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 2,
+			"variables": {
+				"l": "5",
+				"b": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les termes quand $n$ devient très grand : ils se comportent tous de la même façon."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"l": "5",
+				"q": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plus l'infini",
+			"variationIndex": 3,
+			"variables": {
+				"l": "5",
+				"q": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne deviennent pas aussi grands qu'on veut."
+			}
+		},
+		{
+			"description": "Moins l'infini",
+			"variationIndex": 3,
+			"variables": {
+				"l": "5",
+				"q": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Autre nombre",
+			"variationIndex": 3,
+			"variables": {
+				"l": "5",
+				"q": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne se rapprochent pas de ce nombre."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 3,
+			"variables": {
+				"l": "5",
+				"q": "8"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde les termes quand $n$ devient très grand : ils se comportent tous de la même façon."
+			}
+		}
+	]
+}
