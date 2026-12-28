@@ -1,0 +1,185 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > croissances comparées",
+		"point": "TSPE-576"
+	},
+	"title": "Trouver la limite d'une suite avec exponentielle : cas 2",
+	"description": "Différence.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}\\mathrm{e}^{n}-{{k}}n^{ {{p}} }$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle l'emporte sur les puissances de $n$."
+						},
+						{
+							"answer": "0",
+							"label": "Infinis soustraits",
+							"message": "$\\infty-\\infty$ est une forme indéterminée : on ne peut pas soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise par $\\mathrm{e}^n$ : par croissances comparées, la parenthèse tend vers ${{c}}$.",
+					"La limite est $+\\infty$."
+				]
+			},
+			"hint": "L'exponentielle l'emporte sur les puissances de $n$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{k}}n^{ {{p}} }-{{c}}\\mathrm{e}^{n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle l'emporte sur les puissances de $n$ : regarde son signe."
+						},
+						{
+							"answer": "0",
+							"label": "Infinis soustraits",
+							"message": "$\\infty-\\infty$ est une forme indéterminée : on ne peut pas soustraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise par $\\mathrm{e}^n$ : par croissances comparées, la parenthèse tend vers $-{{c}}$.",
+					"La limite est $-\\infty$."
+				]
+			},
+			"hint": "L'exponentielle l'emporte sur les puissances de $n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance qui gagne",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte sur les puissances de $n$."
+			}
+		},
+		{
+			"description": "Infinis soustraits",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\infty - \\infty$ est une forme indéterminée : on ne peut pas soustraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance qui gagne",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte sur les puissances de $n$ : regarde son signe."
+			}
+		},
+		{
+			"description": "Infinis soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"k": "3",
+				"p": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\infty - \\infty$ est une forme indéterminée : on ne peut pas soustraire."
+			}
+		}
+	]
+}

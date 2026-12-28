@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-397"
+	},
+	"title": "Reconnaître une courbe à ses limites : cas 1",
+	"description": "Limites en −∞ et en +∞ données.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ vérifie $\\displaystyle\\lim_{x\\to-\\infty}f(x)={{if:s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)={{if:-s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}$.\n\nSa courbe peut être :\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{L}}+({{k}})*exp(({{s}})*x/2)   bleu\n  taille: petite\n  description: Courbe d'une fonction définie sur R, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{L}}+({{k}})*exp(({{eval:-s}})*x/2)   bleu\n  taille: petite\n  description: Courbe d'une fonction définie sur R, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{L}}+({{eval:-k}})*exp(({{s}})*x/2)   bleu\n  taille: petite\n  description: Courbe d'une fonction définie sur R, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{eval:-L}}+({{k}})*exp(({{s}})*x/2)   bleu\n  taille: petite\n  description: Courbe d'une fonction définie sur R, dans une fenêtre de −6 à 6.\n  ```\n````",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Côtés échangés",
+							"message": "Les limites en $-\\infty$ et en $+\\infty$ sont échangées."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de l'infini",
+							"message": "La limite infinie de cette courbe n'a pas le bon signe."
+						},
+						{
+							"answer": "3",
+							"label": "Valeur de la limite finie",
+							"message": "Cette courbe se rapproche de la droite d'équation $y={{eval:-L}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s>0|À gauche|À droite}}, la courbe doit se rapprocher de la droite d'équation $y={{L}}$.",
+					"{{if:s>0|À droite|À gauche}}, elle doit {{if:k>0|monter|descendre}} sans s'arrêter."
+				]
+			},
+			"hint": "Regarde d'abord le bord gauche de chaque courbe, puis le bord droit."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ vérifie $\\displaystyle\\lim_{x\\to-\\infty}f(x)={{if:s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)={{if:-s>0|{{L}}|{{if:k>0|+\\infty|-\\infty}}}}$.\n\nSa courbe peut être :\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{L}}+({{k}})*(sqrt(x^2+4)+({{s}})*x)/2   bleu\n  taille: petite\n  description: Courbe d'une fonction définie sur R, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{L}}+({{k}})*(sqrt(x^2+4)+({{eval:-s}})*x)/2   bleu\n  taille: petite\n  description: Courbe d'une fonction définie sur R, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{L}}+({{eval:-k}})*(sqrt(x^2+4)+({{s}})*x)/2   bleu\n  taille: petite\n  description: Courbe d'une fonction définie sur R, dans une fenêtre de −6 à 6.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{eval:-L}}+({{k}})*(sqrt(x^2+4)+({{s}})*x)/2   bleu\n  taille: petite\n  description: Courbe d'une fonction définie sur R, dans une fenêtre de −6 à 6.\n  ```\n````",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Côtés échangés",
+							"message": "Les limites en $-\\infty$ et en $+\\infty$ sont échangées."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de l'infini",
+							"message": "La limite infinie de cette courbe n'a pas le bon signe."
+						},
+						{
+							"answer": "3",
+							"label": "Valeur de la limite finie",
+							"message": "Cette courbe se rapproche de la droite d'équation $y={{eval:-L}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s>0|À gauche|À droite}}, la courbe doit se rapprocher de la droite d'équation $y={{L}}$.",
+					"{{if:s>0|À droite|À gauche}}, elle doit {{if:k>0|monter|descendre}} sans s'arrêter."
+				]
+			},
+			"hint": "Regarde d'abord le bord gauche de chaque courbe, puis le bord droit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés",
+			"variationIndex": 0,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les limites en $-\\infty$ et en $+\\infty$ sont échangées."
+			}
+		},
+		{
+			"description": "Signe de l'infini",
+			"variationIndex": 0,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite infinie de cette courbe n'a pas le bon signe."
+			}
+		},
+		{
+			"description": "Valeur de la limite finie",
+			"variationIndex": 0,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette courbe se rapproche de la droite d'équation $y = -2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les limites en $-\\infty$ et en $+\\infty$ sont échangées."
+			}
+		},
+		{
+			"description": "Signe de l'infini",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite infinie de cette courbe n'a pas le bon signe."
+			}
+		},
+		{
+			"description": "Valeur de la limite finie",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2",
+				"k": "1",
+				"s": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette courbe se rapproche de la droite d'équation $y = -2$."
+			}
+		}
+	]
+}

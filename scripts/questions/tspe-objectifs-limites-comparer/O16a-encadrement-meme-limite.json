@@ -1,0 +1,261 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > comparaison et encadrement",
+		"point": "TSPE-582"
+	},
+	"title": "Trouver la limite d'une fonction encadrée : cas 1",
+	"description": "Les deux bornes ont la même limite.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$${{L}}-\\dfrac{ {{a}} }{x}\\leqslant f(x)\\leqslant {{L}}+\\dfrac{ {{b}} }{x^2}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{L}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Seuls les termes ajoutés à ${{L}}$ tendent vers $0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Terme en inverse",
+							"message": "Les termes ajoutés à ${{L}}$ tendent vers $0$, pas vers l'infini."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux bornes tendent vers ${{L}}$.",
+					"Par encadrement, $f(x)$ tend vers ${{L}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque borne."
+		},
+		{
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$\\lvert f(x){{eval:-L;+}}\\rvert\\leqslant \\dfrac{ {{a}} }{x}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{L}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Écart et limite",
+							"message": "C'est l'écart entre $f(x)$ et ${{L}}$ qui tend vers $0$, pas $f(x)$."
+						},
+						{
+							"answer": "{{eval:-L}}",
+							"label": "Signe",
+							"message": "L'écart entre $f(x)$ et un nombre $\\ell$ s'écrit $\\lvert f(x)-\\ell\\rvert$ : cherche $\\ell$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart entre $f(x)$ et ${{L}}$ est plus petit que $\\dfrac{ {{a}} }{x}$, qui tend vers $0$.",
+					"Donc $f(x)$ tend vers ${{L}}$."
+				]
+			},
+			"hint": "Que devient l'écart entre $f(x)$ et ce nombre quand $x$ devient très grand ?"
+		},
+		{
+			"statement": "Pour tout réel $x$, une fonction $f$ vérifie :\n\n$${{L}}-{{a}}\\mathrm{e}^{-x}\\leqslant f(x)\\leqslant {{L}}+{{b}}\\mathrm{e}^{-x}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{L}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Seuls les termes ajoutés à ${{L}}$ tendent vers $0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Terme en inverse",
+							"message": "Les termes ajoutés à ${{L}}$ tendent vers $0$, pas vers l'infini."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-x}$ tend vers $0$ : les deux bornes tendent vers ${{L}}$.",
+					"Par encadrement, $f(x)$ tend vers ${{L}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque borne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "-3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"L": "-3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seuls les termes ajoutés à $-3$ tendent vers $0$."
+			}
+		},
+		{
+			"description": "Terme en inverse",
+			"variationIndex": 0,
+			"variables": {
+				"L": "-3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ajoutés à $-3$ tendent vers $0$, pas vers l'infini."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "-3",
+				"a": "2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart et limite",
+			"variationIndex": 1,
+			"variables": {
+				"L": "-3",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart entre $f\\left( x \\right)$ et $-3$ qui tend vers $0$, pas $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"L": "-3",
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart entre $f\\left( x \\right)$ et un nombre $\\ell$ s'écrit $\\lvert f(x)-\\ell\\rvert$ : cherche $\\ell$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"L": "-3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"L": "-3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seuls les termes ajoutés à $-3$ tendent vers $0$."
+			}
+		},
+		{
+			"description": "Terme en inverse",
+			"variationIndex": 2,
+			"variables": {
+				"L": "-3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ajoutés à $-3$ tendent vers $0$, pas vers l'infini."
+			}
+		}
+	]
+}

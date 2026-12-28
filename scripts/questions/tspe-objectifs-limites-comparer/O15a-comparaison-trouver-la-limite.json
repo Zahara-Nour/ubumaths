@@ -1,0 +1,316 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > comparaison et encadrement",
+		"point": "TSPE-582"
+	},
+	"title": "Trouver une limite infinie par comparaison : cas 1",
+	"description": "Inégalité donnée, limite à trouver.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\geqslant {{a}}x^2{{b;+}}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Signe",
+							"message": "$f(x)$ est plus grand qu'une expression qui tend vers $+\\infty$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Terme constant",
+							"message": "${{a}}x^2$ devient très grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2{{b;+}}$ tend vers $+\\infty$, et $f(x)$ est plus grand.",
+					"Par comparaison, $f(x)$ tend vers $+\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de l'autre membre de l'inégalité, puis compare."
+		},
+		{
+			"statement": "Pour tout réel $x$, une fonction $f$ vérifie :\n\n$$f(x)\\leqslant {{k}}x{{c;+}}$$\n\n$\\displaystyle\\lim_{x\\to{{if:k>0|-|+}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "$f(x)$ est plus petit qu'une expression qui tend vers $-\\infty$."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Terme constant",
+							"message": "${{k}}x$ ne tend pas vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{if:k>0|-|+}}\\infty$, ${{k}}x{{c;+}}$ tend vers $-\\infty$, et $f(x)$ est plus petit.",
+					"Par comparaison, $f(x)$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de l'autre membre de l'inégalité, puis compare."
+		},
+		{
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\geqslant \\mathrm{e}^{x}-{{a}}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Signe",
+							"message": "$f(x)$ est plus grand qu'une expression qui tend vers $+\\infty$."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "L'autre membre de l'inégalité tend vers l'infini, pas vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^x-{{a}}$ tend vers $+\\infty$, et $f(x)$ est plus grand.",
+					"Par comparaison, $f(x)$ tend vers $+\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de l'autre membre de l'inégalité, puis compare."
+		},
+		{
+			"statement": "Pour tout réel $x>0$, une fonction $f$ vérifie :\n\n$$f(x)\\leqslant {{b}}-{{a}}\\sqrt{x}$$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "$f(x)$ est plus petit qu'une expression qui tend vers $-\\infty$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Terme constant",
+							"message": "$\\sqrt{x}$ ne tend pas vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{b}}-{{a}}\\sqrt{x}$ tend vers $-\\infty$, et $f(x)$ est plus petit.",
+					"Par comparaison, $f(x)$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de l'autre membre de l'inégalité, puis compare."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est plus grand qu'une expression qui tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3 x^2$ devient très grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"c": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"c": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est plus petit qu'une expression qui tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Terme constant",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"c": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-3 x$ ne tend pas vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est plus grand qu'une expression qui tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'autre membre de l'inégalité tend vers l'infini, pas vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est plus petit qu'une expression qui tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Terme constant",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sqrt{x}$ ne tend pas vers $0$."
+			}
+		}
+	]
+}

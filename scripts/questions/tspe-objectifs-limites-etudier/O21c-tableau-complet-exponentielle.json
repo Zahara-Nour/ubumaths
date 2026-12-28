@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-581"
+	},
+	"title": "Dresser un tableau de variations avec les limites : cas 3",
+	"description": "Fonction de la forme (ax + b)eˣ.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{x}$.\n\nComplète son tableau de variations, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, ?{{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: ?{{if:-a>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  -inf: ?0, {{if:a>0|top|bottom}}\n  {{z}}: ?{{eval:-a}}\\mathrm{e}^{ {{z}} }, {{if:a>0|bottom|top}}\n  +inf: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  -inf,{{z}}: ?flèche\n  {{z}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*m"
+				},
+				{
+					"name": "z",
+					"expression": "eval:-m-1"
+				}
+			],
+			"conditions": ["z != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-m}}",
+							"label": "Zéro de f",
+							"message": "C'est la valeur qui annule $f(x)$ : cherche celle qui annule $f'(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Puissance qui gagne",
+							"message": "En $-\\infty$, c'est une forme $\\infty\\times0$ : l'exponentielle l'emporte."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Exponentielle oubliée",
+							"message": "Multiplie par $\\mathrm{e}^{ {{z}} }$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "En $+\\infty$, regarde le signe de ${{a}}x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\mathrm{e}^x+\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^x=\\left({{a}}x{{eval:a+b;+}}\\right)\\mathrm{e}^x$, du signe de ${{a}}x{{eval:a+b;+}}$, qui s'annule en ${{z}}$.",
+					"En $-\\infty$, par croissances comparées, $f(x)$ tend vers $0$. En $+\\infty$, $f(x)$ tend vers ${{if:a>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{z}}, +inf\n\nsign: f'(x)\n  -inf,{{z}}: {{if:-a>0|+|-}}\n  {{z}}: z\n  {{z}},+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  -inf: 0, {{if:a>0|top|bottom}}\n  {{z}}: {{eval:-a}}\\mathrm{e}^{ {{z}} }, {{if:a>0|bottom|top}}\n  +inf: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive $f$, étudie le signe de $f'(x)$, puis cherche les limites."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1",
+				"b": "2",
+				"z": "-2"
+			},
+			"answers": ["-2", "-", "+", "0", "↘", "-2\\mathrm{e}^{-2}", "↗", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro de f (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1",
+				"b": "2",
+				"z": "-2"
+			},
+			"answers": ["-1", "-", "+", "0", "↘", "-2\\mathrm{e}^{-2}", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur qui annule $f\\left( x \\right)$ : cherche celle qui annule $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Puissance qui gagne (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1",
+				"b": "2",
+				"z": "-2"
+			},
+			"answers": ["-2", "-", "+", "-\\infty", "↘", "-2\\mathrm{e}^{-2}", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, c'est une forme $\\infty\\times0$ : l'exponentielle l'emporte."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1",
+				"b": "2",
+				"z": "-2"
+			},
+			"answers": ["-2", "-", "+", "0", "↘", "-2", "↗", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie par $\\mathrm{e}^{ -2 }$."
+			}
+		},
+		{
+			"description": "Signe (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1",
+				"b": "2",
+				"z": "-2"
+			},
+			"answers": ["-2", "-", "+", "0", "↘", "-2\\mathrm{e}^{-2}", "↗", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $+\\infty$, regarde le signe de $2 x$."
+			}
+		},
+		{
+			"description": "variations inversées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1",
+				"b": "2",
+				"z": "-2"
+			},
+			"answers": ["-2", "+", "-", "0", "↗", "-2\\mathrm{e}^{-2}", "↘", "+\\infty"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

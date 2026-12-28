@@ -1,0 +1,141 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TSPE-404"
+	},
+	"title": "Trouver l'équation d'une asymptote : cas 1",
+	"description": "Limite finie en l'infini.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ vérifie $\\displaystyle\\lim_{x\\to {{s}}\\infty}f(x)={{b}}$.\n\nOn en déduit que la courbe de $f$ a pour asymptote la droite d'équation $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "+|-"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{b}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{b}}",
+							"label": "Axes échangés",
+							"message": "C'est $f(x)$, donc $y$, qui se rapproche de ${{b}}$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers ${{s}}\\infty$, $f(x)$ se rapproche de ${{b}}$ : la courbe se rapproche de la droite horizontale d'équation $y={{b}}$."
+				]
+			},
+			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ vérifie $\\displaystyle\\lim_{x\\to {{if:s>0|+|-}}\\infty}f(x)={{b}}$ et $\\displaystyle\\lim_{x\\to {{if:s>0|-|+}}\\infty}f(x)={{t}}\\infty$.\n\nOn en déduit que la courbe de $f$ a pour asymptote la droite d'équation $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "+|-"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{b}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{b}}",
+							"label": "Axes échangés",
+							"message": "C'est $f(x)$, donc $y$, qui se rapproche de ${{b}}$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Seule la limite finie donne une asymptote : c'est la droite horizontale d'équation $y={{b}}$."
+				]
+			},
+			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "+",
+				"b": "3"
+			},
+			"answers": ["y=3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Axes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"s": "+",
+				"b": "3"
+			},
+			"answers": ["x=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( x \\right)$, donc $y$, qui se rapproche de $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "-",
+				"b": "-4"
+			},
+			"answers": ["y=-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Axes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "-",
+				"b": "-4"
+			},
+			"answers": ["x=-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( x \\right)$, donc $y$, qui se rapproche de $-4$."
+			}
+		}
+	]
+}

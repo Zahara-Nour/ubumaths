@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > croissances comparées",
+		"point": "TSPE-576"
+	},
+	"title": "Trouver la limite d'une suite avec exponentielle : cas 1",
+	"description": "Quotient ou produit.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{k}}n^{ {{p}} } }{\\mathrm{e}^{n}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|+\\infty|-\\infty}}",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle l'emporte sur les puissances de $n$, et elle est au dénominateur."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Simplification abusive",
+							"message": "L'exponentielle et la puissance ne se simplifient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La forme est $\\dfrac{\\infty}{\\infty}$. L'exponentielle l'emporte, et elle est au dénominateur : la limite est $0$."
+				]
+			},
+			"hint": "L'exponentielle l'emporte sur les puissances de $n$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{\\mathrm{e}^{n}}{ {{k}}n^{ {{p}} } }$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle l'emporte sur les puissances de $n$, et elle est au numérateur."
+						},
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "L'exponentielle l'emporte : regarde le signe de ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La forme est $\\dfrac{\\infty}{\\infty}$. L'exponentielle l'emporte, et elle est au numérateur.",
+					"${{k}}$ est {{if:k>0|positif|négatif}} : la limite est ${{if:k>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "L'exponentielle l'emporte sur les puissances de $n$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{k}}n^{ {{p}} }\\mathrm{e}^{-n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|+\\infty|-\\infty}}",
+							"label": "Puissance qui gagne",
+							"message": "$\\mathrm{e}^{-n}$ tend vers $0$, et l'exponentielle l'emporte sur les puissances de $n$."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Simplification abusive",
+							"message": "L'exponentielle et la puissance ne se simplifient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{-n}$ est l'inverse de $\\mathrm{e}^n$ : $u_n=\\dfrac{ {{k}}n^{ {{p}} } }{\\mathrm{e}^n}$.",
+					"L'exponentielle l'emporte, et elle est au dénominateur : la limite est $0$."
+				]
+			},
+			"hint": "L'exponentielle l'emporte sur les puissances de $n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"p": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance qui gagne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"p": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte sur les puissances de $n$, et elle est au dénominateur."
+			}
+		},
+		{
+			"description": "Simplification abusive",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"p": "2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle et la puissance ne se simplifient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"p": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance qui gagne",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"p": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte sur les puissances de $n$, et elle est au numérateur."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"p": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte : regarde le signe de $-3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-3",
+				"p": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance qui gagne",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-3",
+				"p": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{-n}$ tend vers $0$, et l'exponentielle l'emporte sur les puissances de $n$."
+			}
+		},
+		{
+			"description": "Simplification abusive",
+			"variationIndex": 2,
+			"variables": {
+				"k": "-3",
+				"p": "2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle et la puissance ne se simplifient pas."
+			}
+		}
+	]
+}

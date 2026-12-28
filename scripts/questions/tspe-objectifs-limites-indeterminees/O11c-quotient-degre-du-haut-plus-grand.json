@@ -1,0 +1,421 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > formes indéterminées",
+		"point": "TSPE-583"
+	},
+	"title": "Trouver la limite d'un quotient de polynômes : cas 3",
+	"description": "Degré du numérateur plus grand.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}x^3{{b;+}} }{ {{c}}x^2+{{d}} }$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Après simplification, il reste ${{eval:a/c}}x$ : cherche son signe quand $x$ est négatif."
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Coefficients divisés",
+							"message": "Les degrés sont différents : après simplification, il reste $x$ au numérateur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Après simplification, il reste ${{eval:a/c}}x$ : regarde le signe de ${{a}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient inversé",
+							"message": "C'est le numérateur qui l'emporte : son degré est le plus grand."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise chaque étage par son terme de plus haut degré, puis on simplifie : il reste $x$ au numérateur.",
+					"$f(x)$ a la même limite que ${{eval:a/c}}x$ : ${{if:-a>0|+\\infty|-\\infty}}$ en $-\\infty$ et ${{if:a>0|+\\infty|-\\infty}}$ en $+\\infty$."
+				]
+			},
+			"hint": "Factorise le numérateur et le dénominateur par leur terme de plus haut degré, puis simplifie."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}x^4{{b;+}} }{ {{c}}x^2+{{d}} }$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Après simplification, il reste ${{eval:a/c}}x^2$ : cherche son signe quand $x$ est négatif."
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Coefficients divisés",
+							"message": "Les degrés sont différents : après simplification, il reste $x^2$ au numérateur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Après simplification, il reste ${{eval:a/c}}x^2$ : regarde le signe de ${{a}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient inversé",
+							"message": "C'est le numérateur qui l'emporte : son degré est le plus grand."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise chaque étage par son terme de plus haut degré, puis on simplifie : il reste $x^2$ au numérateur.",
+					"$f(x)$ a la même limite que ${{eval:a/c}}x^2$ : ${{if:a>0|+\\infty|-\\infty}}$ en $-\\infty$ et ${{if:a>0|+\\infty|-\\infty}}$ en $+\\infty$."
+				]
+			},
+			"hint": "Factorise le numérateur et le dénominateur par leur terme de plus haut degré, puis simplifie."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\dfrac{ {{b}}{{a;+}}x^2 }{ {{c}}x }$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Après simplification, il reste ${{eval:a/c}}x$ : cherche son signe quand $x$ est négatif."
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Coefficients divisés",
+							"message": "Les degrés sont différents : après simplification, il reste $x$ au numérateur."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Après simplification, il reste ${{eval:a/c}}x$ : regarde le signe de ${{a}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient inversé",
+							"message": "C'est le numérateur qui l'emporte : son degré est le plus grand."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise chaque étage par son terme de plus haut degré, puis on simplifie : il reste $x$ au numérateur.",
+					"$f(x)$ a la même limite que ${{eval:a/c}}x$ : ${{if:-a>0|+\\infty|-\\infty}}$ en $-\\infty$ et ${{if:a>0|+\\infty|-\\infty}}$ en $+\\infty$."
+				]
+			},
+			"hint": "Factorise le numérateur et le dénominateur par leur terme de plus haut degré, puis simplifie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après simplification, il reste $-\\dfrac{3}{5} x$ : cherche son signe quand $x$ est négatif."
+			}
+		},
+		{
+			"description": "Coefficients divisés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{3}{5}", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les degrés sont différents : après simplification, il reste $x$ au numérateur."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après simplification, il reste $-\\dfrac{3}{5} x$ : regarde le signe de $-3$."
+			}
+		},
+		{
+			"description": "Quotient inversé (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le numérateur qui l'emporte : son degré est le plus grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après simplification, il reste $-\\dfrac{3}{5} x^2$ : cherche son signe quand $x$ est négatif."
+			}
+		},
+		{
+			"description": "Coefficients divisés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\frac{3}{5}", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les degrés sont différents : après simplification, il reste $x^2$ au numérateur."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après simplification, il reste $-\\dfrac{3}{5} x^2$ : regarde le signe de $-3$."
+			}
+		},
+		{
+			"description": "Quotient inversé (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5",
+				"d": "7"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le numérateur qui l'emporte : son degré est le plus grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après simplification, il reste $-\\dfrac{3}{5} x$ : cherche son signe quand $x$ est négatif."
+			}
+		},
+		{
+			"description": "Coefficients divisés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["-\\frac{3}{5}", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les degrés sont différents : après simplification, il reste $x$ au numérateur."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après simplification, il reste $-\\dfrac{3}{5} x$ : regarde le signe de $-3$."
+			}
+		},
+		{
+			"description": "Quotient inversé (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "2",
+				"c": "5"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le numérateur qui l'emporte : son degré est le plus grand."
+			}
+		}
+	]
+}

@@ -1,0 +1,387 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > formes indéterminées",
+		"point": "TSPE-583"
+	},
+	"title": "Choisir la méthode pour calculer une limite : cas 2",
+	"description": "Réponse : factoriser.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)={{a}}x^3-{{b}}x^2$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "Les opérations directes donnent une forme indéterminée."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Aucune exponentielle ne s'oppose ici à une puissance de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Comparer ou encadrer",
+							"message": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["C'est une forme $\\infty-\\infty$, sans exponentielle : on factorise par $x^3$."]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)=\\dfrac{ {{a}}x^2+1 }{x^2+{{b}}x}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "Les opérations directes donnent une forme indéterminée."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Aucune exponentielle ne s'oppose ici à une puissance de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Comparer ou encadrer",
+							"message": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une forme $\\dfrac{\\infty}{\\infty}$, sans exponentielle : on factorise par $x^2$ en haut et en bas."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)=\\dfrac{ {{a}}\\mathrm{e}^{x}+1 }{\\mathrm{e}^{x}+{{b}}}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "Les opérations directes donnent une forme indéterminée."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Aucune exponentielle ne s'oppose ici à une puissance de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Comparer ou encadrer",
+							"message": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est une forme $\\dfrac{\\infty}{\\infty}$ : on factorise par $\\mathrm{e}^x$ en haut et en bas."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)={{a}}x-{{b}}\\sqrt{x}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "Les opérations directes donnent une forme indéterminée."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Aucune exponentielle ne s'oppose ici à une puissance de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Comparer ou encadrer",
+							"message": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["C'est une forme $\\infty-\\infty$, sans exponentielle : on factorise par $x$."]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les opérations directes donnent une forme indéterminée."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune exponentielle ne s'oppose ici à une puissance de $x$."
+			}
+		},
+		{
+			"description": "Comparer ou encadrer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les opérations directes donnent une forme indéterminée."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune exponentielle ne s'oppose ici à une puissance de $x$."
+			}
+		},
+		{
+			"description": "Comparer ou encadrer",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les opérations directes donnent une forme indéterminée."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune exponentielle ne s'oppose ici à une puissance de $x$."
+			}
+		},
+		{
+			"description": "Comparer ou encadrer",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les opérations directes donnent une forme indéterminée."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucune exponentielle ne s'oppose ici à une puissance de $x$."
+			}
+		},
+		{
+			"description": "Comparer ou encadrer",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+			}
+		}
+	]
+}
