@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 en cours.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 à 4 validés, « Modéliser une évolution » proposé ; « Logique et listes en Python » en brouillon plus bas, à proposer ensuite.
-- **En attente de David** : valider les paquets du groupe « Modéliser une évolution ».
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 à 5 validés, « Logique et listes en Python » proposé. Ensuite étape 3 : écrire les 86 modèles neufs.
+- **En attente de David** : valider les paquets du groupe « Logique et listes en Python ».
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
@@ -200,7 +200,7 @@ après les suites dans l'année. Il reste dans la préparation de Tle spé.
     - M'entraîner : `e7cfe442`, `252e85d9`, `df2538e5`, `b72fae4a`.
     - Me tester : `e7cfe442` (1 + q + … + qⁿ) ; à créer : de u₀ à uₙ ; de uₚ à uₘ ; somme écrite avec ses termes.
 
-**Modéliser une évolution : PROPOSÉ le 2026-12-28.** 6 modèles à créer.
+**Modéliser une évolution : validé par David le 2026-12-28.** 6 modèles à créer.
 
 27. Nature de la suite d'une situation
     - M'entraîner : `bb7ea1ae`, `5dadd081`, `c90fa022`, `70ace26c`.
@@ -219,7 +219,7 @@ après les suites dans l'année. Il reste dans la préparation de Tle spé.
 
 `70e682f9` et `f3100c29` (oui / non) ne servent pas : `c90fa022` pose la même question avec trois choix.
 
-**Logique et listes en Python : BROUILLON, pas encore proposé.** 9 modèles à créer. Le code écrit par l'élève est
+**Logique et listes en Python : PROPOSÉ le 2026-12-28.** 9 modèles à créer. Le code écrit par l'élève est
 corrigé par le site (exécuté dans le navigateur).
 
 32. « Pour tout », « il existe » sous-entendus
