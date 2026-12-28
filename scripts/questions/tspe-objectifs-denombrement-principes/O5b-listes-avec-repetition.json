@@ -127,8 +127,8 @@
 			],
 			"correction": {
 				"steps": [
-					"La première lettre a $6$ possibilités, chacune des ${{eval:k-1}}$ autres en a $26$.",
-					"$6\\times26^{ {{eval:k-1}} }={{eval:6*26^(k-1)}}$"
+					"La première lettre a $6$ possibilités, {{if:k==2|la seconde|chacune des deux autres}} en a $26$.",
+					"$6\\times26{{if:k==2||\\times26}}={{eval:6*26^(k-1)}}$"
 				]
 			},
 			"hint": "Commence par la place qui a une contrainte, puis compte les possibilités des autres."

@@ -229,7 +229,8 @@ modele('O5b-listes-avec-repetition', 'Compter des listes avec répétition : cas
                '$5\\times10^{ {{eval:k-1}} }={{eval:5*10^(k-1)}}$']),
         place('Un « mot » est formé de ${{k}}$ lettres de l\'alphabet, qui peuvent se répéter. Sa première lettre est une voyelle (a, e, i, o, u, y).\n\n'
               'Le nombre de mots possibles est $?$' + ENTIER + '.', 'k=3', '4056', 6, 26,
-              ['La première lettre a $6$ possibilités, chacune des ${{eval:k-1}}$ autres en a $26$.', '$6\\times26^{ {{eval:k-1}} }={{eval:6*26^(k-1)}}$'],
+              ['La première lettre a $6$ possibilités, {{if:k==2|la seconde|chacune des deux autres}} en a $26$.',
+               '$6\\times26{{if:k==2||\\times26}}={{eval:6*26^(k-1)}}$'],
               'k=2..3')], level=2, delay=90)
 
 # --- Objectif 6 -------------------------------------------------------------------------------

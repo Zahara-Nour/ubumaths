@@ -137,7 +137,7 @@ modele('O15a-somme-de-coefficients', 'Calculer une somme de coefficients binomia
        [M(SOM % ('0', '{{n}}'), 'n=5..12', [case('{{eval:2^n}}', *E15)],
           ['La somme compte les parties à $0$, $1$, …, ${{n}}$ éléments d\'un ensemble à ${{n}}$ éléments : toutes ses parties.', 'Elle vaut $2^{ {{n}} }={{eval:2^n}}$.'],
           H15, 'n=6', ['64']),
-        M('$$\\dbinom{ {{n}} }{0}+\\dbinom{ {{n}} }{1}+\\dbinom{ {{n}} }{2}+\\cdots+\\dbinom{ {{n}} }{ {{n}} }=?$$', 'n=6..12', [case('{{eval:2^n}}', *E15)],
+        M('$$\\dbinom{ {{n}} }{0}+\\dbinom{ {{n}} }{1}+\\cdots+\\dbinom{ {{n}} }{ {{n}} }=?$$', 'n=6..9', [case('{{eval:2^n}}', *E15)],
           ['La somme compte les parties à $0$, $1$, …, ${{n}}$ éléments d\'un ensemble à ${{n}}$ éléments : toutes ses parties.', 'Elle vaut $2^{ {{n}} }={{eval:2^n}}$.'],
           H15, 'n=8', ['256'])], consigne='Calcule.', level=2)
 

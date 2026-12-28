@@ -52,11 +52,11 @@
 			"hint": "Que compte cette somme, pour un ensemble à ${{n}}$ éléments ?"
 		},
 		{
-			"statement": "$$\\dbinom{ {{n}} }{0}+\\dbinom{ {{n}} }{1}+\\dbinom{ {{n}} }{2}+\\cdots+\\dbinom{ {{n}} }{ {{n}} }=?$$",
+			"statement": "$$\\dbinom{ {{n}} }{0}+\\dbinom{ {{n}} }{1}+\\cdots+\\dbinom{ {{n}} }{ {{n}} }=?$$",
 			"variables": [
 				{
 					"name": "n",
-					"expression": "6..12"
+					"expression": "6..9"
 				}
 			],
 			"conditions": [],
