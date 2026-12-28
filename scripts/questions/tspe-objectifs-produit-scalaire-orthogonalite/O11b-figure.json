@@ -1,0 +1,377 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-343"
+	},
+	"title": "Dire si deux vecteurs de l'espace sont orthogonaux : cas 2",
+	"description": "Sur une figure.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BD, CG\n```\n\n$\\overrightarrow{BD}$ et $\\overrightarrow{CG}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Ces vecteurs n'ont pas la même direction."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "Décompose les deux vecteurs avec les arêtes, puis développe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{CG}=\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BD}\\cdot\\overrightarrow{CG}=0$.",
+					"$\\overrightarrow{BD}$ et $\\overrightarrow{CG}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{orthogonaux} }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes, puis développe leur produit scalaire."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BH, AC\n```\n\n$\\overrightarrow{BH}$ et $\\overrightarrow{AC}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Ces vecteurs n'ont pas la même direction."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "Décompose les deux vecteurs avec les arêtes, puis développe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BH}\\cdot\\overrightarrow{AC}=0$.",
+					"$\\overrightarrow{BH}$ et $\\overrightarrow{AC}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{orthogonaux} }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes, puis développe leur produit scalaire."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BG, HA\n```\n\n$\\overrightarrow{BG}$ et $\\overrightarrow{HA}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonaux",
+							"message": "Calcule leur produit scalaire : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "Décompose les deux vecteurs avec les arêtes, puis développe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{HA}=-\\overrightarrow{BG}$.",
+					"$\\overrightarrow{BG}$ et $\\overrightarrow{HA}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{colinéaires} }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes, puis développe leur produit scalaire."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: EB, BD\n```\n\n$\\overrightarrow{EB}$ et $\\overrightarrow{BD}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonaux",
+							"message": "Calcule leur produit scalaire : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Ces vecteurs n'ont pas la même direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EB}=\\overrightarrow{AB}-\\overrightarrow{AE}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{EB}\\cdot\\overrightarrow{BD}=-16$.",
+					"$\\overrightarrow{EB}$ et $\\overrightarrow{BD}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{ni orthogonaux, ni colinéaires} }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes, puis développe leur produit scalaire."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BC\nvecteurs: DI, AJ\n```\n\n$\\overrightarrow{DI}$ et $\\overrightarrow{AJ}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Ces vecteurs n'ont pas la même direction."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "Décompose les deux vecteurs avec les arêtes, puis développe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DI}=\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}$ et $\\overrightarrow{AJ}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{DI}\\cdot\\overrightarrow{AJ}=0$.",
+					"$\\overrightarrow{DI}$ et $\\overrightarrow{AJ}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{orthogonaux} }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes, puis développe leur produit scalaire."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=5$, $AD=3$ et $AE=2$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: AC, BD\n```\n\n$\\overrightarrow{AC}$ et $\\overrightarrow{BD}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonaux",
+							"message": "Calcule leur produit scalaire : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Ces vecteurs n'ont pas la même direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=-16$.",
+					"$\\overrightarrow{AC}$ et $\\overrightarrow{BD}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{ni orthogonaux, ni colinéaires} }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes, puis développe leur produit scalaire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs avec les arêtes, puis développe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs avec les arêtes, puis développe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule leur produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs avec les arêtes, puis développe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonaux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule leur produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs n'ont pas la même direction."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs avec les arêtes, puis développe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonaux",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule leur produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs n'ont pas la même direction."
+			}
+		}
+	]
+}

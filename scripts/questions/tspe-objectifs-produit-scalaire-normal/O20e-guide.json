@@ -1,0 +1,642 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-358"
+	},
+	"title": "Reconnaître un ensemble de points de l'espace : pas à pas",
+	"description": "Guidé : tester la condition en trois points.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace, $AB=4$ et $I$ est le milieu de $[AB]$. On cherche l'ensemble des points $M$ tels que :\n\n$$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$$\n\nOn calcule d'abord le membre de gauche pour trois points.\n\nPour $M=A$ : $?$\n\nPour $M=B$ : $?$\n\nPour $M=I$ : $?$\n\nL'ensemble cherché est :\n\n```choix\nmelanger: non\n- le plan médiateur de $[AB]$\n- le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$\n- une sphère de centre $A$\n- la sphère de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Calcul à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Calcul à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+						},
+						{
+							"answer": "16",
+							"label": "Valeur à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plan médiateur",
+							"message": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+						},
+						{
+							"answer": "1",
+							"label": "Plan passant par A",
+							"message": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Sphère de centre A",
+							"message": "Sur cette sphère, seule la distance $AM$ compte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trouve $\\textcolor{{{color:primary.0}}}{ 0 }$ pour $A$, $\\textcolor{{{color:primary.0}}}{ 0 }$ pour $B$ et $\\textcolor{{{color:primary.0}}}{ -4 }$ pour $I$.",
+					"L'ensemble contient donc $A$ et $B$, mais pas le milieu.",
+					"C'est **la sphère de diamètre $[AB]$**."
+				]
+			},
+			"hint": "Un point est dans l'ensemble quand le calcul donne $0$. Quels points parmi $A$, $B$ et $I$ sont dans chaque ensemble proposé ?"
+		},
+		{
+			"statement": "Dans l'espace, $AB=6$ et $I$ est le milieu de $[AB]$. On cherche l'ensemble des points $M$ tels que :\n\n$$\\overrightarrow{AM}\\cdot\\overrightarrow{AB}=0$$\n\nOn calcule d'abord le membre de gauche pour trois points.\n\nPour $M=A$ : $?$\n\nPour $M=B$ : $?$\n\nPour $M=I$ : $?$\n\nL'ensemble cherché est :\n\n```choix\nmelanger: non\n- le plan médiateur de $[AB]$\n- le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$\n- une sphère de centre $A$\n- la sphère de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "36",
+							"label": "Calcul à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "36",
+					"expectedErrors": [
+						{
+							"answer": "-36",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+						},
+						{
+							"answer": "6",
+							"label": "Valeur à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "18",
+					"expectedErrors": [
+						{
+							"answer": "-18",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+						},
+						{
+							"answer": "36",
+							"label": "Valeur à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plan médiateur",
+							"message": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+						},
+						{
+							"answer": "2",
+							"label": "Sphère de centre A",
+							"message": "Sur cette sphère, seule la distance $AM$ compte."
+						},
+						{
+							"answer": "3",
+							"label": "Sphère de diamètre [AB]",
+							"message": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trouve $\\textcolor{{{color:primary.0}}}{ 0 }$ pour $A$, $\\textcolor{{{color:primary.0}}}{ 36 }$ pour $B$ et $\\textcolor{{{color:primary.0}}}{ 18 }$ pour $I$.",
+					"L'ensemble contient donc $A$, mais pas les autres.",
+					"C'est **le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$**."
+				]
+			},
+			"hint": "Un point est dans l'ensemble quand le calcul donne $0$. Quels points parmi $A$, $B$ et $I$ sont dans chaque ensemble proposé ?"
+		},
+		{
+			"statement": "Dans l'espace, $AB=2$ et $I$ est le milieu de $[AB]$. On cherche l'ensemble des points $M$ tels que :\n\n$$MA^2-MB^2=0$$\n\nOn calcule d'abord le membre de gauche pour trois points.\n\nPour $M=A$ : $?$\n\nPour $M=B$ : $?$\n\nPour $M=I$ : $?$\n\nL'ensemble cherché est :\n\n```choix\nmelanger: non\n- le plan médiateur de $[AB]$\n- le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$\n- une sphère de centre $A$\n- la sphère de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+						},
+						{
+							"answer": "2",
+							"label": "Valeur à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Calcul à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Plan passant par A",
+							"message": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Sphère de centre A",
+							"message": "Sur cette sphère, seule la distance $AM$ compte."
+						},
+						{
+							"answer": "3",
+							"label": "Sphère de diamètre [AB]",
+							"message": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trouve $\\textcolor{{{color:primary.0}}}{ -4 }$ pour $A$, $\\textcolor{{{color:primary.0}}}{ 4 }$ pour $B$ et $\\textcolor{{{color:primary.0}}}{ 0 }$ pour $I$.",
+					"L'ensemble contient donc $I$, mais pas les autres.",
+					"C'est **le plan médiateur de $[AB]$**."
+				]
+			},
+			"hint": "Un point est dans l'ensemble quand le calcul donne $0$. Quels points parmi $A$, $B$ et $I$ sont dans chaque ensemble proposé ?"
+		},
+		{
+			"statement": "Dans l'espace, $AB=4$ et $I$ est le milieu de $[AB]$. On cherche l'ensemble des points $M$ tels que :\n\n$$AM^2-16=0$$\n\nOn calcule d'abord le membre de gauche pour trois points.\n\nPour $M=A$ : $?$\n\nPour $M=B$ : $?$\n\nPour $M=I$ : $?$\n\nL'ensemble cherché est :\n\n```choix\nmelanger: non\n- le plan médiateur de $[AB]$\n- le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$\n- une sphère de centre $A$\n- la sphère de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-16",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Calcul à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-12",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+						},
+						{
+							"answer": "16",
+							"label": "Valeur à revoir",
+							"message": "Remplace $M$ par ce point, puis calcule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plan médiateur",
+							"message": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+						},
+						{
+							"answer": "1",
+							"label": "Plan passant par A",
+							"message": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+						},
+						{
+							"answer": "3",
+							"label": "Sphère de diamètre [AB]",
+							"message": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On trouve $\\textcolor{{{color:primary.0}}}{ -16 }$ pour $A$, $\\textcolor{{{color:primary.0}}}{ 0 }$ pour $B$ et $\\textcolor{{{color:primary.0}}}{ -12 }$ pour $I$.",
+					"L'ensemble contient donc $B$, mais pas les autres.",
+					"C'est **une sphère de centre $A$**."
+				]
+			},
+			"hint": "Un point est dans l'ensemble quand le calcul donne $0$. Quels points parmi $A$, $B$ et $I$ sont dans chaque ensemble proposé ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0", "-4", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["16", "0", "-4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "16", "-4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0", "4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+			}
+		},
+		{
+			"description": "Valeur à revoir",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0", "16", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Plan médiateur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0", "-4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0", "-4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+			}
+		},
+		{
+			"description": "Sphère de centre A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0", "-4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette sphère, seule la distance $AM$ compte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "36", "18", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["36", "36", "18", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-36", "18", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+			}
+		},
+		{
+			"description": "Valeur à revoir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "6", "18", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "36", "-18", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+			}
+		},
+		{
+			"description": "Valeur à revoir",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "36", "36", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Plan médiateur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "36", "18", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+			}
+		},
+		{
+			"description": "Sphère de centre A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "36", "18", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette sphère, seule la distance $AM$ compte."
+			}
+		},
+		{
+			"description": "Sphère de diamètre [AB]",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "36", "18", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-4", "4", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-4", "-4", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+			}
+		},
+		{
+			"description": "Valeur à revoir",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-4", "2", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-4", "4", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-4", "4", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+			}
+		},
+		{
+			"description": "Sphère de centre A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-4", "4", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette sphère, seule la distance $AM$ compte."
+			}
+		},
+		{
+			"description": "Sphère de diamètre [AB]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-4", "4", "0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-16", "0", "-12", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["16", "0", "-12", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+			}
+		},
+		{
+			"description": "Calcul à revoir",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-16", "16", "-12", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-16", "0", "12", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde le sens des vecteurs et l'ordre de la soustraction."
+			}
+		},
+		{
+			"description": "Valeur à revoir",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-16", "0", "16", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $M$ par ce point, puis calcule."
+			}
+		},
+		{
+			"description": "Plan médiateur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-16", "0", "-12", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-16", "0", "-12", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+			}
+		},
+		{
+			"description": "Sphère de diamètre [AB]",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-16", "0", "-12", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+			}
+		}
+	]
+}

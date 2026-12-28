@@ -1,0 +1,379 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-356"
+	},
+	"title": "Calculer la distance d'un point à une droite : cas 1",
+	"description": "Avec des coordonnées ; droite donnée par un point et un vecteur directeur.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ passant par $A(1\\,;\\,0\\,;\\,2)$, de vecteur directeur $\\vec{u}\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$, et le point $M(4\\,;\\,1\\,;\\,3)$. $H$ est le projeté orthogonal de $M$ sur $d$. Donne la valeur exacte.\n\nLa distance de $M$ à $d$ est $MH=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{11}",
+							"label": "Distance au point A",
+							"message": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "2\\sqrt{2}",
+							"label": "Longueur AH",
+							"message": "C'est la longueur $AH$, sur la droite."
+						},
+						{
+							"answer": "3",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AH}=t\\vec{u}$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$ : $t=\\dfrac{\\overrightarrow{AM}\\cdot\\vec{u}}{\\|\\vec{u}\\|^2}=\\dfrac{4}{2}=2$.",
+					"Donc $H(3\\,;\\,2\\,;\\,2)$ et $\\overrightarrow{MH}\\begin{pmatrix}-1\\\\1\\\\-1\\end{pmatrix}$.",
+					"$MH=\\sqrt{(-1)^2+1^2+(-1)^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{3} }$."
+				]
+			},
+			"hint": "Cherche d'abord le réel $t$ tel que $\\overrightarrow{AH}=t\\,\\vec{u}$, avec $\\overrightarrow{MH}$ orthogonal à $\\vec{u}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ passant par $A(0\\,;\\,1\\,;\\,-1)$, de vecteur directeur $\\vec{u}\\begin{pmatrix}1\\\\-1\\\\1\\end{pmatrix}$, et le point $M(3\\,;\\,1\\,;\\,-1)$. $H$ est le projeté orthogonal de $M$ sur $d$. Donne la valeur exacte.\n\nLa distance de $M$ à $d$ est $MH=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{6}",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Distance au point A",
+							"message": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "\\sqrt{3}",
+							"label": "Longueur AH",
+							"message": "C'est la longueur $AH$, sur la droite."
+						},
+						{
+							"answer": "6",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AH}=t\\vec{u}$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$ : $t=\\dfrac{\\overrightarrow{AM}\\cdot\\vec{u}}{\\|\\vec{u}\\|^2}=\\dfrac{3}{3}=1$.",
+					"Donc $H(1\\,;\\,0\\,;\\,0)$ et $\\overrightarrow{MH}\\begin{pmatrix}-2\\\\-1\\\\1\\end{pmatrix}$.",
+					"$MH=\\sqrt{(-2)^2+(-1)^2+1^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{6} }$."
+				]
+			},
+			"hint": "Cherche d'abord le réel $t$ tel que $\\overrightarrow{AH}=t\\,\\vec{u}$, avec $\\overrightarrow{MH}$ orthogonal à $\\vec{u}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ passant par $A(2\\,;\\,1\\,;\\,0)$, de vecteur directeur $\\vec{u}\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}$, et le point $M(1\\,;\\,4\\,;\\,-3)$. $H$ est le projeté orthogonal de $M$ sur $d$. Donne la valeur exacte.\n\nLa distance de $M$ à $d$ est $MH=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{14}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{19}",
+							"label": "Distance au point A",
+							"message": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "\\sqrt{5}",
+							"label": "Longueur AH",
+							"message": "C'est la longueur $AH$, sur la droite."
+						},
+						{
+							"answer": "14",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AH}=t\\vec{u}$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$ : $t=\\dfrac{\\overrightarrow{AM}\\cdot\\vec{u}}{\\|\\vec{u}\\|^2}=\\dfrac{-5}{5}=-1$.",
+					"Donc $H(0\\,;\\,1\\,;\\,-1)$ et $\\overrightarrow{MH}\\begin{pmatrix}-1\\\\-3\\\\2\\end{pmatrix}$.",
+					"$MH=\\sqrt{(-1)^2+(-3)^2+2^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{14} }$."
+				]
+			},
+			"hint": "Cherche d'abord le réel $t$ tel que $\\overrightarrow{AH}=t\\,\\vec{u}$, avec $\\overrightarrow{MH}$ orthogonal à $\\vec{u}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ passant par $A(-1\\,;\\,2\\,;\\,1)$, de vecteur directeur $\\vec{u}\\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}$, et le point $M(2\\,;\\,5\\,;\\,1)$. $H$ est le projeté orthogonal de $M$ sur $d$. Donne la valeur exacte.\n\nLa distance de $M$ à $d$ est $MH=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "3\\sqrt{2}",
+							"label": "Distance au point A",
+							"message": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "9",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AH}=t\\vec{u}$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$ : $t=\\dfrac{\\overrightarrow{AM}\\cdot\\vec{u}}{\\|\\vec{u}\\|^2}=\\dfrac{9}{9}=1$.",
+					"Donc $H(0\\,;\\,4\\,;\\,3)$ et $\\overrightarrow{MH}\\begin{pmatrix}-2\\\\-1\\\\2\\end{pmatrix}$.",
+					"$MH=\\sqrt{(-2)^2+(-1)^2+2^2}=\\textcolor{{{color:primary.0}}}{ 3 }$."
+				]
+			},
+			"hint": "Cherche d'abord le réel $t$ tel que $\\overrightarrow{AH}=t\\,\\vec{u}$, avec $\\overrightarrow{MH}$ orthogonal à $\\vec{u}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ passant par $A(3\\,;\\,0\\,;\\,1)$, de vecteur directeur $\\vec{u}\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}$, et le point $M(4\\,;\\,4\\,;\\,-1)$. $H$ est le projeté orthogonal de $M$ sur $d$. Donne la valeur exacte.\n\nLa distance de $M$ à $d$ est $MH=?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{21}",
+							"label": "Distance au point A",
+							"message": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+						},
+						{
+							"answer": "3\\sqrt{2}",
+							"label": "Longueur AH",
+							"message": "C'est la longueur $AH$, sur la droite."
+						},
+						{
+							"answer": "3",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AH}=t\\vec{u}$ et $\\overrightarrow{MH}\\cdot\\vec{u}=0$ : $t=\\dfrac{\\overrightarrow{AM}\\cdot\\vec{u}}{\\|\\vec{u}\\|^2}=\\dfrac{6}{2}=3$.",
+					"Donc $H(3\\,;\\,3\\,;\\,-2)$ et $\\overrightarrow{MH}\\begin{pmatrix}-1\\\\-1\\\\-1\\end{pmatrix}$.",
+					"$MH=\\sqrt{(-1)^2+(-1)^2+(-1)^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{3} }$."
+				]
+			},
+			"hint": "Cherche d'abord le réel $t$ tel que $\\overrightarrow{AH}=t\\,\\vec{u}$, avec $\\overrightarrow{MH}$ orthogonal à $\\vec{u}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance au point A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Longueur AH",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $AH$, sur la droite."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance au point A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Longueur AH",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $AH$, sur la droite."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{14}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance au point A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{19}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Longueur AH",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $AH$, sur la droite."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance au point A",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance au point A",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance $AM$ : elle ne se mesure pas perpendiculairement à la droite."
+			}
+		},
+		{
+			"description": "Longueur AH",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur $AH$, sur la droite."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance."
+			}
+		}
+	]
+}

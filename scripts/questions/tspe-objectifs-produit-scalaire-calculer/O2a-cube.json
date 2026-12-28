@@ -1,0 +1,394 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-342"
+	},
+	"title": "Calculer un produit scalaire sur une figure : cas 1",
+	"description": "Cube, arêtes et diagonales.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $3$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BA, BH\n```\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{BH}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "9",
+					"expectedErrors": [
+						{
+							"answer": "-9",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur dans sa décomposition."
+						},
+						{
+							"answer": "9\\sqrt{3}",
+							"label": "Produit des longueurs",
+							"message": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BA}=-\\overrightarrow{AB}$ et $\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BH}=AB^2=\\textcolor{{{color:primary.0}}}{ 9 }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes $[AB]$, $[AD]$ et $[AE]$, puis développe : beaucoup de produits sont nuls."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AC, CF\n```\n\n$\\overrightarrow{AC}\\cdot\\overrightarrow{CF}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-16",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur dans sa décomposition."
+						},
+						{
+							"answer": "32",
+							"label": "Produit des longueurs",
+							"message": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteurs crus orthogonaux",
+							"message": "Ces vecteurs ne sont pas orthogonaux : décompose-les pour le voir."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{CF}=-\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{AC}\\cdot\\overrightarrow{CF}=-AD^2=\\textcolor{{{color:primary.0}}}{ -16 }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes $[AB]$, $[AD]$ et $[AE]$, puis développe : beaucoup de produits sont nuls."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $6$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BH, EC\n```\n\n$\\overrightarrow{BH}\\cdot\\overrightarrow{EC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-36",
+					"expectedErrors": [
+						{
+							"answer": "36",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur dans sa décomposition."
+						},
+						{
+							"answer": "108",
+							"label": "Produit des longueurs",
+							"message": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteurs crus orthogonaux",
+							"message": "Ces vecteurs ne sont pas orthogonaux : décompose-les pour le voir."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{EC}=\\overrightarrow{AB}+\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BH}\\cdot\\overrightarrow{EC}=-AB^2+AD^2-AE^2=-36+36-36=\\textcolor{{{color:primary.0}}}{ -36 }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes $[AB]$, $[AD]$ et $[AE]$, puis développe : beaucoup de produits sont nuls."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $5$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BD, BE\n```\n\n$\\overrightarrow{BD}\\cdot\\overrightarrow{BE}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "-25",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur dans sa décomposition."
+						},
+						{
+							"answer": "50",
+							"label": "Produit des longueurs",
+							"message": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{BE}=-\\overrightarrow{AB}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BD}\\cdot\\overrightarrow{BE}=AB^2=\\textcolor{{{color:primary.0}}}{ 25 }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes $[AB]$, $[AD]$ et $[AE]$, puis développe : beaucoup de produits sont nuls."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $2$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AC, HF\n```\n\n$\\overrightarrow{AC}\\cdot\\overrightarrow{HF}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Produit des longueurs",
+							"message": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{HF}=\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{AC}\\cdot\\overrightarrow{HF}=AB^2-AD^2=4-4=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes $[AB]$, $[AD]$ et $[AE]$, puis développe : beaucoup de produits sont nuls."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $3$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BG, HA\n```\n\n$\\overrightarrow{BG}\\cdot\\overrightarrow{HA}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-18",
+					"expectedErrors": [
+						{
+							"answer": "18",
+							"label": "Signe",
+							"message": "Vérifie le sens de chaque vecteur dans sa décomposition."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteurs crus orthogonaux",
+							"message": "Ces vecteurs ne sont pas orthogonaux : décompose-les pour le voir."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BG}=\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{HA}=-\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BG}\\cdot\\overrightarrow{HA}=-AD^2-AE^2=-9-9=\\textcolor{{{color:primary.0}}}{ -18 }$."
+				]
+			},
+			"hint": "Écris les deux vecteurs avec les arêtes $[AB]$, $[AD]$ et $[AE]$, puis développe : beaucoup de produits sont nuls."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur dans sa décomposition."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["9\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur dans sa décomposition."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs ne sont pas orthogonaux : décompose-les pour le voir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur dans sa décomposition."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs ne sont pas orthogonaux : décompose-les pour le voir."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur dans sa décomposition."
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des longueurs",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le produit des longueurs : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur dans sa décomposition."
+			}
+		},
+		{
+			"description": "Vecteurs crus orthogonaux",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs ne sont pas orthogonaux : décompose-les pour le voir."
+			}
+		}
+	]
+}

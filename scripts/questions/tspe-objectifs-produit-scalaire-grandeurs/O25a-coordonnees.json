@@ -1,0 +1,364 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > angles",
+		"point": "TSPE-354"
+	},
+	"title": "Calculer un angle dans l'espace : cas 1",
+	"description": "Avec les coordonnées de trois points ; angle aigu ou obtus.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,0\\,;\\,2)$, $B(2\\,;\\,1\\,;\\,2)$ et $C(1\\,;\\,1\\,;\\,3)$.\n\nEn degrés, $\\widehat{BAC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "60",
+					"expectedErrors": [
+						{
+							"answer": "120",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "30",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=1$, $AB=\\sqrt{2}$ et $AC=\\sqrt{2}$.",
+					"$\\cos \\widehat{BAC}=\\dfrac{1}{2}$, donc $\\widehat{BAC}=\\textcolor{{{color:primary.0}}}{ 60 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(0\\,;\\,2\\,;\\,-1)$, $B(1\\,;\\,3\\,;\\,-1)$ et $C(-1\\,;\\,2\\,;\\,0)$.\n\nEn degrés, $\\widehat{BAC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "120",
+					"expectedErrors": [
+						{
+							"answer": "60",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "30",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}-1\\\\0\\\\1\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-1$, $AB=\\sqrt{2}$ et $AC=\\sqrt{2}$.",
+					"$\\cos \\widehat{BAC}=-\\dfrac{1}{2}$, donc $\\widehat{BAC}=\\textcolor{{{color:primary.0}}}{ 120 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(2\\,;\\,1\\,;\\,1)$, $B(4\\,;\\,2\\,;\\,2)$ et $C(3\\,;\\,2\\,;\\,1)$.\n\nEn degrés, $\\widehat{BAC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "30",
+					"expectedErrors": [
+						{
+							"answer": "150",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "60",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=3$, $AB=\\sqrt{6}$ et $AC=\\sqrt{2}$.",
+					"$\\cos \\widehat{BAC}=\\dfrac{\\sqrt{3}}{2}$, donc $\\widehat{BAC}=\\textcolor{{{color:primary.0}}}{ 30 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(-1\\,;\\,0\\,;\\,3)$, $B(-1\\,;\\,2\\,;\\,1)$ et $C(-1\\,;\\,-3\\,;\\,3)$.\n\nEn degrés, $\\widehat{BAC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "135",
+					"expectedErrors": [
+						{
+							"answer": "45",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}0\\\\2\\\\-2\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}0\\\\-3\\\\0\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-6$, $AB=2\\sqrt{2}$ et $AC=3$.",
+					"$\\cos \\widehat{BAC}=-\\dfrac{\\sqrt{2}}{2}$, donc $\\widehat{BAC}=\\textcolor{{{color:primary.0}}}{ 135 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(1\\,;\\,-2\\,;\\,0)$, $B(3\\,;\\,-1\\,;\\,-1)$ et $C(2\\,;\\,0\\,;\\,1)$.\n\nEn degrés, $\\widehat{BAC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "60",
+					"expectedErrors": [
+						{
+							"answer": "120",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "30",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}1\\\\2\\\\1\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=3$, $AB=\\sqrt{6}$ et $AC=\\sqrt{6}$.",
+					"$\\cos \\widehat{BAC}=\\dfrac{1}{2}$, donc $\\widehat{BAC}=\\textcolor{{{color:primary.0}}}{ 60 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A(3\\,;\\,1\\,;\\,0)$, $B(5\\,;\\,2\\,;\\,1)$ et $C(2\\,;\\,0\\,;\\,0)$.\n\nEn degrés, $\\widehat{BAC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "150",
+					"expectedErrors": [
+						{
+							"answer": "30",
+							"label": "Signe du cosinus",
+							"message": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+						},
+						{
+							"answer": "60",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}-1\\\\-1\\\\0\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-3$, $AB=\\sqrt{6}$ et $AC=\\sqrt{2}$.",
+					"$\\cos \\widehat{BAC}=-\\dfrac{\\sqrt{3}}{2}$, donc $\\widehat{BAC}=\\textcolor{{{color:primary.0}}}{ 150 }^\\circ$."
+				]
+			},
+			"hint": "Calcule le produit scalaire et les deux longueurs, puis le cosinus de l'angle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["120"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["135"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["150"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du produit scalaire : négatif, l'angle est obtus ; positif, il est aigu."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire donne le cosinus de l'angle, pas son sinus."
+			}
+		}
+	]
+}

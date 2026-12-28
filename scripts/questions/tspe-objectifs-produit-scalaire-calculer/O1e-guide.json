@@ -1,0 +1,388 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-342"
+	},
+	"title": "Calculer un produit scalaire avec des longueurs et un angle : pas à pas",
+	"description": "Guidé : le cosinus, puis le produit.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|=5$, $\\|\\vec{v}\\|=8$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $60^\\circ$. Donne les valeurs exactes.\n\n$\\cos 60^\\circ=?$\n\nDonc $\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "-\\dfrac{1}{2}",
+							"label": "Signe du cosinus",
+							"message": "Compare l'angle à un angle droit : le cosinus est positif s'il est aigu, négatif s'il est obtus."
+						},
+						{
+							"answer": "\\dfrac{\\sqrt{3}}{2}",
+							"label": "Sinus au lieu de cosinus",
+							"message": "C'est le sinus de cet angle, pas son cosinus."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "20",
+					"expectedErrors": [
+						{
+							"answer": "-20",
+							"label": "Signe",
+							"message": "Garde le signe du cosinus."
+						},
+						{
+							"answer": "40",
+							"label": "Cosinus oublié",
+							"message": "Multiplie aussi par le cosinus que tu viens d'écrire."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos 60^\\circ=\\textcolor{{{color:primary.0}}}{ \\dfrac{1}{2} }$.",
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, où $\\theta$ est l'angle entre les deux vecteurs.",
+					"$\\vec{u}\\cdot\\vec{v}=5\\times8\\times\\dfrac{1}{2}=\\textcolor{{{color:primary.0}}}{ 20 }$."
+				]
+			},
+			"hint": "L'angle est-il aigu ou obtus ? Cela donne le signe du cosinus."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|=3$, $\\|\\vec{v}\\|=6$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $120^\\circ$. Donne les valeurs exactes.\n\n$\\cos 120^\\circ=?$\n\nDonc $\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{1}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{2}",
+							"label": "Signe du cosinus",
+							"message": "Compare l'angle à un angle droit : le cosinus est positif s'il est aigu, négatif s'il est obtus."
+						},
+						{
+							"answer": "\\dfrac{\\sqrt{3}}{2}",
+							"label": "Sinus au lieu de cosinus",
+							"message": "C'est le sinus de cet angle, pas son cosinus."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-9",
+					"expectedErrors": [
+						{
+							"answer": "9",
+							"label": "Signe",
+							"message": "Garde le signe du cosinus."
+						},
+						{
+							"answer": "18",
+							"label": "Cosinus oublié",
+							"message": "Multiplie aussi par le cosinus que tu viens d'écrire."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos 120^\\circ=\\textcolor{{{color:primary.0}}}{ -\\dfrac{1}{2} }$.",
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, où $\\theta$ est l'angle entre les deux vecteurs.",
+					"$\\vec{u}\\cdot\\vec{v}=3\\times6\\times\\left(-\\dfrac{1}{2}\\right)=\\textcolor{{{color:primary.0}}}{ -9 }$."
+				]
+			},
+			"hint": "L'angle est-il aigu ou obtus ? Cela donne le signe du cosinus."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|=4$, $\\|\\vec{v}\\|=7$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $45^\\circ$. Donne les valeurs exactes.\n\n$\\cos 45^\\circ=?$\n\nDonc $\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{\\sqrt{2}}{2}",
+					"expectedErrors": [
+						{
+							"answer": "-\\dfrac{\\sqrt{2}}{2}",
+							"label": "Signe du cosinus",
+							"message": "Compare l'angle à un angle droit : le cosinus est positif s'il est aigu, négatif s'il est obtus."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "14\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "-14\\sqrt{2}",
+							"label": "Signe",
+							"message": "Garde le signe du cosinus."
+						},
+						{
+							"answer": "28",
+							"label": "Cosinus oublié",
+							"message": "Multiplie aussi par le cosinus que tu viens d'écrire."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos 45^\\circ=\\textcolor{{{color:primary.0}}}{ \\dfrac{\\sqrt{2}}{2} }$.",
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, où $\\theta$ est l'angle entre les deux vecteurs.",
+					"$\\vec{u}\\cdot\\vec{v}=4\\times7\\times\\dfrac{\\sqrt{2}}{2}=\\textcolor{{{color:primary.0}}}{ 14\\sqrt{2} }$."
+				]
+			},
+			"hint": "L'angle est-il aigu ou obtus ? Cela donne le signe du cosinus."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|=2$, $\\|\\vec{v}\\|=5$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $150^\\circ$. Donne les valeurs exactes.\n\n$\\cos 150^\\circ=?$\n\nDonc $\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{\\sqrt{3}}{2}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{\\sqrt{3}}{2}",
+							"label": "Signe du cosinus",
+							"message": "Compare l'angle à un angle droit : le cosinus est positif s'il est aigu, négatif s'il est obtus."
+						},
+						{
+							"answer": "\\dfrac{1}{2}",
+							"label": "Sinus au lieu de cosinus",
+							"message": "C'est le sinus de cet angle, pas son cosinus."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-5\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "5\\sqrt{3}",
+							"label": "Signe",
+							"message": "Garde le signe du cosinus."
+						},
+						{
+							"answer": "10",
+							"label": "Cosinus oublié",
+							"message": "Multiplie aussi par le cosinus que tu viens d'écrire."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos 150^\\circ=\\textcolor{{{color:primary.0}}}{ -\\dfrac{\\sqrt{3}}{2} }$.",
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, où $\\theta$ est l'angle entre les deux vecteurs.",
+					"$\\vec{u}\\cdot\\vec{v}=2\\times5\\times\\left(-\\dfrac{\\sqrt{3}}{2}\\right)=\\textcolor{{{color:primary.0}}}{ -5\\sqrt{3} }$."
+				]
+			},
+			"hint": "L'angle est-il aigu ou obtus ? Cela donne le signe du cosinus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\dfrac{1}{2}", "20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-\\dfrac{1}{2}", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'angle à un angle droit : le cosinus est positif s'il est aigu, négatif s'il est obtus."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{3}}{2}", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le sinus de cet angle, pas son cosinus."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\dfrac{1}{2}", "-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du cosinus."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\dfrac{1}{2}", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi par le cosinus que tu viens d'écrire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-\\dfrac{1}{2}", "-9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{1}{2}", "-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'angle à un angle droit : le cosinus est positif s'il est aigu, négatif s'il est obtus."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{3}}{2}", "-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le sinus de cet angle, pas son cosinus."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-\\dfrac{1}{2}", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du cosinus."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-\\dfrac{1}{2}", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi par le cosinus que tu viens d'écrire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{2}}{2}", "14\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-\\dfrac{\\sqrt{2}}{2}", "14\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'angle à un angle droit : le cosinus est positif s'il est aigu, négatif s'il est obtus."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{2}}{2}", "-14\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du cosinus."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{2}}{2}", "28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi par le cosinus que tu viens d'écrire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-\\dfrac{\\sqrt{3}}{2}", "-5\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{\\sqrt{3}}{2}", "-5\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare l'angle à un angle droit : le cosinus est positif s'il est aigu, négatif s'il est obtus."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{1}{2}", "-5\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le sinus de cet angle, pas son cosinus."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-\\dfrac{\\sqrt{3}}{2}", "5\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du cosinus."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-\\dfrac{\\sqrt{3}}{2}", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi par le cosinus que tu viens d'écrire."
+			}
+		}
+	]
+}

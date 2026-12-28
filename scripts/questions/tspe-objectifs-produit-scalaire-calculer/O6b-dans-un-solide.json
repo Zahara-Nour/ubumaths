@@ -1,0 +1,384 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-342"
+	},
+	"title": "Choisir l'expression du produit scalaire adaptée aux données : cas 2",
+	"description": "Données dans un solide.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $3$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AC, BG\n```\n\nPour calculer $\\overrightarrow{AC}\\cdot\\overrightarrow{BG}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "1",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+						},
+						{
+							"answer": "2",
+							"label": "Cosinus",
+							"message": "L'angle entre ces deux vecteurs n'est pas donné : il faudrait d'abord le calculer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit chaque vecteur avec des arêtes perpendiculaires : presque tous les produits sont nuls.",
+					"On choisit donc **la décomposition des vecteurs avec des arêtes perpendiculaires**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=5$, $AD=3$ et $AE=2$. $I$ est le milieu de $[CG]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu CG\nvecteurs: AI, AF\n```\n\nPour calculer $\\overrightarrow{AI}\\cdot\\overrightarrow{AF}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "1",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+						},
+						{
+							"answer": "2",
+							"label": "Cosinus",
+							"message": "L'angle entre ces deux vecteurs n'est pas donné : il faudrait d'abord le calculer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit chaque vecteur avec des arêtes perpendiculaires : presque tous les produits sont nuls.",
+					"On choisit donc **la décomposition des vecteurs avec des arêtes perpendiculaires**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		},
+		{
+			"statement": "$SABCD$ est une pyramide.\n\n```solide\nforme: pyramide carree 4 4\nsommets: S A B C D\n```\n\nOn connaît $SA=5$, $SB=6$ et $\\widehat{ASB}=40^\\circ$.\n\nPour calculer $\\overrightarrow{SA}\\cdot\\overrightarrow{SB}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "1",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+						},
+						{
+							"answer": "3",
+							"label": "Décomposition",
+							"message": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$.",
+					"On choisit donc **celle avec deux normes et le cosinus d'un angle**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		},
+		{
+			"statement": "$SABCD$ est une pyramide.\n\n```solide\nforme: pyramide carree 4 4\nsommets: S A B C D\n```\n\nOn connaît $SA=5$, $SC=6$ et $AC=7$.\n\nPour calculer $\\overrightarrow{SA}\\cdot\\overrightarrow{SC}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "2",
+							"label": "Cosinus",
+							"message": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+						},
+						{
+							"answer": "3",
+							"label": "Décomposition",
+							"message": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré d'une norme : $\\|\\vec{u}+\\vec{v}\\|^2$ ou $\\|\\vec{u}-\\vec{v}\\|^2$.",
+					"On choisit donc **celle avec trois normes**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		},
+		{
+			"statement": "$SABCD$ est une pyramide.\n\n```solide\nforme: pyramide carree 4 4\nsommets: S A B C D\n```\n\nDans un repère orthonormé, on connaît les coordonnées de $S$, $A$, $B$ et $C$.\n\nPour calculer $\\overrightarrow{SA}\\cdot\\overrightarrow{BC}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+						},
+						{
+							"answer": "2",
+							"label": "Cosinus",
+							"message": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+						},
+						{
+							"answer": "3",
+							"label": "Décomposition",
+							"message": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coordonnées donnent directement le produit scalaire : $xx'+yy'+zz'$.",
+					"On choisit donc **celle avec les coordonnées**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle entre ces deux vecteurs n'est pas donné : il faudrait d'abord le calculer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle entre ces deux vecteurs n'est pas donné : il faudrait d'abord le calculer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+			}
+		},
+		{
+			"description": "Décomposition",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Décomposition",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Décomposition",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+			}
+		}
+	]
+}

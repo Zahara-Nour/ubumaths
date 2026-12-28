@@ -1,0 +1,446 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-353"
+	},
+	"title": "Dire si deux plans sont perpendiculaires : cas 2",
+	"description": "Sur une figure.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ACG), (BDG)\n```\n\nLes plans $(ACG)$ et $(BDG)$ sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BD}$ est normal au plan $(ACG)$ et $\\overrightarrow{EC}$ est normal au plan $(BDG)$.",
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{EC}=\\overrightarrow{AB}+\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BD}\\cdot\\overrightarrow{EC}=0$.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{perpendiculaires} }$."
+				]
+			},
+			"hint": "Trouve dans le cube un vecteur normal à chaque plan, puis compare-les."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABC), (ABG)\n```\n\nLes plans $(ABC)$ et $(ABG)$ sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AE}$ est normal au plan $(ABC)$ et $\\overrightarrow{DE}$ est normal au plan $(ABG)$.",
+					"$\\overrightarrow{DE}=-\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{AE}\\cdot\\overrightarrow{DE}=16$.",
+					"Ils ne sont ni orthogonaux, ni colinéaires.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{sécants, mais pas perpendiculaires} }$."
+				]
+			},
+			"hint": "Trouve dans le cube un vecteur normal à chaque plan, puis compare-les."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (BDG), (AFH)\n```\n\nLes plans $(BDG)$ et $(AFH)$ sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EC}$ est normal au plan $(BDG)$ et au plan $(AFH)$.",
+					"Ils ont un même vecteur normal.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{parallèles} }$."
+				]
+			},
+			"hint": "Trouve dans le cube un vecteur normal à chaque plan, puis compare-les."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ACG), (BDH)\n```\n\nLes plans $(ACG)$ et $(BDH)$ sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BD}$ est normal au plan $(ACG)$ et $\\overrightarrow{AC}$ est normal au plan $(BDH)$.",
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{BD}\\cdot\\overrightarrow{AC}=0$.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{perpendiculaires} }$."
+				]
+			},
+			"hint": "Trouve dans le cube un vecteur normal à chaque plan, puis compare-les."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABC), (BDG)\n```\n\nLes plans $(ABC)$ et $(BDG)$ sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Perpendiculaires",
+							"message": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AE}$ est normal au plan $(ABC)$ et $\\overrightarrow{EC}$ est normal au plan $(BDG)$.",
+					"$\\overrightarrow{EC}=\\overrightarrow{AB}+\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{AE}\\cdot\\overrightarrow{EC}=-16$.",
+					"Ils ne sont ni orthogonaux, ni colinéaires.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{sécants, mais pas perpendiculaires} }$."
+				]
+			},
+			"hint": "Trouve dans le cube un vecteur normal à chaque plan, puis compare-les."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABG), (BCF)\n```\n\nLes plans $(ABG)$ et $(BCF)$ sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DE}$ est normal au plan $(ABG)$ et $\\overrightarrow{AB}$ est normal au plan $(BCF)$.",
+					"$\\overrightarrow{DE}=-\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{DE}\\cdot\\overrightarrow{AB}=0$.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{perpendiculaires} }$."
+				]
+			},
+			"hint": "Trouve dans le cube un vecteur normal à chaque plan, puis compare-les."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABG), (CDE)\n```\n\nLes plans $(ABG)$ et $(CDE)$ sont :\n\n```choix\nmelanger: non\n- perpendiculaires\n- parallèles\n- sécants, mais pas perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Les vecteurs normaux ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Sécants seulement",
+							"message": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DE}$ est normal au plan $(ABG)$ et $\\overrightarrow{BG}$ est normal au plan $(CDE)$.",
+					"$\\overrightarrow{DE}=-\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{BG}=\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes $[AB]$, $[AD]$ et $[AE]$ sont perpendiculaires deux à deux : seuls les carrés restent.",
+					"$\\overrightarrow{DE}\\cdot\\overrightarrow{BG}=0$.",
+					"Les plans sont $\\textcolor{{{color:primary.0}}}{ \\text{perpendiculaires} }$."
+				]
+			},
+			"hint": "Trouve dans le cube un vecteur normal à chaque plan, puis compare-les."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Perpendiculaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule le produit scalaire de deux vecteurs normaux : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs normaux ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Sécants seulement",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare à nouveau les vecteurs normaux : ils sont orthogonaux ou colinéaires."
+			}
+		}
+	]
+}

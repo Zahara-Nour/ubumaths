@@ -1,0 +1,371 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-344"
+	},
+	"title": "Dire si une base ou un repère de l'espace est orthonormé : cas 1",
+	"description": "Sur un cube ou un pavé droit.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $1$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BA, BC, BF\n```\n\nLa base $(\\overrightarrow{BA}\\,;\\,\\overrightarrow{BC}\\,;\\,\\overrightarrow{BF})$ est :\n\n```choix\nmelanger: non\n- orthonormée\n- orthogonale, mais pas orthonormée\n- ni orthonormée, ni orthogonale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Orthogonal seulement",
+							"message": "Vérifie les angles droits, puis chaque norme."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Vérifie à nouveau les angles : ils sont droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois vecteurs sont orthogonaux deux à deux.",
+					"Leurs trois normes sont égales à $1$.",
+					"La base est $\\textcolor{{{color:primary.0}}}{ \\text{orthonormée} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $2$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: DA, DC, DH\n```\n\nLe repère $(D\\,;\\,\\overrightarrow{DA}\\,;\\,\\overrightarrow{DC}\\,;\\,\\overrightarrow{DH})$ est :\n\n```choix\nmelanger: non\n- orthonormé\n- orthogonal, mais pas orthonormé\n- ni orthonormé, ni orthogonal\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthonormé",
+							"message": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Vérifie à nouveau les angles : ils sont droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois vecteurs sont orthogonaux deux à deux.",
+					"Mais $DA=2$ : ce vecteur n'est pas de norme $1$.",
+					"Le repère est $\\textcolor{{{color:primary.0}}}{ \\text{orthogonal, mais pas orthonormé} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $1$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AB, AC, AE\n```\n\nLe repère $(A\\,;\\,\\overrightarrow{AB}\\,;\\,\\overrightarrow{AC}\\,;\\,\\overrightarrow{AE})$ est :\n\n```choix\nmelanger: non\n- orthonormé\n- orthogonal, mais pas orthonormé\n- ni orthonormé, ni orthogonal\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthonormé",
+							"message": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+						},
+						{
+							"answer": "1",
+							"label": "Orthogonal seulement",
+							"message": "Vérifie les angles droits, puis chaque norme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ ne sont pas orthogonaux.",
+					"Le repère est $\\textcolor{{{color:primary.0}}}{ \\text{ni orthonormé, ni orthogonal} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $2$. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[AE]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu AE\nvecteurs: AI, AJ, AK\n```\n\nLe repère $(A\\,;\\,\\overrightarrow{AI}\\,;\\,\\overrightarrow{AJ}\\,;\\,\\overrightarrow{AK})$ est :\n\n```choix\nmelanger: non\n- orthonormé\n- orthogonal, mais pas orthonormé\n- ni orthonormé, ni orthogonal\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Orthogonal seulement",
+							"message": "Vérifie les angles droits, puis chaque norme."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Vérifie à nouveau les angles : ils sont droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois vecteurs sont orthogonaux deux à deux.",
+					"Leurs trois normes sont égales à $1$.",
+					"Le repère est $\\textcolor{{{color:primary.0}}}{ \\text{orthonormé} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=2$, $AD=1$ et $AE=1$.\n\n```solide\nforme: pave 2 1 1\nsommets: A B C D E F G H\nvecteurs: CB, CD, CG\n```\n\nLa base $(\\overrightarrow{CB}\\,;\\,\\overrightarrow{CD}\\,;\\,\\overrightarrow{CG})$ est :\n\n```choix\nmelanger: non\n- orthonormée\n- orthogonale, mais pas orthonormée\n- ni orthonormée, ni orthogonale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthonormé",
+							"message": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Vérifie à nouveau les angles : ils sont droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois vecteurs sont orthogonaux deux à deux.",
+					"Mais $CD=2$ : ce vecteur n'est pas de norme $1$.",
+					"La base est $\\textcolor{{{color:primary.0}}}{ \\text{orthogonale, mais pas orthonormée} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $1$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BD, BC, BF\n```\n\nLa base $(\\overrightarrow{BD}\\,;\\,\\overrightarrow{BC}\\,;\\,\\overrightarrow{BF})$ est :\n\n```choix\nmelanger: non\n- orthonormée\n- orthogonale, mais pas orthonormée\n- ni orthonormée, ni orthogonale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthonormé",
+							"message": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+						},
+						{
+							"answer": "1",
+							"label": "Orthogonal seulement",
+							"message": "Vérifie les angles droits, puis chaque norme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BD}$ et $\\overrightarrow{BC}$ ne sont pas orthogonaux.",
+					"La base est $\\textcolor{{{color:primary.0}}}{ \\text{ni orthonormée, ni orthogonale} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonal seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les angles droits, puis chaque norme."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie à nouveau les angles : ils sont droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthonormé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie à nouveau les angles : ils sont droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthonormé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+			}
+		},
+		{
+			"description": "Orthogonal seulement",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les angles droits, puis chaque norme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonal seulement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les angles droits, puis chaque norme."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie à nouveau les angles : ils sont droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthonormé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie à nouveau les angles : ils sont droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthonormé",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+			}
+		},
+		{
+			"description": "Orthogonal seulement",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les angles droits, puis chaque norme."
+			}
+		}
+	]
+}

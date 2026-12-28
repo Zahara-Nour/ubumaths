@@ -1,0 +1,575 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-555"
+	},
+	"title": "Calculer un produit scalaire avec les règles de calcul : cas 2",
+	"description": "Produit de deux combinaisons, avec des normes à élever au carré.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{n}}$, $\\|\\vec{v}\\|={{m}}$ et $\\vec{u}\\cdot\\vec{v}={{p}}$.\n\n$\\left({{a}}\\vec{u}+\\vec{v}\\right)\\cdot\\left(\\vec{u}-{{a}}\\vec{v}\\right)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"abs(p) < n*m",
+				"(1-a*a) != 0",
+				"((a)*n^2+(1-a*a)*p+(-a)*m^2)-((a)*n+(1-a*a)*p+(-a)*m) != 0",
+				"((a)*n+(1-a*a)*p+(-a)*m)-((a)*n^2+(-a)*m^2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*n^2+(1-a*a)*p+(-a)*m^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)*n+(1-a*a)*p+(-a)*m}}",
+							"label": "Normes non élevées au carré",
+							"message": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+						},
+						{
+							"answer": "{{eval:(a)*n^2+(-a)*m^2}}",
+							"label": "Produits croisés oubliés",
+							"message": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : on obtient ${{a}}\\|\\vec{u}\\|^2{{eval:1-a*a;+}}\\,\\vec{u}\\cdot\\vec{v}-{{a}}\\|\\vec{v}\\|^2$.",
+					"${{a}}\\times{{n}}^2{{eval:1-a*a;+}}\\times{{p;()}}-{{a}}\\times{{m}}^2=\\textcolor{{{color:primary.0}}}{ {{eval:(a)*n^2+(1-a*a)*p+(-a)*m^2}} }$."
+				]
+			},
+			"hint": "Développe comme avec des nombres, puis remplace chaque produit scalaire par sa valeur."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{n}}$, $\\|\\vec{v}\\|={{m}}$ et $\\vec{u}\\cdot\\vec{v}={{p}}$.\n\n$\\left({{a}}\\vec{u}+\\vec{v}\\right)\\cdot\\left(\\vec{u}+\\vec{v}\\right)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"abs(p) < n*m",
+				"(a+1) != 0",
+				"((a)*n^2+(a+1)*p+(1)*m^2)-((a)*n+(a+1)*p+(1)*m) != 0",
+				"((a)*n+(a+1)*p+(1)*m)-((a)*n^2+(1)*m^2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*n^2+(a+1)*p+(1)*m^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)*n+(a+1)*p+(1)*m}}",
+							"label": "Normes non élevées au carré",
+							"message": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+						},
+						{
+							"answer": "{{eval:(a)*n^2+(1)*m^2}}",
+							"label": "Produits croisés oubliés",
+							"message": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : on obtient ${{a}}\\|\\vec{u}\\|^2{{eval:a+1;+}}\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"${{a}}\\times{{n}}^2{{eval:a+1;+}}\\times{{p;()}}+{{m}}^2=\\textcolor{{{color:primary.0}}}{ {{eval:(a)*n^2+(a+1)*p+(1)*m^2}} }$."
+				]
+			},
+			"hint": "Développe comme avec des nombres, puis remplace chaque produit scalaire par sa valeur."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{n}}$, $\\|\\vec{v}\\|={{m}}$ et $\\vec{u}\\cdot\\vec{v}={{p}}$.\n\n$\\left(\\vec{u}-{{a}}\\vec{v}\\right)\\cdot\\left(\\vec{u}+\\vec{v}\\right)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"abs(p) < n*m",
+				"(1-a) != 0",
+				"((1)*n^2+(1-a)*p+(-a)*m^2)-((1)*n+(1-a)*p+(-a)*m) != 0",
+				"((1)*n+(1-a)*p+(-a)*m)-((1)*n^2+(-a)*m^2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1)*n^2+(1-a)*p+(-a)*m^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1)*n+(1-a)*p+(-a)*m}}",
+							"label": "Normes non élevées au carré",
+							"message": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+						},
+						{
+							"answer": "{{eval:(1)*n^2+(-a)*m^2}}",
+							"label": "Produits croisés oubliés",
+							"message": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : on obtient $\\|\\vec{u}\\|^2{{eval:1-a;+}}\\,\\vec{u}\\cdot\\vec{v}-{{a}}\\|\\vec{v}\\|^2$.",
+					"${{n}}^2{{eval:1-a;+}}\\times{{p;()}}-{{a}}\\times{{m}}^2=\\textcolor{{{color:primary.0}}}{ {{eval:(1)*n^2+(1-a)*p+(-a)*m^2}} }$."
+				]
+			},
+			"hint": "Développe comme avec des nombres, puis remplace chaque produit scalaire par sa valeur."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{n}}$, $\\|\\vec{v}\\|={{m}}$ et $\\vec{u}\\cdot\\vec{v}={{p}}$.\n\n$\\left({{a}}\\vec{u}-\\vec{v}\\right)\\cdot\\left(\\vec{u}-\\vec{v}\\right)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..12;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"abs(p) < n*m",
+				"(-a-1) != 0",
+				"((a)*n^2+(-a-1)*p+(1)*m^2)-((a)*n+(-a-1)*p+(1)*m) != 0",
+				"((a)*n+(-a-1)*p+(1)*m)-((a)*n^2+(1)*m^2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a)*n^2+(-a-1)*p+(1)*m^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)*n+(-a-1)*p+(1)*m}}",
+							"label": "Normes non élevées au carré",
+							"message": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+						},
+						{
+							"answer": "{{eval:(a)*n^2+(1)*m^2}}",
+							"label": "Produits croisés oubliés",
+							"message": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : on obtient ${{a}}\\|\\vec{u}\\|^2{{eval:-a-1;+}}\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"${{a}}\\times{{n}}^2{{eval:-a-1;+}}\\times{{p;()}}+{{m}}^2=\\textcolor{{{color:primary.0}}}{ {{eval:(a)*n^2+(-a-1)*p+(1)*m^2}} }$."
+				]
+			},
+			"hint": "Développe comme avec des nombres, puis remplace chaque produit scalaire par sa valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Normes non élevées au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["-83"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Normes non élevées au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["-59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["-27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Normes non élevées au carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["101"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Normes non élevées au carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Normes non élevées au carré",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["-73"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Normes non élevées au carré",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["-59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Normes non élevées au carré",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3",
+				"m": "2",
+				"p": "-4",
+				"a": "2"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Normes non élevées au carré",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire d'un vecteur par lui-même est le carré de sa norme."
+			}
+		},
+		{
+			"description": "Produits croisés oubliés",
+			"variationIndex": 3,
+			"variables": {
+				"n": "4",
+				"m": "5",
+				"p": "7",
+				"a": "3"
+			},
+			"answers": ["73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les produits de $\\vec{u}$ et $\\vec{v}$ : développe avec quatre produits."
+			}
+		}
+	]
+}

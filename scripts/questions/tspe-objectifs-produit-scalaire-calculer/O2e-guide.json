@@ -1,0 +1,427 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-342"
+	},
+	"title": "Calculer un produit scalaire sur une figure : pas à pas",
+	"description": "Guidé : relation de Chasles, puis deux produits scalaires simples.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $3$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BA, BH\n```\n\nPar la relation de Chasles, $\\overrightarrow{BH}=\\overrightarrow{BA}+\\overrightarrow{AH}$.\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{BA}=?$\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{AH}=?$\n\nDonc $\\overrightarrow{BA}\\cdot\\overrightarrow{BH}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "9",
+					"expectedErrors": [
+						{
+							"answer": "-9",
+							"label": "Signe",
+							"message": "Compare le sens des deux vecteurs."
+						},
+						{
+							"answer": "0",
+							"label": "Confusion avec orthogonaux",
+							"message": "Ces vecteurs sont colinéaires, pas orthogonaux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "9",
+							"label": "Orthogonalité non vue",
+							"message": "Regarde l'angle entre ces deux vecteurs : il est droit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "9",
+					"expectedErrors": [
+						{
+							"answer": "-9",
+							"label": "Signe",
+							"message": "Ajoute les deux résultats en gardant leurs signes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BA}$ et $\\overrightarrow{BA}$ sont colinéaires (même vecteur) : $\\overrightarrow{BA}\\cdot\\overrightarrow{BA}=\\textcolor{{{color:primary.0}}}{ 9 }$.",
+					"$\\overrightarrow{BA}$ et $\\overrightarrow{AH}$ sont orthogonaux : $\\overrightarrow{BA}\\cdot\\overrightarrow{AH}=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BH}=9+0=\\textcolor{{{color:primary.0}}}{ 9 }$."
+				]
+			},
+			"hint": "Dans chaque produit, regarde si les vecteurs sont colinéaires ou orthogonaux."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AE, EC\n```\n\nPar la relation de Chasles, $\\overrightarrow{EC}=\\overrightarrow{EA}+\\overrightarrow{AC}$.\n\n$\\overrightarrow{AE}\\cdot\\overrightarrow{EA}=?$\n\n$\\overrightarrow{AE}\\cdot\\overrightarrow{AC}=?$\n\nDonc $\\overrightarrow{AE}\\cdot\\overrightarrow{EC}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-16",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Signe",
+							"message": "Compare le sens des deux vecteurs."
+						},
+						{
+							"answer": "0",
+							"label": "Confusion avec orthogonaux",
+							"message": "Ces vecteurs sont colinéaires, pas orthogonaux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Orthogonalité non vue",
+							"message": "Regarde l'angle entre ces deux vecteurs : il est droit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-16",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Signe",
+							"message": "Ajoute les deux résultats en gardant leurs signes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AE}$ et $\\overrightarrow{EA}$ sont colinéaires (vecteurs opposés) : $\\overrightarrow{AE}\\cdot\\overrightarrow{EA}=\\textcolor{{{color:primary.0}}}{ -16 }$.",
+					"$\\overrightarrow{AE}$ et $\\overrightarrow{AC}$ sont orthogonaux : $\\overrightarrow{AE}\\cdot\\overrightarrow{AC}=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{AE}\\cdot\\overrightarrow{EC}=-16+0=\\textcolor{{{color:primary.0}}}{ -16 }$."
+				]
+			},
+			"hint": "Dans chaque produit, regarde si les vecteurs sont colinéaires ou orthogonaux."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $5$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AD, BH\n```\n\nPar la relation de Chasles, $\\overrightarrow{BH}=\\overrightarrow{BC}+\\overrightarrow{CH}$.\n\n$\\overrightarrow{AD}\\cdot\\overrightarrow{BC}=?$\n\n$\\overrightarrow{AD}\\cdot\\overrightarrow{CH}=?$\n\nDonc $\\overrightarrow{AD}\\cdot\\overrightarrow{BH}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "-25",
+							"label": "Signe",
+							"message": "Compare le sens des deux vecteurs."
+						},
+						{
+							"answer": "0",
+							"label": "Confusion avec orthogonaux",
+							"message": "Ces vecteurs sont colinéaires, pas orthogonaux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Orthogonalité non vue",
+							"message": "Regarde l'angle entre ces deux vecteurs : il est droit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "-25",
+							"label": "Signe",
+							"message": "Ajoute les deux résultats en gardant leurs signes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AD}$ et $\\overrightarrow{BC}$ sont colinéaires (même vecteur) : $\\overrightarrow{AD}\\cdot\\overrightarrow{BC}=\\textcolor{{{color:primary.0}}}{ 25 }$.",
+					"$\\overrightarrow{AD}$ et $\\overrightarrow{CH}$ sont orthogonaux : $\\overrightarrow{AD}\\cdot\\overrightarrow{CH}=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{AD}\\cdot\\overrightarrow{BH}=25+0=\\textcolor{{{color:primary.0}}}{ 25 }$."
+				]
+			},
+			"hint": "Dans chaque produit, regarde si les vecteurs sont colinéaires ou orthogonaux."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $2$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BF, HB\n```\n\nPar la relation de Chasles, $\\overrightarrow{HB}=\\overrightarrow{HD}+\\overrightarrow{DB}$.\n\n$\\overrightarrow{BF}\\cdot\\overrightarrow{HD}=?$\n\n$\\overrightarrow{BF}\\cdot\\overrightarrow{DB}=?$\n\nDonc $\\overrightarrow{BF}\\cdot\\overrightarrow{HB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Compare le sens des deux vecteurs."
+						},
+						{
+							"answer": "0",
+							"label": "Confusion avec orthogonaux",
+							"message": "Ces vecteurs sont colinéaires, pas orthogonaux."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Orthogonalité non vue",
+							"message": "Regarde l'angle entre ces deux vecteurs : il est droit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Signe",
+							"message": "Ajoute les deux résultats en gardant leurs signes."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BF}$ et $\\overrightarrow{HD}$ sont colinéaires (vecteurs opposés) : $\\overrightarrow{BF}\\cdot\\overrightarrow{HD}=\\textcolor{{{color:primary.0}}}{ -4 }$.",
+					"$\\overrightarrow{BF}$ et $\\overrightarrow{DB}$ sont orthogonaux : $\\overrightarrow{BF}\\cdot\\overrightarrow{DB}=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{BF}\\cdot\\overrightarrow{HB}=-4+0=\\textcolor{{{color:primary.0}}}{ -4 }$."
+				]
+			},
+			"hint": "Dans chaque produit, regarde si les vecteurs sont colinéaires ou orthogonaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["9", "0", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-9", "0", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Confusion avec orthogonaux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs sont colinéaires, pas orthogonaux."
+			}
+		},
+		{
+			"description": "Orthogonalité non vue",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["9", "9", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'angle entre ces deux vecteurs : il est droit."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["9", "0", "-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux résultats en gardant leurs signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-16", "0", "-16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["16", "0", "-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Confusion avec orthogonaux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "0", "-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs sont colinéaires, pas orthogonaux."
+			}
+		},
+		{
+			"description": "Orthogonalité non vue",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-16", "16", "-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'angle entre ces deux vecteurs : il est droit."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-16", "0", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux résultats en gardant leurs signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["25", "0", "25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-25", "0", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Confusion avec orthogonaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "0", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs sont colinéaires, pas orthogonaux."
+			}
+		},
+		{
+			"description": "Orthogonalité non vue",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["25", "25", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'angle entre ces deux vecteurs : il est droit."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["25", "0", "-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux résultats en gardant leurs signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-4", "0", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "0", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Confusion avec orthogonaux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "0", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces vecteurs sont colinéaires, pas orthogonaux."
+			}
+		},
+		{
+			"description": "Orthogonalité non vue",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-4", "4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde l'angle entre ces deux vecteurs : il est droit."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-4", "0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les deux résultats en gardant leurs signes."
+			}
+		}
+	]
+}
