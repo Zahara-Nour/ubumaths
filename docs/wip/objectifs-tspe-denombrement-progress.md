@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 2, liste validée ; paquets du groupe « Principes » en cours
+status: étape 3, écriture des 44 modèles neufs
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste de 20 objectifs **validée par David le 2026-12-28**.
-- **Prochaine action** : après cette validation, écrire les modèles neufs (étape 3), groupe par groupe.
-- **En attente de David** : valider les paquets du groupe « Problèmes de dénombrement ».
+- **État** : 20 objectifs et leurs paquets (44 modèles neufs) **validés par David le 2026-12-28**.
+- **Prochaine action** : écrire les modèles neufs (étape 3), dans l’ordre des groupes.
+- **En attente de David** : rien.
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-denombrement`, branche `feat/objectifs-tspe-denombrement`.
@@ -154,7 +154,7 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
     - Me tester : somme complète, 2ⁿ (tiré de v1) ; somme où il manque des termes aux bouts, situations tirées au sort (tiré de
       v2).
 
-**Problèmes de dénombrement : proposé le 2026-12-28, à valider.** 13 modèles neufs (44 en tout).
+**Problèmes de dénombrement : validé par David le 2026-12-28.** 13 modèles neufs (44 en tout).
 
 16. Reconnaître ce qu'on compte
     - M'entraîner : `f796ffc0`, `b500b44e`.
@@ -167,7 +167,7 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
 18. « Exactement »
     - M'entraîner : `c923756d`, `0feeabaf`.
     - Me tester : choix sans ordre, l'énoncé ne disant pas combien prendre dans l'autre groupe (tiré de v2 et v3 de `0feeabaf`) ;
-      code contenant exactement deux fois un chiffre donné, piège des places oubliées (**à créer**).
+      code contenant exactement deux fois un chiffre donné, piège des places oubliées (**à créer**, aussi dans « M’entraîner »).
 19. Probabilité
     - M'entraîner : `c3f70ab6`.
     - Me tester : tirage simultané, « exactement » (tiré de v1 et v2) ; « au moins un » (tiré de v3) ; code, où l'ordre compte
