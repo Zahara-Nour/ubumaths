@@ -31,6 +31,8 @@ import { instantiateTemplateSchema } from '#lib/server/validation/chapter-templa
 import type { ChapterSummary } from '#lib/types/chapters.ts';
 import type { TemplateSummary } from '#lib/types/chapter-templates.ts';
 import { z } from 'zod';
+import { driveIdSchema, getNoteFolder } from '#lib/server/class-notes/drive.ts';
+import { teacherClassNotes } from '#lib/server/class-notes/notes.ts';
 import {
 	getActiveCourseShareToken,
 	revokeCourseShareToken,
@@ -128,8 +130,21 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// Une panne de lecture n'empêche pas de gérer les chapitres ; elle est journalisée.
 	const { token: courseShareToken } = await getActiveCourseShareToken(locals.supabase, classId);
 
+	// Notes de cours : une panne n'empêche pas de gérer les chapitres.
+	const { data: noteFolder, error: noteFolderError } = await locals.supabase
+		.from('class_note_folders')
+		.select('drive_folder_id, folder_name')
+		.eq('class_id', classId)
+		.maybeSingle();
+	if (noteFolderError) logger.error('Dossier de notes illisible :', noteFolderError);
+
 	return {
 		classData,
+		noteFolderName: noteFolder?.folder_name ?? null,
+		// Promesse : la page s'affiche sans attendre Google.
+		classNotes: noteFolder
+			? teacherClassNotes(locals.supabase, classId, noteFolder.drive_folder_id)
+			: null,
 		chapters: chapters.sort((a, b) => a.displayOrder - b.displayOrder) as ChapterSummary[],
 		students: studentList,
 		templates: (templates || []) as TemplateSummary[],
@@ -138,6 +153,92 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 };
 
 export const actions: Actions = {
+	/** Associer un dossier Drive aux « Notes de cours » : ses PDF deviennent lisibles par la classe. */
+	linkNotesFolder: async ({ request, locals, params }) => {
+		await requireRole(locals, 'teacher');
+		const action = 'linkNotesFolder';
+
+		const classId = classIdSchema.safeParse(params.classId);
+		const folderId = driveIdSchema.safeParse((await request.formData()).get('folderId'));
+		if (!classId.success || !folderId.success) {
+			return fail(400, { error: 'Dossier invalide', action });
+		}
+
+		// Le nom vient de Drive, jamais du navigateur ; et le dossier doit être lisible.
+		let folder;
+		try {
+			folder = await getNoteFolder(folderId.data);
+		} catch (cause) {
+			logger.error('Dossier de notes illisible :', cause);
+			return fail(503, { error: 'Google Drive ne répond pas pour l’instant', action });
+		}
+
+		const { error: insertError } = await locals.supabase.from('class_note_folders').insert({
+			class_id: classId.data,
+			drive_folder_id: folder.id,
+			folder_name: folder.name.slice(0, 500)
+		});
+		if (insertError?.code === '23505') {
+			return fail(409, { error: 'Ce dossier ou cette classe est déjà associé', action });
+		}
+		if (insertError) {
+			logger.error('Association impossible :', insertError);
+			return fail(500, { error: 'Impossible d’associer le dossier', action });
+		}
+		return { success: true, action };
+	},
+
+	/** Dissocier : les notes quittent Chiphre et restent dans Drive. */
+	unlinkNotesFolder: async ({ locals, params }) => {
+		await requireRole(locals, 'teacher');
+		const action = 'unlinkNotesFolder';
+
+		const classId = classIdSchema.safeParse(params.classId);
+		if (!classId.success) return fail(400, { error: 'Classe invalide', action });
+
+		const { data: removed, error: deleteError } = await locals.supabase
+			.from('class_note_folders')
+			.delete()
+			.eq('class_id', classId.data)
+			.select('class_id');
+		if (deleteError) {
+			logger.error('Dissociation impossible :', deleteError);
+			return fail(500, { error: 'Impossible de dissocier le dossier', action });
+		}
+		if (removed.length === 0) return fail(404, { error: 'Aucun dossier associé', action });
+		return { success: true, action };
+	},
+
+	/** Masquer ou réafficher une note. */
+	setNoteHidden: async ({ request, locals, params }) => {
+		await requireRole(locals, 'teacher');
+		const action = 'setNoteHidden';
+
+		const formData = await request.formData();
+		const classId = classIdSchema.safeParse(params.classId);
+		const fileId = driveIdSchema.safeParse(formData.get('fileId'));
+		const hidden = z.enum(['true', 'false']).safeParse(formData.get('hidden'));
+		if (!classId.success || !fileId.success || !hidden.success) {
+			return fail(400, { error: 'Note invalide', action });
+		}
+
+		const row = { class_id: classId.data, drive_file_id: fileId.data };
+		const table = locals.supabase.from('class_note_hidden_files');
+		const { data: changed, error: writeError } =
+			hidden.data === 'true'
+				? await table.insert(row).select('drive_file_id')
+				: await table.delete().match(row).select('drive_file_id');
+		// Déjà masquée (double clic, autre onglet) : le résultat voulu est atteint.
+		if (writeError && writeError.code !== '23505') {
+			logger.error('Masquage impossible :', writeError);
+			return fail(500, { error: 'Impossible de modifier la note', action });
+		}
+		if (!writeError && hidden.data === 'true' && changed.length === 0) {
+			return fail(500, { error: 'La note n’a pas été masquée', action });
+		}
+		return { success: true, action };
+	},
+
 	/**
 	 * Créer / renouveler le lien du cours (ADR 0025).
 	 *

@@ -135,6 +135,7 @@ export const DOMAINS: Domain[] = [
 			'class_chapters',
 			'class_journal_',
 			'class_course_',
+			'class_note_',
 			'journal_entry_',
 			'journal_homework_',
 			'student_checklist_progress'

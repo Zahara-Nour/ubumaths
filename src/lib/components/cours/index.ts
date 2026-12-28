@@ -21,3 +21,4 @@ export { default as ChapterProgressIndicator } from './ChapterProgressIndicator.
 export { default as ChapterSeriesCard } from './ChapterSeriesCard.svelte';
 export { default as ChapterCheckBlock } from './ChapterCheckBlock.svelte';
 export { default as ChapterRevisionButton } from './ChapterRevisionButton.svelte';
+export { default as ClassNotesSection } from './ClassNotesSection.svelte';

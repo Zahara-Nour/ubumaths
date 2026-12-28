@@ -284,6 +284,13 @@ de là (`where student_id in (select student_id from public.active_student_ids()
 `profiles` entier : il mêle les comptes des années passées (adhésions archivées au passage
 d'année), les élèves hors-classe et les élèves de test. `security invoker`, exécution réservée à `service_role` (scripts serveur) et à `supabase_read_only_user` (l'outil Supabase en lecture seule, qui lit déjà toutes les tables ; migration `20261112154105`) — 42501 pour `anon` et `authenticated`. Test : `tests/integration/eleves-actifs.test.ts`.
 
+**Notes de cours** (migration `20261228112949`, ADR 0061) : `class_note_folders` (une classe ↔ un
+dossier Google Drive, unique dans les deux sens) et `class_note_hidden_files` (notes masquées,
+effacées avec l'association). Lues et écrites par le prof et l'admin seulement ; l'élève passe par le
+serveur, qui vérifie son inscription active. Les PDF ne sont pas en base. Test :
+`tests/integration/notes-de-cours-dossiers.test.ts`. Voir
+[cours-et-chapitres.md § Notes de cours](cours-et-chapitres.md#notes-de-cours-google-drive).
+
 **Cours particuliers** (migration `20261124224822`, chantier `invitation-cours-particulier`) :
 `schools.is_private_lessons` marque l'école des cours particuliers (Akadada), une seule au plus
 (index unique partiel). `private_lesson_invitations` : invitation d'un élève par un lien envoyé au

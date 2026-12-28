@@ -26,6 +26,10 @@ couvre:
   - 'src/routes/(public)/cahier/*/+page.{server.ts,svelte}'
   - 'src/routes/api/student/journal-homework/**'
   - 'src/routes/(public)/cours/**'
+  - 'src/lib/server/class-notes/**'
+  - 'src/lib/{types,utils}/class-notes.ts'
+  - 'src/routes/api/class-notes/**'
+  - 'src/routes/api/teacher/class-notes/**'
 verifie: 2026-12-08
 ---
 
@@ -102,6 +106,11 @@ En cours particulier, si le cours est annulé ou saute, le sujet attend la fin d
 si aucun n'est encore prévu ; pour le montrer avant, le prof retire l'encadré Évaluation de
 chaque séance qui le cite.
 
+**Notes de cours** montre à une classe les PDF d'un dossier du Google Drive du prof : par exemple ses
+notes manuscrites prises pendant un cours particulier, que GoodNotes y sauvegarde tout seul. Les
+fichiers restent dans Drive ; Chiphre les lit et les transmet, l'élève n'a pas besoin de compte
+Google.
+
 **Le programme** : le prof y lit les points du programme officiel de chaque niveau (page
 « Programme », en liste, en carte ou en BO). Chaque séance compte les points qu'elle travaille :
 ceux écrits en **pastille** dans le texte, et ceux qu'apportent les ressources citées (les points
@@ -150,6 +159,15 @@ construction ou d'une série, et depuis la carte d'un contrôle, **« Ajouter au
 
 ![Une section du plan d'un chapitre côté prof : une série venue du modèle, sa forme, « Visible par les élèves », « Retirer », « Masquer »](images/cours-plan-chapitre.webp)
 
+**Le prof — Notes de cours**, sur la page Mon cours d'une classe :
+
+1. Dans Google Drive, partager le dossier de l'élève, en « Lecteur », avec l'adresse du compte robot
+   (la page la donne quand aucun dossier n'est disponible). Jamais le dossier « Goodnotes » entier.
+2. « Associer un dossier », choisir, vérifier le contenu affiché, puis « Associer ce dossier ».
+3. Une note est lisible par l'élève dès qu'elle arrive dans Drive. « Masquer » la lui retire,
+   « Réafficher » la rend. « Dissocier le dossier » retire toute la rubrique ; rien n'est effacé dans
+   Drive.
+
 **Le prof — les liens sans compte.** Sur la page du cahier et sur la page Mon cours d'une classe,
 « Créer le lien » donne un **lien de consultation** (et son QR code), pour les élèves sans compte et
 leurs familles : il fait seulement **lire** les séances publiées (cahier) ou le cours publié (cours).
@@ -164,7 +182,8 @@ faire.
 
 **L'élève** :
 
-- « Mes cours » : les chapitres visibles de ses classes, leurs éléments publiés, ses objectifs
+- « Mes cours » : les « Notes de cours » de sa classe (la plus récente en haut, les sous-dossiers en
+  titres), les chapitres visibles de ses classes, leurs éléments publiés, ses objectifs
   (« Objectifs du chapitre » : « M'entraîner » et « Me tester », un état gris, orange ou vert ; une
   case à cocher soi-même quand l'objectif n'a pas de question), « Réviser ce chapitre » quand des questions du chapitre sont
   à revoir (en flash-cards, en mode saisie ou en QCM, au choix), et ses tuiles « Je vérifie que j'ai compris ».
@@ -205,11 +224,14 @@ faire.
   j'ai compris » demande, lui, deux jours).
 - **Une échéance est un jour de cours** ; une échéance déjà enregistrée qui ne l'est plus (emploi
   du temps changé) est gardée et signalée, sans bloquer (2026-12-13).
+- **Les notes de cours restent dans Drive** (ADR 0061, 2026-12-28) : rien n'est copié dans Supabase ;
+  une note est visible aussitôt arrivée, sans geste de publication, et se masque.
 - **Aucune vidéo ni image d'un autre site ne se charge au cahier** (2026-11-06 et 2026-11-09) :
   elles deviennent des liens, pour qu'aucun site tiers ne voie qui lit le cahier.
 
 ### Ce qu'on pourrait améliorer
 
+- **Notes de cours** : dissocier un dossier oublie quelles notes étaient masquées (l'écran le dit).
 - **Copier une séance vers une autre classe du même niveau** : voulu, pas encore fait.
 - « Avancement » ne se met pas à jour quand une ressource déjà citée reçoit ses points ; il faut
   réenregistrer la séance.
@@ -1156,6 +1178,33 @@ en pastille reste dans l'arbre chargé pour que l'éditeur nomme sa pastille. L'
 un archivé (400 « Point archivé ») ; retirer un tag reste permis.
 
 _Vérifié le 2026-12-09._
+
+### Notes de cours (Google Drive)
+
+[ADR 0061](../adr/0061-notes-de-cours-dans-le-drive-du-prof.md). `class_note_folders` (une classe ↔ un
+dossier Drive, unique dans les deux sens) et `class_note_hidden_files` (notes masquées, effacées avec
+l'association). Les deux tables ne sont lisibles que par le prof et l'admin : l'élève passe par le
+serveur.
+
+- `src/lib/server/class-notes/drive.ts` : lecture seule de Drive par un **compte de service**
+  (`GOOGLE_NOTES_SERVICE_ACCOUNT_KEY`, JSON ou base64), distinct du compte Google du prof
+  (`server/google/`). `listSharedNoteFolders`, `getNoteFolder`, `listFolderNotes` (PDF seulement,
+  quatre niveaux de sous-dossiers ; **jamais** le dossier associé à une autre classe, même rangé
+  dedans), `openNoteContent` (au fil de l'eau).
+- `src/lib/server/class-notes/notes.ts` : `studentNoteRubrics`, `teacherClassNotes`,
+  `findReadableNote`. Toute panne donne `{ status: 'unavailable' }`, jamais une page cassée ; des
+  masquages illisibles comptent comme une panne, pour ne pas montrer une note masquée.
+- `GET /api/class-notes/[classId]/[fileId]` : inscription **active** vérifiée avec les droits de la
+  personne, puis dossier **relu** dans Drive ; refus et note inconnue rendent le même 404. Réponse en
+  `no-store`, sans longueur annoncée : Vercel refuse les réponses non diffusées de plus de 4,5 Mo.
+- `GET /api/teacher/class-notes/folders` : dossiers partagés encore libres, ou contenu d'un dossier.
+  30 ouvertures par minute et par personne (le quota Google est commun à toutes les classes).
+- Écrans : `ClassNotesSection` (élève), `ClassNotesCard` et `ClassNotesFolderPicker` (prof),
+  `ClassNotesList` (les deux).
+
+Le lien du cours sans compte ne montre pas ces notes.
+
+_Vérifié le 2026-12-28._
 
 ### Lien de partage du cahier
 

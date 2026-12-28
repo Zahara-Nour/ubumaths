@@ -12,7 +12,7 @@
 	<article class="prose max-w-none prose-slate dark:prose-invert">
 		<h1>Politique de confidentialité</h1>
 
-		<p class="lead text-muted-foreground">Dernière mise à jour : 27 décembre 2026 | Version 1.13</p>
+		<p class="lead text-muted-foreground">Dernière mise à jour : 28 décembre 2026 | Version 1.14</p>
 
 		<hr />
 
@@ -327,7 +327,7 @@
 						</tr>
 						<tr>
 							<td>Google</td>
-							<td>Authentification, Classroom</td>
+							<td>Authentification, Classroom, notes de cours du professeur (Google Drive)</td>
 							<td>USA</td>
 						</tr>
 						<tr>

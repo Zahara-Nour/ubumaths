@@ -73,7 +73,7 @@ point, est dans le sommaire de la conformité. Ce que l'appli fait aujourd'hui p
   compte à un inconnu), puis « Mot de passe oublié ».
   Sur l'ordinateur de travail, ils ne partent pas : ils sont rangés dans un dossier, pour qu'un
   essai n'écrive jamais à un vrai parent.
-- **Les pages publiques** : politique de confidentialité (version 1.13 du 27 décembre 2026),
+- **Les pages publiques** : politique de confidentialité (version 1.14 du 28 décembre 2026),
   conditions d'utilisation et mentions légales, ouvertes par le bouton « ? » de l'accueil, et
   rappelées aux pages d'inscription et d'accord des parents.
 
@@ -236,6 +236,9 @@ Autres colonnes depuis : consentement (`consent_required`, `consent_granted_at`,
 - `classroom.coursework.students.readonly` - Notes et travaux
 - `classroom.courseworkmaterials` - Supports non notés (lecture/écriture)
 - `drive.file` - Fichiers Google Drive créés par l'application
+
+À part, sans le compte du prof : un **compte de service** (`drive.readonly`) lit les notes de cours dans
+les seuls dossiers que le prof partage avec lui (ADR 0061).
 
 ### 2.3 Donnees pre-enregistrees (`pending_students`)
 
