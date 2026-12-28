@@ -9,8 +9,8 @@ status: étape 2, paquets à valider groupe par groupe
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée le 2026-12-28, rien d'écrit en prod.
-- **En attente de David** : rien tant qu'aucun groupe de paquets ne lui est proposé.
-- **Prochaine action** : l'étape 2, les deux paquets, groupe par groupe, en commençant par « Calculer avec des vecteurs ».
+- **En attente de David** : la validation des paquets du groupe « Calculer avec des vecteurs » (§ « Étape 2 »).
+- **Prochaine action** : après sa validation, les paquets du groupe « Droites et alignement ».
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, branche `feat/objectifs-tspe-vecteurs-de-l-espace`.
@@ -80,3 +80,33 @@ de Leibniz) ; la série « Pour aller plus loin » reste.
 Choix validé avec la liste : la coplanarité (11 à 13) se montre sur une figure **et** avec des coordonnées, comme
 dans les séries actuelles. Le BO range la résolution par système dans « Représentations paramétriques et équations
 cartésiennes », donc dans le chapitre « équations ».
+
+## Étape 2 : les deux paquets
+
+Le bloc `solide` suffit pour ce groupe : points sur les arêtes (`points:`), vecteurs dessinés, flèche à tracer
+(`tracer:`). Aucun outil neuf.
+
+**Calculer avec des vecteurs : proposé le 2026-12-28, NON validé.** 16 modèles à créer. Les modèles repris ne servent
+qu'en Tle spé, dans ce chapitre.
+
+1. Représenter une combinaison linéaire
+   - M'entraîner : `7ce9936b`.
+   - Me tester, à créer, flèche à tracer : somme et différence d'arêtes ; vecteurs donnés par d'autres arêtes que celles
+     du point de départ ; coefficients fractionnaires (milieux, centres).
+2. Image d'un point par une translation
+   - M'entraîner, à créer : un modèle guidé, sur le cube.
+   - Me tester, à créer : image d'un sommet ; retrouver le point de départ quand on donne l'image ; deux translations à
+     la suite.
+3. Exprimer un vecteur en fonction des arêtes
+   - M'entraîner : `d7a361ca` (choix).
+   - Me tester, à créer, les trois coefficients à écrire : diagonale d'une face ; grande diagonale.
+4. Exprimer un vecteur avec des milieux ou des points sur les arêtes
+   - M'entraîner, à créer : un modèle guidé (relation de Chasles, puis les coefficients).
+   - Me tester, à créer, coefficients à écrire : un milieu dans un cube ; deux points placés sur des arêtes ; un
+     tétraèdre.
+5. Point défini par une égalité de vecteurs
+   - M'entraîner, à créer : un modèle guidé.
+   - Me tester, à créer : égalité qui part d'un point connu (`AM = …`) ; égalité où M est l'origine (`MB = …`), le sens
+     est à inverser.
+
+`158e5e1a` (translations avec des coordonnées) est gardé pour l'objectif 19. `c5f2f4b4` reste dans la série Cours.
