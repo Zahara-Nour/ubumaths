@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, avec la PR de l'aide dans la carte._
+_Mis à jour le 2026-12-28, après #4780 et la première association en prod._
 
-- **État** : #4778 en prod (0.188.0) ; essai LOCAL réussi avec le vrai Drive (association, lecture par l'élève, masquage) ; étapes de partage et nombre d'élèves ajoutés à la carte (en prod au prochain `deploy:prod`)
-- **Prochaine action** : les deux contrôles de « À vérifier avec le vrai Drive », puis effacer les fichiers de clé des deux Mac et clore le chantier
-- **En attente de David** : dire si son dossier est proposé sur chiph.re (= clé Vercel prise en compte) ; ajouter une ligne à une note GoodNotes déjà partagée ; `deploy:prod`
-- **Pièges** : un dossier tout juste partagé met quelques minutes à apparaître ; `~/Downloads` est illisible par Claude (macOS), la clé est dans `~/chiphre-notes-cle.json` et `.env.local` ; ne jamais l'afficher ; les connecteurs Google de claude.ai ne sont pas le compte de David
-- **Worktree / branche** : aucun après le merge
+- **État** : #4778 en prod (0.188.0), clé Vercel prise en compte, premier dossier d'élève associé par David sur chiph.re ; #4780 (étapes de partage, nombre d'élèves) mergée, en prod au prochain `deploy:prod`
+- **Prochaine action** : les deux contrôles de « À vérifier avec le vrai Drive », puis clore le chantier
+- **En attente de David** : ajouter une ligne à une note GoodNotes déjà partagée et le dire ; répondre à la proposition d'un bouton « Notes de cours » et d'un nom de classe cliquable sur la page « Mes cours » du prof (il n'a pas trouvé la carte : « Ajouter un chapitre » est le seul chemin vers la page de la classe)
+- **Pièges** : un dossier tout juste partagé met quelques minutes à apparaître ; la clé est dans `.env.local` du dépôt principal et sur Vercel (fichier JSON du Mac mini supprimé), ne jamais l'afficher ; les connecteurs Google de claude.ai ne sont pas le compte de David
+- **Worktree / branche** : aucun
 
 ## Demande de David (2026-12-24)
 
