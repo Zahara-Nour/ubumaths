@@ -1196,7 +1196,7 @@ export function installedVersions(advisories: Advisory[]): Record<string, string
 	return installed;
 }
 
-/** Les planchers de la section `overrides:` de pnpm-workspace.yaml (clé → valeur, sans guillemets). */
+/** Les planchers de la section `overrides:` de pnpm-workspace.yaml (clé → valeur, sans guillemets ni commentaire). */
 export function parseOverrides(yaml: string): Record<string, string> {
 	const overrides: Record<string, string> = {};
 	let inside = false;
@@ -1208,7 +1208,7 @@ export function parseOverrides(yaml: string): Record<string, string> {
 		if (!inside) continue;
 		// Une ligne sans retrait (ni commentaire ni vide) ferme la section.
 		if (/^\S/.test(line) && !line.startsWith('#')) break;
-		const found = /^\s+(['"]?)([^'":\s#][^'":]*?)\1:\s*(['"]?)(.+?)\3\s*$/.exec(line);
+		const found = /^\s+(['"]?)([^'":\s#][^'":]*?)\1:\s*(['"]?)(.+?)\3(?:\s+#.*)?\s*$/.exec(line);
 		if (found !== null) overrides[found[2]] = found[4];
 	}
 	return overrides;

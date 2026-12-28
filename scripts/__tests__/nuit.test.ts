@@ -1311,6 +1311,14 @@ describe('failles : la 4e étape de la nuit', () => {
 				{ key: 'q@<1.0.0 || >=2.0.0 <2.1.0', name: 'q', pin: '1.0.0-beta.1' }
 			]);
 		});
+		it('commentaire en fin de ligne : l’épinglage est reconnu, sa ligne reste entière', () => {
+			const before = "overrides:\n  parse5: 7.2.1 # ESM\n  jsdom: '26.1.0' # idem";
+			expect(parseOverrides(before)).toEqual({ parse5: '7.2.1', jsdom: '26.1.0' });
+			const yaml = `${before}\n  parse5@<8.1.1: ^8.1.1`;
+			const pins = liftedPins(parseOverrides(before), parseOverrides(yaml));
+			expect(pins).toEqual([{ key: 'parse5@<8.1.1', name: 'parse5', pin: '7.2.1' }]);
+			expect(restorePins(before, yaml, ['parse5@<8.1.1'])).toBe(before);
+		});
 		it('rien de changé : aucun', () => {
 			expect(lifted(yamlBefore)).toEqual([]);
 		});
