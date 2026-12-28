@@ -4,7 +4,28 @@
 		"id": "361aad6a-afa7-4ac7-bfa1-23daad057502"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "849834fd-29b0-44d5-8a1c-c0708effb5fa",
+			"titre": "Term Spé · Continuité en un point · Applications"
+		},
+		{
+			"id": "336deb9c-aad3-415e-947c-ad7cce1d313d",
+			"titre": "Term Spé · Suites et fonctions continues · Applications"
+		},
+		{
+			"id": "052148fa-83d0-45ae-9c33-fc53e98226a1",
+			"titre": "Term Spé · Théorème des valeurs intermédiaires · Applications"
+		},
+		{
+			"id": "f2613b79-aca4-42fb-8216-729b39a5ad22",
+			"titre": "Term Spé · Théorème des valeurs intermédiaires · Problèmes"
+		},
+		{
+			"id": "4e770d32-3b23-4cb8-8457-3ed4683686be",
+			"titre": "Term Spé · Encadrer une solution · Applications"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Repérer sur une courbe les nombres où une fonction n'est pas continue",
