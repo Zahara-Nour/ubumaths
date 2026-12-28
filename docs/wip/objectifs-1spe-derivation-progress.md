@@ -9,14 +9,14 @@ status: 29 objectifs et leurs paquets validés ; 64 modèles neufs écrits, à c
 ## Reprendre ici
 
 - **État** : étapes 1 et 2 finies, 29 objectifs et leurs paquets validés par David le 2026-12-28. Étape 3 (écrire) en cours.
-- **Prochaine action** : les 64 modèles neufs sont écrits (`scripts/questions/1spe-objectifs-derivation-{taux,calcul,tangente,variations,extremums}/`,
-  écrits par `docs/wip/questions/objectifs-derivation-<groupe>.py`), specs et sonde des courbes vertes. Les voir en local,
-  ouvrir la PR, puis David crée les brouillons en prod.
-- **En attente de David** : rien.
+- **Prochaine action** : PR #4754 (les 64 modèles neufs) à merger si ce n'est pas fait. Une fois les brouillons créés en prod
+  par David depuis ce worktree : commiter les ids, générer la migration de rangement (`migration-rangement.ts`, un `--dir`
+  par groupe), PR, puis relecture dans `/dev/modeles`.
+- **En attente de David** : lancer `create-questions --publier` sur les cinq dossiers `1spe-objectifs-derivation-*`.
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-derivation`, branche `feat/objectifs-1spe-derivation`.
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-derivation-rangement`, branche `feat/objectifs-1spe-derivation-rangement`.
 
 ## Relevé en prod (2026-12-28)
 
