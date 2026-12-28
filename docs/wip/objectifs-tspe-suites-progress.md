@@ -1,22 +1,22 @@
 ---
 title: Objectifs de « Prouver pas à pas, prédire à l'infini » (Tle spé)
 date: 2026-12-28
-status: étape 4, fichier des objectifs prêt, à écrire en prod par David
+status: étape 5, sept séries à retirer en prod par David
 ---
 
 # Objectifs du chapitre « Prouver pas à pas, prédire à l'infini : récurrence et limites de suites » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies. Les 92 modèles neufs (#4763, #4764), validés en bloc par David le 2026-12-28, sont
-  publiés le même jour. Étape 4 : `scripts/objectifs/chapitres/T_SPE-suites.json`, 30 objectifs, simulation à 0 refus.
-- **Prochaine action** : une fois les objectifs écrits, vérifier en base (30, cinq groupes, section « Les exercices »),
-  relancer le script sans `--publier` (« conformes »), puis étape 5.
-- **En attente de David** : (1) écrire les objectifs, `creer-objectifs-chapitre.ts --publier` (#4770 mergée) ;
-  (2) son accord pour retirer les sept séries en double, § « Étape 5 ».
+- **État** : étapes 1 à 4 finies. 92 modèles neufs publiés et 30 objectifs écrits en prod le 2026-12-28 (relus en base :
+  cinq groupes, section « Les exercices », 0 modèle non publié). Étape 5 : retrait de sept séries, accordé par David le
+  2026-12-28, simulation à 0 refus (7 retirées, 19 gardées).
+- **Prochaine action** : après le retrait, vérifier en base qu'il reste 19 séries, puis clore : `objectifs-lots.md` en
+  `fait`, journal archivé.
+- **En attente de David** : lancer `retirer-series-remplacees.ts --publier`, après le merge.
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
-- **Worktree** : aucun (retiré au merge de #4770).
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites-retrait`, retiré au merge.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -245,9 +245,10 @@ complémentaires, et n'a que ce niveau : repris tel quel, il est déjà dans une
   - Modèles d'évolution, 17 : `2e8fffa8-99c2-4048-a96a-a3311925645f`
   - Quantificateurs et négation, 3 : `5a6cdff9-5986-4651-935d-394122caacf3`
 
-## Étape 5 : séries à retirer (proposition, pas encore validée)
+## Étape 5 : séries à retirer (validé par David le 2026-12-28)
 
-Tous leurs modèles sont dans au moins un objectif. `seriesRemplacees` reste vide tant que David n'a pas tranché.
+Tous leurs modèles sont dans au moins un objectif. Rattachées à ce seul modèle de chapitre ; aucune classe, évaluation,
+aucun devoir ni jeu ne les utilise.
 
 - Récurrence et suites · Applications : `968316e4`
 - Définition d'une limite · Applications : `47753081`
