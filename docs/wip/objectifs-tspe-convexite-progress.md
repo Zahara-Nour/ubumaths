@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Convexité » (Tle spé)
 date: 2026-12-28
-status: étape 3, les 54 modèles sont en brouillon en prod, rangement en cours
+status: étape 3, les 54 modèles sont en brouillon en prod, rangés, à relire par David
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle spé)
@@ -9,14 +9,17 @@ status: étape 3, les 54 modèles sont en brouillon en prod, rangement en cours
 ## Reprendre ici
 
 - **État** : liste (23 objectifs) et paquets validés par David le 2026-12-28. Les 54 modèles neufs sont en prod, en
-  brouillon (#4781 ; `id` dans `scripts/questions/tspe-objectifs-convexite-<groupe>/`). Migration de rangement
-  `20261228141420` : PR ouverte, à merger puis `db:migrate`.
-- **En attente de David** : après le rangement, la relecture dans `/dev/modeles`, puis la publication.
-- **Prochaine action** : merger la migration, l'appliquer, vérifier en prod, donner les adresses de relecture ; puis
-  étape 4 (fichier des objectifs) et étape 5 (séries en double).
+  brouillon et rangés (#4781, #4785, migration `20261228141420` appliquée et vérifiée). Rien de publié.
+- **En attente de David** : la relecture des 54 brouillons, par quatre adresses (32 + 13 + 6 + 3) :
+  - [Convexité](https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~64989d55-dbb7-49e7-ba4a-38211c6395f0) ;
+  - [Fonctions composées](https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~42dffc12-7fcf-47ff-9ddf-c027ecdcf6cb) ;
+  - [Variations](https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~2e77d4d9-646d-495e-b379-b662f7947a4f) ;
+  - [Limites](https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~e6e7e3e3-bf3c-482c-8e47-275a639b9bfe).
+- **Prochaine action** : lire ses verdicts (`question_template_reviews`), corriger, simuler `publier-lot.ts`, qu'il
+  lance ; puis étape 4 (fichier des objectifs) et étape 5 (séries en double).
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite-ids`.
+- **Worktree** : aucun (retiré au merge) ; en rouvrir un depuis `origin/main`.
 
 ## Étape 3 : ce qui a été contrôlé (2026-12-28)
 
