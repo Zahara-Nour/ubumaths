@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 3, 44 modèles neufs écrits et essayés, brouillons à créer en prod
+status: étape 3, 44 brouillons en prod, relecture par David
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
@@ -12,14 +12,25 @@ status: étape 3, 44 modèles neufs écrits et essayés, brouillons à créer en
 - **Fait** : les 44 modèles (115 variations) sont écrits dans 4 dossiers `scripts/questions/tspe-objectifs-denombrement-*`,
   générés par `docs/wip/questions/objectifs-denombrement-*.py`. Specs, simulation, comptes par énumération, formules
   et essai à l'écran (format téléphone, bonne réponse jouée sur chaque variation) verts.
-- **En prod depuis le 2026-12-28** : les 44 modèles, en brouillon (ids dans les fichiers).
-- **Prochaine action** : PR de rangement (`20261228103658_…_rangement_tags.sql`, auditée sans finding bloquant), merge,
-  `db:migrate`, vérifier en prod, puis donner à David les adresses de relecture `/dev/modeles`. Ensuite étape 4.
+- **En prod depuis le 2026-12-28** : les 44 modèles, en brouillon, rangés et tagués (migration `20261228103658`
+  appliquée et vérifiée : 44 nœuds, 44 tags). PR #4766 et #4771 mergées.
+- **Prochaine action** : lire les verdicts de `/dev/modeles`, corriger les « À revoir », puis `publier-lot.ts` en
+  simulation sur les 4 dossiers (David lance `--publier`). Ensuite étape 4 : fichier `T_SPE-denombrement.json`.
 - **Après une régénération** : passer `pnpm format` sur les JSON, sinon tout le dossier paraît modifié.
-- **En attente de David** : rien avant la relecture des 44 brouillons.
+- **En attente de David** : la relecture des 44 brouillons (adresses ci-dessous).
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-denombrement`, branche `feat/objectifs-tspe-denombrement-ids`.
+- **Worktree** : aucun (retiré après #4771) ; en rouvrir un pour la suite.
+
+## Relecture des 44 brouillons
+
+`https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~<notion>` (aucun autre brouillon mêlé, relevé du 2026-12-28) :
+
+- Principes de dénombrement, 10 : `e31afec7-a8fe-4363-8046-974bc89f6c54`
+- Arrangements et permutations, 6 : `165f30d8-7132-46e5-a194-5fa009b579ae`
+- Combinaisons, 10 : `b0d50484-f7a8-4afd-83e0-c4349028cf7a`
+- Problèmes de dénombrement, 16 : `b6b9da4f-d0f5-495e-828a-286c76dc8192`
+- Cardinal et produit cartésien, 2 : `5384bd2c-38a3-4689-83c8-f9caac606736`
 
 ## Relevé en prod (2026-12-28)
 
