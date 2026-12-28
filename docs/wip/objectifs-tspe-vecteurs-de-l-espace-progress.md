@@ -1,18 +1,19 @@
 ---
 title: Objectifs de « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 date: 2026-12-28
-status: étape 3, 62 modèles neufs écrits, brouillons à créer en prod
+status: étape 3, 62 brouillons en prod, à ranger puis à relire
 ---
 
 # Objectifs du chapitre « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste des 24 objectifs et paquets validés ; les 62 modèles neufs sont écrits (`scripts/questions/tspe-objectifs-espace-*`),
-  contrôlés, photographiés au format iPhone et joués en base locale (une réponse juste, une fausse). Rien d'écrit en prod.
-- **En attente de David** : après le merge de la PR des modèles, créer les brouillons (commande `!`, `--dir` en chemin absolu).
-- **Prochaine action** : ids commités, migration de rangement (`migration-rangement.ts`, cinq `--dir`), relecture dans
-  `/dev/modeles`, publication par David ; puis étape 4, le fichier `scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`.
+- **État** : les 62 modèles neufs sont en prod, en **brouillon** (ids dans `scripts/questions/tspe-objectifs-espace-*`), après photos
+  iPhone et essai en base locale. Migration de rangement `20261228141343` générée, auditée (aucun finding bloquant).
+- **Accès** : la migration range des brouillons ; aucun élève ne les voit, personne ne lit rien de nouveau.
+- **Prochaine action** : test d'intégration de la migration vert, PR, merge, `db:migrate`, puis relecture par David dans `/dev/modeles`
+  et publication ; ensuite étape 4, le fichier `scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`.
+- **En attente de David** : la question d'accès de la migration (posée le 2026-12-28) ; ni merge ni `db:migrate` avant sa réponse.
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
 - **Outils du lot** (`docs/wip/questions/`) : les générateurs `objectifs-tspe-espace-*.py` (un JSON ne se corrige jamais à la main),
