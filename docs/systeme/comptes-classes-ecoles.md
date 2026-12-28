@@ -11,6 +11,7 @@ couvre:
   - src/lib/server/validation/private-lessons.ts
   - src/lib/email-templates/private-lesson-invitation.ts
   - src/lib/email-templates/private-lesson-welcome.ts
+  - src/lib/email-templates/login-id-created.ts
   - src/lib/email-templates/private-lesson-transfer.ts
   - src/lib/utils/private-lesson-class-name.ts
   - src/lib/email-templates/private-lesson-layout.ts
