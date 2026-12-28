@@ -25,7 +25,7 @@ modele('O14a-reconnaitre-formules', 'Reconnaître les suites arithmétiques : ca
                ['$u_n={{a}}-{{b}}n$ et $u_n=\\dfrac{n}{ {{c}} }+{{a}}$ sont de la forme $u_0+nr$, avec $r=-{{b}}$ et $r=\\dfrac{1}{ {{c}} }$.', 'Pour les autres, l\'écart entre deux termes qui se suivent change.'], H14),
         cocher(C14, ['$u_n=(n+{{a}})^2-n^2$', '$u_n=\\dfrac{ {{b}}n+1}{ {{c}} }$', '$u_n=n(n+{{a}})$', '$u_n={{b}}+(-1)^n$', '$u_n={{c}}^n-{{a}}$'],
                [('Produit', 'Développe : il reste un terme en $n^2$.'), ('Alternance', 'Les termes montent et descendent tour à tour.'), ('Puissance', 'Calcule trois termes : l\'écart change.')], [A, B, C],
-               ['$(n+{{a}})^2-n^2={{eval:2*a}}n+{{eval:a^2}}$ : raison ${{eval:2*a}}$.', '$\\dfrac{ {{b}}n+1}{ {{c}} }=\\dfrac{ {{b}} }{ {{c}} }n+\\dfrac{1}{ {{c}} }$ : raison $\\dfrac{ {{b}} }{ {{c}} }$.', 'Pour les autres, l\'écart entre deux termes qui se suivent change.'], H14)],
+               ['$(n+{{a}})^2-n^2={{eval:2*a}}n+{{eval:a^2}}$ : raison ${{eval:2*a}}$.', '$\\dfrac{ {{b}}n+1}{ {{c}} }=\\dfrac{ {{b}} }{ {{c}} }n+\\dfrac{1}{ {{c}} }$ : raison ${{eval:b/c}}$.', 'Pour les autres, l\'écart entre deux termes qui se suivent change.'], H14, ['b != c'])],
        [{'a': 7, 'b': 3, 'c': 2}] * 2, noeud=DEF, delay=60)
 modele('O14b-reconnaitre-recurrences', 'Reconnaître les suites arithmétiques : cas 2', 'Relations de récurrence.', '1SPE-213',
        [cocher(C14, ['$u_0={{b}}$ et $u_{n+1}=u_n-{{a}}$', '$u_0={{a}}$ et $u_{n+1}-u_n=\\dfrac{1}{ {{c}} }$', '$u_0={{a}}$ et $u_{n+1}=u_n+n$', '$u_0={{b}}$ et $u_{n+1}={{c}}u_n$', '$u_0={{b}}$ et $u_{n+1}={{c}}u_n+{{a}}$'],
@@ -33,7 +33,7 @@ modele('O14b-reconnaitre-recurrences', 'Reconnaître les suites arithmétiques :
                ['$u_{n+1}=u_n-{{a}}$ : raison $-{{a}}$. $u_{n+1}-u_n=\\dfrac{1}{ {{c}} }$ : raison $\\dfrac{1}{ {{c}} }$.', 'Dans les autres, ce qu\'on ajoute au terme change à chaque étape.'], H14, ['a != b']),
         cocher(C14, ['$u_0={{a}}$ et $u_n=u_{n+1}+{{b}}$', '$u_0={{b}}$ et $u_{n+1}=\\dfrac{ {{c}}u_n+{{a}} }{ {{c}} }$', '$u_0={{b}}$ et $u_{n+1}={{a}}-u_n$', '$u_0={{a}}$ et $u_{n+1}=u_n+{{c}}^n$', '$u_0={{b}}$ et $u_{n+1}=\\dfrac{u_n}{ {{c}} }$'],
                [('Signe devant le terme', 'On retranche $u_n$ : calcule les premiers termes.'), ('Ajout variable', 'Le nombre ajouté change à chaque étape.'), ('Division', 'Ici, on divise : l\'écart entre deux termes change.')], [A, B, C],
-               ['$u_{n+1}=u_n-{{b}}$ : raison $-{{b}}$.', '$\\dfrac{ {{c}}u_n+{{a}} }{ {{c}} }=u_n+\\dfrac{ {{a}} }{ {{c}} }$ : raison $\\dfrac{ {{a}} }{ {{c}} }$.', 'Dans les autres, l\'écart entre deux termes change.'], H14, ['a != 2*b'])],
+               ['$u_{n+1}=u_n-{{b}}$ : raison $-{{b}}$.', '$\\dfrac{ {{c}}u_n+{{a}} }{ {{c}} }=u_n+\\dfrac{ {{a}} }{ {{c}} }$ : raison ${{eval:a/c}}$.', 'Dans les autres, l\'écart entre deux termes change.'], H14, ['a != 2*b', 'a != c'])],
        [{'a': 7, 'b': 3, 'c': 2}] * 2, noeud=DEF, delay=60)
 L14 = 'Voici les quatre premiers termes de cinq suites. Coche celles qui peuvent être arithmétiques.'
 

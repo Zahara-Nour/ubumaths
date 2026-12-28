@@ -76,7 +76,7 @@
 					"expression": "2..5"
 				}
 			],
-			"conditions": [],
+			"conditions": ["b != c"],
 			"blanks": [
 				{
 					"expectedAnswer": "0;1",
@@ -102,7 +102,7 @@
 			"correction": {
 				"steps": [
 					"$(n+{{a}})^2-n^2={{eval:2*a}}n+{{eval:a^2}}$ : raison ${{eval:2*a}}$.",
-					"$\\dfrac{ {{b}}n+1}{ {{c}} }=\\dfrac{ {{b}} }{ {{c}} }n+\\dfrac{1}{ {{c}} }$ : raison $\\dfrac{ {{b}} }{ {{c}} }$.",
+					"$\\dfrac{ {{b}}n+1}{ {{c}} }=\\dfrac{ {{b}} }{ {{c}} }n+\\dfrac{1}{ {{c}} }$ : raison ${{eval:b/c}}$.",
 					"Pour les autres, l'écart entre deux termes qui se suivent change."
 				]
 			},

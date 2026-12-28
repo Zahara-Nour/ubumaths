@@ -76,7 +76,7 @@
 					"expression": "2..5"
 				}
 			],
-			"conditions": ["a != 2*b"],
+			"conditions": ["a != 2*b", "a != c"],
 			"blanks": [
 				{
 					"expectedAnswer": "0;1",
@@ -102,7 +102,7 @@
 			"correction": {
 				"steps": [
 					"$u_{n+1}=u_n-{{b}}$ : raison $-{{b}}$.",
-					"$\\dfrac{ {{c}}u_n+{{a}} }{ {{c}} }=u_n+\\dfrac{ {{a}} }{ {{c}} }$ : raison $\\dfrac{ {{a}} }{ {{c}} }$.",
+					"$\\dfrac{ {{c}}u_n+{{a}} }{ {{c}} }=u_n+\\dfrac{ {{a}} }{ {{c}} }$ : raison ${{eval:a/c}}$.",
 					"Dans les autres, l'écart entre deux termes change."
 				]
 			},

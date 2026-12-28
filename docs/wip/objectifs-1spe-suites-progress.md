@@ -2,10 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 finie, les paquets des six groupes validés le même jour.
-- **Prochaine action** : étape 3, écrire les 86 modèles neufs (19 + 19 + 16 + 17 + 6 + 9), un dossier par groupe
-  `scripts/questions/1spe-objectifs-suites-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json` ; commencer par le groupe 1.
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 86 modèles neufs sont écrits
+  (`scripts/questions/1spe-objectifs-suites-<groupe>/`, produits par `docs/wip/questions/objectifs-suites-<groupe>.py`),
+  specs vertes, simulation contre la prod sans refus, 86 modèles vus à l'écran en base locale (172 variations, une
+  réponse juste jouée pour six types de saisie).
+- **Prochaine action** : une fois les brouillons créés, commiter les ids écrits dans les fichiers, PR de contenu, puis
+  migration de rangement (`scripts/questions/migration-rangement.ts`, les six dossiers en une seule migration).
+- **En attente de David** : créer les 86 brouillons en prod (`create-questions.ts --dir <dossier> --publier`, six dossiers).
+- **À dire à la relecture** : O32b coche les phrases qui veulent dire « pour tout » ou « il existe » au lieu de les
+  associer (le bloc `associer` exige trois étiquettes).
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
