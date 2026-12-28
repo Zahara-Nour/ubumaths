@@ -9,9 +9,9 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 ## Reprendre ici
 
 - **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
-- **Prochaine action** : proposer les paquets du groupe « Taux de variation et nombre dérivé »
+- **Prochaine action** : proposer les paquets du groupe « Tangente » (le premier groupe est validé)
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : les paquets du premier groupe (en bas), proposés le 2026-12-28.
+- **En attente de David** : rien.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-derivation`, branche `feat/objectifs-1spe-derivation`.
 
@@ -81,7 +81,7 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 
 vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l'original reste, les Bilans s'en servent.
 
-**Taux de variation et nombre dérivé : proposé le 2026-12-28, à valider.** 13 modèles neufs.
+**Taux de variation et nombre dérivé : validé par David le 2026-12-28.** 13 modèles neufs.
 
 1. Taux de variation
    - M'entraîner : `286a68a8`, `de73e71d`.
