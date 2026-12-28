@@ -12,13 +12,13 @@ status: étape 3, 44 modèles neufs écrits et essayés, brouillons à créer en
 - **Fait** : les 44 modèles (115 variations) sont écrits dans 4 dossiers `scripts/questions/tspe-objectifs-denombrement-*`,
   générés par `docs/wip/questions/objectifs-denombrement-*.py`. Specs, simulation, comptes par énumération, formules
   et essai à l'écran (format téléphone, bonne réponse jouée sur chaque variation) verts.
-- **Prochaine action** : PR des fichiers seuls, puis David crée les brouillons en prod (`create-questions --publier`,
-  `--dir` en chemin absolu du worktree), migration de rangement, relecture dans `/dev/modeles`.
+- **Prochaine action** : PR #4766 mergée. Une fois les brouillons créés en prod, commiter les ids écrits dans ce
+  worktree, générer la migration de rangement (`migration-rangement.ts`), puis relecture dans `/dev/modeles`.
 - **Après une régénération** : passer `pnpm format` sur les JSON, sinon tout le dossier paraît modifié.
-- **En attente de David** : rien.
+- **En attente de David** : lancer `create-questions --publier` sur les 4 dossiers (chemins absolus de ce worktree).
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-denombrement`, branche `feat/objectifs-tspe-denombrement`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-denombrement`, branche `feat/objectifs-tspe-denombrement-ids`.
 
 ## Relevé en prod (2026-12-28)
 
