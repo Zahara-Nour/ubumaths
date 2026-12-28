@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-284"
+	},
+	"title": "Résoudre un problème d'optimisation : cas 2",
+	"description": "Fonction à trouver.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans une plaque carrée de ${{c}}~\\unit{cm}$ de côté, on découpe un même carré à chaque coin, puis on relève les bords : on obtient une boîte sans couvercle.\n\nLe volume de la boîte est maximal quand les carrés découpés ont un côté de $?~\\unit{cm}$. Il est alors égal à $?~\\unit{cm^3}$.",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:6*j"
+				},
+				{
+					"name": "y",
+					"expression": "eval:16*j^3"
+				}
+			],
+			"conditions": ["j != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*j}}",
+							"label": "Autre zéro",
+							"message": "Avec ce côté, il ne reste rien pour le fond : le volume est nul."
+						},
+						{
+							"answer": "{{eval:2*j}}",
+							"label": "Côté du fond",
+							"message": "Reprends l'expression du côté du fond : on retire deux carrés."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{y}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:16*j^2}}",
+							"label": "Aire du fond",
+							"message": "C'est l'aire du fond : il reste à multiplier par la hauteur."
+						},
+						{
+							"answer": "{{eval:25*j^3}}",
+							"label": "Un seul carré retiré",
+							"message": "On retire un carré à chaque bout : le côté du fond perd deux fois le côté du carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec des carrés de côté $x$, $V(x)=x({{c}}-2x)^2$, pour $0\\leqslant x\\leqslant{{eval:c/2}}$.",
+					"$V'(x)=12x^2-{{eval:8*c}}x+{{eval:c^2}}$ s'annule en ${{j}}$ et en ${{eval:3*j}}$ ; il est positif avant ${{j}}$, négatif ensuite.",
+					"Le volume est maximal pour $x={{j}}$, et $V({{j}})={{j}}\\times{{eval:4*j}}^2={{y}}$."
+				]
+			},
+			"hint": "Appelle $x$ le côté des carrés découpés et exprime le volume."
+		},
+		{
+			"statement": "Avec ${{m}}~\\unit{m}$ de clôture, on ferme un enclos rectangulaire adossé à un mur : la clôture forme les trois autres côtés.\n\nL'aire de l'enclos est maximale quand les deux côtés perpendiculaires au mur mesurent $?~\\unit{m}$. Elle est alors égale à $?~\\unit{m^2}$.",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "5..20"
+				},
+				{
+					"name": "m",
+					"expression": "eval:4*j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*j}}",
+							"label": "Côté parallèle ou borne",
+							"message": "C'est la longueur du côté parallèle au mur."
+						},
+						{
+							"answer": "{{eval:4*j/3}}",
+							"label": "Carré",
+							"message": "L'enclos le plus grand n'est pas un carré : exprime l'aire et dérive."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*j^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j^2}}",
+							"label": "Carré",
+							"message": "Le côté parallèle au mur n'a pas la même longueur que les deux autres."
+						},
+						{
+							"answer": "{{eval:3*j^2}}",
+							"label": "Un seul côté retiré",
+							"message": "Les deux côtés perpendiculaires utilisent de la clôture."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si ces côtés mesurent $x$, l'aire est $A(x)=x({{m}}-2x)={{m}}x-2x^2$.",
+					"$A'(x)={{m}}-4x$ s'annule en ${{j}}$ ; il est positif avant, négatif ensuite.",
+					"L'aire est maximale pour $x={{j}}$, et $A({{j}})={{j}}\\times{{eval:2*j}}={{eval:2*j^2}}$."
+				]
+			},
+			"hint": "Appelle $x$ la longueur de ces deux côtés et exprime l'aire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"c": "12",
+				"y": "128"
+			},
+			"answers": ["2", "128"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre zéro (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"c": "12",
+				"y": "128"
+			},
+			"answers": ["6", "128"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce côté, il ne reste rien pour le fond : le volume est nul."
+			}
+		},
+		{
+			"description": "Côté du fond (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"c": "12",
+				"y": "128"
+			},
+			"answers": ["4", "128"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Reprends l'expression du côté du fond : on retire deux carrés."
+			}
+		},
+		{
+			"description": "Aire du fond (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"c": "12",
+				"y": "128"
+			},
+			"answers": ["2", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du fond : il reste à multiplier par la hauteur."
+			}
+		},
+		{
+			"description": "Un seul carré retiré (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"j": "2",
+				"c": "12",
+				"y": "128"
+			},
+			"answers": ["2", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retire un carré à chaque bout : le côté du fond perd deux fois le côté du carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["10", "200"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côté parallèle ou borne (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["20", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur du côté parallèle au mur."
+			}
+		},
+		{
+			"description": "Carré (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["\\frac{40}{3}", "200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'enclos le plus grand n'est pas un carré : exprime l'aire et dérive."
+			}
+		},
+		{
+			"description": "Carré (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["10", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le côté parallèle au mur n'a pas la même longueur que les deux autres."
+			}
+		},
+		{
+			"description": "Un seul côté retiré (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"j": "10",
+				"m": "40"
+			},
+			"answers": ["10", "300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux côtés perpendiculaires utilisent de la clôture."
+			}
+		}
+	]
+}

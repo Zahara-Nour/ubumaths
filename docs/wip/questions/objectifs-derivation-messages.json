@@ -1,0 +1,101 @@
+{
+	"O10a-tangente-parallele": {
+		"Vérifie en remplaçant dans $f'(x)$ : tu dois retrouver la pente de $d$.": "Vérifie en remplaçant dans $f'\\left( x \\right)$ : tu dois retrouver la pente de $d$."
+	},
+	"O10b-tangentes-horizontales": {
+		"Vérifie en remplaçant dans $f'(x)$ : tu dois trouver $0$.": "Vérifie en remplaçant dans $f'\\left( x \\right)$ : tu dois trouver $0$."
+	},
+	"O11a-valeur-approchee-donnees": {
+		"On part de $f(a)$ : il faut ajouter cette image.": "On part de $f\\left( a \\right)$ : il faut ajouter cette image."
+	},
+	"O12b-deriver-k-sur-xn": {
+		"On ne dérive pas seulement le dénominateur : écris $f(x)$ avec un exposant négatif.": "On ne dérive pas seulement le dénominateur : écris $f\\left( x \\right)$ avec un exposant négatif."
+	},
+	"O14a-deriver-produit-polynomes": {
+		"Il manque le terme $u'v$ : $(uv)'=u'v+uv'$.": "Il manque le terme $u' v$ : $(uv)'=u'v+uv'$.",
+		"Il manque le terme $uv'$ : $(uv)'=u'v+uv'$.": "Il manque le terme $u v'$ : $(uv)'=u'v+uv'$."
+	},
+	"O14b-deriver-produit-racine": {
+		"Il manque le terme $u'v$ : $(uv)'=u'v+uv'$.": "Il manque le terme $u' v$ : $(uv)'=u'v+uv'$.",
+		"Il manque le terme $uv'$ : $(uv)'=u'v+uv'$.": "Il manque le terme $u v'$ : $(uv)'=u'v+uv'$."
+	},
+	"O16a-deriver-quotient-affines": {
+		"Au numérateur, c'est $u'v-uv'$, dans cet ordre.": "Au numérateur, c'est $u' v - u v'$, dans cet ordre."
+	},
+	"O17a-formule-somme": {
+		"$f(x)$ n'est pas un produit de deux expressions qui dépendent de $x$.": "$f\\left( x \\right)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+	},
+	"O17b-formule-produit": {
+		"$f(x)$ n'est pas une somme de fonctions de référence multipliées par des réels.": "$f\\left( x \\right)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+	},
+	"O17c-formule-quotient": {
+		"$f(x)$ n'est pas un produit de deux expressions qui dépendent de $x$.": "$f\\left( x \\right)$ n'est pas un produit de deux expressions qui dépendent de $x$.",
+		"$f(x)$ n'est pas une somme de fonctions de référence multipliées par des réels.": "$f\\left( x \\right)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+	},
+	"O17d-formule-inverse": {
+		"$f(x)$ n'est pas un produit de deux expressions qui dépendent de $x$.": "$f\\left( x \\right)$ n'est pas un produit de deux expressions qui dépendent de $x$.",
+		"$f(x)$ n'est pas une somme de fonctions de référence multipliées par des réels.": "$f\\left( x \\right)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+	},
+	"O18a-nombre-derive-polynome": {
+		"La dérivée de $x^2$ est $2x$ : il manque le $2$.": "La dérivée de $x^2$ est $2 x$ : il manque le $2$."
+	},
+	"O18c-vitesse-ou-cout-marginal": {
+		"La dérivée de $q^2$ est $2q$ : il manque le $2$.": "La dérivée de $q^2$ est $2 q$ : il manque le $2$."
+	},
+	"O20a-variations-avec-le-signe": {
+		"Compare le signe de $f'(x)$ avant et après chacun des deux zéros.": "Compare le signe de $f'\\left( x \\right)$ avant et après chacun des deux zéros.",
+		"En l'un des deux zéros, $f'(x)$ ne change pas de signe : le sens de variation n'y change pas.": "En l'un des deux zéros, $f'\\left( x \\right)$ ne change pas de signe : le sens de variation n'y change pas.",
+		"Regarde le signe de $f'(x)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante.": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+	},
+	"O20b-intervalle-lu-sur-la-derivee": {
+		"Regarde le signe de $f'(x)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante.": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ est croissante ; négatif, $f$ est décroissante."
+	},
+	"O21a-tableau-second-degre": {
+		"Cherche la valeur de $x$ qui annule $f'(x)$, avec son signe.": "Cherche la valeur de $x$ qui annule $f'\\left( x \\right)$, avec son signe.",
+		"La dérivée de $x^2$ est $2x$ : il manque le $2$.": "La dérivée de $x^2$ est $2 x$ : il manque le $2$."
+	},
+	"O21b-tableau-degre-trois": {
+		"Cherche la valeur de $x$ qui annule $f'(x)$, avec son signe.": "Cherche la valeur de $x$ qui annule $f'\\left( x \\right)$, avec son signe."
+	},
+	"O21c-tableau-ax-plus-b-sur-x": {
+		"Cherche la valeur de $x$ qui annule $f'(x)$, avec son signe.": "Cherche la valeur de $x$ qui annule $f'\\left( x \\right)$, avec son signe."
+	},
+	"O22a-associer-courbe-de-f-a-celle-de-f-prime": {
+		"Ni le signe ni les zéros de $f'(x)$ ne conviennent.": "Ni le signe ni les zéros de $f'\\left( x \\right)$ ne conviennent.",
+		"Où $f$ a un maximum ou un minimum, $f'(x)$ est nul : compare les abscisses.": "Où $f$ a un maximum ou un minimum, $f'\\left( x \\right)$ est nul : compare les abscisses.",
+		"Où $f$ est croissante, $f'(x)$ est positif : compare le sens de variation et le signe.": "Où $f$ est croissante, $f'\\left( x \\right)$ est positif : compare le sens de variation et le signe."
+	},
+	"O22b-associer-courbe-de-f-prime-a-celle-de-f": {
+		"Ni le signe ni les zéros de $f'(x)$ ne conviennent.": "Ni le signe ni les zéros de $f'\\left( x \\right)$ ne conviennent.",
+		"Où $f$ a un maximum ou un minimum, $f'(x)$ est nul : compare les abscisses.": "Où $f$ a un maximum ou un minimum, $f'\\left( x \\right)$ est nul : compare les abscisses.",
+		"Où $f$ est croissante, $f'(x)$ est positif : compare le sens de variation et le signe.": "Où $f$ est croissante, $f'\\left( x \\right)$ est positif : compare le sens de variation et le signe."
+	},
+	"O23a-parite-par-le-calcul": {
+		"Compare $f(-x)$ à $f(x)$, puis à $-f(x)$.": "Compare $f\\left( -x \\right)$ à $f\\left( x \\right)$, puis à $-f\\left( x \\right)$."
+	},
+	"O24b-derivee-nulle-et-extremum": {
+		"$f'(x)$ s'annule en changeant de signe : il y a un extremum local.": "$f'\\left( x \\right)$ s'annule en changeant de signe : il y a un extremum local.",
+		"Regarde le signe de $f'(x)$ avant et après.": "Regarde le signe de $f'\\left( x \\right)$ avant et après.",
+		"Une dérivée nulle ne suffit pas : regarde si $f'(x)$ change de signe.": "Une dérivée nulle ne suffit pas : regarde si $f'\\left( x \\right)$ change de signe."
+	},
+	"O28a-inegalite-degre-trois": {
+		"C'est $g(0)$ : calcule l'image de la valeur qui annule la dérivée.": "C'est $g\\left( 0 \\right)$ : calcule l'image de la valeur qui annule la dérivée."
+	},
+	"O29a-position-relative-second-degre": {
+		"Attention au signe des racines de $f(x)-g(x)$.": "Attention au signe des racines de $f\\left( x \\right) - g\\left( x \\right)$.",
+		"C'est là où la courbe de $f$ est de l'autre côté : regarde le signe de $f(x)-g(x)$.": "C'est là où la courbe de $f$ est de l'autre côté : regarde le signe de $f\\left( x \\right) - g\\left( x \\right)$."
+	},
+	"O29b-position-relative-degre-trois": {
+		"$f(x)-g(x)$ a trois facteurs : il s'annule aussi en $0$.": "$f\\left( x \\right) - g\\left( x \\right)$ a trois facteurs : il s'annule aussi en $0$.",
+		"C'est là où la courbe de $f$ est de l'autre côté : regarde le signe de $f(x)-g(x)$.": "C'est là où la courbe de $f$ est de l'autre côté : regarde le signe de $f\\left( x \\right) - g\\left( x \\right)$."
+	},
+	"O9a-equation-tangente-polynome": {
+		"Dans l'équation, on écrit $x-a$ : attention au signe.": "Dans l'équation, on écrit $x - a$ : attention au signe.",
+		"Le terme en $x-a$ se développe : il manque un nombre.": "Le terme en $x - a$ se développe : il manque un nombre.",
+		"Tu as échangé $f(a)$ et $f'(a)$ : le nombre dérivé est la pente.": "Tu as échangé $f\\left( a \\right)$ et $f'\\left( a \\right)$ : le nombre dérivé est la pente."
+	},
+	"O9b-equation-tangente-inverse": {
+		"Dans l'équation, on écrit $x-a$ : attention au signe.": "Dans l'équation, on écrit $x - a$ : attention au signe.",
+		"Le terme en $x-a$ se développe : il manque un nombre.": "Le terme en $x - a$ se développe : il manque un nombre."
+	}
+}

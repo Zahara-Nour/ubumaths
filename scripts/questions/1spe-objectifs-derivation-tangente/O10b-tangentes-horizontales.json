@@ -1,0 +1,167 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > tangente",
+		"point": "1SPE-272"
+	},
+	"title": "Trouver où la tangente a une pente donnée : cas 2",
+	"description": "Degré 3, deux tangentes horizontales.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:2*w*x^3-3*w*(r+t)*x^2+6*w*r*t*x+c}}$, de courbe $\\mathcal{C}_f$.\n\nLa tangente à $\\mathcal{C}_f$ est horizontale en deux points, d'abscisses $?$ et $?$ (de la plus petite à la plus grande).",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-3..2"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "eval:r+d"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": ["r != 0", "t != 0", "r + t != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t}}",
+							"label": "Ordre",
+							"message": "Commence par la plus petite des deux abscisses."
+						},
+						{
+							"answer": "{{eval:-t}}",
+							"label": "Signes",
+							"message": "Vérifie en remplaçant dans $f'(x)$ : tu dois trouver $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre",
+							"message": "Commence par la plus petite des deux abscisses."
+						},
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signes",
+							"message": "Vérifie en remplaçant dans $f'(x)$ : tu dois trouver $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La tangente est horizontale quand $f'(x)=0$.",
+					"$f'(x)={{eval:6*w*x^2-6*w*(r+t)*x+6*w*r*t}}$ : ce trinôme a pour racines ${{r}}$ et ${{t}}$."
+				]
+			},
+			"hint": "Quelle est la pente d'une droite horizontale ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"d": "2",
+				"t": "3",
+				"c": "2"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"d": "2",
+				"t": "3",
+				"c": "2"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Commence par la plus petite des deux abscisses."
+			}
+		},
+		{
+			"description": "Signes (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"d": "2",
+				"t": "3",
+				"c": "2"
+			},
+			"answers": ["-3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie en remplaçant dans $f'\\left( x \\right)$ : tu dois trouver $0$."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"d": "2",
+				"t": "3",
+				"c": "2"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Commence par la plus petite des deux abscisses."
+			}
+		},
+		{
+			"description": "Signes (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"d": "2",
+				"t": "3",
+				"c": "2"
+			},
+			"answers": ["1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie en remplaçant dans $f'\\left( x \\right)$ : tu dois trouver $0$."
+			}
+		}
+	]
+}

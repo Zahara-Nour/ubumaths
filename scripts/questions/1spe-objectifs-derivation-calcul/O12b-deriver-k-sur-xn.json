@@ -1,0 +1,113 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions dérivées",
+		"point": "1SPE-266"
+	},
+	"title": "Dériver une puissance : cas 2",
+	"description": "k/xⁿ.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\dfrac{ {{k}} }{x^{ {{n}} }}$.\n\nÉcrite avec un quotient, sa dérivée est $f'(x)=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{ {{eval:k*n}} }{x^{ {{eval:n+1}} }}",
+					"expectedErrors": [
+						{
+							"answer": "-\\dfrac{ {{eval:k*n}} }{x^{ {{eval:n-1}} }}",
+							"label": "Exposant n − 1",
+							"message": "L'exposant est négatif : en lui retirant $1$, il s'éloigne de $0$."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:k*n}} }{x^{ {{eval:n+1}} }}",
+							"label": "Signe oublié",
+							"message": "L'exposant est négatif : il descend devant avec son signe."
+						},
+						{
+							"answer": "\\dfrac{ {{k}} }{ {{n}}x^{ {{eval:n-1}} }}",
+							"label": "Dénominateur dérivé seul",
+							"message": "On ne dérive pas seulement le dénominateur : écris $f(x)$ avec un exposant négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)={{k}}x^{-{{n}}}$, donc $f'(x)={{k}}\\times(-{{n}})x^{-{{n}}-1}=-{{eval:k*n}}x^{-{{eval:n+1}}}$.",
+					"Donc $f'(x)=-\\dfrac{ {{eval:k*n}} }{x^{ {{eval:n+1}} }}$."
+				]
+			},
+			"hint": "Écris $f(x)$ avec un exposant négatif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["-\\frac{6}{x^3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant n − 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["-\\frac{6}{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : en lui retirant $1$, il s'éloigne de $0$."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{6}{x^3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est négatif : il descend devant avec son signe."
+			}
+		},
+		{
+			"description": "Dénominateur dérivé seul",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["\\frac{3}{2x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne dérive pas seulement le dénominateur : écris $f\\left( x \\right)$ avec un exposant négatif."
+			}
+		}
+	]
+}

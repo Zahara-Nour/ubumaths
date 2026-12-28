@@ -1,0 +1,170 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > dérivabilité en un point",
+		"point": "1SPE-267"
+	},
+	"title": "Étudier la dérivabilité avec la valeur absolue",
+	"description": "k|x − a| + b : taux à droite, taux à gauche, conclusion.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}\\lvert x{{eval:-a;+}}\\rvert{{b;+}}$.\n\nLe taux de variation de $f$ entre ${{a}}$ et ${{a}}+h$ est égal à $?$ si $h>0$, et à $?$ si $h<0$.\n\nDonc $f$ :\n\n```choix\nmelanger: non\n- n'est pas dérivable en ${{a}}$\n- est dérivable en ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k}}",
+							"label": "Signe",
+							"message": "Quand $h > 0$, $\\lvert h\\rvert=h$."
+						},
+						{
+							"answer": "{{k}}h",
+							"label": "Pas de division",
+							"message": "Il reste à diviser par $h$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Même taux des deux côtés",
+							"message": "Quand $h < 0$, $\\lvert h\\rvert=-h$."
+						},
+						{
+							"answer": "{{eval:-k}}h",
+							"label": "Pas de division",
+							"message": "Il reste à diviser par $h$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Le taux n'a pas la même limite à droite et à gauche : il n'a pas de limite en $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{a}}+h)-f({{a}})={{k}}\\lvert h\\rvert$ : le taux est $\\dfrac{ {{k}}\\lvert h\\rvert }{h}$.",
+					"Si $h>0$, il vaut ${{k}}$ ; si $h<0$, il vaut ${{eval:-k}}$.",
+					"Quand $h$ tend vers $0$, le taux n'a pas de limite : $f$ n'est pas dérivable en ${{a}}$."
+				]
+			},
+			"hint": "Remplace $x$ par ${{a}}+h$ dans la valeur absolue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["3", "-3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["-3", "-3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $h > 0$, $\\lvert h\\rvert=h$."
+			}
+		},
+		{
+			"description": "Pas de division (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["3h", "-3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $h$."
+			}
+		},
+		{
+			"description": "Même taux des deux côtés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["3", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $h < 0$, $\\lvert h\\rvert=-h$."
+			}
+		},
+		{
+			"description": "Pas de division (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["3", "-3h", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $h$."
+			}
+		},
+		{
+			"description": "Conclusion (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["3", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le taux n'a pas la même limite à droite et à gauche : il n'a pas de limite en $0$."
+			}
+		}
+	]
+}

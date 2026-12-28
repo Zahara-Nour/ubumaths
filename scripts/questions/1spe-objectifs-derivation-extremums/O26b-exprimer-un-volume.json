@@ -1,0 +1,128 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-284"
+	},
+	"title": "Exprimer un volume en fonction de x",
+	"description": "Boîte sans couvercle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans une plaque carrée de ${{c}}~\\unit{cm}$ de côté, on découpe un carré de côté $x$ (en centimètres) à chaque coin, puis on relève les bords : on obtient une boîte sans couvercle.\n\nEn fonction de $x$, le volume de la boîte, en centimètres cubes, est $V(x)=?$.",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "2..10"
+				},
+				{
+					"name": "c",
+					"expression": "eval:6*j"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x({{c}}-2x)^2",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "x({{c}}-x)^2",
+							"label": "Un seul carré retiré",
+							"message": "Il y a un carré découpé à chaque bout du côté : retire-les tous les deux."
+						},
+						{
+							"answer": "({{c}}-2x)^2",
+							"label": "Hauteur oubliée",
+							"message": "C'est l'aire du fond : il reste à multiplier par la hauteur."
+						},
+						{
+							"answer": "x({{c}}-2x)",
+							"label": "Aire du fond",
+							"message": "Le fond est un carré : son aire est le carré de son côté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le fond est un carré de côté ${{c}}-2x$, et la hauteur est $x$.",
+					"Le volume est $V(x)=x({{c}}-2x)^2$."
+				]
+			},
+			"hint": "Trouve le côté du fond, puis la hauteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"c": "30"
+			},
+			"answers": ["x(30-2x)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul carré retiré",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"c": "30"
+			},
+			"answers": ["x(30-x)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un carré découpé à chaque bout du côté : retire-les tous les deux."
+			}
+		},
+		{
+			"description": "Hauteur oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"c": "30"
+			},
+			"answers": ["(30-2x)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire du fond : il reste à multiplier par la hauteur."
+			}
+		},
+		{
+			"description": "Aire du fond",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"c": "30"
+			},
+			"answers": ["x(30-2x)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le fond est un carré : son aire est le carré de son côté."
+			}
+		},
+		{
+			"description": "forme développée",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"c": "30"
+			},
+			"answers": ["4x^3-120x^2+900x"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

@@ -1,0 +1,239 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-269"
+	},
+	"title": "Calculer une vitesse instantanée ou un coût marginal",
+	"description": "Fonction donnée, dérivée à trouver.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un mobile parcourt en $t$ secondes une distance de $d(t)={{eval:p*t^2+q*t}}$ mètres.\n\nÀ l'instant $t={{u}}$, sa vitesse instantanée est égale à $?~\\unit{m/s}$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "t|t"
+				},
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..10"
+				},
+				{
+					"name": "u",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["p*u^2+q*u != 2*p*u+q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*p*u+q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*u^2+q*u}}",
+							"label": "Distance",
+							"message": "C'est la distance parcourue : la vitesse instantanée est un nombre dérivé."
+						},
+						{
+							"answer": "{{eval:p*u+q}}",
+							"label": "Vitesse moyenne",
+							"message": "C'est la vitesse moyenne depuis le départ : la vitesse instantanée est un nombre dérivé."
+						},
+						{
+							"answer": "{{eval:2*p*u}}",
+							"label": "Terme en t oublié",
+							"message": "Le terme en $t$ a pour dérivée son coefficient : ne l'oublie pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La vitesse instantanée est $d'({{u}})$, avec $d'(t)={{eval:2*p*t+q}}$.",
+					"$d'({{u}})={{eval:2*p*u+q}}$."
+				]
+			},
+			"hint": "Une vitesse instantanée est un nombre dérivé."
+		},
+		{
+			"statement": "Le coût de fabrication de $q$ objets est $C(q)={{eval:k*q^2+b*q+c}}$, en euros.\n\nPour ${{n}}$ objets, le coût marginal $C'({{n}})$ est égal à $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "q|q"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "5..20"
+				},
+				{
+					"name": "c",
+					"expression": "100..500"
+				},
+				{
+					"name": "n",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*k*n+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*n^2+b*n+c}}",
+							"label": "Coût total",
+							"message": "C'est le coût total : le coût marginal est un nombre dérivé."
+						},
+						{
+							"answer": "{{eval:k*n+b}}",
+							"label": "2 oublié",
+							"message": "La dérivée de $q^2$ est $2q$ : il manque le $2$."
+						},
+						{
+							"answer": "{{eval:2*k*n}}",
+							"label": "Terme en q oublié",
+							"message": "Le terme en $q$ a pour dérivée son coefficient : ne l'oublie pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C'(q)={{eval:2*k*q+b}}$.",
+					"$C'({{n}})={{eval:2*k*n+b}}$ : l'objet suivant coûte environ ${{eval:2*k*n+b}}~\\unit{€}$."
+				]
+			},
+			"hint": "Dérive $C$, puis remplace $q$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"u": "3"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Distance",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"u": "3"
+			},
+			"answers": ["51"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance parcourue : la vitesse instantanée est un nombre dérivé."
+			}
+		},
+		{
+			"description": "Vitesse moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"u": "3"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la vitesse moyenne depuis le départ : la vitesse instantanée est un nombre dérivé."
+			}
+		},
+		{
+			"description": "Terme en t oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"u": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $t$ a pour dérivée son coefficient : ne l'oublie pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"b": "10",
+				"c": "200",
+				"n": "20"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coût total",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"b": "10",
+				"c": "200",
+				"n": "20"
+			},
+			"answers": ["800"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coût total : le coût marginal est un nombre dérivé."
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"b": "10",
+				"c": "200",
+				"n": "20"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $q^2$ est $2 q$ : il manque le $2$."
+			}
+		},
+		{
+			"description": "Terme en q oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1",
+				"b": "10",
+				"c": "200",
+				"n": "20"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $q$ a pour dérivée son coefficient : ne l'oublie pas."
+			}
+		}
+	]
+}

@@ -1,0 +1,298 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > opérations sur les dérivées",
+		"point": "1SPE-274"
+	},
+	"title": "Quelle formule pour dériver : cas 4",
+	"description": "Un nombre divisé par une expression qui dépend de x.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour dériver la fonction $f(x)=\\dfrac{ {{b}} }{ {{a}}x+1}$, la formule la plus adaptée est :\n\n```choix\n- la dérivée d'une somme, avec $(ku)'=ku'$\n- la formule du produit $(uv)'$\n- la formule du quotient $\\left(\\dfrac{u}{v}\\right)'$\n- la formule de l'inverse $\\left(\\dfrac{1}{v}\\right)'$, multipliée par un réel\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Somme",
+							"message": "$f(x)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+						},
+						{
+							"answer": "1",
+							"label": "Produit",
+							"message": "$f(x)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient",
+							"message": "La formule du quotient sert quand le numérateur et le dénominateur dépendent de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur est un nombre : $f(x)={{b}}\\times\\dfrac{1}{v(x)}$ avec $v(x)={{a}}x+1$."
+				]
+			},
+			"hint": "Où est $x$ : au numérateur, au dénominateur, dans un ou deux facteurs ?"
+		},
+		{
+			"statement": "Pour dériver la fonction $f(x)=\\dfrac{ {{b}} }{x^2+{{a}} }$, la formule la plus adaptée est :\n\n```choix\n- la dérivée d'une somme, avec $(ku)'=ku'$\n- la formule du produit $(uv)'$\n- la formule du quotient $\\left(\\dfrac{u}{v}\\right)'$\n- la formule de l'inverse $\\left(\\dfrac{1}{v}\\right)'$, multipliée par un réel\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Somme",
+							"message": "$f(x)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+						},
+						{
+							"answer": "1",
+							"label": "Produit",
+							"message": "$f(x)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient",
+							"message": "La formule du quotient sert quand le numérateur et le dénominateur dépendent de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur est un nombre : $f(x)={{b}}\\times\\dfrac{1}{v(x)}$ avec $v(x)=x^2+{{a}}$."
+				]
+			},
+			"hint": "Où est $x$ : au numérateur, au dénominateur, dans un ou deux facteurs ?"
+		},
+		{
+			"statement": "Pour dériver la fonction $f(x)=\\dfrac{ {{b}} }{\\sqrt{x}+{{a}} }$, la formule la plus adaptée est :\n\n```choix\n- la dérivée d'une somme, avec $(ku)'=ku'$\n- la formule du produit $(uv)'$\n- la formule du quotient $\\left(\\dfrac{u}{v}\\right)'$\n- la formule de l'inverse $\\left(\\dfrac{1}{v}\\right)'$, multipliée par un réel\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Somme",
+							"message": "$f(x)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+						},
+						{
+							"answer": "1",
+							"label": "Produit",
+							"message": "$f(x)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient",
+							"message": "La formule du quotient sert quand le numérateur et le dénominateur dépendent de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur est un nombre : $f(x)={{b}}\\times\\dfrac{1}{v(x)}$ avec $v(x)=\\sqrt{x}+{{a}}$."
+				]
+			},
+			"hint": "Où est $x$ : au numérateur, au dénominateur, dans un ou deux facteurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule du quotient sert quand le numérateur et le dénominateur dépendent de $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule du quotient sert quand le numérateur et le dénominateur dépendent de $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas une somme de fonctions de référence multipliées par des réels."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ n'est pas un produit de deux expressions qui dépendent de $x$."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule du quotient sert quand le numérateur et le dénominateur dépendent de $x$."
+			}
+		}
+	]
+}
