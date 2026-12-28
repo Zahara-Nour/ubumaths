@@ -259,6 +259,19 @@ describe('identifiant d’un élève déjà inscrit (base locale)', () => {
 		});
 	});
 
+	it('inscription jamais confirmée, passage accepté depuis la MÊME adresse : le lien y part', async () => {
+		const compte = await enfantAIdentifiant();
+		await createParentRequest(service, compte.userId, PARENT);
+		const { auth } = await adresses(compte.userId);
+		expect(await findChildResetTarget(service, auth!)).toMatchObject({ reason: 'unconfirmed' });
+		expect((await passer(compte.userId)).ok).toBe(true);
+		expect(await findChildResetTarget(service, auth!)).toMatchObject({
+			ok: true,
+			recipient: 'parent',
+			email: PARENT
+		});
+	});
+
 	it('aucun parent à l’inscription : l’accord du passage n’ouvre pas « mot de passe oublié »', async () => {
 		const compte = await enfantAIdentifiant();
 		expect((await passer(compte.userId)).ok).toBe(true);

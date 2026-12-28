@@ -43,7 +43,7 @@ verifie: 2026-12-08
 > Élève qui a **déjà un compte** (2026-12-27) : même case, même texte, même preuve, sur la même page ;
 > l'accord est enregistré par `apply_private_lesson_transfer`, avec le changement d'école et de classe.
 > Rien ne change avant le clic. Courriel final : `sendPrivateLessonTransferDone`, avec l'identifiant
-> de l'élève (2026-12-28), sauf s'il n'a pas d'adresse confirmée : « Mot de passe oublié » écrirait alors au parent.
+> de l'élève (2026-12-28), sauf s'il n'a pas d'adresse confirmée. « Mot de passe oublié » n'écrit jamais à l'adresse donnée pour ce passage.
 > [comptes-classes-ecoles.md § Admin : cours particuliers](../comptes-classes-ecoles.md#admin--cours-particuliers).
 
 > **Adresse du parent et lien (2026-10-21, PR 3 de l'inscription par le parent)** : l'adresse
@@ -165,7 +165,7 @@ lui en donner à la main). Dès que le parent a donné son accord, tout se débl
 
 **Ce que l'adresse du parent sert ensuite** : une fois l'accord donné, elle ne change plus. C'est là
 qu'arrive le lien « Mot de passe oublié » d'un enfant qui se connecte avec un identifiant (sauf s'il a
-confirmé une adresse à lui), et elle
+confirmé une adresse à lui ; jamais à l'adresse donnée pour un passage en cours particulier), et elle
 devient une adresse du carnet de liaison quand le prof l'active pour la classe.
 
 **Les cours particuliers** : quand l'admin invite un parent, l'accord se donne dans le même

@@ -343,7 +343,15 @@ export async function findChildResetTarget(
 	}
 	const request = requests.find((r) => !isTransferConsent(r));
 	if (!request) return { ok: false, reason: 'no_parent' };
-	if (request.status !== 'granted') return { ok: false, reason: 'unconfirmed' };
+	// Le passage accepté depuis la même adresse prouve aussi que ce parent la lit.
+	const confirmed = requests.some(
+		(r) =>
+			r.status === 'granted' &&
+			(r === request ||
+				(isTransferConsent(r) &&
+					r.parent_email.toLowerCase() === request.parent_email.toLowerCase()))
+	);
+	if (!confirmed) return { ok: false, reason: 'unconfirmed' };
 
 	return { ...account, recipient: 'parent', email: request.parent_email };
 }

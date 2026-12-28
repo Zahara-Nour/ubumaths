@@ -7,8 +7,8 @@
  * (D10). La demande d'accord, elle, est le courriel d'invitation (`isTransfer`).
  *
  * L'identifiant y figure (le parent d'un cours particulier est toujours informé, David,
- * 2026-12-28), SAUF si l'élève n'a pas d'adresse confirmée : son adresse a pu être mal tapée, et
- * « mot de passe oublié » n'écrit qu'au parent qui a inscrit l'élève (`findChildResetTarget`).
+ * 2026-12-28), SAUF si l'élève n'a pas d'adresse confirmée : l'adresse de ce parent a pu être mal
+ * tapée, et « mot de passe oublié » n'écrit qu'au parent qui a inscrit l'élève (`findChildResetTarget`).
  */
 
 import { escapeHtml } from '#lib/utils/html-escape.ts';
