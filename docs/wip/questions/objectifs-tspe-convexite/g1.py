@@ -53,7 +53,7 @@ M(D,'O3a-deriver-une-puissance',T3%1,"Puissance d'une fonction.",FC,'TSPE-413',2
 HE="Repère $u$ dans l'exposant, calcule $u'(x)$, puis applique la formule de la dérivée de $"+e+"^u$."
 def expo(u,up,vs,dr,cond=()):
     E=ex(u); return der(E,up+E,[(E,"u′ oublié","Il manque le facteur $u'(x)$ : la dérivée de $"+e+"^u$ est $u'"+e+"^u$."),(up,'Exponentielle oubliée',"C'est seulement $u'(x)$ : l'exponentielle reste en facteur.")],vs,dr,
-     ["$f="+e+"^u$ avec $u(x)="+u+"$ et $u'(x)="+up+"$.","$f'=u'"+e+"^u$, donc $f'(x)="+up+E+"$."],HE,cond)
+     ["$f="+e+"^u$ avec $u(x)="+u+"$ et $u'(x)="+up.replace("\\left(","").replace("\\right)","")+"$.","$f'=u'"+e+"^u$, donc $f'(x)="+up+E+"$."],HE,cond)
 M(D,'O3b-deriver-une-exponentielle',T3%2,"Exponentielle d'une fonction.",FC,'TSPE-413',2,75,[
  expo(aff,'{{a}}',ab,dab),
  expo('{{a}}x^2{{b;+}}','{{eval:2*a}}x',{'a':'2..5;±','b':'1..9;±'},{'a':-2,'b':3}),
@@ -76,15 +76,15 @@ CO="Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'i
 E1=ex('{{k}}x'); kk='-4|-3|-2|2|3|4'
 M(D,'O4a-produit-avec-une-exponentielle',T4%1,"Produit avec une exponentielle.",FC,'TSPE-413',3,120,[
  der('\\left('+aff+'\\right)'+E1,'\\left({{eval:k*a}}x{{eval:a+k*b;+}}\\right)'+E1,[('{{eval:a*k}}'+E1,'Produit des dérivées',PD),('\\left({{a}}x{{eval:a+b;+}}\\right)'+E1,'Composée mal dérivée',CO)],{'a':'2..5;±','b':'1..5;±','k':kk},{'a':2,'b':3,'k':-3},
-  ["$u(x)="+aff+"$ et $u'(x)={{a}}$ ; $v(x)="+E1+"$ et $v'(x)={{k}}"+E1+"$.","$f'(x)={{a}}"+E1+"+\\left("+aff+"\\right)\\times{{k;()}}"+E1+"=\\left({{eval:k*a}}x{{eval:a+k*b;+}}\\right)"+E1+"$."],HP,['a+k*b != 0','a+b != 0']),
+  ["$u(x)="+aff+"$ et $u'(x)={{a}}$ ; $v(x)="+E1+"$ et $v'(x)={{k}}"+E1+"$.","$f'(x)={{a}}"+E1+"+\\left("+aff+"\\right)\\times{{k;()}}"+E1+"$, soit $f'(x)=\\left({{eval:k*a}}x{{eval:a+k*b;+}}\\right)"+E1+"$."],HP,['a+k*b != 0','a+b != 0']),
  der('x^2'+E1,'\\left({{k}}x^2+2x\\right)'+E1,[('{{eval:2*k}}x'+E1,'Produit des dérivées',PD),('\\left(x^2+2x\\right)'+E1,'Composée mal dérivée',CO)],{'k':kk},{'k':-3},
-  ["$u(x)=x^2$ et $u'(x)=2x$ ; $v(x)="+E1+"$ et $v'(x)={{k}}"+E1+"$.","$f'(x)=2x"+E1+"+x^2\\times{{k;()}}"+E1+"=\\left({{k}}x^2+2x\\right)"+E1+"$."],HP),
+  ["$u(x)=x^2$ et $u'(x)=2x$ ; $v(x)="+E1+"$ et $v'(x)={{k}}"+E1+"$.","$f'(x)=2x"+E1+"+x^2\\times{{k;()}}"+E1+"$, soit $f'(x)=\\left({{k}}x^2+2x\\right)"+E1+"$."],HP),
  der('x'+ex('{{a}}x^2'),'\\left({{eval:2*a}}x^2+1\\right)'+ex('{{a}}x^2'),[('{{eval:2*a}}x'+ex('{{a}}x^2'),'Produit des dérivées',PD),('\\left(x+1\\right)'+ex('{{a}}x^2'),'Composée mal dérivée',CO)],{'a':'2..5;±'},{'a':-2},
-  ["$u(x)=x$ et $u'(x)=1$ ; $v(x)="+ex('{{a}}x^2')+"$ et $v'(x)={{eval:2*a}}x"+ex('{{a}}x^2')+"$.","$f'(x)="+ex('{{a}}x^2')+"+x\\times\\left({{eval:2*a}}x\\right)"+ex('{{a}}x^2')+"=\\left({{eval:2*a}}x^2+1\\right)"+ex('{{a}}x^2')+"$."],HP)],LIBRE)
+  ["$u(x)=x$ et $u'(x)=1$ ; $v(x)="+ex('{{a}}x^2')+"$ et $v'(x)={{eval:2*a}}x"+ex('{{a}}x^2')+"$.","$f'(x)="+ex('{{a}}x^2')+"+x\\times\\left({{eval:2*a}}x\\right)"+ex('{{a}}x^2')+"$, soit $f'(x)=\\left({{eval:2*a}}x^2+1\\right)"+ex('{{a}}x^2')+"$."],HP)],LIBRE)
 P='\\left('+aff+'\\right)'; Pn=P+'^{ {{n}} }'; Pm=P+'^{ {{eval:n-1}} }'
 def pp(fac,facd,somme,vs,dr,cond=()):
     return der(fac+Pn,Pn+'{{eval:n*a;+}}'+facd+Pm,[('{{eval:n*a}}'+Pm,'Produit des dérivées',PD),(Pn+'+{{n}}'+facd+Pm,'Composée mal dérivée',CO)],vs,dr,
-     ["$u(x)="+facd.replace('\\left(','').replace('\\right)','')+"$ et $u'(x)=1$ ; $v(x)="+Pn+"$ et $v'(x)={{eval:n*a}}"+Pm+"$.","$f'(x)="+Pn+"+"+facd+"\\times{{eval:n*a;()}}"+Pm+"$.","On peut factoriser : $f'(x)="+Pm+"\\left("+somme+"\\right)$."],HP,cond)
+     ["$u(x)="+facd.replace('\\left(','').replace('\\right)','')+"$ et $u'(x)=1$ ; $v(x)="+Pn+"$ et $v'(x)={{eval:n*a}}"+Pm+"$.","$f'(x)="+Pn+"{{eval:n*a;+}}"+facd+Pm+"$.","On peut factoriser : $f'(x)="+Pm+"\\left("+somme+"\\right)$."],HP,cond)
 M(D,'O4b-produit-avec-une-puissance',T4%2,"Produit avec une puissance.",FC,'TSPE-413',3,120,[
  pp('x','x','{{eval:(n+1)*a}}x{{b;+}}',{'a':'2..4;±','b':'1..5;±','n':'3..5'},{'a':2,'b':-3,'n':4}),
  pp('\\left(x{{c;+}}\\right)','\\left(x{{c;+}}\\right)','{{eval:(n+1)*a}}x{{eval:b+n*a*c;+}}',{'a':'2..4;±','b':'1..5;±','c':'1..5;±','n':'3..5'},{'a':2,'b':-3,'c':1,'n':4},['b != a*c'])],LIBRE)

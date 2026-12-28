@@ -129,7 +129,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f=u^4$ avec $u(x)={{eval:a*x-a*r}}$, donc $f'(x)=4\\times{{a;()}}\\times\\left({{eval:a*x-a*r}}\\right)^3={{eval:4*a}}\\left({{eval:a*x-a*r}}\\right)^3$.",
+					"$f=u^4$ avec $u(x)={{eval:a*x-a*r}}$, donc $f'(x)=4\\times{{a;()}}\\times\\left({{eval:a*x-a*r}}\\right)^3$, soit $f'(x)={{eval:4*a}}\\left({{eval:a*x-a*r}}\\right)^3$.",
 					"$\\left({{eval:a*x-a*r}}\\right)^3$ a le signe de ${{eval:a*x-a*r}}$, {{if:a>0|négatif avant ${{r}}$, positif après|positif avant ${{r}}$, négatif après}}. On multiplie par ${{eval:4*a}}$, qui est {{if:a>0|positif|négatif}}.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:-(1)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:1>0|+|-}}\n```"
 				]

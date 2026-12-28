@@ -28,6 +28,11 @@ for (const [f, ou] of vus) {
 		if (p < 0) bas = true;
 	}
 	if (p || bas) dire('accolades', f, ou);
+	const pgcd = (a, b) => (b ? pgcd(b, a % b) : a);
+	// Dans une réponse affichée seulement : une correction peut montrer 6/4 avant de simplifier
+	if (ou.includes('(réponse)'))
+		for (const m of g.matchAll(/\\dfrac\{\s*(\d+)x?\s*\}\{\s*(\d+)\s*\}/g))
+			if (pgcd(+m[1], +m[2]) > 1) dire('fraction non réduite', f, ou);
 	if (
 		/(?<![\d.,])1(x|t|\\mathrm|\\left\()|\+\s*-|-\s*-|\+\s*\+|\^\{\s*1\s*\}|\^1(?!\d)|\{\{|eval|undefined|NaN|\\dfrac\{\s*[^{}]*\}\{\s*1\s*\}|(?<!\d)0x/.test(
 			g

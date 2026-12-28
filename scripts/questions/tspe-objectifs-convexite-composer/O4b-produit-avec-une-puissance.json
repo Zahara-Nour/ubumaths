@@ -50,7 +50,7 @@
 			"correction": {
 				"steps": [
 					"$u(x)=x$ et $u'(x)=1$ ; $v(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$ et $v'(x)={{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
-					"$f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }+x\\times{{eval:n*a;()}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
+					"$f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }{{eval:n*a;+}}x\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
 					"On peut factoriser : $f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }\\left({{eval:(n+1)*a}}x{{b;+}}\\right)$."
 				]
 			},
@@ -97,7 +97,7 @@
 			"correction": {
 				"steps": [
 					"$u(x)=x{{c;+}}$ et $u'(x)=1$ ; $v(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$ et $v'(x)={{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
-					"$f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }+\\left(x{{c;+}}\\right)\\times{{eval:n*a;()}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
+					"$f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }{{eval:n*a;+}}\\left(x{{c;+}}\\right)\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
 					"On peut factoriser : $f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }\\left({{eval:(n+1)*a}}x{{eval:b+n*a*c;+}}\\right)$."
 				]
 			},

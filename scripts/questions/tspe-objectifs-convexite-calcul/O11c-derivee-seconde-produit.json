@@ -54,8 +54,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f'(x)={{a}}\\mathrm{e}^{ {{k}}x }{{k;+}}\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{ {{k}}x }=\\left({{eval:a*k}}x{{eval:a+b*k;+}}\\right)\\mathrm{e}^{ {{k}}x }$.",
-					"On dérive encore ce produit : $f''(x)={{eval:a*k}}\\mathrm{e}^{ {{k}}x }{{k;+}}\\left({{eval:a*k}}x{{eval:a+b*k;+}}\\right)\\mathrm{e}^{ {{k}}x }=\\left({{eval:a*k^2}}x{{eval:2*a*k+b*k^2;+}}\\right)\\mathrm{e}^{ {{k}}x }$."
+					"$f'(x)={{a}}\\mathrm{e}^{ {{k}}x }{{k;+}}\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{ {{k}}x }$, soit $f'(x)=\\left({{eval:a*k}}x{{eval:a+b*k;+}}\\right)\\mathrm{e}^{ {{k}}x }$.",
+					"On dérive encore ce produit : $f''(x)={{eval:a*k}}\\mathrm{e}^{ {{k}}x }{{k;+}}\\left({{eval:a*k}}x{{eval:a+b*k;+}}\\right)\\mathrm{e}^{ {{k}}x }$, soit $f''(x)=\\left({{eval:a*k^2}}x{{eval:2*a*k+b*k^2;+}}\\right)\\mathrm{e}^{ {{k}}x }$."
 				]
 			},
 			"hint": "À chaque étape, dérive un produit, puis mets l'exponentielle en facteur."

@@ -50,7 +50,7 @@
 			"correction": {
 				"steps": [
 					"$u(x)={{a}}x{{b;+}}$ et $u'(x)={{a}}$ ; $v(x)=\\mathrm{e}^{ {{k}}x }$ et $v'(x)={{k}}\\mathrm{e}^{ {{k}}x }$.",
-					"$f'(x)={{a}}\\mathrm{e}^{ {{k}}x }+\\left({{a}}x{{b;+}}\\right)\\times{{k;()}}\\mathrm{e}^{ {{k}}x }=\\left({{eval:k*a}}x{{eval:a+k*b;+}}\\right)\\mathrm{e}^{ {{k}}x }$."
+					"$f'(x)={{a}}\\mathrm{e}^{ {{k}}x }+\\left({{a}}x{{b;+}}\\right)\\times{{k;()}}\\mathrm{e}^{ {{k}}x }$, soit $f'(x)=\\left({{eval:k*a}}x{{eval:a+k*b;+}}\\right)\\mathrm{e}^{ {{k}}x }$."
 				]
 			},
 			"hint": "C'est un produit : applique $(uv)'=u'v+uv'$, sans oublier que l'un des facteurs est une composée."
@@ -84,7 +84,7 @@
 			"correction": {
 				"steps": [
 					"$u(x)=x^2$ et $u'(x)=2x$ ; $v(x)=\\mathrm{e}^{ {{k}}x }$ et $v'(x)={{k}}\\mathrm{e}^{ {{k}}x }$.",
-					"$f'(x)=2x\\mathrm{e}^{ {{k}}x }+x^2\\times{{k;()}}\\mathrm{e}^{ {{k}}x }=\\left({{k}}x^2+2x\\right)\\mathrm{e}^{ {{k}}x }$."
+					"$f'(x)=2x\\mathrm{e}^{ {{k}}x }+x^2\\times{{k;()}}\\mathrm{e}^{ {{k}}x }$, soit $f'(x)=\\left({{k}}x^2+2x\\right)\\mathrm{e}^{ {{k}}x }$."
 				]
 			},
 			"hint": "C'est un produit : applique $(uv)'=u'v+uv'$, sans oublier que l'un des facteurs est une composée."
@@ -118,7 +118,7 @@
 			"correction": {
 				"steps": [
 					"$u(x)=x$ et $u'(x)=1$ ; $v(x)=\\mathrm{e}^{ {{a}}x^2 }$ et $v'(x)={{eval:2*a}}x\\mathrm{e}^{ {{a}}x^2 }$.",
-					"$f'(x)=\\mathrm{e}^{ {{a}}x^2 }+x\\times\\left({{eval:2*a}}x\\right)\\mathrm{e}^{ {{a}}x^2 }=\\left({{eval:2*a}}x^2+1\\right)\\mathrm{e}^{ {{a}}x^2 }$."
+					"$f'(x)=\\mathrm{e}^{ {{a}}x^2 }+x\\times\\left({{eval:2*a}}x\\right)\\mathrm{e}^{ {{a}}x^2 }$, soit $f'(x)=\\left({{eval:2*a}}x^2+1\\right)\\mathrm{e}^{ {{a}}x^2 }$."
 				]
 			},
 			"hint": "C'est un produit : applique $(uv)'=u'v+uv'$, sans oublier que l'un des facteurs est une composée."

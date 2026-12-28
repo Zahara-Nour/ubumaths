@@ -121,7 +121,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f=\\mathrm{e}^u$ avec $u(x)={{a}}x^2{{b;+}}x$ et $u'(x)=\\left({{eval:2*a}}x{{b;+}}\\right)$.",
+					"$f=\\mathrm{e}^u$ avec $u(x)={{a}}x^2{{b;+}}x$ et $u'(x)={{eval:2*a}}x{{b;+}}$.",
 					"$f'=u'\\mathrm{e}^u$, donc $f'(x)=\\left({{eval:2*a}}x{{b;+}}\\right)\\mathrm{e}^{ {{a}}x^2{{b;+}}x }$."
 				]
 			},

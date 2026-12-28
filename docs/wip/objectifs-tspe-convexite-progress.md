@@ -1,21 +1,34 @@
 ---
 title: Objectifs du chapitre « Convexité » (Tle spé)
 date: 2026-12-28
-status: étape 3, les 54 modèles neufs à écrire
+status: étape 3, les 54 modèles sont écrits, à créer en prod par David
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : la liste (23 objectifs) et les paquets des cinq groupes sont validés par David le 2026-12-28. Étape 3
-  commencée : 54 modèles neufs à écrire, aucun encore écrit.
-- **En attente de David** : rien.
-- **Prochaine action** : écrire les modèles groupe par groupe, dans `scripts/questions/tspe-objectifs-convexite-<groupe>/`,
-  par un générateur sur le modèle de `docs/wip/questions/objectifs-tspe-limites/`.
+- **État** : liste (23 objectifs) et paquets validés par David le 2026-12-28. Les 54 modèles neufs sont écrits et
+  contrôlés (specs, formules, courbes, écran), dans `scripts/questions/tspe-objectifs-convexite-<groupe>/`
+  (`composer` 13, `etudier` 9, `calcul` 12, `graphique` 10, `inegalites` 10). Aucun n'a encore son `id` de prod.
+- **En attente de David** : après le merge, créer les brouillons en prod (`create-questions.ts --dir … --publier`,
+  un dossier à la fois).
+- **Prochaine action** : commiter les `id`, migration de rangement, relecture dans `/dev/modeles`, publication ; puis
+  étape 4 (fichier des objectifs) et étape 5 (séries en double).
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
+
+## Étape 3 : ce qui a été contrôlé (2026-12-28)
+
+- Un modèle se corrige dans le générateur (`docs/wip/questions/objectifs-tspe-convexite/gN.py`), jamais dans le JSON.
+- `specs.sh` : 54 modèles verts, 40 tirages par variation. `formules.mjs` : 0 problème, indices et messages d'erreur
+  compris (relevés par `instances.ts`).
+- Écran (format iPhone, Safari) : chaque variation des 54 modèles vue sur un tirage, énoncé, réponse et correction
+  (`ecran.ts`). `largeur.ts` : aucune correction ne dépasse, sur 8 tirages par modèle (12 pour `graphique`).
+- Corrigé à cette occasion : fractions non réduites dans les réponses d'O21c et O22b, égalités trop longues pour un
+  téléphone dans les corrections d'O4a, O4b, O7b, O8a, O9b, O11c et O11d.
+- Saisie jouée sur un seul modèle (O22b, une réponse juste, une fausse) ; les coups de pouce n'ont pas été vus à l'écran.
 
 ## Relevé en prod (2026-12-28)
 

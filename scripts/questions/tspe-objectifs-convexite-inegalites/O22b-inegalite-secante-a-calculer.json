@@ -88,7 +88,7 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "\\dfrac{x}{ {{eval:a+b}} }+\\dfrac{ {{eval:a*b}} }{ {{eval:a+b}} }",
+					"expectedAnswer": "\\dfrac{x}{ {{eval:a+b}} }{{eval:a*b/(a+b);+}}",
 					"expectedErrors": [
 						{
 							"answer": "\\dfrac{x}{ {{eval:a+b}} }",
@@ -115,7 +115,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le coefficient directeur est $\\dfrac{ {{b}}-{{a}} }{ {{eval:b^2}}-{{eval:a^2}} }=\\dfrac{1}{ {{eval:a+b}} }$ : la sécante a pour équation $y=\\dfrac{x}{ {{eval:a+b}} }+\\dfrac{ {{eval:a*b}} }{ {{eval:a+b}} }$.",
+					"Le coefficient directeur est $\\dfrac{ {{b}}-{{a}} }{ {{eval:b^2}}-{{eval:a^2}} }=\\dfrac{1}{ {{eval:a+b}} }$ : la sécante a pour équation $y=\\dfrac{x}{ {{eval:a+b}} }{{eval:a*b/(a+b);+}}$.",
 					"$f'$ est strictement décroissante : $f$ est concave, et sa courbe est au-dessus de la sécante entre les deux points."
 				]
 			},
@@ -141,18 +141,18 @@
 					"expression": "eval:a+d"
 				}
 			],
-			"conditions": [],
+			"conditions": ["c != a*b"],
 			"blanks": [
 				{
-					"expectedAnswer": "-\\dfrac{ {{c}}x}{ {{eval:a*b}} }+\\dfrac{ {{eval:c*(a+b)}} }{ {{eval:a*b}} }",
+					"expectedAnswer": "{{eval:-c/(a*b)}}x{{eval:c*(a+b)/(a*b);+}}",
 					"expectedErrors": [
 						{
-							"answer": "\\dfrac{ {{c}}x}{ {{eval:a*b}} }+\\dfrac{ {{eval:c*(a+b)}} }{ {{eval:a*b}} }",
+							"answer": "{{eval:c/(a*b)}}x{{eval:c*(a+b)/(a*b);+}}",
 							"label": "Signe du coefficient directeur",
 							"message": "$f$ est décroissante : le coefficient directeur est négatif."
 						},
 						{
-							"answer": "-\\dfrac{ {{c}}x}{ {{eval:a*b}} }",
+							"answer": "{{eval:-c/(a*b)}}x",
 							"label": "Ordonnée à l'origine oubliée",
 							"message": "Vérifie que la droite passe par le point d'abscisse ${{a}}$."
 						}
@@ -246,7 +246,7 @@
 				"d": "2",
 				"b": "3"
 			},
-			"answers": ["\\dfrac{x}{ 4 }+\\dfrac{ 3 }{ 4 }", "0"],
+			"answers": ["\\dfrac{x}{ 4 }+\\frac{3}{4}", "0"],
 			"expected": {
 				"status": "correct"
 			}
@@ -287,7 +287,7 @@
 				"d": "2",
 				"b": "3"
 			},
-			"answers": ["\\dfrac{x}{ 4 }+\\dfrac{ 3 }{ 4 }", "1"],
+			"answers": ["\\dfrac{x}{ 4 }+\\frac{3}{4}", "1"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
@@ -302,7 +302,7 @@
 				"d": "1",
 				"b": "2"
 			},
-			"answers": ["-\\dfrac{ 3x}{ 2 }+\\dfrac{ 9 }{ 2 }", "0"],
+			"answers": ["-\\frac{3}{2}x+\\frac{9}{2}", "0"],
 			"expected": {
 				"status": "correct"
 			}
@@ -316,7 +316,7 @@
 				"d": "1",
 				"b": "2"
 			},
-			"answers": ["\\dfrac{ 3x}{ 2 }+\\dfrac{ 9 }{ 2 }", "0"],
+			"answers": ["\\frac{3}{2}x+\\frac{9}{2}", "0"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "$f$ est décroissante : le coefficient directeur est négatif."
@@ -331,7 +331,7 @@
 				"d": "1",
 				"b": "2"
 			},
-			"answers": ["-\\dfrac{ 3x}{ 2 }", "0"],
+			"answers": ["-\\frac{3}{2}x", "0"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Vérifie que la droite passe par le point d'abscisse $1$."
@@ -346,7 +346,7 @@
 				"d": "1",
 				"b": "2"
 			},
-			"answers": ["-\\dfrac{ 3x}{ 2 }+\\dfrac{ 9 }{ 2 }", "1"],
+			"answers": ["-\\frac{3}{2}x+\\frac{9}{2}", "1"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."

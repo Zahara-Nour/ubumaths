@@ -24,7 +24,7 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "\\dfrac{x}{ {{eval:2*r}} }+\\dfrac{ {{r}} }{2}",
+					"expectedAnswer": "\\dfrac{x}{ {{eval:2*r}} }{{eval:r/2;+}}",
 					"expectedErrors": [
 						{
 							"answer": "{{r}}",
@@ -56,7 +56,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f({{eval:r^2}})={{r}}$ et $f'({{eval:r^2}})=\\dfrac{1}{ {{eval:2*r}} }$ : la tangente a pour équation $y=\\dfrac{x}{ {{eval:2*r}} }+\\dfrac{ {{r}} }{2}$.",
+					"$f({{eval:r^2}})={{r}}$ et $f'({{eval:r^2}})=\\dfrac{1}{ {{eval:2*r}} }$ : la tangente a pour équation $y=\\dfrac{x}{ {{eval:2*r}} }{{eval:r/2;+}}$.",
 					"$f'$ est strictement décroissante : $f$ est concave, et sa courbe est en dessous de la tangente."
 				]
 			},
@@ -176,7 +176,7 @@
 			"variables": {
 				"r": "3"
 			},
-			"answers": ["\\dfrac{x}{ 6 }+\\dfrac{ 3 }{2}", "0"],
+			"answers": ["\\dfrac{x}{ 6 }+\\frac{3}{2}", "0"],
 			"expected": {
 				"status": "correct"
 			}
@@ -223,7 +223,7 @@
 			"variables": {
 				"r": "3"
 			},
-			"answers": ["\\dfrac{x}{ 6 }+\\dfrac{ 3 }{2}", "1"],
+			"answers": ["\\dfrac{x}{ 6 }+\\frac{3}{2}", "1"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."

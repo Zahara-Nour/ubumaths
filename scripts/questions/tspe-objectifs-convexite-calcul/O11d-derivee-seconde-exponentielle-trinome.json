@@ -46,8 +46,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f'(x)=\\left({{eval:2*a}}x\\right)\\mathrm{e}^{ {{a}}x^2 }$.",
-					"C'est un produit : $f''(x)={{eval:2*a}}\\mathrm{e}^{ {{a}}x^2 }+\\left({{eval:2*a}}x\\right)^2\\mathrm{e}^{ {{a}}x^2 }=\\left({{eval:4*a^2}}x^2{{eval:2*a;+}}\\right)\\mathrm{e}^{ {{a}}x^2 }$."
+					"$f'(x)={{eval:2*a}}x\\mathrm{e}^{ {{a}}x^2 }$.",
+					"C'est un produit : $f''(x)={{eval:2*a}}\\mathrm{e}^{ {{a}}x^2 }+\\left({{eval:2*a}}x\\right)^2\\mathrm{e}^{ {{a}}x^2 }$, soit $f''(x)=\\left({{eval:4*a^2}}x^2{{eval:2*a;+}}\\right)\\mathrm{e}^{ {{a}}x^2 }$."
 				]
 			},
 			"hint": "Dérive $\\mathrm{e}^u$, puis dérive le produit obtenu."
@@ -90,7 +90,7 @@
 			"correction": {
 				"steps": [
 					"$f'(x)=\\left({{eval:2*a}}x{{b;+}}\\right)\\mathrm{e}^{ {{a}}x^2{{b;+}}x }$.",
-					"C'est un produit : $f''(x)={{eval:2*a}}\\mathrm{e}^{ {{a}}x^2{{b;+}}x }+\\left({{eval:2*a}}x{{b;+}}\\right)^2\\mathrm{e}^{ {{a}}x^2{{b;+}}x }=\\left({{eval:4*a^2}}x^2{{eval:4*a*b;+}}x{{eval:b^2+2*a;+}}\\right)\\mathrm{e}^{ {{a}}x^2{{b;+}}x }$."
+					"C'est un produit : $f''(x)={{eval:2*a}}\\mathrm{e}^{ {{a}}x^2{{b;+}}x }+\\left({{eval:2*a}}x{{b;+}}\\right)^2\\mathrm{e}^{ {{a}}x^2{{b;+}}x }$, soit $f''(x)=\\left({{eval:4*a^2}}x^2{{eval:4*a*b;+}}x{{eval:b^2+2*a;+}}\\right)\\mathrm{e}^{ {{a}}x^2{{b;+}}x }$."
 				]
 			},
 			"hint": "Dérive $\\mathrm{e}^u$, puis dérive le produit obtenu."
