@@ -8,9 +8,9 @@ status: étape 1 validée ; étape 2, les paquets, en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets du 1er groupe proposés.
-- **Prochaine action** : après la validation du 1er groupe, proposer « Calculer une limite », puis les trois autres.
-- **En attente de David** : la validation des paquets « Raisonner par récurrence ».
+- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets du 1er groupe validés.
+- **Prochaine action** : proposer les paquets de « Calculer une limite », puis des trois derniers groupes.
+- **En attente de David** : rien.
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -94,7 +94,7 @@ comparées (576, « limites de fonctions »).
 
 (vN = variation N)
 
-**Raisonner par récurrence : proposé le 2026-12-28, à valider.** 22 modèles à créer. Les modèles repris ne servent
+**Raisonner par récurrence : validé par David le 2026-12-28.** 22 modèles à créer. Les modèles repris ne servent
 qu'en Tle spé, dans ce chapitre.
 
 1. Initialiser au bon rang
