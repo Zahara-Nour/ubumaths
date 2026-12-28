@@ -1,0 +1,293 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TSPE-381"
+	},
+	"title": "Trouver une limite infinie par comparaison : cas 4",
+	"description": "Minoration ou majoration à trouver soi-même.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}n+{{c}}\\cos n$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- $(u_n)$ converge\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Regarde le signe du terme qui grandit."
+						},
+						{
+							"answer": "2",
+							"label": "Convergence",
+							"message": "Un des termes a une limite infinie."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Le terme qui oscille reste entre deux nombres : l'autre l'emporte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos n\\geqslant -1$, donc $u_n\\geqslant {{a}}n-{{c}}$.",
+					"${{a}}n-{{c}}$ tend vers $+\\infty$, donc $u_n$ aussi."
+				]
+			},
+			"hint": "Encadre d'abord $\\cos n$, $\\sin n$ ou $(-1)^n$ entre $-1$ et $1$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}\\sin n-n^2$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- $(u_n)$ converge\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Regarde le signe du terme qui grandit."
+						},
+						{
+							"answer": "2",
+							"label": "Convergence",
+							"message": "Un des termes a une limite infinie."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Le terme qui oscille reste entre deux nombres : l'autre l'emporte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sin n\\leqslant 1$, donc $u_n\\leqslant {{c}}-n^2$.",
+					"${{c}}-n^2$ tend vers $-\\infty$, donc $u_n$ aussi."
+				]
+			},
+			"hint": "Encadre d'abord $\\cos n$, $\\sin n$ ou $(-1)^n$ entre $-1$ et $1$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}\\times(-1)^n-{{a}}n$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- $(u_n)$ converge\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Regarde le signe du terme qui grandit."
+						},
+						{
+							"answer": "2",
+							"label": "Convergence",
+							"message": "Un des termes a une limite infinie."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Le terme qui oscille reste entre deux nombres : l'autre l'emporte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(-1)^n\\leqslant 1$, donc $u_n\\leqslant {{c}}-{{a}}n$.",
+					"${{c}}-{{a}}n$ tend vers $-\\infty$, donc $u_n$ aussi."
+				]
+			},
+			"hint": "Encadre d'abord $\\cos n$, $\\sin n$ ou $(-1)^n$ entre $-1$ et $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du terme qui grandit."
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des termes a une limite infinie."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme qui oscille reste entre deux nombres : l'autre l'emporte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du terme qui grandit."
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des termes a une limite infinie."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme qui oscille reste entre deux nombres : l'autre l'emporte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du terme qui grandit."
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un des termes a une limite infinie."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme qui oscille reste entre deux nombres : l'autre l'emporte."
+			}
+		}
+	]
+}

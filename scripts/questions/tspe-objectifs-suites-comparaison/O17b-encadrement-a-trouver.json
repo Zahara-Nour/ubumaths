@@ -1,0 +1,320 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TSPE-381"
+	},
+	"title": "Trouver la limite d'une suite encadrée : cas 2",
+	"description": "Encadrement à trouver (cos n, sin n, (−1)ⁿ).",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n={{l}}+\\dfrac{ {{a}}\\cos n}{n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(l+a) - (0) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Seuls les termes divisés par $n$ tendent vers $0$."
+						},
+						{
+							"answer": "{{eval:l+a}}",
+							"label": "Cosinus remplacé par 1",
+							"message": "Le terme qui oscille reste entre deux nombres ; divisé par une quantité très grande, il tend vers $0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite infinie",
+							"message": "Le terme qui oscille reste entre deux nombres ; divisé par une quantité très grande, il tend vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-1\\leqslant \\cos n\\leqslant 1$, donc ${{l}}-\\dfrac{ {{a}} }{n}\\leqslant u_n\\leqslant {{l}}+\\dfrac{ {{a}} }{n}$.",
+					"Les deux bornes tendent vers ${{l}}$ : d'après le théorème des gendarmes, $u_n$ aussi."
+				]
+			},
+			"hint": "Encadre $\\cos n$, $\\sin n$ ou $(-1)^n$ entre $-1$ et $1$, puis cherche la limite des deux bornes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{ {{a}}n+{{c}}\\sin n}{ {{b}}n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+c)/b}}",
+							"label": "Sinus remplacé par 1",
+							"message": "Le terme qui oscille reste entre deux nombres ; divisé par une quantité très grande, il tend vers $0$."
+						},
+						{
+							"answer": "0",
+							"label": "Limite du dénominateur",
+							"message": "Le numérateur a lui aussi une limite infinie."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite du numérateur",
+							"message": "Le dénominateur a lui aussi une limite infinie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}}\\sin n}{ {{b}}n}$ et $-1\\leqslant \\sin n\\leqslant 1$.",
+					"Le second terme est encadré par $-\\dfrac{ {{c}} }{ {{b}}n}$ et $\\dfrac{ {{c}} }{ {{b}}n}$, qui tendent vers $0$ : $u_n$ tend vers ${{eval:a/b}}$."
+				]
+			},
+			"hint": "Encadre $\\cos n$, $\\sin n$ ou $(-1)^n$ entre $-1$ et $1$, puis cherche la limite des deux bornes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}}\\times(-1)^n}{n+{{b}}}{{l;+}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(l+a) - (0) != 0", "(l+a/b) - (0) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Seuls les termes divisés par $n$ tendent vers $0$."
+						},
+						{
+							"answer": "{{eval:l+a}}",
+							"label": "Puissance remplacée par 1",
+							"message": "Le terme qui oscille reste entre deux nombres ; divisé par une quantité très grande, il tend vers $0$."
+						},
+						{
+							"answer": "{{eval:l+a/b}}",
+							"label": "n remplacé par 0",
+							"message": "C'est $u_0$ : ici, $n$ devient très grand."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-1\\leqslant (-1)^n\\leqslant 1$, donc $-\\dfrac{ {{a}} }{n+{{b}}}{{l;+}}\\leqslant u_n\\leqslant \\dfrac{ {{a}} }{n+{{b}}}{{l;+}}$.",
+					"Les deux bornes tendent vers ${{l}}$ : d'après le théorème des gendarmes, $u_n$ aussi."
+				]
+			},
+			"hint": "Encadre $\\cos n$, $\\sin n$ ou $(-1)^n$ entre $-1$ et $1$, puis cherche la limite des deux bornes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "-4",
+				"a": "3"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"l": "-4",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seuls les termes divisés par $n$ tendent vers $0$."
+			}
+		},
+		{
+			"description": "Cosinus remplacé par 1",
+			"variationIndex": 0,
+			"variables": {
+				"l": "-4",
+				"a": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme qui oscille reste entre deux nombres ; divisé par une quantité très grande, il tend vers $0$."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 0,
+			"variables": {
+				"l": "-4",
+				"a": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme qui oscille reste entre deux nombres ; divisé par une quantité très grande, il tend vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sinus remplacé par 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{7}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme qui oscille reste entre deux nombres ; divisé par une quantité très grande, il tend vers $0$."
+			}
+		},
+		{
+			"description": "Limite du dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur a lui aussi une limite infinie."
+			}
+		},
+		{
+			"description": "Limite du numérateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur a lui aussi une limite infinie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"l": "-4",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"l": "-4",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seuls les termes divisés par $n$ tendent vers $0$."
+			}
+		},
+		{
+			"description": "Puissance remplacée par 1",
+			"variationIndex": 2,
+			"variables": {
+				"l": "-4",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme qui oscille reste entre deux nombres ; divisé par une quantité très grande, il tend vers $0$."
+			}
+		},
+		{
+			"description": "n remplacé par 0",
+			"variationIndex": 2,
+			"variables": {
+				"l": "-4",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-\\frac{17}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : ici, $n$ devient très grand."
+			}
+		}
+	]
+}

@@ -1,0 +1,293 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TSPE-381"
+	},
+	"title": "Trouver une limite infinie par comparaison : cas 3",
+	"description": "Inégalité dans le mauvais sens : on ne peut pas conclure.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_n\\leqslant {{a}}n+{{c}}$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- $(u_n)$ converge\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+						},
+						{
+							"answer": "2",
+							"label": "Convergence",
+							"message": "Rien ne dit que les termes se rapprochent d'un nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}n+{{c}}$ tend vers $+\\infty$, mais $u_n$ est en dessous : rien ne l'oblige à suivre.",
+					"Par exemple, $u_n=0$ et $u_n=n$ vérifient toutes les deux l'inégalité, sans avoir la même limite."
+				]
+			},
+			"hint": "Cherche la limite de l'expression connue. L'inégalité oblige-t-elle $u_n$ à la suivre ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_n\\geqslant {{c}}-{{a}}n$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- $(u_n)$ converge\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+						},
+						{
+							"answer": "2",
+							"label": "Convergence",
+							"message": "Rien ne dit que les termes se rapprochent d'un nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}-{{a}}n$ tend vers $-\\infty$, mais $u_n$ est au-dessus : rien ne l'oblige à suivre.",
+					"Par exemple, $u_n={{c}}$ et $u_n=n+{{c}}$ vérifient toutes les deux l'inégalité, sans avoir la même limite."
+				]
+			},
+			"hint": "Cherche la limite de l'expression connue. L'inégalité oblige-t-elle $u_n$ à la suivre ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_n\\leqslant {{a}}^n$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- $(u_n)$ converge\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+						},
+						{
+							"answer": "2",
+							"label": "Convergence",
+							"message": "Rien ne dit que les termes se rapprochent d'un nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}^n$ tend vers $+\\infty$, mais $u_n$ est en dessous : rien ne l'oblige à suivre.",
+					"Par exemple, $u_n=0$ et $u_n={{a}}^n$ vérifient toutes les deux l'inégalité, sans avoir la même limite."
+				]
+			},
+			"hint": "Cherche la limite de l'expression connue. L'inégalité oblige-t-elle $u_n$ à la suivre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que les termes se rapprochent d'un nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que les termes se rapprochent d'un nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de l'inégalité : rien n'oblige $u_n$ à suivre cette limite."
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que les termes se rapprochent d'un nombre."
+			}
+		}
+	]
+}
