@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-28._
 
 - **État** : relevé en prod fait, liste de 18 objectifs validée par David le 2026-12-28.
 - **Prochaine action** : proposer les paquets, groupe par groupe (étape 2).
-- **En attente de David** : la validation des paquets du groupe « Compter les solutions ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
@@ -101,7 +101,7 @@ complémentaires : repris tel quel. `147970b5` n'a que le niveau 1re spé.
    - Me tester, à créer : un saut, un point anguleux et une tangente horizontale sur la même courbe ; une tangente
      verticale.
 
-**Compter les solutions d'une équation f(x) = k : proposé le 2026-12-28, à valider.** 15 modèles à créer. `c10096eb`,
+**Compter les solutions d'une équation f(x) = k : validé par David le 2026-12-28.** 15 modèles à créer. `c10096eb`,
 `928de202`, `3207b0f8`, `a476f893`, `bb7dc033`, `8f1bf0e5`, `8edbace3`, `f3957863` et `3bc9090d` servent aussi en Tle complémentaires : repris
 tels quels. `2491dd75` n'est pas pris : sa v4 porte sur x − a ln x, avant le chapitre du logarithme. `29f4ca68` (1re spé,
 discriminant) non plus.
