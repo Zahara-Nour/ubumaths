@@ -8,10 +8,10 @@ status: étape 2, les deux paquets de chaque objectif, groupe par groupe
 
 ## Reprendre ici
 
-- **État** : liste de 23 objectifs validée par David le 2026-12-28, telle quelle. Étape 2 : paquets du premier groupe,
-  « Composer et dériver », proposés, § « Étape 2 ».
-- **En attente de David** : la validation des paquets de « Composer et dériver ».
-- **Prochaine action** : après son accord, l'inventaire et les paquets de « Étudier une fonction ».
+- **État** : liste de 23 objectifs validée par David le 2026-12-28. Étape 2 : paquets de « Composer et dériver » validés le
+  même jour (13 modèles à créer) ; « Étudier une fonction » en cours d'inventaire.
+- **En attente de David** : rien tant que les paquets de « Étudier une fonction » ne lui sont pas proposés.
+- **Prochaine action** : proposer les paquets de « Étudier une fonction » (objectifs 7 à 10).
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
@@ -96,7 +96,7 @@ status: étape 2, les deux paquets de chaque objectif, groupe par groupe
 variation contient ln, sin ou cos ne peut donc servir ici. Écartés pour cela : `bc1807a1` (v3), `50feeefd` (v2, v3, v8,
 v9), `f52b93c4` (v3, v4), `9eec2c3e` (v4).
 
-**Composer et dériver : proposé, pas encore validé.** 13 modèles à créer.
+**Composer et dériver : validé par David le 2026-12-28**, reprise des modèles d'un autre niveau comprise. 13 modèles à créer.
 
 1. Calculer l'expression d'une fonction composée
    - M'entraîner, à créer : calculer (v∘u)(k) ou (u∘v)(k) (tiré de v1, v2 de `bc1807a1`) ; et le modèle neuf de « Me tester ».
