@@ -1,0 +1,148 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-340"
+	},
+	"title": "Probabilité manquante dans un arbre : cas 1",
+	"description": "P(A) est inconnue.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:x\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:1-x\n  B:0.{{k}}\n  \\overline{B}:0.{{eval:10-k}}\n```\n\nOn sait de plus que $P(B)={{eval:(a*b+(10-a)*k)/100;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"a != 5",
+				"b != k",
+				"(a*b+(10-a)*k)*b != 100*a",
+				"(a*b+(10-a)*k) != b*(10-a)",
+				"a*(b-k) != 10*(10-a)",
+				"10*(a*b+(10-a)*k) != a*b*(b-k)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*b+(10-a)*k)/(10*b)}}",
+							"label": "Un chemin oublié",
+							"message": "Tu as oublié le chemin qui passe par le contraire de A."
+						},
+						{
+							"answer": "{{eval:a*(b-k)/100}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le coefficient de x dans ton équation."
+						},
+						{
+							"answer": "{{eval:(10-a)/10}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité du contraire de A."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après la formule des probabilités totales, $P(B)={{eval:b/10;d}}\\,x+{{eval:k/10;d}}\\,(1-x)$.",
+					"${{eval:(a*b+(10-a)*k)/100;d}}={{eval:k/10;d}}+({{eval:b/10;d}}-{{eval:k/10;d}})\\,x$, donc $x=\\dfrac{ {{eval:(a*b+(10-a)*k)/100;d}}-{{eval:k/10;d}} }{ {{eval:b/10;d}}-{{eval:k/10;d}} }={{eval:a/10;d}}$."
+				]
+			},
+			"hint": "Écris la formule des probabilités totales : tu obtiens une équation d'inconnue $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un chemin oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["\\frac{4}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le chemin qui passe par le contraire de A."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le coefficient de x dans ton équation."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire de A."
+			}
+		}
+	]
+}
