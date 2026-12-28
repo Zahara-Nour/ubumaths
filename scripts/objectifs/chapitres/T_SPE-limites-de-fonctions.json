@@ -1,0 +1,643 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Décrire le comportement aux bords : les limites de fonctions",
+		"id": "d3215410-a01f-49f6-9202-212a62113067"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "1b8fd42e-02c4-4e98-90f6-4ece26ec11ae",
+			"titre": "Term Spé · Limite en l'infini · Applications"
+		},
+		{
+			"id": "fbbf08c3-a609-4d27-bfe1-dc4400756162",
+			"titre": "Term Spé · Limite en un point · Applications"
+		},
+		{
+			"id": "07191d92-3018-4f11-81fd-894ea235dfe2",
+			"titre": "Term Spé · Asymptotes · Applications"
+		},
+		{
+			"id": "9f2f3b95-2716-4fdd-830f-981b95608030",
+			"titre": "Term Spé · Limites des fonctions de référence · Applications"
+		},
+		{
+			"id": "a54826f2-8d59-4e11-8954-6f6182acf70d",
+			"titre": "Term Spé · Opérations sur les limites · Applications"
+		},
+		{
+			"id": "f1c007ad-4322-40d1-81ca-dc71398074af",
+			"titre": "Term Spé · Formes indéterminées · Applications"
+		},
+		{
+			"id": "53ca003e-ceee-4844-8023-b2d661f38c2d",
+			"titre": "Term Spé · Limites par comparaison · Applications"
+		},
+		{
+			"id": "4902a2e1-fc88-41ea-8d19-caeb1bca2cd7",
+			"titre": "Term Spé · Croissances comparées · Applications"
+		},
+		{
+			"id": "abb5b46f-fe13-4a31-9284-aeb1c7953a8a",
+			"titre": "Term Spé · Comportement à long terme · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Lire les limites d'une fonction sur sa courbe",
+			"group_name": "Lire des limites et des asymptotes",
+			"entrainer": [
+				{
+					"templateId": "1b97da49-7eda-4b32-aa3b-21b0c07bfd90",
+					"modele": "Conjecturer la limite en +∞ d'une fonction sur sa courbe"
+				},
+				{
+					"templateId": "5ab2aee2-7891-46d8-ba09-eccc9cbefb7a",
+					"modele": "Conjecturer la limite en −∞ d'une fonction sur sa courbe"
+				},
+				{
+					"templateId": "f3bd4b2d-21e5-4546-9158-d92b374b4199",
+					"modele": "Lire les limites sur une courbe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f3f82227-1332-403b-8b56-1d7a83e81967",
+					"modele": "Lire les limites sur une courbe : cas 1"
+				},
+				{
+					"templateId": "f3bd4b2d-21e5-4546-9158-d92b374b4199",
+					"modele": "Lire les limites sur une courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire les limites d'une fonction dans son tableau de variations",
+			"group_name": "Lire des limites et des asymptotes",
+			"entrainer": [
+				{
+					"templateId": "39c505d4-9676-4560-a974-0ba31ae6f311",
+					"modele": "Lire les limites dans un tableau de variations : cas 1"
+				},
+				{
+					"templateId": "cedc3fd2-b31f-46e5-8039-4c0a7f7bf772",
+					"modele": "Lire les limites dans un tableau de variations : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "39c505d4-9676-4560-a974-0ba31ae6f311",
+					"modele": "Lire les limites dans un tableau de variations : cas 1"
+				},
+				{
+					"templateId": "cedc3fd2-b31f-46e5-8039-4c0a7f7bf772",
+					"modele": "Lire les limites dans un tableau de variations : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'équation d'une asymptote à partir d'une limite",
+			"group_name": "Lire des limites et des asymptotes",
+			"entrainer": [
+				{
+					"templateId": "a4d8dc52-30c4-4414-b9d7-b1a0d13f6ae9",
+					"modele": "Asymptote parallèle à un axe : équation à partir d'une limite"
+				},
+				{
+					"templateId": "072cd561-b979-4a32-8824-864870671b84",
+					"modele": "Cours : quelle asymptote donne cette limite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8fef86f8-d3a1-4aff-9936-197e76c3340b",
+					"modele": "Trouver l'équation d'une asymptote : cas 1"
+				},
+				{
+					"templateId": "202787b4-4e33-4a9c-870a-c4e6c376fd8e",
+					"modele": "Trouver l'équation d'une asymptote : cas 2"
+				},
+				{
+					"templateId": "76f3beac-b63f-4062-ab11-878d4a4686d6",
+					"modele": "Trouver l'équation d'une asymptote : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la courbe d'une fonction dont je connais les limites",
+			"group_name": "Lire des limites et des asymptotes",
+			"entrainer": [
+				{
+					"templateId": "37ac6ee2-0921-40bb-bdfb-08d6ea2cf370",
+					"modele": "Reconnaître une courbe à ses limites : cas 1"
+				},
+				{
+					"templateId": "216adb41-b459-42fb-98cf-f10e0a83142f",
+					"modele": "Reconnaître une courbe à ses limites : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "37ac6ee2-0921-40bb-bdfb-08d6ea2cf370",
+					"modele": "Reconnaître une courbe à ses limites : cas 1"
+				},
+				{
+					"templateId": "216adb41-b459-42fb-98cf-f10e0a83142f",
+					"modele": "Reconnaître une courbe à ses limites : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une fonction de référence",
+			"group_name": "Calculer une limite",
+			"entrainer": [
+				{
+					"templateId": "6d611634-f7a1-4100-b931-9035ea5c0d29",
+					"modele": "Limites usuelles d'une fonction"
+				},
+				{
+					"templateId": "ca158850-a018-415a-be2f-46d1bed5c3fc",
+					"modele": "Cours : limites de la fonction carré"
+				},
+				{
+					"templateId": "24b93988-18d8-430d-a756-f6f3ac126649",
+					"modele": "Cours : limites de la fonction cube"
+				},
+				{
+					"templateId": "07dc200e-4bd7-4c40-9863-92da175828c4",
+					"modele": "Cours : limites de la fonction inverse"
+				},
+				{
+					"templateId": "039c778c-58b7-40a0-a88a-76d9ac37e206",
+					"modele": "Cours : limite de la fonction racine carrée"
+				},
+				{
+					"templateId": "76e1ecb5-90c4-4e40-ae70-82145a2b66e2",
+					"modele": "Cours : limites de la fonction exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2b2a1562-f0f6-43ca-a9c2-0b2908cb411c",
+					"modele": "Trouver la limite d'une fonction de référence : cas 1"
+				},
+				{
+					"templateId": "2ba902c5-dfb7-4b0f-8a3e-688e9ed172a7",
+					"modele": "Trouver la limite d'une fonction de référence : cas 2"
+				},
+				{
+					"templateId": "051f9763-0ca2-4413-895c-be49db75ea5c",
+					"modele": "Trouver la limite d'une fonction de référence : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une somme, d'un produit ou d'un quotient de fonctions",
+			"group_name": "Calculer une limite",
+			"entrainer": [
+				{
+					"templateId": "806c10f4-d04c-44c2-9af1-84a65b636aca",
+					"modele": "Limite d'une fonction par opérations, sans forme indéterminée"
+				},
+				{
+					"templateId": "07bce646-6a88-4b7c-aaf6-fe07ffa63ed6",
+					"modele": "Opérations sur les limites"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "60c5e35d-9ef6-486c-b55b-b16b43f7070e",
+					"modele": "Trouver la limite d'une fonction par opérations : cas 1"
+				},
+				{
+					"templateId": "e4ee0a9e-4af9-4008-b8c1-ff923f1a0135",
+					"modele": "Trouver la limite d'une fonction par opérations : cas 2"
+				},
+				{
+					"templateId": "bb086b59-260f-4b4c-991d-84285921d7e9",
+					"modele": "Trouver la limite d'une fonction par opérations : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une fonction composée",
+			"group_name": "Calculer une limite",
+			"entrainer": [
+				{
+					"templateId": "a1e540c9-041f-4c68-9c7b-75b8c11fa950",
+					"modele": "Limite d'une fonction par composition"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "586a45c1-07ce-4923-a5b9-d4d6806a80b0",
+					"modele": "Trouver la limite d'une fonction composée : cas 1"
+				},
+				{
+					"templateId": "bc9faeca-b0f1-46d0-b9de-9bf09fe797f2",
+					"modele": "Trouver la limite d'une fonction composée : cas 2"
+				},
+				{
+					"templateId": "0e088654-2012-4d42-a3cc-26ff49851902",
+					"modele": "Trouver la limite d'une fonction composée : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une fonction en un nombre où le dénominateur s'annule",
+			"group_name": "Calculer une limite",
+			"entrainer": [
+				{
+					"templateId": "04ec9518-1d43-461c-beb0-aa38d62b6835",
+					"modele": "Limite en un point : dénominateur qui tend vers 0"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3f90815-32f0-4eae-a6b6-f6669a9f2125",
+					"modele": "Trouver une limite où le dénominateur s'annule : cas 1"
+				},
+				{
+					"templateId": "42f28e5c-a8be-4f60-9268-427865eae800",
+					"modele": "Trouver une limite où le dénominateur s'annule : cas 2"
+				},
+				{
+					"templateId": "8117206f-05d7-4ed9-a39b-376f95b96680",
+					"modele": "Trouver une limite où le dénominateur s'annule : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître une forme indéterminée",
+			"group_name": "Lever une forme indéterminée",
+			"entrainer": [
+				{
+					"templateId": "f6415cb9-d177-406d-9745-8c7f30840def",
+					"modele": "Opérations sur les limites : formes indéterminées"
+				},
+				{
+					"templateId": "07bce646-6a88-4b7c-aaf6-fe07ffa63ed6",
+					"modele": "Opérations sur les limites"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2aebb97a-eea8-4621-876f-a0f13750281a",
+					"modele": "Reconnaître une forme indéterminée (fonctions) : cas 1"
+				},
+				{
+					"templateId": "a524e809-5b67-46a3-9411-f73082cf29b5",
+					"modele": "Reconnaître une forme indéterminée (fonctions) : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'un polynôme en +∞ ou en −∞",
+			"group_name": "Lever une forme indéterminée",
+			"entrainer": [
+				{
+					"templateId": "7844be9a-36f9-4f27-8c6a-34529c3e6523",
+					"modele": "Limite d'une fonction : lever une forme indéterminée par le terme prépondérant"
+				},
+				{
+					"templateId": "94444aff-600d-48f2-9356-1ae52d456c00",
+					"modele": "Méthode : par quoi factoriser pour lever une forme indéterminée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "869d0060-e438-425e-ac24-8c44b79b01c8",
+					"modele": "Trouver la limite d'un polynôme en l'infini"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'un quotient de deux polynômes en +∞ ou en −∞",
+			"group_name": "Lever une forme indéterminée",
+			"entrainer": [
+				{
+					"templateId": "7844be9a-36f9-4f27-8c6a-34529c3e6523",
+					"modele": "Limite d'une fonction : lever une forme indéterminée par le terme prépondérant"
+				},
+				{
+					"templateId": "94444aff-600d-48f2-9356-1ae52d456c00",
+					"modele": "Méthode : par quoi factoriser pour lever une forme indéterminée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "34f38b48-9c43-4a9e-8469-8ee55a45deea",
+					"modele": "Trouver la limite d'un quotient de polynômes : cas 1"
+				},
+				{
+					"templateId": "c043e7dd-aaf9-4830-a2f1-12d12ea05862",
+					"modele": "Trouver la limite d'un quotient de polynômes : cas 2"
+				},
+				{
+					"templateId": "ef964c3f-1d4d-46f5-a49f-680c36a97b5c",
+					"modele": "Trouver la limite d'un quotient de polynômes : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une fonction qui mélange exponentielle et puissances de x",
+			"group_name": "Lever une forme indéterminée",
+			"entrainer": [
+				{
+					"templateId": "b97dabe1-0c52-483e-a738-e62386d5a638",
+					"modele": "Croissances comparées : exponentielle et puissances"
+				},
+				{
+					"templateId": "e7e9472d-38db-4586-8213-1a6779c57412",
+					"modele": "Cours : choisir une limite par croissances comparées"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c2be94d6-f263-4966-88f7-d3d9b692fb7c",
+					"modele": "Trouver une limite avec exponentielle et puissance : cas 1"
+				},
+				{
+					"templateId": "7b0199b0-c0e0-4215-be60-a34e697ef4ce",
+					"modele": "Trouver une limite avec exponentielle et puissance : cas 2"
+				},
+				{
+					"templateId": "926628e9-599d-43c5-b4ef-c9d2fce54025",
+					"modele": "Trouver une limite avec exponentielle et puissance : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'un quotient qui contient des exponentielles",
+			"group_name": "Lever une forme indéterminée",
+			"entrainer": [
+				{
+					"templateId": "7844be9a-36f9-4f27-8c6a-34529c3e6523",
+					"modele": "Limite d'une fonction : lever une forme indéterminée par le terme prépondérant"
+				},
+				{
+					"templateId": "07bff187-eecd-41d0-ac7e-32a5b96d258c",
+					"modele": "Trouver la limite d'un quotient d'exponentielles : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "07bff187-eecd-41d0-ac7e-32a5b96d258c",
+					"modele": "Trouver la limite d'un quotient d'exponentielles : cas 1"
+				},
+				{
+					"templateId": "17c414e2-60b0-4601-8c2c-1c214aecfd72",
+					"modele": "Trouver la limite d'un quotient d'exponentielles : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une suite qui mélange exponentielle et puissances de n",
+			"group_name": "Lever une forme indéterminée",
+			"entrainer": [
+				{
+					"templateId": "0fb97bb9-f5fd-4c5e-b220-8d6bdb6da662",
+					"modele": "Croissances comparées : suites"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4e7453c0-fd6f-4d0b-a02f-d6009032470a",
+					"modele": "Trouver la limite d'une suite avec exponentielle : cas 1"
+				},
+				{
+					"templateId": "4503588c-11f1-4b7d-8da1-bc27133deb61",
+					"modele": "Trouver la limite d'une suite avec exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une limite infinie en comparant deux fonctions",
+			"group_name": "Comparer et encadrer",
+			"entrainer": [
+				{
+					"templateId": "ae70373c-8135-4c3b-bf17-74ca1e265c68",
+					"modele": "Limite d'une fonction par comparaison ou encadrement"
+				},
+				{
+					"templateId": "5bf5b452-1039-4139-aff0-ed5224050761",
+					"modele": "Comparaison et encadrement pour les fonctions"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a6aa8481-44b9-45ea-b1da-c0f50d61cdbb",
+					"modele": "Trouver une limite infinie par comparaison : cas 1"
+				},
+				{
+					"templateId": "8f352745-6bbe-42cd-8a5b-fb89f4ae3578",
+					"modele": "Trouver une limite infinie par comparaison : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une fonction encadrée par deux autres",
+			"group_name": "Comparer et encadrer",
+			"entrainer": [
+				{
+					"templateId": "ae70373c-8135-4c3b-bf17-74ca1e265c68",
+					"modele": "Limite d'une fonction par comparaison ou encadrement"
+				},
+				{
+					"templateId": "5bf5b452-1039-4139-aff0-ed5224050761",
+					"modele": "Comparaison et encadrement pour les fonctions"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b9c9cf21-203e-47a1-a17d-9a6b46037aee",
+					"modele": "Trouver la limite d'une fonction encadrée : cas 1"
+				},
+				{
+					"templateId": "74ec377f-e45a-4496-ba73-aecb9505f4c9",
+					"modele": "Trouver la limite d'une fonction encadrée : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la limite d'une fonction qui contient un cosinus ou un sinus",
+			"group_name": "Comparer et encadrer",
+			"entrainer": [
+				{
+					"templateId": "ae70373c-8135-4c3b-bf17-74ca1e265c68",
+					"modele": "Limite d'une fonction par comparaison ou encadrement"
+				},
+				{
+					"templateId": "a5defdbe-8c70-4b46-8fb7-307106c7d77f",
+					"modele": "Méthode : les étapes d'un calcul de limite par encadrement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f6c077e9-e63c-41f7-8c1e-0db7c7e7d912",
+					"modele": "Trouver une limite avec un cosinus ou un sinus : cas 1"
+				},
+				{
+					"templateId": "a3f769de-9223-4f54-b780-5a2ec276fe11",
+					"modele": "Trouver une limite avec un cosinus ou un sinus : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode adaptée pour calculer une limite",
+			"group_name": "Comparer et encadrer",
+			"entrainer": [
+				{
+					"templateId": "13b56c66-6128-4370-98c2-dc639ae87553",
+					"modele": "Méthode : quelle méthode pour calculer cette limite"
+				},
+				{
+					"templateId": "94444aff-600d-48f2-9356-1ae52d456c00",
+					"modele": "Méthode : par quoi factoriser pour lever une forme indéterminée"
+				},
+				{
+					"templateId": "ec040806-37f0-45e1-9858-472a902d8f75",
+					"modele": "Lever une forme indéterminée avec la quantité conjuguée"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6a6450d0-a97b-4e1b-a81a-0dbf53e15795",
+					"modele": "Choisir la méthode pour calculer une limite : cas 1"
+				},
+				{
+					"templateId": "3010fe7e-cae7-4136-bf82-10e5e25bc903",
+					"modele": "Choisir la méthode pour calculer une limite : cas 2"
+				},
+				{
+					"templateId": "bbb8b10a-c49b-46c7-a618-ca9889d88056",
+					"modele": "Choisir la méthode pour calculer une limite : cas 3"
+				},
+				{
+					"templateId": "e5606b25-104f-41be-ab0d-50082a0846d4",
+					"modele": "Choisir la méthode pour calculer une limite : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Trouver toutes les asymptotes parallèles aux axes d'une courbe",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "a4d8dc52-30c4-4414-b9d7-b1a0d13f6ae9",
+					"modele": "Asymptote parallèle à un axe : équation à partir d'une limite"
+				},
+				{
+					"templateId": "39a6ed84-bb01-42d3-814f-679c5a987255",
+					"modele": "Trouver les asymptotes d'une courbe : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "39a6ed84-bb01-42d3-814f-679c5a987255",
+					"modele": "Trouver les asymptotes d'une courbe : cas 1"
+				},
+				{
+					"templateId": "fb8e85c6-cb98-44ae-aa45-b509161529f2",
+					"modele": "Trouver les asymptotes d'une courbe : cas 2"
+				},
+				{
+					"templateId": "d195dbfb-126a-4081-a7b5-77ca44c70328",
+					"modele": "Trouver les asymptotes d'une courbe : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Compléter un tableau de variations avec les limites",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "d6eaa761-e8ff-4c08-a8c8-c3de1c4bbd83",
+					"modele": "Compléter les limites dans le tableau de variations d'une fonction homographique"
+				},
+				{
+					"templateId": "8c45cfbe-40a5-4482-aded-7599d71686de",
+					"modele": "Compléter un tableau de variations avec les limites : cas 1"
+				},
+				{
+					"templateId": "25d74d48-397d-458b-9d65-cec0a72b0b1e",
+					"modele": "Compléter un tableau de variations avec les limites : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d6eaa761-e8ff-4c08-a8c8-c3de1c4bbd83",
+					"modele": "Compléter les limites dans le tableau de variations d'une fonction homographique"
+				},
+				{
+					"templateId": "8c45cfbe-40a5-4482-aded-7599d71686de",
+					"modele": "Compléter un tableau de variations avec les limites : cas 1"
+				},
+				{
+					"templateId": "25d74d48-397d-458b-9d65-cec0a72b0b1e",
+					"modele": "Compléter un tableau de variations avec les limites : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations complet d'une fonction, limites comprises",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "69167da1-8efb-4cf9-859f-e06b72829201",
+					"modele": "Dresser un tableau de variations avec les limites : cas 1"
+				},
+				{
+					"templateId": "efe56aa3-b840-42d4-b76a-db6a595b7f6b",
+					"modele": "Dresser un tableau de variations avec les limites : cas 2"
+				},
+				{
+					"templateId": "5ed0aeb0-90ae-42dd-a7ea-0528c3aaf429",
+					"modele": "Dresser un tableau de variations avec les limites : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "69167da1-8efb-4cf9-859f-e06b72829201",
+					"modele": "Dresser un tableau de variations avec les limites : cas 1"
+				},
+				{
+					"templateId": "efe56aa3-b840-42d4-b76a-db6a595b7f6b",
+					"modele": "Dresser un tableau de variations avec les limites : cas 2"
+				},
+				{
+					"templateId": "5ed0aeb0-90ae-42dd-a7ea-0528c3aaf429",
+					"modele": "Dresser un tableau de variations avec les limites : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Interpréter une limite dans une situation concrète",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "c7aa6bcf-82ce-4dc4-90f9-d51105d7f42c",
+					"modele": "Limites en contexte : le comportement à long terme"
+				},
+				{
+					"templateId": "2264c9b4-89d3-4aaf-bfb7-95749ddab71d",
+					"modele": "Limite en contexte : croissance logistique"
+				},
+				{
+					"templateId": "d5dc0cd2-713f-45bc-80f9-318c15d4ad2b",
+					"modele": "Limite en contexte : vitesse limite et charge d'un condensateur"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8c483ac4-7680-4283-9152-e43b4b7dea91",
+					"modele": "Interpréter une limite : cas 1"
+				},
+				{
+					"templateId": "36f62529-9e26-4324-ae47-5f3d17c48552",
+					"modele": "Interpréter une limite : cas 2"
+				}
+			]
+		}
+	]
+}
