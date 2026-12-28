@@ -1,0 +1,211 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Calculer la limite d'un total : cas 2",
+	"description": "Total de deux sommes : descentes et montées d'une balle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On lâche une balle d'une hauteur de ${{h}}$ mètres. À chaque rebond, elle remonte à ${{r}}~\\%$ de la hauteur précédente.\n\nLa distance totale parcourue par la balle, descentes et montées, tend vers $?$ mètres.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "20|50|60|75|80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h*(100+r)/(100-r)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*h/(100-r)}}",
+							"label": "Montées oubliées",
+							"message": "Pense aussi aux montées : après chaque rebond, la balle monte puis redescend."
+						},
+						{
+							"answer": "{{eval:200*h/(100-r)}}",
+							"label": "Montée en trop",
+							"message": "La première descente n'est précédée d'aucune montée."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Total infini",
+							"message": "On ajoute des nombres de plus en plus petits, d'une suite géométrique de raison plus petite que $1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Descentes : ${{h}}+{{h}}\\times{{eval:r/100;d}}+\\cdots$ tend vers $\\dfrac{ {{h}} }{1-{{eval:r/100;d}}}={{eval:100*h/(100-r)}}$.",
+					"Montées : la première est ${{eval:h*r/100;d}}$, donc leur total tend vers $\\dfrac{ {{eval:h*r/100;d}} }{1-{{eval:r/100;d}}}={{eval:r*h/(100-r)}}$.",
+					"Au total : ${{eval:h*(100+r)/(100-r)}}$ mètres."
+				]
+			},
+			"hint": "Calcule à part le total des descentes et le total des montées. La première montée est plus petite que la première descente."
+		},
+		{
+			"statement": "On lâche une balle d'une hauteur de ${{h}}$ mètres. À chaque rebond, elle remonte aux $\\dfrac{ {{j}} }{ {{eval:j+1}} }$ de la hauteur précédente.\n\nLa distance totale parcourue par la balle, descentes et montées, tend vers $?$ mètres.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "2..9"
+				},
+				{
+					"name": "j",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:h*(2*j+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h*(j+1)}}",
+							"label": "Montées oubliées",
+							"message": "Pense aussi aux montées : après chaque rebond, la balle monte puis redescend."
+						},
+						{
+							"answer": "{{eval:2*h*(j+1)}}",
+							"label": "Montée en trop",
+							"message": "La première descente n'est précédée d'aucune montée."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Total infini",
+							"message": "On ajoute des nombres de plus en plus petits, d'une suite géométrique de raison plus petite que $1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Descentes : premier terme ${{h}}$, raison $\\dfrac{ {{j}} }{ {{eval:j+1}} }$ ; leur total tend vers ${{h}}\\times{{eval:j+1}}={{eval:h*(j+1)}}$.",
+					"Montées : ce sont toutes les descentes sauf la première, donc leur total tend vers ${{eval:h*(j+1)}}-{{h}}={{eval:h*j}}$.",
+					"Au total : ${{eval:h*(2*j+1)}}$ mètres."
+				]
+			},
+			"hint": "Calcule à part le total des descentes et le total des montées. La première montée est plus petite que la première descente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"r": "60"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Montées oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"r": "60"
+			},
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aussi aux montées : après chaque rebond, la balle monte puis redescend."
+			}
+		},
+		{
+			"description": "Montée en trop",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"r": "60"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première descente n'est précédée d'aucune montée."
+			}
+		},
+		{
+			"description": "Total infini",
+			"variationIndex": 0,
+			"variables": {
+				"h": "3",
+				"r": "60"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute des nombres de plus en plus petits, d'une suite géométrique de raison plus petite que $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"j": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Montées oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"j": "3"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pense aussi aux montées : après chaque rebond, la balle monte puis redescend."
+			}
+		},
+		{
+			"description": "Montée en trop",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"j": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première descente n'est précédée d'aucune montée."
+			}
+		},
+		{
+			"description": "Total infini",
+			"variationIndex": 1,
+			"variables": {
+				"h": "3",
+				"j": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute des nombres de plus en plus petits, d'une suite géométrique de raison plus petite que $1$."
+			}
+		}
+	]
+}

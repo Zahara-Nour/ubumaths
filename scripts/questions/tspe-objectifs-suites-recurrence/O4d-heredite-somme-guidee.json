@@ -1,0 +1,284 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Démontrer la formule d'une somme par récurrence, pas à pas",
+	"description": "Entraînement guidé : du terme ajouté à la forme factorisée.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, ${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$. On suppose la formule vraie pour un entier $k\\geqslant 1$.\n\nLe terme à ajouter pour passer au rang $k + 1$ est $?$.\n\nAu même dénominateur : $\\dfrac{ {{a}}k(k+1)+?\\times(k+1)}{2}$\n\nOn factorise : $\\dfrac{ {{a}}(k+1)\\left(?\\right)}{2}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}(k+1)",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}k",
+							"label": "Dernier terme au rang k",
+							"message": "C'est le dernier terme au rang $k$."
+						},
+						{
+							"answer": "{{a}}k+1",
+							"label": "Parenthèses oubliées",
+							"message": "${{a}}$ multiplie $k + 1$ tout entier."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Même dénominateur oublié",
+							"message": "Le dénominateur est $2$ : le numérateur est multiplié par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "k+2",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k+1",
+							"label": "Facteur 2 oublié",
+							"message": "Regarde ce qui reste quand on met ${{a}}(k+1)$ en facteur."
+						},
+						{
+							"answer": "k+{{eval:2*a}}",
+							"label": "Facteur mal sorti",
+							"message": "${{a}}$ est déjà en facteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme de rang $k + 1$ est ${{a}}(k+1)=\\dfrac{ {{eval:2*a}}(k+1)}{2}$.",
+					"${{a}}(k+1)$ est en facteur : il reste $k + 2$. On obtient $\\dfrac{ {{a}}(k+1)(k+2)}{2}$, la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Le terme de rang $n$ est ${{a}}n$."
+		},
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $1+3+\\cdots+(2n-1)=n^2$. On suppose la formule vraie pour un entier $k\\geqslant 1$.\n\nLe terme à ajouter pour passer au rang $k + 1$ est $?$.\n\nLa somme vaut alors, développée : $k^2+?\\times k+?$\n\nOn factorise : $\\left(?\\right)^2$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2k+1",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2k-1",
+							"label": "Dernier terme au rang k",
+							"message": "C'est le dernier terme au rang $k$."
+						},
+						{
+							"answer": "2k",
+							"label": "Parenthèses oubliées",
+							"message": "Remplace $n$ par $(k + 1)$, puis réduis."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coefficient",
+							"message": "Regarde le terme ajouté."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Regarde le terme ajouté."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "k+1",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k",
+							"label": "Rang k",
+							"message": "Développe $k^2$ : on ne retrouve pas la somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme de rang $k + 1$ est $2(k+1)-1=2k+1$.",
+					"$k^2+2k+1=(k+1)^2$ : c'est la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Le terme de rang $n$ est $2n - 1$. Une identité remarquable sert à la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5(k+1)", "10", "k+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernier terme au rang k",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5k", "10", "k+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier terme au rang $k$."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5k+1", "10", "k+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5$ multiplie $k + 1$ tout entier."
+			}
+		},
+		{
+			"description": "Même dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5(k+1)", "5", "k+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est $2$ : le numérateur est multiplié par $2$."
+			}
+		},
+		{
+			"description": "Facteur 2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5(k+1)", "10", "k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce qui reste quand on met $5 \\left( k + 1 \\right)$ en facteur."
+			}
+		},
+		{
+			"description": "Facteur mal sorti",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5(k+1)", "10", "k+10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5$ est déjà en facteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k+1", "2", "1", "k+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernier terme au rang k",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k-1", "2", "1", "k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier terme au rang $k$."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k", "2", "1", "k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $n$ par $\\left( k + 1 \\right)$, puis réduis."
+			}
+		},
+		{
+			"description": "Coefficient",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k+1", "1", "1", "k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le terme ajouté."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k+1", "2", "-1", "k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le terme ajouté."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k+1", "2", "1", "k"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe $k^2$ : on ne retrouve pas la somme."
+			}
+		}
+	]
+}

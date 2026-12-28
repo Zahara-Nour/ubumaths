@@ -1,0 +1,219 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Traduire une évolution par une relation de récurrence : cas 1",
+	"description": "Baisse en pourcentage puis ajout.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une bibliothèque compte ${{eval:q*9}}$ livres. Chaque année, on retire ${{p}}~\\%$ des livres, trop abîmés, puis on en achète ${{q}}$. On note $u_n$ le nombre de livres au bout de $n$ années.\n\nRelation de récurrence : $u_{n+1}=?\\times u_n+?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "10..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-p/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/100;d}}",
+							"label": "Part qui change",
+							"message": "C'est la part perdue : il faut toute la quantité après l'évolution."
+						},
+						{
+							"answer": "{{eval:1+p/100;d}}",
+							"label": "Sens de l'évolution",
+							"message": "Relis l'énoncé : est-ce une hausse ou une baisse ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{q}}",
+							"label": "Signe",
+							"message": "Relis l'énoncé : ce nombre est-il ajouté ou retiré ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après l'évolution de ${{p}}~\\%$, il reste ${{eval:1-p/100;d}}u_n$.",
+					"$u_{n+1}={{eval:1-p/100;d}}u_n+{{q}}$."
+				]
+			},
+			"hint": "Quand on enlève ${{p}}~\\%$, quel pourcentage reste-t-il ?"
+		},
+		{
+			"statement": "Un lac contient ${{eval:q*8}}$ truites. Chaque année, leur nombre baisse de ${{p}}~\\%$, puis on introduit ${{q}}$ truites. On note $u_n$ le nombre de truites au bout de $n$ années.\n\nRelation de récurrence : $u_{n+1}=?\\times u_n+?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "10..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-p/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p/100;d}}",
+							"label": "Part qui change",
+							"message": "C'est la part perdue : il faut toute la quantité après l'évolution."
+						},
+						{
+							"answer": "{{eval:1+p/100;d}}",
+							"label": "Sens de l'évolution",
+							"message": "Relis l'énoncé : est-ce une hausse ou une baisse ?"
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{q}}",
+							"label": "Signe",
+							"message": "Relis l'énoncé : ce nombre est-il ajouté ou retiré ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Après l'évolution de ${{p}}~\\%$, il reste ${{eval:1-p/100;d}}u_n$.",
+					"$u_{n+1}={{eval:1-p/100;d}}u_n+{{q}}$."
+				]
+			},
+			"hint": "Quand on enlève ${{p}}~\\%$, quel pourcentage reste-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"q": "30"
+			},
+			"answers": ["0.96", "30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part qui change",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"q": "30"
+			},
+			"answers": ["0.04", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part perdue : il faut toute la quantité après l'évolution."
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"q": "30"
+			},
+			"answers": ["1.04", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : est-ce une hausse ou une baisse ?"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"q": "30"
+			},
+			"answers": ["0.96", "-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : ce nombre est-il ajouté ou retiré ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "30"
+			},
+			"answers": ["0.96", "30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part qui change",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "30"
+			},
+			"answers": ["0.04", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part perdue : il faut toute la quantité après l'évolution."
+			}
+		},
+		{
+			"description": "Sens de l'évolution",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "30"
+			},
+			"answers": ["1.04", "30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : est-ce une hausse ou une baisse ?"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"q": "30"
+			},
+			"answers": ["0.96", "-30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis l'énoncé : ce nombre est-il ajouté ou retiré ?"
+			}
+		}
+	]
+}

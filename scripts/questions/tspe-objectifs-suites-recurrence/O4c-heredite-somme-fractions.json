@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Démontrer la formule d'une somme par récurrence : cas 3",
+	"description": "Somme de fractions.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $\\dfrac{1}{1\\times2}+\\dfrac{1}{2\\times3}+\\cdots+\\dfrac{1}{n(n+1)}=\\dfrac{n}{n+1}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{k}{k+1}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{k}{k+1}+\\dfrac{1}{(k+1)(k+2)}$ est égal à :\n\n$\\dfrac{?}{(k+1)(k+2)}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(k+1)^2",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k+1",
+							"label": "Même dénominateur oublié",
+							"message": "Multiplie $k$ par $k + 2$ avant d'ajouter."
+						},
+						{
+							"answer": "k^2+3",
+							"label": "Développement incomplet",
+							"message": "Dans $k(k+2)$, $k$ multiplie aussi le $2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au même dénominateur, le numérateur est $k(k+2)+1=k^2+2k+1=(k+1)^2$.",
+					"On simplifie par $k + 1$ : $\\dfrac{k+1}{k+2}$, la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Mets la première fraction au dénominateur $(k+1)(k+2)$."
+		},
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $\\dfrac{1}{1\\times3}+\\dfrac{1}{3\\times5}+\\cdots+\\dfrac{1}{(2n-1)(2n+1)}$ est égal à $\\dfrac{n}{2n+1}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{k}{2k+1}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{k}{2k+1}+\\dfrac{1}{(2k+1)(2k+3)}$ est égal à :\n\n$\\dfrac{?}{(2k+1)(2k+3)}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2k^2+3k+1",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k+1",
+							"label": "Même dénominateur oublié",
+							"message": "Multiplie $k$ par $2k + 3$ avant d'ajouter."
+						},
+						{
+							"answer": "2k^2+4",
+							"label": "Développement incomplet",
+							"message": "Dans $k(2k+3)$, $k$ multiplie aussi le $3$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au même dénominateur, le numérateur est $k(2k+3)+1=2k^2+3k+1$.",
+					"$(2k+1)(k+1)=2k^2+3k+1$.",
+					"On simplifie par $2k + 1$ : $\\dfrac{k+1}{2k+3}$, la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Mets la première fraction au dénominateur $(2k+1)(2k+3)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(k+1)^2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie $k$ par $k + 2$ avant d'ajouter."
+			}
+		},
+		{
+			"description": "Développement incomplet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["k^2+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $k \\left( k + 2 \\right)$, $k$ multiplie aussi le $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k^2+3k+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie $k$ par $2 k + 3$ avant d'ajouter."
+			}
+		},
+		{
+			"description": "Développement incomplet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2k^2+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $k \\left( 2 k + 3 \\right)$, $k$ multiplie aussi le $3$."
+			}
+		}
+	]
+}

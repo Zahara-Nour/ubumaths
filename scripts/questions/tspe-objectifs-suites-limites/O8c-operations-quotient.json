@@ -1,0 +1,352 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > opérations",
+		"point": "TSPE-382"
+	},
+	"title": "Trouver la limite d'une suite par opérations : cas 3",
+	"description": "Quotient.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{ {{a}}-\\frac{1}{n} }{ {{b}}+\\frac{ {{c}} }{n^2} }$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Dénominateur oublié",
+							"message": "Le dénominateur a aussi une limite."
+						},
+						{
+							"answer": "0",
+							"label": "Constantes oubliées",
+							"message": "Seuls les termes divisés par $n$ ou $n^2$ tendent vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur tend vers ${{a}}$ et le dénominateur vers ${{b}}$.",
+					"Par quotient, $u_n$ tend vers ${{eval:a/b}}$."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis celle du dénominateur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}} }{n^2+{{b}}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Limite du dénominateur",
+							"message": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+						},
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "n remplacé par 0",
+							"message": "C'est $u_0$ : ici, $n$ devient très grand."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur tend vers $+\\infty$ et le numérateur est constant.",
+					"Par quotient, $u_n$ tend vers $0$."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis celle du dénominateur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{ {{b}}-n}{ {{a}}+\\frac{1}{n} }$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "Vérifie le signe devant l'infini."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient inversé",
+							"message": "C'est le numérateur qui a une limite infinie."
+						},
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Terme en n oublié",
+							"message": "Le terme en $n$ ne tend pas vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur tend vers $-\\infty$ et le dénominateur vers ${{a}}$, qui est positif.",
+					"Par quotient, $u_n$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis celle du dénominateur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{ {{a}}+\\frac{1}{n} }{\\frac{ {{b}} }{\\sqrt{n} } }$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Division par un nombre proche de 0",
+							"message": "Diviser par un nombre très petit donne un résultat très grand."
+						},
+						{
+							"answer": "-\\infty",
+							"label": "Signe",
+							"message": "Le numérateur et le dénominateur sont positifs."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur tend vers ${{a}}$ ; le dénominateur tend vers $0$ en restant positif.",
+					"Par quotient, $u_n$ tend vers $+\\infty$."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis celle du dénominateur et son signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur a aussi une limite."
+			}
+		},
+		{
+			"description": "Constantes oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seuls les termes divisés par $n$ ou $n^2$ tendent vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite du dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+			}
+		},
+		{
+			"description": "n remplacé par 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe devant l'infini."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le numérateur qui a une limite infinie."
+			}
+		},
+		{
+			"description": "Terme en n oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $n$ ne tend pas vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par un nombre proche de 0",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre très petit donne un résultat très grand."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont positifs."
+			}
+		}
+	]
+}

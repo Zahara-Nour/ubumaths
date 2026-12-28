@@ -1,0 +1,328 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TSPE-383"
+	},
+	"title": "Trouver la limite de qⁿ : cas 1",
+	"description": "q > 1.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{q}}^n$.\n\nQuand $n$ tend vers $+\\infty$, la suite $(u_n)$ :\n\n```choix\nmelanger: non\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- tend vers $1$\n- n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Tous les termes sont positifs."
+						},
+						{
+							"answer": "2",
+							"label": "Vers 0",
+							"message": "La raison est plus grande que $1$ : les termes augmentent."
+						},
+						{
+							"answer": "3",
+							"label": "Vers 1",
+							"message": "La raison n'est pas $1$ : même proche de $1$, elle fait grandir les termes."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Les termes sont positifs et augmentent : ils ont une limite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est plus grande que $1$ : les termes augmentent et deviennent aussi grands qu'on veut.",
+					"La suite tend vers $+\\infty$."
+				]
+			},
+			"hint": "Repère la raison et compare-la à $-1$, $0$ et $1$. Tu peux calculer les premiers termes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{eval:1+t/100;d}}^n$.\n\nQuand $n$ tend vers $+\\infty$, la suite $(u_n)$ :\n\n```choix\nmelanger: non\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- tend vers $1$\n- n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Tous les termes sont positifs."
+						},
+						{
+							"answer": "2",
+							"label": "Vers 0",
+							"message": "La raison est plus grande que $1$ : les termes augmentent."
+						},
+						{
+							"answer": "3",
+							"label": "Vers 1",
+							"message": "La raison n'est pas $1$ : même proche de $1$, elle fait grandir les termes."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Les termes sont positifs et augmentent : ils ont une limite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est plus grande que $1$ : les termes augmentent et deviennent aussi grands qu'on veut.",
+					"La suite tend vers $+\\infty$."
+				]
+			},
+			"hint": "Repère la raison et compare-la à $-1$, $0$ et $1$. Tu peux calculer les premiers termes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\left(\\dfrac{ {{eval:j+1}} }{ {{j}} }\\right)^n$.\n\nQuand $n$ tend vers $+\\infty$, la suite $(u_n)$ :\n\n```choix\nmelanger: non\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- tend vers $1$\n- n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Tous les termes sont positifs."
+						},
+						{
+							"answer": "2",
+							"label": "Vers 0",
+							"message": "La raison est plus grande que $1$ : les termes augmentent."
+						},
+						{
+							"answer": "3",
+							"label": "Vers 1",
+							"message": "La raison n'est pas $1$ : même proche de $1$, elle fait grandir les termes."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Les termes sont positifs et augmentent : ils ont une limite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est plus grande que $1$ : les termes augmentent et deviennent aussi grands qu'on veut.",
+					"La suite tend vers $+\\infty$."
+				]
+			},
+			"hint": "Repère la raison et compare-la à $-1$, $0$ et $1$. Tu peux calculer les premiers termes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les termes sont positifs."
+			}
+		},
+		{
+			"description": "Vers 0",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : les termes augmentent."
+			}
+		},
+		{
+			"description": "Vers 1",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison n'est pas $1$ : même proche de $1$, elle fait grandir les termes."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes sont positifs et augmentent : ils ont une limite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les termes sont positifs."
+			}
+		},
+		{
+			"description": "Vers 0",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : les termes augmentent."
+			}
+		},
+		{
+			"description": "Vers 1",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison n'est pas $1$ : même proche de $1$, elle fait grandir les termes."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 1,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes sont positifs et augmentent : ils ont une limite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 2,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les termes sont positifs."
+			}
+		},
+		{
+			"description": "Vers 0",
+			"variationIndex": 2,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : les termes augmentent."
+			}
+		},
+		{
+			"description": "Vers 1",
+			"variationIndex": 2,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison n'est pas $1$ : même proche de $1$, elle fait grandir les termes."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 2,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes sont positifs et augmentent : ils ont une limite."
+			}
+		}
+	]
+}

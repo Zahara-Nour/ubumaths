@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TSPE-383"
+	},
+	"title": "Trouver la limite d'une somme de termes d'une suite géométrique : cas 1",
+	"description": "Raison entre 0 et 1, premier terme différent de 1.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$(u_n)$ est la suite géométrique de premier terme $u_0={{a}}$ et de raison $q={{eval:k/10;d}}$. Pour tout entier naturel $n$, on pose $S_n=u_0+u_1+\\cdots+u_n$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*a/(10-k)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10/(10-k)}}",
+							"label": "Premier terme oublié",
+							"message": "Multiplie par le premier terme."
+						},
+						{
+							"answer": "0",
+							"label": "Limite des termes",
+							"message": "Ce sont les termes ajoutés qui tendent vers $0$, pas leur somme."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Somme de plus en plus longue",
+							"message": "On ajoute des termes de plus en plus petits : la raison est entre $-1$ et $1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S_n={{a}}\\times\\dfrac{1-{{eval:k/10;d}}^{n+1}}{1-{{eval:k/10;d}}}$ et ${{eval:k/10;d}}^{n+1}$ tend vers $0$.",
+					"La limite est $\\dfrac{ {{a}} }{ {{eval:1-k/10;d}} }={{eval:10*a/(10-k)}}$."
+				]
+			},
+			"hint": "Écris la somme avec la formule $u_0\\times\\dfrac{1-q^{n+1}}{1-q}$, puis cherche la limite de $q^{n+1}$."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, on pose $S_n={{a}}+\\dfrac{ {{a}} }{ {{r}} }+\\dfrac{ {{a}} }{ {{r}}^2}+\\cdots+\\dfrac{ {{a}} }{ {{r}}^n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}S_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*r/(r-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/(r-1)}}",
+							"label": "Premier terme oublié",
+							"message": "Multiplie par le premier terme."
+						},
+						{
+							"answer": "0",
+							"label": "Limite des termes",
+							"message": "Ce sont les termes ajoutés qui tendent vers $0$, pas leur somme."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Somme de plus en plus longue",
+							"message": "On ajoute des termes de plus en plus petits : la raison est entre $-1$ et $1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier terme ${{a}}$, raison $\\dfrac{1}{ {{r}} }$ : $S_n={{a}}\\times\\dfrac{1-\\left(\\frac{1}{ {{r}} }\\right)^{n+1}}{1-\\frac{1}{ {{r}} } }$.",
+					"La puissance tend vers $0$ : la limite est ${{a}}\\times\\dfrac{ {{r}} }{ {{eval:r-1}} }={{eval:a*r/(r-1)}}$."
+				]
+			},
+			"hint": "Écris la somme avec la formule $u_0\\times\\dfrac{1-q^{n+1}}{1-q}$, puis cherche la limite de $q^{n+1}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"k": "7"
+			},
+			"answers": ["\\frac{40}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"k": "7"
+			},
+			"answers": ["\\frac{10}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie par le premier terme."
+			}
+		},
+		{
+			"description": "Limite des termes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les termes ajoutés qui tendent vers $0$, pas leur somme."
+			}
+		},
+		{
+			"description": "Somme de plus en plus longue",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"k": "7"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute des termes de plus en plus petits : la raison est entre $-1$ et $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"r": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"r": "3"
+			},
+			"answers": ["\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie par le premier terme."
+			}
+		},
+		{
+			"description": "Limite des termes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les termes ajoutés qui tendent vers $0$, pas leur somme."
+			}
+		},
+		{
+			"description": "Somme de plus en plus longue",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"r": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute des termes de plus en plus petits : la raison est entre $-1$ et $1$."
+			}
+		}
+	]
+}

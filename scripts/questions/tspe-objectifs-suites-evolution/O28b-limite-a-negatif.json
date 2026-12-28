@@ -1,0 +1,122 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Trouver la limite d'une suite uₙ₊₁ = a uₙ + b : cas 2",
+	"description": "a entre −1 et 0.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{d}}$ et, pour tout entier naturel $n$, $u_{n+1}=-{{eval:k/10;d}}u_n+{{eval:m*(10+k)}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*(10+k)}}",
+							"label": "Nombre ajouté",
+							"message": "Le nombre ajouté n'est pas la limite : la suite s'approche du nombre qui ne change pas."
+						},
+						{
+							"answer": "0",
+							"label": "Limite de la puissance",
+							"message": "C'est $u_n-c$ qui tend vers $0$, pas $u_n$."
+						},
+						{
+							"answer": "{{eval:10*m*(10+k)/(10-k)}}",
+							"label": "Signe dans l'équation",
+							"message": "Dans $c=a\\times c+b$, le nombre $a$ est négatif : attention en regroupant."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$c=-{{eval:k/10;d}}c+{{eval:m*(10+k)}}$ donne ${{eval:1+k/10;d}}c={{eval:m*(10+k)}}$, donc $c={{eval:10*m}}$.",
+					"La suite $(u_n-{{eval:10*m}})$ est géométrique de raison $-{{eval:k/10;d}}$, comprise entre $-1$ et $1$ : elle tend vers $0$. Donc $u_n$ tend vers ${{eval:10*m}}$."
+				]
+			},
+			"hint": "Cherche le nombre $c$ pour lequel $c=a\\times c+b$. La suite $(u_n-c)$ est géométrique : que devient-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ajouté n'est pas la limite : la suite s'approche du nombre qui ne change pas."
+			}
+		},
+		{
+			"description": "Limite de la puissance",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_n - c$ qui tend vers $0$, pas $u_n$."
+			}
+		},
+		{
+			"description": "Signe dans l'équation",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["\\frac{340}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $c=a\\times c+b$, le nombre $a$ est négatif : attention en regroupant."
+			}
+		}
+	]
+}

@@ -1,0 +1,129 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Initialiser une récurrence : cas 2",
+	"description": "Premier rang à trouver : inégalité fausse aux premiers rangs.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, on note $P(n)$ : « ${{b}}^n\\geqslant {{a}}n+{{c}}$ ».\n\nOn a démontré que, pour tout entier $k\\geqslant 1$, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nLe plus petit rang auquel on peut initialiser la récurrence est $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3"
+				},
+				{
+					"name": "r",
+					"expression": "3..5"
+				},
+				{
+					"name": "a",
+					"expression": "3..12"
+				},
+				{
+					"name": "c",
+					"expression": "2..30"
+				}
+			],
+			"conditions": ["b^r >= a*r+c", "b^(r-1) < a*(r-1)+c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Rang 1",
+							"message": "$P(1)$ est fausse : compare les deux membres pour $n=1$."
+						},
+						{
+							"answer": "{{eval:r-1}}",
+							"label": "Un rang trop tôt",
+							"message": "Au rang ${{eval:r-1}}$, l'inégalité est encore fausse."
+						},
+						{
+							"answer": "{{eval:r+1}}",
+							"label": "Un rang trop tard",
+							"message": "L'inégalité est déjà vraie un rang plus tôt."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au rang ${{eval:r-1}}$ : ${{b}}^{ {{eval:r-1}} }={{eval:b^(r-1)}}<{{eval:a*(r-1)+c}}$, donc $P({{eval:r-1}})$ est fausse. Aux rangs plus petits aussi.",
+					"Au rang ${{r}}$ : ${{b}}^{ {{r}} }={{eval:b^r}}\\geqslant {{eval:a*r+c}}$, donc $P({{r}})$ est vraie : on initialise au rang ${{r}}$."
+				]
+			},
+			"hint": "Calcule les deux membres pour $n=1$, $n=2$, $n=3$…, jusqu'à ce que l'inégalité soit vraie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"r": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang 1",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"r": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P \\left( 1 \\right)$ est fausse : compare les deux membres pour $n = 1$."
+			}
+		},
+		{
+			"description": "Un rang trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"r": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au rang $3$, l'inégalité est encore fausse."
+			}
+		},
+		{
+			"description": "Un rang trop tard",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"r": "4",
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est déjà vraie un rang plus tôt."
+			}
+		}
+	]
+}

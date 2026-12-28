@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Trouver la suite géométrique cachée : cas 1",
+	"description": "Trouver le nombre à soustraire.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_{n+1}={{eval:k/10;d}}u_n+{{eval:m*(10-k)}}$.\n\nLa suite définie par $v_n=u_n-c$ est géométrique quand $c=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m*(10-k)}}",
+							"label": "Nombre ajouté",
+							"message": "Le nombre ajouté dans la relation n'est pas celui qu'on cherche : résous $c=a\\times c+b$."
+						},
+						{
+							"answer": "-{{eval:10*m}}",
+							"label": "Signe",
+							"message": "Vérifie ta solution dans $c=a\\times c+b$."
+						},
+						{
+							"answer": "{{eval:10*m*(10-k)/(10+k)}}",
+							"label": "Équation",
+							"message": "Regroupe les $c$ du même côté : attention au signe."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $c={{eval:k/10;d}}c+{{eval:m*(10-k)}}$ : ${{eval:1-k/10;d}}c={{eval:m*(10-k)}}$, donc $c={{eval:10*m}}$.",
+					"Alors $v_{n+1}={{eval:k/10;d}}v_n$ : la suite est géométrique."
+				]
+			},
+			"hint": "Cherche le nombre $c$ qui ne change pas : celui pour lequel $c=a\\times c+b$."
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_{n+1}=\\dfrac{ {{j}} }{ {{eval:j+1}} }u_n+{{b}}$.\n\nLa suite définie par $v_n=u_n-c$ est géométrique quand $c=?$.",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*(j+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Nombre ajouté",
+							"message": "Le nombre ajouté dans la relation n'est pas celui qu'on cherche : résous $c=a\\times c+b$."
+						},
+						{
+							"answer": "-{{eval:b*(j+1)}}",
+							"label": "Signe",
+							"message": "Vérifie ta solution dans $c=a\\times c+b$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On résout $c=\\dfrac{ {{j}} }{ {{eval:j+1}} }c+{{b}}$ : $\\dfrac{1}{ {{eval:j+1}} }c={{b}}$, donc $c={{eval:b*(j+1)}}$.",
+					"Alors $v_{n+1}=\\dfrac{ {{j}} }{ {{eval:j+1}} }v_n$ : la suite est géométrique."
+				]
+			},
+			"hint": "Cherche le nombre $c$ qui ne change pas : celui pour lequel $c=a\\times c+b$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ajouté dans la relation n'est pas celui qu'on cherche : résous $c=a\\times c+b$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta solution dans $c=a\\times c+b$."
+			}
+		},
+		{
+			"description": "Équation",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2"
+			},
+			"answers": ["\\frac{60}{17}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regroupe les $c$ du même côté : attention au signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ajouté dans la relation n'est pas celui qu'on cherche : résous $c=a\\times c+b$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5"
+			},
+			"answers": ["-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta solution dans $c=a\\times c+b$."
+			}
+		}
+	]
+}

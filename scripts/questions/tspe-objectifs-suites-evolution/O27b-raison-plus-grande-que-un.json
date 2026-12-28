@@ -1,0 +1,235 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Exprimer uₙ en fonction de n quand uₙ₊₁ = a uₙ + b : cas 2",
+	"description": "a plus grand que 1.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:m+d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{a}}u_n-{{eval:m*(a-1)}}$.\n\nOn pose $v_n=u_n-{{m}}$ : la suite $(v_n)$ est géométrique.\n\n$u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != d"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\times{{a}}^n+{{m}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m+d}}\\times{{a}}^n+{{m}}",
+							"label": "Premier terme de u",
+							"message": "Le premier terme à utiliser est $v_0$, pas $u_0$."
+						},
+						{
+							"answer": "{{d}}\\times{{a}}^n",
+							"label": "Retour à u oublié",
+							"message": "C'est $v_n$ : il faut revenir à $u_n$."
+						},
+						{
+							"answer": "{{d}}\\times{{a}}^n-{{m}}",
+							"label": "Signe du retour",
+							"message": "De $v_n=u_n-c$, on tire $u_n=v_n+c$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$v_0=u_0-{{m}}={{d}}$ et la raison est ${{a}}$ : $v_n={{d}}\\times{{a}}^n$.",
+					"$u_n=v_n+{{m}}={{d}}\\times{{a}}^n+{{m}}$."
+				]
+			},
+			"hint": "Calcule $v_0$, écris $v_n$ en fonction de $n$, puis reviens à $u_n$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:100*m+10*d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{eval:1+k/10;d}}u_n-{{eval:10*m*k}}$.\n\nOn pose $v_n=u_n-{{eval:100*m}}$ : la suite $(v_n)$ est géométrique.\n\n$u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*d}}\\times{{eval:1+k/10;d}}^n+{{eval:100*m}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100*m+10*d}}\\times{{eval:1+k/10;d}}^n+{{eval:100*m}}",
+							"label": "Premier terme de u",
+							"message": "Le premier terme à utiliser est $v_0$, pas $u_0$."
+						},
+						{
+							"answer": "{{eval:10*d}}\\times{{eval:1+k/10;d}}^n",
+							"label": "Retour à u oublié",
+							"message": "C'est $v_n$ : il faut revenir à $u_n$."
+						},
+						{
+							"answer": "{{eval:10*d}}\\times{{eval:1+k/10;d}}^n-{{eval:100*m}}",
+							"label": "Signe du retour",
+							"message": "De $v_n=u_n-c$, on tire $u_n=v_n+c$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$v_0=u_0-{{eval:100*m}}={{eval:10*d}}$ et la raison est ${{eval:1+k/10;d}}$ : $v_n={{eval:10*d}}\\times{{eval:1+k/10;d}}^n$.",
+					"$u_n=v_n+{{eval:100*m}}={{eval:10*d}}\\times{{eval:1+k/10;d}}^n+{{eval:100*m}}$."
+				]
+			},
+			"hint": "Calcule $v_0$, écris $v_n$ en fonction de $n$, puis reviens à $u_n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["2\\times3^n+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["6\\times3^n+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme à utiliser est $v_0$, pas $u_0$."
+			}
+		},
+		{
+			"description": "Retour à u oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["2\\times3^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $v_n$ : il faut revenir à $u_n$."
+			}
+		},
+		{
+			"description": "Signe du retour",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["2\\times3^n-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $v_n = u_n - c$, on tire $u_n = v_n + c$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"d": "5"
+			},
+			"answers": ["50\\times1.2^n+300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"d": "5"
+			},
+			"answers": ["350\\times1.2^n+300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme à utiliser est $v_0$, pas $u_0$."
+			}
+		},
+		{
+			"description": "Retour à u oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"d": "5"
+			},
+			"answers": ["50\\times1.2^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $v_n$ : il faut revenir à $u_n$."
+			}
+		},
+		{
+			"description": "Signe du retour",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"d": "5"
+			},
+			"answers": ["50\\times1.2^n-300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $v_n = u_n - c$, on tire $u_n = v_n + c$."
+			}
+		}
+	]
+}

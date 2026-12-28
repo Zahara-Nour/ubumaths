@@ -1,0 +1,155 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Démontrer un encadrement par récurrence : cas 3",
+	"description": "uₙ₊₁ = a uₙ + b, avec a négatif.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_{n+1}=-0{,}{{j}}u_n+{{b}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{eval:10*s}}\\leqslant u_n\\leqslant {{eval:10*t}}$.\n\nHérédité : on suppose que ${{eval:10*s}}\\leqslant u_k\\leqslant {{eval:10*t}}$. On en déduit : $?\\leqslant u_{k+1}\\leqslant ?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..9"
+				},
+				{
+					"name": "s",
+					"expression": "0..3"
+				},
+				{
+					"name": "t",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "5..90"
+				}
+			],
+			"conditions": ["b-j*t >= 10*s", "b-j*s <= 10*t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b-j*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-j*s}}",
+							"label": "Ordre gardé",
+							"message": "Multiplier par un nombre négatif change l'ordre : regarde quelle borne donne la plus petite valeur."
+						},
+						{
+							"answer": "{{eval:-j*t}}",
+							"label": "Ajout oublié",
+							"message": "N'oublie pas d'ajouter le nombre à la fin."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b-j*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-j*t}}",
+							"label": "Ordre gardé",
+							"message": "Multiplier par un nombre négatif change l'ordre : regarde quelle borne donne la plus petite valeur."
+						},
+						{
+							"answer": "{{eval:-j*s}}",
+							"label": "Ajout oublié",
+							"message": "N'oublie pas d'ajouter le nombre à la fin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $-0{,}{{j}}$, qui est négatif : l'ordre change, $-{{eval:j*t}}\\leqslant -0{,}{{j}}u_k\\leqslant {{eval:-j*s}}$.",
+					"On ajoute ${{b}}$ : ${{eval:b-j*t}}\\leqslant u_{k+1}\\leqslant {{eval:b-j*s}}$.",
+					"Cet encadrement est contenu dans celui de $P(k+1)$ : ${{eval:10*s}}\\leqslant u_{k+1}\\leqslant {{eval:10*t}}$."
+				]
+			},
+			"hint": "Le nombre qui multiplie est négatif : que devient l'ordre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"s": "1",
+				"t": "8",
+				"b": "60"
+			},
+			"answers": ["20", "55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre gardé",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"s": "1",
+				"t": "8",
+				"b": "60"
+			},
+			"answers": ["55", "55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par un nombre négatif change l'ordre : regarde quelle borne donne la plus petite valeur."
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"s": "1",
+				"t": "8",
+				"b": "60"
+			},
+			"answers": ["-40", "55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas d'ajouter le nombre à la fin."
+			}
+		},
+		{
+			"description": "Ordre gardé",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"s": "1",
+				"t": "8",
+				"b": "60"
+			},
+			"answers": ["20", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par un nombre négatif change l'ordre : regarde quelle borne donne la plus petite valeur."
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "5",
+				"s": "1",
+				"t": "8",
+				"b": "60"
+			},
+			"answers": ["20", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas d'ajouter le nombre à la fin."
+			}
+		}
+	]
+}

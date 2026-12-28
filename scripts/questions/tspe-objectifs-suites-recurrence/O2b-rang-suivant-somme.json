@@ -1,0 +1,336 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Écrire la propriété au rang k + 1 : cas 2",
+	"description": "Somme : dernier terme et résultat.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n\\geqslant 1$, on note $P(n)$ : « $1\\times2+2\\times3+\\cdots+n(n+1)$ est égal à $\\dfrac{n(n+1)(n+2)}{3}$ ».\n\nAu rang $k + 1$, le dernier terme de la somme est $?$ et le membre de droite est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(k+1)(k+2)",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k(k+1)",
+							"label": "Dernier terme au rang k",
+							"message": "C'est le dernier terme au rang $k$ : il en faut un de plus."
+						},
+						{
+							"answer": "k(k+2)",
+							"label": "Un seul n remplacé",
+							"message": "Remplace $n$ partout, sans oublier les parenthèses."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\frac{(k+1)(k+2)(k+3)}{3}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{k(k+1)(k+2)}{3}",
+							"label": "Rang k",
+							"message": "C'est la propriété au rang $k$."
+						},
+						{
+							"answer": "\\frac{(k+1)(k+1)(k+2)}{3}",
+							"label": "Un seul n remplacé",
+							"message": "Remplace $n$ partout, sans oublier les parenthèses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dernier terme : $(k+1)\\big((k+1)+1\\big)=(k+1)(k+2)$.",
+					"Membre de droite : $\\dfrac{(k+1)(k+2)(k+3)}{3}$."
+				]
+			},
+			"hint": "Remplace $n$ par $(k + 1)$, avec ses parenthèses, partout où il apparaît."
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant 1$, on note $P(n)$ : « $1^2+2^2+\\cdots+n^2=\\dfrac{n(n+1)(2n+1)}{6}$ ».\n\nAu rang $k + 1$, le dernier terme de la somme est $?$ et le membre de droite est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "(k+1)^2",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "k^2",
+							"label": "Dernier terme au rang k",
+							"message": "C'est le dernier terme au rang $k$ : il en faut un de plus."
+						},
+						{
+							"answer": "k^2+1",
+							"label": "Carré sans parenthèses",
+							"message": "C'est $k + 1$ tout entier qui est au carré."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\frac{(k+1)(k+2)(2k+3)}{6}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{(k+1)(k+2)(2k+2)}{6}",
+							"label": "Parenthèses oubliées",
+							"message": "Dans $2n + 1$, le $2$ multiplie $k + 1$ tout entier."
+						},
+						{
+							"answer": "\\frac{k(k+1)(2k+1)}{6}",
+							"label": "Rang k",
+							"message": "C'est la propriété au rang $k$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dernier terme : $(k+1)^2$.",
+					"$2(k+1)+1=2k+3$, donc le membre de droite est $\\dfrac{(k+1)(k+2)(2k+3)}{6}$."
+				]
+			},
+			"hint": "Remplace $n$ par $(k + 1)$, avec ses parenthèses, partout où il apparaît."
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant 1$, on note $P(n)$ : « ${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$ ».\n\nAu rang $k + 1$, le dernier terme de la somme est $?$ et le membre de droite est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}(k+1)",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}k",
+							"label": "Dernier terme au rang k",
+							"message": "C'est le dernier terme au rang $k$ : il en faut un de plus."
+						},
+						{
+							"answer": "{{a}}k+1",
+							"label": "Parenthèses oubliées",
+							"message": "${{a}}$ multiplie $k + 1$ tout entier."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\frac{ {{a}}(k+1)(k+2)}{2}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{a}}k(k+1)}{2}",
+							"label": "Rang k",
+							"message": "C'est la propriété au rang $k$."
+						},
+						{
+							"answer": "\\frac{ {{a}}(k+1)(k+1)}{2}",
+							"label": "Un seul n remplacé",
+							"message": "Remplace $n$ partout, sans oublier les parenthèses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dernier terme : ${{a}}(k+1)$.",
+					"Membre de droite : $\\dfrac{ {{a}}(k+1)(k+2)}{2}$."
+				]
+			},
+			"hint": "Remplace $n$ par $(k + 1)$, avec ses parenthèses, partout où il apparaît."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(k+1)(k+2)", "\\frac{(k+1)(k+2)(k+3)}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernier terme au rang k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["k(k+1)", "\\frac{(k+1)(k+2)(k+3)}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier terme au rang $k$ : il en faut un de plus."
+			}
+		},
+		{
+			"description": "Un seul n remplacé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["k(k+2)", "\\frac{(k+1)(k+2)(k+3)}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $n$ partout, sans oublier les parenthèses."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(k+1)(k+2)", "\\frac{k(k+1)(k+2)}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la propriété au rang $k$."
+			}
+		},
+		{
+			"description": "Un seul n remplacé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["(k+1)(k+2)", "\\frac{(k+1)(k+1)(k+2)}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $n$ partout, sans oublier les parenthèses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(k+1)^2", "\\frac{(k+1)(k+2)(2k+3)}{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernier terme au rang k",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["k^2", "\\frac{(k+1)(k+2)(2k+3)}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier terme au rang $k$ : il en faut un de plus."
+			}
+		},
+		{
+			"description": "Carré sans parenthèses",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["k^2+1", "\\frac{(k+1)(k+2)(2k+3)}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $k + 1$ tout entier qui est au carré."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(k+1)^2", "\\frac{(k+1)(k+2)(2k+2)}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $2 n + 1$, le $2$ multiplie $k + 1$ tout entier."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["(k+1)^2", "\\frac{k(k+1)(2k+1)}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la propriété au rang $k$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5(k+1)", "\\frac{ 5(k+1)(k+2)}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernier terme au rang k",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5k", "\\frac{ 5(k+1)(k+2)}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dernier terme au rang $k$ : il en faut un de plus."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5k+1", "\\frac{ 5(k+1)(k+2)}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$5$ multiplie $k + 1$ tout entier."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5(k+1)", "\\frac{ 5k(k+1)}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la propriété au rang $k$."
+			}
+		},
+		{
+			"description": "Un seul n remplacé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["5(k+1)", "\\frac{ 5(k+1)(k+1)}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $n$ partout, sans oublier les parenthèses."
+			}
+		}
+	]
+}

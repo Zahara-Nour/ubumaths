@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Démontrer une divisibilité par récurrence : cas 2",
+	"description": "Différence de deux puissances.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-{{b}}^n$ est un multiple de ${{eval:a-b}}$.\n\nHérédité : on suppose que ${{a}}^k-{{b}}^k$ est un multiple de ${{eval:a-b}}$. Complète :\n\n${{a}}^{k+1}-{{b}}^{k+1}$ est égal à :\n\n${{a}}\\left({{a}}^k-{{b}}^k\\right)+?\\times{{b}}^k$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "d",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:b+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Terme de départ oublié",
+							"message": "Il faut aussi retrancher ${{b}}^{k+1}={{b}}\\times{{b}}^k$."
+						},
+						{
+							"answer": "{{eval:b-a}}",
+							"label": "Signe",
+							"message": "Développe le membre de droite pour vérifier le signe."
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Somme",
+							"message": "Développe le membre de droite pour vérifier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\left({{a}}^k-{{b}}^k\\right)={{a}}^{k+1}-{{a}}\\times{{b}}^k$ : il faut ajouter ${{a}}\\times{{b}}^k-{{b}}\\times{{b}}^k={{d}}\\times{{b}}^k$.",
+					"Les deux termes sont des multiples de ${{d}}$, donc ${{a}}^{k+1}-{{b}}^{k+1}$ aussi."
+				]
+			},
+			"hint": "Développe ${{a}}\\left({{a}}^k-{{b}}^k\\right)$ et compare avec ${{a}}^{k+1}-{{b}}^{k+1}$."
+		},
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{p}}^{2n}-{{b}}^n$ est un multiple de ${{eval:p^2-b}}$.\n\nHérédité : on suppose que ${{p}}^{2k}-{{b}}^k$ est un multiple de ${{eval:p^2-b}}$. Complète :\n\n${{p}}^{2(k+1)}-{{b}}^{k+1}$ est égal à :\n\n${{eval:p^2}}\\left({{p}}^{2k}-{{b}}^k\\right)+?\\times{{b}}^k$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["p != b", "p^2+p != 2*b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p^2-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p^2}}",
+							"label": "Terme de départ oublié",
+							"message": "Il faut aussi retrancher ${{b}}^{k+1}={{b}}\\times{{b}}^k$."
+						},
+						{
+							"answer": "{{eval:b-p^2}}",
+							"label": "Signe",
+							"message": "Développe le membre de droite pour vérifier le signe."
+						},
+						{
+							"answer": "{{eval:p-b}}",
+							"label": "Carré oublié",
+							"message": "Le facteur devant la parenthèse est ${{eval:p^2}}$, pas ${{p}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{p}}^{2(k+1)}={{p}}^2\\times{{p}}^{2k}={{eval:p^2}}\\times{{p}}^{2k}$.",
+					"Il faut ajouter ${{eval:p^2}}\\times{{b}}^k-{{b}}\\times{{b}}^k={{eval:p^2-b}}\\times{{b}}^k$. Les deux termes sont des multiples de ${{eval:p^2-b}}$."
+				]
+			},
+			"hint": "Développe ${{eval:p^2}}\\left({{p}}^{2k}-{{b}}^k\\right)$ et compare avec le membre de gauche."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme de départ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi retrancher $3^{k+1}=3\\times3^k$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "7"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe le membre de droite pour vérifier le signe."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"d": "4",
+				"a": "7"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe le membre de droite pour vérifier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"b": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme de départ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"b": "2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi retrancher $2^{k+1}=2\\times2^k$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"b": "2"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe le membre de droite pour vérifier le signe."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur devant la parenthèse est $9$, pas $3$."
+			}
+		}
+	]
+}

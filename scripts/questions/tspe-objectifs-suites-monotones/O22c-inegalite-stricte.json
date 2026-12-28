@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > convergence monotone",
+		"point": "TSPE-384"
+	},
+	"title": "Encadrer la limite d'une suite monotone : cas 3",
+	"description": "Inégalité stricte sur les termes, large sur la limite.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est croissante, $u_0={{a}}$ et, pour tout entier naturel $n$, $u_n<{{m}}$.\n\nElle converge vers un réel $\\ell$. On est sûr que :\n\n```choix\n- ${{a}}\\leqslant \\ell\\leqslant {{m}}$\n- ${{a}}\\leqslant \\ell<{{m}}$\n- $\\ell={{m}}$\n- $\\ell>{{m}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..12"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalité stricte gardée",
+							"message": "Une inégalité stricte sur les termes devient large à la limite."
+						},
+						{
+							"answer": "2",
+							"label": "Limite égale au majorant",
+							"message": "Le majorant donné n'est pas forcément la limite."
+						},
+						{
+							"answer": "3",
+							"label": "Sens de l'inégalité",
+							"message": "Les termes restent sous ce nombre : la limite aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est croissante : ${{a}}\\leqslant u_n<{{m}}$.",
+					"À la limite, l'inégalité stricte devient large : ${{a}}\\leqslant \\ell\\leqslant {{m}}$."
+				]
+			},
+			"hint": "Pense à $1-\\dfrac{1}{n+1}$ : tous ses termes sont plus petits que $1$. Et sa limite ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est décroissante, $u_0={{m}}$ et, pour tout entier naturel $n$, $u_n>{{a}}$.\n\nElle converge vers un réel $\\ell$. On est sûr que :\n\n```choix\n- ${{a}}\\leqslant \\ell\\leqslant {{m}}$\n- ${{a}}<\\ell\\leqslant {{m}}$\n- $\\ell={{a}}$\n- $\\ell<{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "d",
+					"expression": "3..12"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Inégalité stricte gardée",
+							"message": "Une inégalité stricte sur les termes devient large à la limite."
+						},
+						{
+							"answer": "2",
+							"label": "Limite égale au minorant",
+							"message": "Le minorant donné n'est pas forcément la limite."
+						},
+						{
+							"answer": "3",
+							"label": "Sens de l'inégalité",
+							"message": "Les termes restent au-dessus de ce nombre : la limite aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est décroissante : ${{a}}<u_n\\leqslant {{m}}$.",
+					"À la limite, l'inégalité stricte devient large : ${{a}}\\leqslant \\ell\\leqslant {{m}}$."
+				]
+			},
+			"hint": "Pense à $1-\\dfrac{1}{n+1}$ : tous ses termes sont plus petits que $1$. Et sa limite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité stricte gardée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une inégalité stricte sur les termes devient large à la limite."
+			}
+		},
+		{
+			"description": "Limite égale au majorant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le majorant donné n'est pas forcément la limite."
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes restent sous ce nombre : la limite aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inégalité stricte gardée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une inégalité stricte sur les termes devient large à la limite."
+			}
+		},
+		{
+			"description": "Limite égale au minorant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minorant donné n'est pas forcément la limite."
+			}
+		},
+		{
+			"description": "Sens de l'inégalité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"d": "7",
+				"m": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes restent au-dessus de ce nombre : la limite aussi."
+			}
+		}
+	]
+}

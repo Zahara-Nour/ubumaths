@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-385"
+	},
+	"title": "Trouver un contre-exemple sur les suites : cas 2",
+	"description": "Sur « croissante » et « tend vers +∞ ».",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "« Toute suite croissante tend vers $+\\infty$. »\n\nCette affirmation est fausse. La suite qui le montre est définie par :\n\n```choix\n- $u_n={{c}}-\\dfrac{ {{a}} }{n+1}$\n- $u_n={{a}}n-{{c}}$\n- $u_n={{c}}+\\dfrac{ {{a}} }{n+1}$\n- $u_n=(-{{a}})^n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exemple qui confirme",
+							"message": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+						},
+						{
+							"answer": "2",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						},
+						{
+							"answer": "3",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{n+1}$ diminue et tend vers $0$ : ${{c}}-\\dfrac{ {{a}} }{n+1}$ augmente et tend vers ${{c}}$.",
+					"La suite est croissante et ne tend pas vers $+\\infty$."
+				]
+			},
+			"hint": "Un contre-exemple vérifie le début de l'affirmation, mais pas la fin."
+		},
+		{
+			"statement": "« Toute suite qui tend vers $+\\infty$ est croissante. »\n\nCette affirmation est fausse. La suite qui le montre est définie par :\n\n```choix\n- $u_n=n+{{a}}\\times(-1)^n$\n- $u_n=n^2+{{c}}$\n- $u_n={{c}}-\\dfrac{ {{a}} }{n+1}$\n- $u_n=(-{{a}})^n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exemple qui confirme",
+							"message": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+						},
+						{
+							"answer": "2",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						},
+						{
+							"answer": "3",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n+{{a}}\\times(-1)^n\\geqslant n-{{a}}$ : la suite tend vers $+\\infty$.",
+					"$u_0={{a}}$ et $u_1={{eval:1-a}}$ : elle n'est pas croissante."
+				]
+			},
+			"hint": "Un contre-exemple vérifie le début de l'affirmation, mais pas la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple qui confirme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple qui confirme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		}
+	]
+}

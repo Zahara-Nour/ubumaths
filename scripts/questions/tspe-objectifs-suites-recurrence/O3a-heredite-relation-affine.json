@@ -1,0 +1,152 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Démontrer la formule d'une suite par récurrence : cas 1",
+	"description": "Relation uₙ₊₁ = a uₙ + b.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:l+c}}$ et, pour tout entier naturel $n$, $u_{n+1}={{b}}u_n{{eval:l*(1-b);+}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n={{c}}\\times{{b}}^n{{l;+}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k={{c}}\\times{{b}}^k{{l;+}}$. Complète :\n\n$u_{k+1}={{b}}u_k{{eval:l*(1-b);+}}$, donc :\n\n$u_{k+1}=?\\times{{b}}^k+?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "l",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"b != c",
+				"(l) - (b*l) != 0",
+				"(l) - (l+l*(1-b)) != 0",
+				"(b*l) - (l+l*(1-b)) != 0",
+				"(b*c) - (b+c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Coefficient oublié",
+							"message": "Tout $u_k$ est multiplié par ${{b}}$."
+						},
+						{
+							"answer": "{{eval:b+c}}",
+							"label": "Somme au lieu d'un produit",
+							"message": "On multiplie par ${{b}}$, on ne l'ajoute pas."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*l}}",
+							"label": "Nombre ajouté oublié",
+							"message": "N'oublie pas le nombre ajouté à la fin de la relation."
+						},
+						{
+							"answer": "{{eval:l+l*(1-b)}}",
+							"label": "Développement incomplet",
+							"message": "La constante aussi est multipliée par ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{k+1}={{b}}\\left({{c}}\\times{{b}}^k{{l;+}}\\right){{eval:l*(1-b);+}}$.",
+					"On développe : $u_{k+1}={{eval:b*c}}\\times{{b}}^k{{eval:b*l;+}}{{eval:l*(1-b);+}}$, soit ${{eval:b*c}}\\times{{b}}^k{{l;+}}$.",
+					"${{eval:b*c}}\\times{{b}}^k={{c}}\\times{{b}}^{k+1}$ : on retrouve la formule au rang $k + 1$."
+				]
+			},
+			"hint": "Remplace $u_k$ par la formule supposée vraie, puis développe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"l": "-4",
+				"c": "5"
+			},
+			"answers": ["15", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"l": "-4",
+				"c": "5"
+			},
+			"answers": ["5", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tout $u_k$ est multiplié par $3$."
+			}
+		},
+		{
+			"description": "Somme au lieu d'un produit",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"l": "-4",
+				"c": "5"
+			},
+			"answers": ["8", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par $3$, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Nombre ajouté oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"l": "-4",
+				"c": "5"
+			},
+			"answers": ["15", "-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le nombre ajouté à la fin de la relation."
+			}
+		},
+		{
+			"description": "Développement incomplet",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"l": "-4",
+				"c": "5"
+			},
+			"answers": ["15", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante aussi est multipliée par $3$."
+			}
+		}
+	]
+}

@@ -1,0 +1,290 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > opérations",
+		"point": "TSPE-382"
+	},
+	"title": "Trouver la limite d'une suite par opérations : cas 1",
+	"description": "Somme.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}n^2+{{b}}n-{{c}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Signe",
+							"message": "Vérifie le signe devant l'infini."
+						},
+						{
+							"answer": "-{{c}}",
+							"label": "Termes en n oubliés",
+							"message": "Les termes en $n$ ne tendent pas vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}n^2$ et ${{b}}n$ tendent vers $+\\infty$ ; $-{{c}}$ ne change pas.",
+					"Par somme, $u_n$ tend vers $+\\infty$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de chaque terme."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n={{c}}-{{a}}n-\\dfrac{ {{b}} }{n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "Vérifie le signe devant l'infini."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Terme en n oublié",
+							"message": "Le terme en $n$ ne tend pas vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-{{a}}n$ tend vers $-\\infty$ et $\\dfrac{ {{b}} }{n}$ tend vers $0$.",
+					"Par somme, $u_n$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de chaque terme."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n={{c}}+\\dfrac{ {{a}} }{n}-\\dfrac{ {{b}} }{n^2}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(c+a-b) - (c) != 0", "(c+a-b) - (0) != 0", "(c) - (0) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Le nombre seul ne tend pas vers $0$ : il ne change pas."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite de 1/n",
+							"message": "Un nombre divisé par $n$ tend vers $0$."
+						},
+						{
+							"answer": "{{eval:c+a-b}}",
+							"label": "n remplacé par 1",
+							"message": "C'est $u_1$ : ici, $n$ devient très grand."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{n}$ et $\\dfrac{ {{b}} }{n^2}$ tendent vers $0$.",
+					"Par somme, $u_n$ tend vers ${{c}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de chaque terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe devant l'infini."
+			}
+		},
+		{
+			"description": "Termes en n oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes en $n$ ne tendent pas vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe devant l'infini."
+			}
+		},
+		{
+			"description": "Terme en n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $n$ ne tend pas vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre seul ne tend pas vers $0$ : il ne change pas."
+			}
+		},
+		{
+			"description": "Limite de 1/n",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre divisé par $n$ tend vers $0$."
+			}
+		},
+		{
+			"description": "n remplacé par 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_1$ : ici, $n$ devient très grand."
+			}
+		}
+	]
+}

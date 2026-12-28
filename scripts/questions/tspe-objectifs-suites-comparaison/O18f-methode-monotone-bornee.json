@@ -1,0 +1,402 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-385"
+	},
+	"title": "Choisir la méthode pour étudier une limite : cas 6",
+	"description": "Suite monotone et bornée.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=\\sqrt{u_n+{{c}}}$.\n\nPour étudier sa limite, la méthode la plus adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme le plus fort\n- encadrer la suite (gendarmes)\n- minorer ou majorer la suite (comparaison)\n- utiliser la limite de $q^n$\n- montrer que la suite est monotone et bornée\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "1",
+							"label": "Factorisation",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "2",
+							"label": "Gendarmes",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "3",
+							"label": "Comparaison",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "4",
+							"label": "Limite de qⁿ",
+							"message": "Cette suite n'est pas géométrique."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est définie par récurrence, sans formule en $n$.",
+					"On montre qu'elle est monotone et bornée : elle converge."
+				]
+			},
+			"hint": "La suite est-elle donnée par une formule ? Contient-elle une puissance, un terme qui oscille, une forme indéterminée ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=\\dfrac{3u_n+{{c}} }{u_n+3}$.\n\nPour étudier sa limite, la méthode la plus adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme le plus fort\n- encadrer la suite (gendarmes)\n- minorer ou majorer la suite (comparaison)\n- utiliser la limite de $q^n$\n- montrer que la suite est monotone et bornée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["a^2 != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "1",
+							"label": "Factorisation",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "2",
+							"label": "Gendarmes",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "3",
+							"label": "Comparaison",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "4",
+							"label": "Limite de qⁿ",
+							"message": "Cette suite n'est pas géométrique."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est définie par récurrence, sans formule en $n$.",
+					"On montre qu'elle est monotone et bornée : elle converge."
+				]
+			},
+			"hint": "La suite est-elle donnée par une formule ? Contient-elle une puissance, un terme qui oscille, une forme indéterminée ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et, pour tout entier naturel $n$, $u_{n+1}=\\sqrt{ {{b}}u_n+{{c}}}$.\n\nPour étudier sa limite, la méthode la plus adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme le plus fort\n- encadrer la suite (gendarmes)\n- minorer ou majorer la suite (comparaison)\n- utiliser la limite de $q^n$\n- montrer que la suite est monotone et bornée\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Opérations",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "1",
+							"label": "Factorisation",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "2",
+							"label": "Gendarmes",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "3",
+							"label": "Comparaison",
+							"message": "La suite n'est pas donnée par une formule en $n$."
+						},
+						{
+							"answer": "4",
+							"label": "Limite de qⁿ",
+							"message": "Cette suite n'est pas géométrique."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est définie par récurrence, sans formule en $n$.",
+					"On montre qu'elle est monotone et bornée : elle converge."
+				]
+			},
+			"hint": "La suite est-elle donnée par une formule ? Contient-elle une puissance, un terme qui oscille, une forme indéterminée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Factorisation",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Gendarmes",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Comparaison",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Limite de qⁿ",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite n'est pas géométrique."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Factorisation",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Gendarmes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Comparaison",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Limite de qⁿ",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite n'est pas géométrique."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Opérations",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Factorisation",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Gendarmes",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Comparaison",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite n'est pas donnée par une formule en $n$."
+			}
+		},
+		{
+			"description": "Limite de qⁿ",
+			"variationIndex": 2,
+			"variables": {
+				"b": "5",
+				"c": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite n'est pas géométrique."
+			}
+		}
+	]
+}

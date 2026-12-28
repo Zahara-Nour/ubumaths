@@ -1,0 +1,155 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Démontrer un encadrement par récurrence : cas 2",
+	"description": "uₙ₊₁ = a uₙ + b, avec a positif.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_{n+1}=0{,}{{j}}u_n+{{b}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{eval:10*s}}\\leqslant u_n\\leqslant {{eval:10*t}}$.\n\nHérédité : on suppose que ${{eval:10*s}}\\leqslant u_k\\leqslant {{eval:10*t}}$. On en déduit : $?\\leqslant u_{k+1}\\leqslant ?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..9"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "4..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..60"
+				}
+			],
+			"conditions": ["j*s+b >= 10*s", "j*t+b <= 10*t"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:j*s+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j*s}}",
+							"label": "Ajout oublié",
+							"message": "N'oublie pas d'ajouter le nombre à la fin."
+						},
+						{
+							"answer": "{{eval:10*s+b}}",
+							"label": "Multiplication oubliée",
+							"message": "Multiplie d'abord chaque membre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:j*t+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:j*t}}",
+							"label": "Ajout oublié",
+							"message": "N'oublie pas d'ajouter le nombre à la fin."
+						},
+						{
+							"answer": "{{eval:10*t+b}}",
+							"label": "Multiplication oubliée",
+							"message": "Multiplie d'abord chaque membre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie par $0{,}{{j}}$, qui est positif : ${{eval:j*s}}\\leqslant 0{,}{{j}}u_k\\leqslant {{eval:j*t}}$.",
+					"On ajoute ${{b}}$ : ${{eval:j*s+b}}\\leqslant u_{k+1}\\leqslant {{eval:j*t+b}}$.",
+					"Cet encadrement est contenu dans celui de $P(k+1)$ : ${{eval:10*s}}\\leqslant u_{k+1}\\leqslant {{eval:10*t}}$."
+				]
+			},
+			"hint": "Applique la même opération aux trois membres de l'encadrement supposé vrai."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"s": "2",
+				"t": "5",
+				"b": "20"
+			},
+			"answers": ["28", "40"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"s": "2",
+				"t": "5",
+				"b": "20"
+			},
+			"answers": ["8", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas d'ajouter le nombre à la fin."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"s": "2",
+				"t": "5",
+				"b": "20"
+			},
+			"answers": ["40", "40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie d'abord chaque membre."
+			}
+		},
+		{
+			"description": "Ajout oublié",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"s": "2",
+				"t": "5",
+				"b": "20"
+			},
+			"answers": ["28", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas d'ajouter le nombre à la fin."
+			}
+		},
+		{
+			"description": "Multiplication oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"j": "4",
+				"s": "2",
+				"t": "5",
+				"b": "20"
+			},
+			"answers": ["28", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie d'abord chaque membre."
+			}
+		}
+	]
+}

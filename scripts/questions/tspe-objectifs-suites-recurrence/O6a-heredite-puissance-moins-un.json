@@ -1,0 +1,129 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Démontrer une divisibilité par récurrence : cas 1",
+	"description": "aⁿ − 1.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-1$ est un multiple de ${{d}}$.\n\nHérédité : on suppose que ${{a}}^k-1={{d}}q$, avec $q$ entier, donc ${{a}}^k={{d}}q+1$. Complète :\n\n${{a}}^{k+1}-1={{d}}\\left(?\\right)$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "eval:d*m+1"
+				}
+			],
+			"conditions": ["a < 30"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}q+{{m}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}q",
+							"label": "Reste oublié",
+							"message": "Développe ${{a}}({{d}}q+1)-1$ : il reste aussi un nombre."
+						},
+						{
+							"answer": "{{a}}q+{{eval:a-1}}",
+							"label": "Facteur mal sorti",
+							"message": "Mets ${{d}}$ en facteur dans les deux termes."
+						},
+						{
+							"answer": "{{a}}q+1",
+							"label": "Second facteur",
+							"message": "Par quel nombre multiplier ${{d}}$ pour obtenir ${{eval:a-1}}$ ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}^{k+1}-1={{a}}\\left({{d}}q+1\\right)-1={{a}}\\times{{d}}q+{{eval:a-1}}$.",
+					"${{eval:a-1}}={{d}}\\times{{m}}$, donc ${{a}}^{k+1}-1={{d}}\\left({{a}}q+{{m}}\\right)$ : c'est un multiple de ${{d}}$."
+				]
+			},
+			"hint": "Écris ${{a}}^{k+1}={{a}}\\times{{a}}^k$, puis remplace ${{a}}^k$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"m": "2",
+				"a": "7"
+			},
+			"answers": ["7q+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Reste oublié",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"m": "2",
+				"a": "7"
+			},
+			"answers": ["7q"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe $7 \\left( 3 q + 1 \\right) - 1$ : il reste aussi un nombre."
+			}
+		},
+		{
+			"description": "Facteur mal sorti",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"m": "2",
+				"a": "7"
+			},
+			"answers": ["7q+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mets $3$ en facteur dans les deux termes."
+			}
+		},
+		{
+			"description": "Second facteur",
+			"variationIndex": 0,
+			"variables": {
+				"d": "3",
+				"m": "2",
+				"a": "7"
+			},
+			"answers": ["7q+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Par quel nombre multiplier $3$ pour obtenir $6$ ?"
+			}
+		}
+	]
+}

@@ -1,0 +1,320 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Trouver la suite géométrique cachée : cas 3",
+	"description": "Constante négative : vₙ = uₙ + c.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 105,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{eval:k/10;d}}u_n-{{eval:m*(10-k)}}$.\n\nLa suite définie par $v_n=u_n+c$ est géométrique quand $c=?$.\n\nSa raison est alors $?$ et son premier terme est $v_0=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*m}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{eval:10*m}}",
+							"label": "Signe",
+							"message": "La suite est $u_n+c$, avec un plus."
+						},
+						{
+							"answer": "{{eval:m*(10-k)}}",
+							"label": "Nombre retranché",
+							"message": "Le nombre retranché dans la relation n'est pas celui qu'on cherche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-k/10;d}}",
+							"label": "Complément à 1",
+							"message": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:10*m+d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-10*m}}",
+							"label": "Signe",
+							"message": "On ajoute $c$, on ne le soustrait pas."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Premier terme de u",
+							"message": "C'est $u_0$, pas $v_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre qui ne change pas vérifie $x={{eval:k/10;d}}x-{{eval:m*(10-k)}}$ : $x=-{{eval:10*m}}$. On pose donc $v_n=u_n+{{eval:10*m}}$.",
+					"$v_{n+1}={{eval:k/10;d}}u_n+{{eval:k*m}}={{eval:k/10;d}}(u_n+{{eval:10*m}})$ : la raison est ${{eval:k/10;d}}$, et $v_0={{d}}+{{eval:10*m}}={{eval:10*m+d}}$."
+				]
+			},
+			"hint": "Cherche le nombre $x$ pour lequel $x=a\\times x+b$ : il est négatif. Soustraire un nombre négatif, c'est ajouter."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{a}}u_n+{{eval:m*(a-1)}}$.\n\nLa suite définie par $v_n=u_n+c$ est géométrique quand $c=?$.\n\nSa raison est alors $?$ et son premier terme est $v_0=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{m}}",
+							"label": "Signe",
+							"message": "La suite est $u_n+c$, avec un plus."
+						},
+						{
+							"answer": "{{eval:m*(a-1)}}",
+							"label": "Nombre ajouté",
+							"message": "Le nombre ajouté dans la relation n'est pas celui qu'on cherche."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-1}}",
+							"label": "Facteur de c",
+							"message": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:d+m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d-m}}",
+							"label": "Signe",
+							"message": "On ajoute $c$, on ne le soustrait pas."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Premier terme de u",
+							"message": "C'est $u_0$, pas $v_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre qui ne change pas vérifie $x={{a}}x+{{eval:m*(a-1)}}$ : $x=-{{m}}$. On pose donc $v_n=u_n+{{m}}$.",
+					"$v_{n+1}={{a}}u_n+{{eval:a*m}}={{a}}(u_n+{{m}})$ : la raison est ${{a}}$, et $v_0={{d}}+{{m}}={{eval:d+m}}$."
+				]
+			},
+			"hint": "Cherche le nombre $x$ pour lequel $x=a\\times x+b$ : il est négatif. Soustraire un nombre négatif, c'est ajouter."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["20", "0.7", "24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["-20", "0.7", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est $u_n + c$, avec un plus."
+			}
+		},
+		{
+			"description": "Nombre retranché",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["6", "0.7", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre retranché dans la relation n'est pas celui qu'on cherche."
+			}
+		},
+		{
+			"description": "Complément à 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["20", "0.3", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["20", "0.7", "-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute $c$, on ne le soustrait pas."
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["20", "0.7", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$, pas $v_0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["4", "3", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["-4", "3", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est $u_n + c$, avec un plus."
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["8", "3", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre ajouté dans la relation n'est pas celui qu'on cherche."
+			}
+		},
+		{
+			"description": "Facteur de c",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["4", "2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["4", "3", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute $c$, on ne le soustrait pas."
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["4", "3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$, pas $v_0$."
+			}
+		}
+	]
+}

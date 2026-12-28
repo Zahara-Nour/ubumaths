@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Calculer la limite d'un total : cas 1",
+	"description": "Total dont la somme n'est pas écrite.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une carrière fournit ${{v}}$ tonnes de pierre la première année, puis, chaque année, ${{p}}~\\%$ de moins que l'année précédente.\n\nLa masse totale fournie tend vers $?$ tonnes.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "20|40|60|80"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|25|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*v/p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Premier terme seulement",
+							"message": "Il faut ajouter toutes les quantités, pas seulement la première."
+						},
+						{
+							"answer": "{{eval:v/(1-p/100)}}",
+							"label": "Raison mal lue",
+							"message": "Au dénominateur, c'est $1-q$, avec $q={{eval:1-p/100;d}}$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Total infini",
+							"message": "On ajoute des nombres de plus en plus petits, d'une suite géométrique de raison plus petite que $1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quantités forment une suite géométrique de premier terme ${{v}}$ et de raison ${{eval:1-p/100;d}}$.",
+					"Leur total est ${{v}}\\times\\dfrac{1-{{eval:1-p/100;d}}^{n+1}}{1-{{eval:1-p/100;d}}}$, qui tend vers $\\dfrac{ {{v}} }{ {{eval:p/100;d}} }={{eval:100*v/p}}$."
+				]
+			},
+			"hint": "Quelle est la nature de la suite des quantités ? Écris leur somme avec la formule, puis cherche sa limite."
+		},
+		{
+			"statement": "Une fuite laisse couler ${{v}}$ litres d'eau la première heure, puis, chaque heure, ${{p}}~\\%$ de moins que l'heure précédente.\n\nLe volume total perdu tend vers $?$ litres.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "20|40|60|80"
+				},
+				{
+					"name": "p",
+					"expression": "10|20|25|40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*v/p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Premier terme seulement",
+							"message": "Il faut ajouter toutes les quantités, pas seulement la première."
+						},
+						{
+							"answer": "{{eval:v/(1-p/100)}}",
+							"label": "Raison mal lue",
+							"message": "Au dénominateur, c'est $1-q$, avec $q={{eval:1-p/100;d}}$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Total infini",
+							"message": "On ajoute des nombres de plus en plus petits, d'une suite géométrique de raison plus petite que $1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quantités forment une suite géométrique de premier terme ${{v}}$ et de raison ${{eval:1-p/100;d}}$.",
+					"Leur total est ${{v}}\\times\\dfrac{1-{{eval:1-p/100;d}}^{n+1}}{1-{{eval:1-p/100;d}}}$, qui tend vers $\\dfrac{ {{v}} }{ {{eval:p/100;d}} }={{eval:100*v/p}}$."
+				]
+			},
+			"hint": "Quelle est la nature de la suite des quantités ? Écris leur somme avec la formule, puis cherche sa limite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"v": "60",
+				"p": "20"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme seulement",
+			"variationIndex": 0,
+			"variables": {
+				"v": "60",
+				"p": "20"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut ajouter toutes les quantités, pas seulement la première."
+			}
+		},
+		{
+			"description": "Raison mal lue",
+			"variationIndex": 0,
+			"variables": {
+				"v": "60",
+				"p": "20"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au dénominateur, c'est $1 - q$, avec $q = 0.8$."
+			}
+		},
+		{
+			"description": "Total infini",
+			"variationIndex": 0,
+			"variables": {
+				"v": "60",
+				"p": "20"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute des nombres de plus en plus petits, d'une suite géométrique de raison plus petite que $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"p": "20"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme seulement",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"p": "20"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut ajouter toutes les quantités, pas seulement la première."
+			}
+		},
+		{
+			"description": "Raison mal lue",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"p": "20"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au dénominateur, c'est $1 - q$, avec $q = 0.8$."
+			}
+		},
+		{
+			"description": "Total infini",
+			"variationIndex": 1,
+			"variables": {
+				"v": "60",
+				"p": "20"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute des nombres de plus en plus petits, d'une suite géométrique de raison plus petite que $1$."
+			}
+		}
+	]
+}

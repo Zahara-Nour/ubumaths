@@ -1,0 +1,310 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TSPE-383"
+	},
+	"title": "Trouver la limite de qⁿ : cas 4",
+	"description": "q ⩽ −1.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=(-{{q}})^n$.\n\nQuand $n$ tend vers $+\\infty$, la suite $(u_n)$ :\n\n```choix\nmelanger: non\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- tend vers $1$\n- n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Un terme sur deux est négatif."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Un terme sur deux est positif."
+						},
+						{
+							"answer": "2",
+							"label": "Vers 0",
+							"message": "La distance à $0$ ne diminue pas."
+						},
+						{
+							"answer": "3",
+							"label": "Vers 1",
+							"message": "Un terme sur deux est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un terme sur deux est positif, l'autre est négatif, et la distance à $0$ augmente.",
+					"La suite n'a pas de limite."
+				]
+			},
+			"hint": "Repère la raison et compare-la à $-1$, $0$ et $1$. Tu peux calculer les premiers termes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=(-1)^n$.\n\nQuand $n$ tend vers $+\\infty$, la suite $(u_n)$ :\n\n```choix\nmelanger: non\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- tend vers $1$\n- n'a pas de limite\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Un terme sur deux est négatif."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Un terme sur deux est positif."
+						},
+						{
+							"answer": "2",
+							"label": "Vers 0",
+							"message": "La distance à $0$ ne diminue pas."
+						},
+						{
+							"answer": "3",
+							"label": "Vers 1",
+							"message": "Un terme sur deux est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les termes valent $1$, puis $-1$, puis $1$…", "La suite n'a pas de limite."]
+			},
+			"hint": "Repère la raison et compare-la à $-1$, $0$ et $1$. Tu peux calculer les premiers termes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=(-{{eval:1+k/10;d}})^n$.\n\nQuand $n$ tend vers $+\\infty$, la suite $(u_n)$ :\n\n```choix\nmelanger: non\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- tend vers $1$\n- n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Un terme sur deux est négatif."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Un terme sur deux est positif."
+						},
+						{
+							"answer": "2",
+							"label": "Vers 0",
+							"message": "La distance à $0$ ne diminue pas."
+						},
+						{
+							"answer": "3",
+							"label": "Vers 1",
+							"message": "Un terme sur deux est négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un terme sur deux est positif, l'autre est négatif, et la distance à $0$ augmente.",
+					"La suite n'a pas de limite."
+				]
+			},
+			"hint": "Repère la raison et compare-la à $-1$, $0$ et $1$. Tu peux calculer les premiers termes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est négatif."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est positif."
+			}
+		},
+		{
+			"description": "Vers 0",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance à $0$ ne diminue pas."
+			}
+		},
+		{
+			"description": "Vers 1",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est négatif."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est positif."
+			}
+		},
+		{
+			"description": "Vers 0",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance à $0$ ne diminue pas."
+			}
+		},
+		{
+			"description": "Vers 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est négatif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est négatif."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est positif."
+			}
+		},
+		{
+			"description": "Vers 0",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance à $0$ ne diminue pas."
+			}
+		},
+		{
+			"description": "Vers 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est négatif."
+			}
+		}
+	]
+}

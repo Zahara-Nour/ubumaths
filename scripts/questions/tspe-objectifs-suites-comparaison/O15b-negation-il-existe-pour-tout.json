@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > négation d'une proposition",
+		"point": "TSPE-302"
+	},
+	"title": "Écrire la négation d'une proposition à deux quantificateurs : cas 2",
+	"description": "« Il existe…, pour tout… ».",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La négation de « il existe un réel $m$ tel que, pour tout réel $x$, $x^2-{{a}}x>m$ » est :\n\n```choix\n- pour tout réel $m$, il existe un réel $x$ tel que $x^2-{{a}}x\\leqslant m$\n- il existe un réel $m$ tel que, pour tout réel $x$, $x^2-{{a}}x\\leqslant m$\n- pour tout réel $m$, il existe un réel $x$ tel que $x^2-{{a}}x>m$\n- pour tout réel $m$, il existe un réel $x$ tel que $x^2-{{a}}x<m$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantificateurs gardés",
+							"message": "« Pour tout » devient « il existe », et « il existe » devient « pour tout »."
+						},
+						{
+							"answer": "2",
+							"label": "Fin gardée",
+							"message": "Il faut aussi écrire le contraire de la fin de la phrase."
+						},
+						{
+							"answer": "3",
+							"label": "Contraire mal écrit",
+							"message": "Le contraire de « plus grand que » est « plus petit ou égal » : pense au cas d'égalité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Pour tout » devient « il existe », et « il existe » devient « pour tout ».",
+					"La fin de la phrase devient : $x^2-{{a}}x\\leqslant m$."
+				]
+			},
+			"hint": "Échange « pour tout » et « il existe », puis écris le contraire de la fin de la phrase."
+		},
+		{
+			"statement": "La négation de « il existe un entier naturel $p$ tel que, pour tout entier naturel $n$, $np<n+{{c}}$ » est :\n\n```choix\n- pour tout entier naturel $p$, il existe un entier naturel $n$ tel que $np\\geqslant n+{{c}}$\n- il existe un entier naturel $p$ tel que, pour tout entier naturel $n$, $np\\geqslant n+{{c}}$\n- pour tout entier naturel $p$, il existe un entier naturel $n$ tel que $np<n+{{c}}$\n- pour tout entier naturel $p$, il existe un entier naturel $n$ tel que $np>n+{{c}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantificateurs gardés",
+							"message": "« Pour tout » devient « il existe », et « il existe » devient « pour tout »."
+						},
+						{
+							"answer": "2",
+							"label": "Fin gardée",
+							"message": "Il faut aussi écrire le contraire de la fin de la phrase."
+						},
+						{
+							"answer": "3",
+							"label": "Contraire mal écrit",
+							"message": "Le contraire de « plus grand que » est « plus petit ou égal » : pense au cas d'égalité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Pour tout » devient « il existe », et « il existe » devient « pour tout ».",
+					"La fin de la phrase devient : $np\\geqslant n+{{c}}$."
+				]
+			},
+			"hint": "Échange « pour tout » et « il existe », puis écris le contraire de la fin de la phrase."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantificateurs gardés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Pour tout » devient « il existe », et « il existe » devient « pour tout »."
+			}
+		},
+		{
+			"description": "Fin gardée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi écrire le contraire de la fin de la phrase."
+			}
+		},
+		{
+			"description": "Contraire mal écrit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « plus grand que » est « plus petit ou égal » : pense au cas d'égalité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantificateurs gardés",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Pour tout » devient « il existe », et « il existe » devient « pour tout »."
+			}
+		},
+		{
+			"description": "Fin gardée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi écrire le contraire de la fin de la phrase."
+			}
+		},
+		{
+			"description": "Contraire mal écrit",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « plus grand que » est « plus petit ou égal » : pense au cas d'égalité."
+			}
+		}
+	]
+}
