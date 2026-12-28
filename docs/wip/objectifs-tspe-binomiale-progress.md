@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Loi binomiale » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 1 (liste des objectifs à valider)
+status: en cours, étape 2 (paquets de chaque objectif)
 ---
 
 # Objectifs du chapitre « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 25 objectifs proposée.
-- **Prochaine action** : après validation de la liste, préparer les deux paquets, groupe par groupe (étape 2).
-- **En attente de David** : valider la liste des 25 objectifs.
+- **État** : liste des 25 objectifs validée par David le 2026-12-28.
+- **Prochaine action** : proposer les deux paquets du groupe 1 (n° 1 à 5), puis un groupe à la fois.
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -27,7 +27,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - L'espérance et la variance de la loi binomiale (TSPE-522, 528, 621, 623) sont reliées au chapitre « loi des grands
   nombres ».
 
-## Étape 1 : la liste (proposée le 2026-12-28, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-28, telle quelle)
 
 **Successions d'épreuves indépendantes**
 
