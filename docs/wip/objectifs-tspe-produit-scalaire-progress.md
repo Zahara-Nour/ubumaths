@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 28 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (3 sur 6 validés).
-- **En attente de David** : validation des paquets de « Vecteur normal et plans ».
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (4 sur 6 validés).
+- **En attente de David** : validation des paquets de « Projeté orthogonal et distances ».
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
@@ -158,7 +158,7 @@ ne servent qu'en Tle spé, dans ce chapitre.
 `dcabc409` n'est dans aucun paquet : une de ses deux variations utilise des représentations paramétriques (chapitre
 « équations »). `23644a9c` (équation d'un plan) : de même. `f727b567` reste dans la série Cours.
 
-**Vecteur normal et plans : proposé le 2026-12-28, en attente de validation.** 10 modèles à créer.
+**Vecteur normal et plans : validé par David le 2026-12-28.** 10 modèles à créer.
 
 17. Vecteur normal à un plan ou non
     - M'entraîner : `7d44b657`.
@@ -178,3 +178,21 @@ ne servent qu'en Tle spé, dans ce chapitre.
 
 Dans aucun paquet : `536db399` et `8767110f` demandent des équations de plans (chapitre « équations ») ; `f81bbacb`
 commence par une question de cours, il reste dans les séries.
+
+**Projeté orthogonal et distances : proposé le 2026-12-28, en attente de validation.** 9 modèles à créer.
+
+21. Projeté orthogonal dans un solide
+    - M'entraîner : `952dbc31`.
+    - Me tester, à créer : sur un plan ; sur une droite.
+22. Distance d'un point à une droite
+    - M'entraîner, à créer : un modèle guidé.
+    - Me tester, à créer : avec des coordonnées, droite donnée par un point et un vecteur directeur ; dans un solide.
+23. Distance d'un point à un plan
+    - M'entraîner : `2cd0196f`.
+    - Me tester, à créer : avec des coordonnées, plan donné par un point et un vecteur normal ; dans un solide.
+24. Étapes du calcul d'une distance à remettre dans l'ordre
+    - M'entraîner : `fa5d969f`.
+    - Me tester, à créer, avec des données chiffrées : distance à une droite ; distance à un plan.
+
+Dans aucun paquet : `4f056eb3` (une variation avec une représentation paramétrique) et `31b49cdf` (équation d'un plan),
+chapitre « équations ».
