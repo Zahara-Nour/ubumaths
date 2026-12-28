@@ -117,7 +117,7 @@ modele('O26c-exprimer-un-benefice', 'Exprimer un bénéfice en fonction de x', '
           [case('{{eval:-x^2+(r-c)*x-f}}', [err('{{eval:-x^2+(r+c)*x+f}}', 'Parenthèses oubliées', "On retire tout le coût : chaque terme change de signe."),
                                             err('{{eval:x^2+(c-r)*x+f}}', 'Ordre', "Le bénéfice est ce qu'on gagne moins ce qu'on dépense."),
                                             err('{{eval:-x^2-c*x+r-f}}', 'Prix d\'un seul objet', "La recette est le prix d'un objet multiplié par le nombre d'objets.")], LIBRE)],
-          ['La vente de $x$ objets rapporte ${{r}}x$ euros.', '$B(x)={{r}}x-(x^2+{{c}}x+{{f}})={{eval:-x^2+(r-c)*x-f}}$.'], "Combien rapporte la vente de $x$ objets ?",
+          ['La vente de $x$ objets rapporte ${{r}}x$ euros.', '$B(x)={{r}}x-(x^2+{{c}}x+{{f}})$, soit $B(x)={{eval:-x^2+(r-c)*x-f}}$.'], "Combien rapporte la vente de $x$ objets ?",
           {'r': 80, 'c': 20, 'f': 200}, ['-x^2+60x-200'], {0: ['-x^2+100x+200', 'x^2-60x+200', '-x^2-20x-120']}, None,
           [('non réduite', ['80x-(x^2+20x+200)'], 'correct')])], level=2, delay=90)
 
@@ -209,7 +209,7 @@ modele('O29a-position-relative-second-degre', 'Étudier la position relative de 
 AUD, AUS = ']{{r}};0[\\cup]{{s}};+\\infty[', ']-\\infty;{{r}}[\\cup]0;{{s}}['
 CV = [X, var('r', '-4..-1'), var('s', '1..4'), var('l', '1..4;±')]
 FC = COURBES % ('{{eval:x^3+(l+r*s)*x}}', '{{eval:(r+s)*x^2+l*x}}')
-FACT = '$f(x)-g(x)={{eval:x^3-(r+s)*x^2+r*s*x}}=x(x{{eval:-r;+}})(x{{eval:-s;+}})$ : il s\'annule en ${{r}}$, $0$ et ${{s}}$.'
+FACT = '$f(x)-g(x)={{eval:x^3-(r+s)*x^2+r*s*x}}$, soit $x(x{{eval:-r;+}})(x{{eval:-s;+}})$ : il s\'annule en ${{r}}$, $0$ et ${{s}}$.'
 M_ZERO = "$f(x)-g(x)$ a trois facteurs : il s'annule aussi en $0$."
 TABL = '```variation\nvariable: x\ndomain: -inf, {{r}}, 0, {{s}}, +inf\n\nsign: f(x)-g(x)\n  -inf,{{r}}: -\n  {{r}}: z\n  {{r}},0: +\n  0: z\n  0,{{s}}: -\n  {{s}}: z\n  {{s}},+inf: +\n```'
 CC = ['r + s != 0', 'l + r*s != 0']

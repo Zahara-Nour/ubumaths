@@ -203,9 +203,10 @@ objectifs 9, 10 et 11 demandent de dériver.
 
 ## Écarts à la liste validée (étape 3, 2026-12-28)
 
-- **O19b** (signe constant) : le tableau se **choisit** parmi quatre au lieu de se compléter. Un tableau à compléter d'une
+- **O19b** (signe constant) : le signe se **choisit** parmi quatre phrases au lieu de se compléter. Un tableau à compléter d'une
   seule case dirait déjà que le signe ne change pas.
-- **O20a** : le tableau de variations se **choisit** parmi quatre, les mêmes partout. Le tableau à compléter ne sait pas
+- **O20a** : les variations se **choisissent** parmi quatre phrases, les mêmes partout (un tableau dans une
+  proposition est coupé à droite sur un téléphone). Le tableau à compléter ne sait pas
   placer deux flèches de même sens de part et d'autre d'un zéro sans changement de signe.
 - **O24b** : une variation avec un vrai extremum en plus des deux sans extremum, sinon la réponse serait toujours la même.
 - Défaut relevé en chemin : V432 (`3fa3af6c`, exponentielle avant son chapitre).

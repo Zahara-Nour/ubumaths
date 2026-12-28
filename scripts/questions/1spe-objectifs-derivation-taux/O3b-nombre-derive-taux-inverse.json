@@ -77,7 +77,7 @@
 			"conditions": ["gcd(k,a) = 1"],
 			"correction": {
 				"steps": [
-					"$f({{a}}+h)-f({{a}})=\\dfrac{ {{k}} }{ {{a}}+h}-\\dfrac{ {{k}} }{ {{a}} }=\\dfrac{ {{k}}\\left({{a}}-({{a}}+h)\\right)}{ {{a}}({{a}}+h)}=\\dfrac{-{{k}}h}{ {{a}}({{a}}+h)}$.",
+					"$f({{a}}+h)-f({{a}})=\\dfrac{ {{k}} }{ {{a}}+h}-\\dfrac{ {{k}} }{ {{a}} }$.\n\nAu même dénominateur, on obtient $\\dfrac{ {{k}}\\left({{a}}-({{a}}+h)\\right)}{ {{a}}({{a}}+h)}$, soit $\\dfrac{-{{k}}h}{ {{a}}({{a}}+h)}$.",
 					"Pour $h\\neq0$, on divise par $h$ : $$\\dfrac{f({{a}}+h)-f({{a}})}{h}=\\textcolor{{{color:primary.0}}}{-\\dfrac{ {{k}} }{ {{a}}({{a}}+h)} }$$",
 					"Quand $h$ tend vers $0$, ${{a}}({{a}}+h)$ tend vers ${{a}}^2={{eval:a^2}}$.",
 					"Donc $f'({{a}})=\\textcolor{{{color:primary.0}}}{ {{eval:-k/a^2}} }$."

@@ -7,7 +7,7 @@ Usage : python3 docs/wip/questions/objectifs-derivation-taux.py scripts/question
 """
 import sys
 
-from objectifs_derivation_commun import (DERIV, ETAT, WARN, V, X, case, choix, courbe, dec, err, groupe, reprendre, var)
+from objectifs_derivation_commun import (DERIV, ETAT, WARN, V, X, case, choix, courbe, dec, err, etapes, groupe, reprendre, var)
 
 TAUX, ND = DERIV + 'taux de variation', DERIV + 'nombre dérivé'
 modele = groupe(sys.argv[1], TAUX)
@@ -82,13 +82,16 @@ modele('O2b-secante-graphique', "Lire la pente d'une sécante", 'Sécante non tr
 PUIS = ('Pour $h\\neq0$%s, le taux de variation de $f$ entre ${{a}}$ et ${{a}}+h$ est égal, sous forme simplifiée, à $?$.\n\n'
         "Donc $f'({{a}})=?$.")
 modele('O3a-nombre-derive-taux-trinome', 'Trouver un nombre dérivé par le taux de variation : cas 1', 'Fonction du second degré.', '1SPE-260',
-       [reprendre(ETAT + '46913a48.json', 2, enonce='Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:al*x^2+b*x+c}}$.\n\n' + PUIS % '',
+       [etapes(reprendre(ETAT + '46913a48.json', 2, enonce='Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:al*x^2+b*x+c}}$.\n\n' + PUIS % '',
                   indice='Développe $f({{a}}+h)$, retire $f({{a}})$, puis divise par $h$.',
-                  conditions=['al*a^2+b*a+c != 2*al*a+b', 'abs(b) != 1'])], noeud=ND, level=2, delay=150)
+                  conditions=['al*a^2+b*a+c != 2*al*a+b', 'abs(b) != 1']),
+               ('$f({{a}}+h)-f({{a}})={{if:al==-1', '$f({{a}}+h)-f({{a}})$ est égal à ${{if:al==-1'))], noeud=ND, level=2, delay=150)
 modele('O3b-nombre-derive-taux-inverse', 'Trouver un nombre dérivé par le taux de variation : cas 2', 'Fonction k/x.', '1SPE-260',
-       [reprendre(ETAT + '904fb546.json', 1, enonce='Soit $f$ la fonction définie sur $]-\\infty\\,;0[\\cup]0\\,;+\\infty[$ par '
+       [etapes(reprendre(ETAT + '904fb546.json', 1, enonce='Soit $f$ la fonction définie sur $]-\\infty\\,;0[\\cup]0\\,;+\\infty[$ par '
                   '$f(x)=\\dfrac{ {{k}} }{x}$.\n\n' + PUIS % ' assez petit',
-                  indice='Mets $f({{a}}+h)-f({{a}})$ au même dénominateur, puis divise par $h$.')],
+                  indice='Mets $f({{a}}+h)-f({{a}})$ au même dénominateur, puis divise par $h$.'),
+               ('}{ {{a}} }=\\dfrac', '}{ {{a}} }$.\n\nAu même dénominateur, on obtient $\\dfrac'),
+               ('({{a}}+h)}=\\dfrac{-{{k}}h}', '({{a}}+h)}$, soit $\\dfrac{-{{k}}h}'))],
        noeud=ND, level=2, delay=180, options=WARN)
 
 # --- Objectif 4 -------------------------------------------------------------------------------

@@ -4,7 +4,7 @@
 		"point": "1SPE-283"
 	},
 	"title": "Étudier le signe d'une dérivée : cas 2",
-	"description": "Second degré sans racine : quatre tableaux proposés.",
+	"description": "Second degré sans racine : quatre réponses proposées.",
 	"grades": ["1_SPE"],
 	"level": 2,
 	"delay": 75,
@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Une fonction $f$ a pour dérivée $f'(x)={{eval:a*x^2-2*a*h*x+a*h^2+m}}$.\n\nLe tableau de signes de $f'(x)$ est :\n\n````choix\n- ```variation\n  variable: x\n  domain: -inf, +inf\n\n  sign: f'(x)\n    -inf,+inf: {{if:a>0|+|-}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, +inf\n\n  sign: f'(x)\n    -inf,+inf: {{if:a>0|-|+}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{h}}, +inf\n\n  sign: f'(x)\n    -inf,{{h}}: {{if:a>0|-|+}}\n    {{h}}: z\n    {{h}},+inf: {{if:a>0|+|-}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{h}}, +inf\n\n  sign: f'(x)\n    -inf,{{h}}: {{if:a>0|+|-}}\n    {{h}}: z\n    {{h}},+inf: {{if:a>0|+|-}}\n  ```\n````",
+			"statement": "Une fonction $f$ a pour dérivée $f'(x)={{eval:a*x^2-2*a*h*x+a*h^2+m}}$.\n\n$f'(x)$ est :\n\n```choix\n- strictement {{if:a>0|positif|négatif}} pour tout réel $x$\n- strictement {{if:a>0|négatif|positif}} pour tout réel $x$\n- {{if:a>0|négatif|positif}} avant ${{h}}$, {{if:a>0|positif|négatif}} après ${{h}}$\n- {{if:a>0|positif|négatif}} partout, et nul seulement en ${{h}}$\n```",
 			"variables": [
 				{
 					"name": "x",
@@ -69,7 +69,7 @@
 			"hint": "Ce trinôme a-t-il des racines ?"
 		},
 		{
-			"statement": "Une fonction $f$ a pour dérivée $f'(x)={{eval:a*x^2+m}}$.\n\nLe tableau de signes de $f'(x)$ est :\n\n````choix\n- ```variation\n  variable: x\n  domain: -inf, +inf\n\n  sign: f'(x)\n    -inf,+inf: {{if:a>0|+|-}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, +inf\n\n  sign: f'(x)\n    -inf,+inf: {{if:a>0|-|+}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, 0, +inf\n\n  sign: f'(x)\n    -inf,0: {{if:a>0|-|+}}\n    0: z\n    0,+inf: {{if:a>0|+|-}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, 0, +inf\n\n  sign: f'(x)\n    -inf,0: {{if:a>0|+|-}}\n    0: z\n    0,+inf: {{if:a>0|+|-}}\n  ```\n````",
+			"statement": "Une fonction $f$ a pour dérivée $f'(x)={{eval:a*x^2+m}}$.\n\n$f'(x)$ est :\n\n```choix\n- strictement {{if:a>0|positif|négatif}} pour tout réel $x$\n- strictement {{if:a>0|négatif|positif}} pour tout réel $x$\n- {{if:a>0|négatif|positif}} avant $0$, {{if:a>0|positif|négatif}} après $0$\n- {{if:a>0|positif|négatif}} partout, et nul seulement en $0$\n```",
 			"variables": [
 				{
 					"name": "x",

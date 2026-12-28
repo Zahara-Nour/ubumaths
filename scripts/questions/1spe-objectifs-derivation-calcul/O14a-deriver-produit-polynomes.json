@@ -64,7 +64,8 @@
 			"correction": {
 				"steps": [
 					"$f$ est un produit $uv$, avec $u(x)={{eval:a*x+b}}$ et $v(x)=x^2{{c;+}}$ : $(uv)'=u'v+uv'$.",
-					"$f'(x)={{a}}(x^2{{c;+}})+({{eval:a*x+b}})\\times2x={{eval:3*a*x^2+2*b*x+a*c}}$."
+					"$f'(x)={{a}}(x^2{{c;+}})+({{eval:a*x+b}})\\times2x$.",
+					"Donc $f'(x)={{eval:3*a*x^2+2*b*x+a*c}}$."
 				]
 			},
 			"hint": "Nomme les deux facteurs $u$ et $v$, puis dérive chacun."

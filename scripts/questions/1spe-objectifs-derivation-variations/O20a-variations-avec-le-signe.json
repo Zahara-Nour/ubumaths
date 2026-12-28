@@ -4,7 +4,7 @@
 		"point": "1SPE-281"
 	},
 	"title": "Trouver les variations avec le signe de la dérivée",
-	"description": "Quatre tableaux proposés, dont un zéro sans changement de signe.",
+	"description": "Quatre réponses proposées, dont un zéro sans changement de signe.",
 	"grades": ["1_SPE"],
 	"level": 1,
 	"delay": 60,
@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Voici le signe de la dérivée d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:w>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|-|+}}\n```\n\nLe tableau de variations de $f$ est :\n\n````choix\n- ```variation\n  variable: x\n  domain: -inf, {{p}}, {{q}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|bottom|top}}\n    {{p}}: , {{if:w>0|top|bottom}}\n    {{q}}: , {{if:w>0|bottom|top}}\n    +inf: , {{if:w>0|top|bottom}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{p}}, {{q}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|top|bottom}}\n    {{p}}: , {{if:w>0|bottom|top}}\n    {{q}}: , {{if:w>0|top|bottom}}\n    +inf: , {{if:w>0|bottom|top}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{q}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|bottom|top}}\n    {{q}}: , {{if:w>0|top|bottom}}\n    +inf: , {{if:w>0|bottom|top}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{p}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|bottom|top}}\n    {{p}}: , {{if:w>0|top|bottom}}\n    +inf: , {{if:w>0|bottom|top}}\n  ```\n````",
+			"statement": "Voici le signe de la dérivée d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:w>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|-|+}}\n```\n\nLa fonction $f$ est :\n\n```choix\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|croissante|décroissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|décroissante|croissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|croissante|décroissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;+\\infty[$\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -65,7 +65,7 @@
 			"hint": "$f$ est croissante là où sa dérivée est positive."
 		},
 		{
-			"statement": "Voici le signe de la dérivée d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:w>0|-|+}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|-|+}}\n```\n\nLe tableau de variations de $f$ est :\n\n````choix\n- ```variation\n  variable: x\n  domain: -inf, {{p}}, {{q}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|bottom|top}}\n    {{p}}: , {{if:w>0|top|bottom}}\n    {{q}}: , {{if:w>0|bottom|top}}\n    +inf: , {{if:w>0|top|bottom}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{p}}, {{q}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|top|bottom}}\n    {{p}}: , {{if:w>0|bottom|top}}\n    {{q}}: , {{if:w>0|top|bottom}}\n    +inf: , {{if:w>0|bottom|top}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{q}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|bottom|top}}\n    {{q}}: , {{if:w>0|top|bottom}}\n    +inf: , {{if:w>0|bottom|top}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{p}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|bottom|top}}\n    {{p}}: , {{if:w>0|top|bottom}}\n    +inf: , {{if:w>0|bottom|top}}\n  ```\n````",
+			"statement": "Voici le signe de la dérivée d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:w>0|-|+}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|-|+}}\n```\n\nLa fonction $f$ est :\n\n```choix\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|croissante|décroissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|décroissante|croissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|croissante|décroissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;+\\infty[$\n```",
 			"variables": [
 				{
 					"name": "p",
@@ -116,7 +116,7 @@
 			"hint": "$f$ est croissante là où sa dérivée est positive."
 		},
 		{
-			"statement": "Voici le signe de la dérivée d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:w>0|-|+}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|+|-}}\n```\n\nLe tableau de variations de $f$ est :\n\n````choix\n- ```variation\n  variable: x\n  domain: -inf, {{p}}, {{q}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|bottom|top}}\n    {{p}}: , {{if:w>0|top|bottom}}\n    {{q}}: , {{if:w>0|bottom|top}}\n    +inf: , {{if:w>0|top|bottom}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{p}}, {{q}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|top|bottom}}\n    {{p}}: , {{if:w>0|bottom|top}}\n    {{q}}: , {{if:w>0|top|bottom}}\n    +inf: , {{if:w>0|bottom|top}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{q}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|bottom|top}}\n    {{q}}: , {{if:w>0|top|bottom}}\n    +inf: , {{if:w>0|bottom|top}}\n  ```\n- ```variation\n  variable: x\n  domain: -inf, {{p}}, +inf\n\n  variation: f(x)\n    -inf: , {{if:w>0|bottom|top}}\n    {{p}}: , {{if:w>0|top|bottom}}\n    +inf: , {{if:w>0|bottom|top}}\n  ```\n````",
+			"statement": "Voici le signe de la dérivée d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:w>0|-|+}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|+|-}}\n```\n\nLa fonction $f$ est :\n\n```choix\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|croissante|décroissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|décroissante|croissante}} sur $]-\\infty\\,;{{p}}]$, {{if:w>0|croissante|décroissante}} sur $[{{p}}\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{q}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{q}}\\,;+\\infty[$\n- {{if:w>0|croissante|décroissante}} sur $]-\\infty\\,;{{p}}]$ et {{if:w>0|décroissante|croissante}} sur $[{{p}}\\,;+\\infty[$\n```",
 			"variables": [
 				{
 					"name": "p",

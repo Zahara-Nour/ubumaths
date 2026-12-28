@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f(x)-g(x)={{eval:x^3-(r+s)*x^2+r*s*x}}=x(x{{eval:-r;+}})(x{{eval:-s;+}})$ : il s'annule en ${{r}}$, $0$ et ${{s}}$.",
+					"$f(x)-g(x)={{eval:x^3-(r+s)*x^2+r*s*x}}$, soit $x(x{{eval:-r;+}})(x{{eval:-s;+}})$ : il s'annule en ${{r}}$, $0$ et ${{s}}$.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, 0, {{s}}, +inf\n\nsign: f(x)-g(x)\n  -inf,{{r}}: -\n  {{r}}: z\n  {{r}},0: +\n  0: z\n  0,{{s}}: -\n  {{s}}: z\n  {{s}},+inf: +\n```",
 					"$\\mathcal{C}_f$ est strictement au-dessus de $\\mathcal{C}_g$ sur $]{{r}}\\,;0[\\cup]{{s}}\\,;+\\infty[$."
 				]
@@ -112,7 +112,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f(x)-g(x)={{eval:x^3-(r+s)*x^2+r*s*x}}=x(x{{eval:-r;+}})(x{{eval:-s;+}})$ : il s'annule en ${{r}}$, $0$ et ${{s}}$.",
+					"$f(x)-g(x)={{eval:x^3-(r+s)*x^2+r*s*x}}$, soit $x(x{{eval:-r;+}})(x{{eval:-s;+}})$ : il s'annule en ${{r}}$, $0$ et ${{s}}$.",
 					"```variation\nvariable: x\ndomain: -inf, {{r}}, 0, {{s}}, +inf\n\nsign: f(x)-g(x)\n  -inf,{{r}}: -\n  {{r}}: z\n  {{r}},0: +\n  0: z\n  0,{{s}}: -\n  {{s}}: z\n  {{s}},+inf: +\n```",
 					"$\\mathcal{C}_f$ est strictement au-dessous de $\\mathcal{C}_g$ sur $]-\\infty\\,;{{r}}[\\cup]0\\,;{{s}}[$."
 				]

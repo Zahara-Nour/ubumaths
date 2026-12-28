@@ -62,7 +62,7 @@
 			"correction": {
 				"steps": [
 					"La vente de $x$ objets rapporte ${{r}}x$ euros.",
-					"$B(x)={{r}}x-(x^2+{{c}}x+{{f}})={{eval:-x^2+(r-c)*x-f}}$."
+					"$B(x)={{r}}x-(x^2+{{c}}x+{{f}})$, soit $B(x)={{eval:-x^2+(r-c)*x-f}}$."
 				]
 			},
 			"hint": "Combien rapporte la vente de $x$ objets ?"

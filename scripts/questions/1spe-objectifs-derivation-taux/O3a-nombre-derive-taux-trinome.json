@@ -82,7 +82,7 @@
 			"conditions": ["2*al*a+b != 0", "al*a^2+b*a+c != 2*al*a+b", "abs(b) != 1"],
 			"correction": {
 				"steps": [
-					"$f({{a}}+h)-f({{a}})={{if:al==-1|-|{{al}}}}\\left(({{a}}+h)^2-{{a;()}}^2\\right){{b;+}}h$.",
+					"$f({{a}}+h)-f({{a}})$ est égal à ${{if:al==-1|-|{{al}}}}\\left(({{a}}+h)^2-{{a;()}}^2\\right){{b;+}}h$.",
 					"Or $({{a}}+h)^2-{{a;()}}^2={{eval:2*a}}h+h^2$, donc $f({{a}}+h)-f({{a}})={{eval:al*h^2+(2*al*a+b)*h}}$.",
 					"Pour $h\\neq0$, on divise par $h$ : $$\\dfrac{f({{a}}+h)-f({{a}})}{h}=\\textcolor{{{color:primary.0}}}{ {{eval:al*h+2*al*a+b}} }$$",
 					"Quand $h$ tend vers $0$, ce taux tend vers ${{eval:2*al*a+b}}$ : $f'({{a}})=\\textcolor{{{color:primary.0}}}{ {{eval:2*al*a+b}} }$."

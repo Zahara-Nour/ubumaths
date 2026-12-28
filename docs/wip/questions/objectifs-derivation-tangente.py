@@ -79,7 +79,7 @@ modele('O9a-equation-tangente-polynome', "Trouver l'équation d'une tangente : c
           [X, var('m', '1..3;±'), var('n', '1..6;±'), var('c', '1..9;±'), var('a', '1..3;±'), var('y', 'eval:m*a^2+n*a+c'), var('s', 'eval:2*m*a+n')],
           [case('{{eval:s*x+y-s*a}}', [err('{{eval:y*x+s-y*a}}', "f(a) et f′(a) échangés", M_FFP), err('{{eval:s*x+y+s*a}}', 'Signe de a', M_SA),
                                        err('{{eval:s*x+y}}', 'Produit non développé', M_A)])],
-          ["$f({{a}})={{y}}$ et $f'(x)={{eval:2*m*x+n}}$, donc $f'({{a}})={{s}}$.", "$y=f'({{a}})(x{{eval:-a;+}})+f({{a}})={{s}}(x{{eval:-a;+}}){{y;+}}$, soit $y={{eval:s*x+y-s*a}}$."],
+          ["$f({{a}})={{y}}$ et $f'(x)={{eval:2*m*x+n}}$, donc $f'({{a}})={{s}}$.", "$y=f'({{a}})(x{{eval:-a;+}})+f({{a}})$, donc $y={{s}}(x{{eval:-a;+}}){{y;+}}$, soit $y={{eval:s*x+y-s*a}}$."],
           H9, {'m': 2, 'n': -3, 'c': 4, 'a': 2, 'y': 6, 's': 5}, ['5x-4'], {0: ['6x-7', '5x+16', '5x+6']}, ['s != 0', 's != y', 'abs(s) != 1', 'y != 0'])],
        level=2, delay=120)
 modele('O9b-equation-tangente-inverse', "Trouver l'équation d'une tangente : cas 2", 'Fonction k/x.', '1SPE-272',

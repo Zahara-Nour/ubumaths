@@ -1,7 +1,7 @@
 """Écrit les modèles neufs des objectifs « Variations » (19 à 23) de la dérivation, 1re spé.
 
 Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-derivation-progress.md.
-- Objectif 19, signe constant : un tableau à choisir, pas à compléter. Un tableau vide à une seule case dirait déjà
+- Objectif 19, signe constant : une phrase à choisir, pas un tableau à compléter. Un tableau vide à une seule case dirait déjà
   que le signe ne change pas.
 - Objectif 21 : la dérivée n'est jamais donnée.
 
@@ -48,16 +48,16 @@ modele('O19a-signe-derivee-deux-racines', "Étudier le signe d'une dérivée : c
 
 
 def signes_a_choisir(h):
-    garde, contraire = tableau('-inf, +inf', "sign: f'(x)", '  -inf,+inf: ' + P % 'a'), tableau('-inf, +inf', "sign: f'(x)", '  -inf,+inf: ' + N % 'a')
-    change = tableau('-inf, %s, +inf' % h, "sign: f'(x)", '  -inf,%s: ' % h + N % 'a', '  %s: z' % h, '  %s,+inf: ' % h + P % 'a')
-    touche = tableau('-inf, %s, +inf' % h, "sign: f'(x)", '  -inf,%s: ' % h + P % 'a', '  %s: z' % h, '  %s,+inf: ' % h + P % 'a')
-    return "Le tableau de signes de $f'(x)$ est :\n\n" + choix_blocs(garde, contraire, change, touche)
+    """Des phrases, pas des tableaux : sur un téléphone, un tableau dans une proposition est coupé à droite."""
+    pos, neg = '{{if:a>0|positif|négatif}}', '{{if:a>0|négatif|positif}}'
+    return "$f'(x)$ est :\n\n" + choix('strictement %s pour tout réel $x$' % pos, 'strictement %s pour tout réel $x$' % neg,
+                                       '%s avant $%s$, %s après $%s$' % (neg, h, pos, h), '%s partout, et nul seulement en $%s$' % (pos, h))
 
 
 M_COEF = "Sans racine, le trinôme garde le signe du coefficient de $x^2$."
 M_RAC = "Calcule le discriminant : ce trinôme ne s'annule pas."
 ERR19 = [err('1', 'Signe contraire', M_COEF), err('2', 'Change de signe', M_RAC), err('3', "S'annule", M_RAC)]
-modele('O19b-signe-derivee-constant', "Étudier le signe d'une dérivée : cas 2", 'Second degré sans racine : quatre tableaux proposés.', '1SPE-283',
+modele('O19b-signe-derivee-constant', "Étudier le signe d'une dérivée : cas 2", 'Second degré sans racine : quatre réponses proposées.', '1SPE-283',
        [V(SIGNE % ('{{eval:a*x^2-2*a*h*x+a*h^2+m}}', '') + signes_a_choisir('{{h}}'),
           [X, var('a', '1..3;±'), var('h', '1..4;±'), var('j', '1..5'), var('m', 'eval:a*j')], [case('0', ERR19)],
           ["$\\Delta={{eval:-2*a*h;()}}^2-4\\times{{a;()}}\\times{{eval:a*h^2+m;()}}={{eval:-4*a*m}}$ : il est strictement négatif, $f'(x)$ ne s'annule pas.",
@@ -104,15 +104,17 @@ M_INV20 = "Regarde le signe de $f'(x)$ : positif, $f$ est croissante ; négatif,
 M_ZERO = "Compare le signe de $f'(x)$ avant et après chacun des deux zéros."
 
 
-def sens(points, hauteurs):
-    """Ligne de variations seule : `points` où f change de sens, `hauteurs` de gauche à droite, bornes comprises."""
-    h = [(HAUT if c == 'H' else BAS) % 'w' for c in hauteurs]
-    cles = ['-inf'] + points + ['+inf']
-    return tableau(', '.join(cles), 'variation: f(x)', *['  %s: , %s' % c for c in zip(cles, h)])
+MONTE, DESCEND = '{{if:w>0|croissante|décroissante}}', '{{if:w>0|décroissante|croissante}}'
+AV_P, PQ, AP_Q, AV_Q, AP_P = ('$]-\\infty\\,;{{p}}]$', '$[{{p}}\\,;{{q}}]$', '$[{{q}}\\,;+\\infty[$', '$]-\\infty\\,;{{q}}]$', '$[{{p}}\\,;+\\infty[$')
+
+
+def sens(*morceaux):
+    return ', '.join('%s sur %s' % m for m in morceaux[:-1]) + ' et %s sur %s' % morceaux[-1]
 
 
 # Les quatre mêmes propositions partout : change en p et en q, l'inverse, change en q seulement, en p seulement.
-PROPOSITIONS = [sens(['{{p}}', '{{q}}'], 'BHBH'), sens(['{{p}}', '{{q}}'], 'HBHB'), sens(['{{q}}'], 'BHB'), sens(['{{p}}'], 'BHB')]
+PROPOSITIONS = [sens((MONTE, AV_P), (DESCEND, PQ), (MONTE, AP_Q)), sens((DESCEND, AV_P), (MONTE, PQ), (DESCEND, AP_Q)),
+                sens((MONTE, AV_Q), (DESCEND, AP_Q)), sens((MONTE, AV_P), (DESCEND, AP_P))]
 
 
 def f20(signes, bonne, etape):
@@ -122,7 +124,7 @@ def f20(signes, bonne, etape):
     messages = [M_NUL, M_INV20, M_ZERO, M_ZERO]
     faux = [i for i in range(4) if i != bonne]
     noms = ['Change à chaque zéro', 'Sens inversé', 'Change au second zéro', 'Change au premier zéro']
-    return V("Voici le signe de la dérivée d'une fonction $f$.\n\n" + signe + '\n\nLe tableau de variations de $f$ est :\n\n' + choix_blocs(*PROPOSITIONS),
+    return V("Voici le signe de la dérivée d'une fonction $f$.\n\n" + signe + '\n\nLa fonction $f$ est :\n\n' + choix(*PROPOSITIONS),
              [var('p', '-5..0'), var('d', '1..5'), var('q', 'eval:p+d'), var('w', '1|-1')],
              [case(str(bonne), [err(str(i), noms[i], messages[i]) for i in faux])],
              ["Sur chaque intervalle, $f$ est croissante si $f'(x)$ est positif, décroissante si $f'(x)$ est négatif.", etape],
@@ -130,7 +132,7 @@ def f20(signes, bonne, etape):
 
 
 SANS = "En ${{%s}}$, $f'(x)$ s'annule sans changer de signe : $f$ ne change de sens de variation qu'en ${{%s}}$."
-modele('O20a-variations-avec-le-signe', 'Trouver les variations avec le signe de la dérivée', 'Quatre tableaux proposés, dont un zéro sans changement de signe.', '1SPE-281',
+modele('O20a-variations-avec-le-signe', 'Trouver les variations avec le signe de la dérivée', 'Quatre réponses proposées, dont un zéro sans changement de signe.', '1SPE-281',
        [f20('PPN', 2, SANS % ('p', 'q')), f20('PNN', 3, SANS % ('q', 'p')),
         f20('PNP', 0, "$f'(x)$ change de signe en ${{p}}$ et en ${{q}}$ : $f$ change de sens de variation en ces deux nombres.")], level=1, delay=60)
 M_FP = "C'est la courbe de $f'$ : regarde où elle est au-dessus ou au-dessous de l'axe des abscisses, pas où elle monte."

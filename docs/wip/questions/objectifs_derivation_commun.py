@@ -82,3 +82,14 @@ def choix_blocs(*blocs):
     for b in blocs:
         out += [('- ' if i == 0 else '  ') + l if l else '' for i, l in enumerate(b.split('\n'))]
     return '\n'.join(out + ['````'])
+
+
+def etapes(morceau, *remplacer):
+    """Coupe des étapes de correction d'une variation reprise : une formule trop longue sort de l'écran d'un téléphone."""
+    v, specs = morceau
+    pas = v['correction']['steps']
+    for avant, apres in remplacer:
+        assert sum(avant in p for p in pas) == 1, avant
+        pas = [p.replace(avant, apres) for p in pas]
+    v['correction']['steps'] = pas
+    return v, specs

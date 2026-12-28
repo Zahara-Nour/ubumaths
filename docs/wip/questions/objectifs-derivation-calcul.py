@@ -8,7 +8,7 @@ Usage : python3 docs/wip/questions/objectifs-derivation-calcul.py scripts/questi
 """
 import sys
 
-from objectifs_derivation_commun import DERIV, ETAT, WARN, V, X, case, choix, dec, err, groupe, reprendre, var
+from objectifs_derivation_commun import DERIV, ETAT, WARN, V, X, case, choix, dec, err, etapes, groupe, reprendre, var
 
 OP, FD, ND = DERIV + 'opérations sur les dérivées', DERIV + 'fonctions dérivées', DERIV + 'nombre dérivé'
 modele = groupe(sys.argv[1], OP)
@@ -72,7 +72,7 @@ modele('O14a-deriver-produit-polynomes', 'Dériver un produit : cas 1', 'Affine 
        [V('Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=(' + AFF + ')(x^2{{c;+}})$.\n\nSous forme développée et réduite, $f\'(x)=?$.',
           [X, var('a', '2..5;±'), var('b', '1..7;±'), var('c', '1..6;±')],
           [case('{{eval:3*a*x^2+2*b*x+a*c}}', e_uv('{{eval:2*a}}x', '{{eval:a*x^2+a*c}}', '{{eval:2*a*x^2+2*b*x}}'))],
-          [UV % (AFF, 'x^2{{c;+}}'), "$f'(x)={{a}}(x^2{{c;+}})+(" + AFF + ')\\times2x={{eval:3*a*x^2+2*b*x+a*c}}$.'],
+          [UV % (AFF, 'x^2{{c;+}}'), "$f'(x)={{a}}(x^2{{c;+}})+(" + AFF + ')\\times2x$.', "Donc $f'(x)={{eval:3*a*x^2+2*b*x+a*c}}$."],
           'Nomme les deux facteurs $u$ et $v$, puis dérive chacun.', {'a': 2, 'b': 3, 'c': -1}, ['6x^2+6x-2'],
           {0: ['4x', '2x^2-2', '4x^2+6x']})], level=2, delay=120, options=WARN)
 modele('O14b-deriver-produit-racine', 'Dériver un produit : cas 2', 'Affine × √x.', '1SPE-394',
@@ -133,8 +133,10 @@ modele('O16a-deriver-quotient-affines', 'Dériver un quotient : cas 1', 'Affine 
                ['-\\frac{13}{(2x+5)^2}', '\\frac{13}{2x+5}', '\\frac{3}{2}']),
         affine('b*c-a*d', '-', 'a*d-b*c < 0', {'a': 1, 'b': 4, 'c': 2, 'd': 3}, '-\\frac{5}{(2x+3)^2}',
                ['\\frac{5}{(2x+3)^2}', '-\\frac{5}{2x+3}', '\\frac{1}{2}'])], level=2, delay=120, options=WARN)
+COUPE16 = {2: [('{(x{{eval:b;+}})^2}=\\frac{2x^2', "{(x{{eval:b;+}})^2}$$\n\n$$f'(x)=\\frac{2x^2")], 4: [],
+           5: [('{(x^2+{{c}})^2}=\\textcolor', "{(x^2+{{c}})^2}$$\n\n$$f'(x)=\\textcolor")]}
 modele('O16b-deriver-quotient-second-degre', 'Dériver un quotient : cas 2', 'Avec du second degré.', '1SPE-396',
-       [reprendre(ETAT + 'f1440b52.json', i, indice=H16, remplacer=[("Calcule $f'(x)$.\n\n", '')]) for i in (2, 4, 5)],
+       [etapes(reprendre(ETAT + 'f1440b52.json', i, indice=H16, remplacer=[("Calcule $f'(x)$.\n\n", '')]), *COUPE16[i]) for i in (2, 4, 5)],
        level=3, delay=180, options=WARN)
 
 # --- Objectif 17 ------------------------------------------------------------------------------

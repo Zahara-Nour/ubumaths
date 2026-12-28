@@ -57,7 +57,7 @@
 				"steps": [
 					"$f$ est un quotient $\\frac{u}{v}$ : $\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}$.",
 					"Avec $u(x)=x^2{{eval:a;+}}$ et $v(x)=x{{eval:b;+}}$ : $u'(x)=2x$ et $v'(x)=1$.",
-					"$$f'(x)=\\frac{2x(x{{eval:b;+}})-(x^2{{eval:a;+}})}{(x{{eval:b;+}})^2}=\\frac{2x^2{{eval:2*b;+}}x-x^2{{eval:-a;+}} }{(x{{eval:b;+}})^2}$$",
+					"$$f'(x)=\\frac{2x(x{{eval:b;+}})-(x^2{{eval:a;+}})}{(x{{eval:b;+}})^2}$$\n\n$$f'(x)=\\frac{2x^2{{eval:2*b;+}}x-x^2{{eval:-a;+}} }{(x{{eval:b;+}})^2}$$",
 					"$$f'(x)=\\textcolor{{{color:primary.0}}}{\\frac{x^2{{eval:2*b;+}}x{{eval:-a;+}} }{(x{{eval:b;+}})^2} }$$",
 					"On garde le dénominateur sous forme de carré : il est positif, le signe de $f'(x)$ est celui du numérateur."
 				]
@@ -165,7 +165,7 @@
 				"steps": [
 					"$f=\\dfrac{u}{v}$ : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$.",
 					"Avec $u(x)={{k}}x$ et $v(x)=x^2+{{c}}$ : $u'(x)={{k}}$ et $v'(x)=2x$.",
-					"$$f'(x)=\\dfrac{ {{k}}(x^2+{{c}})-{{k}}x\\times2x}{(x^2+{{c}})^2}=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{eval:-k*x^2+k*c}} }{(x^2+{{c}})^2} }$$"
+					"$$f'(x)=\\dfrac{ {{k}}(x^2+{{c}})-{{k}}x\\times2x}{(x^2+{{c}})^2}$$\n\n$$f'(x)=\\textcolor{{{color:primary.0}}}{\\dfrac{ {{eval:-k*x^2+k*c}} }{(x^2+{{c}})^2} }$$"
 				]
 			}
 		}

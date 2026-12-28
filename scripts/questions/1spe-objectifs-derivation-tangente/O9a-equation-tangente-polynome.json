@@ -71,7 +71,7 @@
 			"correction": {
 				"steps": [
 					"$f({{a}})={{y}}$ et $f'(x)={{eval:2*m*x+n}}$, donc $f'({{a}})={{s}}$.",
-					"$y=f'({{a}})(x{{eval:-a;+}})+f({{a}})={{s}}(x{{eval:-a;+}}){{y;+}}$, soit $y={{eval:s*x+y-s*a}}$."
+					"$y=f'({{a}})(x{{eval:-a;+}})+f({{a}})$, donc $y={{s}}(x{{eval:-a;+}}){{y;+}}$, soit $y={{eval:s*x+y-s*a}}$."
 				]
 			},
 			"hint": "Il faut l'image et le nombre dérivé en ${{a}}$."
