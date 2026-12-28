@@ -1,19 +1,22 @@
 ---
 title: Objectifs de « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 date: 2026-12-28
-status: étape 3, écriture des 62 modèles neufs
+status: étape 3, 62 modèles neufs écrits, brouillons à créer en prod
 ---
 
 # Objectifs du chapitre « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 24 objectifs et paquets des cinq groupes validés le 2026-12-28 ; rien d'écrit en prod.
-- **En attente de David** : rien.
-- **Prochaine action** : l'étape 3, écrire les 62 modèles neufs, groupe par groupe, en commençant par « Calculer avec des
-  vecteurs » (16).
+- **État** : liste des 24 objectifs et paquets validés ; les 62 modèles neufs sont écrits (`scripts/questions/tspe-objectifs-espace-*`),
+  contrôlés, photographiés au format iPhone et joués en base locale (une réponse juste, une fausse). Rien d'écrit en prod.
+- **En attente de David** : après le merge de la PR des modèles, créer les brouillons (commande `!`, `--dir` en chemin absolu).
+- **Prochaine action** : ids commités, migration de rangement (`migration-rangement.ts`, cinq `--dir`), relecture dans
+  `/dev/modeles`, publication par David ; puis étape 4, le fichier `scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`.
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
+- **Outils du lot** (`docs/wip/questions/`) : les générateurs `objectifs-tspe-espace-*.py` (un JSON ne se corrige jamais à la main),
+  `controler-le-lot.sh <groupe> <photos> <port>`, `essai-du-lot.ts` (joue un lot créé en base locale, depuis des **copies** des JSON).
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, branche `feat/objectifs-tspe-vecteurs-de-l-espace`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
