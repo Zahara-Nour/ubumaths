@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 6 faits ; en cours : tspe-denombrement, tspe-vecteurs-de-l-espace, tspe-convexite
+status: 111 chapitres, 7 faits ; en cours : tspe-vecteurs-de-l-espace, tspe-convexite
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -35,7 +35,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `1spe-produit-scalaire`             | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              |                                                  | `1_SPE-produit-scalaire` · `62cbc583`                 |
 | `1spe-geometrie-reperee`            | 1_SPE  | Calculer pour démontrer : la géométrie repérée                                                     |                                                  | `1_SPE-geometrie-reperee` · `aa4c302c`                |
 | `tspe-suites`                       | T_SPE  | Prouver pas à pas, prédire à l'infini : récurrence et limites de suites                            | fait (#4775, 2026-12-28)                         | `T_SPE-suites` · `fa176f0d`                           |
-| `tspe-denombrement`                 | T_SPE  | Compter sans tout énumérer : le dénombrement                                                       | objectifs-tspe-denombrement (2026-12-28)         | `T_SPE-denombrement` · `7fdfdb25`                     |
+| `tspe-denombrement`                 | T_SPE  | Compter sans tout énumérer : le dénombrement                                                       | fait (#4776, 2026-12-28)                         | `T_SPE-denombrement` · `7fdfdb25`                     |
 | `tspe-limites-de-fonctions`         | T_SPE  | Décrire le comportement aux bords : les limites de fonctions                                       | fait (#4772, 2026-12-28)                         | `T_SPE-limites-de-fonctions` · `d3215410`             |
 | `tspe-vecteurs-de-l-espace`         | T_SPE  | Se repérer et se déplacer dans l'espace : les vecteurs                                             | objectifs-tspe-vecteurs-de-l-espace (2026-12-28) | `T_SPE-vecteurs-de-l-espace` · `504c0704`             |
 | `tspe-convexite`                    | T_SPE  | Décrire la courbure d'une courbe : la convexité                                                    | objectifs-tspe-convexite (2026-12-28)            | `T_SPE-convexite` · `05e90f1f`                        |

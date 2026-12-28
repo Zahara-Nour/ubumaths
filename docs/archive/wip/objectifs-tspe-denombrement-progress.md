@@ -1,23 +1,19 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 5, retrait des sept séries en double, à lancer par David
+status: terminé le 2026-12-28
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 44 modèles neufs sont publiés et les **20 objectifs écrits en prod le 2026-12-28**, vérifiés en base :
-  quatre groupes, section « Les exercices », 0 modèle non publié, « conformes » au fichier (#4773).
-- **Retrait des sept séries en double : validé par David le 2026-12-28** ; `seriesRemplacees` rempli, séries ôtées de
-  `scripts/series/chapitres/T_SPE-denombrement.json`, simulation : 7 à retirer, 14 restent.
-- **En attente de David** : depuis le dépôt principal à jour,
-  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_SPE-denombrement.json --publier`.
-- **Prochaine action** : vérifier en base (14 séries au modèle de chapitre), puis étape 6 de la skill `objectifs-chapitre` (finir).
+- **État** : terminé le 2026-12-28. En prod : 44 modèles neufs publiés, 20 objectifs en quatre groupes dans « Les exercices »,
+  sept séries en double détachées du modèle de chapitre, 14 restent (vérifié en base). PR #4766, #4771, #4773, #4776.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
-- **Worktree** : aucun (retiré au merge de la PR du retrait).
+- **Worktree** : aucun.
 
 ## Relecture des 44 brouillons
 
