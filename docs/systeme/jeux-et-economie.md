@@ -541,6 +541,10 @@ aussi en base un élève sans consentement parental valide (`has_full_access`, m
 `20261227102045` et `20261227105214`) : aucune ligne. La page des énigmes, la page « Classements » et les statistiques
 du démineur affichent alors « Consentement parental requis pour voir le classement ».
 
+Le classement d'un **tournoi** suit la même règle (migration `20261228060220`) : sans consentement valide, l'élève voit
+le tournoi et ses parties, mais ni le classement, ni les parties, ni la fiche des co-participants. Les autres élèves
+y lisent le prénom seul ; la vue `minesweeper_tournament_standings` ne donne le nom qu'au prof et à l'admin.
+
 Les scores qui nourrissent ces classements s'écrivent **par le serveur** : `upsert_2048_score`
 (lot 3, Q141) et `upsert_mathemo_score` (client service depuis `20261016100400` ; garde : client
 service seul : EXECUTE retiré à `authenticated` par `20261016100700` — la fonction
@@ -776,7 +780,7 @@ Tout ce qui met deux élèves en relation est borné par `my_school()` / `same_s
   échange direct seulement entre **amis de la même école** (garde en base, migration
   `20261004190000`) ; participants résolus par `src/lib/server/marketplace/participants.ts` ;
 - **classements unifiés** : les trois portées passent par `my_school()` ;
-- **tournois** : bornés aux classes ciblées.
+- **tournois** : bornés aux classes ciblées ; prénom seul pour les élèves, consentement parental requis.
 - **parties de démineur** : privées depuis le 2026-10-10 (D16) — chacun ne lit que les siennes ; le
   rang et le tableau de la page de stats viennent de `minesweeper_scoped_leaderboard('school')` (borné à l'école, prénom seul).
   Auparavant, `anon` et tout compte lisaient toutes les parties terminées.

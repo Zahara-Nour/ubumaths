@@ -225,7 +225,8 @@ Accès :
 
 - **Élève** : lit son profil, ses adhésions, ses classes, et les adhésions des classes **actives** où
   il est actif (`is_classmate`). Il lit le profil d'un autre élève seulement s'il est ami, camarade,
-  demandeur d'amitié en attente ou co-participant d'un tournoi. Il modifie son profil sans pouvoir
+  demandeur d'amitié en attente ou co-participant d'un tournoi (ce dernier cas : consentement parental
+  valide requis). Il modifie son profil sans pouvoir
   changer son `role`, son `status` ni son `school_id`, ni augmenter ses `gidouilles` ou son `bonus`,
   ni toucher à son avatar (voir « Avatar » ci-dessous), à `is_test`, à son niveau (`grade`), à
   `class_ids`, à ses cartes VIP ni aux champs de consentement
@@ -1428,7 +1429,8 @@ remplace et retire (`20261225075851`, règles de la prod).
 
 Le solde vit dans `profiles.gidouilles` / `vip_cards`. L'élève lit ses propres traces, le professeur
 celles de tous les élèves ; les classements passent par `game_leaderboard`, borné à l'école
-et fermé, comme `minesweeper_scoped_leaderboard`, à un élève sans consentement parental valide (`20261227105214`)
+et fermé, comme `minesweeper_scoped_leaderboard`, à un élève sans consentement parental valide (`20261227105214`) ; tournois : vue
+`minesweeper_tournament_standings`, même règle, nom réservé au prof et à l'admin (`20261228060220`)
 (énigmes : `riddle_school_leaderboard` : rang, identifiant, prénom, gidouilles et nombre d'énigmes réussies, des
 seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800` ; Comptes du jour :
 `comptes_school_leaderboard` : rang, prénom, nombre de Comptes du jour réussis dans le mois de

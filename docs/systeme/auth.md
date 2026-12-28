@@ -767,7 +767,7 @@ grâce, jeton `/consent/[token]`, déclaration d'âge) : **[conformite/](conform
   callback Google.
 - **Pas de lecture anonyme** (`20260902094000_security_profiles_anon_read.sql`) ni de lecture
   « tout le monde » (`20260915580000_retrait_profils_lisibles_par_tous.sql`). Restent : soi,
-  camarades actifs, amis, auteur d'une demande d'ami en attente, co-participants de tournoi, tous les élèves pour le prof
+  camarades actifs, amis, auteur d'une demande d'ami en attente, co-participants de tournoi (consentement parental valide requis), tous les élèves pour le prof
   (`is_my_student` ≡ `is_teacher_or_admin()`), tout pour l'admin (`is_admin`), les comptes
   `pending` pour le prof et l'admin.
 

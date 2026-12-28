@@ -70,6 +70,7 @@ export const load: PageServerLoad = async ({ params, locals, fetch }) => {
 
 		return {
 			tournament,
+			consentRequired: standingsData.consentRequired === true,
 			standings: standingsData.standings || [],
 			userStanding: standingsData.user_standing,
 			totalParticipants: standingsData.total_participants || 0,

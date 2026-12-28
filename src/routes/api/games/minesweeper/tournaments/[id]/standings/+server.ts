@@ -5,6 +5,7 @@ import {
 	getTournamentSchema,
 	getTournamentStandingsSchema
 } from '#lib/server/validation/minesweeper-tournament.ts';
+import { hasValidConsent } from '#lib/utils/consent.ts';
 import { sanitizePostgresError } from '#lib/server/utils/error-handler.ts';
 import type { TournamentStanding } from '#lib/types/minesweeper.ts';
 
@@ -18,6 +19,8 @@ import type { TournamentStanding } from '#lib/types/minesweeper.ts';
  * **Security**:
  * - Requires authentication
  * - RLS policies ensure user can only see standings for tournaments they have access to
+ * - Élève sans consentement parental valide : `consentRequired: true`, aucun classement
+ * - `lastname` : null pour un élève, la vue ne le donne qu'au prof et à l'admin
  *
  * **Query Parameters**:
  * - `limit` (optional): Number of results (default: 100, max: 1000)
@@ -30,7 +33,7 @@ import type { TournamentStanding } from '#lib/types/minesweeper.ts';
  *       "tournament_id": "uuid",
  *       "student_id": "uuid",
  *       "firstname": "Jane",
- *       "lastname": "Doe",
+ *       "lastname": "Doe" | null,
  *       "games_won": 5,
  *       "average_score": 145.5,
  *       "average_3bvs": 0.384,
@@ -48,7 +51,7 @@ import type { TournamentStanding } from '#lib/types/minesweeper.ts';
  */
 export const GET: RequestHandler = async ({ params, url, locals }) => {
 	// Require authentication
-	const { user } = await requireAuth(locals);
+	const { user, profile } = await requireAuth(locals);
 
 	// Validate tournament ID
 	const idValidation = getTournamentSchema.safeParse({ id: params.id });
@@ -88,6 +91,23 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 			throw error(404, 'Tournoi introuvable');
 		}
 
+		const tournamentInfo = {
+			id: tournament.id,
+			name: tournament.name,
+			status: tournament.status
+		};
+
+		// Sans consentement parental valide, le classement n'est pas lu (David, 2026-12-28)
+		if (!hasValidConsent(profile)) {
+			return Response.json({
+				consentRequired: true,
+				tournament: tournamentInfo,
+				standings: [],
+				user_standing: null,
+				total_participants: 0
+			});
+		}
+
 		// Query the standings view
 		// RLS policy "Users can view tournament co-participants profiles" allows
 		// students to see names of other participants in the same tournament
@@ -123,11 +143,8 @@ export const GET: RequestHandler = async ({ params, url, locals }) => {
 			.eq('tournament_id', tournamentId);
 
 		return Response.json({
-			tournament: {
-				id: tournament.id,
-				name: tournament.name,
-				status: tournament.status
-			},
+			consentRequired: false,
+			tournament: tournamentInfo,
 			standings,
 			user_standing: userStanding
 				? {
