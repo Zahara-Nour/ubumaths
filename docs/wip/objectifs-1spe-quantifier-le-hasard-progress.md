@@ -3,8 +3,9 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
-- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; « Probabilités conditionnelles » est proposé.
-- **En attente de David** : valider les paquets du groupe « Probabilités conditionnelles » (n° 1 à 4).
+- **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; « Probabilités conditionnelles »
+  est validé, « Arbres pondérés et probabilités totales » suit.
+- **En attente de David** : rien.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -90,7 +91,7 @@
 
 (vN = variation N ; ids courts)
 
-**Probabilités conditionnelles : proposé le 2026-12-28, à valider.** Les 12 modèles existants de ce groupe servent aussi
+**Probabilités conditionnelles : validé par David le 2026-12-28.** Les 12 modèles existants de ce groupe servent aussi
 en 2de et en 1re générale, plusieurs en Terminale : aucun ne se découpe, les 11 nouveaux se créent à côté.
 
 1. Quelle probabilité décrit une phrase ou un pourcentage
