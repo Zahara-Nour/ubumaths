@@ -60,7 +60,7 @@
 			"hint": "Commence par la limite de $\\ln x$ : $-\\infty$ en $0$, $+\\infty$ en $+\\infty$. Applique ensuite les règles sur les limites."
 		},
 		{
-			"statement": "Soit $f$ la fonction définie sur $\\left]1\\,;+\\infty\\right[$ par $f(x)={{c}}+\\dfrac{ {{a}} }{ \\ln x }$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"statement": "Soit $f$ la fonction définie sur $\\left]1\\,;+\\infty\\right[$ par $f(x)={{c}}{{if:a>0|+|-}}\\dfrac{ {{eval:abs(a)}} }{ \\ln x }$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
 			"variables": [
 				{
 					"name": "a",

@@ -128,7 +128,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$u(x)={{a}}x$ et $v(x)=\\ln x$ : $u'(x)v(x)-u(x)v'(x)={{a}}\\ln x-{{a}}x\\times\\dfrac{1}{x}={{a}}\\ln x-{{a}}$.",
+					"$u(x)={{a}}x$ et $v(x)=\\ln x$, donc $u'(x)={{a}}$ et $v'(x)=\\dfrac{1}{x}$.",
+					"$u'(x)v(x)-u(x)v'(x)={{a}}\\ln x-{{a}}$.",
 					"$f'(x)=\\dfrac{ {{a}}\\ln x-{{a}} }{\\left(\\ln x\\right)^2}$."
 				]
 			},

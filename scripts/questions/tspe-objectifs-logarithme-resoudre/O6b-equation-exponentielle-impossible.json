@@ -132,7 +132,7 @@
 						{
 							"answer": "\\left\\{ 0 \\right\\}",
 							"label": "x = 0",
-							"message": "Pour $x=0$, l'exponentielle vaut $\\mathrm{e}^{ {{b}} }$, pas $0$."
+							"message": "Pour $x=0$, l'exponentielle vaut $\\mathrm{e}{{if:abs(b-1)>0|^{ {{b}} }|}}$, pas $0$."
 						}
 					],
 					"answerKind": "intervalles"
@@ -271,7 +271,7 @@
 			"answers": ["\\left\\{ 0 \\right\\}"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Pour $x = 0$, l'exponentielle vaut $\\mathrm{e}^{ 1 }$, pas $0$."
+				"expectedErrorMessage": "Pour $x = 0$, l'exponentielle vaut $\\mathrm{e}$, pas $0$."
 			}
 		}
 	],

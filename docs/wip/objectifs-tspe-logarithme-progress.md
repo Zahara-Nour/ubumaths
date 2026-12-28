@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Logarithme » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 3 (écriture des modèles)
+status: en cours, étape 3 (modèles écrits et vus, brouillons à créer en prod)
 ---
 
 # Objectifs du chapitre « Ramener l'immense à l'échelle humaine : la fonction logarithme » (Tle spé)
@@ -9,9 +9,12 @@ status: en cours, étape 3 (écriture des modèles)
 ## Reprendre ici
 
 - **État** : liste de 27 objectifs et paquets des cinq groupes validés par David le 2026-12-28 ; 71 modèles à créer.
-  Les 71 sont écrits et verts (specs, formules, simulation de création). Aucun vu à l'écran, aucun en base.
-- **Prochaine action** : étape 3, voir les modèles à l’écran (`instances.ts`, `ecran.ts`, `largeur.ts`), puis PR.
-- **En attente de David** : rien pour l'instant.
+  Les 71 sont écrits et verts (specs, formules), tous vus en photo au format iPhone (question et correction de chaque
+  variation), aucune correction trop large. Pas de réponse tapée à l'écran : ce sont les specs qui vérifient. Aucun en prod.
+- **Prochaine action** : une fois les brouillons créés, commiter les `id` écrits dans les fichiers, puis migration de
+  rangement (`scripts/questions/migration-rangement.ts`) dans la même PR, `security-auditor`, merge, `db:migrate`.
+- **En attente de David** : lancer la création des 71 brouillons en prod (`create-questions.ts --dir … --publier`, cinq
+  dossiers `scripts/questions/tspe-objectifs-logarithme-*`, chemin absolu du worktree). Simulation verte le 2026-12-28.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Outils** : `docs/wip/questions/objectifs-tspe-logarithme/` ; un modèle se corrige dans `gN.py`, jamais dans le JSON. Dans

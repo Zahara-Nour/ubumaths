@@ -32,7 +32,7 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:2*a}}x{{b;+}}+\\dfrac{ {{k}} }{ x }",
+					"expectedAnswer": "{{eval:2*a}}x{{b;+}}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:2*a}}x{{b;+}}+{{k}}x",
@@ -122,10 +122,10 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{m}}\\mathrm{e}^{x}+\\dfrac{ {{k}} }{ x }",
+					"expectedAnswer": "{{m}}\\mathrm{e}^{x}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}",
 					"expectedErrors": [
 						{
-							"answer": "{{m}}\\mathrm{e}^{x}+\\dfrac{ {{k}} }{ x }{{c;+}}",
+							"answer": "{{m}}\\mathrm{e}^{x}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}{{c;+}}",
 							"label": "Constante gardée",
 							"message": "La dérivée d'une constante est $0$."
 						},
@@ -135,7 +135,7 @@
 							"message": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$."
 						},
 						{
-							"answer": "{{m}}x\\mathrm{e}^{x}+\\dfrac{ {{k}} }{ x }",
+							"answer": "{{m}}x\\mathrm{e}^{x}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}",
 							"label": "Dérivée de l'exponentielle",
 							"message": "La dérivée de $\\mathrm{e}^{x}$ est $\\mathrm{e}^{x}$."
 						}
@@ -160,7 +160,7 @@
 				"b": "3",
 				"k": "5"
 			},
-			"answers": ["4x+3+\\dfrac{ 5 }{ x }"],
+			"answers": ["4x+3+\\dfrac{ 5 }{x}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -266,7 +266,7 @@
 				"k": "3",
 				"c": "4"
 			},
-			"answers": ["2\\mathrm{e}^{x}+\\dfrac{ 3 }{ x }"],
+			"answers": ["2\\mathrm{e}^{x}+\\dfrac{ 3 }{x}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -279,7 +279,7 @@
 				"k": "3",
 				"c": "4"
 			},
-			"answers": ["2\\mathrm{e}^{x}+\\dfrac{ 3 }{ x }+4"],
+			"answers": ["2\\mathrm{e}^{x}+\\dfrac{ 3 }{x}+4"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "La dérivée d'une constante est $0$."
@@ -307,7 +307,7 @@
 				"k": "3",
 				"c": "4"
 			},
-			"answers": ["2x\\mathrm{e}^{x}+\\dfrac{ 3 }{ x }"],
+			"answers": ["2x\\mathrm{e}^{x}+\\dfrac{ 3 }{x}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{x}$ est $\\mathrm{e}^{x}$."

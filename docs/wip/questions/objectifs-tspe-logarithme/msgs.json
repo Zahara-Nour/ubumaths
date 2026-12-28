@@ -77,5 +77,6 @@
 	"Calcule $f(5)$, pas $f'(5)$.": "Calcule $f\\left( 5 \\right)$, pas $f'\\left( 5 \\right)$.",
 	"Divise d'abord $I$ par $I_0=10^{-12}$.": "Divise d'abord $I$ par $I_0 = 10^{-12}$.",
 	"C'est $\\dfrac{I}{I_0}$ : il reste à multiplier par $I_0=10^{-12}$.": "C'est $\\dfrac{I}{I_0}$ : il reste à multiplier par $I_0 = 10^{-12}$.",
-	"Dans un quotient, les exposants se soustraient : $-6+12$.": "Dans un quotient, les exposants se soustraient : $-6 + 12$."
+	"Dans un quotient, les exposants se soustraient : $-6+12$.": "Dans un quotient, les exposants se soustraient : $-6 + 12$.",
+	"Pour $x=0$, l'exponentielle vaut $\\mathrm{e}$, pas $0$.": "Pour $x = 0$, l'exponentielle vaut $\\mathrm{e}$, pas $0$."
 }

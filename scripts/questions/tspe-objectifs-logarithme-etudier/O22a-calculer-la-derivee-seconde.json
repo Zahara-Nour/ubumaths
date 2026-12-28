@@ -28,10 +28,10 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:2*a}}-\\dfrac{ {{k}} }{ x^2 }",
+					"expectedAnswer": "{{eval:2*a}}{{if:k>0|-|+}}\\dfrac{ {{eval:abs(k)}} }{x^2}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:2*a}}x+\\dfrac{ {{k}} }{ x }",
+							"answer": "{{eval:2*a}}x{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}",
 							"label": "Dérivée première",
 							"message": "C'est $f'(x)$ : il reste à dériver encore une fois."
 						},
@@ -45,7 +45,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f'(x)={{eval:2*a}}x+\\dfrac{ {{k}} }{x}$.",
+					"$f'(x)={{eval:2*a}}x{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}$.",
 					"$f''(x)={{eval:2*a}}{{if:k>0|-|+}}\\dfrac{ {{eval:abs(k)}} }{x^2}$."
 				]
 			},
@@ -171,7 +171,7 @@
 				"a": "3",
 				"k": "2"
 			},
-			"answers": ["6-\\dfrac{ 2 }{ x^2 }"],
+			"answers": ["6-\\dfrac{ 2 }{x^2}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -183,7 +183,7 @@
 				"a": "3",
 				"k": "2"
 			},
-			"answers": ["6x+\\dfrac{ 2 }{ x }"],
+			"answers": ["6x+\\dfrac{ 2 }{x}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : il reste à dériver encore une fois."

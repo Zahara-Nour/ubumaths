@@ -61,7 +61,7 @@
 			],
 			"correction": {
 				"steps": [
-					"$f'(x)={{a}}+\\dfrac{ {{k}} }{x}$, donc $f'(1)={{eval:a+k}}$ ; et $f(1)={{eval:a+b}}$, car $\\ln 1=0$.",
+					"$f'(x)={{a}}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{x}$, donc $f'(1)={{eval:a+k}}$ ; et $f(1)={{eval:a+b}}$, car $\\ln 1=0$.",
 					"$y={{eval:a+k}}(x-1){{eval:a+b;+}}$, soit $y={{eval:a+k}}x{{eval:b-k;+}}$."
 				]
 			},

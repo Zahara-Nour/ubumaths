@@ -19,7 +19,7 @@ M(D,'O6b-equation-exponentielle-impossible',T6%2,"Exponentielle égale à un nom
   [POS,"Elle ne peut pas valoir $-{{k}}$ : l'équation n'a pas de solution."],H6,{'a':2,'b':1,'k':5}),
  eq('{{m}}'+ex('{{a}}x')+'+{{p}}={{q}}',{'m':'2..5','a':'2..5','k':'1..5','q':'1..9','p':'eval:q+m*k'},S(VIDE,(st_('0'),'Exponentielle prise pour 1',"Pour $x=0$, le membre de gauche vaut ${{eval:m+p}}$, pas ${{q}}$."),('\\mathbb{R}','Tous les réels',"Le membre de gauche est toujours strictement plus grand que ${{p}}$.")),
   ["${{m}}"+ex('{{a}}x')+"={{q}}-{{p}}={{eval:-m*k}}$, donc $"+ex('{{a}}x')+"={{eval:-k}}$.",POS+" L'équation n'a pas de solution."],H6,{'m':3,'a':2,'k':2,'q':1}),
- eq(ex('{{a}}x{{b;+}}')+'=0',{'a':'2..5','b':'1..9;±'},S(VIDE,(st_('{{eval:-b/a}}'),'Exposant nul',"Quand l'exposant est nul, l'exponentielle vaut $1$, pas $0$."),(st_('0'),'x = 0',"Pour $x=0$, l'exponentielle vaut $"+ex('{{b}}')+"$, pas $0$.")),
+ eq(ex('{{a}}x{{b;+}}')+'=0',{'a':'2..5','b':'1..9;±'},S(VIDE,(st_('{{eval:-b/a}}'),'Exposant nul',"Quand l'exposant est nul, l'exponentielle vaut $1$, pas $0$."),(st_('0'),'x = 0',"Pour $x=0$, l'exponentielle vaut $"+e+"{{if:abs(b-1)>0|^{ {{b}} }|}}$, pas $0$.")),
   [POS,"Elle ne s'annule jamais : l'équation n'a pas de solution."],H6,{'a':2,'b':1})],consigne=RS)
 H6c="Écris chaque membre sous la forme d'une seule exponentielle, puis compare les exposants."
 M(D,'O6c-equation-plusieurs-exponentielles',T6%3,"Exponentielles à regrouper.",EE,'TSPE-445',2,75,[

@@ -68,7 +68,7 @@ M(D,'O3b-un-seul-logarithme-avec-x',T3%2,"Logarithmes d'expressions avec x.",LP,
   ["${{n}}\\ln x=\\ln\\left(x^{ {{n}} }\\right)$.","$\\ln(x+{{a}})-\\ln\\left(x^{ {{n}} }\\right)="+ln(fr('x+{{a}}','x^{ {{n}} }'))+"$."],H3,{'n':2,'a':3})],LIBRE)
 H3c="Écris l'entier comme un logarithme : $k=\\ln\\left("+e+"^{k}\\right)$."
 ek="{{if:k==1|"+e+"|"+ex('{{k}}')+"}}"
-ENT="L'entier ${{k}}$ n'est pas $\\ln {{k}}$ : ${{k}}="+ln(ex('{{k}}'))+"$."
+ENT="L'entier ${{k}}$ n'est pas $\\ln {{k}}$ : ${{k}}="+ln(e+"{{if:k>1|^{ {{k}} }|}}")+"$."
 M(D,'O3c-un-seul-logarithme-avec-un-entier',T3%3,"Un entier ajouté à un logarithme.",LP,'TSPE-444',2,60,[
  V('$${{k}}+\\ln {{a}}=\\ln(?)$$',{'k':'1..4','a':'2..9'},[B('{{a}}'+ek,('{{eval:k*a}}','Entier pris pour un logarithme',ENT),(ek+'+{{a}}','Somme gardée',"Une somme de logarithmes est le logarithme d'un produit."),('{{eval:k+a}}','Entier ajouté',"On ne fait pas entrer ${{k}}$ dans le logarithme en l'ajoutant."))],
   ["${{k}}="+ln(ek)+"$.","$"+ln(ek)+"+\\ln {{a}}="+ln("{{a}}"+ek)+"$."],H3c,{'k':2,'a':5},['k*a != k+a']),
