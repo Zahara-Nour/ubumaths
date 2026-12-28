@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 28 objectifs proposée à David, **pas encore validée**.
-- **Prochaine action** : après sa réponse, étape 2, les deux paquets, groupe par groupe.
-- **En attente de David** : validation de la liste (étape 1).
+- **État** : relevé en prod fait ; liste de 28 objectifs validée par David le 2026-12-28.
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (« Calculer un produit scalaire » d'abord).
+- **En attente de David** : validation des paquets du premier groupe.
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
@@ -23,7 +23,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 - Un seul modèle de chapitre : `88ac2990-d8e7-4651-b875-940a5a558737`, en brouillon, aucune classe liée, aucun document,
   25 séries, aucun objectif, 32 points du programme (28 attendus, 4 approfondissements).
 
-## Étape 1 : la liste (proposée le 2026-12-28, en attente de validation)
+## Étape 1 : la liste (validée par David le 2026-12-28, telle quelle)
 
 **Calculer un produit scalaire**
 
@@ -87,3 +87,29 @@ série Démonstrations. Approfondissements, donc jamais objectifs : 360, 361, 36
 
 Laissés au chapitre « équations », où le BO les range : coordonnées d'un projeté orthogonal, équation d'un plan,
 droites données par une représentation paramétrique.
+
+## Étape 2 : les deux paquets
+
+**Calculer un produit scalaire : proposé le 2026-12-28, en attente de validation.** 17 modèles à créer. Les modèles repris
+ne servent qu'en Tle spé, dans ce chapitre.
+
+1. Avec des longueurs et un angle
+   - M'entraîner, à créer : un modèle guidé.
+   - Me tester, à créer : angle donné, aigu ou obtus ; vecteurs colinéaires, de même sens ou de sens contraires ; vecteurs
+     qui ne partent pas du même point (l'angle n'est pas celui du triangle).
+2. Sur une figure
+   - M'entraîner, à créer : un modèle guidé (relation de Chasles).
+   - Me tester, à créer : cube, arêtes et diagonales ; pavé droit, avec un milieu ; tétraèdre régulier.
+3. Avec les règles de calcul
+   - M'entraîner : `f42d3f90`, `49b2182f`.
+   - Me tester, à créer : `u · (a v + b w)` ; `(a u + b v) · (c u + d v)`, avec les normes à élever au carré.
+4. Norme d'une somme ou d'une différence
+   - M'entraîner : `2af3814b`.
+   - Me tester, à créer : norme de `u + v` ou de `u − v` ; norme de `a u + b v`.
+5. À partir de normes
+   - M'entraîner : `7c8bd127`.
+   - Me tester, à créer : avec la norme de `u + v` ; avec celle de `u − v` ; avec les trois longueurs d'un triangle.
+6. Choisir l'expression adaptée
+   - M'entraîner : `a684cde0`.
+   - Me tester, à créer, même question et mêmes quatre choix (coordonnées, normes, angle, relation de Chasles) : données
+     sans figure ; dans un solide. Une seule expression doit utiliser directement les données.
