@@ -1,0 +1,1179 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Modéliser un phénomène discret : les suites",
+		"id": "8a9cb8f3-8f01-467f-ae02-67f90f3bc9e1"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "b2f54ca9-f5d9-418a-964c-2cac77dc10b6",
+			"titre": "1ère Spé · Modes de génération · Applications"
+		},
+		{
+			"id": "ef5d2cce-e821-4e54-851e-b232fd0d201a",
+			"titre": "1ère Spé · Modes de génération · Problèmes"
+		},
+		{
+			"id": "2677a4ab-73e2-4dd2-8b86-71510241cf40",
+			"titre": "1ère Spé · Représentation graphique · Applications"
+		},
+		{
+			"id": "56094835-77e8-4254-813d-8f6281ba73b5",
+			"titre": "1ère Spé · Sens de variation · Applications"
+		},
+		{
+			"id": "ebc20c51-42fc-43b7-b26d-ba696280d9b9",
+			"titre": "1ère Spé · Notion de limite · Applications"
+		},
+		{
+			"id": "2d7f0e13-bc48-4b81-9bf7-d3526eec2e91",
+			"titre": "1ère Spé · Arithmétiques · Définition et sens de variation · Applications"
+		},
+		{
+			"id": "f5b08d91-614d-433a-b54d-de564dde1a8b",
+			"titre": "1ère Spé · Arithmétiques · Terme général · Applications"
+		},
+		{
+			"id": "60f629a3-8c51-417d-8a88-563971af2b29",
+			"titre": "1ère Spé · Arithmétiques · Somme des termes · Applications"
+		},
+		{
+			"id": "2dd3030f-2c59-4402-b06d-ba3f1aec6914",
+			"titre": "1ère Spé · Géométriques · Définition et sens de variation · Applications"
+		},
+		{
+			"id": "e17db2d7-a00d-4ddf-abbf-041e1c46c630",
+			"titre": "1ère Spé · Géométriques · Terme général · Applications"
+		},
+		{
+			"id": "674947ff-1049-4d53-a2dc-b5b0b7443e35",
+			"titre": "1ère Spé · Géométriques · Somme des termes · Applications"
+		},
+		{
+			"id": "0ad888c7-c1ed-4385-857e-8328e8db8aee",
+			"titre": "1ère Spé · Arithmétique ou géométrique ? · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer un terme d'une suite définie par une formule explicite",
+			"group_name": "Générer une suite",
+			"entrainer": [
+				{
+					"templateId": "7703e625-8a3e-48bd-b4d3-245201766457",
+					"modele": "Calculer un terme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "86905c22-2c46-4704-a05d-1e6de10c06d7",
+					"modele": "Calculer un terme avec un carré"
+				},
+				{
+					"templateId": "f4f09886-b4aa-4175-acf4-716abf2cc0a6",
+					"modele": "Calculer un terme avec un quotient"
+				},
+				{
+					"templateId": "86959294-7060-419e-bc60-0832524e48c2",
+					"modele": "Calculer un terme avec une puissance de −1"
+				}
+			]
+		},
+		{
+			"content": "Calculer un terme d'une suite définie par récurrence",
+			"group_name": "Générer une suite",
+			"entrainer": [
+				{
+					"templateId": "79d69593-e815-496c-b429-637a1cd68b4d",
+					"modele": "Calculer un terme"
+				},
+				{
+					"templateId": "1239554b-d442-4be6-8867-d9dc38311999",
+					"modele": "Calculer un terme"
+				},
+				{
+					"templateId": "f36ce3ff-9ae5-435e-b6c2-affe0ad902ec",
+					"modele": "Calculer un terme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "378f3b7d-ef91-47bb-b90d-e9edb0c49b4e",
+					"modele": "Calculer un terme par récurrence"
+				},
+				{
+					"templateId": "b85f689b-88d4-48a6-8428-f3345e070002",
+					"modele": "Calculer un terme quand n intervient"
+				},
+				{
+					"templateId": "e6d72f94-ea96-4290-8636-42d1685afed9",
+					"modele": "Calculer un terme à partir de u₁"
+				}
+			]
+		},
+		{
+			"content": "Trouver la valeur calculée par un algorithme qui génère une suite",
+			"group_name": "Générer une suite",
+			"entrainer": [
+				{
+					"templateId": "4a51f887-48be-4eda-a58e-00ae529c15a1",
+					"modele": "Termes d'une suite donnée par un algorithme"
+				},
+				{
+					"templateId": "31a77ba9-520c-4f35-82b3-066492b512c1",
+					"modele": "Valeur renvoyée par une fonction Python qui calcule un terme"
+				},
+				{
+					"templateId": "81322162-3f57-46ab-b4c9-dd45c14f0b18",
+					"modele": "Reconnaître la suite que génère un algorithme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "dd8c0b64-ae04-4b63-8080-d9f2de3d2f89",
+					"modele": "Trouver la valeur renvoyée par une boucle"
+				},
+				{
+					"templateId": "84cfc074-a35a-4c13-94f9-3e13ca035168",
+					"modele": "Suivre un compteur dans une boucle"
+				}
+			]
+		},
+		{
+			"content": "Exprimer le terme suivant d'une suite en fonction de n",
+			"group_name": "Générer une suite",
+			"entrainer": [
+				{
+					"templateId": "158ecaa4-7fa7-4313-a6be-bf60fc538ab6",
+					"modele": "Exprimer le terme suivant"
+				},
+				{
+					"templateId": "1eb77a7b-71ad-44c4-925e-1970c690a3a8",
+					"modele": "Écrire le terme suivant : avec une puissance"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0b8e8bdf-f083-40e5-9317-f555266cd794",
+					"modele": "Écrire le terme suivant : forme an + b"
+				},
+				{
+					"templateId": "21d952bf-4481-4251-8421-893b12621e4e",
+					"modele": "Écrire le terme suivant : avec un carré"
+				},
+				{
+					"templateId": "3f3d6bcf-08e7-4a22-b3ce-6c30578c985b",
+					"modele": "Écrire le terme suivant : avec un quotient"
+				},
+				{
+					"templateId": "1eb77a7b-71ad-44c4-925e-1970c690a3a8",
+					"modele": "Écrire le terme suivant : avec une puissance"
+				}
+			]
+		},
+		{
+			"content": "Trouver la formule d'une suite définie par un motif",
+			"group_name": "Générer une suite",
+			"entrainer": [
+				{
+					"templateId": "9cbe0e49-5c2d-41cd-96bc-586a894803b8",
+					"modele": "Méthode : suite définie par un motif"
+				},
+				{
+					"templateId": "89594aa7-17b2-45cb-9991-0483d311796f",
+					"modele": "Motif : nombre d'éléments à une étape"
+				},
+				{
+					"templateId": "41100a51-0ca9-436e-9d90-13ff62f01331",
+					"modele": "Motif : relation de récurrence"
+				},
+				{
+					"templateId": "05edc72b-5253-454c-91d6-b001fa50e12c",
+					"modele": "Motif : relation explicite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ea7f907f-1f13-4616-becf-adbdf70f65ac",
+					"modele": "Motif : trouver la relation de récurrence"
+				},
+				{
+					"templateId": "a473ba24-01ca-4b41-97ba-374f5b99ecf8",
+					"modele": "Motif : trouver la relation de récurrence (suite)"
+				},
+				{
+					"templateId": "212e9bf5-accc-432d-8601-d3503f80dd01",
+					"modele": "Motif : trouver la formule explicite"
+				},
+				{
+					"templateId": "b2d07384-0d63-49dd-975b-4c75dc29bc2d",
+					"modele": "Motif : trouver la formule explicite (suite)"
+				}
+			]
+		},
+		{
+			"content": "Traduire une situation par une suite",
+			"group_name": "Générer une suite",
+			"entrainer": [
+				{
+					"templateId": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+					"modele": "Méthode : relation de récurrence ou formule explicite ?"
+				},
+				{
+					"templateId": "45da9678-f16d-4168-9e19-aefcd4197edb",
+					"modele": "De l'énoncé à l'expression de la suite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d571ea93-2eb0-4ab2-9a47-2961c62679ce",
+					"modele": "Traduire une situation par une formule"
+				},
+				{
+					"templateId": "7873a333-36ce-4484-bbb8-9fccd9380d54",
+					"modele": "Traduire une situation qui commence au rang 1"
+				},
+				{
+					"templateId": "78ca54d5-92be-4cab-b9b6-be6a4f9f00e4",
+					"modele": "Traduire une situation par une relation de récurrence"
+				}
+			]
+		},
+		{
+			"content": "Placer les premiers termes d'une suite sur un graphique",
+			"group_name": "Graphique, variations et limite",
+			"entrainer": [
+				{
+					"templateId": "b2aead94-d41d-4f82-bf62-2620a590d403",
+					"modele": "Placer les premiers termes d'une suite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "073b4c03-410e-4665-ab3e-e14d187346b6",
+					"modele": "Placer quatre termes d'une suite : cas 1"
+				},
+				{
+					"templateId": "41cd1259-418a-449f-b0b1-bff8b8c34e10",
+					"modele": "Placer quatre termes d'une suite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire un terme d'une suite sur un graphique",
+			"group_name": "Graphique, variations et limite",
+			"entrainer": [
+				{
+					"templateId": "a430a698-851d-40b9-b4b0-146153788397",
+					"modele": "Lire un terme sur un graphique"
+				},
+				{
+					"templateId": "baefb288-6fb4-4fad-8e71-114145799ab6",
+					"modele": "Lire un terme sur l'escalier"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a430a698-851d-40b9-b4b0-146153788397",
+					"modele": "Lire un terme sur un graphique"
+				},
+				{
+					"templateId": "baefb288-6fb4-4fad-8e71-114145799ab6",
+					"modele": "Lire un terme sur l'escalier"
+				}
+			]
+		},
+		{
+			"content": "Associer un nuage de points à la formule d'une suite",
+			"group_name": "Graphique, variations et limite",
+			"entrainer": [
+				{
+					"templateId": "4f8f420a-c93b-4d99-8fe2-acfac2d38cbe",
+					"modele": "Associer une formule à un nuage de points"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4f8f420a-c93b-4d99-8fe2-acfac2d38cbe",
+					"modele": "Associer une formule à un nuage de points"
+				},
+				{
+					"templateId": "d0b1db83-cae6-4218-8cf4-14f220fca559",
+					"modele": "Choisir le nuage de points d'une suite"
+				},
+				{
+					"templateId": "390528a3-7a53-4f10-8e53-aa302e0f411b",
+					"modele": "Choisir la relation de récurrence d'un nuage"
+				}
+			]
+		},
+		{
+			"content": "Étudier le sens de variation d'une suite",
+			"group_name": "Graphique, variations et limite",
+			"entrainer": [
+				{
+					"templateId": "9371f836-a871-4e6a-9c6e-aecb38696229",
+					"modele": "Méthode : étudier le sens de variation (étapes)"
+				},
+				{
+					"templateId": "1bbfa5f2-1c32-4a81-92cf-b9e7c5996977",
+					"modele": "Calculer la différence de deux termes consécutifs"
+				},
+				{
+					"templateId": "ecba8a9e-bedb-478d-a324-a4f3fbdb3967",
+					"modele": "Sens de variation à partir du signe de u(n+1) − u(n)"
+				},
+				{
+					"templateId": "cdb5a1cf-f8df-4ab1-9305-4d1b5b790711",
+					"modele": "Sens de variation par le quotient u(n+1)/u(n)"
+				},
+				{
+					"templateId": "bf3e3211-3dc9-4a91-964a-eb8a68350903",
+					"modele": "Conjecturer le sens de variation d'une suite sur un nuage de points"
+				},
+				{
+					"templateId": "77cbab8d-affa-4240-89e3-c3ba81f3ec44",
+					"modele": "Cours : trouver l'erreur (sens de variation)"
+				},
+				{
+					"templateId": "9c3cc619-d82d-4431-9fb6-0a83889b2a99",
+					"modele": "Étudier le sens de variation d'une suite : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f1974309-a2d8-4b8f-86de-5f607045c319",
+					"modele": "Étudier le sens de variation d'une suite : cas 1"
+				},
+				{
+					"templateId": "3a3a5c51-c0eb-4f79-81fc-d3e95038db71",
+					"modele": "Étudier le sens de variation d'une suite : cas 2"
+				},
+				{
+					"templateId": "8d1e1bd3-1cab-4b89-a1e4-c2c5a32dd9d8",
+					"modele": "Étudier le sens de variation d'une suite : cas 3"
+				},
+				{
+					"templateId": "9c3cc619-d82d-4431-9fb6-0a83889b2a99",
+					"modele": "Étudier le sens de variation d'une suite : cas 4"
+				},
+				{
+					"templateId": "463296ab-e886-42cf-a687-2acbedc714da",
+					"modele": "Étudier le sens de variation d'une suite : cas 5"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode la plus rapide pour étudier le sens de variation d'une suite",
+			"group_name": "Graphique, variations et limite",
+			"entrainer": [
+				{
+					"templateId": "102fd5f2-5120-4aac-9217-2c383e4420e4",
+					"modele": "Cours : choisir la méthode pour le sens de variation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0c1951b5-ab8b-47b2-a775-cbf0229790fa",
+					"modele": "Choisir la méthode pour le sens de variation : cas 1"
+				},
+				{
+					"templateId": "c066d969-8cb5-4a75-900f-0b6fc7ad12cc",
+					"modele": "Choisir la méthode pour le sens de variation : cas 2"
+				},
+				{
+					"templateId": "d6299e7e-ebd7-4c2b-bf5a-a5824f012377",
+					"modele": "Choisir la méthode pour le sens de variation : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver à partir de quel rang une suite est croissante ou décroissante",
+			"group_name": "Graphique, variations et limite",
+			"entrainer": [
+				{
+					"templateId": "63791bb6-782b-46c4-b57f-7b10921f6b99",
+					"modele": "Rang à partir duquel une suite est monotone"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "30f7be91-5ab7-4246-aa91-778053be1cec",
+					"modele": "Trouver le rang où une suite devient monotone : cas 1"
+				},
+				{
+					"templateId": "6266c245-a292-46e9-94bb-d5ce3e394080",
+					"modele": "Trouver le rang où une suite devient monotone : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Conjecturer la limite d'une suite",
+			"group_name": "Graphique, variations et limite",
+			"entrainer": [
+				{
+					"templateId": "43f277b2-0bbd-470f-93ce-357bc913e4f6",
+					"modele": "Cours : conjecturer une limite à partir d'une description"
+				},
+				{
+					"templateId": "849aabbc-4576-4644-a5c6-5b840b4dbbb9",
+					"modele": "Conjecturer la limite d'une suite"
+				},
+				{
+					"templateId": "494426b8-f625-45d4-bac6-972a78a3e758",
+					"modele": "Conjecturer la limite d'une suite d'après des valeurs"
+				},
+				{
+					"templateId": "146a7c79-ad5c-443c-85a1-c8d0014c2ad8",
+					"modele": "Comportement d'une suite sur l'escalier"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f2163619-cbe3-4c40-842c-7c3ee109873c",
+					"modele": "Conjecturer la limite d'une suite : cas 1"
+				},
+				{
+					"templateId": "e019165a-fc66-4b94-aed9-6cf0cc2e4cb2",
+					"modele": "Conjecturer la limite d'une suite : cas 2"
+				},
+				{
+					"templateId": "b417a5ea-eab5-4c34-bff1-4ecb5d22274c",
+					"modele": "Conjecturer la limite d'une suite : cas 3"
+				},
+				{
+					"templateId": "44b599aa-c2d6-45cd-8388-f2e565246430",
+					"modele": "Conjecturer la limite d'une suite : cas 4"
+				},
+				{
+					"templateId": "e32668ce-c4ff-4cd9-9ba8-a70b090e4da5",
+					"modele": "Conjecturer la limite d'une suite : cas 5"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître une suite arithmétique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "61e2ac1f-c21d-46ce-b5e2-57a72b9680af",
+					"modele": "Reconnaître une suite arithmétique à partir de ses premiers termes"
+				},
+				{
+					"templateId": "f63408c5-ec96-4a17-92bc-15796e0b9a61",
+					"modele": "Reconnaître une suite arithmétique à partir de sa relation de récurrence"
+				},
+				{
+					"templateId": "d2943133-ebf7-424d-946a-8fed6cfa76be",
+					"modele": "Reconnaître une suite arithmétique à partir de sa forme explicite"
+				},
+				{
+					"templateId": "55bb8507-9f2e-4e1d-b190-fc8f356c8f4c",
+					"modele": "Reconnaître une suite arithmétique sur un nuage de points"
+				},
+				{
+					"templateId": "86db3cc4-5386-470f-9e49-a19792245c85",
+					"modele": "Cours : quelle méthode pour une suite arithmétique ?"
+				},
+				{
+					"templateId": "2e6b5733-11ef-4cc8-bb4e-576e1c29bf17",
+					"modele": "Méthode : montrer qu'une suite n'est pas arithmétique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4804425a-d0c5-4a37-b2df-f6c5719ff3f9",
+					"modele": "Reconnaître les suites arithmétiques : cas 1"
+				},
+				{
+					"templateId": "262525dd-63b6-463e-9308-a5379921edf9",
+					"modele": "Reconnaître les suites arithmétiques : cas 2"
+				},
+				{
+					"templateId": "0ed78a9f-c6de-45a1-98fd-b328337db4fa",
+					"modele": "Reconnaître les suites arithmétiques : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la raison d'une suite arithmétique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "1315d326-1a4b-4abc-af93-f8ab9aeecc66",
+					"modele": "Déterminer la raison d'une suite arithmétique"
+				},
+				{
+					"templateId": "c23840b6-f01c-4d33-ac40-4c5f9c2b6eab",
+					"modele": "Déterminer la raison d'une suite arithmétique"
+				},
+				{
+					"templateId": "8d4e5302-a133-441d-a618-69abb9cb4b63",
+					"modele": "Lire le premier terme et la raison sur un graphique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c23840b6-f01c-4d33-ac40-4c5f9c2b6eab",
+					"modele": "Déterminer la raison d'une suite arithmétique"
+				},
+				{
+					"templateId": "8d4e5302-a133-441d-a618-69abb9cb4b63",
+					"modele": "Lire le premier terme et la raison sur un graphique"
+				},
+				{
+					"templateId": "3a0720ae-4929-4db4-8f06-bf92bf13baca",
+					"modele": "Trouver la raison d'une suite arithmétique"
+				}
+			]
+		},
+		{
+			"content": "Exprimer le terme général d'une suite arithmétique en fonction de n",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "65e96f31-31fe-4c2b-b894-e689b998b849",
+					"modele": "Terme général d'une suite arithmétique"
+				},
+				{
+					"templateId": "373fc5b4-63af-409d-a1b9-1320ae9b3b75",
+					"modele": "Terme général d'une suite arithmétique"
+				},
+				{
+					"templateId": "0af4bf32-b97e-493d-bea4-917b6bbdf6f2",
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ad77ee99-5b4c-462f-8fe4-a88666db6dd4",
+					"modele": "Écrire le terme général d'une suite arithmétique : cas 1"
+				},
+				{
+					"templateId": "c5b892da-0c17-43c8-bc16-04ade0938771",
+					"modele": "Écrire le terme général d'une suite arithmétique : cas 2"
+				},
+				{
+					"templateId": "eab3089a-787e-4ccf-8264-617a2a56f23d",
+					"modele": "Écrire le terme général d'une suite arithmétique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer n'importe quel terme d'une suite arithmétique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "7247dbb0-eeb4-49f0-9c54-4b6ce26f2db8",
+					"modele": "Calculer un terme d'une suite arithmétique"
+				},
+				{
+					"templateId": "337d31c3-5d6b-4bd0-b9da-f025ddb26145",
+					"modele": "Calculer un terme d'une suite arithmétique"
+				},
+				{
+					"templateId": "8ed02829-51de-40e2-af77-8fa47d01ea98",
+					"modele": "Calculer un terme d'une suite arithmétique"
+				},
+				{
+					"templateId": "a8b51d16-261f-4acd-a2c2-933d3ea9bab5",
+					"modele": "Calculer un terme d'une suite arithmétique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8ed02829-51de-40e2-af77-8fa47d01ea98",
+					"modele": "Calculer un terme d'une suite arithmétique"
+				},
+				{
+					"templateId": "5844f452-80eb-4650-b02c-225144e25b35",
+					"modele": "Calculer un terme d'une suite arithmétique : cas 1"
+				},
+				{
+					"templateId": "1da60cc6-b156-4c94-af30-14e758de75c7",
+					"modele": "Calculer un terme d'une suite arithmétique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner le sens de variation d'une suite arithmétique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "5cb7f6ce-8c71-4874-9b42-cd9afd4a1c29",
+					"modele": "Sens de variation d'une suite arithmétique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "306b2644-acec-49ef-84f0-8ca167dd5c5c",
+					"modele": "Trouver le sens de variation d'une suite arithmétique : cas 1"
+				},
+				{
+					"templateId": "e953e528-a569-4308-9ae7-68442825787a",
+					"modele": "Trouver le sens de variation d'une suite arithmétique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Relier une suite arithmétique à une fonction affine",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "bd27e002-ca19-444e-948b-f8ed4fc8bbb5",
+					"modele": "Suite arithmétique et fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "baffdda7-8bd0-4bfe-ab8a-2ef52c093784",
+					"modele": "Passer d'une droite à une suite arithmétique"
+				},
+				{
+					"templateId": "43dfabd8-4439-4cd6-b4a4-476555c6af52",
+					"modele": "Passer d'une suite arithmétique à une droite"
+				}
+			]
+		},
+		{
+			"content": "Calculer une somme de termes consécutifs d'une suite arithmétique",
+			"group_name": "Suites arithmétiques",
+			"entrainer": [
+				{
+					"templateId": "ef807ee9-f95b-469a-a6a8-4232e933b4c6",
+					"modele": "Somme des premiers entiers"
+				},
+				{
+					"templateId": "252e85d9-3493-49b4-bc3b-6ca1462077e3",
+					"modele": "Cours : nombre de termes d'une somme"
+				},
+				{
+					"templateId": "d5f82a95-cfa5-4c8e-94ac-b43002221657",
+					"modele": "Cours : quelle formule pour une somme de termes d'une suite arithmétique ?"
+				},
+				{
+					"templateId": "44b32cad-1803-4ff2-a649-4c502610b43c",
+					"modele": "Somme de termes consécutifs d'une suite arithmétique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ef807ee9-f95b-469a-a6a8-4232e933b4c6",
+					"modele": "Somme des premiers entiers"
+				},
+				{
+					"templateId": "6ccc9e6a-55e9-4c78-88b7-90ce4e9510a5",
+					"modele": "Calculer une somme de termes d'une suite arithmétique : cas 1"
+				},
+				{
+					"templateId": "876626f7-7f3d-4fe6-8d3d-c13a5183bcf3",
+					"modele": "Calculer une somme de termes d'une suite arithmétique : cas 2"
+				},
+				{
+					"templateId": "e68e0fd1-21a8-4df0-a7e2-9ba390993931",
+					"modele": "Calculer une somme de termes d'une suite arithmétique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître une suite géométrique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "fcf1057e-da6f-40ce-b40d-5a66830d44b9",
+					"modele": "Reconnaître une suite géométrique à partir de ses premiers termes"
+				},
+				{
+					"templateId": "cea65372-59a4-48b7-adeb-ffd56d6cf8d1",
+					"modele": "Reconnaître une suite géométrique à partir de sa relation de récurrence"
+				},
+				{
+					"templateId": "84114cb2-cb00-4526-a9d3-a03a3a15976b",
+					"modele": "Reconnaître une suite géométrique à partir de sa forme explicite"
+				},
+				{
+					"templateId": "d1010214-1537-4b3d-9b99-1b3718a5d981",
+					"modele": "Reconnaître une suite géométrique sur un nuage de points"
+				},
+				{
+					"templateId": "a43de156-28a4-4a65-90d9-97c5f2deee18",
+					"modele": "Cours : trouver l'erreur (suite géométrique)"
+				},
+				{
+					"templateId": "e5bcf304-ea9f-4add-971f-21678964a97b",
+					"modele": "Méthode : montrer qu'une suite n'est pas géométrique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a8b03ac3-edb4-4cbc-b0a1-a4b697ab6a7b",
+					"modele": "Reconnaître les suites géométriques : cas 1"
+				},
+				{
+					"templateId": "f379c24a-ae55-4ffb-adf6-7671e94edb18",
+					"modele": "Reconnaître les suites géométriques : cas 2"
+				},
+				{
+					"templateId": "491b989a-0682-42ee-b015-d1b3634cf20a",
+					"modele": "Reconnaître les suites géométriques : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la raison d'une suite géométrique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "349e1be5-65c5-49ce-b8e5-627a0c4a0bf5",
+					"modele": "Déterminer la raison d'une suite géométrique"
+				},
+				{
+					"templateId": "85afd455-84a0-4caa-82c0-36840b19a219",
+					"modele": "Déterminer la raison d'une suite géométrique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "349e1be5-65c5-49ce-b8e5-627a0c4a0bf5",
+					"modele": "Déterminer la raison d'une suite géométrique"
+				},
+				{
+					"templateId": "fa0fdde8-e92d-45c9-a598-44ecbb5ec62f",
+					"modele": "Trouver la raison d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "92a02bba-caf7-4820-89e6-4afd04178fa5",
+					"modele": "Trouver la raison d'une suite géométrique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Exprimer le terme général d'une suite géométrique en fonction de n",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "e67b1cbd-3a00-4379-bb4c-5a39ddff360f",
+					"modele": "Terme général d'une suite géométrique"
+				},
+				{
+					"templateId": "eca755e6-dd1f-4a49-996d-88168fcfc4e5",
+					"modele": "Terme général d'une suite géométrique"
+				},
+				{
+					"templateId": "fc921674-ee4f-488c-9fe4-5598795c0508",
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes"
+				},
+				{
+					"templateId": "95c38330-063f-4ade-b1ae-152b84bce20f",
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "49081340-4d14-4ba4-97ac-45395014a85d",
+					"modele": "Écrire le terme général d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "c1d86ac4-c0e5-4fca-8e56-1d26771db007",
+					"modele": "Écrire le terme général d'une suite géométrique : cas 2"
+				},
+				{
+					"templateId": "3f287b6c-40ad-4583-8497-c17fce588de9",
+					"modele": "Écrire le terme général d'une suite géométrique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer n'importe quel terme d'une suite géométrique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "ab4d55f7-d89d-4629-a60e-4ab880ff155c",
+					"modele": "Calculer un terme d'une suite géométrique"
+				},
+				{
+					"templateId": "279cf28f-a9e9-4c15-bd00-adbb9442c9bd",
+					"modele": "Calculer un terme d'une suite géométrique"
+				},
+				{
+					"templateId": "727fb88a-0cb7-4937-88c7-c522dffe04f4",
+					"modele": "Calculer un terme d'une suite géométrique"
+				},
+				{
+					"templateId": "cf51cb93-c89b-477d-bfed-eb3cffae5edf",
+					"modele": "Calculer un terme d'une suite géométrique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "43f8fc94-50c0-4a27-a62f-0efee4d5ea87",
+					"modele": "Calculer un terme d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "4328b604-f5ab-4d83-bc7e-0936aa274a9f",
+					"modele": "Calculer un terme d'une suite géométrique : cas 2"
+				},
+				{
+					"templateId": "8c24fc25-49c6-44ab-b666-f7b068a4a60f",
+					"modele": "Calculer un terme d'une suite géométrique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Donner le sens de variation d'une suite géométrique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "5042401b-ceb0-4dc2-aa48-b83e90ee4bf2",
+					"modele": "Sens de variation d'une suite géométrique de raison positive"
+				},
+				{
+					"templateId": "2938b16b-952e-4700-95eb-628bf1260c64",
+					"modele": "Sens de variation d'une suite géométrique, quelle que soit sa raison"
+				},
+				{
+					"templateId": "97088e3d-75fc-4936-bbf8-857227661b45",
+					"modele": "Cours : quand une suite géométrique est-elle croissante ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "acdf2fc5-4f42-40cb-8168-9b145783c50c",
+					"modele": "Trouver le sens de variation d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "8f108f06-a8b5-48ff-9b8d-2777de955064",
+					"modele": "Trouver le sens de variation d'une suite géométrique : cas 2"
+				},
+				{
+					"templateId": "c252e755-716b-40ee-9fee-33451daa0c2b",
+					"modele": "Trouver le sens de variation d'une suite géométrique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une somme de termes consécutifs d'une suite géométrique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "e7cfe442-6653-4f97-a74e-08b8853d3305",
+					"modele": "Somme des puissances successives de q"
+				},
+				{
+					"templateId": "252e85d9-3493-49b4-bc3b-6ca1462077e3",
+					"modele": "Cours : nombre de termes d'une somme"
+				},
+				{
+					"templateId": "df2538e5-7d2f-4474-83f1-c139f4719981",
+					"modele": "Cours : quelle formule pour une somme de termes d'une suite géométrique ?"
+				},
+				{
+					"templateId": "b72fae4a-f8c1-4758-a4d7-9a7523cda877",
+					"modele": "Somme de termes consécutifs d'une suite géométrique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e7cfe442-6653-4f97-a74e-08b8853d3305",
+					"modele": "Somme des puissances successives de q"
+				},
+				{
+					"templateId": "a5749d8f-03e9-4190-a0ca-a5a46e7b0cfa",
+					"modele": "Calculer une somme de termes d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "4b203a52-9733-4307-b746-bbb9826c25a3",
+					"modele": "Calculer une somme de termes d'une suite géométrique : cas 2"
+				},
+				{
+					"templateId": "9c71e36a-36bd-47cc-93c6-d894b7a684f0",
+					"modele": "Calculer une somme de termes d'une suite géométrique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si une situation se modélise par une suite arithmétique, géométrique, ou ni l'une ni l'autre",
+			"group_name": "Modéliser une évolution",
+			"entrainer": [
+				{
+					"templateId": "bb7ea1ae-e8dc-4ada-8305-384584d81e71",
+					"modele": "Cours : croissance linéaire ou exponentielle"
+				},
+				{
+					"templateId": "5dadd081-d6ba-4df6-be07-d42f4a27ade2",
+					"modele": "Cours : arithmétique ou géométrique ? (situation)"
+				},
+				{
+					"templateId": "c90fa022-9493-4812-adb7-c785babee9d4",
+					"modele": "Intérêts simples ou composés : nature de la suite"
+				},
+				{
+					"templateId": "70ace26c-f114-484c-96f2-9030d39cd923",
+					"modele": "Méthode : modéliser des relevés, différences ou quotients ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "36ca5001-9c4b-44f5-bb52-8b603ea28449",
+					"modele": "Reconnaître le type de suite de quatre situations"
+				},
+				{
+					"templateId": "381b8f53-2524-4dee-b8a2-2252f0e5f19e",
+					"modele": "Reconnaître le type de suite d'un tableau de relevés"
+				}
+			]
+		},
+		{
+			"content": "Passer d'un pourcentage d'évolution à la raison d'une suite géométrique, et inversement",
+			"group_name": "Modéliser une évolution",
+			"entrainer": [
+				{
+					"templateId": "cd8ec0e7-d454-44ce-9139-9c4e0a7e9252",
+					"modele": "Cours : coefficient multiplicateur d'une évolution"
+				},
+				{
+					"templateId": "aeb1389d-0805-4421-9b25-1fcb4e4f4670",
+					"modele": "Évolution en pourcentage et suite géométrique"
+				},
+				{
+					"templateId": "b6753dff-47c1-40c6-8001-aebdf1e436d0",
+					"modele": "Évolution à taux constant"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "01b03726-f037-4d30-8928-7fd8af659b6b",
+					"modele": "Passer d'un pourcentage à une raison : cas 1"
+				},
+				{
+					"templateId": "ed83b73a-18cb-4bc6-9964-fece0b7a9c84",
+					"modele": "Passer d'un pourcentage à une raison : cas 2"
+				},
+				{
+					"templateId": "84f9823c-b49b-49f6-bc13-bb1fb275a2fc",
+					"modele": "Passer d'une raison à un pourcentage"
+				}
+			]
+		},
+		{
+			"content": "Calculer la valeur d'un placement à intérêts simples ou composés",
+			"group_name": "Modéliser une évolution",
+			"entrainer": [
+				{
+					"templateId": "103cf8d9-a014-44d0-a4a0-08d94749a60e",
+					"modele": "Valeur d'un placement à intérêts simples"
+				},
+				{
+					"templateId": "27d77564-e109-4681-8a64-13a3ee1729cd",
+					"modele": "Valeur d'un placement à intérêts composés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "103cf8d9-a014-44d0-a4a0-08d94749a60e",
+					"modele": "Valeur d'un placement à intérêts simples"
+				},
+				{
+					"templateId": "27d77564-e109-4681-8a64-13a3ee1729cd",
+					"modele": "Valeur d'un placement à intérêts composés"
+				}
+			]
+		},
+		{
+			"content": "Calculer un total dans une situation concrète, avec une somme de termes",
+			"group_name": "Modéliser une évolution",
+			"entrainer": [
+				{
+					"templateId": "87a4c384-1de1-4430-959b-c654a58c43dc",
+					"modele": "Somme de termes d'une suite arithmétique en situation"
+				},
+				{
+					"templateId": "81fd9797-4e4d-4551-947d-1bfac58a45fa",
+					"modele": "Somme de termes d'une suite géométrique en situation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "87a4c384-1de1-4430-959b-c654a58c43dc",
+					"modele": "Somme de termes d'une suite arithmétique en situation"
+				},
+				{
+					"templateId": "81fd9797-4e4d-4551-947d-1bfac58a45fa",
+					"modele": "Somme de termes d'une suite géométrique en situation"
+				},
+				{
+					"templateId": "10464606-8a91-443e-af15-cd66c0f09b09",
+					"modele": "Calculer un total avec une évolution en pourcentage"
+				}
+			]
+		},
+		{
+			"content": "Comparer une évolution à accroissement constant et une évolution à taux constant",
+			"group_name": "Modéliser une évolution",
+			"entrainer": [
+				{
+					"templateId": "98c3f740-1fae-440f-a5d1-142a85029a36",
+					"modele": "Évolution à accroissement constant"
+				},
+				{
+					"templateId": "4057b985-53e1-4849-bca2-005881e0c74b",
+					"modele": "Comparer une évolution linéaire et une évolution exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4057b985-53e1-4849-bca2-005881e0c74b",
+					"modele": "Comparer une évolution linéaire et une évolution exponentielle"
+				}
+			]
+		},
+		{
+			"content": "Repérer un « pour tout » ou un « il existe » sous-entendu dans une phrase",
+			"group_name": "Logique et listes en Python",
+			"entrainer": [
+				{
+					"templateId": "61d0571e-b6f3-413b-9272-3539b8a55708",
+					"modele": "Propositions « pour tout »"
+				},
+				{
+					"templateId": "24fd6a10-7843-4b7c-9e7c-7a05b1696bc9",
+					"modele": "Propositions « il existe »"
+				},
+				{
+					"templateId": "dd9a33b7-6b33-441f-8db2-05b30aa4bd39",
+					"modele": "Quantification implicite"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cb222699-7e35-48ee-98a3-a7eb0602815b",
+					"modele": "Retrouver le « pour tout » caché dans une phrase"
+				},
+				{
+					"templateId": "25449f2b-3d06-4bde-9a74-3534ecedcb55",
+					"modele": "Reconnaître un « pour tout » ou un « il existe » caché"
+				},
+				{
+					"templateId": "5be54667-7b4e-4859-b4c0-ddd482dc0fd9",
+					"modele": "Choisir un contre-exemple"
+				}
+			]
+		},
+		{
+			"content": "Écrire la négation d'une proposition avec « pour tout » ou « il existe »",
+			"group_name": "Logique et listes en Python",
+			"entrainer": [
+				{
+					"templateId": "0ab3faa5-a660-4841-9a5f-6563458d2489",
+					"modele": "Nier une proposition"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cf2473fc-ded4-4524-afad-9e668ec81ee4",
+					"modele": "Écrire la négation d'une proposition : cas 1"
+				},
+				{
+					"templateId": "8020090c-69e4-4f13-8552-1842d77cd6f8",
+					"modele": "Écrire la négation d'une proposition : cas 2"
+				},
+				{
+					"templateId": "a8acd922-bc37-4a6f-b8c1-233bc655cd00",
+					"modele": "Écrire la négation d'une proposition : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Créer une liste en Python",
+			"group_name": "Logique et listes en Python",
+			"entrainer": [
+				{
+					"templateId": "344a2248-3f01-4b9e-8bd7-6fcb8537221a",
+					"modele": "Liste en extension"
+				},
+				{
+					"templateId": "63849c41-cd39-4bd0-98e9-acba106f231e",
+					"modele": "Liste par ajouts successifs"
+				},
+				{
+					"templateId": "5d17692b-397d-4de1-8629-fe5c5a5cc73b",
+					"modele": "Liste en compréhension"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2190563d-fbee-4af9-9f08-164fe7bb4987",
+					"modele": "Écrire une liste en extension en Python"
+				},
+				{
+					"templateId": "359d806a-9fa5-4afe-854d-b73dc18575fc",
+					"modele": "Construire une liste par ajouts successifs en Python"
+				},
+				{
+					"templateId": "bfa71107-1b55-4abc-b332-ff6db285b432",
+					"modele": "Écrire une liste en compréhension en Python"
+				}
+			]
+		},
+		{
+			"content": "Modifier les éléments d'une liste en Python",
+			"group_name": "Logique et listes en Python",
+			"entrainer": [
+				{
+					"templateId": "de42b303-0c6b-4e54-9c1e-61d8a5d4fd6b",
+					"modele": "Éléments et indices d'une liste"
+				},
+				{
+					"templateId": "372b299a-b388-4c39-ab25-3c6d70639a7c",
+					"modele": "Modifier les éléments d'une liste en Python"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "de42b303-0c6b-4e54-9c1e-61d8a5d4fd6b",
+					"modele": "Éléments et indices d'une liste"
+				},
+				{
+					"templateId": "372b299a-b388-4c39-ab25-3c6d70639a7c",
+					"modele": "Modifier les éléments d'une liste en Python"
+				}
+			]
+		},
+		{
+			"content": "Parcourir une liste en Python pour compter, additionner ou chercher un élément",
+			"group_name": "Logique et listes en Python",
+			"entrainer": [
+				{
+					"templateId": "051ff81f-69df-475a-89d6-6eca7a225efa",
+					"modele": "Itérer sur les éléments d'une liste"
+				},
+				{
+					"templateId": "2f7d637b-c49c-41bd-811d-dcaad76f52b3",
+					"modele": "Parcourir une liste par ses indices"
+				},
+				{
+					"templateId": "11d71cdb-971d-47a0-85c5-c9bbb509c8cf",
+					"modele": "Itérer sur les éléments d'une liste en Python"
+				},
+				{
+					"templateId": "663021b5-0e52-46ab-a94f-cac1a2ec5b01",
+					"modele": "Parcourir une liste par ses indices en Python"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "378b6012-e680-429a-8792-ac2f67ac420b",
+					"modele": "Écrire un parcours de liste : cas 1"
+				},
+				{
+					"templateId": "67000335-3285-4cae-b6e9-fa725967e7d1",
+					"modele": "Écrire un parcours de liste : cas 2"
+				},
+				{
+					"templateId": "3c93b457-dc4e-426f-8855-78e1473dabfa",
+					"modele": "Écrire un parcours de liste : cas 3"
+				}
+			]
+		}
+	]
+}

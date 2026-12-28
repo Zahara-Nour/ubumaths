@@ -2,22 +2,16 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 86 modèles neufs sont écrits
-  (`scripts/questions/1spe-objectifs-suites-<groupe>/`, produits par `docs/wip/questions/objectifs-suites-<groupe>.py`),
-  specs vertes, simulation contre la prod sans refus, 86 modèles vus à l'écran en base locale (172 variations, une
-  réponse juste jouée pour six types de saisie).
-- **Prochaine action** : PR #4756 mergée et migration de rangement en prod (2026-12-28, 86 modèles rangés, tagués, en
-  brouillon). Lire les verdicts dans `question_template_reviews`, corriger les « À revoir » (`--mettre-a-jour`), simuler
-  `publier-lot.ts` sur les six dossiers, puis étape 4 (fichier d'objectifs).
-- **En attente de David** : la relecture des 86 brouillons, trois adresses :
-  [Suites](https://www.chiph.re/dev/modeles?statut=draft&verdict=sans&noeud=1_SPE~bfe69202-e5bb-4f9b-9f5e-6ce92f176542) (77, plus un ancien brouillon),
-  [Logique](https://www.chiph.re/dev/modeles?statut=draft&verdict=sans&noeud=1_SPE~06ff2476-e4f4-4aab-9673-fc88c4f7aac1) (6),
-  [Listes Python](https://www.chiph.re/dev/modeles?statut=draft&verdict=sans&noeud=1_SPE~f104427e-c80c-4880-b58a-c7364d3eeaa2) (3).
-- **À dire à la relecture** : O32b coche les phrases qui veulent dire « pour tout » ou « il existe » au lieu de les
-  associer (le bloc `associer` exige trois étiquettes).
-- **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
-  Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
+- **État** (2026-12-28) : étapes 1 à 3 finies, les 86 modèles neufs sont relus (accord d'ensemble de David, aucun verdict
+  en base) et publiés en prod. Étape 4 : `scripts/objectifs/chapitres/1_SPE-suites.json` écrit (36 objectifs, 189
+  modèles), simulation sans refus.
+- **Prochaine action** : après le `--publier` de David, vérifier en base (36 objectifs, 6 groupes, ordre, section « Les
+  exercices »), relancer sans `--publier` (« conformes »), puis étape 5 (retrait des séries).
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis valider le retrait de 12 séries :
+  les 10 « Applications » (sauf « Seuil ») et les 2 « Problèmes ». Restent 24 séries.
+- **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie). Les
+  36 séries sont déjà publiées dans ces 2 classes : les 12 retirées du modèle y resteront.
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
