@@ -2,20 +2,17 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies (validées par David le 2026-12-28). Étape 3 : les 61 modèles sont en prod en
-  **brouillon**, rangés et tagués (#4752, #4755, migration `20261228060321` appliquée et vérifiée le 2026-12-28).
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger ce qui est « À revoir », simuler
-  puis faire publier les 6 lots par David (`publier-lot.ts --publier`) ; ensuite étape 4.
-- **En attente de David** : la relecture des 61 brouillons, en quatre adresses :
-  - conditionnelles et arbres à compléter (13) : <https://www.chiph.re/dev/modeles?statut=draft&noeud=2~87b911ae-e40a-4459-b9cc-a6fd1115c8b2>
-  - probabilités totales, indépendance, répétitions (24) : <https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~87b911ae-e40a-4459-b9cc-a6fd1115c8b2>
-  - variables aléatoires, lois, espérance (17) : <https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~40a7c860-8472-4303-a39d-34980fa8a200>
-  - simulations et échantillons (7) : <https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~392180f1-d2ad-492b-bec2-6a70380a9818>
+- **État** : étapes 1 à 3 finies, les 61 modèles publiés le 2026-12-28. Étape 4 : fichier
+  `scripts/objectifs/chapitres/1_SPE-quantifier-le-hasard.json` (33 objectifs, 132 modèles, 9 séries remplacées),
+  simulation verte. Retrait des 9 séries et série « Pour aller plus loin » validés par David le 2026-12-28.
+- **Prochaine action** : après le merge, trois commandes de David, dans cet ordre : `creer-objectifs-chapitre.ts --publier`,
+  `creer-series-chapitre.ts --publier --sans-publier` (série « Pour aller plus loin » ; son id s'écrit dans le fichier, à
+  commiter), `retirer-series-remplacees.ts --publier`. Puis vérifier en base, et étape 6.
+- **En attente de David** : rien avant le merge.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
-- **Worktree** : retiré au merge ; en rouvrir un du même nom (`../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`) pour
-  la suite. Démarche : skill `/objectifs-chapitre`, gabarit
-  [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
+  `feat/objectifs-1spe-quantifier-le-hasard-fichier`. Démarche : skill `/objectifs-chapitre`.
 
 ## Relevé en prod (2026-12-28, lecture seule)
 
@@ -243,3 +240,10 @@ quelle valeur, sinon une réponse juste écrite autrement serait refusée.
 - Points de Seconde (2-390, 2-393, 2-395, 2-396) pour les objectifs 1 à 5 : aucun point de 1re spé sur ces notions ;
   ces modèles ont les niveaux `2` et `1_SPE`.
 - Non joués à l'écran : 52 modèles (vus, et jugés par leurs réponses de contrôle, mais sans saisie dans la page).
+
+## Étape 5 : séries (validé par David le 2026-12-28)
+
+- Retirées du modèle de chapitre : les 7 Applications et les 2 Problèmes. Aucune évaluation, aucun devoir, aucun autre
+  chapitre ne s'en sert ; publiées dans les 2 classes, elles y **restent**.
+- Créée : « Pour aller plus loin », avec les trois approfondissements que les objectifs ne prennent pas (`b535b8fd`,
+  `4bd92a32`, `69b52906`). Non publiée dans les classes (`--sans-publier`) : elles ont déjà ces questions.
