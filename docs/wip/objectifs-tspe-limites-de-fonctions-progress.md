@@ -1,16 +1,17 @@
 ---
 title: Objectifs de « Décrire le comportement aux bords » (Tle spé)
 date: 2026-12-28
-status: étape 1, liste proposée, à valider par David
+status: étape 1 validée ; étape 2, paquets du premier groupe proposés
 ---
 
 # Objectifs du chapitre « Décrire le comportement aux bords : les limites de fonctions » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé fait, liste de 22 objectifs proposée le 2026-12-28, pas encore validée.
-- **Prochaine action** : après l'accord de David, étape 2, les deux paquets, groupe par groupe.
-- **En attente de David** : valider la liste ci-dessous.
+- **État** : étape 1 validée par David le 2026-12-28 (22 objectifs). Étape 2 : paquets de « Lire des limites et des
+  asymptotes » proposés, pas encore validés.
+- **Prochaine action** : après l'accord de David, proposer les paquets de « Calculer une limite ».
+- **En attente de David** : valider les paquets du premier groupe.
 - **Pièges** : `6d611634`, `806c10f4`, `04ec9518` et `a4d8dc52` ont aussi le niveau Tle complémentaires : ne pas les
   découper sur place. `tspe-suites` est mené en parallèle : ses objectifs 8, 10, 16 et 17 portent sur les limites de suites.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions`.
@@ -24,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Aucun modèle publié trouvé en Tle spé pour : lire sur une courbe une limite en un point ; associer une courbe à des
   limites. `ba9f0b21` (tableau de variations complet, limites comprises) n'a que le niveau Tle complémentaires.
 
-## Étape 1 : la liste (proposée le 2026-12-28)
+## Étape 1 : la liste (validée par David le 2026-12-28, telle quelle)
 
 **Lire des limites et des asymptotes**
 
@@ -87,5 +88,27 @@ Attendus sans objectif ici :
 Approfondissements, donc jamais objectifs : 406 (asymptotes obliques), 584 (branches infinies). La série « Pour aller plus
 loin » reste.
 
-Quantité conjuguée (`ec040806`) : absente du BO. Proposé : pas d'objectif, le modèle reste publié et peut servir à
+Quantité conjuguée (`ec040806`) : absente du BO. Pas d'objectif, le modèle reste publié et sert à
 l'entraînement de l'objectif 18.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N)
+
+**Lire des limites et des asymptotes : proposé le 2026-12-28.** 9 modèles à créer. `1b97da49`, `5ab2aee2` et `a4d8dc52`
+servent aussi à des séries de Tle complémentaires : repris tels quels.
+
+1. Lire les limites sur une courbe
+   - M'entraîner : `1b97da49`, `5ab2aee2`, et le modèle neuf « de part et d'autre d'un nombre ».
+   - Me tester, à créer : limites en −∞ **et** en +∞ sur la même courbe, l'une finie, l'autre infinie ; limites à gauche et à
+     droite d'un nombre.
+2. Lire les limites dans un tableau de variations
+   - M'entraîner et me tester, à créer : tableau sur ℝ, avec un extremum à ne pas prendre pour une limite ; tableau avec une
+     valeur interdite (à gauche, à droite, en ±∞).
+3. Équation d'une asymptote à partir d'une limite
+   - M'entraîner : `a4d8dc52`, `072cd561`.
+   - Me tester, à créer, sans dire « horizontale » ni « verticale » : limite finie en l'infini (tiré de v1) ; limite infinie
+     en un nombre (tiré de v2) ; la limite donne-t-elle une asymptote, et laquelle (tiré de v7).
+4. Reconnaître la courbe
+   - M'entraîner et me tester, à créer, quatre courbes proposées : limites en −∞ et en +∞ données ; limites à gauche et à
+     droite d'un nombre, et en l'infini.
