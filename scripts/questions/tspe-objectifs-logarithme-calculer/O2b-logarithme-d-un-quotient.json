@@ -1,0 +1,289 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+		"point": "TSPE-444"
+	},
+	"title": "Exprimer un logarithme en fonction d'autres : cas 2",
+	"description": "Logarithme d'un quotient ou d'un inverse.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\ln\\left(\\dfrac{ {{eval:a^p}} }{ {{eval:b^q}} }\\right)=?\\ln {{a}}+?\\ln {{b}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				}
+			],
+			"conditions": ["a != b", "p != q", "a^p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Exposants échangés",
+							"message": "C'est l'exposant de l'autre nombre."
+						},
+						{
+							"answer": "{{eval:a^p}}",
+							"label": "Puissance au lieu de l'exposant",
+							"message": "$\\ln\\left({{a}}^{n}\\right)=n\\ln {{a}}$ : c'est l'exposant qui passe devant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Signe oublié",
+							"message": "Au dénominateur, l'exposant passe devant avec un signe moins."
+						},
+						{
+							"answer": "{{eval:-b^q}}",
+							"label": "Puissance au lieu de l'exposant",
+							"message": "C'est l'exposant de ${{b}}$ qui passe devant $\\ln {{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left(\\dfrac{ {{eval:a^p}} }{ {{eval:b^q}} }\\right)=\\ln\\left({{a}}^{ {{p}} }\\right)-\\ln\\left({{b}}{{if:q==1||^{ {{q}} }}}\\right)$.",
+					"$\\ln\\left(\\dfrac{ {{eval:a^p}} }{ {{eval:b^q}} }\\right)={{p}}\\ln {{a}}-{{if:q==1||{{q}}}}\\ln {{b}}$."
+				]
+			},
+			"hint": "Le logarithme d'un quotient est une différence. Écris ensuite chaque nombre comme une puissance."
+		},
+		{
+			"statement": "$$\\ln\\left(\\dfrac{ 1 }{ {{eval:a^p*b^q}} }\\right)=?\\ln {{a}}+?\\ln {{b}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				}
+			],
+			"conditions": ["a != b", "p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Signe oublié",
+							"message": "Le logarithme d'un inverse est l'opposé du logarithme."
+						},
+						{
+							"answer": "{{eval:-q}}",
+							"label": "Exposants échangés",
+							"message": "C'est l'exposant de l'autre nombre."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Signe oublié",
+							"message": "Le signe moins porte sur les deux termes."
+						},
+						{
+							"answer": "{{eval:-p}}",
+							"label": "Exposants échangés",
+							"message": "C'est l'exposant de l'autre nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left(\\dfrac{ 1 }{ {{eval:a^p*b^q}} }\\right)=-\\ln {{eval:a^p*b^q}}$ et ${{eval:a^p*b^q}}={{a}}^{ {{p}} }\\times {{b}}{{if:q==1||^{ {{q}} }}}$.",
+					"$-\\ln {{eval:a^p*b^q}}=-{{p}}\\ln {{a}}-{{if:q==1||{{q}}}}\\ln {{b}}$."
+				]
+			},
+			"hint": "Le logarithme d'un inverse est l'opposé du logarithme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["3", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de l'autre nombre."
+			}
+		},
+		{
+			"description": "Puissance au lieu de l'exposant (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["8", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln\\left(2^{n}\\right)=n\\ln 2$ : c'est l'exposant qui passe devant."
+			}
+		},
+		{
+			"description": "Signe oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au dénominateur, l'exposant passe devant avec un signe moins."
+			}
+		},
+		{
+			"description": "Puissance au lieu de l'exposant (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["3", "-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de $3$ qui passe devant $\\ln 3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["-3", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["3", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le logarithme d'un inverse est l'opposé du logarithme."
+			}
+		},
+		{
+			"description": "Exposants échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de l'autre nombre."
+			}
+		},
+		{
+			"description": "Signe oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["-3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur les deux termes."
+			}
+		},
+		{
+			"description": "Exposants échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "3",
+				"q": "2"
+			},
+			"answers": ["-3", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de l'autre nombre."
+			}
+		}
+	]
+}

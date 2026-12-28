@@ -1,0 +1,333 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+		"point": "TSPE-444"
+	},
+	"title": "Écrire sous la forme d'un seul logarithme : cas 1",
+	"description": "Somme et différence de logarithmes de nombres.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$${{n}}\\ln {{a}}+\\ln {{b}}-\\ln {{c}}=\\ln(?)$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..3"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:c*m"
+				}
+			],
+			"conditions": ["a^n != n*a", "a^n*m != a^n+b-c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^n*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*a*m}}",
+							"label": "Coefficient multiplié",
+							"message": "${{n}}\\ln {{a}}$ est le logarithme de ${{a}}^{ {{n}} }$, pas de ${{n}}\\times {{a}}$."
+						},
+						{
+							"answer": "{{eval:a^n+b-c}}",
+							"label": "Somme gardée",
+							"message": "Une somme de logarithmes est le logarithme d'un produit, une différence celui d'un quotient."
+						},
+						{
+							"answer": "{{eval:a^n*b}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par ${{c}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\ln {{a}}=\\ln\\left({{a}}^{ {{n}} }\\right)=\\ln {{eval:a^n}}$.",
+					"$\\ln {{eval:a^n}}+\\ln {{b}}-\\ln {{c}}=\\ln\\left(\\dfrac{ {{eval:a^n}}\\times {{b}} }{ {{c}} }\\right)=\\ln {{eval:a^n*m}}$."
+				]
+			},
+			"hint": "Fais d'abord entrer les coefficients : $n\\ln a=\\ln\\left(a^{n}\\right)$. Une somme donne un produit, une différence un quotient."
+		},
+		{
+			"statement": "$$\\ln {{b}}-{{n}}\\ln {{a}}=\\ln(?)$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..3"
+				},
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "5|7|11|13"
+				}
+			],
+			"conditions": ["a^n != n*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{b}} }{ {{eval:a^n}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{b}} }{ {{eval:n*a}} }",
+							"label": "Coefficient multiplié",
+							"message": "${{n}}\\ln {{a}}$ est le logarithme de ${{a}}^{ {{n}} }$, pas de ${{n}}\\times {{a}}$."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:a^n}} }{ {{b}} }",
+							"label": "Quotient inversé",
+							"message": "$\\ln A-\\ln B=\\ln\\dfrac{A}{B}$ : le nombre soustrait va au dénominateur."
+						},
+						{
+							"answer": "{{eval:a^n*b}}",
+							"label": "Produit",
+							"message": "Une différence de logarithmes est le logarithme d'un quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\ln {{a}}=\\ln\\left({{a}}^{ {{n}} }\\right)=\\ln {{eval:a^n}}$.",
+					"$\\ln {{b}}-\\ln {{eval:a^n}}=\\ln\\left(\\dfrac{ {{b}} }{ {{eval:a^n}} }\\right)$."
+				]
+			},
+			"hint": "Fais d'abord entrer les coefficients : $n\\ln a=\\ln\\left(a^{n}\\right)$. Une somme donne un produit, une différence un quotient."
+		},
+		{
+			"statement": "$$\\dfrac{1}{2}\\ln {{eval:a^2}}+\\ln {{b}}=\\ln(?)$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2*b}}",
+							"label": "Un demi oublié",
+							"message": "$\\dfrac{1}{2}\\ln A=\\ln\\sqrt{A}$ : prends d'abord la racine carrée."
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Somme gardée",
+							"message": "Une somme de logarithmes est le logarithme d'un produit."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:a^2*b}} }{2}",
+							"label": "Moitié",
+							"message": "$\\dfrac{1}{2}\\ln A$ est le logarithme de $\\sqrt{A}$, pas de la moitié de $A$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{2}\\ln {{eval:a^2}}=\\ln\\sqrt{ {{eval:a^2}} }=\\ln {{a}}$.",
+					"$\\ln {{a}}+\\ln {{b}}=\\ln {{eval:a*b}}$."
+				]
+			},
+			"hint": "Fais d'abord entrer les coefficients : $n\\ln a=\\ln\\left(a^{n}\\right)$. Une somme donne un produit, une différence un quotient."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "3",
+				"c": "3",
+				"m": "5",
+				"b": "15"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "3",
+				"c": "3",
+				"m": "5",
+				"b": "15"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2\\ln 3$ est le logarithme de $3^2$, pas de $2\\times 3$."
+			}
+		},
+		{
+			"description": "Somme gardée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "3",
+				"c": "3",
+				"m": "5",
+				"b": "15"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme de logarithmes est le logarithme d'un produit, une différence celui d'un quotient."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "3",
+				"c": "3",
+				"m": "5",
+				"b": "15"
+			},
+			"answers": ["135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 5 }{ 9 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 5 }{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2\\ln 3$ est le logarithme de $3^2$, pas de $2\\times 3$."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 9 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln A-\\ln B=\\ln\\dfrac{A}{B}$ : le nombre soustrait va au dénominateur."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de logarithmes est le logarithme d'un quotient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un demi oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{2}\\ln A=\\ln\\sqrt{A}$ : prends d'abord la racine carrée."
+			}
+		},
+		{
+			"description": "Somme gardée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme de logarithmes est le logarithme d'un produit."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["\\dfrac{ 75 }{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{2}\\ln A$ est le logarithme de $\\sqrt{A}$, pas de la moitié de $A$."
+			}
+		}
+	]
+}

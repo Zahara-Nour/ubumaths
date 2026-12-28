@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+		"point": "TSPE-444"
+	},
+	"title": "Exprimer un logarithme en fonction d'autres : cas 1",
+	"description": "Logarithme d'un entier.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\ln {{eval:a^p*b^q}}=?\\ln {{a}}+?\\ln {{b}}$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				}
+			],
+			"conditions": ["a != b", "p != q", "a^p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Exposants échangés",
+							"message": "C'est l'exposant de l'autre nombre."
+						},
+						{
+							"answer": "{{eval:a^p}}",
+							"label": "Puissance au lieu de l'exposant",
+							"message": "$\\ln\\left({{a}}^{n}\\right)=n\\ln {{a}}$ : c'est l'exposant qui passe devant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Exposants échangés",
+							"message": "C'est l'exposant de l'autre nombre."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Nombre au lieu de l'exposant",
+							"message": "C'est l'exposant de ${{b}}$ qui passe devant $\\ln {{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^p*b^q}}={{a}}^{ {{p}} }\\times {{b}}{{if:q==1||^{ {{q}} }}}$.",
+					"$\\ln {{eval:a^p*b^q}}={{p}}\\ln {{a}}+{{if:q==1||{{q}}}}\\ln {{b}}$."
+				]
+			},
+			"hint": "Écris le nombre comme un produit de puissances de ${{a}}$ et de ${{b}}$."
+		},
+		{
+			"statement": "On pose $u=\\ln {{a}}$ et $v=\\ln {{b}}$.\n\n$$\\ln {{eval:a^p*b^q}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..2"
+				}
+			],
+			"conditions": ["a != b", "p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}u+{{if:q==1||{{q}}}}v",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}u+{{p}}v",
+							"label": "Exposants échangés",
+							"message": "Les exposants de ${{a}}$ et de ${{b}}$ sont échangés."
+						},
+						{
+							"answer": "u^{ {{p}} }v^{ {{q}} }",
+							"label": "Produit gardé",
+							"message": "Le logarithme transforme un produit en somme, et une puissance en multiple."
+						},
+						{
+							"answer": "{{eval:p+q}}uv",
+							"label": "Produit de logarithmes",
+							"message": "$\\ln(AB)=\\ln A+\\ln B$ : c'est une somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^p*b^q}}={{a}}^{ {{p}} }\\times {{b}}{{if:q==1||^{ {{q}} }}}$.",
+					"$\\ln {{eval:a^p*b^q}}={{p}}\\ln {{a}}+{{if:q==1||{{q}}}}\\ln {{b}}={{p}}u+{{if:q==1||{{q}}}}v$."
+				]
+			},
+			"hint": "Écris le nombre comme un produit de puissances de ${{a}}$ et de ${{b}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["4", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de l'autre nombre."
+			}
+		},
+		{
+			"description": "Puissance au lieu de l'exposant (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["16", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln\\left(2^{n}\\right)=n\\ln 2$ : c'est l'exposant qui passe devant."
+			}
+		},
+		{
+			"description": "Exposants échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de l'autre nombre."
+			}
+		},
+		{
+			"description": "Nombre au lieu de l'exposant (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de $3$ qui passe devant $\\ln 3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["4u+2v"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants échangés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["2u+4v"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants de $2$ et de $3$ sont échangés."
+			}
+		},
+		{
+			"description": "Produit gardé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["u^{ 4 }v^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le logarithme transforme un produit en somme, et une puissance en multiple."
+			}
+		},
+		{
+			"description": "Produit de logarithmes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"p": "4",
+				"q": "2"
+			},
+			"answers": ["6uv"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln(AB)=\\ln A+\\ln B$ : c'est une somme."
+			}
+		}
+	]
+}

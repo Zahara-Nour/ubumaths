@@ -1,0 +1,10 @@
+{
+	"$2\\ln 3$ est le logarithme de $3^{ 2 }$, pas de $2\\times 3$.": "$2\\ln 3$ est le logarithme de $3^2$, pas de $2\\times 3$.",
+	"$2\\ln x$ est le logarithme de $x^{ 2 }$.": "$2\\ln x$ est le logarithme de $x^2$.",
+	"$2\\ln A$ est le logarithme de $A^{ 2 }$.": "$2\\ln A$ est le logarithme de $A^2$.",
+	"La puissance $2$ multiplie l'exposant $3x$.": "La puissance $2$ multiplie l'exposant $3 x$.",
+	"$A^2-B^2=(A-B)(A+B)$ : le deuxième facteur est une somme.": "$A^2 - B^2 = \\left( A - B \\right) \\left( A + B \\right)$ : le deuxième facteur est une somme.",
+	"$9=3^2$ : c'est $3$ qui va dans la parenthèse.": "$9 = 3^2$ : c'est $3$ qui va dans la parenthèse.",
+	"Le premier terme laisse $3x$ dans la parenthèse.": "Le premier terme laisse $3 x$ dans la parenthèse.",
+	"$\\ln A$ n'est nul que pour $A=1$.": "$\\ln A$ n'est nul que pour $A = 1$."
+}

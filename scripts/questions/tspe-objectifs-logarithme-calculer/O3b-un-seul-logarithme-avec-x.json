@@ -1,0 +1,307 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > propriétés algébriques",
+		"point": "TSPE-444"
+	},
+	"title": "Écrire sous la forme d'un seul logarithme : cas 2",
+	"description": "Logarithmes d'expressions avec x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $x>0$.\n\n$${{n}}\\ln x-\\ln(x+{{a}})=\\ln(?)$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ x^{ {{n}} } }{ x+{{a}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{n}}x }{ x+{{a}} }",
+							"label": "Coefficient multiplié",
+							"message": "${{n}}\\ln x$ est le logarithme de $x^{ {{n}} }$."
+						},
+						{
+							"answer": "x^{ {{n}} }-x-{{a}}",
+							"label": "Différence gardée",
+							"message": "Une différence de logarithmes est le logarithme d'un quotient."
+						},
+						{
+							"answer": "\\dfrac{ x+{{a}} }{ x^{ {{n}} } }",
+							"label": "Quotient inversé",
+							"message": "L'expression soustraite va au dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\ln x=\\ln\\left(x^{ {{n}} }\\right)$.",
+					"$\\ln\\left(x^{ {{n}} }\\right)-\\ln(x+{{a}})=\\ln\\left(\\dfrac{ x^{ {{n}} } }{ x+{{a}} }\\right)$."
+				]
+			},
+			"hint": "Fais d'abord entrer les coefficients : $n\\ln a=\\ln\\left(a^{n}\\right)$. Une somme donne un produit, une différence un quotient."
+		},
+		{
+			"statement": "Soit $x>0$.\n\n$$\\ln x+{{n}}\\ln(x+{{a}})=\\ln(?)$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..3"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x\\left(x+{{a}}\\right)^{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "x+\\left(x+{{a}}\\right)^{ {{n}} }",
+							"label": "Somme gardée",
+							"message": "Une somme de logarithmes est le logarithme d'un produit."
+						},
+						{
+							"answer": "{{n}}x\\left(x+{{a}}\\right)",
+							"label": "Coefficient multiplié",
+							"message": "${{n}}\\ln A$ est le logarithme de $A^{ {{n}} }$."
+						},
+						{
+							"answer": "x\\left(x+{{a}}\\right)",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient ${{n}}$ devient un exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\ln(x+{{a}})=\\ln\\left((x+{{a}})^{ {{n}} }\\right)$.",
+					"La somme donne un produit : $\\ln\\left(x(x+{{a}})^{ {{n}} }\\right)$."
+				]
+			},
+			"hint": "Fais d'abord entrer les coefficients : $n\\ln a=\\ln\\left(a^{n}\\right)$. Une somme donne un produit, une différence un quotient."
+		},
+		{
+			"statement": "Soit $x>0$.\n\n$$\\ln(x+{{a}})-{{n}}\\ln x=\\ln(?)$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ x+{{a}} }{ x^{ {{n}} } }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ x+{{a}} }{ {{n}}x }",
+							"label": "Coefficient multiplié",
+							"message": "${{n}}\\ln x$ est le logarithme de $x^{ {{n}} }$."
+						},
+						{
+							"answer": "\\dfrac{ x^{ {{n}} } }{ x+{{a}} }",
+							"label": "Quotient inversé",
+							"message": "L'expression soustraite va au dénominateur."
+						},
+						{
+							"answer": "x^{ {{n}} }\\left(x+{{a}}\\right)",
+							"label": "Produit",
+							"message": "Une différence de logarithmes est le logarithme d'un quotient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}\\ln x=\\ln\\left(x^{ {{n}} }\\right)$.",
+					"$\\ln(x+{{a}})-\\ln\\left(x^{ {{n}} }\\right)=\\ln\\left(\\dfrac{ x+{{a}} }{ x^{ {{n}} } }\\right)$."
+				]
+			},
+			"hint": "Fais d'abord entrer les coefficients : $n\\ln a=\\ln\\left(a^{n}\\right)$. Une somme donne un produit, une différence un quotient."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "1"
+			},
+			"answers": ["\\dfrac{ x^{ 2 } }{ x+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient multiplié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "1"
+			},
+			"answers": ["\\dfrac{ 2x }{ x+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2\\ln x$ est le logarithme de $x^2$."
+			}
+		},
+		{
+			"description": "Différence gardée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "1"
+			},
+			"answers": ["x^{ 2 }-x-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de logarithmes est le logarithme d'un quotient."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"a": "1"
+			},
+			"answers": ["\\dfrac{ x+1 }{ x^{ 2 } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'expression soustraite va au dénominateur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "3"
+			},
+			"answers": ["x\\left(x+3\\right)^{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme gardée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "3"
+			},
+			"answers": ["x+\\left(x+3\\right)^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une somme de logarithmes est le logarithme d'un produit."
+			}
+		},
+		{
+			"description": "Coefficient multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "3"
+			},
+			"answers": ["2x\\left(x+3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2\\ln A$ est le logarithme de $A^2$."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"a": "3"
+			},
+			"answers": ["x\\left(x+3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $2$ devient un exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"a": "3"
+			},
+			"answers": ["\\dfrac{ x+3 }{ x^{ 2 } }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient multiplié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"a": "3"
+			},
+			"answers": ["\\dfrac{ x+3 }{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2\\ln x$ est le logarithme de $x^2$."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"a": "3"
+			},
+			"answers": ["\\dfrac{ x^{ 2 } }{ x+3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'expression soustraite va au dénominateur."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2",
+				"a": "3"
+			},
+			"answers": ["x^{ 2 }\\left(x+3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une différence de logarithmes est le logarithme d'un quotient."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -1,0 +1,316 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes > dérivée",
+		"point": "TSPE-593"
+	},
+	"title": "Trouver le signe d'un nombre écrit avec ln",
+	"description": "Signe sans calculatrice.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le nombre $\\ln\\left(\\dfrac{ {{a}} }{ {{b}} }\\right)$ est :\n\n```choix\nmelanger: non\n- strictement négatif\n- strictement positif\n- nul\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a<b|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a<b|1|0}}",
+							"label": "Signe contraire",
+							"message": "$\\ln$ est négatif entre $0$ et $1$, et positif après $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "$\\ln A$ n'est nul que pour $A=1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{ {{b}} }{{if:a<b|<|>}}1$, et $\\ln 1=0$.",
+					"$\\ln$ est strictement croissante, donc $\\ln\\left(\\dfrac{ {{a}} }{ {{b}} }\\right){{if:a<b|<|>}}0$."
+				]
+			},
+			"hint": "$\\ln A$ est négatif quand $0<A<1$, nul quand $A=1$, positif quand $A>1$."
+		},
+		{
+			"statement": "Le nombre $\\ln {{a}}-\\ln {{b}}$ est :\n\n```choix\nmelanger: non\n- strictement négatif\n- strictement positif\n- nul\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..12"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a<b|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a<b|1|0}}",
+							"label": "Signe contraire",
+							"message": "$\\ln$ est croissante : le plus grand nombre a le plus grand logarithme."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "Les deux logarithmes sont différents : leur différence n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}{{if:a<b|<|>}}{{b}}$ et $\\ln$ est strictement croissante, donc $\\ln {{a}}{{if:a<b|<|>}}\\ln {{b}}$.",
+					"$\\ln {{a}}-\\ln {{b}}{{if:a<b|<|>}}0$."
+				]
+			},
+			"hint": "Compare $\\ln {{a}}$ et $\\ln {{b}}$ : $\\ln$ est croissante."
+		},
+		{
+			"statement": "Le nombre ${{n}}\\ln {{eval:k/10;d}}$ est :\n\n```choix\nmelanger: non\n- strictement négatif\n- strictement positif\n- nul\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "2|3|4|5|6|7|8|9|10|10|12|15|18"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==10|2|{{if:(k-10)*n<0|0|1}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:(k-10)*n<0|1|0}}",
+							"label": "Signe contraire",
+							"message": "Applique la règle des signes : signe du logarithme, puis signe du coefficient."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "$\\ln A$ n'est nul que pour $A=1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln {{eval:k/10;d}}{{if:k==10|=|{{if:k<10|<|>}}}}0$, car $\\ln 1=0$ et $\\ln$ est strictement croissante.",
+					"On multiplie par ${{n}}$, qui est {{if:n<0|négatif|positif}} : ${{n}}\\ln {{eval:k/10;d}}{{if:k==10|=|{{if:(k-10)*n<0|<|>}}}}0$."
+				]
+			},
+			"hint": "Trouve d'abord le signe du logarithme, puis applique la règle des signes."
+		},
+		{
+			"statement": "Le nombre $1-\\ln {{a}}$ est :\n\n```choix\nmelanger: non\n- strictement négatif\n- strictement positif\n- nul\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|5|6|7|8|9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a<3|1|0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a<3|0|1}}",
+							"label": "Signe contraire",
+							"message": "Compare $\\ln {{a}}$ à $1$, et souviens-toi que $1=\\ln \\mathrm{e}$ avec $\\mathrm{e}\\approx 2{,}7$."
+						},
+						{
+							"answer": "2",
+							"label": "Nul",
+							"message": "$1-\\ln {{a}}$ ne serait nul que pour ${{a}}=\\mathrm{e}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1=\\ln \\mathrm{e}$ et $\\mathrm{e}\\approx 2{,}7$, donc ${{a}}{{if:a<3|<|>}}\\mathrm{e}$.",
+					"$\\ln {{a}}{{if:a<3|<|>}}1$, donc $1-\\ln {{a}}{{if:a<3|>|<}}0$."
+				]
+			},
+			"hint": "Écris $1$ sous la forme $\\ln \\mathrm{e}$, avec $\\mathrm{e}\\approx 2{,}7$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln$ est négatif entre $0$ et $1$, et positif après $1$."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln A$ n'est nul que pour $A = 1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln$ est croissante : le plus grand nombre a le plus grand logarithme."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux logarithmes sont différents : leur différence n'est pas nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "-3",
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 2,
+			"variables": {
+				"n": "-3",
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Applique la règle des signes : signe du logarithme, puis signe du coefficient."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 2,
+			"variables": {
+				"n": "-3",
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln A$ n'est nul que pour $A = 1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $\\ln 5$ à $1$, et souviens-toi que $1=\\ln \\mathrm{e}$ avec $\\mathrm{e}\\approx 2{,}7$."
+			}
+		},
+		{
+			"description": "Nul",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1-\\ln 5$ ne serait nul que pour $5=\\mathrm{e}$."
+			}
+		}
+	]
+}
