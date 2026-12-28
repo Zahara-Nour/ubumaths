@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-28, après #4780 et la première association en prod._
 
 - **État** : #4778 en prod (0.188.0), clé Vercel prise en compte, premier dossier d'élève associé par David sur chiph.re ; #4780 (étapes de partage, nombre d'élèves) mergée, en prod au prochain `deploy:prod`
 - **Prochaine action** : les deux contrôles de « À vérifier avec le vrai Drive », puis clore le chantier
-- **En attente de David** : ajouter une ligne à une note GoodNotes déjà partagée et le dire ; répondre à la proposition d'un bouton « Notes de cours » et d'un nom de classe cliquable sur la page « Mes cours » du prof (il n'a pas trouvé la carte : « Ajouter un chapitre » est le seul chemin vers la page de la classe)
+- **En attente de David** : ajouter une ligne à une note GoodNotes déjà partagée et le dire ; `deploy:prod` (aide dans la carte, bouton « Notes de cours » et nom de classe cliquable sur « Mes cours »)
 - **Pièges** : un dossier tout juste partagé met quelques minutes à apparaître ; la clé est dans `.env.local` du dépôt principal et sur Vercel (fichier JSON du Mac mini supprimé), ne jamais l'afficher ; les connecteurs Google de claude.ai ne sont pas le compte de David
 - **Worktree / branche** : aucun
 
@@ -54,6 +54,8 @@ page marche ; élève retiré → plus d'accès ; fichier autre qu'un PDF → ig
   coupé à 50 s, le choix du dossier est oublié après association.
 - 2026-12-28 : seconde PR. Étapes de partage, adresse à copier, « Actualiser la liste » et nombre
   d'élèves avant d'associer. Revue : une actualisation en échec ne fait plus disparaître les étapes.
+- 2026-12-28 : troisième PR. David ne trouvait pas la carte depuis « Mes cours » : bouton « Notes de
+  cours » par classe, nom de classe cliquable.
 
 ## À vérifier avec le vrai Drive
 
