@@ -1,24 +1,22 @@
 ---
 title: Objectifs de « Prouver pas à pas, prédire à l'infini » (Tle spé)
 date: 2026-12-28
-status: étape 5, sept séries à retirer en prod par David
+status: clos le 2026-12-28
 ---
 
 # Objectifs du chapitre « Prouver pas à pas, prédire à l'infini : récurrence et limites de suites » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 4 finies. 92 modèles neufs publiés et 30 objectifs écrits en prod le 2026-12-28 (relus en base :
-  cinq groupes, section « Les exercices », 0 modèle non publié). Étape 5 : retrait de sept séries, accordé par David le
-  2026-12-28, simulation à 0 refus (7 retirées, 19 gardées).
-- **Prochaine action** : après le retrait, vérifier en base qu'il reste 19 séries, puis clore : `objectifs-lots.md` en
-  `fait`, journal archivé.
-- **En attente de David** : lancer `retirer-series-remplacees.ts --publier`, après le merge.
+- **État** : clos le 2026-12-28. En prod, relu en base : 92 modèles neufs publiés (#4763, #4764), 30 objectifs en cinq
+  groupes (#4770), sept séries en double retirées du modèle de chapitre et 19 gardées (#4775).
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
+- **En attente de David** : rien.
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites-retrait`, retiré au merge.
+- **Worktree** : aucun (retiré au merge de #4775).
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-28)
 
