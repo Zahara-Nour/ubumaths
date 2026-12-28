@@ -9,8 +9,8 @@ status: étape 2, paquets à valider groupe par groupe
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée le 2026-12-28, rien d'écrit en prod.
-- **En attente de David** : la validation des paquets du groupe « Plans et coplanarité » (§ « Étape 2 »).
-- **Prochaine action** : après sa validation, les paquets du groupe « Bases et repères ».
+- **En attente de David** : la validation des paquets du groupe « Bases et repères » (§ « Étape 2 »).
+- **Prochaine action** : après sa validation, les paquets du groupe « Positions relatives », le dernier.
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, branche `feat/objectifs-tspe-vecteurs-de-l-espace`.
@@ -133,7 +133,7 @@ jamais une seule de ses variations.
 `97639918` mêle alignement et coplanarité : il n'est dans aucun paquet et reste dans la série « Configurations de
 l'espace · Problèmes ».
 
-**Plans et coplanarité : proposé le 2026-12-28, NON validé.** 10 modèles à créer.
+**Plans et coplanarité : validé par David le 2026-12-28.** 10 modèles à créer.
 
 10. Deux vecteurs qui dirigent un plan
     - M'entraîner, à créer : un modèle guidé.
@@ -152,3 +152,31 @@ l'espace · Problèmes ».
 
 `a45a315b` mêle « quatre points coplanaires ? » et « droite parallèle à un plan ? » : dans aucun paquet. Il n'est que dans
 deux séries Applications et deux Bilans : y penser à l'étape 5.
+
+**Bases et repères : proposé le 2026-12-28, NON validé.** 14 modèles à créer.
+
+14. Deux vecteurs, base d'un plan ou non
+    - M'entraîner : `4c19f2cb`.
+    - Me tester, à créer, même question et mêmes choix : arêtes et diagonales d'une figure ; vecteurs entre milieux,
+      colinéaires avec un coefficient autre que 1 et −1.
+15. Trois vecteurs, base de l'espace ou non
+    - M'entraîner : `f9df1cd9`.
+    - Me tester, à créer, même question et mêmes choix : sur une figure ; vecteurs donnés par des combinaisons linéaires.
+      Le système à trois équations reste au chapitre « équations » (`68b13d33`).
+16. Coordonnées d'un vecteur dans une base, lues sur une figure
+    - M'entraîner : `63669e60`.
+    - Me tester, à créer, bases différentes de celle de l'objectif 3 : base d'arêtes partant d'un autre sommet ; base qui
+      contient une diagonale.
+17. Coordonnées d'un point dans un repère, lues sur une figure
+    - M'entraîner : `d2ad4df0`.
+    - Me tester, à créer : sommet, avec un repère d'origine autre que A ; milieu ou centre.
+18. Coordonnées d'un vecteur ou d'une combinaison linéaire
+    - M'entraîner, à créer : un modèle guidé.
+    - Me tester, à créer : vecteur entre deux points ; combinaison linéaire de deux vecteurs, avec un signe moins.
+19. Coordonnées d'un point défini par une égalité de vecteurs
+    - M'entraîner : `d6938108`, `158e5e1a`.
+    - Me tester, à créer : quatrième sommet d'un parallélogramme ; `AM = p AB + q AC` ; extrémité d'un segment dont on
+      connaît le milieu.
+
+`d6938108` a deux variations sur six qui relèvent de l'objectif 18 (coordonnées d'un vecteur, d'une combinaison) : ce sont
+des étapes de l'objectif 19, il est pris là seulement.
