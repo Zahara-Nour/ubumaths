@@ -49,7 +49,7 @@ T3="Dériver une fonction composée : cas %d"
 M(D,'O3a-deriver-une-puissance',T3%1,"Puissance d'une fonction.",FC,'TSPE-413',2,75,[
  puis(aff,'{{a}}','{{a}}','{{eval:n*a}}',{'a':'2..5;±','b':'1..9;±','n':'3..5'},{'a':-2,'b':3,'n':4}),
  puis('x^2{{b;+}}','2x','2x','{{eval:2*n}}x',{'b':'1..9;±','n':'3..5'},{'b':-3,'n':4}),
- puis('x^2{{b;+}}x{{c;+}}','2x{{b;+}}','\\left(2x{{b;+}}\\right)','{{n}}\\left(2x{{b;+}}\\right)',{'b':'1..6;±','c':'1..9;±','n':'3..5'},{'b':-3,'c':1,'n':4})],LIBRE)
+ puis('x^2{{b;+}}x{{c;+}}','2x{{b;+}}','\\left(2x{{b;+}}\\right)','{{n}}\\left(2x{{b;+}}\\right)',{'b':'2..6;±','c':'1..9;±','n':'3..5'},{'b':-3,'c':1,'n':4})],LIBRE)
 HE="Repère $u$ dans l'exposant, calcule $u'(x)$, puis applique la formule de la dérivée de $"+e+"^u$."
 def expo(u,up,vs,dr,cond=()):
     E=ex(u); return der(E,up+E,[(E,"u′ oublié","Il manque le facteur $u'(x)$ : la dérivée de $"+e+"^u$ est $u'"+e+"^u$."),(up,'Exponentielle oubliée',"C'est seulement $u'(x)$ : l'exponentielle reste en facteur.")],vs,dr,
@@ -57,7 +57,7 @@ def expo(u,up,vs,dr,cond=()):
 M(D,'O3b-deriver-une-exponentielle',T3%2,"Exponentielle d'une fonction.",FC,'TSPE-413',2,75,[
  expo(aff,'{{a}}',ab,dab),
  expo('{{a}}x^2{{b;+}}','{{eval:2*a}}x',{'a':'2..5;±','b':'1..9;±'},{'a':-2,'b':3}),
- expo('{{a}}x^2{{b;+}}x','\\left({{eval:2*a}}x{{b;+}}\\right)',{'a':'1..4;±','b':'1..9;±'},{'a':-2,'b':3})],LIBRE)
+ expo('{{a}}x^2{{b;+}}x','\\left({{eval:2*a}}x{{b;+}}\\right)',{'a':'2..4;±','b':'2..9;±'},{'a':-2,'b':3})],LIBRE)
 HR="Repère $u$ sous la racine, calcule $u'(x)$, puis applique la formule de la dérivée de $\\sqrt{u}$."
 def rac(u,up,rep,sans2,vs,dr,cond=(),dom='sur $\\mathbb{R}$',fin=None):
     R_='\\sqrt{ '+u+' }'; q=lambda n,d='':'\\dfrac{ '+n+' }{ '+d+R_+' }'
@@ -65,7 +65,7 @@ def rac(u,up,rep,sans2,vs,dr,cond=(),dom='sur $\\mathbb{R}$',fin=None):
     return der(R_,rep,[(q('1','2'),"u′ oublié","Il manque $u'(x)$ au numérateur : la dérivée de $\\sqrt{u}$ est $\\dfrac{u'}{2\\sqrt{u}}$."),(q(up),'2 oublié',"Il manque le $2$ au dénominateur : la dérivée de $\\sqrt{u}$ est $\\dfrac{u'}{2\\sqrt{u}}$.")],vs,dr,st,HR,cond,dom)
 q1=lambda n,u,d='':'\\dfrac{ '+n+' }{ '+d+'\\sqrt{ '+u+' } }'
 M(D,'O3c-deriver-une-racine-carree',T3%3,"Racine carrée d'une fonction.",FC,'TSPE-413',2,75,[
- rac('{{a}}x^2+{{c}}','{{eval:2*a}}x',q1('{{a}}x','{{a}}x^2+{{c}}'),'',{'a':'1..6','c':'1..9'},{'a':3,'c':5},fin=1),
+ rac('{{a}}x^2+{{c}}','{{eval:2*a}}x',q1('{{a}}x','{{a}}x^2+{{c}}'),'',{'a':'2..6','c':'1..9'},{'a':3,'c':5},fin=1),
  rac(aff,'{{a}}',q1('{{a}}',aff,'2'),'',{'a':'3|5|7','b':'1..9;±'},{'a':3,'b':-5},['gcd(a,abs(b)) = 1'.replace(' = ',' == ')],dom='sur $\\left]{{eval:-b/a}}\\,;+\\infty\\right[$'),
  rac(e+'^{x}+{{c}}',e+'^{x}',q1(e+'^{x}',e+'^{x}+{{c}}','2'),'',{'c':'1..9'},{'c':3})],LIBRE)
 # O4

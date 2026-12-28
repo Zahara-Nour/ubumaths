@@ -18,7 +18,7 @@
 			"variables": [
 				{
 					"name": "a",
-					"expression": "1..6"
+					"expression": "2..6"
 				},
 				{
 					"name": "c",

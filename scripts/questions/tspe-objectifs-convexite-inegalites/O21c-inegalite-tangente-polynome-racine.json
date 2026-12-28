@@ -1,0 +1,367 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > inégalités de convexité",
+		"point": "TSPE-417"
+	},
+	"title": "Établir une inégalité à l'aide d'une tangente : cas 2",
+	"description": "Avec un polynôme ou une racine carrée.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\sqrt{x}$.\n\nLa tangente à la courbe de $f$ au point d'abscisse ${{eval:r^2}}$ a pour équation $y=?$\n\nOn note $y=mx+p$ cette équation. On en déduit que :\n\n```choix\n- $f(x){{if:-1>0|\\geqslant|\\leqslant}} mx+p$ pour tout $x$ de $\\left]0\\,;+\\infty\\right[$\n- $f(x){{if:-1>0|\\leqslant|\\geqslant}} mx+p$ pour tout $x$ de $\\left]0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{x}{ {{eval:2*r}} }+\\dfrac{ {{r}} }{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Tangente horizontale",
+							"message": "C'est $f(a)$ : il manque le terme $f'(a)(x-a)$."
+						},
+						{
+							"answer": "\\dfrac{x}{ {{eval:2*r}} }+{{r}}",
+							"label": "(x − a) oublié",
+							"message": "C'est $f'(a)(x-a)+f(a)$ : remplace $x$ par $x-a$."
+						},
+						{
+							"answer": "\\dfrac{x}{ {{r}} }",
+							"label": "2 oublié",
+							"message": "$f'(x)=\\dfrac{1}{2\\sqrt{x}}$ : n'oublie pas le $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{eval:r^2}})={{r}}$ et $f'({{eval:r^2}})=\\dfrac{1}{ {{eval:2*r}} }$ : la tangente a pour équation $y=\\dfrac{x}{ {{eval:2*r}} }+\\dfrac{ {{r}} }{2}$.",
+					"$f'$ est strictement décroissante : $f$ est concave, et sa courbe est en dessous de la tangente."
+				]
+			},
+			"hint": "L'équation de la tangente en $a$ est $y=f'(a)(x-a)+f(a)$. Pour le sens, étudie la convexité de $f$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{if:w>0||-}}x^4$.\n\nLa tangente à la courbe de $f$ au point d'abscisse ${{r}}$ a pour équation $y=?$\n\nOn note $y=mx+p$ cette équation. On en déduit que :\n\n```choix\n- $f(x){{if:w>0|\\geqslant|\\leqslant}} mx+p$ pour tout $x$ de $\\mathbb{R}$\n- $f(x){{if:w>0|\\leqslant|\\geqslant}} mx+p$ pour tout $x$ de $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "1|-1|2|-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*w*r^3}}x{{eval:-3*w*r^4;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:w*r^4}}",
+							"label": "Tangente horizontale",
+							"message": "C'est $f(a)$ : il manque le terme $f'(a)(x-a)$."
+						},
+						{
+							"answer": "{{eval:4*w*r^3}}x{{eval:w*r^4;+}}",
+							"label": "(x − a) oublié",
+							"message": "C'est $f'(a)(x-a)+f(a)$ : remplace $x$ par $x-a$."
+						},
+						{
+							"answer": "{{eval:4*w*r^3}}x{{eval:-4*w*r^4;+}}",
+							"label": "Ordonnée oubliée",
+							"message": "Ajoute $f({{r}})={{eval:w*r^4}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{r}})={{eval:w*r^4}}$ et $f'({{r}})={{eval:4*w*r^3}}$ : la tangente a pour équation $y={{eval:4*w*r^3}}x{{eval:-3*w*r^4;+}}$.",
+					"$f''(x)={{eval:12*w}}x^2$, {{if:w>0|positif : $f$ est convexe, et sa courbe est au-dessus|négatif : $f$ est concave, et sa courbe est en dessous}} de la tangente."
+				]
+			},
+			"hint": "L'équation de la tangente en $a$ est $y=f'(a)(x-a)+f(a)$. Pour le sens, étudie la convexité de $f$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{if:w>0||-}}x^3$.\n\nLa tangente à la courbe de $f$ au point d'abscisse ${{r}}$ a pour équation $y=?$\n\nOn note $y=mx+p$ cette équation. On en déduit que :\n\n```choix\n- $f(x){{if:w>0|\\geqslant|\\leqslant}} mx+p$ pour tout $x$ de $\\left]0\\,;+\\infty\\right[$\n- $f(x){{if:w>0|\\leqslant|\\geqslant}} mx+p$ pour tout $x$ de $\\left]0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*w*r^2}}x{{eval:-2*w*r^3;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:w*r^3}}",
+							"label": "Tangente horizontale",
+							"message": "C'est $f(a)$ : il manque le terme $f'(a)(x-a)$."
+						},
+						{
+							"answer": "{{eval:3*w*r^2}}x{{eval:w*r^3;+}}",
+							"label": "(x − a) oublié",
+							"message": "C'est $f'(a)(x-a)+f(a)$ : remplace $x$ par $x-a$."
+						},
+						{
+							"answer": "{{eval:3*w*r^2}}x{{eval:-3*w*r^3;+}}",
+							"label": "Ordonnée oubliée",
+							"message": "Ajoute $f({{r}})={{eval:w*r^3}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{r}})={{eval:w*r^3}}$ et $f'({{r}})={{eval:3*w*r^2}}$ : la tangente a pour équation $y={{eval:3*w*r^2}}x{{eval:-2*w*r^3;+}}$.",
+					"Pour $x>0$, $f''(x)={{eval:6*w}}x$ est {{if:w>0|positif : $f$ est convexe, et sa courbe est au-dessus|négatif : $f$ est concave, et sa courbe est en dessous}} de la tangente."
+				]
+			},
+			"hint": "L'équation de la tangente en $a$ est $y=f'(a)(x-a)+f(a)$. Pour le sens, étudie la convexité de $f$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\dfrac{x}{ 6 }+\\dfrac{ 3 }{2}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tangente horizontale (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( a \\right)$ : il manque le terme $f'\\left( a \\right) \\left( x - a \\right)$."
+			}
+		},
+		{
+			"description": "(x − a) oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\dfrac{x}{ 6 }+3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$ : remplace $x$ par $x - a$."
+			}
+		},
+		{
+			"description": "2 oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\dfrac{x}{ 3 }", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'(x)=\\dfrac{1}{2\\sqrt{x}}$ : n'oublie pas le $2$."
+			}
+		},
+		{
+			"description": "Sens (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\dfrac{x}{ 6 }+\\dfrac{ 3 }{2}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "2"
+			},
+			"answers": ["32x-48", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tangente horizontale (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "2"
+			},
+			"answers": ["16", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( a \\right)$ : il manque le terme $f'\\left( a \\right) \\left( x - a \\right)$."
+			}
+		},
+		{
+			"description": "(x − a) oublié (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "2"
+			},
+			"answers": ["32x+16", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$ : remplace $x$ par $x - a$."
+			}
+		},
+		{
+			"description": "Ordonnée oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "2"
+			},
+			"answers": ["32x-64", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute $f\\left( 2 \\right) = 16$."
+			}
+		},
+		{
+			"description": "Sens (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "2"
+			},
+			"answers": ["32x-48", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"r": "2"
+			},
+			"answers": ["-12x+16", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tangente horizontale (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"r": "2"
+			},
+			"answers": ["-8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( a \\right)$ : il manque le terme $f'\\left( a \\right) \\left( x - a \\right)$."
+			}
+		},
+		{
+			"description": "(x − a) oublié (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"r": "2"
+			},
+			"answers": ["-12x-8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$ : remplace $x$ par $x - a$."
+			}
+		},
+		{
+			"description": "Ordonnée oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"r": "2"
+			},
+			"answers": ["-12x+24", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute $f\\left( 2 \\right) = -8$."
+			}
+		},
+		{
+			"description": "Sens (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"r": "2"
+			},
+			"answers": ["-12x+16", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

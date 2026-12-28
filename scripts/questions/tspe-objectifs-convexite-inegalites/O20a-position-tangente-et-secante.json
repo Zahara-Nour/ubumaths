@@ -1,0 +1,432 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-410"
+	},
+	"title": "Situer une courbe par rapport à ses tangentes et à ses sécantes : cas 1",
+	"description": "Tangente et sécante d'une fonction convexe ou concave.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction {{if:w>0|convexe|concave}} et dérivable sur $\\mathbb{R}$. Soit $A$ et $B$ les points de sa courbe d'abscisses ${{p}}$ et ${{q}}$.\n\nLa courbe de $f$ est :\n\n```choix\n- {{if:w>0|au-dessus|en dessous}} de sa tangente en $A$\n- {{if:w>0|en dessous|au-dessus}} de sa tangente en $A$\n- tantôt au-dessus, tantôt en dessous de sa tangente en $A$\n```\n\nEntre $A$ et $B$, la courbe de $f$ est :\n\n```choix\n- {{if:-(w)>0|au-dessus|en dessous}} de la sécante $(AB)$\n- {{if:-(w)>0|en dessous|au-dessus}} de la sécante $(AB)$\n- tantôt au-dessus, tantôt en dessous de la sécante $(AB)$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-4..1"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position inversée",
+							"message": "Une courbe convexe est au-dessus de ses tangentes, une courbe concave en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Convexité constante",
+							"message": "$f$ garde la même convexité : la courbe reste du même côté de sa tangente."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position inversée",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						},
+						{
+							"answer": "2",
+							"label": "Convexité constante",
+							"message": "Entre $A$ et $B$, la courbe reste du même côté de la sécante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe d'une fonction {{if:w>0|convexe est au-dessus de ses tangentes et, entre deux points, en dessous de la sécante|concave est en dessous de ses tangentes et, entre deux points, au-dessus de la sécante}}."
+				]
+			},
+			"hint": "Trace à main levée une courbe convexe ou concave, avec une tangente et une sécante."
+		},
+		{
+			"statement": "Soit $f$ une fonction dérivable sur $\\mathbb{R}$, dont la dérivée $f'$ est strictement {{if:w>0|croissante|décroissante}} sur $\\mathbb{R}$. Soit $A$ et $B$ les points de sa courbe d'abscisses ${{p}}$ et ${{q}}$.\n\nLa courbe de $f$ est :\n\n```choix\n- {{if:w>0|au-dessus|en dessous}} de sa tangente en $A$\n- {{if:w>0|en dessous|au-dessus}} de sa tangente en $A$\n- tantôt au-dessus, tantôt en dessous de sa tangente en $A$\n```\n\nEntre $A$ et $B$, la courbe de $f$ est :\n\n```choix\n- {{if:-(w)>0|au-dessus|en dessous}} de la sécante $(AB)$\n- {{if:-(w)>0|en dessous|au-dessus}} de la sécante $(AB)$\n- tantôt au-dessus, tantôt en dessous de la sécante $(AB)$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-4..1"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position inversée",
+							"message": "Une courbe convexe est au-dessus de ses tangentes, une courbe concave en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Convexité constante",
+							"message": "$f$ garde la même convexité : la courbe reste du même côté de sa tangente."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position inversée",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						},
+						{
+							"answer": "2",
+							"label": "Convexité constante",
+							"message": "Entre $A$ et $B$, la courbe reste du même côté de la sécante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'$ est {{if:w>0|croissante, donc $f$ est convexe|décroissante, donc $f$ est concave}} sur $\\mathbb{R}$.",
+					"La courbe d'une fonction {{if:w>0|convexe est au-dessus de ses tangentes et, entre deux points, en dessous de la sécante|concave est en dessous de ses tangentes et, entre deux points, au-dessus de la sécante}}."
+				]
+			},
+			"hint": "Trace à main levée une courbe convexe ou concave, avec une tangente et une sécante."
+		},
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$, avec $f''(x)={{if:w>0|x^2+{{n}}|-x^2-{{n}}}}$. Soit $A$ et $B$ les points de sa courbe d'abscisses ${{p}}$ et ${{q}}$.\n\nLa courbe de $f$ est :\n\n```choix\n- {{if:w>0|au-dessus|en dessous}} de sa tangente en $A$\n- {{if:w>0|en dessous|au-dessus}} de sa tangente en $A$\n- tantôt au-dessus, tantôt en dessous de sa tangente en $A$\n```\n\nEntre $A$ et $B$, la courbe de $f$ est :\n\n```choix\n- {{if:-(w)>0|au-dessus|en dessous}} de la sécante $(AB)$\n- {{if:-(w)>0|en dessous|au-dessus}} de la sécante $(AB)$\n- tantôt au-dessus, tantôt en dessous de la sécante $(AB)$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "n",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "-4..1"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position inversée",
+							"message": "Une courbe convexe est au-dessus de ses tangentes, une courbe concave en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Convexité constante",
+							"message": "$f$ garde la même convexité : la courbe reste du même côté de sa tangente."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position inversée",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						},
+						{
+							"answer": "2",
+							"label": "Convexité constante",
+							"message": "Entre $A$ et $B$, la courbe reste du même côté de la sécante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)$ est {{if:w>0|strictement positif, donc $f$ est convexe|strictement négatif, donc $f$ est concave}} sur $\\mathbb{R}$.",
+					"La courbe d'une fonction {{if:w>0|convexe est au-dessus de ses tangentes et, entre deux points, en dessous de la sécante|concave est en dessous de ses tangentes et, entre deux points, au-dessus de la sécante}}."
+				]
+			},
+			"hint": "Trace à main levée une courbe convexe ou concave, avec une tangente et une sécante."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position inversée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une courbe convexe est au-dessus de ses tangentes, une courbe concave en dessous."
+			}
+		},
+		{
+			"description": "Convexité constante (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ garde la même convexité : la courbe reste du même côté de sa tangente."
+			}
+		},
+		{
+			"description": "Position inversée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "Convexité constante (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $A$ et $B$, la courbe reste du même côté de la sécante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position inversée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une courbe convexe est au-dessus de ses tangentes, une courbe concave en dessous."
+			}
+		},
+		{
+			"description": "Convexité constante (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ garde la même convexité : la courbe reste du même côté de sa tangente."
+			}
+		},
+		{
+			"description": "Position inversée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "Convexité constante (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $A$ et $B$, la courbe reste du même côté de la sécante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"n": "3",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position inversée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"n": "3",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une courbe convexe est au-dessus de ses tangentes, une courbe concave en dessous."
+			}
+		},
+		{
+			"description": "Convexité constante (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"n": "3",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ garde la même convexité : la courbe reste du même côté de sa tangente."
+			}
+		},
+		{
+			"description": "Position inversée (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"n": "3",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "Convexité constante (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"n": "3",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $A$ et $B$, la courbe reste du même côté de la sécante."
+			}
+		}
+	]
+}

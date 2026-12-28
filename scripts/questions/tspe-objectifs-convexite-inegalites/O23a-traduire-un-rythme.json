@@ -1,0 +1,391 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-420"
+	},
+	"title": "Interpréter la convexité dans une situation concrète : cas 1",
+	"description": "Traduire un rythme par les signes de f′ et de f″.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans une ville, le nombre de vélos en libre-service augmente, mais de moins en moins vite. On le note $v(t)$, où $t$ est le temps en mois.\n\nPendant cette période, $v'(t)$ est :\n\n```choix\n- strictement {{if:1>0|positif|négatif}}\n- strictement {{if:1>0|négatif|positif}}\n- nul\n```\n\n$v''(t)$ est :\n\n```choix\n- strictement {{if:-1>0|positif|négatif}}\n- strictement {{if:-1>0|négatif|positif}}\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de variation",
+							"message": "Le nombre de vélos augmente : $v$ est croissante."
+						},
+						{
+							"answer": "2",
+							"label": "Grandeur constante",
+							"message": "Une dérivée nulle voudrait dire que la grandeur ne change pas."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Rythme",
+							"message": "La hausse ralentit : $v'(t)$ diminue."
+						},
+						{
+							"answer": "2",
+							"label": "Rythme constant",
+							"message": "Une dérivée seconde nulle voudrait dire que le rythme ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de vélos augmente : $v'(t)$ est positif.",
+					"La hausse ralentit : $v'(t)$ diminue, donc $v''(t)$ est négatif."
+				]
+			},
+			"hint": "$v'(t)$ dit si la grandeur augmente ou diminue ; $v''(t)$ dit si $v'(t)$ augmente ou diminue."
+		},
+		{
+			"statement": "Une chaîne de vidéos gagne des abonnés de plus en plus vite. On note $a(t)$ leur nombre, où $t$ est le temps en semaines.\n\nPendant cette période, $a'(t)$ est :\n\n```choix\n- strictement {{if:1>0|positif|négatif}}\n- strictement {{if:1>0|négatif|positif}}\n- nul\n```\n\n$a''(t)$ est :\n\n```choix\n- strictement {{if:1>0|positif|négatif}}\n- strictement {{if:1>0|négatif|positif}}\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de variation",
+							"message": "Le nombre d'abonnés augmente : $a$ est croissante."
+						},
+						{
+							"answer": "2",
+							"label": "Grandeur constante",
+							"message": "Une dérivée nulle voudrait dire que la grandeur ne change pas."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Rythme",
+							"message": "La hausse accélère : $a'(t)$ augmente."
+						},
+						{
+							"answer": "2",
+							"label": "Rythme constant",
+							"message": "Une dérivée seconde nulle voudrait dire que le rythme ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre d'abonnés augmente : $a'(t)$ est positif.",
+					"La hausse accélère : $a'(t)$ augmente, donc $a''(t)$ est positif."
+				]
+			},
+			"hint": "$a'(t)$ dit si la grandeur augmente ou diminue ; $a''(t)$ dit si $a'(t)$ augmente ou diminue."
+		},
+		{
+			"statement": "Le niveau d'un lac baisse, mais de moins en moins vite. On le note $h(t)$, où $t$ est le temps en jours.\n\nPendant cette période, $h'(t)$ est :\n\n```choix\n- strictement {{if:-1>0|positif|négatif}}\n- strictement {{if:-1>0|négatif|positif}}\n- nul\n```\n\n$h''(t)$ est :\n\n```choix\n- strictement {{if:1>0|positif|négatif}}\n- strictement {{if:1>0|négatif|positif}}\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de variation",
+							"message": "Le niveau baisse : $h$ est décroissante."
+						},
+						{
+							"answer": "2",
+							"label": "Grandeur constante",
+							"message": "Une dérivée nulle voudrait dire que la grandeur ne change pas."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Rythme",
+							"message": "La baisse ralentit : $h'(t)$ est négatif et se rapproche de $0$, donc il augmente."
+						},
+						{
+							"answer": "2",
+							"label": "Rythme constant",
+							"message": "Une dérivée seconde nulle voudrait dire que le rythme ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le niveau baisse : $h'(t)$ est négatif.",
+					"La baisse ralentit : $h'(t)$ se rapproche de $0$, donc il augmente, et $h''(t)$ est positif."
+				]
+			},
+			"hint": "$h'(t)$ dit si la grandeur augmente ou diminue ; $h''(t)$ dit si $h'(t)$ augmente ou diminue."
+		},
+		{
+			"statement": "L'altitude d'un parachutiste, avant l'ouverture du parachute, diminue de plus en plus vite. On la note $z(t)$, où $t$ est le temps en secondes.\n\nPendant cette période, $z'(t)$ est :\n\n```choix\n- strictement {{if:-1>0|positif|négatif}}\n- strictement {{if:-1>0|négatif|positif}}\n- nul\n```\n\n$z''(t)$ est :\n\n```choix\n- strictement {{if:-1>0|positif|négatif}}\n- strictement {{if:-1>0|négatif|positif}}\n- nul\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de variation",
+							"message": "L'altitude diminue : $z$ est décroissante."
+						},
+						{
+							"answer": "2",
+							"label": "Grandeur constante",
+							"message": "Une dérivée nulle voudrait dire que la grandeur ne change pas."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Rythme",
+							"message": "La descente accélère : $z'(t)$ est négatif et s'éloigne de $0$, donc il diminue."
+						},
+						{
+							"answer": "2",
+							"label": "Rythme constant",
+							"message": "Une dérivée seconde nulle voudrait dire que le rythme ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'altitude diminue : $z'(t)$ est négatif.",
+					"La descente accélère : $z'(t)$ s'éloigne de $0$ dans les négatifs, donc il diminue, et $z''(t)$ est négatif."
+				]
+			},
+			"hint": "$z'(t)$ dit si la grandeur augmente ou diminue ; $z''(t)$ dit si $z'(t)$ augmente ou diminue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de vélos augmente : $v$ est croissante."
+			}
+		},
+		{
+			"description": "Grandeur constante (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée nulle voudrait dire que la grandeur ne change pas."
+			}
+		},
+		{
+			"description": "Rythme (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hausse ralentit : $v'\\left( t \\right)$ diminue."
+			}
+		},
+		{
+			"description": "Rythme constant (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée seconde nulle voudrait dire que le rythme ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre d'abonnés augmente : $a$ est croissante."
+			}
+		},
+		{
+			"description": "Grandeur constante (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée nulle voudrait dire que la grandeur ne change pas."
+			}
+		},
+		{
+			"description": "Rythme (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hausse accélère : $a'(t)$ augmente."
+			}
+		},
+		{
+			"description": "Rythme constant (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée seconde nulle voudrait dire que le rythme ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le niveau baisse : $h$ est décroissante."
+			}
+		},
+		{
+			"description": "Grandeur constante (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée nulle voudrait dire que la grandeur ne change pas."
+			}
+		},
+		{
+			"description": "Rythme (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La baisse ralentit : $h'\\left( t \\right)$ est négatif et se rapproche de $0$, donc il augmente."
+			}
+		},
+		{
+			"description": "Rythme constant (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée seconde nulle voudrait dire que le rythme ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'altitude diminue : $z$ est décroissante."
+			}
+		},
+		{
+			"description": "Grandeur constante (case 1)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée nulle voudrait dire que la grandeur ne change pas."
+			}
+		},
+		{
+			"description": "Rythme (case 2)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La descente accélère : $z'(t)$ est négatif et s'éloigne de $0$, donc il diminue."
+			}
+		},
+		{
+			"description": "Rythme constant (case 2)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une dérivée seconde nulle voudrait dire que le rythme ne change pas."
+			}
+		}
+	]
+}
