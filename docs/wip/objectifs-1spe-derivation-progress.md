@@ -11,7 +11,7 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 - **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
 - **Prochaine action** : proposer les paquets de « Calculer une dérivée » (deux groupes validés)
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : rien.
+- **En attente de David** : les paquets du groupe « Calculer une dérivée » (en bas), proposés le 2026-12-28.
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
@@ -133,3 +133,33 @@ objectifs 9, 10 et 11 demandent de dériver.
     - M'entraîner : `5be4ac71`, `2067f7a4`.
     - Me tester : f(a) et f′(a) donnés (tiré de v1 de `2067f7a4`) ; fonction et point à trouver soi-même : racine,
       inverse ou carré (tiré de v2 à v4).
+
+**Calculer une dérivée : proposé le 2026-12-28, à valider.** 16 modèles neufs. `74d77343`, `1666b8e9`, `8997f7c6`,
+`f1440b52`, `685c7096` servent aussi à la Préparation de Terminale : pris tels quels, jamais découpés.
+
+12. Dériver une puissance
+    - M'entraîner : `a86442c1`, `c9ef23bd`, `ec941bf5`.
+    - Me tester : kxⁿ (tiré de v3 de `74d77343`) ; k/xⁿ (tiré de `ec941bf5`).
+13. Dériver une somme
+    - M'entraîner : `74d77343`, `1666b8e9`, `9755a856`.
+    - Me tester : polynôme de degré 3 (tiré de v2 de `1666b8e9`) ; avec 1/x et √x (tiré de `9755a856`).
+14. Dériver un produit
+    - M'entraîner : `76eb2ff8`, `8997f7c6`.
+    - Me tester : deux polynômes ; affine × √x (tirés de v1, v3 de `8997f7c6`).
+15. Dériver un inverse
+    - M'entraîner : `886eb8e3`, `0140fdfa`.
+    - Me tester, un seul modèle : k/(ax + b) ou k/(ax² + c), même erreur possible (v′ oublié) (tiré de v2, v4 de
+      `0140fdfa`).
+16. Dériver un quotient
+    - M'entraîner : `76eb2ff8`, `f1440b52`.
+    - Me tester : affine sur affine (tiré de v1, v2 de `f1440b52`) ; avec du second degré (tiré de v3 à v6).
+17. Choisir la formule
+    - M'entraîner : `3102789a`, `886eb8e3`, `685c7096`.
+    - Me tester, **4 à créer**, mêmes quatre choix partout, plusieurs formes d'expression chacun : somme (dont le piège
+      (ax + b)/k), produit, quotient, inverse.
+18. Nombre dérivé par la dérivée
+    - M'entraîner : `9b89e676` (1re techno seulement, déjà dans deux séries du chapitre), `cda8e0d2`, `e9fe1a28`.
+    - Me tester : polynôme (tiré de `cda8e0d2`) ; avec 1/x ou √x (**à créer**) ; vitesse ou coût marginal (tiré de v1, v2
+      de `e9fe1a28`).
+
+« Ensemble de dérivabilité » (`d2bca2d8`) reste dans la série de cours : quatre questions fixes, une connaissance.
