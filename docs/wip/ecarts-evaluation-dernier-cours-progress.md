@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27, aucune PR._
+_Mis à jour le 2026-12-28, aucune PR._
 
-- **État** : L281 vérifié dans le code, toujours vrai ; rien codé
-- **Prochaine action** : réponse de David à Q1, puis tests d'intégration rouges, puis migration
-- **En attente de David** : Q1 (jusqu'à quand le sujet attend), qui vaut aussi question d'accès
-- **Pièges** : `skipped` est posé par la base seule ; repartir du corps de `journal_session_end_at` de `20261227102225` ; `horaires-cours-particuliers` (PR 5) a une migration en cours, lister avant `db:migrate`
+- **État** : migration `20261228050538` écrite, tests rouges sans elle puis verts (70), typecheck à 0
+- **Prochaine action** : revues (code, sécurité), PR, merge, `db:migrate`, clôture du lot
+- **En attente de David** : rien
+- **Pièges** : `skipped` est posé par la base seule ; repartir du corps de `journal_session_end_at` de `20261227102225` ; lister les migrations en attente avant `db:migrate` (`horaires-cours-particuliers` PR 5)
 - **Worktree / branche** : `ubumaths-wt-ecarts-evaluation-dernier-cours`, `fix/ecarts-evaluation-dernier-cours`
 
 ## Écart L281, vérifié
@@ -27,3 +27,6 @@ Le sujet s'ouvre alors, énoncé et correction, sans que l'évaluation ait eu li
 
 Inchangé dans les deux cas : cours qui a lieu (ouverture à sa fin), cours suivant déjà prévu
 (ouverture à la fin de celui-ci), séances d'avant la saisie des cours, classes d'école.
+
+**Réponse de David (2026-12-28) : A**, sans limite. Question d'accès tranchée du même coup :
+personne ne lit rien de plus, l'élève et le lien public lisent plus tard.
