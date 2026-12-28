@@ -1,0 +1,565 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-553"
+	},
+	"title": "Dire si trois vecteurs forment une base de l'espace : cas 2",
+	"description": "Vecteurs donnés par des combinaisons linéaires, sans système à résoudre.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$(\\vec{r},\\vec{s},\\vec{t})$ est une base de l'espace. On pose :\n\n$\\vec{u}={{a}}\\vec{r}{{b;+}}\\vec{s}$\n\n$\\vec{v}={{c}}\\vec{r}{{d;+}}\\vec{s}$\n\n$\\vec{w}={{b}}\\vec{r}{{c;+}}\\vec{s}{{a;+}}\\vec{t}$\n\nLes vecteurs $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ :\n\n```choix\nmelanger: non\n- forment une base de l'espace\n- sont coplanaires, et aucun n'est colinéaire à un autre\n- sont coplanaires, et deux d'entre eux sont colinéaires\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["a*d - b*c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coplanaires",
+							"message": "Compare les vecteurs deux à deux, puis cherche si l'un s'écrit avec les deux autres."
+						},
+						{
+							"answer": "2",
+							"label": "Deux vecteurs colinéaires",
+							"message": "Compare-les deux à deux : aucun n'est un multiple d'un autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires ; ils s'écrivent avec $\\vec{r}$ et $\\vec{s}$ seulement.",
+					"$\\vec{w}$ contient $\\vec{t}$ : il ne s'écrit pas avec $\\vec{u}$ et $\\vec{v}$. Ils $\\textcolor{{{color:primary.0}}}{ \\text{forment une base} }$ de l'espace."
+				]
+			},
+			"hint": "Regarde d'abord si deux d'entre eux sont colinéaires, puis si le troisième s'écrit avec les deux premiers."
+		},
+		{
+			"statement": "$(\\vec{r},\\vec{s},\\vec{t})$ est une base de l'espace. On pose :\n\n$\\vec{u}={{a}}\\vec{r}{{b;+}}\\vec{s}$\n\n$\\vec{v}={{c}}\\vec{r}{{d;+}}\\vec{s}$\n\n$\\vec{w}={{eval:a+2*c}}\\vec{r}{{eval:b+2*d;+}}\\vec{s}$\n\nLes vecteurs $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ :\n\n```choix\nmelanger: non\n- forment une base de l'espace\n- sont coplanaires, et aucun n'est colinéaire à un autre\n- sont coplanaires, et deux d'entre eux sont colinéaires\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["a*d - b*c != 0", "abs(a+2*c) > 1", "abs(b+2*d) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Base",
+							"message": "Cherche une relation entre eux : ils sont coplanaires."
+						},
+						{
+							"answer": "2",
+							"label": "Deux vecteurs colinéaires",
+							"message": "Compare-les deux à deux : aucun n'est un multiple d'un autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois vecteurs s'écrivent avec $\\vec{r}$ et $\\vec{s}$ seulement, et aucun n'est colinéaire à un autre.",
+					"Ce sont des vecteurs du plan dirigé par $\\vec{r}$ et $\\vec{s}$ : ils sont $\\textcolor{{{color:primary.0}}}{ \\text{coplanaires} }$."
+				]
+			},
+			"hint": "Regarde d'abord si deux d'entre eux sont colinéaires, puis si le troisième s'écrit avec les deux premiers."
+		},
+		{
+			"statement": "$(\\vec{r},\\vec{s},\\vec{t})$ est une base de l'espace. On pose :\n\n$\\vec{u}={{a}}\\vec{r}{{b;+}}\\vec{s}{{c;+}}\\vec{t}$\n\n$\\vec{v}={{b}}\\vec{r}{{c;+}}\\vec{s}{{d;+}}\\vec{t}$\n\n$\\vec{w}={{eval:a+b}}\\vec{r}{{eval:b+c;+}}\\vec{s}{{eval:c+d;+}}\\vec{t}$\n\nLes vecteurs $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ :\n\n```choix\nmelanger: non\n- forment une base de l'espace\n- sont coplanaires, et aucun n'est colinéaire à un autre\n- sont coplanaires, et deux d'entre eux sont colinéaires\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["a*c - b*b != 0", "abs(a+b) > 1", "abs(b+c) > 1", "abs(c+d) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Base",
+							"message": "Cherche une relation entre eux : ils sont coplanaires."
+						},
+						{
+							"answer": "2",
+							"label": "Deux vecteurs colinéaires",
+							"message": "Compare-les deux à deux : aucun n'est un multiple d'un autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les coefficients : $\\vec{w}=\\vec{u}+\\vec{v}$.",
+					"$\\vec{w}$ s'écrit avec $\\vec{u}$ et $\\vec{v}$ : ils sont $\\textcolor{{{color:primary.0}}}{ \\text{coplanaires} }$."
+				]
+			},
+			"hint": "Regarde d'abord si deux d'entre eux sont colinéaires, puis si le troisième s'écrit avec les deux premiers."
+		},
+		{
+			"statement": "$(\\vec{r},\\vec{s},\\vec{t})$ est une base de l'espace. On pose :\n\n$\\vec{u}={{a}}\\vec{r}{{b;+}}\\vec{s}{{c;+}}\\vec{t}$\n\n$\\vec{v}={{d}}\\vec{r}{{a;+}}\\vec{t}$\n\n$\\vec{w}={{eval:k*a}}\\vec{r}{{eval:k*b;+}}\\vec{s}{{eval:k*c;+}}\\vec{t}$\n\nLes vecteurs $\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ :\n\n```choix\nmelanger: non\n- forment une base de l'espace\n- sont coplanaires, et aucun n'est colinéaire à un autre\n- sont coplanaires, et deux d'entre eux sont colinéaires\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Base",
+							"message": "Cherche une relation entre eux : ils sont coplanaires."
+						},
+						{
+							"answer": "1",
+							"label": "Coplanaires",
+							"message": "Compare les vecteurs deux à deux, puis cherche si l'un s'écrit avec les deux autres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois coefficients de $\\vec{w}$ sont ceux de $\\vec{u}$ multipliés par ${{k}}$ : $\\vec{w}={{k}}\\vec{u}$.",
+					"$\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs sont colinéaires} }$, ils ne forment pas une base."
+				]
+			},
+			"hint": "Regarde d'abord si deux d'entre eux sont colinéaires, puis si le troisième s'écrit avec les deux premiers."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coplanaires",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les vecteurs deux à deux, puis cherche si l'un s'écrit avec les deux autres."
+			}
+		},
+		{
+			"description": "Deux vecteurs colinéaires",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare-les deux à deux : aucun n'est un multiple d'un autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "3",
+				"d": "-4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coplanaires",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "3",
+				"d": "-4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les vecteurs deux à deux, puis cherche si l'un s'écrit avec les deux autres."
+			}
+		},
+		{
+			"description": "Deux vecteurs colinéaires",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "3",
+				"d": "-4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare-les deux à deux : aucun n'est un multiple d'un autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Base",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche une relation entre eux : ils sont coplanaires."
+			}
+		},
+		{
+			"description": "Deux vecteurs colinéaires",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare-les deux à deux : aucun n'est un multiple d'un autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "4",
+				"d": "-4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Base",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "4",
+				"d": "-4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche une relation entre eux : ils sont coplanaires."
+			}
+		},
+		{
+			"description": "Deux vecteurs colinéaires",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "4",
+				"d": "-4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare-les deux à deux : aucun n'est un multiple d'un autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-5",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Base",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-5",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche une relation entre eux : ils sont coplanaires."
+			}
+		},
+		{
+			"description": "Deux vecteurs colinéaires",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-5",
+				"d": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare-les deux à deux : aucun n'est un multiple d'un autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Base",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche une relation entre eux : ils sont coplanaires."
+			}
+		},
+		{
+			"description": "Deux vecteurs colinéaires",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare-les deux à deux : aucun n'est un multiple d'un autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "5",
+				"k": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Base",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "5",
+				"k": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche une relation entre eux : ils sont coplanaires."
+			}
+		},
+		{
+			"description": "Coplanaires",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"d": "5",
+				"k": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les vecteurs deux à deux, puis cherche si l'un s'écrit avec les deux autres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "3",
+				"d": "-4",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Base",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "3",
+				"d": "-4",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche une relation entre eux : ils sont coplanaires."
+			}
+		},
+		{
+			"description": "Coplanaires",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-5",
+				"b": "2",
+				"c": "3",
+				"d": "-4",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les vecteurs deux à deux, puis cherche si l'un s'écrit avec les deux autres."
+			}
+		}
+	]
+}

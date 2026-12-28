@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Choisir la méthode pour démontrer dans l'espace : cas 3",
+	"description": "Deux plans parallèles.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour démontrer que les plans $(ABC)$ et $(DEF)$ sont parallèles, on montre que :\n\n```choix\nmelanger: non\n- deux vecteurs sont colinéaires\n- un vecteur est une combinaison linéaire de deux autres\n- deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres\n- trois vecteurs forment une base de l'espace\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Deux vecteurs colinéaires",
+							"message": "Une relation entre deux vecteurs donne un alignement ou deux droites parallèles, rien de plus."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule relation",
+							"message": "Une seule relation ne suffit pas : il faut deux directions pour un plan."
+						},
+						{
+							"answer": "3",
+							"label": "Trois vecteurs d'une base",
+							"message": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les plans sont parallèles quand $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, qui dirigent le premier, s'écrivent chacun avec $\\overrightarrow{DE}$ et $\\overrightarrow{DF}$.",
+					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs non colinéaires sont} }$ chacun une combinaison linéaire de deux autres."
+				]
+			},
+			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
+		},
+		{
+			"statement": "Pour démontrer que les plans $(IJK)$ et $(BCD)$ sont parallèles, on montre que :\n\n```choix\nmelanger: non\n- deux vecteurs sont colinéaires\n- un vecteur est une combinaison linéaire de deux autres\n- deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres\n- trois vecteurs forment une base de l'espace\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Deux vecteurs colinéaires",
+							"message": "Une relation entre deux vecteurs donne un alignement ou deux droites parallèles, rien de plus."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule relation",
+							"message": "Une seule relation ne suffit pas : il faut deux directions pour un plan."
+						},
+						{
+							"answer": "3",
+							"label": "Trois vecteurs d'une base",
+							"message": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les plans sont parallèles quand $\\overrightarrow{IJ}$ et $\\overrightarrow{IK}$, qui dirigent le premier, s'écrivent chacun avec $\\overrightarrow{BC}$ et $\\overrightarrow{BD}$.",
+					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs non colinéaires sont} }$ chacun une combinaison linéaire de deux autres."
+				]
+			},
+			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
+		},
+		{
+			"statement": "Pour démontrer que les plans $(BDE)$ et $(CFH)$ sont parallèles, on montre que :\n\n```choix\nmelanger: non\n- deux vecteurs sont colinéaires\n- un vecteur est une combinaison linéaire de deux autres\n- deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres\n- trois vecteurs forment une base de l'espace\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Deux vecteurs colinéaires",
+							"message": "Une relation entre deux vecteurs donne un alignement ou deux droites parallèles, rien de plus."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule relation",
+							"message": "Une seule relation ne suffit pas : il faut deux directions pour un plan."
+						},
+						{
+							"answer": "3",
+							"label": "Trois vecteurs d'une base",
+							"message": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les plans sont parallèles quand $\\overrightarrow{BD}$ et $\\overrightarrow{BE}$, qui dirigent le premier, s'écrivent chacun avec $\\overrightarrow{CF}$ et $\\overrightarrow{CH}$.",
+					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs non colinéaires sont} }$ chacun une combinaison linéaire de deux autres."
+				]
+			},
+			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux vecteurs colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une relation entre deux vecteurs donne un alignement ou deux droites parallèles, rien de plus."
+			}
+		},
+		{
+			"description": "Une seule relation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule relation ne suffit pas : il faut deux directions pour un plan."
+			}
+		},
+		{
+			"description": "Trois vecteurs d'une base",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux vecteurs colinéaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une relation entre deux vecteurs donne un alignement ou deux droites parallèles, rien de plus."
+			}
+		},
+		{
+			"description": "Une seule relation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule relation ne suffit pas : il faut deux directions pour un plan."
+			}
+		},
+		{
+			"description": "Trois vecteurs d'une base",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux vecteurs colinéaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une relation entre deux vecteurs donne un alignement ou deux droites parallèles, rien de plus."
+			}
+		},
+		{
+			"description": "Une seule relation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule relation ne suffit pas : il faut deux directions pour un plan."
+			}
+		},
+		{
+			"description": "Trois vecteurs d'une base",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+			}
+		}
+	]
+}

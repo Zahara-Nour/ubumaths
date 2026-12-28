@@ -1,0 +1,367 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-337"
+	},
+	"title": "Dire si deux vecteurs forment une base d'un plan : cas 2",
+	"description": "Vecteurs entre milieux ou points des arêtes, colinéaires ou non.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BC\nplans: (ABC)\nvecteurs: IJ, CA\n```\n\n$\\overrightarrow{IJ}$ et $\\overrightarrow{CA}$ sont deux vecteurs du plan $(ABC)$. Ces vecteurs :\n\n```choix\nmelanger: non\n- forment une base du plan : ils ne sont pas colinéaires\n- ne forment pas une base du plan : ils sont colinéaires\n- ne forment pas une base du plan : ils ne sont pas orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Colinéaires",
+							"message": "Décompose les deux vecteurs : l'un est un multiple de l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "Orthogonalité",
+							"message": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$ et $\\overrightarrow{CA}=-\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"$\\overrightarrow{IJ}=-\\dfrac{1}{2}\\overrightarrow{CA}$ : ils sont colinéaires, ils $\\textcolor{{{color:primary.0}}}{ \\text{ne forment pas une base} }$ du plan."
+				]
+			},
+			"hint": "Deux vecteurs d'un plan en forment une base quand ils ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BC\nplans: (ABC)\nvecteurs: IJ, BD\n```\n\n$\\overrightarrow{IJ}$ et $\\overrightarrow{BD}$ sont deux vecteurs du plan $(ABC)$. Ces vecteurs :\n\n```choix\nmelanger: non\n- forment une base du plan : ils ne sont pas colinéaires\n- ne forment pas une base du plan : ils sont colinéaires\n- ne forment pas une base du plan : ils ne sont pas orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non colinéaires",
+							"message": "Décompose les deux vecteurs : aucun n'est un multiple de l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "Orthogonalité",
+							"message": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Aucun réel ne permet de passer de l'un à l'autre : ils ne sont pas colinéaires, ils $\\textcolor{{{color:primary.0}}}{ \\text{forment une base} }$ du plan."
+				]
+			},
+			"hint": "Deux vecteurs d'un plan en forment une base quand ils ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le point tel que $\\overrightarrow{AI}=\\dfrac{1}{3}\\overrightarrow{AB}$ et $J$ est le point tel que $\\overrightarrow{AJ}=\\dfrac{1}{3}\\overrightarrow{AD}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I tel que AI = 1/3 AB, J tel que AJ = 1/3 AD\nplans: (ABC)\nvecteurs: IJ, BD\n```\n\n$\\overrightarrow{IJ}$ et $\\overrightarrow{BD}$ sont deux vecteurs du plan $(ABC)$. Ces vecteurs :\n\n```choix\nmelanger: non\n- forment une base du plan : ils ne sont pas colinéaires\n- ne forment pas une base du plan : ils sont colinéaires\n- ne forment pas une base du plan : ils ne sont pas orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Colinéaires",
+							"message": "Décompose les deux vecteurs : l'un est un multiple de l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "Orthogonalité",
+							"message": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=-\\dfrac{1}{3}\\overrightarrow{AB}+\\dfrac{1}{3}\\overrightarrow{AD}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{IJ}=\\dfrac{1}{3}\\overrightarrow{BD}$ : ils sont colinéaires, ils $\\textcolor{{{color:primary.0}}}{ \\text{ne forment pas une base} }$ du plan."
+				]
+			},
+			"hint": "Deux vecteurs d'un plan en forment une base quand ils ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le point tel que $\\overrightarrow{AI}=\\dfrac{1}{3}\\overrightarrow{AB}$ et $J$ est le milieu de $[AD]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I tel que AI = 1/3 AB, J milieu AD\nplans: (ABC)\nvecteurs: IJ, BD\n```\n\n$\\overrightarrow{IJ}$ et $\\overrightarrow{BD}$ sont deux vecteurs du plan $(ABC)$. Ces vecteurs :\n\n```choix\nmelanger: non\n- forment une base du plan : ils ne sont pas colinéaires\n- ne forment pas une base du plan : ils sont colinéaires\n- ne forment pas une base du plan : ils ne sont pas orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non colinéaires",
+							"message": "Décompose les deux vecteurs : aucun n'est un multiple de l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "Orthogonalité",
+							"message": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=-\\dfrac{1}{3}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Aucun réel ne permet de passer de l'un à l'autre : ils ne sont pas colinéaires, ils $\\textcolor{{{color:primary.0}}}{ \\text{forment une base} }$ du plan."
+				]
+			},
+			"hint": "Deux vecteurs d'un plan en forment une base quand ils ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[AE]$ et $J$ est le milieu de $[EH]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu AE, J milieu EH\nplans: (ADH)\nvecteurs: IJ, HA\n```\n\n$\\overrightarrow{IJ}$ et $\\overrightarrow{HA}$ sont deux vecteurs du plan $(ADH)$. Ces vecteurs :\n\n```choix\nmelanger: non\n- forment une base du plan : ils ne sont pas colinéaires\n- ne forment pas une base du plan : ils sont colinéaires\n- ne forment pas une base du plan : ils ne sont pas orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Colinéaires",
+							"message": "Décompose les deux vecteurs : l'un est un multiple de l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "Orthogonalité",
+							"message": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$ et $\\overrightarrow{HA}=-\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"$\\overrightarrow{IJ}=-\\dfrac{1}{2}\\overrightarrow{HA}$ : ils sont colinéaires, ils $\\textcolor{{{color:primary.0}}}{ \\text{ne forment pas une base} }$ du plan."
+				]
+			},
+			"hint": "Deux vecteurs d'un plan en forment une base quand ils ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le point tel que $\\overrightarrow{BI}=\\dfrac{1}{4}\\overrightarrow{BF}$ et $J$ est le point tel que $\\overrightarrow{BJ}=\\dfrac{1}{2}\\overrightarrow{BC}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I tel que BI = 1/4 BF, J tel que BJ = 1/2 BC\nplans: (BCG)\nvecteurs: IJ, FC\n```\n\n$\\overrightarrow{IJ}$ et $\\overrightarrow{FC}$ sont deux vecteurs du plan $(BCG)$. Ces vecteurs :\n\n```choix\nmelanger: non\n- forment une base du plan : ils ne sont pas colinéaires\n- ne forment pas une base du plan : ils sont colinéaires\n- ne forment pas une base du plan : ils ne sont pas orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non colinéaires",
+							"message": "Décompose les deux vecteurs : aucun n'est un multiple de l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "Orthogonalité",
+							"message": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AD}-\\dfrac{1}{4}\\overrightarrow{AE}$ et $\\overrightarrow{FC}=\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Aucun réel ne permet de passer de l'un à l'autre : ils ne sont pas colinéaires, ils $\\textcolor{{{color:primary.0}}}{ \\text{forment une base} }$ du plan."
+				]
+			},
+			"hint": "Deux vecteurs d'un plan en forment une base quand ils ne sont pas colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs : l'un est un multiple de l'autre."
+			}
+		},
+		{
+			"description": "Orthogonalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non colinéaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs : aucun n'est un multiple de l'autre."
+			}
+		},
+		{
+			"description": "Orthogonalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs : l'un est un multiple de l'autre."
+			}
+		},
+		{
+			"description": "Orthogonalité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non colinéaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs : aucun n'est un multiple de l'autre."
+			}
+		},
+		{
+			"description": "Orthogonalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs : l'un est un multiple de l'autre."
+			}
+		},
+		{
+			"description": "Orthogonalité",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Non colinéaires",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Décompose les deux vecteurs : aucun n'est un multiple de l'autre."
+			}
+		},
+		{
+			"description": "Orthogonalité",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les vecteurs d'une base n'ont pas besoin d'être orthogonaux."
+			}
+		}
+	]
+}

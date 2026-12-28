@@ -1,0 +1,289 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Dire si quatre points sont coplanaires : cas 1",
+	"description": "Sur une figure, avec des milieux.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AE]$ et $J$ est le milieu de $[CG]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AE, J milieu CG\n```\n\nLes points $B$, $H$, $I$ et $J$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BI}=-\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{BJ}=\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{BH}=\\overrightarrow{BI}+\\overrightarrow{BJ}$ : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{coplanaires} }$."
+				]
+			},
+			"hint": "Prends les trois vecteurs qui partent de $B$ : sont-ils coplanaires ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[AE]$ et $J$ est le milieu de $[CG]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu AE, J milieu CG\n```\n\nLes points $B$, $D$, $I$ et $J$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BI}=-\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{BJ}=\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Aucun réel ne permet d'écrire $\\overrightarrow{BD}$ avec $\\overrightarrow{BI}$ et $\\overrightarrow{BJ}$ : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{non coplanaires} }$."
+				]
+			},
+			"hint": "Prends les trois vecteurs qui partent de $B$ : sont-ils coplanaires ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[GH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu GH\n```\n\nLes points $C$, $E$, $I$ et $J$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{CI}=-\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"$\\overrightarrow{CJ}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{CE}=-\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{CE}=\\overrightarrow{CI}+\\overrightarrow{CJ}$ : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{coplanaires} }$."
+				]
+			},
+			"hint": "Prends les trois vecteurs qui partent de $C$ : sont-ils coplanaires ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[FG]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu FG\n```\n\nLes points $B$, $H$, $I$ et $J$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IB}=\\dfrac{1}{2}\\overrightarrow{AB}$.",
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{IH}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Aucun réel ne permet d'écrire $\\overrightarrow{IH}$ avec $\\overrightarrow{IB}$ et $\\overrightarrow{IJ}$ : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{non coplanaires} }$."
+				]
+			},
+			"hint": "Prends les trois vecteurs qui partent de $I$ : sont-ils coplanaires ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BC\n```\n\nLes points $E$, $G$, $I$ et $J$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EG}=\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{EI}=\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AE}$.",
+					"$\\overrightarrow{EJ}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"$\\overrightarrow{EJ}=\\dfrac{1}{2}\\overrightarrow{EG}+\\overrightarrow{EI}$ : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{coplanaires} }$."
+				]
+			},
+			"hint": "Prends les trois vecteurs qui partent de $E$ : sont-ils coplanaires ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$ et $J$ est le milieu de $[DH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu DH\n```\n\nLes points $A$, $C$, $I$ et $J$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AI}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{AJ}=\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Aucun réel ne permet d'écrire $\\overrightarrow{AC}$ avec $\\overrightarrow{AI}$ et $\\overrightarrow{AJ}$ : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{non coplanaires} }$."
+				]
+			},
+			"hint": "Prends les trois vecteurs qui partent de $A$ : sont-ils coplanaires ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les trois vecteurs qui partent d'un même point."
+			}
+		}
+	]
+}

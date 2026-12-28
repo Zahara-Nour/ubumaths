@@ -1,0 +1,523 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-550"
+	},
+	"title": "Dire si trois points de l'espace sont alignés : cas 1",
+	"description": "Avec des coordonnées.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$, $B({{eval:ax+1*u}}\\,;\\,{{eval:ay+1*v}}\\,;\\,{{eval:az+1*w}})$ et $C({{eval:ax+k*u+(0)}}\\,;\\,{{eval:ay+k*v+(0)}}\\,;\\,{{eval:az+k*w+(0)}})$.\n\nLes points $A$, $B$ et $C$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Alignés",
+							"message": "Compare $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : le même nombre convient pour les trois coordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:1*u}}\\\\{{eval:1*v}}\\\\{{eval:1*w}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:k*u+(0)}}\\\\{{eval:k*v+(0)}}\\\\{{eval:k*w+(0)}}\\end{pmatrix}$.",
+					"$\\overrightarrow{AC}={{k}}\\overrightarrow{AB}$ : les vecteurs sont colinéaires.",
+					"Les points $A$, $B$ et $C$ sont $\\textcolor{{{color:primary.0}}}{ \\text{alignés} }$."
+				]
+			},
+			"hint": "Calcule les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$, puis regarde si ces vecteurs sont colinéaires."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$, $B({{eval:ax+2*u}}\\,;\\,{{eval:ay+2*v}}\\,;\\,{{eval:az+2*w}})$ et $C({{eval:ax+3*u+(0)}}\\,;\\,{{eval:ay+3*v+(0)}}\\,;\\,{{eval:az+3*w+(0)}})$.\n\nLes points $A$, $B$ et $C$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Alignés",
+							"message": "Compare $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : le même nombre convient pour les trois coordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:2*u}}\\\\{{eval:2*v}}\\\\{{eval:2*w}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:3*u+(0)}}\\\\{{eval:3*v+(0)}}\\\\{{eval:3*w+(0)}}\\end{pmatrix}$.",
+					"$\\overrightarrow{AC}=\\dfrac{3}{2}\\overrightarrow{AB}$ : les vecteurs sont colinéaires.",
+					"Les points $A$, $B$ et $C$ sont $\\textcolor{{{color:primary.0}}}{ \\text{alignés} }$."
+				]
+			},
+			"hint": "Calcule les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$, puis regarde si ces vecteurs sont colinéaires."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$, $B({{eval:ax+1*u}}\\,;\\,{{eval:ay+1*v}}\\,;\\,{{eval:az+1*w}})$ et $C({{eval:ax+k*u+(0)}}\\,;\\,{{eval:ay+k*v+(0)}}\\,;\\,{{eval:az+k*w+(d)}})$.\n\nLes points $A$, $B$ et $C$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Une seule vérification manque",
+							"message": "Vérifie les trois coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:1*u}}\\\\{{eval:1*v}}\\\\{{eval:1*w}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:k*u+(0)}}\\\\{{eval:k*v+(0)}}\\\\{{eval:k*w+(d)}}\\end{pmatrix}$.",
+					"Les deux premières coordonnées donnent $k={{k}}$, mais ${{k}}\\times{{w;()}}={{eval:k*w}}$, et non ${{eval:k*w+d}}$ : les vecteurs ne sont pas colinéaires.",
+					"Les points $A$, $B$ et $C$ sont $\\textcolor{{{color:primary.0}}}{ \\text{non alignés} }$."
+				]
+			},
+			"hint": "Calcule les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$, puis regarde si ces vecteurs sont colinéaires."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$, $B({{eval:ax+1*u}}\\,;\\,{{eval:ay+1*v}}\\,;\\,{{eval:az+1*w}})$ et $C({{eval:ax+k*u+(0)}}\\,;\\,{{eval:ay+k*v+(d)}}\\,;\\,{{eval:az+k*w+(0)}})$.\n\nLes points $A$, $B$ et $C$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Une seule vérification manque",
+							"message": "Vérifie les trois coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:1*u}}\\\\{{eval:1*v}}\\\\{{eval:1*w}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:k*u+(0)}}\\\\{{eval:k*v+(d)}}\\\\{{eval:k*w+(0)}}\\end{pmatrix}$.",
+					"La première coordonnée donne $k={{k}}$, mais ${{k}}\\times{{v;()}}={{eval:k*v}}$, et non ${{eval:k*v+d}}$ : les vecteurs ne sont pas colinéaires.",
+					"Les points $A$, $B$ et $C$ sont $\\textcolor{{{color:primary.0}}}{ \\text{non alignés} }$."
+				]
+			},
+			"hint": "Calcule les coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$, puis regarde si ces vecteurs sont colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Alignés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : le même nombre convient pour les trois coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Alignés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : le même nombre convient pour les trois coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Alignés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : le même nombre convient pour les trois coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Alignés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ : le même nombre convient pour les trois coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule vérification manque",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3",
+				"d": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule vérification manque",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3",
+				"d": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule vérification manque",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3",
+				"d": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule vérification manque",
+			"variationIndex": 3,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3",
+				"d": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois coordonnées de $\\overrightarrow{AB}$ et de $\\overrightarrow{AC}$."
+			}
+		}
+	]
+}

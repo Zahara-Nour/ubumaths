@@ -14,76 +14,76 @@
 	},
 	"variations": [
 		{
-			"statement": "$ABCDEFGH$ est un cube. Représente le vecteur $\\overrightarrow{BF}+\\overrightarrow{HG}$ en partant de $A$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ntracer: vecteur BF + HG depuis A\n```",
+			"statement": "$ABCDEFGH$ est un cube. Représente le vecteur $\\overrightarrow{BF}+\\overrightarrow{HG}$ en partant de $A$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ntracer: vecteur BF + HG depuis A\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On part de $A$ et on met les vecteurs bout à bout : $\\overrightarrow{BF}=\\overrightarrow{AE}$, puis $\\overrightarrow{HG}=\\overrightarrow{EF}$.",
-					"On arrive en $F$ : la flèche va de $A$ à $F$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AF} }$."
+					"On part de $A$ et on met les vecteurs bout à bout : $\\overrightarrow{BF}=\\overrightarrow{AE}$, puis $\\overrightarrow{HG}=\\overrightarrow{EF}$.",
+					"On arrive en $F$ : la flèche va de $A$ à $F$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AF} }$."
 				]
 			},
-			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un pavé droit. Représente le vecteur $\\overrightarrow{CB}+\\overrightarrow{EF}$ en partant de $D$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\ntracer: vecteur CB + EF depuis D\n```",
+			"statement": "$ABCDEFGH$ est un pavé droit. Représente le vecteur $\\overrightarrow{CB}+\\overrightarrow{EF}$ en partant de $D$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\ntracer: vecteur CB + EF depuis D\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On part de $D$ et on met les vecteurs bout à bout : $\\overrightarrow{CB}=\\overrightarrow{DA}$, puis $\\overrightarrow{EF}=\\overrightarrow{AB}$.",
-					"On arrive en $B$ : la flèche va de $D$ à $B$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{DB} }$."
+					"On part de $D$ et on met les vecteurs bout à bout : $\\overrightarrow{CB}=\\overrightarrow{DA}$, puis $\\overrightarrow{EF}=\\overrightarrow{AB}$.",
+					"On arrive en $B$ : la flèche va de $D$ à $B$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{DB} }$."
 				]
 			},
-			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. Représente le vecteur $\\overrightarrow{GF}+\\overrightarrow{DH}$ en partant de $C$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ntracer: vecteur GF + DH depuis C\n```",
+			"statement": "$ABCDEFGH$ est un cube. Représente le vecteur $\\overrightarrow{GF}+\\overrightarrow{DH}$ en partant de $C$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ntracer: vecteur GF + DH depuis C\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On part de $C$ et on met les vecteurs bout à bout : $\\overrightarrow{GF}=\\overrightarrow{CB}$, puis $\\overrightarrow{DH}=\\overrightarrow{BF}$.",
-					"On arrive en $F$ : la flèche va de $C$ à $F$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CF} }$."
+					"On part de $C$ et on met les vecteurs bout à bout : $\\overrightarrow{GF}=\\overrightarrow{CB}$, puis $\\overrightarrow{DH}=\\overrightarrow{BF}$.",
+					"On arrive en $F$ : la flèche va de $C$ à $F$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CF} }$."
 				]
 			},
-			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. Représente le vecteur $\\overrightarrow{AB}-\\overrightarrow{CG}$ en partant de $E$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ntracer: vecteur AB - CG depuis E\n```",
+			"statement": "$ABCDEFGH$ est un cube. Représente le vecteur $\\overrightarrow{AB}-\\overrightarrow{CG}$ en partant de $E$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ntracer: vecteur AB - CG depuis E\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On part de $E$ et on met les vecteurs bout à bout : $\\overrightarrow{AB}=\\overrightarrow{EF}$, puis $-\\overrightarrow{CG}=\\overrightarrow{FB}$.",
-					"On arrive en $B$ : la flèche va de $E$ à $B$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{EB} }$."
+					"On part de $E$ et on met les vecteurs bout à bout : $\\overrightarrow{AB}=\\overrightarrow{EF}$, puis $-\\overrightarrow{CG}=\\overrightarrow{FB}$.",
+					"On arrive en $B$ : la flèche va de $E$ à $B$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{EB} }$."
 				]
 			},
-			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un pavé droit. Représente le vecteur $\\overrightarrow{EH}-\\overrightarrow{BA}$ en partant de $A$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\ntracer: vecteur EH - BA depuis A\n```",
+			"statement": "$ABCDEFGH$ est un pavé droit. Représente le vecteur $\\overrightarrow{EH}-\\overrightarrow{BA}$ en partant de $A$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\ntracer: vecteur EH - BA depuis A\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On part de $A$ et on met les vecteurs bout à bout : $\\overrightarrow{EH}=\\overrightarrow{AD}$, puis $-\\overrightarrow{BA}=\\overrightarrow{DC}$.",
-					"On arrive en $C$ : la flèche va de $A$ à $C$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AC} }$."
+					"On part de $A$ et on met les vecteurs bout à bout : $\\overrightarrow{EH}=\\overrightarrow{AD}$, puis $-\\overrightarrow{BA}=\\overrightarrow{DC}$.",
+					"On arrive en $C$ : la flèche va de $A$ à $C$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AC} }$."
 				]
 			},
-			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. Représente le vecteur $\\overrightarrow{GC}-\\overrightarrow{FG}$ en partant de $H$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ntracer: vecteur GC - FG depuis H\n```",
+			"statement": "$ABCDEFGH$ est un cube. Représente le vecteur $\\overrightarrow{GC}-\\overrightarrow{FG}$ en partant de $H$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ntracer: vecteur GC - FG depuis H\n```",
 			"variables": [],
 			"conditions": [],
 			"correction": {
 				"steps": [
-					"On part de $H$ et on met les vecteurs bout à bout : $\\overrightarrow{GC}=\\overrightarrow{HD}$, puis $-\\overrightarrow{FG}=\\overrightarrow{DA}$.",
-					"On arrive en $A$ : la flèche va de $H$ à $A$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{HA} }$."
+					"On part de $H$ et on met les vecteurs bout à bout : $\\overrightarrow{GC}=\\overrightarrow{HD}$, puis $-\\overrightarrow{FG}=\\overrightarrow{DA}$.",
+					"On arrive en $A$ : la flèche va de $H$ à $A$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{HA} }$."
 				]
 			},
-			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
 		}
 	],
 	"testSpecs": [

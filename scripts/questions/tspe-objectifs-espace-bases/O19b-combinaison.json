@@ -1,0 +1,739 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > coordonnées",
+		"point": "TSPE-332"
+	},
+	"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 2",
+	"description": "AM égal à une combinaison linéaire de AB et AC.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}}\\,;\\,{{eval:az}})$, $B({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$ et $C({{eval:ax+r}}\\,;\\,{{eval:ay+s}}\\,;\\,{{eval:az+t}})$.\n\nLe point $M$ vérifie $\\overrightarrow{AM}=2\\overrightarrow{AB}+3\\overrightarrow{AC}$. Il a pour coordonnées :\n\n$M(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax+2*u+(3)*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+(3)*r}}",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ay+2*v+(3)*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*v+(3)*s}}",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:az+2*w+(3)*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*w+(3)*t}}",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\\\{{eval:w}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:r}}\\\\{{eval:s}}\\\\{{eval:t}}\\end{pmatrix}$.",
+					"Donc $\\overrightarrow{AM}\\begin{pmatrix}{{eval:2*u+(3)*r}}\\\\{{eval:2*v+(3)*s}}\\\\{{eval:2*w+(3)*t}}\\end{pmatrix}$.",
+					"On ajoute les coordonnées de $A$ : $M\\textcolor{{{color:primary.0}}}{ ({{eval:ax+2*u+(3)*r}}\\,;\\,{{eval:ay+2*v+(3)*s}}\\,;\\,{{eval:az+2*w+(3)*t}}) }$."
+				]
+			},
+			"hint": "Calcule les coordonnées de $\\overrightarrow{AM}$, puis ajoute celles de $A$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}}\\,;\\,{{eval:az}})$, $B({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$ et $C({{eval:ax+r}}\\,;\\,{{eval:ay+s}}\\,;\\,{{eval:az+t}})$.\n\nLe point $M$ vérifie $\\overrightarrow{AM}=2\\overrightarrow{AB}-3\\overrightarrow{AC}$. Il a pour coordonnées :\n\n$M(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax+2*u+(-3)*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+(-3)*r}}",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ay+2*v+(-3)*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*v+(-3)*s}}",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:az+2*w+(-3)*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*w+(-3)*t}}",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\\\{{eval:w}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:r}}\\\\{{eval:s}}\\\\{{eval:t}}\\end{pmatrix}$.",
+					"Donc $\\overrightarrow{AM}\\begin{pmatrix}{{eval:2*u+(-3)*r}}\\\\{{eval:2*v+(-3)*s}}\\\\{{eval:2*w+(-3)*t}}\\end{pmatrix}$.",
+					"On ajoute les coordonnées de $A$ : $M\\textcolor{{{color:primary.0}}}{ ({{eval:ax+2*u+(-3)*r}}\\,;\\,{{eval:ay+2*v+(-3)*s}}\\,;\\,{{eval:az+2*w+(-3)*t}}) }$."
+				]
+			},
+			"hint": "Calcule les coordonnées de $\\overrightarrow{AM}$, puis ajoute celles de $A$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}}\\,;\\,{{eval:az}})$, $B({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$ et $C({{eval:ax+r}}\\,;\\,{{eval:ay+s}}\\,;\\,{{eval:az+t}})$.\n\nLe point $M$ vérifie $\\overrightarrow{AM}=3\\overrightarrow{AB}-2\\overrightarrow{AC}$. Il a pour coordonnées :\n\n$M(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax+3*u+(-2)*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*u+(-2)*r}}",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ay+3*v+(-2)*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*v+(-2)*s}}",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:az+3*w+(-2)*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*w+(-2)*t}}",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\\\{{eval:w}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{eval:r}}\\\\{{eval:s}}\\\\{{eval:t}}\\end{pmatrix}$.",
+					"Donc $\\overrightarrow{AM}\\begin{pmatrix}{{eval:3*u+(-2)*r}}\\\\{{eval:3*v+(-2)*s}}\\\\{{eval:3*w+(-2)*t}}\\end{pmatrix}$.",
+					"On ajoute les coordonnées de $A$ : $M\\textcolor{{{color:primary.0}}}{ ({{eval:ax+3*u+(-2)*r}}\\,;\\,{{eval:ay+3*v+(-2)*s}}\\,;\\,{{eval:az+3*w+(-2)*t}}) }$."
+				]
+			},
+			"hint": "Calcule les coordonnées de $\\overrightarrow{AM}$, puis ajoute celles de $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["14", "-6", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["13", "-6", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["14", "-4", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["14", "-6", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-21", "23", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-17", "23", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-21", "18", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-21", "23", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-4", "6", "-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-5", "6", "-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-4", "8", "-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-4", "6", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["9", "-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["13", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["9", "-6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["9", "-1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["1", "5", "-11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["0", "5", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["1", "7", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["1", "5", "-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["3", "6", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["7", "6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["3", "1", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 2,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["3", "6", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur qui va de $A$ à $M$ : il reste à ajouter celles de $A$."
+			}
+		}
+	]
+}

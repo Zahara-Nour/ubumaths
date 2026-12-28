@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: DH\n```\n\nL'image de $B$ par la translation de vecteur $\\overrightarrow{DH}$ est :\n\n```choix\n- $F$\n- $H$\n- $A$\n- $C$\n- $D$\n```",
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: DH\n```\n\nL'image de $B$ par la translation de vecteur $\\overrightarrow{DH}$ est :\n\n```choix\n- $F$\n- $H$\n- $A$\n- $C$\n- $D$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -47,13 +47,13 @@
 			"correction": {
 				"steps": [
 					"On cherche le point $M$ tel que $\\overrightarrow{BM}=\\overrightarrow{DH}$.",
-					"$\\overrightarrow{BF}=\\overrightarrow{DH}$ : l'image de $B$ est $\\textcolor{{{color:primary.0}}}{ F }$."
+					"$\\overrightarrow{BF}=\\overrightarrow{DH}$ : l'image de $B$ est $\\textcolor{{{color:primary.0}}}{ F }$."
 				]
 			},
 			"hint": "L'image de $B$ est le point $M$ tel que $\\overrightarrow{BM}$ soit égal au vecteur de la translation."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: FE\n```\n\nL'image de $G$ par la translation de vecteur $\\overrightarrow{FE}$ est :\n\n```choix\n- $H$\n- $E$\n- $A$\n- $B$\n- $C$\n```",
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: FE\n```\n\nL'image de $G$ par la translation de vecteur $\\overrightarrow{FE}$ est :\n\n```choix\n- $H$\n- $E$\n- $A$\n- $B$\n- $C$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -86,13 +86,13 @@
 			"correction": {
 				"steps": [
 					"On cherche le point $M$ tel que $\\overrightarrow{GM}=\\overrightarrow{FE}$.",
-					"$\\overrightarrow{GH}=\\overrightarrow{FE}$ : l'image de $G$ est $\\textcolor{{{color:primary.0}}}{ H }$."
+					"$\\overrightarrow{GH}=\\overrightarrow{FE}$ : l'image de $G$ est $\\textcolor{{{color:primary.0}}}{ H }$."
 				]
 			},
 			"hint": "L'image de $G$ est le point $M$ tel que $\\overrightarrow{GM}$ soit égal au vecteur de la translation."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AF\n```\n\nL'image de $D$ par la translation de vecteur $\\overrightarrow{AF}$ est :\n\n```choix\n- $G$\n- $F$\n- $A$\n- $B$\n- $C$\n```",
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AF\n```\n\nL'image de $D$ par la translation de vecteur $\\overrightarrow{AF}$ est :\n\n```choix\n- $G$\n- $F$\n- $A$\n- $B$\n- $C$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -125,13 +125,13 @@
 			"correction": {
 				"steps": [
 					"On cherche le point $M$ tel que $\\overrightarrow{DM}=\\overrightarrow{AF}$.",
-					"$\\overrightarrow{DG}=\\overrightarrow{AF}$ : l'image de $D$ est $\\textcolor{{{color:primary.0}}}{ G }$."
+					"$\\overrightarrow{DG}=\\overrightarrow{AF}$ : l'image de $D$ est $\\textcolor{{{color:primary.0}}}{ G }$."
 				]
 			},
 			"hint": "L'image de $D$ est le point $M$ tel que $\\overrightarrow{DM}$ soit égal au vecteur de la translation."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: HA\n```\n\nL'image de $G$ par la translation de vecteur $\\overrightarrow{HA}$ est :\n\n```choix\n- $B$\n- $A$\n- $C$\n- $D$\n- $E$\n```",
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: HA\n```\n\nL'image de $G$ par la translation de vecteur $\\overrightarrow{HA}$ est :\n\n```choix\n- $B$\n- $A$\n- $C$\n- $D$\n- $E$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -164,13 +164,13 @@
 			"correction": {
 				"steps": [
 					"On cherche le point $M$ tel que $\\overrightarrow{GM}=\\overrightarrow{HA}$.",
-					"$\\overrightarrow{GB}=\\overrightarrow{HA}$ : l'image de $G$ est $\\textcolor{{{color:primary.0}}}{ B }$."
+					"$\\overrightarrow{GB}=\\overrightarrow{HA}$ : l'image de $G$ est $\\textcolor{{{color:primary.0}}}{ B }$."
 				]
 			},
 			"hint": "L'image de $G$ est le point $M$ tel que $\\overrightarrow{GM}$ soit égal au vecteur de la translation."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: BD\n```\n\nL'image de $F$ par la translation de vecteur $\\overrightarrow{BD}$ est :\n\n```choix\n- $H$\n- $D$\n- $A$\n- $B$\n- $C$\n```",
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: BD\n```\n\nL'image de $F$ par la translation de vecteur $\\overrightarrow{BD}$ est :\n\n```choix\n- $H$\n- $D$\n- $A$\n- $B$\n- $C$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -203,13 +203,13 @@
 			"correction": {
 				"steps": [
 					"On cherche le point $M$ tel que $\\overrightarrow{FM}=\\overrightarrow{BD}$.",
-					"$\\overrightarrow{FH}=\\overrightarrow{BD}$ : l'image de $F$ est $\\textcolor{{{color:primary.0}}}{ H }$."
+					"$\\overrightarrow{FH}=\\overrightarrow{BD}$ : l'image de $F$ est $\\textcolor{{{color:primary.0}}}{ H }$."
 				]
 			},
 			"hint": "L'image de $F$ est le point $M$ tel que $\\overrightarrow{FM}$ soit égal au vecteur de la translation."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: CH\n```\n\nL'image de $B$ par la translation de vecteur $\\overrightarrow{CH}$ est :\n\n```choix\n- $E$\n- $H$\n- $A$\n- $C$\n- $D$\n```",
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: CH\n```\n\nL'image de $B$ par la translation de vecteur $\\overrightarrow{CH}$ est :\n\n```choix\n- $E$\n- $H$\n- $A$\n- $C$\n- $D$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -242,7 +242,7 @@
 			"correction": {
 				"steps": [
 					"On cherche le point $M$ tel que $\\overrightarrow{BM}=\\overrightarrow{CH}$.",
-					"$\\overrightarrow{BE}=\\overrightarrow{CH}$ : l'image de $B$ est $\\textcolor{{{color:primary.0}}}{ E }$."
+					"$\\overrightarrow{BE}=\\overrightarrow{CH}$ : l'image de $B$ est $\\textcolor{{{color:primary.0}}}{ E }$."
 				]
 			},
 			"hint": "L'image de $B$ est le point $M$ tel que $\\overrightarrow{BM}$ soit égal au vecteur de la translation."

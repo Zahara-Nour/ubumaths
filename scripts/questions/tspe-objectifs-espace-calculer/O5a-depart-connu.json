@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $I$\n- $J$\n- $K$\n- $L$\n- $P$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $I$\n- $J$\n- $K$\n- $L$\n- $P$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -54,7 +54,7 @@
 			"hint": "Pars du point connu et mets les vecteurs bout à bout."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $L$\n- $K$\n- $J$\n- $P$\n- $N$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $L$\n- $K$\n- $J$\n- $P$\n- $N$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -94,7 +94,7 @@
 			"hint": "Pars du point connu et mets les vecteurs bout à bout."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{DM}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $J$\n- $I$\n- $L$\n- $K$\n- $N$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{DM}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $J$\n- $I$\n- $L$\n- $K$\n- $N$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -134,7 +134,7 @@
 			"hint": "Pars du point connu et mets les vecteurs bout à bout."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{BM}=\\dfrac{1}{2}\\overrightarrow{AD}-\\dfrac{1}{2}\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $N$\n- $I$\n- $J$\n- $P$\n- $K$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{BM}=\\dfrac{1}{2}\\overrightarrow{AD}-\\dfrac{1}{2}\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $N$\n- $I$\n- $J$\n- $P$\n- $K$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -174,7 +174,7 @@
 			"hint": "Pars du point connu et mets les vecteurs bout à bout."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{CM}=\\overrightarrow{AE}-\\dfrac{1}{2}\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $L$\n- $J$\n- $P$\n- $K$\n- $N$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{CM}=\\overrightarrow{AE}-\\dfrac{1}{2}\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $L$\n- $J$\n- $P$\n- $K$\n- $N$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

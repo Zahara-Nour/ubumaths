@@ -1,0 +1,475 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-328"
+	},
+	"title": "Reconnaître un vecteur directeur d'une droite : cas 2",
+	"description": "Droite passant par deux milieux.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BC\ndroites: (IJ)\n```\n\nParmi ces vecteurs, ceux qui dirigent la droite $(IJ)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{EG}$\n- $\\overrightarrow{CA}$\n- $\\overrightarrow{BD}$\n- $\\overrightarrow{IB}$\n- $\\overrightarrow{AG}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{BD}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur qui touche la droite",
+							"message": "$\\overrightarrow{IB}$ a un point sur la droite, mais pas sa direction."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur directeur de $(IJ)$ est un vecteur colinéaire à $\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$.",
+					"$\\overrightarrow{EG}=\\overrightarrow{AB}+\\overrightarrow{AD}=2\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{CA}=-\\overrightarrow{AB}-\\overrightarrow{AD}=-2\\overrightarrow{IJ}$.",
+					"Les vecteurs directeurs sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{EG} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CA} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite est colinéaire au vecteur qui joint deux points de la droite. Son sens et sa longueur n'ont pas d'importance."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AE]$ et $J$ est le milieu de $[EH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AE, J milieu EH\ndroites: (IJ)\n```\n\nParmi ces vecteurs, ceux qui dirigent la droite $(IJ)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{BG}$\n- $\\overrightarrow{HA}$\n- $\\overrightarrow{DE}$\n- $\\overrightarrow{IE}$\n- $\\overrightarrow{AG}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{DE}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur qui touche la droite",
+							"message": "$\\overrightarrow{IE}$ a un point sur la droite, mais pas sa direction."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur directeur de $(IJ)$ est un vecteur colinéaire à $\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{BG}=\\overrightarrow{AD}+\\overrightarrow{AE}=2\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{HA}=-\\overrightarrow{AD}-\\overrightarrow{AE}=-2\\overrightarrow{IJ}$.",
+					"Les vecteurs directeurs sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BG} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{HA} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite est colinéaire au vecteur qui joint deux points de la droite. Son sens et sa longueur n'ont pas d'importance."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BF]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BF\ndroites: (IJ)\n```\n\nParmi ces vecteurs, ceux qui dirigent la droite $(IJ)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{DG}$\n- $\\overrightarrow{FA}$\n- $\\overrightarrow{BE}$\n- $\\overrightarrow{AG}$\n- $\\overrightarrow{IB}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{BE}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur qui touche la droite",
+							"message": "$\\overrightarrow{IB}$ a un point sur la droite, mais pas sa direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur directeur de $(IJ)$ est un vecteur colinéaire à $\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{DG}=\\overrightarrow{AB}+\\overrightarrow{AE}=2\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{FA}=-\\overrightarrow{AB}-\\overrightarrow{AE}=-2\\overrightarrow{IJ}$.",
+					"Les vecteurs directeurs sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{DG} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{FA} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite est colinéaire au vecteur qui joint deux points de la droite. Son sens et sa longueur n'ont pas d'importance."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[GH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu GH\ndroites: (IJ)\n```\n\nParmi ces vecteurs, ceux qui dirigent la droite $(IJ)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{AH}$\n- $\\overrightarrow{GB}$\n- $\\overrightarrow{AG}$\n- $\\overrightarrow{DE}$\n- $\\overrightarrow{BH}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{DE}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{BH}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur directeur de $(IJ)$ est un vecteur colinéaire à $\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{IJ}=\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{AH}=\\overrightarrow{AD}+\\overrightarrow{AE}=\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{GB}=-\\overrightarrow{AD}-\\overrightarrow{AE}=-\\overrightarrow{IJ}$.",
+					"Les vecteurs directeurs sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AH} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{GB} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite est colinéaire au vecteur qui joint deux points de la droite. Son sens et sa longueur n'ont pas d'importance."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$ et $J$ est le milieu de $[DH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu DH\ndroites: (IJ)\n```\n\nParmi ces vecteurs, ceux qui dirigent la droite $(IJ)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{BD}$\n- $\\overrightarrow{HF}$\n- $\\overrightarrow{AC}$\n- $\\overrightarrow{BH}$\n- $\\overrightarrow{IF}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{AC}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{BH}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur qui touche la droite",
+							"message": "$\\overrightarrow{IF}$ a un point sur la droite, mais pas sa direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur directeur de $(IJ)$ est un vecteur colinéaire à $\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{IJ}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{HF}=\\overrightarrow{AB}-\\overrightarrow{AD}=-\\overrightarrow{IJ}$.",
+					"Les vecteurs directeurs sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BD} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{HF} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite est colinéaire au vecteur qui joint deux points de la droite. Son sens et sa longueur n'ont pas d'importance."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[AD]$ et $J$ est le milieu de $[FG]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu AD, J milieu FG\ndroites: (IJ)\n```\n\nParmi ces vecteurs, ceux qui dirigent la droite $(IJ)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{DG}$\n- $\\overrightarrow{FA}$\n- $\\overrightarrow{AG}$\n- $\\overrightarrow{BE}$\n- $\\overrightarrow{EF}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{BE}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{EF}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur directeur de $(IJ)$ est un vecteur colinéaire à $\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{IJ}=\\overrightarrow{AB}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{DG}=\\overrightarrow{AB}+\\overrightarrow{AE}=\\overrightarrow{IJ}$.",
+					"$\\overrightarrow{FA}=-\\overrightarrow{AB}-\\overrightarrow{AE}=-\\overrightarrow{IJ}$.",
+					"Les vecteurs directeurs sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{DG} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{FA} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite est colinéaire au vecteur qui joint deux points de la droite. Son sens et sa longueur n'ont pas d'importance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BD}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Vecteur qui touche la droite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IB}$ a un point sur la droite, mais pas sa direction."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DE}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Vecteur qui touche la droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IE}$ a un point sur la droite, mais pas sa direction."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BE}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Vecteur qui touche la droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IB}$ a un point sur la droite, mais pas sa direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DE}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BH}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AC}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BH}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Vecteur qui touche la droite",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IF}$ a un point sur la droite, mais pas sa direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AG}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BE}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{EF}$ n'est pas colinéaire à $\\overrightarrow{IJ}$."
+			}
+		}
+	]
+}

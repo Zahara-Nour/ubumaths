@@ -1,0 +1,979 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > coordonnées",
+		"point": "TSPE-332"
+	},
+	"title": "Calculer les coordonnées d'un vecteur ou d'une combinaison linéaire : cas 2",
+	"description": "Combinaison linéaire de deux vecteurs, avec un signe moins.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\\\{{eval:w}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{eval:r}}\\\\{{eval:s}}\\\\{{eval:t}}\\end{pmatrix}$.\n\nLe vecteur $2\\vec{u}-3\\vec{v}$ a pour coordonnées :\n\n$(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*u-3*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*u+3*r}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						},
+						{
+							"answer": "{{eval:2*u-r}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie aussi chaque coordonnée du second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*v-3*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*v+3*s}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						},
+						{
+							"answer": "{{eval:2*v-s}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie aussi chaque coordonnée du second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*w-3*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*w+3*t}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						},
+						{
+							"answer": "{{eval:2*w-t}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie aussi chaque coordonnée du second vecteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule coordonnée par coordonnée : $\\begin{pmatrix}2\\times{{u;()}}-3\\times{{r;()}}\\\\2\\times{{v;()}}-3\\times{{s;()}}\\\\2\\times{{w;()}}-3\\times{{t;()}}\\end{pmatrix}$.",
+					"Le vecteur a pour coordonnées $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}{{eval:2*u-3*r}}\\\\{{eval:2*v-3*s}}\\\\{{eval:2*w-3*t}}\\end{pmatrix} }$."
+				]
+			},
+			"hint": "Multiplie d'abord chaque vecteur par son coefficient, puis soustrais."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\\\{{eval:w}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{eval:r}}\\\\{{eval:s}}\\\\{{eval:t}}\\end{pmatrix}$.\n\nLe vecteur $3\\vec{u}-2\\vec{v}$ a pour coordonnées :\n\n$(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*u-2*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*u+2*r}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						},
+						{
+							"answer": "{{eval:3*u-r}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie aussi chaque coordonnée du second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*v-2*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*v+2*s}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						},
+						{
+							"answer": "{{eval:3*v-s}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie aussi chaque coordonnée du second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*w-2*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*w+2*t}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						},
+						{
+							"answer": "{{eval:3*w-t}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie aussi chaque coordonnée du second vecteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule coordonnée par coordonnée : $\\begin{pmatrix}3\\times{{u;()}}-2\\times{{r;()}}\\\\3\\times{{v;()}}-2\\times{{s;()}}\\\\3\\times{{w;()}}-2\\times{{t;()}}\\end{pmatrix}$.",
+					"Le vecteur a pour coordonnées $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}{{eval:3*u-2*r}}\\\\{{eval:3*v-2*s}}\\\\{{eval:3*w-2*t}}\\end{pmatrix} }$."
+				]
+			},
+			"hint": "Multiplie d'abord chaque vecteur par son coefficient, puis soustrais."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\\\{{eval:w}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{eval:r}}\\\\{{eval:s}}\\\\{{eval:t}}\\end{pmatrix}$.\n\nLe vecteur $4\\vec{u}-3\\vec{v}$ a pour coordonnées :\n\n$(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4*u-3*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*u+3*r}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						},
+						{
+							"answer": "{{eval:4*u-r}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie aussi chaque coordonnée du second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:4*v-3*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*v+3*s}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						},
+						{
+							"answer": "{{eval:4*v-s}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie aussi chaque coordonnée du second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:4*w-3*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*w+3*t}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						},
+						{
+							"answer": "{{eval:4*w-t}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie aussi chaque coordonnée du second vecteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule coordonnée par coordonnée : $\\begin{pmatrix}4\\times{{u;()}}-3\\times{{r;()}}\\\\4\\times{{v;()}}-3\\times{{s;()}}\\\\4\\times{{w;()}}-3\\times{{t;()}}\\end{pmatrix}$.",
+					"Le vecteur a pour coordonnées $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}{{eval:4*u-3*r}}\\\\{{eval:4*v-3*s}}\\\\{{eval:4*w-3*t}}\\end{pmatrix} }$."
+				]
+			},
+			"hint": "Multiplie d'abord chaque vecteur par son coefficient, puis soustrais."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-5", "8", "-11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["13", "8", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["1", "8", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-5", "-4", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-5", "4", "-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-5", "8", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-5", "8", "-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["13", "-6", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-17", "-6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["3", "-6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["13", "18", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["13", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["13", "-6", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["13", "-6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["0", "7", "-14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["12", "7", "-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["3", "7", "-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["0", "-1", "-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["0", "5", "-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["0", "7", "-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["0", "7", "-13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["7", "1", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-13", "1", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["2", "1", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["7", "17", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["7", "5", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["7", "1", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["7", "1", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-1", "10", "-19"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["17", "10", "-19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["5", "10", "-19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-1", "-2", "-19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-1", "6", "-19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-1", "10", "-13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-1", "10", "-17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["11", "0", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-19", "0", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["1", "0", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["11", "24", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["11", "8", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["11", "0", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["11", "0", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi chaque coordonnée du second vecteur."
+			}
+		}
+	]
+}

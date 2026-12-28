@@ -1,0 +1,695 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Dire si trois points de l'espace sont alignés : pas à pas",
+	"description": "Guidé : les deux vecteurs, puis le réel.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $K$ est le point tel que $\\overrightarrow{AK}=\\dfrac{1}{3}\\overrightarrow{AC}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, K tel que AK = 1/3 AC\n```\n\n$\\overrightarrow{DI}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$\n\n$\\overrightarrow{DK}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$\n\nDonc $\\overrightarrow{DK}=?\\,\\overrightarrow{DI}$ : les points $D$, $K$ et $I$ sont alignés.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "-1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "1",
+							"label": "Fraction oubliée",
+							"message": "$I$ est un milieu : on ne parcourt que la moitié de l'arête."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "-1/3",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "1",
+							"label": "Fraction oubliée",
+							"message": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-2/3",
+					"expectedErrors": [
+						{
+							"answer": "2/3",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "-1",
+							"label": "Fraction oubliée",
+							"message": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2/3",
+					"expectedErrors": [
+						{
+							"answer": "3/2",
+							"label": "Inverse",
+							"message": "Tu as écrit $\\overrightarrow{DI}$ en fonction de $\\overrightarrow{DK}$ : c'est l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DI}=\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"$\\overrightarrow{DK}=\\overrightarrow{DA}+\\dfrac{1}{3}\\overrightarrow{AC}=\\dfrac{1}{3}\\overrightarrow{AB}-\\dfrac{2}{3}\\overrightarrow{AD}$.",
+					"Donc $\\overrightarrow{DK}=\\textcolor{{{color:primary.0}}}{ \\dfrac{2}{3}\\overrightarrow{DI} }$ : les points $D$, $K$ et $I$ sont alignés."
+				]
+			},
+			"hint": "Pars de $D$ et passe par $A$ : relation de Chasles."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BC]$ et $K$ est le point tel que $\\overrightarrow{BK}=\\dfrac{1}{3}\\overrightarrow{BG}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BC, K tel que BK = 1/3 BG\n```\n\n$\\overrightarrow{FI}=?\\,\\overrightarrow{AD}+?\\,\\overrightarrow{AE}$\n\n$\\overrightarrow{FK}=?\\,\\overrightarrow{AD}+?\\,\\overrightarrow{AE}$\n\nDonc $\\overrightarrow{FK}=?\\,\\overrightarrow{FI}$ : les points $F$, $K$ et $I$ sont alignés.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "-1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "1",
+							"label": "Fraction oubliée",
+							"message": "$I$ est un milieu : on ne parcourt que la moitié de l'arête."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "-1/3",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "1",
+							"label": "Fraction oubliée",
+							"message": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-2/3",
+					"expectedErrors": [
+						{
+							"answer": "2/3",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "-1",
+							"label": "Fraction oubliée",
+							"message": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2/3",
+					"expectedErrors": [
+						{
+							"answer": "3/2",
+							"label": "Inverse",
+							"message": "Tu as écrit $\\overrightarrow{FI}$ en fonction de $\\overrightarrow{FK}$ : c'est l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{FI}=\\dfrac{1}{2}\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"$\\overrightarrow{FK}=\\overrightarrow{FB}+\\dfrac{1}{3}\\overrightarrow{BG}=\\dfrac{1}{3}\\overrightarrow{AD}-\\dfrac{2}{3}\\overrightarrow{AE}$.",
+					"Donc $\\overrightarrow{FK}=\\textcolor{{{color:primary.0}}}{ \\dfrac{2}{3}\\overrightarrow{FI} }$ : les points $F$, $K$ et $I$ sont alignés."
+				]
+			},
+			"hint": "Pars de $F$ et passe par $B$ : relation de Chasles."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[AE]$ et $K$ est le point tel que $\\overrightarrow{AK}=\\dfrac{1}{3}\\overrightarrow{AF}$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu AE, K tel que AK = 1/3 AF\n```\n\n$\\overrightarrow{BI}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AE}$\n\n$\\overrightarrow{BK}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AE}$\n\nDonc $\\overrightarrow{BK}=?\\,\\overrightarrow{BI}$ : les points $B$, $K$ et $I$ sont alignés.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "-1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "1",
+							"label": "Fraction oubliée",
+							"message": "$I$ est un milieu : on ne parcourt que la moitié de l'arête."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-2/3",
+					"expectedErrors": [
+						{
+							"answer": "2/3",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "-1",
+							"label": "Fraction oubliée",
+							"message": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1/3",
+					"expectedErrors": [
+						{
+							"answer": "-1/3",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "1",
+							"label": "Fraction oubliée",
+							"message": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2/3",
+					"expectedErrors": [
+						{
+							"answer": "3/2",
+							"label": "Inverse",
+							"message": "Tu as écrit $\\overrightarrow{BI}$ en fonction de $\\overrightarrow{BK}$ : c'est l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BI}=-\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{BK}=\\overrightarrow{BA}+\\dfrac{1}{3}\\overrightarrow{AF}=-\\dfrac{2}{3}\\overrightarrow{AB}+\\dfrac{1}{3}\\overrightarrow{AE}$.",
+					"Donc $\\overrightarrow{BK}=\\textcolor{{{color:primary.0}}}{ \\dfrac{2}{3}\\overrightarrow{BI} }$ : les points $B$, $K$ et $I$ sont alignés."
+				]
+			},
+			"hint": "Pars de $B$ et passe par $A$ : relation de Chasles."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[CD]$ et $K$ est le point tel que $\\overrightarrow{CK}=\\dfrac{1}{3}\\overrightarrow{CA}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu CD, K tel que CK = 1/3 CA\n```\n\n$\\overrightarrow{BI}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$\n\n$\\overrightarrow{BK}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$\n\nDonc $\\overrightarrow{BK}=?\\,\\overrightarrow{BI}$ : les points $B$, $K$ et $I$ sont alignés.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1/2",
+					"expectedErrors": [
+						{
+							"answer": "1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "-1",
+							"label": "Fraction oubliée",
+							"message": "$I$ est un milieu : on ne parcourt que la moitié de l'arête."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1/3",
+					"expectedErrors": [
+						{
+							"answer": "1/3",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "-1",
+							"label": "Fraction oubliée",
+							"message": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2/3",
+					"expectedErrors": [
+						{
+							"answer": "-2/3",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "1",
+							"label": "Fraction oubliée",
+							"message": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2/3",
+					"expectedErrors": [
+						{
+							"answer": "3/2",
+							"label": "Inverse",
+							"message": "Tu as écrit $\\overrightarrow{BI}$ en fonction de $\\overrightarrow{BK}$ : c'est l'inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BI}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{BK}=\\overrightarrow{BC}+\\dfrac{1}{3}\\overrightarrow{CA}=-\\dfrac{1}{3}\\overrightarrow{AB}+\\dfrac{2}{3}\\overrightarrow{AD}$.",
+					"Donc $\\overrightarrow{BK}=\\textcolor{{{color:primary.0}}}{ \\dfrac{2}{3}\\overrightarrow{BI} }$ : les points $B$, $K$ et $I$ sont alignés."
+				]
+			},
+			"hint": "Pars de $B$ et passe par $C$ : relation de Chasles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "-1", "1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-1/2", "-1", "1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "-1", "1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est un milieu : on ne parcourt que la moitié de l'arête."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "1", "1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "-1", "-1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "-1", "1", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "-1", "1/3", "2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "-1", "1/3", "-1", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "-1", "1/3", "-2/3", "3/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit $\\overrightarrow{DI}$ en fonction de $\\overrightarrow{DK}$ : c'est l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "-1", "1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1/2", "-1", "1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-1", "1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est un milieu : on ne parcourt que la moitié de l'arête."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "1", "1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "-1", "-1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "-1", "1", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "-1", "1/3", "2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "-1", "1/3", "-1", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "-1", "1/3", "-2/3", "3/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit $\\overrightarrow{FI}$ en fonction de $\\overrightarrow{FK}$ : c'est l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1/2", "-2/3", "1/3", "2/3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1/2", "-2/3", "1/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "-1/2", "-2/3", "1/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1", "-2/3", "1/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est un milieu : on ne parcourt que la moitié de l'arête."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1/2", "2/3", "1/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1/2", "-1", "1/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1/2", "-2/3", "-1/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1/2", "-2/3", "1", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1/2", "-2/3", "1/3", "3/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit $\\overrightarrow{BI}$ en fonction de $\\overrightarrow{BK}$ : c'est l'inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1/2", "1", "-1/3", "2/3", "2/3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/2", "1", "-1/3", "2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-1/3", "2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est un milieu : on ne parcourt que la moitié de l'arête."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1/2", "-1", "-1/3", "2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1/2", "1", "1/3", "2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1/2", "1", "-1", "2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1/2", "1", "-1/3", "-2/3", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Fraction oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1/2", "1", "-1/3", "1", "2/3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace le vecteur de la diagonale par le tiers de la somme des deux arêtes."
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1/2", "1", "-1/3", "2/3", "3/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as écrit $\\overrightarrow{BI}$ en fonction de $\\overrightarrow{BK}$ : c'est l'inverse."
+			}
+		}
+	]
+}

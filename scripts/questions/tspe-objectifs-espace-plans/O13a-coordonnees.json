@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-331"
+	},
+	"title": "Dire si un point appartient à un plan donné par un point et deux vecteurs : cas 1",
+	"description": "Avec des coordonnées.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère le plan $\\mathcal{P}$ qui passe par $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$, dirigé par $\\vec{u}\\begin{pmatrix}1\\\\{{r}}\\\\{{s}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{t}}\\\\1\\\\{{z}}\\end{pmatrix}$.\n\nLe point $M({{eval:ax+p+q*t}}\\,;\\,{{eval:ay+p*r+q}}\\,;\\,{{eval:az+p*s+q*z}})$ :\n\n```choix\nmelanger: non\n- appartient au plan $\\mathcal{P}$\n- n'appartient pas au plan $\\mathcal{P}$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "r",
+					"expression": "-3..3"
+				},
+				{
+					"name": "s",
+					"expression": "-3..3"
+				},
+				{
+					"name": "t",
+					"expression": "-3..3"
+				},
+				{
+					"name": "z",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["r*t != 1", "p != q", "abs(s)+abs(z) > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Relation oubliée",
+							"message": "Le vecteur qui va de $A$ à $M$ s'écrit avec les deux vecteurs du plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}\\begin{pmatrix}{{eval:p+q*t}}\\\\{{eval:p*r+q}}\\\\{{eval:p*s+q*z}}\\end{pmatrix}$.",
+					"On cherche $a$ et $b$ tels que $\\overrightarrow{AM}=a\\,\\vec{u}+b\\,\\vec{v}$. Les deux premières coordonnées donnent $a={{p}}$ et $b={{q}}$.",
+					"La troisième convient aussi : ${{p}}\\times{{s;()}}+{{q;()}}\\times{{z;()}}={{eval:p*s+q*z}}$.",
+					"Le point $M$ $\\textcolor{{{color:primary.0}}}{ \\text{appartient au plan} }$."
+				]
+			},
+			"hint": "Calcule $\\overrightarrow{AM}$. Cherche $a$ et $b$ avec les deux premières coordonnées, puis vérifie la troisième."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère le plan $\\mathcal{P}$ qui passe par $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$, dirigé par $\\vec{u}\\begin{pmatrix}1\\\\{{r}}\\\\{{s}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{t}}\\\\1\\\\{{z}}\\end{pmatrix}$.\n\nLe point $M({{eval:ax+p+q*t}}\\,;\\,{{eval:ay+p*r+q}}\\,;\\,{{eval:az+p*s+q*z+d}})$ :\n\n```choix\nmelanger: non\n- appartient au plan $\\mathcal{P}$\n- n'appartient pas au plan $\\mathcal{P}$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "r",
+					"expression": "-3..3"
+				},
+				{
+					"name": "s",
+					"expression": "-3..3"
+				},
+				{
+					"name": "t",
+					"expression": "-3..3"
+				},
+				{
+					"name": "z",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..3;±"
+				}
+			],
+			"conditions": ["r*t != 1", "p != q", "abs(s)+abs(z) > 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Troisième coordonnée",
+							"message": "Vérifie la troisième coordonnée avec les réels trouvés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}\\begin{pmatrix}{{eval:p+q*t}}\\\\{{eval:p*r+q}}\\\\{{eval:p*s+q*z+d}}\\end{pmatrix}$.",
+					"On cherche $a$ et $b$ tels que $\\overrightarrow{AM}=a\\,\\vec{u}+b\\,\\vec{v}$. Les deux premières coordonnées donnent $a={{p}}$ et $b={{q}}$.",
+					"La troisième ne convient pas : ${{p}}\\times{{s;()}}+{{q;()}}\\times{{z;()}}={{eval:p*s+q*z}}$, et non ${{eval:p*s+q*z+d}}$.",
+					"Le point $M$ $\\textcolor{{{color:primary.0}}}{ \\text{n’appartient pas au plan} }$."
+				]
+			},
+			"hint": "Calcule $\\overrightarrow{AM}$. Cherche $a$ et $b$ avec les deux premières coordonnées, puis vérifie la troisième."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"r": "2",
+				"s": "-1",
+				"t": "3",
+				"z": "2",
+				"p": "2",
+				"q": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Relation oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"r": "2",
+				"s": "-1",
+				"t": "3",
+				"z": "2",
+				"p": "2",
+				"q": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur qui va de $A$ à $M$ s'écrit avec les deux vecteurs du plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "3",
+				"az": "2",
+				"r": "-1",
+				"s": "3",
+				"t": "0",
+				"z": "1",
+				"p": "-2",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Relation oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "3",
+				"az": "2",
+				"r": "-1",
+				"s": "3",
+				"t": "0",
+				"z": "1",
+				"p": "-2",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur qui va de $A$ à $M$ s'écrit avec les deux vecteurs du plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"r": "2",
+				"s": "-1",
+				"t": "3",
+				"z": "2",
+				"p": "2",
+				"q": "-1",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"r": "2",
+				"s": "-1",
+				"t": "3",
+				"z": "2",
+				"p": "2",
+				"q": "-1",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée avec les réels trouvés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "3",
+				"az": "2",
+				"r": "-1",
+				"s": "3",
+				"t": "0",
+				"z": "1",
+				"p": "-2",
+				"q": "3",
+				"d": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "3",
+				"az": "2",
+				"r": "-1",
+				"s": "3",
+				"t": "0",
+				"z": "1",
+				"p": "-2",
+				"q": "3",
+				"d": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée avec les réels trouvés."
+			}
+		}
+	]
+}

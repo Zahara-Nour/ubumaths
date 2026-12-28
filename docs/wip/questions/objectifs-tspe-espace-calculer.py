@@ -7,8 +7,8 @@ Usage : python3 docs/wip/questions/objectifs-tspe-espace-calculer.py scripts/que
 """
 import sys
 
-from objectifs_espace_commun import COULEUR, CUBE, F, PAVE, Figure, coefficients, comb, eg, moins, mult, plus, qcm_points, somme_src, vec
-from objectifs_suites_commun import case, choix, err, groupe, spec, variation
+from objectifs_espace_commun import COULEUR, CUBE, F, PAVE, Figure, coefficients, comb, eg, moins, mult, plus, qcm_points, somme_src, variation, vec
+from objectifs_suites_commun import case, choix, err, groupe, spec
 
 VECT, DECOMP = 'Géométrie > Espace > vecteurs de l\'espace', 'Géométrie > Espace > coplanarité et décomposition'
 modele = groupe(sys.argv[1], VECT, ('T_SPE',))

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MC}=\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $D$\n- $B$\n- $A$\n- $I$\n- $J$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MC}=\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $D$\n- $B$\n- $A$\n- $I$\n- $J$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -46,14 +46,14 @@
 			],
 			"correction": {
 				"steps": [
-					"Ici, la flèche arrive en $C$ : $\\overrightarrow{CM}=-\\overrightarrow{AB}$.",
+					"Ici, la flèche arrive en $C$ : $\\overrightarrow{CM}=-\\overrightarrow{AB}$.",
 					"On arrive en $\\textcolor{{{color:primary.0}}}{ D }$."
 				]
 			},
-			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MB}=\\dfrac{1}{2}\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $I$\n- $A$\n- $K$\n- $D$\n- $J$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MB}=\\dfrac{1}{2}\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $I$\n- $A$\n- $K$\n- $D$\n- $J$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -85,14 +85,14 @@
 			],
 			"correction": {
 				"steps": [
-					"Ici, la flèche arrive en $B$ : $\\overrightarrow{BM}=-\\dfrac{1}{2}\\overrightarrow{AB}$.",
+					"Ici, la flèche arrive en $B$ : $\\overrightarrow{BM}=-\\dfrac{1}{2}\\overrightarrow{AB}$.",
 					"On arrive en $\\textcolor{{{color:primary.0}}}{ I }$."
 				]
 			},
-			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MH}=\\overrightarrow{AD}-\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $F$\n- $E$\n- $G$\n- $C$\n- $K$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MH}=\\overrightarrow{AD}-\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $F$\n- $E$\n- $G$\n- $C$\n- $K$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -124,15 +124,15 @@
 			],
 			"correction": {
 				"steps": [
-					"Ici, la flèche arrive en $H$ : $\\overrightarrow{HM}=\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"Ici, la flèche arrive en $H$ : $\\overrightarrow{HM}=\\overrightarrow{AB}-\\overrightarrow{AD}$.",
 					"On passe par $E$.",
 					"On arrive en $\\textcolor{{{color:primary.0}}}{ F }$."
 				]
 			},
-			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MB}=-\\dfrac{1}{2}\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $K$\n- $F$\n- $I$\n- $A$\n- $C$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MB}=-\\dfrac{1}{2}\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $K$\n- $F$\n- $I$\n- $A$\n- $C$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -164,14 +164,14 @@
 			],
 			"correction": {
 				"steps": [
-					"Ici, la flèche arrive en $B$ : $\\overrightarrow{BM}=\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"Ici, la flèche arrive en $B$ : $\\overrightarrow{BM}=\\dfrac{1}{2}\\overrightarrow{AE}$.",
 					"On arrive en $\\textcolor{{{color:primary.0}}}{ K }$."
 				]
 			},
-			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
 		},
 		{
-			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MC}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$. C'est le point :\n\n```choix\n- $J$\n- $D$\n- $I$\n- $A$\n- $B$\n```",
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MC}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$. C'est le point :\n\n```choix\n- $J$\n- $D$\n- $I$\n- $A$\n- $B$\n```",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -203,12 +203,12 @@
 			],
 			"correction": {
 				"steps": [
-					"Ici, la flèche arrive en $C$ : $\\overrightarrow{CM}=-\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}$.",
+					"Ici, la flèche arrive en $C$ : $\\overrightarrow{CM}=-\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}$.",
 					"On passe par $D$.",
 					"On arrive en $\\textcolor{{{color:primary.0}}}{ J }$."
 				]
 			},
-			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
 		}
 	],
 	"testSpecs": [

@@ -3,10 +3,11 @@
 Tout est calculé à partir des coordonnées dans la base (AB, AD, AE) du cube, ou (AB, AC, AD) du tétraèdre :
 réponses, chemins de Chasles des corrections, messages des mauvaises réponses. Une situation = une variation.
 """
+import re
 from collections import deque
 from fractions import Fraction as F
 
-from objectifs_suites_commun import case, choix, err, variation
+from objectifs_suites_commun import case, choix, err, variation as _variation
 
 SOMMETS = {'A': (0, 0, 0), 'B': (1, 0, 0), 'C': (1, 1, 0), 'D': (0, 1, 0), 'E': (0, 0, 1), 'F': (1, 0, 1), 'G': (1, 1, 1), 'H': (0, 1, 1)}
 BASE = ('AB', 'AD', 'AE')
@@ -14,6 +15,13 @@ COULEUR = '\\textcolor{{{color:primary.0}}}{ %s }'
 CUBE, PAVE = ('cube', 'cube 4'), ('pavé droit', 'pave 5 3 2')
 TETRA = {'A': (0, 0, 0), 'B': (1, 0, 0), 'C': (0, 1, 0), 'D': (0, 0, 1)}
 BASE_T = ('AB', 'AC', 'AD')
+
+
+def variation(enonce, variables, cases, etapes, hint, conditions=None):
+    """Espace insécable devant « : » et « ; » : sur téléphone, le signe passait seul à la ligne."""
+    def lier(t):
+        return re.sub(r' (?=[:;](\s|$))', '\u00a0', t)
+    return _variation(lier(enonce), variables, cases, [lier(x) for x in etapes], lier(hint), conditions)
 
 
 # Calculs
@@ -192,3 +200,50 @@ def coefficients(fig, pq, hint, avant='', lignes=()):
         cases.append(case(rep(x), e, acceptDecimal=True))
     a, b, c = fig.base
     return variation(fig.intro(*lignes) + '\n\n' + avant + f'${vec(pq)}=a\\,{vec(a)}+b\\,{vec(b)}+c\\,{vec(c)}$, avec :\n\n$a=?$, $b=?$ et $c=?$', [], cases, fig.chasles(pq), hint)
+
+
+# Coordonnées
+
+REPERE = 'Dans l\'espace muni d\'un repère, on considère '
+
+
+def e(expression):
+    return '{{eval:' + expression + '}}'
+
+
+def col(a, b, c):
+    return '\\begin{pmatrix}%s\\\\%s\\\\%s\\end{pmatrix}' % (a, b, c)
+
+
+def triplet(a, b, c):
+    return f'({a}\\,;\\,{b}\\,;\\,{c})'
+
+
+def oui_non(enonce, options, juste, message, variables, etapes, hint, conditions=None):
+    """Deux choix, dans le même ordre partout ; `message` : ce que l'autre choix oublie."""
+    return variation(enonce + '\n\n' + choix(options, melanger=False), variables,
+                     [case(str(juste), [err(str(1 - juste), *message)])], etapes, hint, conditions)
+
+
+def cocher_noms(avant, bons, faux, message, etapes, hint, ecrire=lambda x: f'${vec(x)}$'):
+    """« Parmi ces vecteurs, ceux qui… sont : » : deux bons, puis les faux ; `message(nom)` = (nom, message)."""
+    assert len(bons) == 2 and len({*bons, *faux}) == 2 + len(faux)
+    return variation(avant + '\n\n' + choix([ecrire(x) for x in [*bons, *faux]], plusieurs=True), [],
+                     [case('0;1', [err(str(i + 2), *message(x)) for i, x in enumerate(faux)])], etapes, hint)
+
+
+def rapport(u, v):
+    """k tel que v = k u."""
+    i = next(i for i in range(3) if u[i])
+    assert colineaires(u, v)
+    return F(v[i]) / F(u[i])
+
+
+def resoudre(u, v, w):
+    """(a, b) tels que w = a u + b v ; None si w n'est pas dans leur plan (u et v non colinéaires)."""
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        d = u[i] * v[j] - u[j] * v[i]
+        if d:
+            a, b = F(w[i] * v[j] - w[j] * v[i]) / d, F(u[i] * w[j] - u[j] * w[i]) / d
+            return (a, b) if plus(plus((0, 0, 0), u, a), v, b) == tuple(map(F, w)) else None
+    raise ValueError('vecteurs colinéaires')

@@ -1,0 +1,427 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-550"
+	},
+	"title": "Dire si deux vecteurs de l'espace sont colinéaires : cas 1",
+	"description": "Avec des coordonnées ; pour certains tirages, seule une coordonnée échoue.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\\\{{c}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{eval:k*a}}\\\\{{eval:k*b}}\\\\{{eval:k*c}}\\end{pmatrix}$.\n\nLes vecteurs $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- colinéaires\n- non colinéaires\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Même nombre pour les trois : il existe un réel qui convient à chaque fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première coordonnée donne $\\vec{v}={{k}}\\vec{u}$ si les vecteurs sont colinéaires.",
+					"Ce nombre convient aussi pour les deux autres coordonnées : $\\vec{v}={{k}}\\vec{u}$.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{colinéaires} }$."
+				]
+			},
+			"hint": "Cherche un réel $k$ avec la première coordonnée, puis vérifie qu'il convient pour les deux autres."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{eval:2*a}}\\\\{{eval:2*b}}\\\\{{eval:2*c}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{eval:q*a}}\\\\{{eval:q*b}}\\\\{{eval:q*c}}\\end{pmatrix}$.\n\nLes vecteurs $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- colinéaires\n- non colinéaires\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "q",
+					"expression": "3|5|-3|-5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Même nombre pour les trois : il existe un réel qui convient à chaque fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première coordonnée donne $\\vec{v}={{if:q<0|-|}}\\dfrac{ {{eval:abs(q)}} }{2}\\vec{u}$ si les vecteurs sont colinéaires.",
+					"Ce nombre convient aussi pour les deux autres coordonnées : $\\vec{v}={{if:q<0|-|}}\\dfrac{ {{eval:abs(q)}} }{2}\\vec{u}$.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{colinéaires} }$."
+				]
+			},
+			"hint": "Cherche un réel $k$ avec la première coordonnée, puis vérifie qu'il convient pour les deux autres."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\\\{{c}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{eval:k*a}}\\\\{{eval:k*b}}\\\\{{eval:k*c+d}}\\end{pmatrix}$.\n\nLes vecteurs $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- colinéaires\n- non colinéaires\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": ["abs(k*c+d) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Une seule vérification manque",
+							"message": "Vérifie les trois : le nombre qui convient au début ne convient pas partout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première coordonnée donne $\\vec{v}={{k}}\\vec{u}$ si les vecteurs sont colinéaires.",
+					"La troisième coordonnée ne convient pas : ${{k}}\\times{{c;()}}={{eval:k*c}}$, et non ${{eval:k*c+d}}$.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{non colinéaires} }$."
+				]
+			},
+			"hint": "Cherche un réel $k$ avec la première coordonnée, puis vérifie qu'il convient pour les deux autres."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{a}}\\\\{{b}}\\\\{{c}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{eval:k*a}}\\\\{{eval:-k*b}}\\\\{{eval:k*c}}\\end{pmatrix}$.\n\nLes vecteurs $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- colinéaires\n- non colinéaires\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Une seule vérification manque",
+							"message": "Vérifie les trois : le nombre qui convient au début ne convient pas partout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première coordonnée donne $\\vec{v}={{k}}\\vec{u}$ si les vecteurs sont colinéaires.",
+					"La deuxième coordonnée ne convient pas : ${{k}}\\times{{b;()}}={{eval:k*b}}$, et non ${{eval:-k*b}}$.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{non colinéaires} }$."
+				]
+			},
+			"hint": "Cherche un réel $k$ avec la première coordonnée, puis vérifie qu'il convient pour les deux autres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"k": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"k": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Même nombre pour les trois : il existe un réel qui convient à chaque fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "3",
+				"c": "2",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-5",
+				"b": "3",
+				"c": "2",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Même nombre pour les trois : il existe un réel qui convient à chaque fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-4",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-4",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Même nombre pour les trois : il existe un réel qui convient à chaque fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"c": "3",
+				"q": "-5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5",
+				"c": "3",
+				"q": "-5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Même nombre pour les trois : il existe un réel qui convient à chaque fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"k": "-2",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule vérification manque",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"k": "-2",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois : le nombre qui convient au début ne convient pas partout."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"b": "3",
+				"c": "2",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule vérification manque",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-5",
+				"b": "3",
+				"c": "2",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois : le nombre qui convient au début ne convient pas partout."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"k": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule vérification manque",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"k": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois : le nombre qui convient au début ne convient pas partout."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "-5",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule vérification manque",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "-5",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les trois : le nombre qui convient au début ne convient pas partout."
+			}
+		}
+	]
+}

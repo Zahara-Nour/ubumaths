@@ -1,0 +1,311 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Choisir la méthode pour démontrer dans l'espace : cas 1",
+	"description": "Alignement ou droites parallèles.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour démontrer que les points $A$, $B$ et $C$ sont alignés, on montre que :\n\n```choix\nmelanger: non\n- deux vecteurs sont colinéaires\n- un vecteur est une combinaison linéaire de deux autres\n- deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres\n- trois vecteurs forment une base de l'espace\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un vecteur combinaison de deux autres",
+							"message": "Une telle relation place un point ou une droite par rapport à un plan : ce n'est pas ce qu'on demande."
+						},
+						{
+							"answer": "2",
+							"label": "Deux vecteurs combinaisons",
+							"message": "Il faut deux relations pour deux plans parallèles : ici, une seule suffit."
+						},
+						{
+							"answer": "3",
+							"label": "Trois vecteurs d'une base",
+							"message": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$, $B$ et $C$ sont alignés quand $\\overrightarrow{AC}=k\\,\\overrightarrow{AB}$.",
+					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs sont colinéaires} }$."
+				]
+			},
+			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
+		},
+		{
+			"statement": "Pour démontrer que les points $I$, $J$ et $K$ sont alignés, on montre que :\n\n```choix\nmelanger: non\n- deux vecteurs sont colinéaires\n- un vecteur est une combinaison linéaire de deux autres\n- deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres\n- trois vecteurs forment une base de l'espace\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un vecteur combinaison de deux autres",
+							"message": "Une telle relation place un point ou une droite par rapport à un plan : ce n'est pas ce qu'on demande."
+						},
+						{
+							"answer": "2",
+							"label": "Deux vecteurs combinaisons",
+							"message": "Il faut deux relations pour deux plans parallèles : ici, une seule suffit."
+						},
+						{
+							"answer": "3",
+							"label": "Trois vecteurs d'une base",
+							"message": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$, $J$ et $K$ sont alignés quand $\\overrightarrow{IK}=k\\,\\overrightarrow{IJ}$.",
+					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs sont colinéaires} }$."
+				]
+			},
+			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
+		},
+		{
+			"statement": "Pour démontrer que les droites $(AB)$ et $(CD)$ sont parallèles, on montre que :\n\n```choix\nmelanger: non\n- deux vecteurs sont colinéaires\n- un vecteur est une combinaison linéaire de deux autres\n- deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres\n- trois vecteurs forment une base de l'espace\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un vecteur combinaison de deux autres",
+							"message": "Une telle relation place un point ou une droite par rapport à un plan : ce n'est pas ce qu'on demande."
+						},
+						{
+							"answer": "2",
+							"label": "Deux vecteurs combinaisons",
+							"message": "Il faut deux relations pour deux plans parallèles : ici, une seule suffit."
+						},
+						{
+							"answer": "3",
+							"label": "Trois vecteurs d'une base",
+							"message": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites sont parallèles quand $\\overrightarrow{CD}=k\\,\\overrightarrow{AB}$.",
+					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs sont colinéaires} }$."
+				]
+			},
+			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
+		},
+		{
+			"statement": "Pour démontrer que les droites $(IJ)$ et $(EG)$ sont parallèles, on montre que :\n\n```choix\nmelanger: non\n- deux vecteurs sont colinéaires\n- un vecteur est une combinaison linéaire de deux autres\n- deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres\n- trois vecteurs forment une base de l'espace\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un vecteur combinaison de deux autres",
+							"message": "Une telle relation place un point ou une droite par rapport à un plan : ce n'est pas ce qu'on demande."
+						},
+						{
+							"answer": "2",
+							"label": "Deux vecteurs combinaisons",
+							"message": "Il faut deux relations pour deux plans parallèles : ici, une seule suffit."
+						},
+						{
+							"answer": "3",
+							"label": "Trois vecteurs d'une base",
+							"message": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les droites sont parallèles quand $\\overrightarrow{EG}=k\\,\\overrightarrow{IJ}$.",
+					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs sont colinéaires} }$."
+				]
+			},
+			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un vecteur combinaison de deux autres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une telle relation place un point ou une droite par rapport à un plan : ce n'est pas ce qu'on demande."
+			}
+		},
+		{
+			"description": "Deux vecteurs combinaisons",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut deux relations pour deux plans parallèles : ici, une seule suffit."
+			}
+		},
+		{
+			"description": "Trois vecteurs d'une base",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un vecteur combinaison de deux autres",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une telle relation place un point ou une droite par rapport à un plan : ce n'est pas ce qu'on demande."
+			}
+		},
+		{
+			"description": "Deux vecteurs combinaisons",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut deux relations pour deux plans parallèles : ici, une seule suffit."
+			}
+		},
+		{
+			"description": "Trois vecteurs d'une base",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un vecteur combinaison de deux autres",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une telle relation place un point ou une droite par rapport à un plan : ce n'est pas ce qu'on demande."
+			}
+		},
+		{
+			"description": "Deux vecteurs combinaisons",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut deux relations pour deux plans parallèles : ici, une seule suffit."
+			}
+		},
+		{
+			"description": "Trois vecteurs d'une base",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un vecteur combinaison de deux autres",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une telle relation place un point ou une droite par rapport à un plan : ce n'est pas ce qu'on demande."
+			}
+		},
+		{
+			"description": "Deux vecteurs combinaisons",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut deux relations pour deux plans parallèles : ici, une seule suffit."
+			}
+		},
+		{
+			"description": "Trois vecteurs d'une base",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trois vecteurs d'une base ne sont pas coplanaires : cela montre le contraire."
+			}
+		}
+	]
+}

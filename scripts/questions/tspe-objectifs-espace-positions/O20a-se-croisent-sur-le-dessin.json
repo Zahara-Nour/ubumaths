@@ -1,0 +1,530 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-336"
+	},
+	"title": "Décrire la position relative de deux droites : cas 1",
+	"description": "Droites qui se croisent sur le dessin : sécantes ou non coplanaires.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BG), (CF)\n```\n\nLes droites $(BG)$ et $(CF)$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- non coplanaires\n- confondues\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Non coplanaires",
+							"message": "Cherche un plan qui contient les deux droites."
+						},
+						{
+							"answer": "3",
+							"label": "Confondues",
+							"message": "Elles n'ont pas tous leurs points en commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BG}=\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{CF}=-\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les deux droites sont dans le plan $(BCG)$. Leurs vecteurs directeurs ne sont pas colinéaires : elles sont $\\textcolor{{{color:primary.0}}}{ \\text{sécantes} }$."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche si les deux droites sont dans un même plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BF), (CD)\n```\n\nLes droites $(BF)$ et $(CD)$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- non coplanaires\n- confondues\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Se croiser sur le dessin ne suffit pas : ont-elles vraiment un point commun ?"
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+						},
+						{
+							"answer": "3",
+							"label": "Confondues",
+							"message": "Elles n'ont pas tous leurs points en commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BF}=\\overrightarrow{AE}$ et $\\overrightarrow{CD}=-\\overrightarrow{AB}$.",
+					"$B$, $F$ et $C$ définissent un plan, et $D$ n'est pas dans ce plan : les droites sont $\\textcolor{{{color:primary.0}}}{ \\text{non coplanaires} }$."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche si les deux droites sont dans un même plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\ndroites: (AG), (BH)\n```\n\nLes droites $(AG)$ et $(BH)$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- non coplanaires\n- confondues\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Non coplanaires",
+							"message": "Cherche un plan qui contient les deux droites."
+						},
+						{
+							"answer": "3",
+							"label": "Confondues",
+							"message": "Elles n'ont pas tous leurs points en commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les deux droites sont dans le plan $(ABG)$. Leurs vecteurs directeurs ne sont pas colinéaires : elles sont $\\textcolor{{{color:primary.0}}}{ \\text{sécantes} }$."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche si les deux droites sont dans un même plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (EF), (DH)\n```\n\nLes droites $(EF)$ et $(DH)$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- non coplanaires\n- confondues\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Se croiser sur le dessin ne suffit pas : ont-elles vraiment un point commun ?"
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+						},
+						{
+							"answer": "3",
+							"label": "Confondues",
+							"message": "Elles n'ont pas tous leurs points en commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EF}=\\overrightarrow{AB}$ et $\\overrightarrow{DH}=\\overrightarrow{AE}$.",
+					"$E$, $F$ et $D$ définissent un plan, et $H$ n'est pas dans ce plan : les droites sont $\\textcolor{{{color:primary.0}}}{ \\text{non coplanaires} }$."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche si les deux droites sont dans un même plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (AF), (DH)\n```\n\nLes droites $(AF)$ et $(DH)$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- non coplanaires\n- confondues\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Se croiser sur le dessin ne suffit pas : ont-elles vraiment un point commun ?"
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+						},
+						{
+							"answer": "3",
+							"label": "Confondues",
+							"message": "Elles n'ont pas tous leurs points en commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{AE}$ et $\\overrightarrow{DH}=\\overrightarrow{AE}$.",
+					"$A$, $F$ et $D$ définissent un plan, et $H$ n'est pas dans ce plan : les droites sont $\\textcolor{{{color:primary.0}}}{ \\text{non coplanaires} }$."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche si les deux droites sont dans un même plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\ndroites: (EG), (FH)\n```\n\nLes droites $(EG)$ et $(FH)$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- non coplanaires\n- confondues\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+						},
+						{
+							"answer": "2",
+							"label": "Non coplanaires",
+							"message": "Cherche un plan qui contient les deux droites."
+						},
+						{
+							"answer": "3",
+							"label": "Confondues",
+							"message": "Elles n'ont pas tous leurs points en commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EG}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{FH}=-\\overrightarrow{AB}+\\overrightarrow{AD}$.",
+					"Les deux droites sont dans le plan $(EFG)$. Leurs vecteurs directeurs ne sont pas colinéaires : elles sont $\\textcolor{{{color:primary.0}}}{ \\text{sécantes} }$."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche si les deux droites sont dans un même plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\ndroites: (BH), (CD)\n```\n\nLes droites $(BH)$ et $(CD)$ sont :\n\n```choix\nmelanger: non\n- sécantes\n- strictement parallèles\n- non coplanaires\n- confondues\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécantes",
+							"message": "Se croiser sur le dessin ne suffit pas : ont-elles vraiment un point commun ?"
+						},
+						{
+							"answer": "1",
+							"label": "Parallèles",
+							"message": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+						},
+						{
+							"answer": "3",
+							"label": "Confondues",
+							"message": "Elles n'ont pas tous leurs points en commun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$ et $\\overrightarrow{CD}=-\\overrightarrow{AB}$.",
+					"$B$, $H$ et $C$ définissent un plan, et $D$ n'est pas dans ce plan : les droites sont $\\textcolor{{{color:primary.0}}}{ \\text{non coplanaires} }$."
+				]
+			},
+			"hint": "Compare d'abord les vecteurs directeurs. S'ils ne sont pas colinéaires, cherche si les deux droites sont dans un même plan."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche un plan qui contient les deux droites."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elles n'ont pas tous leurs points en commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Se croiser sur le dessin ne suffit pas : ont-elles vraiment un point commun ?"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elles n'ont pas tous leurs points en commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche un plan qui contient les deux droites."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elles n'ont pas tous leurs points en commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Se croiser sur le dessin ne suffit pas : ont-elles vraiment un point commun ?"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elles n'ont pas tous leurs points en commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Se croiser sur le dessin ne suffit pas : ont-elles vraiment un point commun ?"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elles n'ont pas tous leurs points en commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche un plan qui contient les deux droites."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elles n'ont pas tous leurs points en commun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Se croiser sur le dessin ne suffit pas : ont-elles vraiment un point commun ?"
+			}
+		},
+		{
+			"description": "Parallèles",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare leurs vecteurs directeurs : ils ne sont pas colinéaires."
+			}
+		},
+		{
+			"description": "Confondues",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elles n'ont pas tous leurs points en commun."
+			}
+		}
+	]
+}

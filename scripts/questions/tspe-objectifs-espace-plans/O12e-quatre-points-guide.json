@@ -1,0 +1,611 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Dire si quatre points sont coplanaires : pas à pas",
+	"description": "Guidé : deux droites parallèles, donc quatre points coplanaires.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BC\n```\n\n$\\overrightarrow{IJ}=?\\,\\overrightarrow{AC}$\n\n$\\overrightarrow{EG}=?\\,\\overrightarrow{AC}$\n\nDonc les droites $(IJ)$ et $(EG)$ sont :\n\n```choix\nmelanger: non\n- parallèles\n- sécantes\n- non coplanaires\n```\n\nLes points $I$, $J$, $E$ et $G$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Inverse",
+							"message": "$\\overrightarrow{IJ}$ est plus court que $\\overrightarrow{AC}$."
+						},
+						{
+							"answer": "-1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens des deux vecteurs."
+						},
+						{
+							"answer": "1",
+							"label": "Milieux pris pour des sommets",
+							"message": "$I$ et $J$ sont des milieux : on ne parcourt que la moitié."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens des deux vecteurs."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sécantes",
+							"message": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+						},
+						{
+							"answer": "2",
+							"label": "Non coplanaires",
+							"message": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non coplanaires",
+							"message": "Deux droites parallèles sont toujours dans un même plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AC}$ et $\\overrightarrow{EG}=\\overrightarrow{AC}$ : les droites $(IJ)$ et $(EG)$ sont parallèles.",
+					"Deux droites parallèles sont dans un même plan : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{coplanaires} }$."
+				]
+			},
+			"hint": "Dans un triangle, le segment qui joint deux milieux est parallèle au troisième côté et en mesure la moitié."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AE]$ et $J$ est le milieu de $[EH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AE, J milieu EH\n```\n\n$\\overrightarrow{IJ}=?\\,\\overrightarrow{AH}$\n\n$\\overrightarrow{BG}=?\\,\\overrightarrow{AH}$\n\nDonc les droites $(IJ)$ et $(BG)$ sont :\n\n```choix\nmelanger: non\n- parallèles\n- sécantes\n- non coplanaires\n```\n\nLes points $I$, $J$, $B$ et $G$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Inverse",
+							"message": "$\\overrightarrow{IJ}$ est plus court que $\\overrightarrow{AH}$."
+						},
+						{
+							"answer": "-1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens des deux vecteurs."
+						},
+						{
+							"answer": "1",
+							"label": "Milieux pris pour des sommets",
+							"message": "$I$ et $J$ sont des milieux : on ne parcourt que la moitié."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens des deux vecteurs."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sécantes",
+							"message": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+						},
+						{
+							"answer": "2",
+							"label": "Non coplanaires",
+							"message": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non coplanaires",
+							"message": "Deux droites parallèles sont toujours dans un même plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AH}$ et $\\overrightarrow{BG}=\\overrightarrow{AH}$ : les droites $(IJ)$ et $(BG)$ sont parallèles.",
+					"Deux droites parallèles sont dans un même plan : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{coplanaires} }$."
+				]
+			},
+			"hint": "Dans un triangle, le segment qui joint deux milieux est parallèle au troisième côté et en mesure la moitié."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[BF]$ et $J$ est le milieu de $[FG]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu FG\n```\n\n$\\overrightarrow{IJ}=?\\,\\overrightarrow{BG}$\n\n$\\overrightarrow{AH}=?\\,\\overrightarrow{BG}$\n\nDonc les droites $(IJ)$ et $(AH)$ sont :\n\n```choix\nmelanger: non\n- parallèles\n- sécantes\n- non coplanaires\n```\n\nLes points $I$, $J$, $A$ et $H$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Inverse",
+							"message": "$\\overrightarrow{IJ}$ est plus court que $\\overrightarrow{BG}$."
+						},
+						{
+							"answer": "-1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens des deux vecteurs."
+						},
+						{
+							"answer": "1",
+							"label": "Milieux pris pour des sommets",
+							"message": "$I$ et $J$ sont des milieux : on ne parcourt que la moitié."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens des deux vecteurs."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sécantes",
+							"message": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+						},
+						{
+							"answer": "2",
+							"label": "Non coplanaires",
+							"message": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non coplanaires",
+							"message": "Deux droites parallèles sont toujours dans un même plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{BG}$ et $\\overrightarrow{AH}=\\overrightarrow{BG}$ : les droites $(IJ)$ et $(AH)$ sont parallèles.",
+					"Deux droites parallèles sont dans un même plan : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{coplanaires} }$."
+				]
+			},
+			"hint": "Dans un triangle, le segment qui joint deux milieux est parallèle au troisième côté et en mesure la moitié."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[CD]$ et $J$ est le milieu de $[DH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu CD, J milieu DH\n```\n\n$\\overrightarrow{IJ}=?\\,\\overrightarrow{CH}$\n\n$\\overrightarrow{BE}=?\\,\\overrightarrow{CH}$\n\nDonc les droites $(IJ)$ et $(BE)$ sont :\n\n```choix\nmelanger: non\n- parallèles\n- sécantes\n- non coplanaires\n```\n\nLes points $I$, $J$, $B$ et $E$ sont :\n\n```choix\nmelanger: non\n- coplanaires\n- non coplanaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Inverse",
+							"message": "$\\overrightarrow{IJ}$ est plus court que $\\overrightarrow{CH}$."
+						},
+						{
+							"answer": "-1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens des deux vecteurs."
+						},
+						{
+							"answer": "1",
+							"label": "Milieux pris pour des sommets",
+							"message": "$I$ et $J$ sont des milieux : on ne parcourt que la moitié."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens des deux vecteurs."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sécantes",
+							"message": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+						},
+						{
+							"answer": "2",
+							"label": "Non coplanaires",
+							"message": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Non coplanaires",
+							"message": "Deux droites parallèles sont toujours dans un même plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{CH}$ et $\\overrightarrow{BE}=\\overrightarrow{CH}$ : les droites $(IJ)$ et $(BE)$ sont parallèles.",
+					"Deux droites parallèles sont dans un même plan : les quatre points sont $\\textcolor{{{color:primary.0}}}{ \\text{coplanaires} }$."
+				]
+			},
+			"hint": "Dans un triangle, le segment qui joint deux milieux est parallèle au troisième côté et en mesure la moitié."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "1", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IJ}$ est plus court que $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-1/2", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Milieux pris pour des sommets",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ et $J$ sont des milieux : on ne parcourt que la moitié."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "1", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1/2", "1", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux droites parallèles sont toujours dans un même plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "1", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IJ}$ est plus court que $\\overrightarrow{AH}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1/2", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Milieux pris pour des sommets",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ et $J$ sont des milieux : on ne parcourt que la moitié."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "1", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "1", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux droites parallèles sont toujours dans un même plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/2", "1", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IJ}$ est plus court que $\\overrightarrow{BG}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1/2", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Milieux pris pour des sommets",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ et $J$ sont des milieux : on ne parcourt que la moitié."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/2", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/2", "1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/2", "1", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/2", "1", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux droites parallèles sont toujours dans un même plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/2", "1", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IJ}$ est plus court que $\\overrightarrow{CH}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1/2", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Milieux pris pour des sommets",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ et $J$ sont des milieux : on ne parcourt que la moitié."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/2", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens des deux vecteurs."
+			}
+		},
+		{
+			"description": "Sécantes",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/2", "1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/2", "1", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux vecteurs sont colinéaires : les droites ont la même direction."
+			}
+		},
+		{
+			"description": "Non coplanaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1/2", "1", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux droites parallèles sont toujours dans un même plan."
+			}
+		}
+	]
+}

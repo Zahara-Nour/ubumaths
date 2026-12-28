@@ -1,0 +1,547 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-552"
+	},
+	"title": "Décrire la position relative de deux plans : cas 2",
+	"description": "Droite d'intersection de deux plans sécants.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABG), (BCE)\n```\n\nLes plans $(ABG)$ et $(BCE)$ sont sécants selon la droite :\n\n```choix\n- $(BH)$\n- $(BG)$\n- $(CE)$\n- $(AH)$\n- $(BD)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dans un seul plan",
+							"message": "$(BG)$ est dans le plan $(ABG)$, mais pas dans le plan $(BCE)$."
+						},
+						{
+							"answer": "2",
+							"label": "Dans un seul plan",
+							"message": "$(CE)$ est dans le plan $(BCE)$, mais pas dans le plan $(ABG)$."
+						},
+						{
+							"answer": "3",
+							"label": "Dans un seul plan",
+							"message": "$(AH)$ est dans le plan $(ABG)$, mais pas dans le plan $(BCE)$."
+						},
+						{
+							"answer": "4",
+							"label": "Hors des deux plans",
+							"message": "$(BD)$ n'est dans aucun des deux plans."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B$ et $H$ sont deux points communs aux deux plans.",
+					"La droite d'intersection est $\\textcolor{{{color:primary.0}}}{ (BH) }$."
+				]
+			},
+			"hint": "Cherche deux points qui sont à la fois dans les deux plans."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (BDE), (ADH)\n```\n\nLes plans $(BDE)$ et $(ADH)$ sont sécants selon la droite :\n\n```choix\n- $(DE)$\n- $(BD)$\n- $(AH)$\n- $(BE)$\n- $(AD)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dans un seul plan",
+							"message": "$(BD)$ est dans le plan $(BDE)$, mais pas dans le plan $(ADH)$."
+						},
+						{
+							"answer": "2",
+							"label": "Dans un seul plan",
+							"message": "$(AH)$ est dans le plan $(ADH)$, mais pas dans le plan $(BDE)$."
+						},
+						{
+							"answer": "3",
+							"label": "Dans un seul plan",
+							"message": "$(BE)$ est dans le plan $(BDE)$, mais pas dans le plan $(ADH)$."
+						},
+						{
+							"answer": "4",
+							"label": "Dans un seul plan",
+							"message": "$(AD)$ est dans le plan $(ADH)$, mais pas dans le plan $(BDE)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$D$ et $E$ sont deux points communs aux deux plans.",
+					"La droite d'intersection est $\\textcolor{{{color:primary.0}}}{ (DE) }$."
+				]
+			},
+			"hint": "Cherche deux points qui sont à la fois dans les deux plans."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: N centre ABCD, P centre EFGH\nplans: (ACG), (BDH)\n```\n\nLes plans $(ACG)$ et $(BDH)$ sont sécants selon la droite :\n\n```choix\n- $(NP)$\n- $(AC)$\n- $(BD)$\n- $(CG)$\n- $(NH)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dans un seul plan",
+							"message": "$(AC)$ est dans le plan $(ACG)$, mais pas dans le plan $(BDH)$."
+						},
+						{
+							"answer": "2",
+							"label": "Dans un seul plan",
+							"message": "$(BD)$ est dans le plan $(BDH)$, mais pas dans le plan $(ACG)$."
+						},
+						{
+							"answer": "3",
+							"label": "Dans un seul plan",
+							"message": "$(CG)$ est dans le plan $(ACG)$, mais pas dans le plan $(BDH)$."
+						},
+						{
+							"answer": "4",
+							"label": "Dans un seul plan",
+							"message": "$(NH)$ est dans le plan $(BDH)$, mais pas dans le plan $(ACG)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N$ et $P$ sont deux points communs aux deux plans.",
+					"La droite d'intersection est $\\textcolor{{{color:primary.0}}}{ (NP) }$."
+				]
+			},
+			"hint": "Cherche deux points qui sont à la fois dans les deux plans."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nplans: (CDE), (ACG)\n```\n\nLes plans $(CDE)$ et $(ACG)$ sont sécants selon la droite :\n\n```choix\n- $(CE)$\n- $(CD)$\n- $(AC)$\n- $(DE)$\n- $(AG)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dans un seul plan",
+							"message": "$(CD)$ est dans le plan $(CDE)$, mais pas dans le plan $(ACG)$."
+						},
+						{
+							"answer": "2",
+							"label": "Dans un seul plan",
+							"message": "$(AC)$ est dans le plan $(ACG)$, mais pas dans le plan $(CDE)$."
+						},
+						{
+							"answer": "3",
+							"label": "Dans un seul plan",
+							"message": "$(DE)$ est dans le plan $(CDE)$, mais pas dans le plan $(ACG)$."
+						},
+						{
+							"answer": "4",
+							"label": "Dans un seul plan",
+							"message": "$(AG)$ est dans le plan $(ACG)$, mais pas dans le plan $(CDE)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C$ et $E$ sont deux points communs aux deux plans.",
+					"La droite d'intersection est $\\textcolor{{{color:primary.0}}}{ (CE) }$."
+				]
+			},
+			"hint": "Cherche deux points qui sont à la fois dans les deux plans."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABG), (EFG)\n```\n\nLes plans $(ABG)$ et $(EFG)$ sont sécants selon la droite :\n\n```choix\n- $(GH)$\n- $(FG)$\n- $(AB)$\n- $(EG)$\n- $(BG)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dans un seul plan",
+							"message": "$(FG)$ est dans le plan $(EFG)$, mais pas dans le plan $(ABG)$."
+						},
+						{
+							"answer": "2",
+							"label": "Dans un seul plan",
+							"message": "$(AB)$ est dans le plan $(ABG)$, mais pas dans le plan $(EFG)$."
+						},
+						{
+							"answer": "3",
+							"label": "Dans un seul plan",
+							"message": "$(EG)$ est dans le plan $(EFG)$, mais pas dans le plan $(ABG)$."
+						},
+						{
+							"answer": "4",
+							"label": "Dans un seul plan",
+							"message": "$(BG)$ est dans le plan $(ABG)$, mais pas dans le plan $(EFG)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G$ et $H$ sont deux points communs aux deux plans.",
+					"La droite d'intersection est $\\textcolor{{{color:primary.0}}}{ (GH) }$."
+				]
+			},
+			"hint": "Cherche deux points qui sont à la fois dans les deux plans."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $N$ est le centre de la face $ABFE$ et $P$ est le centre de la face $CDHG$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: N centre ABFE, P centre CDHG\nplans: (ADF), (BCE)\n```\n\nLes plans $(ADF)$ et $(BCE)$ sont sécants selon la droite :\n\n```choix\n- $(NP)$\n- $(AF)$\n- $(BE)$\n- $(AD)$\n- $(NG)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dans un seul plan",
+							"message": "$(AF)$ est dans le plan $(ADF)$, mais pas dans le plan $(BCE)$."
+						},
+						{
+							"answer": "2",
+							"label": "Dans un seul plan",
+							"message": "$(BE)$ est dans le plan $(BCE)$, mais pas dans le plan $(ADF)$."
+						},
+						{
+							"answer": "3",
+							"label": "Dans un seul plan",
+							"message": "$(AD)$ est dans le plan $(ADF)$, mais pas dans le plan $(BCE)$."
+						},
+						{
+							"answer": "4",
+							"label": "Dans un seul plan",
+							"message": "$(NG)$ est dans le plan $(ADF)$, mais pas dans le plan $(BCE)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N$ et $P$ sont deux points communs aux deux plans.",
+					"La droite d'intersection est $\\textcolor{{{color:primary.0}}}{ (NP) }$."
+				]
+			},
+			"hint": "Cherche deux points qui sont à la fois dans les deux plans."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( BG \\right)$ est dans le plan $\\left( ABG \\right)$, mais pas dans le plan $\\left( BCE \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( CE \\right)$ est dans le plan $\\left( BCE \\right)$, mais pas dans le plan $\\left( ABG \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( AH \\right)$ est dans le plan $\\left( ABG \\right)$, mais pas dans le plan $\\left( BCE \\right)$."
+			}
+		},
+		{
+			"description": "Hors des deux plans",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( BD \\right)$ n'est dans aucun des deux plans."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( BD \\right)$ est dans le plan $\\left( BDE \\right)$, mais pas dans le plan $\\left( ADH \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( AH \\right)$ est dans le plan $\\left( ADH \\right)$, mais pas dans le plan $\\left( BDE \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( BE \\right)$ est dans le plan $\\left( BDE \\right)$, mais pas dans le plan $\\left( ADH \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( AD \\right)$ est dans le plan $\\left( ADH \\right)$, mais pas dans le plan $\\left( BDE \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( AC \\right)$ est dans le plan $\\left( ACG \\right)$, mais pas dans le plan $\\left( BDH \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( BD \\right)$ est dans le plan $\\left( BDH \\right)$, mais pas dans le plan $\\left( ACG \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( CG \\right)$ est dans le plan $\\left( ACG \\right)$, mais pas dans le plan $\\left( BDH \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( NH \\right)$ est dans le plan $\\left( BDH \\right)$, mais pas dans le plan $\\left( ACG \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( CD \\right)$ est dans le plan $\\left( CDE \\right)$, mais pas dans le plan $\\left( ACG \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( AC \\right)$ est dans le plan $\\left( ACG \\right)$, mais pas dans le plan $\\left( CDE \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( DE \\right)$ est dans le plan $\\left( CDE \\right)$, mais pas dans le plan $\\left( ACG \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( AG \\right)$ est dans le plan $\\left( ACG \\right)$, mais pas dans le plan $\\left( CDE \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( FG \\right)$ est dans le plan $\\left( EFG \\right)$, mais pas dans le plan $\\left( ABG \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( AB \\right)$ est dans le plan $\\left( ABG \\right)$, mais pas dans le plan $\\left( EFG \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( EG \\right)$ est dans le plan $\\left( EFG \\right)$, mais pas dans le plan $\\left( ABG \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( BG \\right)$ est dans le plan $\\left( ABG \\right)$, mais pas dans le plan $\\left( EFG \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( AF \\right)$ est dans le plan $\\left( ADF \\right)$, mais pas dans le plan $\\left( BCE \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( BE \\right)$ est dans le plan $\\left( BCE \\right)$, mais pas dans le plan $\\left( ADF \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( AD \\right)$ est dans le plan $\\left( ADF \\right)$, mais pas dans le plan $\\left( BCE \\right)$."
+			}
+		},
+		{
+			"description": "Dans un seul plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( NG \\right)$ est dans le plan $\\left( ADF \\right)$, mais pas dans le plan $\\left( BCE \\right)$."
+			}
+		}
+	]
+}

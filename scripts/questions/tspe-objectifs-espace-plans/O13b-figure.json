@@ -1,0 +1,463 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-331"
+	},
+	"title": "Dire si un point appartient à un plan donné par un point et deux vecteurs : cas 2",
+	"description": "Sur une figure.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AB, AF\n```\n\nLe plan $\\mathcal{P}$ passe par $D$ et il est dirigé par $\\overrightarrow{AB}$ et $\\overrightarrow{AF}$. Parmi ces points, ceux du plan $\\mathcal{P}$ sont :\n\n```choix\nplusieurs: oui\n- $C$\n- $G$\n- $F$\n- $A$\n- $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Extrémité d'un vecteur",
+							"message": "$F$ est une extrémité d'un des vecteurs, mais le plan passe par $D$."
+						},
+						{
+							"answer": "3",
+							"label": "Extrémité d'un vecteur",
+							"message": "$A$ est une extrémité d'un des vecteurs, mais le plan passe par $D$."
+						},
+						{
+							"answer": "4",
+							"label": "Extrémité d'un vecteur",
+							"message": "$B$ est une extrémité d'un des vecteurs, mais le plan passe par $D$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est dans $\\mathcal{P}$ quand $\\overrightarrow{DM}$ s'écrit avec $\\overrightarrow{AB}$ et $\\overrightarrow{AF}$.",
+					"$\\overrightarrow{DC}=\\overrightarrow{AB}$ et $\\overrightarrow{DG}=\\overrightarrow{AF}$.",
+					"Les points de $\\mathcal{P}$ sont $\\textcolor{{{color:primary.0}}}{ C }$ et $\\textcolor{{{color:primary.0}}}{ G }$."
+				]
+			},
+			"hint": "Fais partir de $D$ des flèches égales à $\\overrightarrow{AB}$ et à $\\overrightarrow{AF}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: AC, AD\n```\n\nLe plan $\\mathcal{P}$ passe par $F$ et il est dirigé par $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$. Parmi ces points, ceux du plan $\\mathcal{P}$ sont :\n\n```choix\nplusieurs: oui\n- $G$\n- $H$\n- $C$\n- $D$\n- $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Extrémité d'un vecteur",
+							"message": "$C$ est une extrémité d'un des vecteurs, mais le plan passe par $F$."
+						},
+						{
+							"answer": "3",
+							"label": "Extrémité d'un vecteur",
+							"message": "$D$ est une extrémité d'un des vecteurs, mais le plan passe par $F$."
+						},
+						{
+							"answer": "4",
+							"label": "Point hors du plan",
+							"message": "$\\overrightarrow{FB}$ ne s'écrit pas avec $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est dans $\\mathcal{P}$ quand $\\overrightarrow{FM}$ s'écrit avec $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$.",
+					"$\\overrightarrow{FG}=\\overrightarrow{AD}$ et $\\overrightarrow{FH}=-\\overrightarrow{AC}+2\\overrightarrow{AD}$.",
+					"Les points de $\\mathcal{P}$ sont $\\textcolor{{{color:primary.0}}}{ G }$ et $\\textcolor{{{color:primary.0}}}{ H }$."
+				]
+			},
+			"hint": "Fais partir de $F$ des flèches égales à $\\overrightarrow{AC}$ et à $\\overrightarrow{AD}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BD, BE\n```\n\nLe plan $\\mathcal{P}$ passe par $F$ et il est dirigé par $\\overrightarrow{BD}$ et $\\overrightarrow{BE}$. Parmi ces points, ceux du plan $\\mathcal{P}$ sont :\n\n```choix\nplusieurs: oui\n- $C$\n- $H$\n- $E$\n- $D$\n- $G$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Extrémité d'un vecteur",
+							"message": "$E$ est une extrémité d'un des vecteurs, mais le plan passe par $F$."
+						},
+						{
+							"answer": "3",
+							"label": "Extrémité d'un vecteur",
+							"message": "$D$ est une extrémité d'un des vecteurs, mais le plan passe par $F$."
+						},
+						{
+							"answer": "4",
+							"label": "Point hors du plan",
+							"message": "$\\overrightarrow{FG}$ ne s'écrit pas avec $\\overrightarrow{BD}$ et $\\overrightarrow{BE}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est dans $\\mathcal{P}$ quand $\\overrightarrow{FM}$ s'écrit avec $\\overrightarrow{BD}$ et $\\overrightarrow{BE}$.",
+					"$\\overrightarrow{FC}=\\overrightarrow{BD}-\\overrightarrow{BE}$ et $\\overrightarrow{FH}=\\overrightarrow{BD}$.",
+					"Les points de $\\mathcal{P}$ sont $\\textcolor{{{color:primary.0}}}{ C }$ et $\\textcolor{{{color:primary.0}}}{ H }$."
+				]
+			},
+			"hint": "Fais partir de $F$ des flèches égales à $\\overrightarrow{BD}$ et à $\\overrightarrow{BE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BF, EG\n```\n\nLe plan $\\mathcal{P}$ passe par $A$ et il est dirigé par $\\overrightarrow{BF}$ et $\\overrightarrow{EG}$. Parmi ces points, ceux du plan $\\mathcal{P}$ sont :\n\n```choix\nplusieurs: oui\n- $C$\n- $G$\n- $B$\n- $D$\n- $F$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Extrémité d'un vecteur",
+							"message": "$B$ est une extrémité d'un des vecteurs, mais le plan passe par $A$."
+						},
+						{
+							"answer": "3",
+							"label": "Point hors du plan",
+							"message": "$\\overrightarrow{AD}$ ne s'écrit pas avec $\\overrightarrow{BF}$ et $\\overrightarrow{EG}$."
+						},
+						{
+							"answer": "4",
+							"label": "Extrémité d'un vecteur",
+							"message": "$F$ est une extrémité d'un des vecteurs, mais le plan passe par $A$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est dans $\\mathcal{P}$ quand $\\overrightarrow{AM}$ s'écrit avec $\\overrightarrow{BF}$ et $\\overrightarrow{EG}$.",
+					"$\\overrightarrow{AC}=\\overrightarrow{EG}$ et $\\overrightarrow{AG}=\\overrightarrow{BF}+\\overrightarrow{EG}$.",
+					"Les points de $\\mathcal{P}$ sont $\\textcolor{{{color:primary.0}}}{ C }$ et $\\textcolor{{{color:primary.0}}}{ G }$."
+				]
+			},
+			"hint": "Fais partir de $A$ des flèches égales à $\\overrightarrow{BF}$ et à $\\overrightarrow{EG}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AE]$, $[BF]$ et $[DH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AE, J milieu BF, K milieu DH\nvecteurs: AB, AD\n```\n\nLe plan $\\mathcal{P}$ passe par $I$ et il est dirigé par $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$. Parmi ces points, ceux du plan $\\mathcal{P}$ sont :\n\n```choix\nplusieurs: oui\n- $J$\n- $K$\n- $B$\n- $E$\n- $G$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Extrémité d'un vecteur",
+							"message": "$B$ est une extrémité d'un des vecteurs, mais le plan passe par $I$."
+						},
+						{
+							"answer": "3",
+							"label": "Point hors du plan",
+							"message": "$\\overrightarrow{IE}$ ne s'écrit pas avec $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "4",
+							"label": "Point hors du plan",
+							"message": "$\\overrightarrow{IG}$ ne s'écrit pas avec $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est dans $\\mathcal{P}$ quand $\\overrightarrow{IM}$ s'écrit avec $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$.",
+					"$\\overrightarrow{IJ}=\\overrightarrow{AB}$ et $\\overrightarrow{IK}=\\overrightarrow{AD}$.",
+					"Les points de $\\mathcal{P}$ sont $\\textcolor{{{color:primary.0}}}{ J }$ et $\\textcolor{{{color:primary.0}}}{ K }$."
+				]
+			},
+			"hint": "Fais partir de $I$ des flèches égales à $\\overrightarrow{AB}$ et à $\\overrightarrow{AD}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[CD]$ et $[EF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF\nvecteurs: BC, BG\n```\n\nLe plan $\\mathcal{P}$ passe par $I$ et il est dirigé par $\\overrightarrow{BC}$ et $\\overrightarrow{BG}$. Parmi ces points, ceux du plan $\\mathcal{P}$ sont :\n\n```choix\nplusieurs: oui\n- $J$\n- $K$\n- $C$\n- $G$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Extrémité d'un vecteur",
+							"message": "$C$ est une extrémité d'un des vecteurs, mais le plan passe par $I$."
+						},
+						{
+							"answer": "3",
+							"label": "Extrémité d'un vecteur",
+							"message": "$G$ est une extrémité d'un des vecteurs, mais le plan passe par $I$."
+						},
+						{
+							"answer": "4",
+							"label": "Point hors du plan",
+							"message": "$\\overrightarrow{ID}$ ne s'écrit pas avec $\\overrightarrow{BC}$ et $\\overrightarrow{BG}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est dans $\\mathcal{P}$ quand $\\overrightarrow{IM}$ s'écrit avec $\\overrightarrow{BC}$ et $\\overrightarrow{BG}$.",
+					"$\\overrightarrow{IJ}=\\overrightarrow{BC}$ et $\\overrightarrow{IK}=-\\overrightarrow{BC}+\\overrightarrow{BG}$.",
+					"Les points de $\\mathcal{P}$ sont $\\textcolor{{{color:primary.0}}}{ J }$ et $\\textcolor{{{color:primary.0}}}{ K }$."
+				]
+			},
+			"hint": "Fais partir de $I$ des flèches égales à $\\overrightarrow{BC}$ et à $\\overrightarrow{BG}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F$ est une extrémité d'un des vecteurs, mais le plan passe par $D$."
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A$ est une extrémité d'un des vecteurs, mais le plan passe par $D$."
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B$ est une extrémité d'un des vecteurs, mais le plan passe par $D$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C$ est une extrémité d'un des vecteurs, mais le plan passe par $F$."
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$D$ est une extrémité d'un des vecteurs, mais le plan passe par $F$."
+			}
+		},
+		{
+			"description": "Point hors du plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{FB}$ ne s'écrit pas avec $\\overrightarrow{AC}$ et $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E$ est une extrémité d'un des vecteurs, mais le plan passe par $F$."
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$D$ est une extrémité d'un des vecteurs, mais le plan passe par $F$."
+			}
+		},
+		{
+			"description": "Point hors du plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{FG}$ ne s'écrit pas avec $\\overrightarrow{BD}$ et $\\overrightarrow{BE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B$ est une extrémité d'un des vecteurs, mais le plan passe par $A$."
+			}
+		},
+		{
+			"description": "Point hors du plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AD}$ ne s'écrit pas avec $\\overrightarrow{BF}$ et $\\overrightarrow{EG}$."
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F$ est une extrémité d'un des vecteurs, mais le plan passe par $A$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B$ est une extrémité d'un des vecteurs, mais le plan passe par $I$."
+			}
+		},
+		{
+			"description": "Point hors du plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IE}$ ne s'écrit pas avec $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Point hors du plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IG}$ ne s'écrit pas avec $\\overrightarrow{AB}$ et $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C$ est une extrémité d'un des vecteurs, mais le plan passe par $I$."
+			}
+		},
+		{
+			"description": "Extrémité d'un vecteur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$G$ est une extrémité d'un des vecteurs, mais le plan passe par $I$."
+			}
+		},
+		{
+			"description": "Point hors du plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{ID}$ ne s'écrit pas avec $\\overrightarrow{BC}$ et $\\overrightarrow{BG}$."
+			}
+		}
+	]
+}

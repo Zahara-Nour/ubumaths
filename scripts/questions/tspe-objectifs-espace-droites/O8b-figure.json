@@ -1,0 +1,289 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Dire si trois points de l'espace sont alignés : cas 2",
+	"description": "Points définis sur une figure par des égalités de vecteurs.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $K$ est le point tel que $\\overrightarrow{AK}=\\dfrac{1}{3}\\overrightarrow{AC}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, K tel que AK = 1/3 AC\n```\n\nLes points $D$, $K$ et $I$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DK}=\\dfrac{1}{3}\\overrightarrow{AB}-\\dfrac{2}{3}\\overrightarrow{AD}$.",
+					"$\\overrightarrow{DI}=\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"$\\overrightarrow{DI}=\\dfrac{3}{2}\\overrightarrow{DK}$ : les vecteurs sont colinéaires.",
+					"Les points $D$, $K$ et $I$ sont $\\textcolor{{{color:primary.0}}}{ \\text{alignés} }$."
+				]
+			},
+			"hint": "Exprime $\\overrightarrow{DK}$ et $\\overrightarrow{DI}$ en fonction de $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $K$ est le point tel que $\\overrightarrow{AK}=\\dfrac{1}{4}\\overrightarrow{AC}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, K tel que AK = 1/4 AC\n```\n\nLes points $D$, $K$ et $I$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DK}=\\dfrac{1}{4}\\overrightarrow{AB}-\\dfrac{3}{4}\\overrightarrow{AD}$.",
+					"$\\overrightarrow{DI}=\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"Aucun réel ne convient pour tous les coefficients : les vecteurs ne sont pas colinéaires.",
+					"Les points $D$, $K$ et $I$ sont $\\textcolor{{{color:primary.0}}}{ \\text{non alignés} }$."
+				]
+			},
+			"hint": "Exprime $\\overrightarrow{DK}$ et $\\overrightarrow{DI}$ en fonction de $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le centre de la face $EFGH$ et $K$ est le point tel que $\\overrightarrow{CK}=\\dfrac{2}{3}\\overrightarrow{CE}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I centre EFGH, K tel que CK = 2/3 CE\n```\n\nLes points $A$, $K$ et $I$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AK}=\\dfrac{1}{3}\\overrightarrow{AB}+\\dfrac{1}{3}\\overrightarrow{AD}+\\dfrac{2}{3}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{AI}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"$\\overrightarrow{AI}=\\dfrac{3}{2}\\overrightarrow{AK}$ : les vecteurs sont colinéaires.",
+					"Les points $A$, $K$ et $I$ sont $\\textcolor{{{color:primary.0}}}{ \\text{alignés} }$."
+				]
+			},
+			"hint": "Exprime $\\overrightarrow{AK}$ et $\\overrightarrow{AI}$ en fonction de $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le centre de la face $ABCD$ et $K$ est le point tel que $\\overrightarrow{BK}=\\dfrac{1}{4}\\overrightarrow{BH}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I centre ABCD, K tel que BK = 1/4 BH\n```\n\nLes points $F$, $K$ et $I$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{FK}=-\\dfrac{1}{4}\\overrightarrow{AB}+\\dfrac{1}{4}\\overrightarrow{AD}-\\dfrac{3}{4}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{FI}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Aucun réel ne convient pour tous les coefficients : les vecteurs ne sont pas colinéaires.",
+					"Les points $F$, $K$ et $I$ sont $\\textcolor{{{color:primary.0}}}{ \\text{non alignés} }$."
+				]
+			},
+			"hint": "Exprime $\\overrightarrow{FK}$ et $\\overrightarrow{FI}$ en fonction de $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le centre de la face $ABCD$ et $K$ est le point tel que $\\overrightarrow{BK}=\\dfrac{1}{3}\\overrightarrow{BH}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I centre ABCD, K tel que BK = 1/3 BH\n```\n\nLes points $F$, $K$ et $I$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{FK}=-\\dfrac{1}{3}\\overrightarrow{AB}+\\dfrac{1}{3}\\overrightarrow{AD}-\\dfrac{2}{3}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{FI}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"$\\overrightarrow{FI}=\\dfrac{3}{2}\\overrightarrow{FK}$ : les vecteurs sont colinéaires.",
+					"Les points $F$, $K$ et $I$ sont $\\textcolor{{{color:primary.0}}}{ \\text{alignés} }$."
+				]
+			},
+			"hint": "Exprime $\\overrightarrow{FK}$ et $\\overrightarrow{FI}$ en fonction de $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BC]$ et $K$ est le point tel que $\\overrightarrow{BK}=\\dfrac{1}{4}\\overrightarrow{BG}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BC, K tel que BK = 1/4 BG\n```\n\nLes points $F$, $K$ et $I$ sont :\n\n```choix\nmelanger: non\n- alignés\n- non alignés\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Lecture du dessin",
+							"message": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{FK}=\\dfrac{1}{4}\\overrightarrow{AD}-\\dfrac{3}{4}\\overrightarrow{AE}$.",
+					"$\\overrightarrow{FI}=\\dfrac{1}{2}\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Aucun réel ne convient pour tous les coefficients : les vecteurs ne sont pas colinéaires.",
+					"Les points $F$, $K$ et $I$ sont $\\textcolor{{{color:primary.0}}}{ \\text{non alignés} }$."
+				]
+			},
+			"hint": "Exprime $\\overrightarrow{FK}$ et $\\overrightarrow{FI}$ en fonction de $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ et $\\overrightarrow{AE}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lecture du dessin",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dessin ne suffit pas : décompose les deux vecteurs et compare les coefficients."
+			}
+		}
+	]
+}
