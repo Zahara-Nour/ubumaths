@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets de chaque objectif)
 ## Reprendre ici
 
 - **État** : liste des 25 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : après validation du groupe 2, proposer les paquets du groupe 3 (n° 10 à 15).
-- **En attente de David** : valider les paquets du groupe 2 (n° 6 à 9).
+- **Prochaine action** : proposer les paquets du groupe 3 (n° 10 à 15).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -123,7 +123,7 @@ s'en servent.
    - Me tester : « exactement un » avec trois probabilités différentes, piège d'un seul chemin (tiré de v3 de `e82450c7`) ;
      « au moins un » (tiré de v2).
 
-**Deux ou trois épreuves quelconques : proposé le 2026-12-28, à valider.** 9 modèles neufs. Presque tous les modèles
+**Deux ou trois épreuves quelconques : validé par David le 2026-12-28.** 9 modèles neufs. Presque tous les modèles
 existants sont ceux de 1re ou de 2de, déjà dans les séries du chapitre : pris tels quels, pour l'entraînement seulement.
 
 6. Représenter par un arbre des épreuves dont les probabilités changent
