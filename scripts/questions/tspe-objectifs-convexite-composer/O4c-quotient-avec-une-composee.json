@@ -1,0 +1,262 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-413"
+	},
+	"title": "Dériver un produit ou un quotient avec une composée : cas 3",
+	"description": "Quotient avec une composée.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\dfrac{ \\mathrm{e}^{ {{k}}x } }{ x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-4|-3|-2|2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ \\left({{k}}x-1\\right)\\mathrm{e}^{ {{k}}x } }{ x^2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ \\left(1{{eval:-k;+}}x\\right)\\mathrm{e}^{ {{k}}x } }{ x^2 }",
+							"label": "Signe",
+							"message": "Au numérateur, l'ordre compte : c'est $u'v-uv'$."
+						},
+						{
+							"answer": "\\dfrac{ \\left(x-1\\right)\\mathrm{e}^{ {{k}}x } }{ x^2 }",
+							"label": "Composée mal dérivée",
+							"message": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+						},
+						{
+							"answer": "{{k}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=\\mathrm{e}^{ {{k}}x }$ et $u'(x)={{k}}\\mathrm{e}^{ {{k}}x }$ ; $v(x)=x$ et $v'(x)=1$.",
+					"$f'(x)=\\dfrac{ {{k}}x\\mathrm{e}^{ {{k}}x }-\\mathrm{e}^{ {{k}}x } }{ x^2 }=\\dfrac{ \\left({{k}}x-1\\right)\\mathrm{e}^{ {{k}}x } }{ x^2 }$."
+				]
+			},
+			"hint": "C'est un quotient : applique $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$, sans oublier la composée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ \\mathrm{e}^{ {{k}}x } }{ x^2+{{c}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-4|-3|-2|2|3|4"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ \\left({{k}}x^2-2x{{eval:k*c;+}}\\right)\\mathrm{e}^{ {{k}}x } }{ \\left(x^2+{{c}}\\right)^2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ \\left(x^2-2x+{{c}}\\right)\\mathrm{e}^{ {{k}}x } }{ \\left(x^2+{{c}}\\right)^2 }",
+							"label": "Composée mal dérivée",
+							"message": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+						},
+						{
+							"answer": "\\dfrac{ {{k}}\\mathrm{e}^{ {{k}}x } }{ 2x }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=\\mathrm{e}^{ {{k}}x }$ et $u'(x)={{k}}\\mathrm{e}^{ {{k}}x }$ ; $v(x)=x^2+{{c}}$ et $v'(x)=2x$.",
+					"$f'(x)=\\dfrac{ {{k}}\\mathrm{e}^{ {{k}}x }\\left(x^2+{{c}}\\right)-2x\\mathrm{e}^{ {{k}}x } }{ \\left(x^2+{{c}}\\right)^2 }$.",
+					"On factorise par l'exponentielle : $f'(x)=\\dfrac{ \\left({{k}}x^2-2x{{eval:k*c;+}}\\right)\\mathrm{e}^{ {{k}}x } }{ \\left(x^2+{{c}}\\right)^2 }$."
+				]
+			},
+			"hint": "C'est un quotient : applique $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$, sans oublier la composée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ x }{ \\left(x^2+{{c}}\\right)^2 }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{c}}-3x^2 }{ \\left(x^2+{{c}}\\right)^3 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ 3x^2-{{c}} }{ \\left(x^2+{{c}}\\right)^3 }",
+							"label": "Signe",
+							"message": "Au numérateur, l'ordre compte : c'est $u'v-uv'$."
+						},
+						{
+							"answer": "\\dfrac{ x^2+{{c}}-2x }{ \\left(x^2+{{c}}\\right)^3 }",
+							"label": "Composée mal dérivée",
+							"message": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=x$ et $u'(x)=1$ ; $v(x)=\\left(x^2+{{c}}\\right)^2$ et $v'(x)=4x\\left(x^2+{{c}}\\right)$.",
+					"$f'(x)=\\dfrac{ \\left(x^2+{{c}}\\right)^2-4x^2\\left(x^2+{{c}}\\right) }{ \\left(x^2+{{c}}\\right)^4 }$.",
+					"On simplifie par $x^2+{{c}}$ : $f'(x)=\\dfrac{ {{c}}-3x^2 }{ \\left(x^2+{{c}}\\right)^3 }$."
+				]
+			},
+			"hint": "C'est un quotient : applique $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$, sans oublier la composée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["\\dfrac{ \\left(-3x-1\\right)\\mathrm{e}^{ -3x } }{ x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["\\dfrac{ \\left(1+3x\\right)\\mathrm{e}^{ -3x } }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au numérateur, l'ordre compte : c'est $u' v - u v'$."
+			}
+		},
+		{
+			"description": "Composée mal dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["\\dfrac{ \\left(x-1\\right)\\mathrm{e}^{ -3x } }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["-3\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"c": "2"
+			},
+			"answers": [
+				"\\dfrac{ \\left(-3x^2-2x-6\\right)\\mathrm{e}^{ -3x } }{ \\left(x^2+2\\right)^2 }"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Composée mal dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"c": "2"
+			},
+			"answers": [
+				"\\dfrac{ \\left(x^2-2x+2\\right)\\mathrm{e}^{ -3x } }{ \\left(x^2+2\\right)^2 }"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"c": "2"
+			},
+			"answers": ["\\dfrac{ -3\\mathrm{e}^{ -3x } }{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["\\dfrac{ 2-3x^2 }{ \\left(x^2+2\\right)^3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["\\dfrac{ 3x^2-2 }{ \\left(x^2+2\\right)^3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au numérateur, l'ordre compte : c'est $u' v - u v'$."
+			}
+		},
+		{
+			"description": "Composée mal dérivée",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["\\dfrac{ x^2+2-2x }{ \\left(x^2+2\\right)^3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

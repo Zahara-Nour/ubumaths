@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TSPE-416"
+	},
+	"title": "Étudier le signe de la dérivée d'une fonction composée : cas 1",
+	"description": "Seul le signe de u′ compte.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{eval:w*x^2-2*w*r*x+c}} }$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(w)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:w>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "w",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous l'équation $f'(x)=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\left({{eval:2*w*x-2*w*r}}\\right)\\mathrm{e}^{ {{eval:w*x^2-2*w*r*x+c}} }$.",
+					"Une exponentielle est toujours strictement positive : $f'(x)$ est du signe de ${{eval:2*w*x-2*w*r}}$, {{if:w>0|négatif avant ${{r}}$, positif après|positif avant ${{r}}$, négatif après}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:-(w)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:w>0|+|-}}\n```"
+				]
+			},
+			"hint": "Calcule $f'(x)$ avec la formule de la composée, puis cherche quels facteurs sont toujours positifs."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\sqrt{ {{eval:x^2-2*r*x+r^2+h}} }$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(1)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:1>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "h",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous l'équation $f'(x)=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{eval:2*x-2*r}} }{ 2\\sqrt{ {{eval:x^2-2*r*x+r^2+h}} } }$.",
+					"Une racine carrée non nulle est strictement positive : $f'(x)$ est du signe de ${{eval:2*x-2*r}}$, négatif avant ${{r}}$, positif après.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:-(1)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:1>0|+|-}}\n```"
+				]
+			},
+			"hint": "Calcule $f'(x)$ avec la formule de la composée, puis cherche quels facteurs sont toujours positifs."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{eval:w*x^3-3*w*r^2*x}} }$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?-{{r}}, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,-{{r}}: ?{{if:w>0|+|-}}\n  -{{r}}: z\n  -{{r}},{{r}}: ?{{if:-w>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:w>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Racine oubliée",
+							"message": "Résous $x^2={{eval:r^2}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\left({{eval:3*w*x^2-3*w*r^2}}\\right)\\mathrm{e}^{ {{eval:w*x^3-3*w*r^2*x}} }$.",
+					"Une exponentielle est toujours strictement positive : $f'(x)$ est du signe du trinôme ${{eval:3*w*x^2-3*w*r^2}}$, qui s'annule en $-{{r}}$ et en ${{r}}$.",
+					"```variation\nvariable: x\ndomain: -inf, -{{r}}, {{r}}, +inf\n\nsign: f'(x)\n  -inf,-{{r}}: {{if:w>0|+|-}}\n  -{{r}}: z\n  -{{r}},{{r}}: {{if:-w>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:w>0|+|-}}\n```"
+				]
+			},
+			"hint": "Calcule $f'(x)$ avec la formule de la composée, puis cherche quels facteurs sont toujours positifs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-2",
+				"r": "3",
+				"c": "1"
+			},
+			"answers": ["3", "+", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-2",
+				"r": "3",
+				"c": "1"
+			},
+			"answers": ["-3", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "signes inversés",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-2",
+				"r": "3",
+				"c": "1"
+			},
+			"answers": ["3", "-", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-2",
+				"h": "3"
+			},
+			"answers": ["-2", "-", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-2",
+				"h": "3"
+			},
+			"answers": ["2", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"w": "1",
+				"r": "2"
+			},
+			"answers": ["-2", "2", "+", "-", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "1",
+				"r": "2"
+			},
+			"answers": ["2", "2", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "1",
+				"r": "2"
+			},
+			"answers": ["-2", "4", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $x^2 = 4$."
+			}
+		}
+	]
+}

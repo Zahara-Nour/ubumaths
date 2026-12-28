@@ -1,0 +1,361 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TSPE-416"
+	},
+	"title": "Trouver le signe d'une dérivée avec une fonction auxiliaire : cas 1",
+	"description": "La fonction auxiliaire garde le même signe.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{if:s>0||-}}x{{if:s>0|+|-}}\\left(x{{k;+}}\\right)\\mathrm{e}^{ -x }$.\n\nOn a $f'(x)={{if:s>0||-}}\\mathrm{e}^{ -x }\\,g(x)$, où $g(x)=\\mathrm{e}^{x}-x{{eval:1-k;+}}$. Voici le tableau de variations de $g$.\n\n```variation\nvariable: x\ndomain: -inf, 0, +inf\n\nvariation: g(x)\n  -inf: +inf, top\n  0: {{m}}, bottom\n  +inf: +inf, top\n```\n\nLa fonction $g$ est :\n\n```choix\n- strictement {{if:1>0|positive|négative}} sur $\\mathbb{R}$\n- strictement {{if:1>0|négative|positive}} sur $\\mathbb{R}$\n- tantôt positive, tantôt négative sur $\\mathbb{R}$\n```\n\nLa fonction $f$ est :\n\n```choix\n- strictement {{if:s>0|croissante|décroissante}} sur $\\mathbb{R}$\n- strictement {{if:s>0|décroissante|croissante}} sur $\\mathbb{R}$\n- croissante puis décroissante, ou l'inverse, sur $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "eval:2-m"
+				}
+			],
+			"conditions": ["m != 3", "m != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Le minimum de $g$ est ${{m}}$ : est-il positif ou négatif ?"
+						},
+						{
+							"answer": "2",
+							"label": "Changement de signe",
+							"message": "Compare la valeur extrême de $g$ avec $0$ : $g(x)$ peut-il changer de signe ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ croît ; négatif, $f$ décroît."
+						},
+						{
+							"answer": "2",
+							"label": "Dérivée de signe constant",
+							"message": "$f'(x)$ garde le même signe : $f$ ne change pas de sens de variation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le minimum de $g$ est ${{m}}$, qui est strictement positif : $g(x)>0$ pour tout réel $x$.",
+					"$\\mathrm{e}^{ -x }$ est strictement positif, donc $f'(x)$ est strictement {{if:s>0|positif|négatif}} : $f$ est strictement {{if:s>0|croissante|décroissante}}."
+				]
+			},
+			"hint": "Compare la valeur extrême de $g$ avec $0$, puis regarde le facteur qui multiplie $g(x)$ dans $f'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=-x-\\left(x{{eval:1-n;+}}\\right)\\mathrm{e}^{ -x }$.\n\nOn a $f'(x)=\\dfrac{ g(x) }{ \\mathrm{e}^{x} }$, où $g(x)=x-{{n}}-\\mathrm{e}^{x}$. Voici le tableau de variations de $g$.\n\n```variation\nvariable: x\ndomain: -inf, 0, +inf\n\nvariation: g(x)\n  -inf: -inf, bottom\n  0: {{eval:-n-1}}, top\n  +inf: -inf, bottom\n```\n\nLa fonction $g$ est :\n\n```choix\n- strictement {{if:-1>0|positive|négative}} sur $\\mathbb{R}$\n- strictement {{if:-1>0|négative|positive}} sur $\\mathbb{R}$\n- tantôt positive, tantôt négative sur $\\mathbb{R}$\n```\n\nLa fonction $f$ est :\n\n```choix\n- strictement {{if:-1>0|croissante|décroissante}} sur $\\mathbb{R}$\n- strictement {{if:-1>0|décroissante|croissante}} sur $\\mathbb{R}$\n- croissante puis décroissante, ou l'inverse, sur $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Le maximum de $g$ est ${{eval:-n-1}}$ : est-il positif ou négatif ?"
+						},
+						{
+							"answer": "2",
+							"label": "Changement de signe",
+							"message": "Compare la valeur extrême de $g$ avec $0$ : $g(x)$ peut-il changer de signe ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ croît ; négatif, $f$ décroît."
+						},
+						{
+							"answer": "2",
+							"label": "Dérivée de signe constant",
+							"message": "$f'(x)$ garde le même signe : $f$ ne change pas de sens de variation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le maximum de $g$ est ${{eval:-n-1}}$, qui est strictement négatif : $g(x)<0$ pour tout réel $x$.",
+					"$\\mathrm{e}^{x}$ est strictement positif, donc $f'(x)$ est strictement négatif : $f$ est strictement décroissante."
+				]
+			},
+			"hint": "Compare la valeur extrême de $g$ avec $0$, puis regarde le facteur qui multiplie $g(x)$ dans $f'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ \\mathrm{e}^{x}-{{d}} }{ x }$.\n\nOn a $f'(x)=\\dfrac{ g(x) }{ x^2 }$, où $g(x)=\\left(x-1\\right)\\mathrm{e}^{x}+{{d}}$. Voici le tableau de variations de $g$.\n\n```variation\nvariable: x\ndomain: 0, +inf\n\nvariation: g(x)\n  0: {{eval:d-1}}, bottom\n  +inf: +inf, top\n```\n\nLa fonction $g$ est :\n\n```choix\n- strictement {{if:1>0|positive|négative}} sur $\\left]0\\,;+\\infty\\right[$\n- strictement {{if:1>0|négative|positive}} sur $\\left]0\\,;+\\infty\\right[$\n- tantôt positive, tantôt négative sur $\\left]0\\,;+\\infty\\right[$\n```\n\nLa fonction $f$ est :\n\n```choix\n- strictement {{if:1>0|croissante|décroissante}} sur $\\left]0\\,;+\\infty\\right[$\n- strictement {{if:1>0|décroissante|croissante}} sur $\\left]0\\,;+\\infty\\right[$\n- croissante puis décroissante, ou l'inverse, sur $\\left]0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Les valeurs de $g$ partent de ${{eval:d-1}}$ et augmentent : sont-elles positives ou négatives ?"
+						},
+						{
+							"answer": "2",
+							"label": "Changement de signe",
+							"message": "Compare la valeur extrême de $g$ avec $0$ : $g(x)$ peut-il changer de signe ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Regarde le signe de $f'(x)$ : positif, $f$ croît ; négatif, $f$ décroît."
+						},
+						{
+							"answer": "2",
+							"label": "Dérivée de signe constant",
+							"message": "$f'(x)$ garde le même signe : $f$ ne change pas de sens de variation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur cet intervalle, $g$ est strictement croissante à partir de ${{eval:d-1}}$, qui est strictement positif : $g(x)>0$.",
+					"$x^2$ est strictement positif, donc $f'(x)$ est strictement positif : $f$ est strictement croissante."
+				]
+			},
+			"hint": "Compare la valeur extrême de $g$ avec $0$, puis regarde le facteur qui multiplie $g(x)$ dans $f'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "4",
+				"k": "-2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "4",
+				"k": "-2"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le minimum de $g$ est $4$ : est-il positif ou négatif ?"
+			}
+		},
+		{
+			"description": "Changement de signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "4",
+				"k": "-2"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur extrême de $g$ avec $0$ : $g\\left( x \\right)$ peut-il changer de signe ?"
+			}
+		},
+		{
+			"description": "Sens (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "4",
+				"k": "-2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ croît ; négatif, $f$ décroît."
+			}
+		},
+		{
+			"description": "Dérivée de signe constant (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "4",
+				"k": "-2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ garde le même signe : $f$ ne change pas de sens de variation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le maximum de $g$ est $-4$ : est-il positif ou négatif ?"
+			}
+		},
+		{
+			"description": "Changement de signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur extrême de $g$ avec $0$ : $g\\left( x \\right)$ peut-il changer de signe ?"
+			}
+		},
+		{
+			"description": "Sens (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ croît ; négatif, $f$ décroît."
+			}
+		},
+		{
+			"description": "Dérivée de signe constant (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ garde le même signe : $f$ ne change pas de sens de variation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"d": "4"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "4"
+			},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $g$ partent de $3$ et augmentent : sont-elles positives ou négatives ?"
+			}
+		},
+		{
+			"description": "Changement de signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "4"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la valeur extrême de $g$ avec $0$ : $g\\left( x \\right)$ peut-il changer de signe ?"
+			}
+		},
+		{
+			"description": "Sens (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "4"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de $f'\\left( x \\right)$ : positif, $f$ croît ; négatif, $f$ décroît."
+			}
+		},
+		{
+			"description": "Dérivée de signe constant (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"d": "4"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ garde le même signe : $f$ ne change pas de sens de variation."
+			}
+		}
+	]
+}

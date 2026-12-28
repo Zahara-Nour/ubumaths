@@ -1,0 +1,362 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > inégalités de convexité",
+		"point": "TSPE-417"
+	},
+	"title": "Établir une inégalité à l'aide d'une sécante : cas 1",
+	"description": "Sécante à calculer.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}x^2$.\n\nLa sécante qui passe par les points de la courbe d'abscisses ${{p}}$ et ${{q}}$ a pour équation $y=?$\n\nOn note $y=mx+p$ cette équation. On en déduit que :\n\n```choix\n- $f(x){{if:-(c)>0|\\geqslant|\\leqslant}} mx+p$ pour tout $x$ de $\\left[{{p}}\\,;{{q}}\\right]$\n- $f(x){{if:-(c)>0|\\leqslant|\\geqslant}} mx+p$ pour tout $x$ de $\\left[{{p}}\\,;{{q}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "-4..2"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["p != 0", "q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*(p+q)}}x{{eval:-c*p*q;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*(p+q)}}x",
+							"label": "Ordonnée à l'origine oubliée",
+							"message": "Vérifie que la droite passe par le point d'abscisse ${{p}}$."
+						},
+						{
+							"answer": "{{eval:c*(p+q)}}x{{eval:c*p*q;+}}",
+							"label": "Signe",
+							"message": "Vérifie que la droite passe par le point d'abscisse ${{p}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur est $\\dfrac{f({{q}})-f({{p}})}{ {{q}}-{{p;()}} }={{eval:c*(p+q)}}$ : la sécante a pour équation $y={{eval:c*(p+q)}}x{{eval:-c*p*q;+}}$.",
+					"$f''(x)={{eval:2*c}}$ : $f$ est {{if:c>0|convexe, et sa courbe est en dessous|concave, et sa courbe est au-dessus}} de la sécante entre les deux points."
+				]
+			},
+			"hint": "Calcule le coefficient directeur avec les deux points. Pour le sens, étudie la convexité de $f$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\sqrt{x}$.\n\nLa sécante qui passe par les points de la courbe d'abscisses ${{eval:a^2}}$ et ${{eval:b^2}}$ a pour équation $y=?$\n\nOn note $y=mx+p$ cette équation. On en déduit que :\n\n```choix\n- $f(x){{if:-(-1)>0|\\geqslant|\\leqslant}} mx+p$ pour tout $x$ de $\\left[{{eval:a^2}}\\,;{{eval:b^2}}\\right]$\n- $f(x){{if:-(-1)>0|\\leqslant|\\geqslant}} mx+p$ pour tout $x$ de $\\left[{{eval:a^2}}\\,;{{eval:b^2}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{x}{ {{eval:a+b}} }{{eval:a*b/(a+b);+}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{x}{ {{eval:a+b}} }",
+							"label": "Ordonnée à l'origine oubliée",
+							"message": "Vérifie que la droite passe par le point d'abscisse ${{eval:a^2}}$."
+						},
+						{
+							"answer": "{{eval:a+b}}x",
+							"label": "Quotient inversé",
+							"message": "Le coefficient directeur est la différence des ordonnées divisée par celle des abscisses."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur est $\\dfrac{ {{b}}-{{a}} }{ {{eval:b^2}}-{{eval:a^2}} }=\\dfrac{1}{ {{eval:a+b}} }$ : la sécante a pour équation $y=\\dfrac{x}{ {{eval:a+b}} }{{eval:a*b/(a+b);+}}$.",
+					"$f'$ est strictement décroissante : $f$ est concave, et sa courbe est au-dessus de la sécante entre les deux points."
+				]
+			},
+			"hint": "Calcule le coefficient directeur avec les deux points. Pour le sens, étudie la convexité de $f$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{c}} }{x}$.\n\nLa sécante qui passe par les points de la courbe d'abscisses ${{a}}$ et ${{b}}$ a pour équation $y=?$\n\nOn note $y=mx+p$ cette équation. On en déduit que :\n\n```choix\n- $f(x){{if:-(1)>0|\\geqslant|\\leqslant}} mx+p$ pour tout $x$ de $\\left[{{a}}\\,;{{b}}\\right]$\n- $f(x){{if:-(1)>0|\\leqslant|\\geqslant}} mx+p$ pour tout $x$ de $\\left[{{a}}\\,;{{b}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": ["c != a*b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-c/(a*b)}}x{{eval:c*(a+b)/(a*b);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/(a*b)}}x{{eval:c*(a+b)/(a*b);+}}",
+							"label": "Signe du coefficient directeur",
+							"message": "$f$ est décroissante : le coefficient directeur est négatif."
+						},
+						{
+							"answer": "{{eval:-c/(a*b)}}x",
+							"label": "Ordonnée à l'origine oubliée",
+							"message": "Vérifie que la droite passe par le point d'abscisse ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient directeur est ${{eval:-c/(a*b)}}$, et la droite passe par le point de coordonnées $\\left({{a}}\\,;{{eval:c/a}}\\right)$ : son équation est $y={{eval:-c/(a*b)}}x+{{eval:c*(a+b)/(a*b)}}$.",
+					"$f''(x)=\\dfrac{ {{eval:2*c}} }{x^3}$ est strictement positif : $f$ est convexe, et sa courbe est en dessous de la sécante entre les deux points."
+				]
+			},
+			"hint": "Calcule le coefficient directeur avec les deux points. Pour le sens, étudie la convexité de $f$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["-2x-4", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["-2x", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que la droite passe par le point d'abscisse $-1$."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["-2x+4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que la droite passe par le point d'abscisse $-1$."
+			}
+		},
+		{
+			"description": "Sens (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["-2x-4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["\\dfrac{x}{ 4 }+\\frac{3}{4}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["\\dfrac{x}{ 4 }", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que la droite passe par le point d'abscisse $1$."
+			}
+		},
+		{
+			"description": "Quotient inversé (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["4x", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est la différence des ordonnées divisée par celle des abscisses."
+			}
+		},
+		{
+			"description": "Sens (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["\\dfrac{x}{ 4 }+\\frac{3}{4}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"a": "1",
+				"d": "1",
+				"b": "2"
+			},
+			"answers": ["-\\frac{3}{2}x+\\frac{9}{2}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du coefficient directeur (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"a": "1",
+				"d": "1",
+				"b": "2"
+			},
+			"answers": ["\\frac{3}{2}x+\\frac{9}{2}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est décroissante : le coefficient directeur est négatif."
+			}
+		},
+		{
+			"description": "Ordonnée à l'origine oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"a": "1",
+				"d": "1",
+				"b": "2"
+			},
+			"answers": ["-\\frac{3}{2}x", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que la droite passe par le point d'abscisse $1$."
+			}
+		},
+		{
+			"description": "Sens (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3",
+				"a": "1",
+				"d": "1",
+				"b": "2"
+			},
+			"answers": ["-\\frac{3}{2}x+\\frac{9}{2}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

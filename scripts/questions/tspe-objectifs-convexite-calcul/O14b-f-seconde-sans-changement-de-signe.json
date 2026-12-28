@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > point d'inflexion",
+		"point": "TSPE-412"
+	},
+	"title": "Trouver un point d'inflexion par le calcul : cas 2",
+	"description": "f″ s'annule deux fois, mais ne change de signe qu'une fois.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:a*x^5-5*a*s*x^4+c*x}}$.\n\nLa courbe de $f$ a un seul point d'inflexion. Son abscisse est $x=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*s}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Zéro sans changement de signe",
+							"message": "En $0$, $f''(x)$ s'annule sans changer de signe : ce n'est pas un point d'inflexion."
+						},
+						{
+							"answer": "{{eval:-3*s}}",
+							"label": "Signe",
+							"message": "Résous $f''(x)=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:4*s}}",
+							"label": "Zéro de f′ sans le terme en x",
+							"message": "Calcule $f''(x)$, pas $f'(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:5*a*x^4-20*a*s*x^3+c}}$ et $f''(x)={{eval:20*a*x^3-60*a*s*x^2}}={{eval:20*a}}x^2(x{{eval:-3*s;+}})$.",
+					"$f''(x)$ s'annule en $0$ et en ${{eval:3*s}}$. Comme $x^2$ est positif, il ne change de signe qu'en ${{eval:3*s}}$."
+				]
+			},
+			"hint": "Factorise $f''(x)$, puis cherche où il change de signe."
+		},
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$, avec $f''(x)=(x{{eval:-p;+}})^2({{eval:a*x-a*q}})\\mathrm{e}^{x}$.\n\nLa courbe de $f$ a un seul point d'inflexion. Son abscisse est $x=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "p",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["p != q", "p != -q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Zéro sans changement de signe",
+							"message": "En ${{p}}$, $f''(x)$ s'annule sans changer de signe : ce n'est pas un point d'inflexion."
+						},
+						{
+							"answer": "{{eval:-q}}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{eval:-a*q;+}}=0$ : attention au signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)$ s'annule en ${{p}}$ et en ${{q}}$.",
+					"Un carré et une exponentielle sont positifs : $f''(x)$ ne change de signe qu'en ${{q}}$."
+				]
+			},
+			"hint": "Cherche où chaque facteur s'annule, puis lequel change de signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"s": "2",
+				"c": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro sans changement de signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"s": "2",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $0$, $f''\\left( x \\right)$ s'annule sans changer de signe : ce n'est pas un point d'inflexion."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"s": "2",
+				"c": "3"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $f''\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Zéro de f′ sans le terme en x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"s": "2",
+				"c": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $f''\\left( x \\right)$, pas $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "-2",
+				"a": "2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro sans changement de signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "-2",
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $3$, $f''\\left( x \\right)$ s'annule sans changer de signe : ce n'est pas un point d'inflexion."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "-2",
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x + 4 = 0$ : attention au signe."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

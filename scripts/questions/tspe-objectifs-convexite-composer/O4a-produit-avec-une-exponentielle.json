@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-413"
+	},
+	"title": "Dériver un produit ou un quotient avec une composée : cas 1",
+	"description": "Produit avec une exponentielle.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "-4|-3|-2|2|3|4"
+				}
+			],
+			"conditions": ["a+k*b != 0", "a+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{eval:k*a}}x{{eval:a+k*b;+}}\\right)\\mathrm{e}^{ {{k}}x }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\left({{a}}x{{eval:a+b;+}}\\right)\\mathrm{e}^{ {{k}}x }",
+							"label": "Composée mal dérivée",
+							"message": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x{{b;+}}$ et $u'(x)={{a}}$ ; $v(x)=\\mathrm{e}^{ {{k}}x }$ et $v'(x)={{k}}\\mathrm{e}^{ {{k}}x }$.",
+					"$f'(x)={{a}}\\mathrm{e}^{ {{k}}x }+\\left({{a}}x{{b;+}}\\right)\\times{{k;()}}\\mathrm{e}^{ {{k}}x }$, soit $f'(x)=\\left({{eval:k*a}}x{{eval:a+k*b;+}}\\right)\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "C'est un produit : applique $(uv)'=u'v+uv'$, sans oublier que l'un des facteurs est une composée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^2\\mathrm{e}^{ {{k}}x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-4|-3|-2|2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{k}}x^2+2x\\right)\\mathrm{e}^{ {{k}}x }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k}}x\\mathrm{e}^{ {{k}}x }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\left(x^2+2x\\right)\\mathrm{e}^{ {{k}}x }",
+							"label": "Composée mal dérivée",
+							"message": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=x^2$ et $u'(x)=2x$ ; $v(x)=\\mathrm{e}^{ {{k}}x }$ et $v'(x)={{k}}\\mathrm{e}^{ {{k}}x }$.",
+					"$f'(x)=2x\\mathrm{e}^{ {{k}}x }+x^2\\times{{k;()}}\\mathrm{e}^{ {{k}}x }$, soit $f'(x)=\\left({{k}}x^2+2x\\right)\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "C'est un produit : applique $(uv)'=u'v+uv'$, sans oublier que l'un des facteurs est une composée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x\\mathrm{e}^{ {{a}}x^2 }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{eval:2*a}}x^2+1\\right)\\mathrm{e}^{ {{a}}x^2 }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}x\\mathrm{e}^{ {{a}}x^2 }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\left(x+1\\right)\\mathrm{e}^{ {{a}}x^2 }",
+							"label": "Composée mal dérivée",
+							"message": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=x$ et $u'(x)=1$ ; $v(x)=\\mathrm{e}^{ {{a}}x^2 }$ et $v'(x)={{eval:2*a}}x\\mathrm{e}^{ {{a}}x^2 }$.",
+					"$f'(x)=\\mathrm{e}^{ {{a}}x^2 }+x\\times\\left({{eval:2*a}}x\\right)\\mathrm{e}^{ {{a}}x^2 }$, soit $f'(x)=\\left({{eval:2*a}}x^2+1\\right)\\mathrm{e}^{ {{a}}x^2 }$."
+				]
+			},
+			"hint": "C'est un produit : applique $(uv)'=u'v+uv'$, sans oublier que l'un des facteurs est une composée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "-3"
+			},
+			"answers": ["\\left(-6x-7\\right)\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "-3"
+			},
+			"answers": ["-6\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Composée mal dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"k": "-3"
+			},
+			"answers": ["\\left(2x+5\\right)\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["\\left(-3x^2+2x\\right)\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["-6x\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Composée mal dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["\\left(x^2+2x\\right)\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["\\left(-4x^2+1\\right)\\mathrm{e}^{ -2x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["-4x\\mathrm{e}^{ -2x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Composée mal dérivée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["\\left(x+1\\right)\\mathrm{e}^{ -2x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

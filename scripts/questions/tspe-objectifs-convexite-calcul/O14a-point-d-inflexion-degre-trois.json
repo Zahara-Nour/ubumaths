@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > point d'inflexion",
+		"point": "TSPE-412"
+	},
+	"title": "Trouver un point d'inflexion par le calcul : cas 1",
+	"description": "Degré 3 : abscisse et ordonnée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:a*x^3-3*a*r*x^2+(3*a*r^2+m)*x+n-a*r^3-m*r}}$.\n\nLa courbe de $f$ a un point d'inflexion. Ses coordonnées sont :\n\n$x=?$\n\n$y=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1|-1|2"
+				},
+				{
+					"name": "r",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["m != n", "3*a*r^2+m != 0", "n-a*r^3-m*r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous $f''(x)=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:2*r}}",
+							"label": "Terme en x²",
+							"message": "La dérivée de ${{eval:-3*a*r}}x^2$ est ${{eval:-6*a*r}}x$, puis ${{eval:-6*a*r}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Valeur de f″",
+							"message": "C'est $f''({{r}})$ : l'ordonnée du point est $f({{r}})$."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Valeur de f′",
+							"message": "C'est $f'({{r}})$ : l'ordonnée du point est $f({{r}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:3*a*x^2-6*a*r*x+3*a*r^2+m}}$ et $f''(x)={{eval:6*a*x-6*a*r}}$.",
+					"$f''(x)$ s'annule en changeant de signe en ${{r}}$.",
+					"L'ordonnée est $f({{r}})={{n}}$."
+				]
+			},
+			"hint": "Le point d'inflexion est là où $f''(x)$ s'annule en changeant de signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "2",
+				"m": "-3",
+				"n": "4"
+			},
+			"answers": ["2", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "2",
+				"m": "-3",
+				"n": "4"
+			},
+			"answers": ["-2", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $f''\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Terme en x² (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "2",
+				"m": "-3",
+				"n": "4"
+			},
+			"answers": ["4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $-6 x^2$ est $-12 x$, puis $-12$."
+			}
+		},
+		{
+			"description": "Valeur de f″ (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "2",
+				"m": "-3",
+				"n": "4"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f''\\left( 2 \\right)$ : l'ordonnée du point est $f\\left( 2 \\right)$."
+			}
+		},
+		{
+			"description": "Valeur de f′ (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "2",
+				"m": "-3",
+				"n": "4"
+			},
+			"answers": ["2", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( 2 \\right)$ : l'ordonnée du point est $f\\left( 2 \\right)$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

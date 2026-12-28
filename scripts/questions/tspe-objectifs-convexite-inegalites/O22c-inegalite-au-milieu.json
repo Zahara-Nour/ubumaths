@@ -1,0 +1,565 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > inégalités de convexité",
+		"point": "TSPE-417"
+	},
+	"title": "Établir une inégalité à l'aide d'une sécante : cas 2",
+	"description": "Au milieu de l'intervalle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction strictement {{if:w>0|convexe|concave}} sur $\\mathbb{R}$, avec $f({{p}})={{u}}$ et $f({{q}})={{v}}$.\n\nLe milieu de l'intervalle $\\left[{{p}}\\,;{{q}}\\right]$ est $m=?$\n\nLa moyenne de $f({{p}})$ et $f({{q}})$ est $M=?$\n\nOn en déduit que :\n\n```choix\n- $f(m){{if:w>0|\\leqslant|\\geqslant}} M$\n- $f(m){{if:w>0|\\geqslant|\\leqslant}} M$\n- $f(m)=M$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-6..3"
+				},
+				{
+					"name": "n",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+2*n"
+				},
+				{
+					"name": "u",
+					"expression": "-9..9"
+				},
+				{
+					"name": "z",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "v",
+					"expression": "eval:u+2*z"
+				}
+			],
+			"conditions": ["u != 0", "p+q != 0", "u+v != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p+q)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p+q)}}",
+							"label": "Division oubliée",
+							"message": "Divise la somme par $2$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:(u+v)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+v}}",
+							"label": "Division oubliée",
+							"message": "Divise la somme par $2$."
+						},
+						{
+							"answer": "{{eval:(v-u)/2}}",
+							"label": "Différence",
+							"message": "Une moyenne se calcule avec la somme, pas avec la différence."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						},
+						{
+							"answer": "2",
+							"label": "Fonction affine",
+							"message": "L'égalité a lieu pour une fonction affine : ici, la courbe n'est pas une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le milieu est $m={{eval:(p+q)/2}}$ et la moyenne est $M={{eval:(u+v)/2}}$.",
+					"{{if:w>0|La courbe est en dessous de la sécante, donc $f(m)\\leqslant M$|La courbe est au-dessus de la sécante, donc $f(m)\\geqslant M$}}."
+				]
+			},
+			"hint": "$M$ est l'ordonnée du milieu du segment qui joint les deux points de la courbe : la courbe passe-t-elle au-dessus ou en dessous ?"
+		},
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$, avec $f''(x)={{eval:c*w}}\\mathrm{e}^{x}$, $f({{p}})={{u}}$ et $f({{q}})={{v}}$.\n\nLe milieu de l'intervalle $\\left[{{p}}\\,;{{q}}\\right]$ est $m=?$\n\nLa moyenne de $f({{p}})$ et $f({{q}})$ est $M=?$\n\nOn en déduit que :\n\n```choix\n- $f(m){{if:w>0|\\leqslant|\\geqslant}} M$\n- $f(m){{if:w>0|\\geqslant|\\leqslant}} M$\n- $f(m)=M$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-6..3"
+				},
+				{
+					"name": "n",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+2*n"
+				},
+				{
+					"name": "u",
+					"expression": "-9..9"
+				},
+				{
+					"name": "z",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "v",
+					"expression": "eval:u+2*z"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["u != 0", "p+q != 0", "u+v != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(p+q)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(p+q)}}",
+							"label": "Division oubliée",
+							"message": "Divise la somme par $2$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:(u+v)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+v}}",
+							"label": "Division oubliée",
+							"message": "Divise la somme par $2$."
+						},
+						{
+							"answer": "{{eval:(v-u)/2}}",
+							"label": "Différence",
+							"message": "Une moyenne se calcule avec la somme, pas avec la différence."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						},
+						{
+							"answer": "2",
+							"label": "Fonction affine",
+							"message": "L'égalité a lieu pour une fonction affine : ici, la courbe n'est pas une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le milieu est $m={{eval:(p+q)/2}}$ et la moyenne est $M={{eval:(u+v)/2}}$.",
+					"$f''(x)$ est strictement {{if:w>0|positif : $f$ est convexe|négatif : $f$ est concave}}. {{if:w>0|La courbe est en dessous de la sécante, donc $f(m)\\leqslant M$|La courbe est au-dessus de la sécante, donc $f(m)\\geqslant M$}}."
+				]
+			},
+			"hint": "$M$ est l'ordonnée du milieu du segment qui joint les deux points de la courbe : la courbe passe-t-elle au-dessus ou en dessous ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;+\\infty\\right[$ par $f(x)=\\sqrt{x}$.\n\nLe milieu de l'intervalle $\\left[{{eval:a^2}}\\,;{{eval:b^2}}\\right]$ est $m=?$\n\nLa moyenne de $f({{eval:a^2}})$ et $f({{eval:b^2}})$ est $M=?$\n\nOn en déduit que :\n\n```choix\n- $f(m){{if:-1>0|\\leqslant|\\geqslant}} M$\n- $f(m){{if:-1>0|\\geqslant|\\leqslant}} M$\n- $f(m)=M$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a^2+b^2)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a^2+b^2)}}",
+							"label": "Division oubliée",
+							"message": "Divise la somme par $2$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:(a+b)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Division oubliée",
+							"message": "Divise la somme par $2$."
+						},
+						{
+							"answer": "{{eval:(a^2+b^2)/2}}",
+							"label": "Images oubliées",
+							"message": "C'est la moyenne des nombres, pas celle de leurs images."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						},
+						{
+							"answer": "2",
+							"label": "Fonction affine",
+							"message": "L'égalité a lieu pour une fonction affine : ici, la courbe n'est pas une droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le milieu est $m={{eval:(a^2+b^2)/2}}$. Comme $f({{eval:a^2}})={{a}}$ et $f({{eval:b^2}})={{b}}$, la moyenne est $M={{eval:(a+b)/2}}$.",
+					"$f$ est concave : la courbe est au-dessus de la sécante, donc $f(m)\\geqslant M$."
+				]
+			},
+			"hint": "$M$ est l'ordonnée du milieu du segment qui joint les deux points de la courbe : la courbe passe-t-elle au-dessus ou en dessous ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "7", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["2", "7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par $2$."
+			}
+		},
+		{
+			"description": "Division oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par $2$."
+			}
+		},
+		{
+			"description": "Différence (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une moyenne se calcule avec la somme, pas avec la différence."
+			}
+		},
+		{
+			"description": "Sens (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "Fonction affine (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "7", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité a lieu pour une fonction affine : ici, la courbe n'est pas une droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"c": "2",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "7", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"c": "2",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["2", "7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par $2$."
+			}
+		},
+		{
+			"description": "Division oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"c": "2",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par $2$."
+			}
+		},
+		{
+			"description": "Différence (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"c": "2",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une moyenne se calcule avec la somme, pas avec la différence."
+			}
+		},
+		{
+			"description": "Sens (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"c": "2",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "7", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "Fonction affine (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "-1",
+				"p": "-1",
+				"n": "2",
+				"u": "4",
+				"z": "3",
+				"c": "2",
+				"q": "3",
+				"v": "10"
+			},
+			"answers": ["1", "7", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité a lieu pour une fonction affine : ici, la courbe n'est pas une droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["5", "2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["10", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par $2$."
+			}
+		},
+		{
+			"description": "Division oubliée (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["5", "4", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme par $2$."
+			}
+		},
+		{
+			"description": "Images oubliées (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["5", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne des nombres, pas celle de leurs images."
+			}
+		},
+		{
+			"description": "Sens (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["5", "2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "Fonction affine (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["5", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'égalité a lieu pour une fonction affine : ici, la courbe n'est pas une droite."
+			}
+		}
+	]
+}

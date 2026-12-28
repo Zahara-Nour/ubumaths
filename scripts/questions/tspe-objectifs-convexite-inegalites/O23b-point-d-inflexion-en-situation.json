@@ -1,0 +1,437 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-420"
+	},
+	"title": "Interpréter la convexité dans une situation concrète : cas 2",
+	"description": "Calculer un point d'inflexion et dire ce qu'il signifie.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une rumeur circule dans un lycée. Le nombre d'élèves qui la connaissent au bout de $t$ jours est modélisé par $N(t)=-t^3+{{eval:3*r}}t^2+{{c}}t+{{d}}$, pour $t$ entre $0$ et ${{eval:2*r}}$.\n\nLe point d'inflexion de la courbe de $N$ a pour abscisse $t=?$\n\nÀ partir de cet instant :\n\n```choix\n- la rumeur continue de se répandre, mais de moins en moins vite\n- la rumeur se répand de plus en plus vite\n- le nombre d'élèves qui la connaissent diminue\n- plus personne n'apprend la rumeur\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*r}}",
+							"label": "Terme en t²",
+							"message": "La dérivée de ${{eval:3*r}}t^2$ est ${{eval:6*r}}t$, puis ${{eval:6*r}}$."
+						},
+						{
+							"answer": "{{eval:3*r}}",
+							"label": "Coefficient lu",
+							"message": "Calcule $N''(t)$, puis cherche où il s'annule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "Après cet instant, $N''(t)$ est négatif : $N'(t)$ diminue."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "$N'(t)$ reste positif : le nombre d'élèves augmente encore."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "$N'(t)$ n'est pas nul : la rumeur se répand encore."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N'(t)=-3t^2+{{eval:6*r}}t+{{c}}$ et $N''(t)=-6t+{{eval:6*r}}$, qui s'annule en ${{r}}$ et devient négatif ensuite.",
+					"$N'(t)$ est maximal pour $t={{r}}$, puis diminue en restant positif : la rumeur se répand encore, mais de moins en moins vite."
+				]
+			},
+			"hint": "Cherche où $N''(t)$ s'annule en changeant de signe, puis regarde si $N'(t)$ augmente ou diminue ensuite."
+		},
+		{
+			"statement": "Un magasin baisse peu à peu le prix d'un téléphone. Au bout de $t$ mois, ce prix, en euros, est modélisé par $P(t)=t^3-{{eval:3*r}}t^2+{{K}}$, pour $t$ entre $0$ et ${{eval:2*r}}$.\n\nLe point d'inflexion de la courbe de $P$ a pour abscisse $t=?$\n\nÀ partir de cet instant :\n\n```choix\n- le prix continue de baisser, mais de moins en moins vite\n- le prix baisse de plus en plus vite\n- le prix remonte\n- le prix ne change plus\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "K",
+					"expression": "300|350|400|450|500"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*r}}",
+							"label": "Zéro de P′",
+							"message": "C'est là où $P'(t)$ s'annule : le point d'inflexion se cherche avec $P''(t)$."
+						},
+						{
+							"answer": "{{eval:3*r}}",
+							"label": "Coefficient lu",
+							"message": "Calcule $P''(t)$, puis cherche où il s'annule."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "Après cet instant, $P''(t)$ est positif : $P'(t)$ augmente et se rapproche de $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "$P'(t)$ reste négatif : le prix baisse encore."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "$P'(t)$ n'est pas nul : le prix baisse encore."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P'(t)=3t^2-{{eval:6*r}}t$ et $P''(t)=6t-{{eval:6*r}}$, qui s'annule en ${{r}}$ et devient positif ensuite.",
+					"$P'(t)$ est négatif et se rapproche de $0$ : le prix baisse encore, mais de moins en moins vite."
+				]
+			},
+			"hint": "Cherche où $P''(t)$ s'annule en changeant de signe, puis regarde si $P'(t)$ augmente ou diminue ensuite."
+		},
+		{
+			"statement": "La concentration d'un médicament dans le sang, en mg/L, $t$ heures après la prise, est $C(t)={{a}}t\\,\\mathrm{e}^{-{{eval:1/m;d}}t}$.\n\nLe point d'inflexion de la courbe de $C$ a pour abscisse $t=?$\n\nÀ partir de cet instant :\n\n```choix\n- la concentration continue de baisser, mais de moins en moins vite\n- la concentration baisse de plus en plus vite\n- la concentration remonte\n- il n'y a plus de médicament dans le sang\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Zéro de C′",
+							"message": "C'est là où $C'(t)$ s'annule : la concentration y est maximale."
+						},
+						{
+							"answer": "0",
+							"label": "Zéro de C",
+							"message": "C'est là où $C(t)$ s'annule : calcule $C''(t)$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "Après cet instant, $C''(t)$ est positif : $C'(t)$ augmente et se rapproche de $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "$C'(t)$ reste négatif : la concentration baisse encore."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "$C(t)$ n'est pas nul : il reste du médicament."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$C'(t)={{a}}\\left(1-{{eval:1/m;d}}t\\right)\\mathrm{e}^{-{{eval:1/m;d}}t}$ et $C''(t)={{a}}\\left({{eval:1/m^2;d}}t-{{eval:2/m;d}}\\right)\\mathrm{e}^{-{{eval:1/m;d}}t}$, qui s'annule en ${{eval:2*m}}$ et devient positif ensuite.",
+					"Après ${{eval:2*m}}$ heures, $C'(t)$ est négatif et se rapproche de $0$ : la concentration baisse encore, mais de moins en moins vite."
+				]
+			},
+			"hint": "Cherche où $C''(t)$ s'annule en changeant de signe, puis regarde si $C'(t)$ augmente ou diminue ensuite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme en t² (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $12 t^2$ est $24 t$, puis $24$."
+			}
+		},
+		{
+			"description": "Coefficient lu (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["12", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $N''(t)$, puis cherche où il s'annule."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après cet instant, $N''(t)$ est négatif : $N'(t)$ diminue."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$N'(t)$ reste positif : le nombre d'élèves augmente encore."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "4",
+				"c": "3",
+				"d": "2"
+			},
+			"answers": ["4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$N'(t)$ n'est pas nul : la rumeur se répand encore."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"K": "400"
+			},
+			"answers": ["3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro de P′ (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"K": "400"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est là où $P'(t)$ s'annule : le point d'inflexion se cherche avec $P''(t)$."
+			}
+		},
+		{
+			"description": "Coefficient lu (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"K": "400"
+			},
+			"answers": ["9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $P''(t)$, puis cherche où il s'annule."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"K": "400"
+			},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après cet instant, $P''(t)$ est positif : $P'(t)$ augmente et se rapproche de $0$."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"K": "400"
+			},
+			"answers": ["3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P'(t)$ reste négatif : le prix baisse encore."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"K": "400"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P'(t)$ n'est pas nul : le prix baisse encore."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "2"
+			},
+			"answers": ["4", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro de C′ (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "2"
+			},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est là où $C'(t)$ s'annule : la concentration y est maximale."
+			}
+		},
+		{
+			"description": "Zéro de C (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est là où $C \\left( t \\right)$ s'annule : calcule $C''(t)$."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "2"
+			},
+			"answers": ["4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Après cet instant, $C''(t)$ est positif : $C'(t)$ augmente et se rapproche de $0$."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "2"
+			},
+			"answers": ["4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C'(t)$ reste négatif : la concentration baisse encore."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"m": "2"
+			},
+			"answers": ["4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C \\left( t \\right)$ n'est pas nul : il reste du médicament."
+			}
+		}
+	]
+}

@@ -1,0 +1,379 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-407"
+	},
+	"title": "Écrire une fonction comme une composée",
+	"description": "Choisir u et v.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{a}}x^2{{b;+}} }$. On écrit $f=v\\circ u$ avec :\n\n```choix\n- $u(x)={{a}}x^2{{b;+}}$ et $v(x)=\\mathrm{e}^x$\n- $u(x)=\\mathrm{e}^x$ et $v(x)={{a}}x^2{{b;+}}$\n- $u(x)={{a}}x^2$ et $v(x)=\\mathrm{e}^x{{b;+}}$\n- $u(x)={{a}}x^2{{b;+}}$ et $v(x)=x\\,\\mathrm{e}^x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Ordre inversé",
+							"message": "C'est l'ordre inverse : on calculerait $u\\circ v$."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais découpage",
+							"message": "${{b}}$ serait ajouté après l'exponentielle, pas dans l'exposant."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais découpage",
+							"message": "On obtiendrait un produit : ici, il n'y a qu'une exponentielle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord ${{a}}x^2{{b;+}}$, puis on prend l'exponentielle du résultat."
+				]
+			},
+			"hint": "Pars de $x$ : qu'est-ce qu'on calcule en premier ? C'est $u(x)$."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$. On écrit $f=v\\circ u$ avec :\n\n```choix\n- $u(x)={{a}}x{{b;+}}$ et $v(x)=x^{ {{n}} }$\n- $u(x)=x^{ {{n}} }$ et $v(x)={{a}}x{{b;+}}$\n- $u(x)={{a}}x$ et $v(x)=x^{ {{n}} }{{b;+}}$\n- $u(x)={{a}}x{{b;+}}$ et $v(x)={{n}}x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Ordre inversé",
+							"message": "C'est l'ordre inverse : on calculerait $u\\circ v$."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais découpage",
+							"message": "${{b}}$ serait ajouté après la puissance, pas dans la parenthèse."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais découpage",
+							"message": "On multiplierait par ${{n}}$ au lieu d'élever à la puissance ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord ${{a}}x{{b;+}}$, puis on élève le résultat à la puissance ${{n}}$."
+				]
+			},
+			"hint": "Pars de $x$ : qu'est-ce qu'on calcule en premier ? C'est $u(x)$."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $\\mathbb{R}$ par $f(x)=\\sqrt{x^2+{{c}}}$. On écrit $f=v\\circ u$ avec :\n\n```choix\n- $u(x)=x^2+{{c}}$ et $v(x)=\\sqrt{x}$\n- $u(x)=\\sqrt{x}$ et $v(x)=x^2+{{c}}$\n- $u(x)=x^2$ et $v(x)=\\sqrt{x}+{{c}}$\n- $u(x)=x+{{c}}$ et $v(x)=\\sqrt{x^2}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Ordre inversé",
+							"message": "C'est l'ordre inverse : on calculerait $u\\circ v$."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais découpage",
+							"message": "${{c}}$ serait ajouté après la racine carrée, pas dessous."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais découpage",
+							"message": "Le carré porterait sur $x+{{c}}$ tout entier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On calcule d'abord $x^2+{{c}}$, puis on prend la racine carrée du résultat."]
+			},
+			"hint": "Pars de $x$ : qu'est-ce qu'on calcule en premier ? C'est $u(x)$."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{1}{x^2+{{c}}}$. On écrit $f=v\\circ u$ avec :\n\n```choix\n- $u(x)=x^2+{{c}}$ et $v(x)=\\dfrac{1}{x}$\n- $u(x)=\\dfrac{1}{x}$ et $v(x)=x^2+{{c}}$\n- $u(x)=x^2$ et $v(x)=\\dfrac{1}{x}+{{c}}$\n- $u(x)=x^2+{{c}}$ et $v(x)=\\dfrac{1}{x^2}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Ordre inversé",
+							"message": "C'est l'ordre inverse : on calculerait $u\\circ v$."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais découpage",
+							"message": "${{c}}$ serait ajouté après l'inverse, pas au dénominateur."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvais découpage",
+							"message": "Le dénominateur serait élevé au carré une fois de trop."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On calcule d'abord $x^2+{{c}}$, puis on prend l'inverse du résultat."]
+			},
+			"hint": "Pars de $x$ : qu'est-ce qu'on calcule en premier ? C'est $u(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordre inverse : on calculerait $u\\circ v$."
+			}
+		},
+		{
+			"description": "Mauvais découpage",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ serait ajouté après l'exponentielle, pas dans l'exposant."
+			}
+		},
+		{
+			"description": "Mauvais découpage",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On obtiendrait un produit : ici, il n'y a qu'une exponentielle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordre inverse : on calculerait $u\\circ v$."
+			}
+		},
+		{
+			"description": "Mauvais découpage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ serait ajouté après la puissance, pas dans la parenthèse."
+			}
+		},
+		{
+			"description": "Mauvais découpage",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplierait par $4$ au lieu d'élever à la puissance $4$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordre inverse : on calculerait $u\\circ v$."
+			}
+		},
+		{
+			"description": "Mauvais découpage",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ serait ajouté après la racine carrée, pas dessous."
+			}
+		},
+		{
+			"description": "Mauvais découpage",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré porterait sur $x + 3$ tout entier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ordre inverse : on calculerait $u\\circ v$."
+			}
+		},
+		{
+			"description": "Mauvais découpage",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ serait ajouté après l'inverse, pas au dénominateur."
+			}
+		},
+		{
+			"description": "Mauvais découpage",
+			"variationIndex": 3,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur serait élevé au carré une fois de trop."
+			}
+		}
+	]
+}

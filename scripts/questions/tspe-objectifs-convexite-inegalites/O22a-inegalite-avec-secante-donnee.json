@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > inégalités de convexité",
+		"point": "TSPE-417"
+	},
+	"title": "Trouver l'inégalité donnée par une sécante",
+	"description": "L'équation de la sécante est donnée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^2$. La sécante qui passe par les points de sa courbe d'abscisses ${{p}}$ et ${{q}}$ a pour équation $y={{eval:p+q}}x{{eval:-p*q;+}}$.\n\nOn peut affirmer que :\n\n```choix\n- $x^2\\leqslant {{eval:p+q}}x{{eval:-p*q;+}}$ pour tout $x$ de $\\left[{{p}}\\,;{{q}}\\right]$\n- $x^2\\geqslant {{eval:p+q}}x{{eval:-p*q;+}}$ pour tout $x$ de $\\left[{{p}}\\,;{{q}}\\right]$\n- $x^2\\leqslant {{eval:p+q}}x{{eval:-p*q;+}}$ pour tout $x$ de $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "-4..2"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["p != 0", "q != 0", "p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						},
+						{
+							"answer": "2",
+							"label": "Intervalle",
+							"message": "L'inégalité n'est vraie qu'entre les deux points de la sécante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)=2$, strictement positif : $f$ est convexe sur $\\mathbb{R}$.",
+					"Entre les deux points, la courbe est en dessous de la sécante."
+				]
+			},
+			"hint": "$f$ est-elle convexe ou concave ? Place la courbe par rapport à la sécante, entre les deux points."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\sqrt{x}$. La sécante qui passe par les points de sa courbe d'abscisses ${{eval:a^2}}$ et ${{eval:b^2}}$ a pour équation $y=\\dfrac{x+{{eval:a*b}} }{ {{eval:a+b}} }$.\n\nOn peut affirmer que :\n\n```choix\n- $\\sqrt{x}\\geqslant \\dfrac{x+{{eval:a*b}} }{ {{eval:a+b}} }$ pour tout $x$ de $\\left[{{eval:a^2}}\\,;{{eval:b^2}}\\right]$\n- $\\sqrt{x}\\leqslant \\dfrac{x+{{eval:a*b}} }{ {{eval:a+b}} }$ pour tout $x$ de $\\left[{{eval:a^2}}\\,;{{eval:b^2}}\\right]$\n- $\\sqrt{x}\\geqslant \\dfrac{x+{{eval:a*b}} }{ {{eval:a+b}} }$ pour tout $x$ de $\\left]0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						},
+						{
+							"answer": "2",
+							"label": "Intervalle",
+							"message": "L'inégalité n'est vraie qu'entre les deux points de la sécante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{1}{2\\sqrt{x}}$ est strictement décroissante : $f$ est concave sur cet intervalle.",
+					"Entre les deux points, la courbe est au-dessus de la sécante."
+				]
+			},
+			"hint": "$f$ est-elle convexe ou concave ? Place la courbe par rapport à la sécante, entre les deux points."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{1}{x}$. La sécante qui passe par les points de sa courbe d'abscisses ${{a}}$ et ${{b}}$ a pour équation $y=\\dfrac{ {{eval:a+b}}-x}{ {{eval:a*b}} }$.\n\nOn peut affirmer que :\n\n```choix\n- $\\dfrac{1}{x}\\leqslant \\dfrac{ {{eval:a+b}}-x}{ {{eval:a*b}} }$ pour tout $x$ de $\\left[{{a}}\\,;{{b}}\\right]$\n- $\\dfrac{1}{x}\\geqslant \\dfrac{ {{eval:a+b}}-x}{ {{eval:a*b}} }$ pour tout $x$ de $\\left[{{a}}\\,;{{b}}\\right]$\n- $\\dfrac{1}{x}\\leqslant \\dfrac{ {{eval:a+b}}-x}{ {{eval:a*b}} }$ pour tout $x$ de $\\left]0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+						},
+						{
+							"answer": "2",
+							"label": "Intervalle",
+							"message": "L'inégalité n'est vraie qu'entre les deux points de la sécante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)=\\dfrac{2}{x^3}$, strictement positif pour $x>0$ : $f$ est convexe sur cet intervalle.",
+					"Entre les deux points, la courbe est en dessous de la sécante."
+				]
+			},
+			"hint": "$f$ est-elle convexe ou concave ? Place la courbe par rapport à la sécante, entre les deux points."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "Intervalle",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité n'est vraie qu'entre les deux points de la sécante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "Intervalle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité n'est vraie qu'entre les deux points de la sécante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre deux points, une courbe convexe est en dessous de la sécante, une courbe concave au-dessus."
+			}
+		},
+		{
+			"description": "Intervalle",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"d": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité n'est vraie qu'entre les deux points de la sécante."
+			}
+		}
+	]
+}

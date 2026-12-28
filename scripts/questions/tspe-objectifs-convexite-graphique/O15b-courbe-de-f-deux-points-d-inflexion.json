@@ -1,0 +1,344 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-587"
+	},
+	"title": "Lire la convexité sur la courbe de f : cas 2",
+	"description": "Deux points d'inflexion.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-5}} ; {{eval:h+5}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{h}}))^4/24-(x-({{h}}))^2+3)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe à trois sommets, symétrique par rapport à une droite verticale.\n```\n\nLe plus grand intervalle borné sur lequel $f$ est {{if:s>0|concave|convexe}} est $?$\n\nLa courbe de $f$ a deux points d'inflexion. Leurs abscisses, de gauche à droite, sont $x=?$ et $x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:h-2}};{{eval:h+2}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:h-2}}]",
+							"label": "Partie gauche",
+							"message": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+						},
+						{
+							"answer": "[{{eval:h+2}};+\\infty[",
+							"label": "Partie droite",
+							"message": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{eval:h-2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h+2}}",
+							"label": "Ordre",
+							"message": "Range les abscisses de gauche à droite."
+						},
+						{
+							"answer": "{{h}}",
+							"label": "Sommet de la courbe",
+							"message": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h+2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h-2}}",
+							"label": "Ordre",
+							"message": "Range les abscisses de gauche à droite."
+						},
+						{
+							"answer": "{{h}}",
+							"label": "Sommet de la courbe",
+							"message": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre les deux points d'inflexion, la courbe est tournée {{if:s>0|vers le bas|vers le haut}} ; à l'extérieur, c'est le contraire.",
+					"$f$ est {{if:s>0|concave|convexe}} sur $[{{eval:h-2}};{{eval:h+2}}]$. La convexité change en ${{eval:h-2}}$ et en ${{eval:h+2}}$ : ce sont les abscisses des points d'inflexion."
+				]
+			},
+			"hint": "Cherche où la courbe cesse d'être tournée vers le bas pour se tourner vers le haut, ou l'inverse."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-6}} ; {{eval:h+6}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*(5*exp(-(x-({{h}}))^2/8)-1)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe en forme de cloche{{if:s>0|| renversée}}.\n```\n\nLe plus grand intervalle borné sur lequel $f$ est {{if:s>0|concave|convexe}} est $?$\n\nLa courbe de $f$ a deux points d'inflexion. Leurs abscisses, de gauche à droite, sont $x=?$ et $x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:h-2}};{{eval:h+2}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:h-2}}]",
+							"label": "Partie gauche",
+							"message": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+						},
+						{
+							"answer": "[{{eval:h+2}};+\\infty[",
+							"label": "Partie droite",
+							"message": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{eval:h-2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h+2}}",
+							"label": "Ordre",
+							"message": "Range les abscisses de gauche à droite."
+						},
+						{
+							"answer": "{{h}}",
+							"label": "Sommet de la courbe",
+							"message": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h+2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h-2}}",
+							"label": "Ordre",
+							"message": "Range les abscisses de gauche à droite."
+						},
+						{
+							"answer": "{{h}}",
+							"label": "Sommet de la courbe",
+							"message": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Autour du sommet, la courbe est tournée {{if:s>0|vers le bas|vers le haut}} ; loin du sommet, c'est le contraire.",
+					"$f$ est {{if:s>0|concave|convexe}} sur $[{{eval:h-2}};{{eval:h+2}}]$. La convexité change en ${{eval:h-2}}$ et en ${{eval:h+2}}$ : ce sont les abscisses des points d'inflexion."
+				]
+			},
+			"hint": "Cherche où la courbe cesse d'être tournée vers le bas pour se tourner vers le haut, ou l'inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "-1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie gauche (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["]-\\infty;-1]", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+			}
+		},
+		{
+			"description": "Partie droite (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[3;+\\infty[", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les abscisses de gauche à droite."
+			}
+		},
+		{
+			"description": "Sommet de la courbe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+			}
+		},
+		{
+			"description": "Ordre (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les abscisses de gauche à droite."
+			}
+		},
+		{
+			"description": "Sommet de la courbe (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "-1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie gauche (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["]-\\infty;-1]", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+			}
+		},
+		{
+			"description": "Partie droite (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[3;+\\infty[", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les abscisses de gauche à droite."
+			}
+		},
+		{
+			"description": "Sommet de la courbe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+			}
+		},
+		{
+			"description": "Ordre (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les abscisses de gauche à droite."
+			}
+		},
+		{
+			"description": "Sommet de la courbe (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}
