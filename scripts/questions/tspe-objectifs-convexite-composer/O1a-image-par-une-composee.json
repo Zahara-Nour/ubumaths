@@ -1,0 +1,279 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-407"
+	},
+	"title": "Calculer l'image d'un nombre par une fonction composée",
+	"description": "v∘u ou u∘v en un nombre.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère les fonctions $u$ et $v$ définies sur $\\mathbb{R}$ par $u(x)={{a}}x{{b;+}}$ et $v(x)=x^2$.\n\n$(v\\circ u)({{k}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["k != 0", "a*k+b != 0", "a*k+b != 1", "(a*k+b)^2 != a*k^2+b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*k+b)^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k^2+b}}",
+							"label": "Ordre inversé",
+							"message": "Dans $(v\\circ u)({{k}})$, on applique d'abord $u$."
+						},
+						{
+							"answer": "{{eval:a*k+b}}",
+							"label": "v oubliée",
+							"message": "C'est $u({{k}})$ : il reste à lui appliquer $v$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord $u({{k}})={{eval:a*k+b}}$, puis $v({{eval:a*k+b}})={{eval:(a*k+b)^2}}$."
+				]
+			},
+			"hint": "Commence par la fonction écrite juste avant la parenthèse du nombre."
+		},
+		{
+			"statement": "On considère les fonctions $u$ et $v$ définies sur $\\mathbb{R}$ par $u(x)={{a}}x{{b;+}}$ et $v(x)=x^2$.\n\n$(u\\circ v)({{k}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": ["k != 0", "(a*k+b)^2 != a*k^2+b", "k^2 != a*k^2+b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k^2+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*k+b)^2}}",
+							"label": "Ordre inversé",
+							"message": "Dans $(u\\circ v)({{k}})$, on applique d'abord $v$."
+						},
+						{
+							"answer": "{{eval:k^2}}",
+							"label": "u oubliée",
+							"message": "C'est $v({{k}})$ : il reste à lui appliquer $u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord $v({{k}})={{eval:k^2}}$, puis $u({{eval:k^2}})={{eval:a*k^2+b}}$."
+				]
+			},
+			"hint": "Commence par la fonction écrite juste avant la parenthèse du nombre."
+		},
+		{
+			"statement": "On considère les fonctions $u$ et $v$ définies sur $\\mathbb{R}$ par $u(x)={{a}}x{{b;+}}$ et $v(x)={{c}}x{{d;+}}$.\n\n$(v\\circ u)({{k}})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				},
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["k != 0", "c*(a*k+b)+d != a*(c*k+d)+b", "c*(a*k+b)+d != (a*k+b)*(c*k+d)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*(a*k+b)+d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(c*k+d)+b}}",
+							"label": "Ordre inversé",
+							"message": "Dans $(v\\circ u)({{k}})$, on applique d'abord $u$."
+						},
+						{
+							"answer": "{{eval:(a*k+b)*(c*k+d)}}",
+							"label": "Produit",
+							"message": "$v\\circ u$ n'est pas un produit : on applique $v$ au résultat de $u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule d'abord $u({{k}})={{eval:a*k+b}}$, puis $v({{eval:a*k+b}})={{eval:c*(a*k+b)+d}}$."
+				]
+			},
+			"hint": "Commence par la fonction écrite juste avant la parenthèse du nombre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "-1"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "-1"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $(v\\circ u)(-1)$, on applique d'abord $u$."
+			}
+		},
+		{
+			"description": "v oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u\\left( -1 \\right)$ : il reste à lui appliquer $v$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "-1"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "-1"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $(u\\circ v)(-1)$, on applique d'abord $v$."
+			}
+		},
+		{
+			"description": "u oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $v\\left( -1 \\right)$ : il reste à lui appliquer $u$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "-1",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "-1",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $(v\\circ u)(-1)$, on applique d'abord $u$."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "-1",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$v\\circ u$ n'est pas un produit : on applique $v$ au résultat de $u$."
+			}
+		}
+	]
+}

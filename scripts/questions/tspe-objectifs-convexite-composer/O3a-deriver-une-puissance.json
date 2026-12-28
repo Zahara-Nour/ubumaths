@@ -1,0 +1,323 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-413"
+	},
+	"title": "Dériver une fonction composée : cas 1",
+	"description": "Puissance d'une fonction.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "u′ oublié",
+							"message": "Il manque le facteur $u'(x)$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+						},
+						{
+							"answer": "{{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{n}} }",
+							"label": "Exposant non baissé",
+							"message": "L'exposant baisse de $1$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+						},
+						{
+							"answer": "{{a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "n oublié",
+							"message": "L'exposant ${{n}}$ passe en facteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^{ {{n}} }$ avec $u(x)={{a}}x{{b;+}}$ et $u'(x)={{a}}$.",
+					"$f'={{n}}\\,u'\\,u^{ {{eval:n-1}} }$, donc $f'(x)={{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$."
+				]
+			},
+			"hint": "Repère $u$, calcule $u'(x)$, puis applique la formule de la dérivée de $u^n$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(x^2{{b;+}}\\right)^{ {{n}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*n}}x\\left(x^2{{b;+}}\\right)^{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}\\left(x^2{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "u′ oublié",
+							"message": "Il manque le facteur $u'(x)$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+						},
+						{
+							"answer": "{{eval:2*n}}x\\left(x^2{{b;+}}\\right)^{ {{n}} }",
+							"label": "Exposant non baissé",
+							"message": "L'exposant baisse de $1$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+						},
+						{
+							"answer": "2x\\left(x^2{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "n oublié",
+							"message": "L'exposant ${{n}}$ passe en facteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^{ {{n}} }$ avec $u(x)=x^2{{b;+}}$ et $u'(x)=2x$.",
+					"$f'={{n}}\\,u'\\,u^{ {{eval:n-1}} }$, donc $f'(x)={{eval:2*n}}x\\left(x^2{{b;+}}\\right)^{ {{eval:n-1}} }$."
+				]
+			},
+			"hint": "Repère $u$, calcule $u'(x)$, puis applique la formule de la dérivée de $u^n$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(x^2{{b;+}}x{{c;+}}\\right)^{ {{n}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}\\left(2x{{b;+}}\\right)\\left(x^2{{b;+}}x{{c;+}}\\right)^{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}\\left(x^2{{b;+}}x{{c;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "u′ oublié",
+							"message": "Il manque le facteur $u'(x)$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+						},
+						{
+							"answer": "{{n}}\\left(2x{{b;+}}\\right)\\left(x^2{{b;+}}x{{c;+}}\\right)^{ {{n}} }",
+							"label": "Exposant non baissé",
+							"message": "L'exposant baisse de $1$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+						},
+						{
+							"answer": "\\left(2x{{b;+}}\\right)\\left(x^2{{b;+}}x{{c;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "n oublié",
+							"message": "L'exposant ${{n}}$ passe en facteur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^{ {{n}} }$ avec $u(x)=x^2{{b;+}}x{{c;+}}$ et $u'(x)=2x{{b;+}}$.",
+					"$f'={{n}}\\,u'\\,u^{ {{eval:n-1}} }$, donc $f'(x)={{n}}\\left(2x{{b;+}}\\right)\\left(x^2{{b;+}}x{{c;+}}\\right)^{ {{eval:n-1}} }$."
+				]
+			},
+			"hint": "Repère $u$, calcule $u'(x)$, puis applique la formule de la dérivée de $u^n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["-8\\left(-2x+3\\right)^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["4\\left(-2x+3\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+			}
+		},
+		{
+			"description": "Exposant non baissé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["-8\\left(-2x+3\\right)^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant baisse de $1$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"n": "4"
+			},
+			"answers": ["-2\\left(-2x+3\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant $4$ passe en facteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-3",
+				"n": "4"
+			},
+			"answers": ["8x\\left(x^2-3\\right)^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-3",
+				"n": "4"
+			},
+			"answers": ["4\\left(x^2-3\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+			}
+		},
+		{
+			"description": "Exposant non baissé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-3",
+				"n": "4"
+			},
+			"answers": ["8x\\left(x^2-3\\right)^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant baisse de $1$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-3",
+				"n": "4"
+			},
+			"answers": ["2x\\left(x^2-3\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant $4$ passe en facteur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-3",
+				"c": "1",
+				"n": "4"
+			},
+			"answers": ["4\\left(2x-3\\right)\\left(x^2-3x+1\\right)^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-3",
+				"c": "1",
+				"n": "4"
+			},
+			"answers": ["4\\left(x^2-3x+1\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+			}
+		},
+		{
+			"description": "Exposant non baissé",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-3",
+				"c": "1",
+				"n": "4"
+			},
+			"answers": ["4\\left(2x-3\\right)\\left(x^2-3x+1\\right)^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant baisse de $1$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 2,
+			"variables": {
+				"b": "-3",
+				"c": "1",
+				"n": "4"
+			},
+			"answers": ["\\left(2x-3\\right)\\left(x^2-3x+1\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant $4$ passe en facteur."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

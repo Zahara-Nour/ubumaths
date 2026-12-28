@@ -1,0 +1,10 @@
+{
+	"C'est $u(-1)$ : il reste à lui appliquer $v$.": "C'est $u\\left( -1 \\right)$ : il reste à lui appliquer $v$.",
+	"C'est $v(-1)$ : il reste à lui appliquer $u$.": "C'est $v\\left( -1 \\right)$ : il reste à lui appliquer $u$.",
+	"Le carré porterait sur $x+3$ tout entier.": "Le carré porterait sur $x + 3$ tout entier.",
+	"Il manque le facteur $u'(x)$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$.": "Il manque le facteur $u'\\left( x \\right)$ : la dérivée de $u^n$ est $n\\,u'\\,u^{n-1}$.",
+	"Il manque le facteur $u'(x)$ : la dérivée de $\\mathrm{e}^u$ est $u'\\mathrm{e}^u$.": "Il manque le facteur $u'\\left( x \\right)$ : la dérivée de $\\mathrm{e}^u$ est $u'\\mathrm{e}^u$.",
+	"C'est seulement $u'(x)$ : l'exponentielle reste en facteur.": "C'est seulement $u'\\left( x \\right)$ : l'exponentielle reste en facteur.",
+	"Il manque $u'(x)$ au numérateur : la dérivée de $\\sqrt{u}$ est $\\dfrac{u'}{2\\sqrt{u}}$.": "Il manque $u'\\left( x \\right)$ au numérateur : la dérivée de $\\sqrt{u}$ est $\\dfrac{u'}{2\\sqrt{u}}$.",
+	"Au numérateur, l'ordre compte : c'est $u'v-uv'$.": "Au numérateur, l'ordre compte : c'est $u' v - u v'$."
+}
