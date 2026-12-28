@@ -2,11 +2,13 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies, les 61 modèles validés et publiés par David le 2026-12-28. Étape 4 : fichier
-  `scripts/objectifs/chapitres/1_SPE-quantifier-le-hasard.json` généré (33 objectifs, 132 modèles), simulation verte.
-- **Prochaine action** : remplir `seriesRemplacees` selon la réponse de David, PR, puis David lance
-  `creer-objectifs-chapitre.ts --publier`, vérification en base ; ensuite étape 5.
-- **En attente de David** : quelles séries retirer (7 Applications et 2 Problèmes proposées).
+- **État** : étapes 1 à 3 finies, les 61 modèles publiés le 2026-12-28. Étape 4 : fichier
+  `scripts/objectifs/chapitres/1_SPE-quantifier-le-hasard.json` (33 objectifs, 132 modèles, 9 séries remplacées),
+  simulation verte. Retrait des 9 séries et série « Pour aller plus loin » validés par David le 2026-12-28.
+- **Prochaine action** : après le merge, trois commandes de David, dans cet ordre : `creer-objectifs-chapitre.ts --publier`,
+  `creer-series-chapitre.ts --publier --sans-publier` (série « Pour aller plus loin » ; son id s'écrit dans le fichier, à
+  commiter), `retirer-series-remplacees.ts --publier`. Puis vérifier en base, et étape 6.
+- **En attente de David** : rien avant le merge.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -238,3 +240,10 @@ quelle valeur, sinon une réponse juste écrite autrement serait refusée.
 - Points de Seconde (2-390, 2-393, 2-395, 2-396) pour les objectifs 1 à 5 : aucun point de 1re spé sur ces notions ;
   ces modèles ont les niveaux `2` et `1_SPE`.
 - Non joués à l'écran : 52 modèles (vus, et jugés par leurs réponses de contrôle, mais sans saisie dans la page).
+
+## Étape 5 : séries (validé par David le 2026-12-28)
+
+- Retirées du modèle de chapitre : les 7 Applications et les 2 Problèmes. Aucune évaluation, aucun devoir, aucun autre
+  chapitre ne s'en sert ; publiées dans les 2 classes, elles y **restent**.
+- Créée : « Pour aller plus loin », avec les trois approfondissements que les objectifs ne prennent pas (`b535b8fd`,
+  `4bd92a32`, `69b52906`). Non publiée dans les classes (`--sans-publier`) : elles ont déjà ces questions.

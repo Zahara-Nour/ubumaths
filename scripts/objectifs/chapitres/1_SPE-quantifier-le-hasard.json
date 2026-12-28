@@ -4,7 +4,44 @@
 		"id": "c7546180-0422-4526-a2ec-bf0470f3acfe"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "524338f0-37bf-4d8e-90aa-4f78688d6c35",
+			"titre": "1ère Spé · Probabilité conditionnelle · Applications"
+		},
+		{
+			"id": "baa00ab3-e09a-41b7-8827-3f6d1949d207",
+			"titre": "1ère Spé · Arbres pondérés et probabilités totales · Applications"
+		},
+		{
+			"id": "bc484c79-bfc4-44c5-ab0a-9a6865fb66e8",
+			"titre": "1ère Spé · Arbres pondérés et probabilités totales · Problèmes"
+		},
+		{
+			"id": "e273b51b-0b7f-4d56-a7ab-0a4c76a041ff",
+			"titre": "1ère Spé · Indépendance · Applications"
+		},
+		{
+			"id": "0bf45f3b-f99e-4e94-bdea-a5181d70df60",
+			"titre": "1ère Spé · Épreuves successives · Applications"
+		},
+		{
+			"id": "c966cef1-580b-4396-896d-deb4d21c0591",
+			"titre": "1ère Spé · Loi d’une variable aléatoire · Applications"
+		},
+		{
+			"id": "221315f2-d033-4404-a6ca-9c67a478ec60",
+			"titre": "1ère Spé · Espérance · Applications"
+		},
+		{
+			"id": "fbaac31a-58f6-47ac-89f5-60264a753344",
+			"titre": "1ère Spé · Espérance · Problèmes"
+		},
+		{
+			"id": "a9ff26fc-2436-48c0-b250-cfa48a771691",
+			"titre": "1ère Spé · Variance et écart type · Applications"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Dire quelle probabilité décrit une phrase ou un pourcentage : celle de A, de « A et B », de B sachant A ou de A sachant B",
