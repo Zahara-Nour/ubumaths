@@ -1,21 +1,21 @@
 ---
 title: Objectifs du chapitre « Loi binomiale » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 3 (52 brouillons en prod, relecture à faire)
+status: en cours, étape 3 (52 brouillons rangés, en relecture)
 ---
 
 # Objectifs du chapitre « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste des 25 objectifs et paquets validés par David le 2026-12-28. Les 52 modèles neufs (#4793) sont en base
-  de prod, en brouillon, créés par David le 2026-12-28 ; leurs ids sont dans les fichiers.
-- **Prochaine action** : merger la PR de rangement, `pnpm db:migrate` (lister avant les migrations en attente), garde
-  `scripts/questions/garde-niveaux-tags.ts`, puis donner à David les adresses de relecture `/dev/modeles`.
-- **En attente de David** : rien avant la relecture ; ensuite `publier-lot.ts --publier`, puis l'étape 4.
+- **État** : liste des 25 objectifs et paquets validés par David le 2026-12-28. Les 52 modèles neufs (#4793) sont en prod,
+  en brouillon, rangés et tagués (#4797, migration appliquée le 2026-12-28, garde des niveaux verte).
+- **Prochaine action** : après la relecture, corrections éventuelles, simulation puis publication par David ; ensuite
+  étape 4 (fichier des objectifs, section « Les exercices » à proposer) et étape 5 (9 séries, liste ci-dessous).
+- **En attente de David** : la relecture des 52 brouillons (adresses ci-dessous).
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale-rangement`.
+- **Worktree** : aucun ; en rouvrir un pour l'étape 4.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -240,3 +240,26 @@ Tous les modèles des séries « Applications » et « Problèmes » sont dans a
 - Corrigé grâce au jeu : une réponse à arrondir donnée par une fraction dans `eval` s'affiche en fraction à l'élève (972/3125 au
   lieu de 0,311). Écrire `;a3`. Le modèle publié `a3aa8f4a` a ce défaut : inscrit au registre des écarts.
 - Arbres à trois niveaux : ils défilent vers la droite sur téléphone, comme dans `883c9922`.
+
+## Relecture des 52 brouillons
+
+`https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~<notion>` (aucun autre brouillon mêlé, relevé du 2026-12-28) :
+
+- Probabilités conditionnelles (objectifs 1 à 9), 19 : `87b911ae-e40a-4459-b9cc-a6fd1115c8b2`
+- Loi binomiale (objectifs 10 à 25), 33 : `7f0932c3-16c8-4311-9864-f98d073bef9c`
+
+## Étape 4 : préparée
+
+Un essai du fichier des objectifs a été généré hors du dépôt : 25 objectifs, les 52 modèles neufs tous utilisés, seul
+refus « pas publié ». Le script est gardé dans `questions/objectifs-tspe-binomiale/gen-objectifs.mts`.
+
+## Étape 5 : séries candidates au retrait (à valider par David)
+
+Rattachées à ce seul chapitre ; aucun cours, évaluation, devoir ni jeu ne les utilise. Tous leurs modèles sont dans au
+moins un objectif, sauf `9d7c4d98` (« Compléter une branche d'un arbre pondéré »), qui reste dans le Bilan.
+
+- Épreuves indépendantes : Applications `51a5b1d2`, Problèmes `a11fe194`
+- Épreuves quelconques : Applications `e87cebbf`, Problèmes `efb0b273`
+- Schéma de Bernoulli : Applications `89c6a72c`
+- Loi binomiale : Applications `515c2e8c`, Problèmes `d61b93c7`
+- Seuil, comparaison, intervalle : Applications `aac64602`, Problèmes `ec3fb64a`

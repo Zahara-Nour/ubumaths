@@ -1,0 +1,35 @@
+[
+	{
+		"id": "51a5b1d2-9fd8-4dcb-ba28-9e434f04de72",
+		"titre": "Term Spé · Épreuves indépendantes · Applications"
+	},
+	{
+		"id": "a11fe194-cc31-4ffc-aef0-9cdbc6ecb3e1",
+		"titre": "Term Spé · Épreuves indépendantes · Problèmes"
+	},
+	{
+		"id": "e87cebbf-81c0-467b-ab34-610b086e5440",
+		"titre": "Term Spé · Épreuves quelconques · Applications"
+	},
+	{
+		"id": "efb0b273-1ad8-42d4-8ff4-606b2933a07b",
+		"titre": "Term Spé · Épreuves quelconques · Problèmes"
+	},
+	{
+		"id": "89c6a72c-de95-49d5-9c3e-1b3e18c26e79",
+		"titre": "Term Spé · Schéma de Bernoulli · Applications"
+	},
+	{
+		"id": "515c2e8c-7677-4c57-a37b-f710debd1846",
+		"titre": "Term Spé · Loi binomiale · Applications"
+	},
+	{ "id": "d61b93c7-6e40-4615-9f60-ca880f7e0bae", "titre": "Term Spé · Loi binomiale · Problèmes" },
+	{
+		"id": "aac64602-b515-45df-995d-527e687728a8",
+		"titre": "Term Spé · Seuil, comparaison, intervalle · Applications"
+	},
+	{
+		"id": "ec3fb64a-a071-4ee9-973c-95f040934fb2",
+		"titre": "Term Spé · Seuil, comparaison, intervalle · Problèmes"
+	}
+]
