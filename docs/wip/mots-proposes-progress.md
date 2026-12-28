@@ -10,12 +10,11 @@ status: en cours
 
 _Mis à jour le 2026-12-28, après #4777._
 
-- **État** : outil mergé (#4777), **pas encore en prod** ; modèle `b80d1619` prêt, pas publié.
-- **Prochaine action** : après la mise en prod, publier le modèle, relire en prod (lecture seule), puis clore : archiver
-  ce journal.
-- **En attente de David** : `deploy:prod`, puis depuis le dépôt principal
-  `pnpm tsx scripts/update-published-questions.ts --lot mots-proposes --publier` ; essai sur l'iPhone.
-- **Pièges en cours** : publier le modèle avant l'outil n'afficherait rien ; clavier réel de l'iPhone non vu.
+- **État** : outil mergé (#4777), **pas encore en prod** (prod en 0.187.0) ; modèle `b80d1619` publié par David avec ses
+  huit mots le 2026-12-28, relu en prod. D'ici la mise en prod, les mots ne s'affichent pas et rien d'autre ne change.
+- **Prochaine action** : après la mise en prod, vérifier que l'outil y est, puis clore : archiver ce journal.
+- **En attente de David** : `deploy:prod`, puis essai sur l'iPhone.
+- **Pièges en cours** : clavier réel de l'iPhone non vu.
 - **Worktree / branche** : retirés.
 
 ## Constat (2026-12-28)
