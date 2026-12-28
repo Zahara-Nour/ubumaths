@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Logarithme » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 1 (liste à valider)
+status: en cours, étape 2 (paquets)
 ---
 
 # Objectifs du chapitre « Ramener l'immense à l'échelle humaine : la fonction logarithme » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 27 objectifs proposée.
-- **Prochaine action** : après la validation de la liste, étape 2, les paquets du groupe « Calculer avec ln ».
-- **En attente de David** : la validation de la liste (étape 1).
+- **État** : relevé en prod fait, liste de 27 objectifs validée par David le 2026-12-28.
+- **Prochaine action** : étape 2, proposer les paquets du groupe « Calculer avec ln ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-logarithme`, branche `feat/objectifs-tspe-logarithme`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
   `4d366932` est celui de la Terminale complémentaire (lot `tcomp-logarithme`).
 - Six sections, dont « Les exercices » (`fd874b98`). Seule la série de préparation est rangée dans une section.
 
-## Étape 1 : la liste (PROPOSÉE le 2026-12-28, pas encore validée)
+## Étape 1 : la liste (validée par David le 2026-12-28, telle quelle)
 
 **Calculer avec ln**
 
