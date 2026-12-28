@@ -8,15 +8,14 @@ status: étape 3, 92 modèles écrits, brouillons à créer en prod par David
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 92 modèles neufs (#4763) sont en brouillon en
-  prod, ids commités ; migration de rangement `20261228095807_questions_tspe_objectifs_suites_rangement_tags.sql`.
-- **Prochaine action** : test d'intégration vert, `security-auditor` sans finding bloquant. PR de rangement ouverte : CI
-  verte → merge, `db:migrate` depuis le dépôt principal à jour, vérifier en base (92 rangés, un point chacun, brouillons),
-  puis relecture par David dans `/dev/modeles`, dossier par dossier.
-- **En attente de David** : la relecture des 92 modèles, une fois rangés.
+- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 92 modèles neufs (#4763) sont en prod en
+  brouillon, rangés et tagués (#4764, migration `20261228095807` appliquée le 2026-12-28 ; vérifié : 92, un point chacun).
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger, simuler puis lui donner les
+  commandes `publier-lot.ts --publier` (cinq dossiers) ; ensuite étape 4, le fichier des objectifs.
+- **En attente de David** : sa relecture dans `/dev/modeles`, adresses au § « Étape 3 ».
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites-ids`.
+- **Worktree** : aucun (retiré au merge de #4764) ; en ouvrir un neuf, `../ubumaths-wt-objectifs-tspe-suites`, sur `origin/main`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -239,3 +238,8 @@ complémentaires, et n'a que ce niveau : repris tel quel, il est déjà dans une
 - Vus au format iPhone, en local : les 216 variations photographiées (énoncé et correction) ; débordements cherchés par un
   script sur plusieurs tirages, tous corrigés. Pièges trouvés à la lecture, specs vertes : `\leqslant` collé à une lettre,
   égalité à trou plus large que l'écran.
+- Relecture (92 brouillons, aucun autre mêlé), `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~<notion>` :
+  - Raisonnement par récurrence, 25 : `13aae839-2131-4770-b3b3-9d3c938f9250`
+  - Limites de suites, 47 : `3355b3a5-d66a-4409-b02b-21db0e0ddb31`
+  - Modèles d'évolution, 17 : `2e8fffa8-99c2-4048-a96a-a3311925645f`
+  - Quantificateurs et négation, 3 : `5a6cdff9-5986-4651-935d-394122caacf3`
