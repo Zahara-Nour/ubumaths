@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V431 · L281 · M85 · C72 · D67 · T63 · E126
+Derniers numéros : V431 · L281 · M85 · C72 · D67 · T63 · E127
 
 ## Écarts
 
@@ -932,3 +932,4 @@ Derniers numéros : V431 · L281 · M85 · C72 · D67 · T63 · E126
 - V430 · bug visible · modèles de questions · 0113c53d « Variations et extremum d'une fonction du second degré » (1re spé, publié) : les mots croissante, décroissante, minimum, maximum sont dans `pool`, que rien n'affiche ; l'élève voit une case vide et doit deviner le mot à taper. Remplacer chaque case [_] par un bloc choix ; chercher les autres modèles qui portent `pool`, et retirer ce champ ou l'afficher · preuve : à la main · à faire
 - ~~V431 · bug visible · correction des séries · carte de correction d'un QCM sur téléphone (393 px) : l'étiquette « coché, juste » ou « coché à tort » recouvre la fin d'une formule longue, par exemple (x+5)^2 = x^2+10x+25 · preuve : à la main · à faire~~ · clos le 2026-12-27 (#4740, plus d'étiquette : cadre vert et pastille, test « téléphone (V431) »)
 - M85 · code mort · cours · cours particuliers : « la classe en cours maintenant » (tableau de bord, tiroir du tableau blanc) ne lit que les créneaux de la semaine (class_schedules), jamais les cours datés (class_lessons) : une classe de cours particulier n'est jamais proposée pendant son cours ; vu au chantier horaires-cours-particuliers (2026-12-27) · preuve : à la main · à faire
+- E127 · vérification à l'écran · blocs · Bloc traverser avec solution: oui (grille à traverser, chemin tracé) : la grille est dessinée à largeur nulle, donc illisible, dans un cadre qui se règle sur son contenu ; vu sur la fiche /aide-ecriture/blocs/traverser, exemple 4 « Le chemin tracé » : .traverser-grille mesurée à 0 px de large (container-type: inline-size, TraverserGrille.svelte:193, dans le flex de BlockHelpPage.svelte). Avec traverser: oui, le texte sous la grille donne sa largeur au cadre. Trouvé par la nuit du 2026-12-28 (pages-prof-admin #1764/#1767, les cinq navigateurs, deux essais), reproduit seul sous Chrome · preuve : à la main · à faire
