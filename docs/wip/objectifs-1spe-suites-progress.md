@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 en cours.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 à 3 validés, « Suites géométriques » proposé, puis « Modéliser une évolution ».
-- **En attente de David** : valider les paquets du groupe « Suites géométriques ».
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 à 4 validés, « Modéliser une évolution » proposé ; « Logique et listes en Python » en brouillon plus bas, à proposer ensuite.
+- **En attente de David** : valider les paquets du groupe « Modéliser une évolution ».
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
@@ -177,7 +177,7 @@ après les suites dans l'année. Il reste dans la préparation de Tle spé.
     - M'entraîner : `ef807ee9`, `252e85d9`, `d5f82a95`, `44b32cad`.
     - Me tester : `ef807ee9` (1 + 2 + … + n) ; à créer : de u₀ à uₙ ; de uₚ à uₘ ; somme écrite avec ses termes.
 
-**Suites géométriques : PROPOSÉ le 2026-12-28.** 17 modèles à créer.
+**Suites géométriques : validé par David le 2026-12-28.** 17 modèles à créer.
 
 21. Reconnaître
     - M'entraîner : `fcf1057e`, `cea65372`, `84114cb2`, `d1010214`, `a43de156`, `e5bcf304`.
@@ -199,3 +199,40 @@ après les suites dans l'année. Il reste dans la préparation de Tle spé.
 26. Somme
     - M'entraîner : `e7cfe442`, `252e85d9`, `df2538e5`, `b72fae4a`.
     - Me tester : `e7cfe442` (1 + q + … + qⁿ) ; à créer : de u₀ à uₙ ; de uₚ à uₘ ; somme écrite avec ses termes.
+
+**Modéliser une évolution : PROPOSÉ le 2026-12-28.** 6 modèles à créer.
+
+27. Nature de la suite d'une situation
+    - M'entraîner : `bb7ea1ae`, `5dadd081`, `c90fa022`, `70ace26c`.
+    - Me tester, à créer : associer quatre situations à « arithmétique », « géométrique », « ni l'une ni l'autre » (les
+      trois présentes) ; tableau de relevés.
+28. Pourcentage et raison
+    - M'entraîner : `cd8ec0e7`, `aeb1389d`, `b6753dff`.
+    - Me tester, à créer : hausse → raison ; baisse → raison ; raison → pourcentage de hausse ou de baisse.
+29. Placement : `103cf8d9` (intérêts simples) et `27d77564` (composés), dans les deux paquets.
+30. Total en situation
+    - M'entraîner : `87a4c384`, `81fd9797`.
+    - Me tester : les deux mêmes ; à créer : total avec une évolution en pourcentage.
+31. Comparer deux évolutions
+    - M'entraîner : `98c3f740`, `4057b985`.
+    - Me tester : `4057b985`.
+
+`70e682f9` et `f3100c29` (oui / non) ne servent pas : `c90fa022` pose la même question avec trois choix.
+
+**Logique et listes en Python : BROUILLON, pas encore proposé.** 9 modèles à créer. Le code écrit par l'élève est
+corrigé par le site (exécuté dans le navigateur).
+
+32. « Pour tout », « il existe » sous-entendus
+    - M'entraîner : `61d0571e`, `24fd6a10`, `dd9a33b7`.
+    - Me tester, à créer : même sens qu'une phrase « si…, alors… » ; associer des phrases à « pour tout » ou « il
+      existe » ; phrase « si…, alors… » fausse, choisir le contre-exemple.
+33. Négation
+    - M'entraîner : `0ab3faa5`.
+    - Me tester, à créer : « pour tout » ; « il existe » ; « pour tout…, si…, alors… ».
+34. Créer une liste
+    - M'entraîner : `344a2248`, `63849c41`, `5d17692b`.
+    - Me tester, en écrivant le code : `2190563d` (extension), `359d806a` (ajouts), `bfa71107` (compréhension).
+35. Modifier : `de42b303` (lire) et `372b299a` (écrire), dans les deux paquets.
+36. Parcourir
+    - M'entraîner : `051ff81f`, `2f7d637b`, `11d71cdb`, `663021b5`.
+    - Me tester, à créer, en écrivant le code : compter ; additionner ; chercher.
