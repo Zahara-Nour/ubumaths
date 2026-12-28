@@ -1,22 +1,27 @@
 ---
 title: Objectifs du chapitre « Dérivation » (1re spé)
 date: 2026-12-28
-status: 29 objectifs et leurs paquets validés ; 64 modèles neufs écrits, à créer en brouillon
+status: 29 objectifs et leurs paquets validés ; 64 modèles neufs en brouillon en prod, en relecture
 ---
 
 # Objectifs du chapitre « Dérivation » (1re spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies, 29 objectifs et leurs paquets validés par David le 2026-12-28. Étape 3 (écrire) en cours.
-- **Prochaine action** : PR #4754 (les 64 modèles neufs) à merger si ce n'est pas fait. Une fois les brouillons créés en prod
-  par David depuis ce worktree : commiter les ids, générer la migration de rangement (`migration-rangement.ts`, un `--dir`
-  par groupe), PR, puis relecture dans `/dev/modeles`.
-- **En attente de David** : lancer `create-questions --publier` sur les cinq dossiers `1spe-objectifs-derivation-*`.
+- **État** : étapes 1 et 2 finies. Étape 3 : les 64 modèles neufs sont en brouillon en prod (#4754), rangés et tagués
+  (#4757, migration passée le 2026-12-28). En relecture.
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger les « À revoir », simuler
+  `publier-lot.ts` sur les cinq dossiers, faire publier par David ; puis étape 4 : `objectifs-1spe-derivation/objectifs-prets.json`
+  (déjà généré, 29 objectifs, les 64 neufs utilisés) → `scripts/objectifs/chapitres/1_SPE-derivation.json`.
+- **En attente de David** : la relecture des 64 brouillons, deux adresses :
+  [Dérivation](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~ccfd8ed9-1edf-411b-a540-f41afd66103a) (62), [Parité](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~c3bb466a-2100-4e96-bb5c-b92d14848fca) (2).
+- **À demander ensuite** : la section (« Les exercices » proposée), puis le retrait des 9 séries Applications et des 2 Problèmes.
+  Trois de leurs modèles ne sont repris par aucun objectif : « Établir une inégalité par les variations » (V432), « Allure
+  de la parabole selon le signe de a », « Déterminer la nature de l'extremum ».
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-derivation-rangement`, branche `feat/objectifs-1spe-derivation-rangement`.
+- **Worktree** : retiré au merge ; en rouvrir un du même nom (`../ubumaths-wt-objectifs-1spe-derivation`) pour la suite.
 
 ## Relevé en prod (2026-12-28)
 
