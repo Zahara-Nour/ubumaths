@@ -264,10 +264,24 @@ function sha256(value: string): Buffer {
 }
 
 /**
+ * Accord donné par le lien de passage en cours particulier (`apply_private_lesson_transfer`) :
+ * créé et accordé dans UNE transaction, donc au même `now()`, à la microseconde. Tous les autres
+ * accords viennent d'un clic postérieur à la demande. Il ne vaut pas pour « mot de passe oublié » :
+ * le lien reste au parent qui a inscrit l'élève (David, 2026-12-28).
+ */
+function isTransferConsent(request: {
+	created_at: string;
+	consent_given_at: string | null;
+}): boolean {
+	return request.consent_given_at === request.created_at;
+}
+
+/**
  * À qui envoyer le lien pour l'enfant de cette adresse fictive : à l'élève s'il a confirmé une
- * adresse personnelle (D4) ; sinon au parent de la demande la plus récente, si son adresse est
- * confirmée (`granted`, R1) et si le compte ne porte pas `RESET_TO_STUDENT_ONLY`. Sinon, rien. Le compte est
- * relu dans GoTrue (adresse et marque) : `profiles.email` est modifiable par son propriétaire.
+ * adresse personnelle (D4) ; sinon au parent qui l'a inscrit (demande la plus récente, hors
+ * passage en cours particulier), si son adresse est confirmée (`granted`, R1) et si le compte ne
+ * porte pas `RESET_TO_STUDENT_ONLY`. Sinon, rien. Le compte est relu dans GoTrue (adresse et
+ * marque) : `profiles.email` est modifiable par son propriétaire.
  */
 export async function findChildResetTarget(
 	service: ServiceClient,
@@ -318,19 +332,26 @@ export async function findChildResetTarget(
 		return { ok: false, reason: 'student_only' };
 	}
 
-	const { data: request, error: requestError } = await service
+	const { data: requests, error: requestError } = await service
 		.from('parental_consents')
-		.select('parent_email, status')
+		.select('parent_email, status, created_at, consent_given_at')
 		.eq('student_id', profile.id)
-		.order('created_at', { ascending: false })
-		.limit(1)
-		.maybeSingle();
+		.order('created_at', { ascending: false });
 	if (requestError) {
 		logger.error('Demande au parent illisible :', requestError.message);
 		return { ok: false, reason: 'server_error' };
 	}
+	const request = requests.find((r) => !isTransferConsent(r));
 	if (!request) return { ok: false, reason: 'no_parent' };
-	if (request.status !== 'granted') return { ok: false, reason: 'unconfirmed' };
+	// Le passage accepté depuis la même adresse prouve aussi que ce parent la lit.
+	const confirmed = requests.some(
+		(r) =>
+			r.status === 'granted' &&
+			(r === request ||
+				(isTransferConsent(r) &&
+					r.parent_email.toLowerCase() === request.parent_email.toLowerCase()))
+	);
+	if (!confirmed) return { ok: false, reason: 'unconfirmed' };
 
 	return { ...account, recipient: 'parent', email: request.parent_email };
 }
