@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Parcourir sans rupture » (Tle spé)
 date: 2026-12-28
-status: étape 3, 48 brouillons en prod, à relire par David
+status: étape 4, 48 modèles validés, publication à lancer par David
 ---
 
 # Objectifs du chapitre « Parcourir sans rupture : la continuité » (Tle spé)
@@ -10,16 +10,18 @@ status: étape 3, 48 brouillons en prod, à relire par David
 
 _Mis à jour le 2026-12-28._
 
-- **État** : étape 3, les 48 modèles neufs sont en brouillon en prod, rangés et tagués (#4782, #4783, migration
-  `20261228141330` jouée le 2026-12-28, vérifiée : 48 nœuds, 48 points).
-- **Prochaine action** : lire les verdicts et commentaires de David en base, corriger (générateurs, puis `create-questions
---publier --mettre-a-jour` par David), publication par David lot par lot ; puis étape 4 (fichier des objectifs).
-- **En attente de David** : relire les 48 brouillons.
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~923c4069-8aaf-4b21-addf-74599b601bdc` (36, objectifs 1 à 13) et
-  `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~7112e074-dccc-47b4-bcbc-0d3c217d24a1` (12, objectifs 14 à 18).
+- **État** : les 48 brouillons sont validés en bloc par David (« je valide », 2026-12-28 ; aucun commentaire en base).
+  Simulation de `publier-lot.ts` : 10 + 15 + 11 + 12 passent. Fichier des 18 objectifs écrit :
+  `scripts/objectifs/chapitres/T_SPE-continuite.json` ; ses 48 seuls refus = modèles pas encore publiés.
+- **Prochaine action** : après la publication, simuler `creer-objectifs-chapitre.ts` (0 refus attendu) ; remplir
+  `seriesRemplacees` et ôter ces séries de `scripts/series/chapitres/T_SPE-continuite.json` si David est d'accord ; PR, merge ;
+  puis David lance `--publier` (étapes 4 et 5).
+- **En attente de David** : (1) publier les quatre lots (`publier-lot.ts --publier`) ; (2) accord pour retirer du modèle de
+  chapitre les 5 séries Applications et Problèmes (`849834fd`, `336deb9c`, `052148fa`, `f2613b79`, `4e770d32`), qui ne
+  servent nulle part ailleurs. Cours, Méthodes, Algorithmes et Bilans restent.
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
-- **Worktree / branche** : aucun (retirés au merge de #4783) ; en créer un pour la suite.
+- **Worktree / branche** : `ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
