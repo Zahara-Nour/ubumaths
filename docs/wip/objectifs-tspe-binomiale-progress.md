@@ -1,16 +1,17 @@
 ---
 title: Objectifs du chapitre « Loi binomiale » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 2 (paquets de chaque objectif)
+status: en cours, étape 3 (écriture des 52 modèles neufs)
 ---
 
 # Objectifs du chapitre « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste des 25 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : après validation du groupe 5, écrire les modèles neufs (étape 3), un dossier par groupe.
-- **En attente de David** : valider les paquets du groupe 5 (n° 20 à 25).
+- **État** : liste des 25 objectifs et paquets des cinq groupes validés par David le 2026-12-28. Aucun modèle neuf écrit.
+- **Prochaine action** : écrire les 52 modèles neufs (étape 3), un dossier `scripts/questions/tspe-objectifs-binomiale-<groupe>/`
+  par groupe ; d'abord vérifier comment un modèle calcule P(X ≤ k).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -191,7 +192,7 @@ sans table, dans une situation concrète, réponse arrondie. À vérifier à l'�
     - Me tester, **2 à créer** : « entre a et b, compris », piège de P(X ≤ b) − P(X ≤ a) ; une borne exclue, comme « plus de a et au
       plus b ».
 
-**Seuils, comparaisons et problèmes : proposé le 2026-12-28, à valider.** 15 modèles neufs (52 en tout). « Me tester » : à la
+**Seuils, comparaisons et problèmes : validé par David le 2026-12-28.** 15 modèles neufs (52 en tout). « Me tester » : à la
 calculatrice, sans table.
 
 20. Plus petit k pour lequel P(X ≤ k) atteint une valeur
