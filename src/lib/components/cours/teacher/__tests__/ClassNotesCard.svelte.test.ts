@@ -30,13 +30,20 @@ it('montre le contenu avant d’associer, et oublie ce choix ensuite', async () 
 				: { robotEmail: 'robot@example.com', folders: [{ id: 'dossierFictif', name: '1re A' }] }
 		)
 	);
-	const screen = await render(ClassNotesCard, { classId: CLASS_ID, folderName: null, notes: null });
+	const screen = await render(ClassNotesCard, {
+		classId: CLASS_ID,
+		studentCount: 1,
+		folderName: null,
+		notes: null
+	});
 	await screen.getByRole('button', { name: 'Associer un dossier' }).click();
 	await expect.element(screen.getByText('Choisir un dossier')).toBeVisible();
 	expect(screen.getByRole('button', { name: 'Associer ce dossier' }).query()).toBeNull();
+	await expect.element(screen.getByText('robot@example.com')).toBeVisible();
 	await screen.getByText('Choisir un dossier').click();
 	await screen.getByRole('option', { name: '1re A' }).click();
 	await expect.element(screen.getByText('Tangentes')).toBeVisible();
+	await expect.element(screen.getByText('1 élève verra ces notes :')).toBeVisible();
 	await expect.element(screen.getByRole('button', { name: 'Associer ce dossier' })).toBeVisible();
 
 	await screen.rerender({ folderName: '1re A', notes: Promise.resolve(ok(note('Tangentes'))) });
@@ -49,6 +56,7 @@ it('montre le contenu avant d’associer, et oublie ce choix ensuite', async () 
 it('garde la liste à l’écran pendant la relecture, puis montre la nouvelle', async () => {
 	const screen = await render(ClassNotesCard, {
 		classId: CLASS_ID,
+		studentCount: 1,
 		folderName: '1re A',
 		notes: Promise.resolve(ok(note('Suites')))
 	});
@@ -67,8 +75,25 @@ it('garde la liste à l’écran pendant la relecture, puis montre la nouvelle',
 it('dit que les notes sont indisponibles', async () => {
 	const screen = await render(ClassNotesCard, {
 		classId: CLASS_ID,
+		studentCount: 1,
 		folderName: '1re A',
 		notes: Promise.resolve({ status: 'unavailable' as const })
 	});
 	await expect.element(screen.getByText(/Notes indisponibles/)).toBeVisible();
+});
+
+it('« Actualiser la liste » fait apparaître un dossier partagé entre-temps', async () => {
+	let folders: { id: string; name: string }[] = [];
+	vi.stubGlobal('fetch', async () => Response.json({ robotEmail: 'robot@example.com', folders }));
+	const screen = await render(ClassNotesCard, {
+		classId: CLASS_ID,
+		studentCount: 28,
+		folderName: null,
+		notes: null
+	});
+	await screen.getByRole('button', { name: 'Associer un dossier' }).click();
+	await expect.element(screen.getByText('Aucun dossier disponible.')).toBeVisible();
+	folders = [{ id: 'dossierFictif', name: '1re A' }];
+	await screen.getByRole('button', { name: 'Actualiser la liste' }).click();
+	await expect.element(screen.getByText('Choisir un dossier')).toBeVisible();
 });
