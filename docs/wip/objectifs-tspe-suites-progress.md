@@ -8,14 +8,15 @@ status: étape 3, 92 modèles écrits, brouillons à créer en prod par David
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 92 modèles neufs sont écrits (cinq dossiers
-  `scripts/questions/tspe-objectifs-suites-…`), simulés et vus à l'écran en local.
-- **Prochaine action** : David crée les brouillons en prod (cinq commandes `create-questions … --publier`, chemin absolu
-  du worktree) ; puis commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : ces cinq commandes.
+- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 92 modèles neufs (#4763) sont en brouillon en
+  prod, ids commités ; migration de rangement `20261228095807_questions_tspe_objectifs_suites_rangement_tags.sql`.
+- **Prochaine action** : test d'intégration vert, `security-auditor` sans finding bloquant. PR de rangement ouverte : CI
+  verte → merge, `db:migrate` depuis le dépôt principal à jour, vérifier en base (92 rangés, un point chacun, brouillons),
+  puis relecture par David dans `/dev/modeles`, dossier par dossier.
+- **En attente de David** : la relecture des 92 modèles, une fois rangés.
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites-ids`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
