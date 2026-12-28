@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets)
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 27 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : dès que les paquets de « Calculer avec ln » sont validés, inventaire du groupe « Résoudre ».
-- **En attente de David** : la validation des paquets de « Calculer avec ln » (étape 2).
+- **Prochaine action** : dès que les paquets de « Résoudre » sont validés, inventaire du groupe « Courbe et limites ».
+- **En attente de David** : la validation des paquets de « Résoudre une équation ou une inéquation » (étape 2).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-logarithme`, branche `feat/objectifs-tspe-logarithme`.
@@ -103,7 +103,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 
 (vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**.
 
-**Calculer avec ln : PROPOSÉ le 2026-12-28, pas encore validé.** 13 modèles à créer.
+**Calculer avec ln : validé par David le 2026-12-28**, reprise des modèles d'un autre niveau comprise. 13 modèles à créer.
 
 1. Valeur exacte, ln et exponentielle
    - M'entraîner : `1a57c0a4`.
@@ -128,3 +128,32 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 
 Niveaux : `d895cd63` n'a que le niveau Tle complémentaires (déjà dans deux séries du chapitre) ; `a4272b10` et `a540eb67` ont
 la 1re spé et la Tle complémentaires. `ffd5c051` mélange les objectifs 2 et 3 : il sert à l'entraînement des deux.
+
+**Résoudre une équation ou une inéquation : PROPOSÉ le 2026-12-28, pas encore validé.** 17 modèles à créer, 30 en tout.
+
+6. Équation avec une exponentielle
+   - M'entraîner : `66f033c1`, `37d08368`.
+   - Me tester, à créer, même consigne et réponse S partout : e^(ax + b) = k avec k > 0 (tiré de v1 de `66f033c1`) ; k ≤ 0,
+     aucune solution ; plusieurs exponentielles à regrouper (tiré de `37d08368`).
+7. Équation avec des logarithmes
+   - M'entraîner : `d3301f2d`, `6db86c85`.
+   - Me tester, à créer : ln(ax + b) = c (tiré de v1 de `d3301f2d`) ; ln A = ln B, solution parfois interdite (tiré de v5) ;
+     somme de logarithmes, comme ln x + ln(x + 3) = ln 10, une racine à écarter.
+8. Second degré en eˣ ou en ln x (aucun modèle publié)
+   - M'entraîner, à créer : pas à pas, X = eˣ ou X = ln x ; et les trois modèles neufs de « Me tester ».
+   - Me tester, à créer : en eˣ, deux solutions ; en eˣ, une valeur négative à écarter ; en ln x, où une valeur négative se
+     garde.
+9. Inéquation avec une exponentielle
+   - M'entraîner : `f0a6ec4e`, `14036c68`, `038b23bb`.
+   - Me tester, à créer : e^(ax + b) comparé à k > 0, a positif ou négatif (tiré de v3, v4 de `14036c68`) ; k ≤ 0, solutions
+     ℝ ou ∅ ; plusieurs exponentielles à regrouper (tiré de `038b23bb`).
+10. Inéquation avec des logarithmes
+    - M'entraîner : `14036c68`, `80c48f6c`.
+    - Me tester, à créer : ln(ax + b) comparé à c, avec la condition d'existence (tiré de v2 de `14036c68`) ; ln A < ln B, avec
+      les deux conditions.
+11. Plus petit entier n, seuil de qⁿ
+    - M'entraîner : `f1963ef2`, `a9e704c1`.
+    - Me tester, à créer : 0 < q < 1, le sens change (tiré de v0 de `f1963ef2`) ; q > 1, avec un coefficient.
+
+Niveaux : `37d08368`, `038b23bb`, `6db86c85`, `80c48f6c` et `a9e704c1` n'ont que le niveau Tle complémentaires (les trois derniers
+sont déjà dans des séries du chapitre). `d3301f2d` (v3, v4) et `14036c68` (v3, v4) mêlent ln et exponentielle.
