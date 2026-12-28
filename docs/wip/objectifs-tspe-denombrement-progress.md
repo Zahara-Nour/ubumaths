@@ -9,8 +9,8 @@ status: étape 2, liste validée ; paquets du groupe « Principes » en cours
 ## Reprendre ici
 
 - **État** : liste de 20 objectifs **validée par David le 2026-12-28**.
-- **Prochaine action** : paquets (étape 2), groupe « Coefficients binomiaux ».
-- **En attente de David** : valider les paquets du groupe « Coefficients binomiaux ».
+- **Prochaine action** : après cette validation, écrire les modèles neufs (étape 3), groupe par groupe.
+- **En attente de David** : valider les paquets du groupe « Problèmes de dénombrement ».
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-denombrement`, branche `feat/objectifs-tspe-denombrement`.
@@ -135,7 +135,7 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
       `T_COMP` et `T_TECHNO` : pris tel quel).
     - Me tester : mots de deux lettres (tiré de `74604a26`) ; chemins, départ ailleurs qu'à l'origine (tiré de v1 de `0bde6091`).
 
-**Coefficients binomiaux : proposé le 2026-12-28, à valider.** 9 modèles neufs.
+**Coefficients binomiaux : validé par David le 2026-12-28.** 9 modèles neufs.
 
 12. Calculer un coefficient binomial
     - M'entraîner : `4dcbae71` (aussi `T_COMP` : pris tel quel), `7d9d9b81`.
@@ -153,3 +153,27 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
     - M'entraîner : `2bae040c`.
     - Me tester : somme complète, 2ⁿ (tiré de v1) ; somme où il manque des termes aux bouts, situations tirées au sort (tiré de
       v2).
+
+**Problèmes de dénombrement : proposé le 2026-12-28, à valider.** 13 modèles neufs (44 en tout).
+
+16. Reconnaître ce qu'on compte
+    - M'entraîner : `f796ffc0`, `b500b44e`.
+    - Me tester, **3 à créer**, mêmes trois choix partout, plusieurs situations chacun, sans calcul : liste avec répétition ; liste
+      sans répétition ; combinaison.
+17. « Au moins un »
+    - M'entraîner : `e2ccbd07` (V433 : faute d'accord), `4a1deda8`.
+    - Me tester : choix sans ordre, comité ou cartes (tiré de v1 et v3 de `4a1deda8`) ; code ou mot, répétitions permises (tiré de
+      v4).
+18. « Exactement »
+    - M'entraîner : `c923756d`, `0feeabaf`.
+    - Me tester : choix sans ordre, l'énoncé ne disant pas combien prendre dans l'autre groupe (tiré de v2 et v3 de `0feeabaf`) ;
+      code contenant exactement deux fois un chiffre donné, piège des places oubliées (**à créer**).
+19. Probabilité
+    - M'entraîner : `c3f70ab6`.
+    - Me tester : tirage simultané, « exactement » (tiré de v1 et v2) ; « au moins un » (tiré de v3) ; code, où l'ordre compte
+      (tiré de v4).
+20. Problèmes
+    - M'entraîner : `6af4b7a4`, `be10397e`, `d3d0a901`.
+    - Me tester, un par domaine : mots de passe de k ou k + 1 caractères, lettres et chiffres (tiré de v2 de `6af4b7a4`) ; séquences
+      d'ADN, première et dernière bases imposées (tiré de v2 de `be10397e`) ; tournoi, aller simple ou aller-retour (tiré de v1
+      et v2 de `d3d0a901`).
