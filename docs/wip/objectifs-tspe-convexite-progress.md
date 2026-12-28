@@ -8,10 +8,11 @@ status: étape 2, les deux paquets de chaque objectif, groupe par groupe
 
 ## Reprendre ici
 
-- **État** : liste de 23 objectifs validée par David le 2026-12-28. Étape 2 : paquets des groupes 1 à 3 validés le même
-  jour (34 modèles à créer) ; groupe 4 proposé ; groupe 5 préparé dans ce journal, pas encore montré.
-- **En attente de David** : la validation des paquets de « Lire la convexité sur un graphique ».
-- **Prochaine action** : après son accord, lui proposer « Inégalités et problèmes », puis l'étape 3 (écrire les modèles).
+- **État** : liste de 23 objectifs validée par David le 2026-12-28. Étape 2 : paquets des groupes 1 à 4 validés le même
+  jour (44 modèles à créer) ; groupe 5, le dernier, proposé.
+- **En attente de David** : la validation des paquets de « Inégalités et problèmes ».
+- **Prochaine action** : après son accord, l'étape 3, écrire les 54 modèles, un dossier par groupe
+  (`scripts/questions/tspe-objectifs-convexite-<groupe>/`).
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
@@ -160,7 +161,7 @@ contient ln.
     - Me tester, à créer : degré 3, abscisse et ordonnée (tiré de v1, v4 de `08f9ad7b`) ; f″ s'annule deux fois, mais ne change
       de signe qu'une fois (tiré de v2) ; avec une exponentielle (tiré de v3).
 
-**Lire la convexité sur un graphique : proposé, pas encore validé.** 10 modèles à créer, 44 en tout.
+**Lire la convexité sur un graphique : validé par David le 2026-12-28.** 10 modèles à créer, 44 en tout.
 
 15. Courbe de f
     - M'entraîner : `37ce7759`, `98f9d4b2`.
@@ -178,7 +179,7 @@ contient ln.
     - M'entraîner : `21840f6c`, `02253f0a`.
     - Me tester, à créer, quatre courbes proposées : tableau de f ; tableau de f′ ; tableau de f″.
 
-**Inégalités et problèmes : préparé, pas encore montré à David.** 10 modèles à créer, 54 en tout. `e814175b` écarté : ses v2 et
+**Inégalités et problèmes : proposé, pas encore validé.** 10 modèles à créer, 54 en tout. `e814175b` écarté : ses v2 et
 v7 contiennent ln.
 
 20. Courbe, tangente, sécante
