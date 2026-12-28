@@ -1,6 +1,6 @@
 """Écrit les 9 modèles neufs des objectifs « Logique et listes en Python » (32, 33 et 36) des suites de 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
 Objectif 32, phrases à classer : le bloc `associer` exige trois étiquettes, il n'y en a que deux ici (« pour tout »,
 « il existe ») : la question est donc « coche les phrases qui veulent dire… ».
 Programmes Python : jugés dans le navigateur, donc sans specs ; les solutions sont essayées par `tests-python` (en bas).

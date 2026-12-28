@@ -2,17 +2,13 @@
 
 ## Reprendre ici
 
-- **État** (2026-12-28) : étapes 1 à 4 finies (PR #4756, #4760). Les 36 objectifs sont en prod, conformes au fichier
-  `scripts/objectifs/chapitres/1_SPE-suites.json` : 6 groupes, section « Les exercices ». Ils sont aussi dans les 2
-  classes liées, non publiés.
-- **Prochaine action** : étape 5, puis étape 6 de la skill (aperçu, `objectifs-lots.md`, archivage du journal).
-- **En attente de David** : son accord sur le retrait de 12 séries (les 10 « Applications » sauf « Seuil », les 2
-  « Problèmes »), puis `retirer-series-remplacees.ts --publier`. Simulation verte, 24 séries restent.
-- **Pièges** : les 36 séries sont déjà publiées dans les 2 classes, les 12 retirées du modèle y resteront. Aucune ne sert
-  à un autre modèle de chapitre, une évaluation ou un devoir.
-- **Worktree** : retiré.
+- **État** : **terminé** le 2026-12-28 (#4756, #4760). En prod, vérifié en base : 36 objectifs en 6 groupes dans « Les
+  exercices », 189 modèles tous publiés (86 neufs) ; 12 séries retirées du modèle de chapitre, 24 restent.
+- **En attente de David** : publier les objectifs dans ses 2 classes. Les 12 séries retirées y sont encore publiées.
+- **Non vu à l'écran** : les objectifs sur la page du chapitre, une partie des corrigés détaillés, O14a et O14b après
+  leur dernière correction, une réponse juste dans les modèles à cases à cocher.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-28)
 

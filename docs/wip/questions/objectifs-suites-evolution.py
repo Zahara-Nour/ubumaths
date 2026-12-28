@@ -1,6 +1,6 @@
 """Écrit les 6 modèles neufs des objectifs « Modéliser une évolution » (27, 28 et 30) des suites de 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
 Bloc `associer` : la réponse attendue est la place AFFICHÉE de l'étiquette, fixe pour un même énoncé
 résolu (PLACE, PLACE2), relevée par `question:specs --apercu`.
 

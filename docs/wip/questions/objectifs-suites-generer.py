@@ -1,6 +1,6 @@
 """Écrit les 19 modèles neufs des objectifs « Générer une suite » (1 à 6) des suites de 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-suites-progress.md, « Étape 2 ».
 Motifs (objectif 5) : d'autres dessins que ceux de 41100a51 et 05edc72b, qui servent à s'entraîner.
 
 Usage : python3 docs/wip/questions/objectifs-suites-generer.py scripts/questions/1spe-objectifs-suites-generer

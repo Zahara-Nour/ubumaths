@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 2 faits ; en cours : 1spe-suites, 1spe-derivation, tspe-suites
+status: 111 chapitres, 3 faits ; en cours : 1spe-derivation, tspe-suites
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -27,7 +27,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | Lot                                 | Niveau | Chapitre                                                                                           | Pris par                               | Notes                                                 |
 | ----------------------------------- | ------ | -------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------- |
 | `1spe-second-degre`                 | 1_SPE  | Sortir du modèle linéaire : le second degré                                                        | fait (#4739, 2026-12-27)               | `1_SPE-second-degre` · `0be4f7e7` · pilote            |
-| `1spe-suites`                       | 1_SPE  | Modéliser un phénomène discret : les suites                                                        | objectifs-1spe-suites (2026-12-28)     | `1_SPE-suites` · `8a9cb8f3` · 2 classes               |
+| `1spe-suites`                       | 1_SPE  | Modéliser un phénomène discret : les suites                                                        | fait (#4760, 2026-12-28)               | `1_SPE-suites` · `8a9cb8f3` · 2 classes               |
 | `1spe-derivation`                   | 1_SPE  | Mesurer une vitesse de variation : la dérivation                                                   | objectifs-1spe-derivation (2026-12-28) | `1_SPE-derivation` · `ce84363c`                       |
 | `1spe-quantifier-le-hasard`         | 1_SPE  | Quantifier le hasard : les probabilités                                                            | fait (#4758, 2026-12-28)               | `1_SPE-quantifier-le-hasard` · `c7546180` · 2 classes |
 | `1spe-trigonometrie`                | 1_SPE  | Prolonger la notion d'angle : la trigonométrie                                                     |                                        | `1_SPE-trigonometrie` · `fe5096cf`                    |
