@@ -1,0 +1,242 @@
+{
+	"id": "81b731f2-bc58-4126-ac53-eaeb6b1bc158",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-579"
+	},
+	"title": "Trouver la limite d'une suite, forme indéterminée : cas 3",
+	"description": "Quotient, mêmes degrés.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}}n^2+{{b}}n}{ {{c}}n^2+{{d}}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/c}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Infini sur infini",
+							"message": "Un infini divisé par un infini ne donne pas toujours $1$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limite du numérateur",
+							"message": "Le dénominateur a lui aussi une limite infinie."
+						},
+						{
+							"answer": "0",
+							"label": "Limite du dénominateur",
+							"message": "Le numérateur a lui aussi une limite infinie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=\\dfrac{n^2\\left({{a}}+\\frac{ {{b}} }{n}\\right)}{n^2\\left({{c}}+\\frac{ {{d}} }{n^2}\\right)}=\\dfrac{ {{a}}+\\frac{ {{b}} }{n} }{ {{c}}+\\frac{ {{d}} }{n^2} }$ pour $n\\geqslant1$.",
+					"$u_n$ tend vers ${{eval:a/c}}$."
+				]
+			},
+			"hint": "Mets en facteur la plus grande puissance de $n$, en haut et en bas, puis simplifie."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}}-{{b}}n}{ {{c}}n+{{d}}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["(b/c) - (a/d) != 0", "(b/c) - (a/c) != 0", "(a/d) - (a/c) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b/c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/c}}",
+							"label": "Signe",
+							"message": "Garde le signe du coefficient de $n$."
+						},
+						{
+							"answer": "{{eval:a/d}}",
+							"label": "Rapport des constantes",
+							"message": "C'est $u_0$ : ici, $n$ devient très grand."
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Premiers nombres lus",
+							"message": "Repère les coefficients de $n$, en haut et en bas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=\\dfrac{n\\left(\\frac{ {{a}} }{n}-{{b}}\\right)}{n\\left({{c}}+\\frac{ {{d}} }{n}\\right)}=\\dfrac{\\frac{ {{a}} }{n}-{{b}}}{ {{c}}+\\frac{ {{d}} }{n} }$ pour $n\\geqslant1$.",
+					"$u_n$ tend vers ${{eval:-b/c}}$."
+				]
+			},
+			"hint": "Mets en facteur la plus grande puissance de $n$, en haut et en bas, puis simplifie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Infini sur infini",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un infini divisé par un infini ne donne pas toujours $1$."
+			}
+		},
+		{
+			"description": "Limite du numérateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur a lui aussi une limite infinie."
+			}
+		},
+		{
+			"description": "Limite du dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur a lui aussi une limite infinie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["-\\frac{5}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["\\frac{5}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du coefficient de $n$."
+			}
+		},
+		{
+			"description": "Rapport des constantes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : ici, $n$ devient très grand."
+			}
+		},
+		{
+			"description": "Premiers nombres lus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"c": "4",
+				"d": "7"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Repère les coefficients de $n$, en haut et en bas."
+			}
+		}
+	]
+}

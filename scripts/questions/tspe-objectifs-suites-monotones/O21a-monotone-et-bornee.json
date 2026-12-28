@@ -1,0 +1,276 @@
+{
+	"id": "12bd565e-97e6-4bca-99cc-aa8aff0b1efe",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > convergence monotone",
+		"point": "TSPE-384"
+	},
+	"title": "Dire si une suite converge : cas 1",
+	"description": "Monotone et bornée du bon côté.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait seulement que la suite $(u_n)$ est croissante et que, pour tout entier naturel $n$, $u_n\\leqslant {{c}}$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ converge\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers +∞",
+							"message": "La suite est bornée du côté vers lequel elle va."
+						},
+						{
+							"answer": "2",
+							"label": "Vers −∞",
+							"message": "La suite est bornée du côté vers lequel elle va."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Un théorème s'applique : la suite est monotone et bornée du bon côté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est croissante et majorée par ${{c}}$ : d'après le théorème de convergence monotone, elle converge."
+				]
+			},
+			"hint": "La suite est-elle monotone ? Si oui, est-elle bornée du côté vers lequel elle va ?"
+		},
+		{
+			"statement": "On sait seulement que la suite $(u_n)$ est décroissante et que, pour tout entier naturel $n$, $u_n\\geqslant {{c}}$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ converge\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers +∞",
+							"message": "La suite est bornée du côté vers lequel elle va."
+						},
+						{
+							"answer": "2",
+							"label": "Vers −∞",
+							"message": "La suite est bornée du côté vers lequel elle va."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Un théorème s'applique : la suite est monotone et bornée du bon côté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est décroissante et minorée par ${{c}}$ : d'après le théorème de convergence monotone, elle converge."
+				]
+			},
+			"hint": "La suite est-elle monotone ? Si oui, est-elle bornée du côté vers lequel elle va ?"
+		},
+		{
+			"statement": "On sait seulement que la suite $(u_n)$ vérifie, pour tout entier naturel $n$, ${{c}}\\leqslant u_{n+1}\\leqslant u_n$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ converge\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers +∞",
+							"message": "La suite est bornée du côté vers lequel elle va."
+						},
+						{
+							"answer": "2",
+							"label": "Vers −∞",
+							"message": "La suite est bornée du côté vers lequel elle va."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Un théorème s'applique : la suite est monotone et bornée du bon côté."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}\\leqslant u_n$ : la suite est décroissante. Elle est minorée par ${{c}}$.",
+					"D'après le théorème de convergence monotone, elle converge."
+				]
+			},
+			"hint": "La suite est-elle monotone ? Si oui, est-elle bornée du côté vers lequel elle va ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est bornée du côté vers lequel elle va."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est bornée du côté vers lequel elle va."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un théorème s'applique : la suite est monotone et bornée du bon côté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est bornée du côté vers lequel elle va."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est bornée du côté vers lequel elle va."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un théorème s'applique : la suite est monotone et bornée du bon côté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est bornée du côté vers lequel elle va."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est bornée du côté vers lequel elle va."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un théorème s'applique : la suite est monotone et bornée du bon côté."
+			}
+		}
+	]
+}

@@ -1,0 +1,294 @@
+{
+	"id": "5ace77ff-36d6-4931-9ae2-bab00c12f792",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > comparaison et encadrement",
+		"point": "TSPE-381"
+	},
+	"title": "Trouver une limite infinie par comparaison : cas 2",
+	"description": "Majorée par une suite qui tend vers −∞.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_n\\leqslant {{c}}-{{a}}n$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- $(u_n)$ converge\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Les termes sont plus petits qu'une quantité qui tend vers $-\\infty$."
+						},
+						{
+							"answer": "2",
+							"label": "Convergence",
+							"message": "Une suite qui converge ne descend pas sous n'importe quel nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Les termes sont poussés par une quantité qui tend vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}-{{a}}n$ tend vers $-\\infty$.",
+					"Une suite plus petite qu'une suite qui tend vers $-\\infty$ tend aussi vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de l'expression connue. L'inégalité oblige-t-elle $u_n$ à la suivre ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_n\\leqslant {{c}}-n^2$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- $(u_n)$ converge\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Les termes sont plus petits qu'une quantité qui tend vers $-\\infty$."
+						},
+						{
+							"answer": "2",
+							"label": "Convergence",
+							"message": "Une suite qui converge ne descend pas sous n'importe quel nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Les termes sont poussés par une quantité qui tend vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}-n^2$ tend vers $-\\infty$.",
+					"Une suite plus petite qu'une suite qui tend vers $-\\infty$ tend aussi vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de l'expression connue. L'inégalité oblige-t-elle $u_n$ à la suivre ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_n<{{c}}-{{a}}^n$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- $(u_n)$ converge\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "Les termes sont plus petits qu'une quantité qui tend vers $-\\infty$."
+						},
+						{
+							"answer": "2",
+							"label": "Convergence",
+							"message": "Une suite qui converge ne descend pas sous n'importe quel nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Les termes sont poussés par une quantité qui tend vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}^n$ tend vers $+\\infty$, donc ${{c}}-{{a}}^n$ tend vers $-\\infty$.",
+					"Une suite plus petite qu'une suite qui tend vers $-\\infty$ tend aussi vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de l'expression connue. L'inégalité oblige-t-elle $u_n$ à la suivre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes sont plus petits qu'une quantité qui tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une suite qui converge ne descend pas sous n'importe quel nombre."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes sont poussés par une quantité qui tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes sont plus petits qu'une quantité qui tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une suite qui converge ne descend pas sous n'importe quel nombre."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes sont poussés par une quantité qui tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes sont plus petits qu'une quantité qui tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une suite qui converge ne descend pas sous n'importe quel nombre."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes sont poussés par une quantité qui tend vers $-\\infty$."
+			}
+		}
+	]
+}

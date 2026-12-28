@@ -1,0 +1,278 @@
+{
+	"id": "dbff897d-4dca-4d5f-aba5-e4a824a54a80",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > convergence monotone",
+		"point": "TSPE-384"
+	},
+	"title": "Dire si une suite est majorée, minorée ou bornée : cas 3",
+	"description": "Ni majorée, ni minorée.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=(-{{a}})^n$.\n\nCette suite est :\n\n```choix\nmelanger: non\n- majorée, mais pas minorée\n- minorée, mais pas majorée\n- bornée\n- ni majorée, ni minorée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Majorée seulement",
+							"message": "Un terme sur deux est aussi grand qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Minorée seulement",
+							"message": "Un terme sur deux descend aussi bas qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Bornée",
+							"message": "Les termes s'éloignent de plus en plus de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les premiers termes sont $1$, $-{{a}}$, ${{eval:a^2}}$, $-{{eval:a^3}}$…",
+					"Un terme sur deux devient aussi grand qu'on veut, l'autre descend aussi bas qu'on veut."
+				]
+			},
+			"hint": "Peux-tu trouver un nombre que les termes ne dépassent jamais ? Et un nombre sous lequel ils ne descendent jamais ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}n\\times(-1)^n$.\n\nCette suite est :\n\n```choix\nmelanger: non\n- majorée, mais pas minorée\n- minorée, mais pas majorée\n- bornée\n- ni majorée, ni minorée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Majorée seulement",
+							"message": "Un terme sur deux est aussi grand qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Minorée seulement",
+							"message": "Un terme sur deux descend aussi bas qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Bornée",
+							"message": "Les termes s'éloignent de plus en plus de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les premiers termes sont $0$, $-{{a}}$, ${{eval:2*a}}$, $-{{eval:3*a}}$…",
+					"Un terme sur deux devient aussi grand qu'on veut, l'autre descend aussi bas qu'on veut."
+				]
+			},
+			"hint": "Peux-tu trouver un nombre que les termes ne dépassent jamais ? Et un nombre sous lequel ils ne descendent jamais ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}+(-1)^n\\times n^2$.\n\nCette suite est :\n\n```choix\nmelanger: non\n- majorée, mais pas minorée\n- minorée, mais pas majorée\n- bornée\n- ni majorée, ni minorée\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Majorée seulement",
+							"message": "Un terme sur deux est aussi grand qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Minorée seulement",
+							"message": "Un terme sur deux descend aussi bas qu'on veut."
+						},
+						{
+							"answer": "2",
+							"label": "Bornée",
+							"message": "Les termes s'éloignent de plus en plus de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les premiers termes sont ${{c}}$, ${{eval:c-1}}$, ${{eval:c+4}}$, ${{eval:c-9}}$…",
+					"Un terme sur deux devient aussi grand qu'on veut, l'autre descend aussi bas qu'on veut."
+				]
+			},
+			"hint": "Peux-tu trouver un nombre que les termes ne dépassent jamais ? Et un nombre sous lequel ils ne descendent jamais ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Majorée seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est aussi grand qu'on veut."
+			}
+		},
+		{
+			"description": "Minorée seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux descend aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Bornée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes s'éloignent de plus en plus de $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Majorée seulement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est aussi grand qu'on veut."
+			}
+		},
+		{
+			"description": "Minorée seulement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux descend aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Bornée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes s'éloignent de plus en plus de $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Majorée seulement",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est aussi grand qu'on veut."
+			}
+		},
+		{
+			"description": "Minorée seulement",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux descend aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Bornée",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes s'éloignent de plus en plus de $0$."
+			}
+		}
+	]
+}

@@ -1,0 +1,200 @@
+{
+	"id": "d93ded92-dfce-4d97-94f2-412ad443d7ed",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-385"
+	},
+	"title": "Trouver un contre-exemple sur les suites : cas 3",
+	"description": "Sur une inégalité entre deux suites.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "« Si $(u_n)$ converge et si $u_n<{{c}}$ pour tout entier naturel $n$, alors sa limite est strictement plus petite que ${{c}}$. »\n\nCette affirmation est fausse. La suite qui le montre est définie par :\n\n```choix\n- $u_n={{c}}-\\dfrac{1}{n+{{a}}}$\n- $u_n={{eval:c-1}}-\\dfrac{1}{n+{{a}}}$\n- $u_n={{c}}+\\dfrac{1}{n+{{a}}}$\n- $u_n={{eval:c-1}}-{{a}}n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exemple qui confirme",
+							"message": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+						},
+						{
+							"answer": "2",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						},
+						{
+							"answer": "3",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{n+{{a}}}$ est positif : tous les termes sont strictement plus petits que ${{c}}$.",
+					"Pourtant, la limite est égale à ${{c}}$."
+				]
+			},
+			"hint": "Un contre-exemple vérifie le début de l'affirmation, mais pas la fin."
+		},
+		{
+			"statement": "« Si $u_n\\leqslant v_n$ pour tout entier naturel $n$ et si $(v_n)$ tend vers $+\\infty$, alors $(u_n)$ tend vers $+\\infty$. »\n\nCette affirmation est fausse. La suite qui le montre est définie par :\n\n```choix\n- $u_n={{c}}\\text{ et }v_n=n+{{c}}$\n- $u_n=n\\text{ et }v_n=n+{{c}}$\n- $u_n=n+{{c}}\\text{ et }v_n={{c}}$\n- $u_n=-n\\text{ et }v_n={{c}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exemple qui confirme",
+							"message": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+						},
+						{
+							"answer": "2",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						},
+						{
+							"answer": "3",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}\\leqslant n+{{c}}$ pour tout entier naturel $n$, et $n+{{c}}$ tend vers $+\\infty$.",
+					"Pourtant, la suite constante égale à ${{c}}$ ne tend pas vers $+\\infty$."
+				]
+			},
+			"hint": "Un contre-exemple vérifie le début de l'affirmation, mais pas la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple qui confirme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple qui confirme",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		}
+	]
+}

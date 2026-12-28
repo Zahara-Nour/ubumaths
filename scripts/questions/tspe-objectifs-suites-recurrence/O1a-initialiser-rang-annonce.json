@@ -1,0 +1,347 @@
+{
+	"id": "058efdbe-9b24-4c5b-9750-eccb9983b94a",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Initialiser une récurrence : cas 1",
+	"description": "Rang annoncé par l'énoncé, avec le calcul à ce rang.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier $n\\geqslant {{r}}$, on note $P(n)$ : « ${{b}}^n\\geqslant {{a}}n+{{c}}$ ». On veut démontrer par récurrence que toutes ces propriétés sont vraies.\n\nL'initialisation se fait au rang $?$.\n\nÀ ce rang, le membre de gauche vaut $?$ et le membre de droite vaut $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["b^r >= a*r+c", "(b^r) - (b*r) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rang 0 par habitude",
+							"message": "La propriété n'est annoncée qu'à partir de $n={{r}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Rang 1 par habitude",
+							"message": "La propriété n'est annoncée qu'à partir de $n={{r}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b^r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*r}}",
+							"label": "Produit au lieu d'une puissance",
+							"message": "C'est une puissance, pas un produit."
+						},
+						{
+							"answer": "1",
+							"label": "Calcul au rang 0",
+							"message": "Remplace $n$ par le rang de l'initialisation."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*r+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Calcul au rang 0",
+							"message": "Remplace $n$ par le rang de l'initialisation."
+						},
+						{
+							"answer": "{{eval:a*(r+c)}}",
+							"label": "Parenthèses en trop",
+							"message": "Seul $n$ est multiplié par ${{a}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La propriété est annoncée pour $n\\geqslant {{r}}$ : on commence au rang ${{r}}$.",
+					"${{b}}^{ {{r}} }={{eval:b^r}}$ et ${{a}}\\times{{r}}+{{c}}={{eval:a*r+c}}$. Comme ${{eval:b^r}}\\geqslant {{eval:a*r+c}}$, $P({{r}})$ est vraie."
+				]
+			},
+			"hint": "Cherche le premier entier pour lequel la propriété est annoncée, puis remplace $n$ par cet entier."
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant 1$, on note $P(n)$ : « ${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$ ». On veut démontrer par récurrence que toutes ces propriétés sont vraies.\n\nL'initialisation se fait au rang $?$.\n\nÀ ce rang, la somme de gauche vaut $?$ et le membre de droite vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Rang 0 par habitude",
+							"message": "La propriété n'est annoncée qu'à partir de $n=1$."
+						},
+						{
+							"answer": "2",
+							"label": "Rang 2",
+							"message": "Commence au premier entier annoncé."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a}}",
+							"label": "Deux termes",
+							"message": "Au rang $1$, la somme n'a qu'un seul terme."
+						},
+						{
+							"answer": "0",
+							"label": "Aucun terme",
+							"message": "Au rang $1$, la somme a un terme."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}",
+							"label": "Division oubliée",
+							"message": "N'oublie pas de diviser par $2$."
+						},
+						{
+							"answer": "0",
+							"label": "Calcul au rang 0",
+							"message": "Remplace $n$ par le rang de l'initialisation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La propriété est annoncée pour $n\\geqslant 1$ : on commence au rang $1$.",
+					"La somme n'a alors qu'un terme, ${{a}}$, et $\\dfrac{ {{a}}\\times1\\times2}{2}={{a}}$ : $P(1)$ est vraie."
+				]
+			},
+			"hint": "Cherche le premier entier pour lequel la propriété est annoncée, puis remplace $n$ par cet entier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "3",
+				"a": "4",
+				"c": "2"
+			},
+			"answers": ["3", "27", "14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang 0 par habitude",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "3",
+				"a": "4",
+				"c": "2"
+			},
+			"answers": ["0", "27", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété n'est annoncée qu'à partir de $n = 3$."
+			}
+		},
+		{
+			"description": "Rang 1 par habitude",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "3",
+				"a": "4",
+				"c": "2"
+			},
+			"answers": ["1", "27", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété n'est annoncée qu'à partir de $n = 3$."
+			}
+		},
+		{
+			"description": "Produit au lieu d'une puissance",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "3",
+				"a": "4",
+				"c": "2"
+			},
+			"answers": ["3", "9", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une puissance, pas un produit."
+			}
+		},
+		{
+			"description": "Calcul au rang 0",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "3",
+				"a": "4",
+				"c": "2"
+			},
+			"answers": ["3", "1", "14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $n$ par le rang de l'initialisation."
+			}
+		},
+		{
+			"description": "Calcul au rang 0",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "3",
+				"a": "4",
+				"c": "2"
+			},
+			"answers": ["3", "27", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $n$ par le rang de l'initialisation."
+			}
+		},
+		{
+			"description": "Parenthèses en trop",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"b": "3",
+				"a": "4",
+				"c": "2"
+			},
+			"answers": ["3", "27", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul $n$ est multiplié par $4$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1", "5", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang 0 par habitude",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["0", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La propriété n'est annoncée qu'à partir de $n = 1$."
+			}
+		},
+		{
+			"description": "Rang 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["2", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Commence au premier entier annoncé."
+			}
+		},
+		{
+			"description": "Deux termes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1", "15", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au rang $1$, la somme n'a qu'un seul terme."
+			}
+		},
+		{
+			"description": "Aucun terme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1", "0", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au rang $1$, la somme a un terme."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1", "5", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de diviser par $2$."
+			}
+		},
+		{
+			"description": "Calcul au rang 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["1", "5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $n$ par le rang de l'initialisation."
+			}
+		}
+	]
+}

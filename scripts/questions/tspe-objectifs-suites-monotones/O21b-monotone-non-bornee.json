@@ -1,0 +1,233 @@
+{
+	"id": "48beda66-9c47-4145-9ec2-2e6b58586bfa",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > définition",
+		"point": "TSPE-569"
+	},
+	"title": "Dire si une suite converge : cas 2",
+	"description": "Monotone et non bornée.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait seulement que la suite $(u_n)$ est croissante et n'est pas majorée.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ converge\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Convergence",
+							"message": "Rien n'arrête les termes : la suite n'est pas bornée de ce côté."
+						},
+						{
+							"answer": "2",
+							"label": "Vers −∞",
+							"message": "La suite est croissante."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Un théorème s'applique : que fait une suite croissante que rien n'arrête ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Une suite croissante et non majorée tend vers $+\\infty$."]
+			},
+			"hint": "La suite est-elle monotone ? Si oui, est-elle bornée du côté vers lequel elle va ?"
+		},
+		{
+			"statement": "On sait seulement que la suite $(u_n)$ est décroissante et n'est pas minorée.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ converge\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Convergence",
+							"message": "Rien n'arrête les termes : la suite n'est pas bornée de ce côté."
+						},
+						{
+							"answer": "1",
+							"label": "Vers +∞",
+							"message": "La suite est décroissante."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Un théorème s'applique : que fait une suite décroissante que rien n'arrête ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Une suite décroissante et non minorée tend vers $-\\infty$."]
+			},
+			"hint": "La suite est-elle monotone ? Si oui, est-elle bornée du côté vers lequel elle va ?"
+		},
+		{
+			"statement": "On sait seulement que la suite $(u_n)$ est croissante et que, pour tout réel $A$, il existe un terme plus grand que $A$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ converge\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Convergence",
+							"message": "Rien n'arrête les termes : la suite n'est pas bornée de ce côté."
+						},
+						{
+							"answer": "2",
+							"label": "Vers −∞",
+							"message": "La suite est croissante."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion possible",
+							"message": "Traduis la phrase : aucun réel $A$ ne majore la suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun réel ne majore la suite : elle est croissante et non majorée.",
+					"Elle tend vers $+\\infty$."
+				]
+			},
+			"hint": "La suite est-elle monotone ? Si oui, est-elle bornée du côté vers lequel elle va ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien n'arrête les termes : la suite n'est pas bornée de ce côté."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est croissante."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un théorème s'applique : que fait une suite croissante que rien n'arrête ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien n'arrête les termes : la suite n'est pas bornée de ce côté."
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est décroissante."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un théorème s'applique : que fait une suite décroissante que rien n'arrête ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien n'arrête les termes : la suite n'est pas bornée de ce côté."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est croissante."
+			}
+		},
+		{
+			"description": "Conclusion possible",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Traduis la phrase : aucun réel $A$ ne majore la suite."
+			}
+		}
+	]
+}

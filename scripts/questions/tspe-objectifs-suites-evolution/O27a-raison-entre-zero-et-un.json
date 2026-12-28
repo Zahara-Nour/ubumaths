@@ -1,0 +1,236 @@
+{
+	"id": "dacca438-e191-4d37-a169-3ad6825e675c",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Exprimer uₙ en fonction de n quand uₙ₊₁ = a uₙ + b : cas 1",
+	"description": "a entre 0 et 1.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "off",
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*m+d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{eval:k/10;d}}u_n+{{eval:m*(10-k)}}$.\n\nOn pose $v_n=u_n-{{eval:10*m}}$ : la suite $(v_n)$ est géométrique.\n\n$u_n=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\times{{eval:k/10;d}}^n+{{eval:10*m}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*m+d}}\\times{{eval:k/10;d}}^n+{{eval:10*m}}",
+							"label": "Premier terme de u",
+							"message": "Le premier terme à utiliser est $v_0$, pas $u_0$."
+						},
+						{
+							"answer": "{{d}}\\times{{eval:k/10;d}}^n",
+							"label": "Retour à u oublié",
+							"message": "C'est $v_n$ : il faut revenir à $u_n$."
+						},
+						{
+							"answer": "{{d}}\\times{{eval:k/10;d}}^n-{{eval:10*m}}",
+							"label": "Signe du retour",
+							"message": "De $v_n=u_n-c$, on tire $u_n=v_n+c$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$v_0=u_0-{{eval:10*m}}={{d}}$ et la raison est ${{eval:k/10;d}}$ : $v_n={{d}}\\times{{eval:k/10;d}}^n$.",
+					"$u_n=v_n+{{eval:10*m}}={{d}}\\times{{eval:k/10;d}}^n+{{eval:10*m}}$."
+				]
+			},
+			"hint": "Calcule $v_0$, écris $v_n$ en fonction de $n$, puis reviens à $u_n$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:b*(j+1)+d}}$ et, pour tout entier naturel $n$, $u_{n+1}=\\dfrac{ {{j}} }{ {{eval:j+1}} }u_n+{{b}}$.\n\nOn pose $v_n=u_n-{{eval:b*(j+1)}}$ : la suite $(v_n)$ est géométrique.\n\n$u_n=?$",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\times\\left(\\frac{ {{j}} }{ {{eval:j+1}} }\\right)^n+{{eval:b*(j+1)}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*(j+1)+d}}\\times\\left(\\frac{ {{j}} }{ {{eval:j+1}} }\\right)^n+{{eval:b*(j+1)}}",
+							"label": "Premier terme de u",
+							"message": "Le premier terme à utiliser est $v_0$, pas $u_0$."
+						},
+						{
+							"answer": "{{d}}\\times\\left(\\frac{ {{j}} }{ {{eval:j+1}} }\\right)^n",
+							"label": "Retour à u oublié",
+							"message": "C'est $v_n$ : il faut revenir à $u_n$."
+						},
+						{
+							"answer": "{{d}}\\times\\left(\\frac{ {{j}} }{ {{eval:j+1}} }\\right)^n-{{eval:b*(j+1)}}",
+							"label": "Signe du retour",
+							"message": "De $v_n=u_n-c$, on tire $u_n=v_n+c$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$v_0=u_0-{{eval:b*(j+1)}}={{d}}$ et la raison est $\\left(\\frac{ {{j}} }{ {{eval:j+1}} }\\right)$ : $v_n={{d}}\\times\\left(\\frac{ {{j}} }{ {{eval:j+1}} }\\right)^n$.",
+					"$u_n=v_n+{{eval:b*(j+1)}}={{d}}\\times\\left(\\frac{ {{j}} }{ {{eval:j+1}} }\\right)^n+{{eval:b*(j+1)}}$."
+				]
+			},
+			"hint": "Calcule $v_0$, écris $v_n$ en fonction de $n$, puis reviens à $u_n$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["4\\times0.7^n+20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["24\\times0.7^n+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme à utiliser est $v_0$, pas $u_0$."
+			}
+		},
+		{
+			"description": "Retour à u oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["4\\times0.7^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $v_n$ : il faut revenir à $u_n$."
+			}
+		},
+		{
+			"description": "Signe du retour",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["4\\times0.7^n-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $v_n = u_n - c$, on tire $u_n = v_n + c$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5",
+				"d": "4"
+			},
+			"answers": ["4\\times\\left(\\frac{ 3 }{ 4 }\\right)^n+20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5",
+				"d": "4"
+			},
+			"answers": ["24\\times\\left(\\frac{ 3 }{ 4 }\\right)^n+20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme à utiliser est $v_0$, pas $u_0$."
+			}
+		},
+		{
+			"description": "Retour à u oublié",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5",
+				"d": "4"
+			},
+			"answers": ["4\\times\\left(\\frac{ 3 }{ 4 }\\right)^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $v_n$ : il faut revenir à $u_n$."
+			}
+		},
+		{
+			"description": "Signe du retour",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5",
+				"d": "4"
+			},
+			"answers": ["4\\times\\left(\\frac{ 3 }{ 4 }\\right)^n-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De $v_n = u_n - c$, on tire $u_n = v_n + c$."
+			}
+		}
+	]
+}

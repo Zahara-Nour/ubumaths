@@ -1,0 +1,329 @@
+{
+	"id": "cb9175c9-c5ac-4309-b1dc-dadc02b25d65",
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TSPE-383"
+	},
+	"title": "Trouver la limite de qⁿ : cas 3",
+	"description": "−1 < q < 0.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=(-{{eval:k/10;d}})^n$.\n\nQuand $n$ tend vers $+\\infty$, la suite $(u_n)$ :\n\n```choix\nmelanger: non\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- tend vers $1$\n- n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "La distance à $0$ diminue à chaque rang."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Un terme sur deux est positif, et la distance à $0$ diminue."
+						},
+						{
+							"answer": "3",
+							"label": "Vers 1",
+							"message": "La distance à $0$ diminue à chaque rang."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Le signe change, mais les termes sont de plus en plus proches d'un même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est entre $-1$ et $0$ : le signe change à chaque rang, mais la distance à $0$ devient aussi petite qu'on veut.",
+					"La suite tend vers $0$."
+				]
+			},
+			"hint": "Repère la raison et compare-la à $-1$, $0$ et $1$. Tu peux calculer les premiers termes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\left(-\\dfrac{ {{j}} }{ {{eval:j+1}} }\\right)^n$.\n\nQuand $n$ tend vers $+\\infty$, la suite $(u_n)$ :\n\n```choix\nmelanger: non\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- tend vers $1$\n- n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "La distance à $0$ diminue à chaque rang."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Un terme sur deux est positif, et la distance à $0$ diminue."
+						},
+						{
+							"answer": "3",
+							"label": "Vers 1",
+							"message": "La distance à $0$ diminue à chaque rang."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Le signe change, mais les termes sont de plus en plus proches d'un même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est entre $-1$ et $0$ : le signe change à chaque rang, mais la distance à $0$ devient aussi petite qu'on veut.",
+					"La suite tend vers $0$."
+				]
+			},
+			"hint": "Repère la raison et compare-la à $-1$, $0$ et $1$. Tu peux calculer les premiers termes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=(-{{eval:1-t/100;d}})^n$.\n\nQuand $n$ tend vers $+\\infty$, la suite $(u_n)$ :\n\n```choix\nmelanger: non\n- tend vers $+\\infty$\n- tend vers $-\\infty$\n- tend vers $0$\n- tend vers $1$\n- n'a pas de limite\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "La distance à $0$ diminue à chaque rang."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "Un terme sur deux est positif, et la distance à $0$ diminue."
+						},
+						{
+							"answer": "3",
+							"label": "Vers 1",
+							"message": "La distance à $0$ diminue à chaque rang."
+						},
+						{
+							"answer": "4",
+							"label": "Pas de limite",
+							"message": "Le signe change, mais les termes sont de plus en plus proches d'un même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est entre $-1$ et $0$ : le signe change à chaque rang, mais la distance à $0$ devient aussi petite qu'on veut.",
+					"La suite tend vers $0$."
+				]
+			},
+			"hint": "Repère la raison et compare-la à $-1$, $0$ et $1$. Tu peux calculer les premiers termes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance à $0$ diminue à chaque rang."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est positif, et la distance à $0$ diminue."
+			}
+		},
+		{
+			"description": "Vers 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance à $0$ diminue à chaque rang."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe change, mais les termes sont de plus en plus proches d'un même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance à $0$ diminue à chaque rang."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est positif, et la distance à $0$ diminue."
+			}
+		},
+		{
+			"description": "Vers 1",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance à $0$ diminue à chaque rang."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 1,
+			"variables": {
+				"j": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe change, mais les termes sont de plus en plus proches d'un même nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance à $0$ diminue à chaque rang."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un terme sur deux est positif, et la distance à $0$ diminue."
+			}
+		},
+		{
+			"description": "Vers 1",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance à $0$ diminue à chaque rang."
+			}
+		},
+		{
+			"description": "Pas de limite",
+			"variationIndex": 2,
+			"variables": {
+				"t": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe change, mais les termes sont de plus en plus proches d'un même nombre."
+			}
+		}
+	]
+}

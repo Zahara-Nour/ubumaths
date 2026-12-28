@@ -1,0 +1,208 @@
+{
+	"id": "42af1dc1-3975-4883-8f87-53cde87fd11a",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-385"
+	},
+	"title": "Trouver un contre-exemple sur les suites : cas 1",
+	"description": "Sur « bornée » et « converge ».",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "« Toute suite bornée converge. »\n\nCette affirmation est fausse. La suite qui le montre est définie par :\n\n```choix\n- $u_n={{c}}+{{a}}\\times(-1)^n$\n- $u_n={{c}}+\\dfrac{ {{a}} }{n+1}$\n- $u_n={{a}}n+{{c}}$\n- $u_n=(-{{a}})^n$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exemple qui confirme",
+							"message": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+						},
+						{
+							"answer": "2",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						},
+						{
+							"answer": "3",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}+{{a}}\\times(-1)^n$ prend deux valeurs, ${{eval:c+a}}$ et ${{eval:c-a}}$, l'une après l'autre.",
+					"La suite est bornée et n'a pas de limite."
+				]
+			},
+			"hint": "Un contre-exemple vérifie le début de l'affirmation, mais pas la fin."
+		},
+		{
+			"statement": "« Toute suite qui ne converge pas tend vers $+\\infty$ ou vers $-\\infty$. »\n\nCette affirmation est fausse. La suite qui le montre est définie par :\n\n```choix\n- $u_n={{a}}\\times(-1)^n$\n- $u_n={{a}}n+{{c}}$\n- $u_n={{c}}-{{a}}n^2$\n- $u_n=\\dfrac{ {{c}} }{n+{{a}}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exemple qui confirme",
+							"message": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+						},
+						{
+							"answer": "2",
+							"label": "Exemple qui confirme",
+							"message": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+						},
+						{
+							"answer": "3",
+							"label": "Hypothèse non vérifiée",
+							"message": "Cette suite ne vérifie pas le début de l'affirmation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}\\times(-1)^n$ vaut ${{a}}$ puis $-{{a}}$, l'un après l'autre.",
+					"La suite ne converge pas, et sa limite n'est pas infinie non plus."
+				]
+			},
+			"hint": "Un contre-exemple vérifie le début de l'affirmation, mais pas la fin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple qui confirme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exemple qui confirme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+			}
+		},
+		{
+			"description": "Exemple qui confirme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite vérifie l'affirmation : elle ne la contredit pas."
+			}
+		},
+		{
+			"description": "Hypothèse non vérifiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette suite ne vérifie pas le début de l'affirmation."
+			}
+		}
+	]
+}

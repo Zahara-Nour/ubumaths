@@ -1,0 +1,350 @@
+{
+	"id": "87d83948-14c4-435b-9169-6e340e1d6e68",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Interpréter une limite dans une situation concrète : cas 3",
+	"description": "Comparer la limite à une valeur donnée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le nombre d'abonnés d'une chaîne au bout de $n$ mois est environ $u_n={{l}}-{{c}}\\times{{eval:k/10;d}}^n$.\n\nCe nombre dépassera-t-il un jour ${{s}}$ ?\n\n```choix\nmelanger: non\n- oui, à partir d'un certain rang\n- non, il s'en rapproche autant qu'on veut sans l'atteindre\n- non, il reste toujours loin de ${{s}}$\n- oui, mais une seule fois\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "200|300|400|500|600|700|800"
+				},
+				{
+					"name": "c",
+					"expression": "50|60|70|80|90|110|120"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "s",
+					"expression": "eval:l-10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite mal comparée",
+							"message": "La limite est ${{l}}$ : compare-la à ${{s}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Limite mal comparée",
+							"message": "La limite est ${{l}}$ : compare-la à ${{s}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Une seule fois",
+							"message": "La suite est croissante : une fois ce nombre dépassé, elle ne redescend pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La puissance tend vers $0$ : la suite tend vers ${{l}}$, en restant plus petite que ${{l}}$.",
+					"Or ${{l}}>{{s}}$ : à partir d'un certain rang, tous les termes dépassent ${{s}}$."
+				]
+			},
+			"hint": "Cherche la limite de la suite et compare-la à ${{s}}$. Les termes peuvent-ils dépasser la limite ?"
+		},
+		{
+			"statement": "Le nombre d'adhérents d'un club au bout de $n$ mois est environ $u_n={{l}}-{{c}}\\times{{eval:k/10;d}}^n$.\n\nCe nombre dépassera-t-il un jour ${{s}}$ ?\n\n```choix\nmelanger: non\n- oui, à partir d'un certain rang\n- non, il s'en rapproche autant qu'on veut sans l'atteindre\n- non, il reste toujours loin de ${{s}}$\n- oui, mais une seule fois\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "200|300|400|500|600|700|800"
+				},
+				{
+					"name": "c",
+					"expression": "50|60|70|80|90|110|120"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "s",
+					"expression": "eval:l+50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite mal comparée",
+							"message": "La limite est ${{l}}$ : compare-la à ${{s}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Limite mal comparée",
+							"message": "La limite est ${{l}}$ : compare-la à ${{s}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Une seule fois",
+							"message": "La suite est croissante : une fois ce nombre dépassé, elle ne redescend pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La puissance tend vers $0$ : la suite tend vers ${{l}}$, en restant plus petite que ${{l}}$.",
+					"Tous les termes sont plus petits que ${{l}}$, donc ils restent loin de ${{s}}$."
+				]
+			},
+			"hint": "Cherche la limite de la suite et compare-la à ${{s}}$. Les termes peuvent-ils dépasser la limite ?"
+		},
+		{
+			"statement": "Le nombre d'arbres d'une forêt au bout de $n$ mois est environ $u_n={{l}}-{{c}}\\times{{eval:k/10;d}}^n$.\n\nCe nombre dépassera-t-il un jour ${{s}}$ ?\n\n```choix\nmelanger: non\n- oui, à partir d'un certain rang\n- non, il s'en rapproche autant qu'on veut sans l'atteindre\n- non, il reste toujours loin de ${{s}}$\n- oui, mais une seule fois\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "200|300|400|500|600|700|800"
+				},
+				{
+					"name": "c",
+					"expression": "50|60|70|80|90|110|120"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "s",
+					"expression": "eval:l"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite dépassée",
+							"message": "La limite est ${{l}}$ : regarde si les termes sont au-dessus ou en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Limite mal comparée",
+							"message": "La limite est ${{l}}$ : compare-la à ${{s}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Une seule fois",
+							"message": "La suite est croissante : une fois ce nombre dépassé, elle ne redescend pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La puissance tend vers $0$ : la suite tend vers ${{l}}$, en restant plus petite que ${{l}}$.",
+					"Les termes se rapprochent de ${{s}}$ autant qu'on veut, mais restent plus petits."
+				]
+			},
+			"hint": "Cherche la limite de la suite et compare-la à ${{s}}$. Les termes peuvent-ils dépasser la limite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "490"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite mal comparée",
+			"variationIndex": 0,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "490"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est $500$ : compare-la à $490$."
+			}
+		},
+		{
+			"description": "Limite mal comparée",
+			"variationIndex": 0,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "490"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est $500$ : compare-la à $490$."
+			}
+		},
+		{
+			"description": "Une seule fois",
+			"variationIndex": 0,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "490"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est croissante : une fois ce nombre dépassé, elle ne redescend pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "550"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite mal comparée",
+			"variationIndex": 1,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "550"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est $500$ : compare-la à $550$."
+			}
+		},
+		{
+			"description": "Limite mal comparée",
+			"variationIndex": 1,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "550"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est $500$ : compare-la à $550$."
+			}
+		},
+		{
+			"description": "Une seule fois",
+			"variationIndex": 1,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "550"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est croissante : une fois ce nombre dépassé, elle ne redescend pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "500"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite dépassée",
+			"variationIndex": 2,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "500"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est $500$ : regarde si les termes sont au-dessus ou en dessous."
+			}
+		},
+		{
+			"description": "Limite mal comparée",
+			"variationIndex": 2,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "500"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est $500$ : compare-la à $500$."
+			}
+		},
+		{
+			"description": "Une seule fois",
+			"variationIndex": 2,
+			"variables": {
+				"l": "500",
+				"c": "100",
+				"k": "7",
+				"s": "500"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est croissante : une fois ce nombre dépassé, elle ne redescend pas."
+			}
+		}
+	]
+}

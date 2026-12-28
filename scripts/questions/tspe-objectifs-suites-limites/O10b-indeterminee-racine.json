@@ -1,0 +1,174 @@
+{
+	"id": "cf92786e-9abd-4680-92b5-a6004e086236",
+	"rangement": {
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-579"
+	},
+	"title": "Trouver la limite d'une suite, forme indéterminée : cas 2",
+	"description": "n et √n.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{b}}n-{{a}}\\sqrt{n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Mauvais terme dominant",
+							"message": "Cherche quel terme l'emporte quand $n$ est très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Infinis qui se compensent",
+							"message": "Deux infinis ne se compensent pas : mets en facteur le terme le plus fort."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n=\\sqrt{n}\\times\\sqrt{n}$, donc $u_n=\\sqrt{n}\\left({{b}}\\sqrt{n}-{{a}}\\right)$.",
+					"Les deux facteurs tendent vers $+\\infty$ : $u_n$ aussi."
+				]
+			},
+			"hint": "$n=\\sqrt{n}\\times\\sqrt{n}$ : mets $\\sqrt{n}$ en facteur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}\\sqrt{n}-{{b}}n$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..20"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Mauvais terme dominant",
+							"message": "Cherche quel terme l'emporte quand $n$ est très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Infinis qui se compensent",
+							"message": "Deux infinis ne se compensent pas : mets en facteur le terme le plus fort."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n=\\sqrt{n}\\times\\sqrt{n}$, donc $u_n=\\sqrt{n}\\left({{a}}-{{b}}\\sqrt{n}\\right)$.",
+					"$\\sqrt{n}$ tend vers $+\\infty$ et la parenthèse vers $-\\infty$ : $u_n$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "$n=\\sqrt{n}\\times\\sqrt{n}$ : mets $\\sqrt{n}$ en facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais terme dominant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche quel terme l'emporte quand $n$ est très grand."
+			}
+		},
+		{
+			"description": "Infinis qui se compensent",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux infinis ne se compensent pas : mets en facteur le terme le plus fort."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais terme dominant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche quel terme l'emporte quand $n$ est très grand."
+			}
+		},
+		{
+			"description": "Infinis qui se compensent",
+			"variationIndex": 1,
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux infinis ne se compensent pas : mets en facteur le terme le plus fort."
+			}
+		}
+	]
+}

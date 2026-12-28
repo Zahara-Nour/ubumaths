@@ -1,0 +1,238 @@
+{
+	"id": "3f3ee026-ac21-4df2-aec0-c3ec4dc5d298",
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-304"
+	},
+	"title": "Écrire la propriété au rang k + 1 : cas 3",
+	"description": "Inégalité.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, on note $P(n)$ : « ${{b}}^n\\geqslant {{a}}n+1$ ».\n\nAu rang $k + 1$, la propriété s'écrit : $?\\geqslant ?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["a < b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}^{k+1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{b}}^k",
+							"label": "Rang k",
+							"message": "C'est la propriété au rang $k$."
+						},
+						{
+							"answer": "{{b}}^k+1",
+							"label": "Ajout hors de l'exposant",
+							"message": "C'est l'exposant qui augmente de $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}(k+1)+1",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}k+1",
+							"label": "Rang k",
+							"message": "C'est la propriété au rang $k$."
+						},
+						{
+							"answer": "{{a}}k+2",
+							"label": "Parenthèses oubliées",
+							"message": "${{a}}$ multiplie $k + 1$ tout entier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On remplace $n$ par $(k + 1)$ : ${{b}}^{k+1}\\geqslant {{a}}(k+1)+1$."]
+			},
+			"hint": "Remplace $n$ par $(k + 1)$, avec ses parenthèses, partout où il apparaît."
+		},
+		{
+			"statement": "La suite $(u_n)$ vérifie une relation de récurrence. Pour tout entier naturel $n$, on note $P(n)$ : « ${{a}}\\leqslant u_n\\leqslant u_{n+1}\\leqslant {{b}}$ ».\n\nAu rang $k + 1$, la propriété s'écrit :\n\n```choix\n- ${{a}}\\leqslant u_{k+1}\\leqslant u_{k+2}\\leqslant {{b}}$\n- ${{a}}\\leqslant u_{k}\\leqslant u_{k+1}\\leqslant {{b}}$\n- ${{eval:a+1}}\\leqslant u_{k+1}\\leqslant u_{k+2}\\leqslant {{eval:b+1}}$\n- ${{a}}\\leqslant u_{k}+1\\leqslant u_{k+1}+1\\leqslant {{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0..4"
+				},
+				{
+					"name": "b",
+					"expression": "6..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Rang k",
+							"message": "C'est la propriété au rang $k$."
+						},
+						{
+							"answer": "2",
+							"label": "Bornes changées",
+							"message": "Les bornes ne dépendent pas de $n$ : elles ne changent pas."
+						},
+						{
+							"answer": "3",
+							"label": "Ajout au terme",
+							"message": "C'est le rang qui augmente de $1$, pas le terme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n$ devient $u_{k+1}$ et $u_{n+1}$ devient $u_{k+2}$ ; les bornes ne changent pas."
+				]
+			},
+			"hint": "Remplace $n$ par $k + 1$ dans chaque indice."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "3"
+			},
+			"answers": ["5^{k+1}", "3(k+1)+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "3"
+			},
+			"answers": ["5^k", "3(k+1)+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la propriété au rang $k$."
+			}
+		},
+		{
+			"description": "Ajout hors de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "3"
+			},
+			"answers": ["5^k+1", "3(k+1)+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant qui augmente de $1$."
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "3"
+			},
+			"answers": ["5^{k+1}", "3k+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la propriété au rang $k$."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"b": "5",
+				"a": "3"
+			},
+			"answers": ["5^{k+1}", "3k+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ multiplie $k + 1$ tout entier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang k",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la propriété au rang $k$."
+			}
+		},
+		{
+			"description": "Bornes changées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes ne dépendent pas de $n$ : elles ne changent pas."
+			}
+		},
+		{
+			"description": "Ajout au terme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le rang qui augmente de $1$, pas le terme."
+			}
+		}
+	]
+}
