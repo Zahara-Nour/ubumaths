@@ -3,7 +3,7 @@
 		"noeud": "Logique > Quantificateurs et négation > négation d'une proposition",
 		"point": "TSPE-302"
 	},
-	"title": "Écrire la négation d'une proposition : cas 3",
+	"title": "Écrire la négation d'une proposition à deux quantificateurs : cas 3",
 	"description": "Phrase sur une suite, avec « à partir d'un certain rang ».",
 	"grades": ["T_SPE"],
 	"level": 1,

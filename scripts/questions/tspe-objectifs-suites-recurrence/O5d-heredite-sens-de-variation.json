@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*(t-d)}}$ et $u_{n+1}=f(u_n)$, où $f(x)=0{,}{{j}}x+{{eval:t*(10-j)}}$.\n\n$u_1=?$\n\nOn veut démontrer par récurrence que la suite est croissante. Hérédité : on suppose que $u_k\\leqslantu_{k+1}$. Comme $f$ est croissante, on obtient :\n\n```choix\n- $u_{k+1}\\leqslantu_{k+2}$\n- $u_{k+1}\\geqslantu_{k+2}$\n- $u_k\\leqslantu_{k+1}$\n- $u_k\\geqslantu_{k+1}$\n```",
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*(t-d)}}$ et $u_{n+1}=f(u_n)$, où $f(x)=0{,}{{j}}x+{{eval:t*(10-j)}}$.\n\n$u_1=?$\n\nOn veut démontrer par récurrence que la suite est croissante. Hérédité : on suppose que $u_k\\leqslant u_{k+1}$. Comme $f$ est croissante, on obtient :\n\n```choix\n- $u_{k+1}\\leqslant u_{k+2}$\n- $u_{k+1}\\geqslant u_{k+2}$\n- $u_k\\leqslant u_{k+1}$\n- $u_k\\geqslant u_{k+1}$\n```",
 			"variables": [
 				{
 					"name": "j",
@@ -65,13 +65,13 @@
 			"correction": {
 				"steps": [
 					"$u_1=f(u_0)={{eval:j*(t-d)+t*(10-j)}}$.",
-					"$f$ est croissante, donc $f(u_k)\\leqslantf(u_{k+1})$, c'est-à-dire $u_{k+1}\\leqslantu_{k+2}$."
+					"$f$ est croissante, donc $f(u_k)\\leqslant f(u_{k+1})$, c'est-à-dire $u_{k+1}\\leqslant u_{k+2}$."
 				]
 			},
 			"hint": "$f(u_k)$ et $f(u_{k+1})$ sont deux termes de la suite : lesquels ?"
 		},
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*(t+d)}}$ et $u_{n+1}=f(u_n)$, où $f(x)=0{,}{{j}}x+{{eval:t*(10-j)}}$.\n\n$u_1=?$\n\nOn veut démontrer par récurrence que la suite est décroissante. Hérédité : on suppose que $u_k\\geqslantu_{k+1}$. Comme $f$ est croissante, on obtient :\n\n```choix\n- $u_{k+1}\\geqslantu_{k+2}$\n- $u_{k+1}\\leqslantu_{k+2}$\n- $u_k\\geqslantu_{k+1}$\n- $u_k\\leqslantu_{k+1}$\n```",
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*(t+d)}}$ et $u_{n+1}=f(u_n)$, où $f(x)=0{,}{{j}}x+{{eval:t*(10-j)}}$.\n\n$u_1=?$\n\nOn veut démontrer par récurrence que la suite est décroissante. Hérédité : on suppose que $u_k\\geqslant u_{k+1}$. Comme $f$ est croissante, on obtient :\n\n```choix\n- $u_{k+1}\\geqslant u_{k+2}$\n- $u_{k+1}\\leqslant u_{k+2}$\n- $u_k\\geqslant u_{k+1}$\n- $u_k\\leqslant u_{k+1}$\n```",
 			"variables": [
 				{
 					"name": "j",
@@ -122,7 +122,7 @@
 			"correction": {
 				"steps": [
 					"$u_1=f(u_0)={{eval:j*(t+d)+t*(10-j)}}$.",
-					"$f$ est croissante, donc $f(u_k)\\geqslantf(u_{k+1})$, c'est-à-dire $u_{k+1}\\geqslantu_{k+2}$."
+					"$f$ est croissante, donc $f(u_k)\\geqslant f(u_{k+1})$, c'est-à-dire $u_{k+1}\\geqslant u_{k+2}$."
 				]
 			},
 			"hint": "$f(u_k)$ et $f(u_{k+1})$ sont deux termes de la suite : lesquels ?"

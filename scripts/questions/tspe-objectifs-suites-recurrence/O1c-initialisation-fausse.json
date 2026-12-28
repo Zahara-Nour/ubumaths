@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Pour tout entier $n\\geqslant1$, on note $P(n)$ : « $1+2+\\cdots+n=\\dfrac{n(n+1)}{2}+{{c}}$ ».\n\nOn a démontré que, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nOn peut en conclure :\n\n```choix\n- rien : l'initialisation manque\n- $P(n)$ est vraie pour tout entier $n$ annoncé\n- $P(n)$ est vraie à partir d'un certain rang\n- $P(n)$ est vraie seulement au premier rang\n```",
+			"statement": "Pour tout entier $n\\geqslant 1$, on note $P(n)$ : « $1+2+\\cdots+n=\\dfrac{n(n+1)}{2}+{{c}}$ ».\n\nOn a démontré que, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nOn peut en conclure :\n\n```choix\n- rien : l'initialisation manque\n- $P(n)$ est vraie pour tout entier $n$ annoncé\n- $P(n)$ est vraie à partir d'un certain rang\n- $P(n)$ est vraie seulement au premier rang\n```",
 			"variables": [
 				{
 					"name": "c",
@@ -53,7 +53,7 @@
 			"hint": "Une récurrence a deux étapes. Fais le calcul au premier rang."
 		},
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=2u_n-{{c}}$. On note $P(n)$ : « $u_n\\geqslant{{c}}$ ».\n\nOn a démontré que, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nOn peut en conclure :\n\n```choix\n- rien : l'initialisation manque\n- $P(n)$ est vraie pour tout entier $n$ annoncé\n- $P(n)$ est vraie à partir d'un certain rang\n- $P(n)$ est vraie seulement au premier rang\n```",
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=2u_n-{{c}}$. On note $P(n)$ : « $u_n\\geqslant {{c}}$ ».\n\nOn a démontré que, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nOn peut en conclure :\n\n```choix\n- rien : l'initialisation manque\n- $P(n)$ est vraie pour tout entier $n$ annoncé\n- $P(n)$ est vraie à partir d'un certain rang\n- $P(n)$ est vraie seulement au premier rang\n```",
 			"variables": [
 				{
 					"name": "c",

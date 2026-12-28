@@ -17,7 +17,7 @@ A, B = var('a', '2..9'), var('b', '2..9')
 GE, LE = '\\geqslant ', '\\leqslant '
 
 # --- Objectif 15 : négation -------------------------------------------------------------------------------------
-T15, H15 = 'Écrire la négation d\'une proposition : cas %d', 'Échange « pour tout » et « il existe », puis écris le contraire de la fin de la phrase.'
+T15, H15 = 'Écrire la négation d\'une proposition à deux quantificateurs : cas %d', 'Échange « pour tout » et « il existe », puis écris le contraire de la fin de la phrase.'
 Q15 = 'La négation de « %s » est :'
 QUANT = ('Quantificateurs gardés', '« Pour tout » devient « il existe », et « il existe » devient « pour tout ».')
 FIN = ('Fin gardée', 'Il faut aussi écrire le contraire de la fin de la phrase.')

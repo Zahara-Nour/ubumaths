@@ -16,8 +16,8 @@ LIBRE = {'pattern': 'u'}
 PREUVE = 'On veut démontrer par récurrence que, '
 NAT = 'pour tout entier naturel $n$, '
 P = '$P(n)$ : « $%s$ ».'
-SUP = '\\geqslant'
-INF = '\\leqslant'
+SUP = '\\geqslant '
+INF = '\\leqslant '
 ET = ' et, pour tout entier naturel $n$, '
 
 
@@ -33,14 +33,14 @@ def rec(u0, relation):
 # --- Objectif 1 : initialiser -----------------------------------------------------------------------
 H1 = 'Cherche le premier entier pour lequel la propriété est annoncée, puis remplace $n$ par cet entier.'
 modele('O1a-initialiser-rang-annonce', 'Initialiser une récurrence : cas 1', 'Rang annoncé par l\'énoncé, avec le calcul à ce rang.', 'TSPE-304',
-       [variation(PREUVE + 'pour tout entier $n' + SUP + '{{r}}$, ' + P % ('{{b}}^n' + SUP + '{{a}}n+{{c}}') + '\n\nL\'initialisation se fait au rang $?$.\n\nÀ ce rang, le membre de gauche vaut $?$ et le membre de droite vaut $?$.',
+       [variation('Pour tout entier $n' + SUP + '{{r}}$, on note ' + P % ('{{b}}^n' + SUP + '{{a}}n+{{c}}') + ' On veut démontrer par récurrence que toutes ces propriétés sont vraies.\n\nL\'initialisation se fait au rang $?$.\n\nÀ ce rang, le membre de gauche vaut $?$ et le membre de droite vaut $?$.',
                   [var('r', '2..4'), var('b', '2..4'), var('a', '2..5'), var('c', '1..6')],
                   [case('{{r}}', [err('0', 'Rang 0 par habitude', 'La propriété n\'est annoncée qu\'à partir de $n={{r}}$.'), err('1', 'Rang 1 par habitude', 'La propriété n\'est annoncée qu\'à partir de $n={{r}}$.')]),
                    case('{{eval:b^r}}', [err('{{eval:b*r}}', 'Produit au lieu d\'une puissance', 'C\'est une puissance, pas un produit.'), err('1', 'Calcul au rang 0', 'Remplace $n$ par le rang de l\'initialisation.')]),
                    case('{{eval:a*r+c}}', [err('{{c}}', 'Calcul au rang 0', 'Remplace $n$ par le rang de l\'initialisation.'), err('{{eval:a*(r+c)}}', 'Parenthèses en trop', 'Seul $n$ est multiplié par ${{a}}$.')])],
                   ['La propriété est annoncée pour $n' + SUP + '{{r}}$ : on commence au rang ${{r}}$.', '${{b}}^{ {{r}} }={{eval:b^r}}$ et ${{a}}\\times{{r}}+{{c}}={{eval:a*r+c}}$. Comme ${{eval:b^r}}' + SUP + '{{eval:a*r+c}}$, $P({{r}})$ est vraie.'],
                   H1, ['b^r >= a*r+c'] + distinctes('b^r', 'b*r')),
-        variation(PREUVE + 'pour tout entier $n' + SUP + '1$, ' + P % '{{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}' + '\n\nL\'initialisation se fait au rang $?$.\n\nÀ ce rang, la somme de gauche vaut $?$ et le membre de droite vaut $?$.',
+        variation('Pour tout entier $n' + SUP + '1$, on note ' + P % '{{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}' + ' On veut démontrer par récurrence que toutes ces propriétés sont vraies.\n\nL\'initialisation se fait au rang $?$.\n\nÀ ce rang, la somme de gauche vaut $?$ et le membre de droite vaut $?$.',
                   [var('a', '3..12')],
                   [case('1', [err('0', 'Rang 0 par habitude', 'La propriété n\'est annoncée qu\'à partir de $n=1$.'), err('2', 'Rang 2', 'Commence au premier entier annoncé.')]),
                    case('{{a}}', [err('{{eval:3*a}}', 'Deux termes', 'Au rang $1$, la somme n\'a qu\'un seul terme.'), err('0', 'Aucun terme', 'Au rang $1$, la somme a un terme.')]),

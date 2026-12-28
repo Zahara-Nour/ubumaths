@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=f(u_n)$, où $f(x)=\\sqrt{x+{{eval:l*(l-1)}}}$ est croissante sur $[0\\,;+\\infty[$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $0\\leqslantu_n\\leqslant{{l}}$.\n\nHérédité : on suppose que $0\\leqslantu_k\\leqslant{{l}}$. En appliquant $f$, on obtient : $?\\leqslantu_{k+1}\\leqslant?$",
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=f(u_n)$, où $f(x)=\\sqrt{x+{{eval:l*(l-1)}}}$ est croissante sur $[0\\,;+\\infty[$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $0\\leqslant u_n\\leqslant {{l}}$.\n\nHérédité : on suppose que $0\\leqslant u_k\\leqslant {{l}}$. En appliquant $f$, on obtient : $?\\leqslant u_{k+1}\\leqslant ?$",
 			"variables": [
 				{
 					"name": "l",
@@ -51,15 +51,15 @@
 			],
 			"correction": {
 				"steps": [
-					"$f$ est croissante, donc $f(0)\\leqslantf(u_k)\\leqslantf({{l}})$.",
+					"$f$ est croissante, donc $f(0)\\leqslant f(u_k)\\leqslant f({{l}})$.",
 					"$f(0)=\\sqrt{ {{eval:l*(l-1)}} }$ et $f({{l}})=\\sqrt{ {{eval:l^2}} }={{l}}$.",
-					"Comme $\\sqrt{ {{eval:l*(l-1)}} }\\geqslant0$, on a bien $0\\leqslantu_{k+1}\\leqslant{{l}}$."
+					"Comme $\\sqrt{ {{eval:l*(l-1)}} }\\geqslant 0$, on a bien $0\\leqslant u_{k+1}\\leqslant {{l}}$."
 				]
 			},
 			"hint": "$f$ est croissante : elle garde l'ordre. Calcule l'image de chaque borne."
 		},
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:a+1}}$ et $u_{n+1}=f(u_n)$, où $f(x)=\\dfrac{x^2+{{eval:a*b}}}{ {{eval:a+b}} }$ est croissante sur $[0\\,;+\\infty[$. On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}\\leqslantu_n\\leqslant{{b}}$.\n\nHérédité : on suppose que ${{a}}\\leqslantu_k\\leqslant{{b}}$. En appliquant $f$, on obtient : $?\\leqslantu_{k+1}\\leqslant?$",
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:a+1}}$ et $u_{n+1}=f(u_n)$, où $f(x)=\\dfrac{x^2+{{eval:a*b}}}{ {{eval:a+b}} }$ est croissante sur $[0\\,;+\\infty[$. On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}\\leqslant u_n\\leqslant {{b}}$.\n\nHérédité : on suppose que ${{a}}\\leqslant u_k\\leqslant {{b}}$. En appliquant $f$, on obtient : $?\\leqslant u_{k+1}\\leqslant ?$",
 			"variables": [
 				{
 					"name": "a",
@@ -109,8 +109,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$f$ est croissante, donc $f({{a}})\\leqslantf(u_k)\\leqslantf({{b}})$.",
-					"$f({{a}})=\\dfrac{ {{eval:a^2+a*b}} }{ {{eval:a+b}} }={{a}}$ et $f({{b}})=\\dfrac{ {{eval:b^2+a*b}} }{ {{eval:a+b}} }={{b}}$ : ${{a}}\\leqslantu_{k+1}\\leqslant{{b}}$."
+					"$f$ est croissante, donc $f({{a}})\\leqslant f(u_k)\\leqslant f({{b}})$.",
+					"$f({{a}})=\\dfrac{ {{eval:a^2+a*b}} }{ {{eval:a+b}} }={{a}}$ et $f({{b}})=\\dfrac{ {{eval:b^2+a*b}} }{ {{eval:a+b}} }={{b}}$ : ${{a}}\\leqslant u_{k+1}\\leqslant {{b}}$."
 				]
 			},
 			"hint": "$f$ est croissante : elle garde l'ordre. Calcule l'image de chaque borne."

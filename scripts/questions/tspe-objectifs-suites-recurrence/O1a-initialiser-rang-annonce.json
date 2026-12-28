@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant{{r}}$, $P(n)$ : « ${{b}}^n\\geqslant{{a}}n+{{c}}$ ».\n\nL'initialisation se fait au rang $?$.\n\nÀ ce rang, le membre de gauche vaut $?$ et le membre de droite vaut $?$.",
+			"statement": "Pour tout entier $n\\geqslant {{r}}$, on note $P(n)$ : « ${{b}}^n\\geqslant {{a}}n+{{c}}$ ». On veut démontrer par récurrence que toutes ces propriétés sont vraies.\n\nL'initialisation se fait au rang $?$.\n\nÀ ce rang, le membre de gauche vaut $?$ et le membre de droite vaut $?$.",
 			"variables": [
 				{
 					"name": "r",
@@ -83,14 +83,14 @@
 			],
 			"correction": {
 				"steps": [
-					"La propriété est annoncée pour $n\\geqslant{{r}}$ : on commence au rang ${{r}}$.",
-					"${{b}}^{ {{r}} }={{eval:b^r}}$ et ${{a}}\\times{{r}}+{{c}}={{eval:a*r+c}}$. Comme ${{eval:b^r}}\\geqslant{{eval:a*r+c}}$, $P({{r}})$ est vraie."
+					"La propriété est annoncée pour $n\\geqslant {{r}}$ : on commence au rang ${{r}}$.",
+					"${{b}}^{ {{r}} }={{eval:b^r}}$ et ${{a}}\\times{{r}}+{{c}}={{eval:a*r+c}}$. Comme ${{eval:b^r}}\\geqslant {{eval:a*r+c}}$, $P({{r}})$ est vraie."
 				]
 			},
 			"hint": "Cherche le premier entier pour lequel la propriété est annoncée, puis remplace $n$ par cet entier."
 		},
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant1$, $P(n)$ : « ${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$ ».\n\nL'initialisation se fait au rang $?$.\n\nÀ ce rang, la somme de gauche vaut $?$ et le membre de droite vaut $?$.",
+			"statement": "Pour tout entier $n\\geqslant 1$, on note $P(n)$ : « ${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$ ». On veut démontrer par récurrence que toutes ces propriétés sont vraies.\n\nL'initialisation se fait au rang $?$.\n\nÀ ce rang, la somme de gauche vaut $?$ et le membre de droite vaut $?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -147,7 +147,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La propriété est annoncée pour $n\\geqslant1$ : on commence au rang $1$.",
+					"La propriété est annoncée pour $n\\geqslant 1$ : on commence au rang $1$.",
 					"La somme n'a alors qu'un terme, ${{a}}$, et $\\dfrac{ {{a}}\\times1\\times2}{2}={{a}}$ : $P(1)$ est vraie."
 				]
 			},

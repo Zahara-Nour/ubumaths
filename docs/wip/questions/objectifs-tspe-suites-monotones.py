@@ -112,7 +112,7 @@ modele('O21b-monotone-non-bornee', T21 % 2, 'Monotone et non bornée.', 'TSPE-56
 COTE = 'La borne n\'est pas du côté vers lequel va la suite : elle ne l\'arrête pas.'
 modele('O21c-informations-insuffisantes', T21 % 3, 'Informations insuffisantes.', 'TSPE-384',
        [conclure('est croissante et que, ' + PT + '$u_n' + GE + '{{c}}$', 3, {0: COTE, 1: 'Elle pourrait être majorée, sans qu\'on le sache.', 2: 'La suite est croissante.'}, [C], ['Une suite croissante est toujours minorée par $u_0$ : on n\'apprend rien.', 'Par exemple, $n+{{c}}$ tend vers $+\\infty$ et ${{eval:c+1}}-\\dfrac{1}{n+1}$ converge.']),
-        conclure('vérifie, ' + PT + '$-{{c}}' + LE + 'u_n' + LE + '{{c}}$', 3, {0: 'On ne sait pas si la suite est monotone : elle peut osciller.', 1: 'La suite est majorée.', 2: 'La suite est minorée.'}, [C], ['La suite est bornée, mais on ne sait pas si elle est monotone.', 'Par exemple, ${{c}}\\times(-1)^n$ n\'a pas de limite, et $\\dfrac{ {{c}} }{n+1}$ converge.']),
+        conclure('vérifie, ' + PT + '$-{{c}}' + LE + 'u_n' + LE + '{{c}}$', 3, {0: 'On ne sait pas si la suite est monotone : elle peut osciller.', 1: 'La suite est majorée.', 2: 'La suite est minorée.'}, [var('c', '2..20')], ['La suite est bornée, mais on ne sait pas si elle est monotone.', 'Par exemple, ${{c}}\\times(-1)^n$ n\'a pas de limite, et $\\dfrac{ {{c}} }{n+1}$ converge.']),
         conclure('est décroissante et que, ' + PT + '$u_n' + LE + '{{c}}$', 3, {0: COTE, 1: 'La suite est décroissante.', 2: 'Elle pourrait être minorée, sans qu\'on le sache.'}, [C], ['Une suite décroissante est toujours majorée par $u_0$ : on n\'apprend rien.', 'Par exemple, ${{c}}-n$ tend vers $-\\infty$ et $\\dfrac{1}{n+1}+{{eval:c-1}}$ converge.'])],
        [{'c': 5}] * 3, delay=45)
 

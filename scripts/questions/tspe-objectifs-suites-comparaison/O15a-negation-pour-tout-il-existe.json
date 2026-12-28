@@ -3,7 +3,7 @@
 		"noeud": "Logique > Quantificateurs et négation > négation d'une proposition",
 		"point": "TSPE-302"
 	},
-	"title": "Écrire la négation d'une proposition : cas 1",
+	"title": "Écrire la négation d'une proposition à deux quantificateurs : cas 1",
 	"description": "« Pour tout…, il existe… ».",
 	"grades": ["T_SPE"],
 	"level": 1,

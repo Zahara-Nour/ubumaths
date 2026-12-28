@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_{n+1}=0{,}{{j}}u_n+{{b}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{eval:10*s}}\\leqslantu_n\\leqslant{{eval:10*t}}$.\n\nHérédité : on suppose que ${{eval:10*s}}\\leqslantu_k\\leqslant{{eval:10*t}}$. On en déduit : $?\\leqslantu_{k+1}\\leqslant?$",
+			"statement": "La suite $(u_n)$ vérifie, pour tout entier naturel $n$, $u_{n+1}=0{,}{{j}}u_n+{{b}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{eval:10*s}}\\leqslant u_n\\leqslant {{eval:10*t}}$.\n\nHérédité : on suppose que ${{eval:10*s}}\\leqslant u_k\\leqslant {{eval:10*t}}$. On en déduit : $?\\leqslant u_{k+1}\\leqslant ?$",
 			"variables": [
 				{
 					"name": "j",
@@ -68,9 +68,9 @@
 			],
 			"correction": {
 				"steps": [
-					"On multiplie par $0{,}{{j}}$, qui est positif : ${{eval:j*s}}\\leqslant0{,}{{j}}u_k\\leqslant{{eval:j*t}}$.",
-					"On ajoute ${{b}}$ : ${{eval:j*s+b}}\\leqslantu_{k+1}\\leqslant{{eval:j*t+b}}$.",
-					"Cet encadrement est contenu dans celui de $P(k+1)$ : ${{eval:10*s}}\\leqslantu_{k+1}\\leqslant{{eval:10*t}}$."
+					"On multiplie par $0{,}{{j}}$, qui est positif : ${{eval:j*s}}\\leqslant 0{,}{{j}}u_k\\leqslant {{eval:j*t}}$.",
+					"On ajoute ${{b}}$ : ${{eval:j*s+b}}\\leqslant u_{k+1}\\leqslant {{eval:j*t+b}}$.",
+					"Cet encadrement est contenu dans celui de $P(k+1)$ : ${{eval:10*s}}\\leqslant u_{k+1}\\leqslant {{eval:10*t}}$."
 				]
 			},
 			"hint": "Applique la même opération aux trois membres de l'encadrement supposé vrai."

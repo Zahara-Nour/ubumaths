@@ -30,12 +30,12 @@ def evolution(contexte, signe, hint):
     """`signe` : -1 baisse puis ajout, 1 hausse puis retrait."""
     juste, faux = ('1-p/100', '1+p/100') if signe < 0 else ('1+p/100', '1-p/100')
     ajout, contraire = ('{{q}}', '-{{q}}') if signe < 0 else ('-{{q}}', '{{q}}')
-    mot = 'reste' if signe < 0 else 'obtient'
+    mot = 'il reste' if signe < 0 else 'on obtient'
     return variation(contexte + REL, [P, Q],
                      [case('{{eval:%s;d}}' % juste, [err('{{eval:p/100;d}}', 'Part qui change', 'C\'est la part %s : il faut toute la quantité après l\'évolution.' % ('perdue' if signe < 0 else 'gagnée')),
                                                      err('{{eval:%s;d}}' % faux, 'Sens de l\'évolution', 'Relis l\'énoncé : est-ce une hausse ou une baisse ?')], acceptDecimal=True),
                       case(ajout, [err(contraire, 'Signe', 'Relis l\'énoncé : ce nombre est-il ajouté ou retiré ?')])],
-                     ['Après l\'évolution de ${{p}}~\\%%$, on %s ${{eval:%s;d}}u_n$.' % (mot, juste), '$u_{n+1}={{eval:%s;d}}u_n%s$.' % (juste, '+{{q}}' if signe < 0 else '-{{q}}')], hint)
+                     ['Après l\'évolution de ${{p}}~\\%%$, %s ${{eval:%s;d}}u_n$.' % (mot, juste), '$u_{n+1}={{eval:%s;d}}u_n%s$.' % (juste, '+{{q}}' if signe < 0 else '-{{q}}')], hint)
 
 
 H25A, H25B = 'Quand on enlève ${{p}}~\\%$, quel pourcentage reste-t-il ?', 'Quand on ajoute ${{p}}~\\%$, par quel nombre multiplie-t-on ? Un retrait est l\'ajout d\'un nombre négatif.'

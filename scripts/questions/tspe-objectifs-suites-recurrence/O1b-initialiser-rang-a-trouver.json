@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Pour tout entier naturel $n$, on note $P(n)$ : « ${{b}}^n\\geqslant{{a}}n+{{c}}$ ».\n\nOn a démontré que, pour tout entier $k\\geqslant1$, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nLe plus petit rang auquel on peut initialiser la récurrence est $?$.",
+			"statement": "Pour tout entier naturel $n$, on note $P(n)$ : « ${{b}}^n\\geqslant {{a}}n+{{c}}$ ».\n\nOn a démontré que, pour tout entier $k\\geqslant 1$, si $P(k)$ est vraie, alors $P(k+1)$ est vraie.\n\nLe plus petit rang auquel on peut initialiser la récurrence est $?$.",
 			"variables": [
 				{
 					"name": "b",
@@ -59,7 +59,7 @@
 			"correction": {
 				"steps": [
 					"Au rang ${{eval:r-1}}$ : ${{b}}^{ {{eval:r-1}} }={{eval:b^(r-1)}}<{{eval:a*(r-1)+c}}$, donc $P({{eval:r-1}})$ est fausse. Aux rangs plus petits aussi.",
-					"Au rang ${{r}}$ : ${{b}}^{ {{r}} }={{eval:b^r}}\\geqslant{{eval:a*r+c}}$, donc $P({{r}})$ est vraie : on initialise au rang ${{r}}$."
+					"Au rang ${{r}}$ : ${{b}}^{ {{r}} }={{eval:b^r}}\\geqslant {{eval:a*r+c}}$, donc $P({{r}})$ est vraie : on initialise au rang ${{r}}$."
 				]
 			},
 			"hint": "Calcule les deux membres pour $n=1$, $n=2$, $n=3$…, jusqu'à ce que l'inégalité soit vraie."
