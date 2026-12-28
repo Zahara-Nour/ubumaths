@@ -5,7 +5,7 @@
 - **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
 - **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; les quatre premiers groupes (n° 1 à 22) sont
   validés, « Espérance, variance et écart type » suit, puis « Simulations avec Python ».
-- **En attente de David** : rien.
+- **En attente de David** : valider les paquets du groupe « Espérance, variance et écart type » (n° 23 à 29).
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -186,3 +186,26 @@ Terminale (Préparation) : les 13 nouveaux se créent à côté.
 22. Compléter une loi
     - M'entraîner : `b83f1392`, `f3addbe3`, `7e9b9b32`.
     - Me tester, **2 à créer** : une probabilité manque ; plusieurs s'écrivent avec p (p, 2p, 3p…).
+
+**Espérance, variance et écart type : proposé le 2026-12-28, à valider.** Beaucoup de modèles existants ne posent qu'un
+type de question, sans indice écrit : ils servent tels quels dans « Me tester ». 4 à créer.
+
+23. Calculer une espérance
+    - M'entraîner : `52798214`, `8354a0e7`, `6fbc355c`, `eafd17a1`.
+    - Me tester : loi donnée, `8354a0e7` ; loi à trouver, `6fbc355c` ; mise à retirer, `eafd17a1`. Rien à créer.
+24. Dire ce que signifie une espérance
+    - M'entraîner et me tester : `a3f92832`. Rien à créer.
+25. Espérance de aX + b
+    - M'entraîner : `30594039`, `0417223e` (v3 : retrouver E(X), au-delà de l'objectif).
+    - Me tester, **2 à créer** : Y = aX + b donnée ; situation concrète où l'élève trouve lui-même a et b.
+26. Jeu favorable, équitable ou défavorable
+    - M'entraîner : `ee179d98`, `0718f490`.
+    - Me tester, **1 à créer** : calculer E(G), puis conclure (`0718f490` seul se devine une fois sur trois).
+27. Mise ou prix qui rend un jeu équitable
+    - M'entraîner : `a447767a`, `ad555cb1`, `36f37a30`, `d9f62237` (ces deux-là demandent aussi une espérance).
+    - Me tester : la mise, `ad555cb1` ; **1 à créer** : le prix qui annule le bénéfice moyen (d'après v2 de `36f37a30`).
+28. Variance
+    - M'entraîner : `2af6296f`, `58c55bba` (König-Huygens).
+    - Me tester : `2af6296f`, toute méthode. Rien à créer.
+29. Écart type
+    - M'entraîner et me tester : `bad86bec` (valeur exacte), `35ad8891` (valeur arrondie). Rien à créer.
