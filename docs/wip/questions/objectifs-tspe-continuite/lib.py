@@ -6,7 +6,7 @@ def _ev(x,d):
     x=x.replace('^','**').replace('&&',' and ').replace('||',' or ')
     env={k:(F(v) if re.fullmatch(r'-?\d+',str(v)) else v) for k,v in d.items()}
     env.update(abs=abs,min=min,max=max,gcd=lambda a,b:math.gcd(int(a),int(b)),
-      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b)
+      sign=lambda a:(a>0)-(a<0),mod=lambda a,b:a%b,exp=lambda a:math.exp(a),round=round)
     x=re.sub(r'(?<![\w.])(\d+)(?![\w.])',r'F(\1)',x); env['F']=F
     return eval(x,env)
 def tex(v):
@@ -60,20 +60,22 @@ def _complet(v,d):
     for k,e in v['vs'].items():
         if e.startswith('eval:'): d[k]=tex(_ev(e[5:],d))
     return d
-def _bon(v,d):
+def _bon(v,d,souple=False):
     if not all(_ev(c,d) for c in v['conds']): return False
     for n,b in enumerate(v['blanks']):
         j=v['justes'][n] if v['justes'] else res(b['expectedAnswer'],d)
         l=[res(x['answer'],d) for x in b.get('expectedErrors',[])]
-        if len(set(l+[j]))<len(l)+1: return False
+        if len(set(l+[j]))<len(l)+(0 if souple else 1): return False
     return True
 def tirage(v,fich,i):
     d=_complet(v,v['draw']) if all(k in v['draw'] or e.startswith('eval:') for k,e in v['vs'].items()) else None
     if d and _bon(v,d): return d
     h=random.Random(fich+str(i))
-    for _ in range(3000):
-        d=_complet(v,{k:h.choice(_plage(e)) for k,e in v['vs'].items() if not e.startswith('eval:')})
-        if _bon(v,d): return d
+    # souple : une erreur prévue peut coïncider avec la bonne réponse de ce tirage (réponses 0, 1, 2)
+    for souple in (False,True):
+        for _ in range(1500):
+            d=_complet(v,{k:h.choice(_plage(e)) for k,e in v['vs'].items() if not e.startswith('eval:')})
+            if _bon(v,d,souple): return d
     raise Exception(('aucun tirage valable',fich,i))
 def M(dossier,fich,titre,desc,noeud,point,level,delay,vars_):
     out={'rangement':{'noeud':'Fonctions > Continuité'+noeud if not noeud.startswith('=') else noeud[1:],'point':point},
@@ -83,18 +85,20 @@ def M(dossier,fich,titre,desc,noeud,point,level,delay,vars_):
         d=tirage(v,fich,i)
         manque=[k for k in v['vs'] if k not in d and k!='x']; assert not manque,(fich,i,manque)
         justes=v['justes'] or [res(b['expectedAnswer'],d) for b in v['blanks']]
-        assert len(justes)==len(v['blanks']) and all(justes),(fich,i,justes)
+        assert (len(justes)==len(v['blanks']) or not v['blanks']) and all(justes),(fich,i,justes)
         dd={k:x for k,x in d.items()}
         spec=lambda de,a,ex:out['testSpecs'].append({'description':de,'variationIndex':i,'variables':dd,'answers':a,'expected':ex})
         spec('juste',justes,{'status':'correct'})
         for n,b in enumerate(v['blanks']):
             for x in b.get('expectedErrors',[]):
                 a=res(x['answer'],d)
-                if a==justes[n]: raise Exception(('erreur = juste',fich,i,n,x['label']))
-                if ';' in justes[n]: a=justes[n]+';'+a
+                if a==justes[n]: continue
+                if ';' in justes[n] and 'answerKind' not in b: a=justes[n]+';'+a
                 m=res(x['message'],d); m=MSG.get(m,m)
                 spec(x['label']+(' (case %d)'%(n+1) if len(justes)>1 else ''),justes[:n]+[a]+justes[n+1:],{'status':'incorrect','expectedErrorMessage':m})
         for de,a in v['extra']: spec(de,a,{'status':'incorrect'})
+    for w in out['variations']:
+        if not w['blanks']: del w['blanks']  # étiquettes à ranger : pas de case écrite
     p=RACINE+dossier; os.makedirs(p,exist_ok=True)
     # garder l'id deja ecrit
     f=p+'/'+fich+'.json'

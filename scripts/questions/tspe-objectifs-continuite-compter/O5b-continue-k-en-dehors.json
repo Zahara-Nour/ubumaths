@@ -1,0 +1,327 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-428"
+	},
+	"title": "Dire si une équation a forcément une solution : cas 2",
+	"description": "k en dehors des valeurs aux bornes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ est continue sur $\\left[{{a}}\\,;{{b}}\\right]$, avec $f({{a}})={{y}}$ et $f({{b}})={{z}}$.\n\nL'équation $f(x)={{k}}$ :\n\n```choix\nmelanger: non\n- a exactement une solution dans $\\left[{{a}}\\,;{{b}}\\right]$\n- a au moins une solution dans $\\left[{{a}}\\,;{{b}}\\right]$, mais on ne peut pas dire combien\n- n'a aucune solution dans $\\left[{{a}}\\,;{{b}}\\right]$\n- peut avoir ou non une solution dans $\\left[{{a}}\\,;{{b}}\\right]$ : on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..0"
+				},
+				{
+					"name": "l",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+l"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y",
+					"expression": "eval:k-w*p"
+				},
+				{
+					"name": "z",
+					"expression": "eval:k-w*(p+q)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Exactement une",
+							"message": "${{k}}$ n'est pas compris entre ${{y}}$ et ${{z}}$ : le théorème ne s'applique pas."
+						},
+						{
+							"answer": "1",
+							"label": "Au moins une",
+							"message": "${{k}}$ n'est pas compris entre ${{y}}$ et ${{z}}$ : le théorème ne s'applique pas."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune solution",
+							"message": "Entre les deux bornes, $f$ peut {{if:w>0|monter plus haut que ${{y}}$ et ${{z}}$|descendre plus bas que ${{y}}$ et ${{z}}$}}, car on ne connaît pas ses variations."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}$ n'est pas compris entre ${{y}}$ et ${{z}}$ : le théorème des valeurs intermédiaires ne s'applique pas.",
+					"Mais on ne connaît pas les variations de $f$ : elle peut atteindre ${{k}}$ entre les bornes, ou non."
+				]
+			},
+			"hint": "Trois questions : $f$ est-elle continue ? le nombre cherché est-il entre les valeurs aux bornes ? $f$ est-elle strictement monotone ?"
+		},
+		{
+			"statement": "Une fonction $f$ est continue et strictement {{if:w>0|croissante|décroissante}} sur $\\left[{{a}}\\,;{{b}}\\right]$, avec $f({{a}})={{y}}$ et $f({{b}})={{z}}$.\n\nL'équation $f(x)={{k}}$ :\n\n```choix\nmelanger: non\n- a exactement une solution dans $\\left[{{a}}\\,;{{b}}\\right]$\n- a au moins une solution dans $\\left[{{a}}\\,;{{b}}\\right]$, mais on ne peut pas dire combien\n- n'a aucune solution dans $\\left[{{a}}\\,;{{b}}\\right]$\n- peut avoir ou non une solution dans $\\left[{{a}}\\,;{{b}}\\right]$ : on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..0"
+				},
+				{
+					"name": "l",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+l"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..5"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				},
+				{
+					"name": "y",
+					"expression": "eval:k+w*(p-s*(2*p+q))"
+				},
+				{
+					"name": "z",
+					"expression": "eval:y+w*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Exactement une",
+							"message": "${{k}}$ n'est pas compris entre ${{y}}$ et ${{z}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Au moins une",
+							"message": "${{k}}$ n'est pas compris entre ${{y}}$ et ${{z}}$."
+						},
+						{
+							"answer": "3",
+							"label": "On ne peut pas savoir",
+							"message": "$f$ est strictement monotone : elle ne prend que des valeurs comprises entre ${{y}}$ et ${{z}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est strictement monotone : sur $\\left[{{a}}\\,;{{b}}\\right]$, elle ne prend que des valeurs comprises entre ${{y}}$ et ${{z}}$.",
+					"${{k}}$ n'est pas entre ces deux nombres : il n'y a aucune solution."
+				]
+			},
+			"hint": "Trois questions : $f$ est-elle continue ? le nombre cherché est-il entre les valeurs aux bornes ? $f$ est-elle strictement monotone ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"l": "4",
+				"k": "0",
+				"p": "2",
+				"q": "3",
+				"w": "-1",
+				"b": "2",
+				"y": "2",
+				"z": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exactement une",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"l": "4",
+				"k": "0",
+				"p": "2",
+				"q": "3",
+				"w": "-1",
+				"b": "2",
+				"y": "2",
+				"z": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0$ n'est pas compris entre $2$ et $5$ : le théorème ne s'applique pas."
+			}
+		},
+		{
+			"description": "Au moins une",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"l": "4",
+				"k": "0",
+				"p": "2",
+				"q": "3",
+				"w": "-1",
+				"b": "2",
+				"y": "2",
+				"z": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0$ n'est pas compris entre $2$ et $5$ : le théorème ne s'applique pas."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"l": "4",
+				"k": "0",
+				"p": "2",
+				"q": "3",
+				"w": "-1",
+				"b": "2",
+				"y": "2",
+				"z": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre les deux bornes, $f$ peut descendre plus bas que $2$ et $5$, car on ne connaît pas ses variations."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"l": "3",
+				"k": "-3",
+				"p": "3",
+				"q": "1",
+				"w": "1",
+				"s": "1",
+				"b": "1",
+				"y": "-7",
+				"z": "-6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exactement une",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"l": "3",
+				"k": "-3",
+				"p": "3",
+				"q": "1",
+				"w": "1",
+				"s": "1",
+				"b": "1",
+				"y": "-7",
+				"z": "-6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-3$ n'est pas compris entre $-7$ et $-6$."
+			}
+		},
+		{
+			"description": "Au moins une",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"l": "3",
+				"k": "-3",
+				"p": "3",
+				"q": "1",
+				"w": "1",
+				"s": "1",
+				"b": "1",
+				"y": "-7",
+				"z": "-6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-3$ n'est pas compris entre $-7$ et $-6$."
+			}
+		},
+		{
+			"description": "On ne peut pas savoir",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"l": "3",
+				"k": "-3",
+				"p": "3",
+				"q": "1",
+				"w": "1",
+				"s": "1",
+				"b": "1",
+				"y": "-7",
+				"z": "-6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : elle ne prend que des valeurs comprises entre $-7$ et $-6$."
+			}
+		}
+	]
+}

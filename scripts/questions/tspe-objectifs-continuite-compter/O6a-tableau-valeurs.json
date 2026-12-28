@@ -1,0 +1,394 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-429"
+	},
+	"title": "Trouver le nombre de solutions dans un tableau de variations : cas 1",
+	"description": "Tableau avec des valeurs seulement.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x4}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{x2}}, {{x3}}, {{x4}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{x2}}: {{y2}}, {{if:w>0|top|bottom}}\n  {{x3}}: {{y3}}, {{if:w>0|bottom|top}}\n  {{x4}}: {{y4}}, {{if:w>0|top|bottom}}\n```\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-6..-4"
+				},
+				{
+					"name": "x2",
+					"expression": "-3..-1"
+				},
+				{
+					"name": "x3",
+					"expression": "0..2"
+				},
+				{
+					"name": "x4",
+					"expression": "3..6"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y1",
+					"expression": "-4..2"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "2..8"
+				},
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "-5..6"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:y1+w*p"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:y2-w*q"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:y3+w*r"
+				},
+				{
+					"name": "s1",
+					"expression": "eval:sign((k-y1)*(k-y2))"
+				},
+				{
+					"name": "s2",
+					"expression": "eval:sign((k-y2)*(k-y3))"
+				},
+				{
+					"name": "s3",
+					"expression": "eval:sign((k-y3)*(k-y4))"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(3-s1-s2-s3)/2"
+				}
+			],
+			"conditions": ["s1 != 0", "s2 != 0", "s3 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Nombre de flèches",
+							"message": "C'est le nombre de flèches : pour chacune, vérifie que ${{k}}$ est entre ses deux valeurs."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "Traite toutes les flèches, puis additionne les solutions."
+						},
+						{
+							"answer": "0",
+							"label": "Bornes seules",
+							"message": "Regarde aussi les valeurs écrites au milieu du tableau."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{x1}}\\,;{{x2}}\\right]$, $f$ va de ${{y1}}$ à ${{y2}}$ : {{if:s1<0|une solution|aucune solution}}.",
+					"Sur $\\left[{{x2}}\\,;{{x3}}\\right]$, $f$ va de ${{y2}}$ à ${{y3}}$ : {{if:s2<0|une solution|aucune solution}}.",
+					"Sur $\\left[{{x3}}\\,;{{x4}}\\right]$, $f$ va de ${{y3}}$ à ${{y4}}$ : {{if:s3<0|une solution|aucune solution}}.",
+					"En tout : ${{n}}$."
+				]
+			},
+			"hint": "Traite chaque flèche séparément : ${{k}}$ est-il entre les deux valeurs de la flèche ? Puis additionne."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x3}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{x2}}, {{x3}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{x2}}: {{y2}}, {{if:w>0|top|bottom}}\n  {{x3}}: {{y3}}, {{if:w>0|bottom|top}}\n```\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-6..-4"
+				},
+				{
+					"name": "x2",
+					"expression": "-3..-1"
+				},
+				{
+					"name": "x3",
+					"expression": "0..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y1",
+					"expression": "-4..3"
+				},
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "-6..6"
+				},
+				{
+					"name": "y2",
+					"expression": "eval:y1+w*p"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:y2-w*q"
+				},
+				{
+					"name": "s1",
+					"expression": "eval:sign((k-y1)*(k-y2))"
+				},
+				{
+					"name": "s2",
+					"expression": "eval:sign((k-y2)*(k-y3))"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(2-s1-s2)/2"
+				}
+			],
+			"conditions": ["s1 != 0", "s2 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre de flèches",
+							"message": "C'est le nombre de flèches : pour chacune, vérifie que ${{k}}$ est entre ses deux valeurs."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "Traite toutes les flèches, puis additionne les solutions."
+						},
+						{
+							"answer": "0",
+							"label": "Bornes seules",
+							"message": "Regarde aussi la valeur écrite au milieu du tableau."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{x1}}\\,;{{x2}}\\right]$, $f$ va de ${{y1}}$ à ${{y2}}$ : {{if:s1<0|une solution|aucune solution}}.",
+					"Sur $\\left[{{x2}}\\,;{{x3}}\\right]$, $f$ va de ${{y2}}$ à ${{y3}}$ : {{if:s2<0|une solution|aucune solution}}.",
+					"En tout : ${{n}}$."
+				]
+			},
+			"hint": "Traite chaque flèche séparément : ${{k}}$ est-il entre les deux valeurs de la flèche ? Puis additionne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-4",
+				"x2": "-3",
+				"x3": "1",
+				"x4": "3",
+				"w": "-1",
+				"y1": "-2",
+				"p": "6",
+				"q": "8",
+				"r": "2",
+				"k": "-1",
+				"y2": "-8",
+				"y3": "0",
+				"y4": "-2",
+				"s1": "1",
+				"s2": "-1",
+				"s3": "-1",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre de flèches",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-4",
+				"x2": "-3",
+				"x3": "1",
+				"x4": "3",
+				"w": "-1",
+				"y1": "-2",
+				"p": "6",
+				"q": "8",
+				"r": "2",
+				"k": "-1",
+				"y2": "-8",
+				"y3": "0",
+				"y4": "-2",
+				"s1": "1",
+				"s2": "-1",
+				"s3": "-1",
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de flèches : pour chacune, vérifie que $-1$ est entre ses deux valeurs."
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-4",
+				"x2": "-3",
+				"x3": "1",
+				"x4": "3",
+				"w": "-1",
+				"y1": "-2",
+				"p": "6",
+				"q": "8",
+				"r": "2",
+				"k": "-1",
+				"y2": "-8",
+				"y3": "0",
+				"y4": "-2",
+				"s1": "1",
+				"s2": "-1",
+				"s3": "-1",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Traite toutes les flèches, puis additionne les solutions."
+			}
+		},
+		{
+			"description": "Bornes seules",
+			"variationIndex": 0,
+			"variables": {
+				"x1": "-4",
+				"x2": "-3",
+				"x3": "1",
+				"x4": "3",
+				"w": "-1",
+				"y1": "-2",
+				"p": "6",
+				"q": "8",
+				"r": "2",
+				"k": "-1",
+				"y2": "-8",
+				"y3": "0",
+				"y4": "-2",
+				"s1": "1",
+				"s2": "-1",
+				"s3": "-1",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde aussi les valeurs écrites au milieu du tableau."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-6",
+				"x2": "-2",
+				"x3": "2",
+				"w": "-1",
+				"y1": "-1",
+				"p": "6",
+				"q": "5",
+				"k": "-3",
+				"y2": "-7",
+				"y3": "-2",
+				"s1": "-1",
+				"s2": "-1",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-6",
+				"x2": "-2",
+				"x3": "2",
+				"w": "-1",
+				"y1": "-1",
+				"p": "6",
+				"q": "5",
+				"k": "-3",
+				"y2": "-7",
+				"y3": "-2",
+				"s1": "-1",
+				"s2": "-1",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Traite toutes les flèches, puis additionne les solutions."
+			}
+		},
+		{
+			"description": "Bornes seules",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-6",
+				"x2": "-2",
+				"x3": "2",
+				"w": "-1",
+				"y1": "-1",
+				"p": "6",
+				"q": "5",
+				"k": "-3",
+				"y2": "-7",
+				"y3": "-2",
+				"s1": "-1",
+				"s2": "-1",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde aussi la valeur écrite au milieu du tableau."
+			}
+		}
+	]
+}

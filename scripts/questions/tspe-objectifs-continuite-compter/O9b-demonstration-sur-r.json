@@ -1,0 +1,112 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Remettre une démonstration dans l'ordre : cas 2",
+	"description": "Sur ℝ, avec les limites.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer que l'équation $x^3+x=7$ a une unique solution dans $\\mathbb{R}$. On note $f(x)=x^3+x$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $f$ est dérivable, donc continue, sur $\\mathbb{R}$.\n- On peut donc dériver : pour tout réel $x$, $f'(x)=3x^2+1>0$.\n- La dérivée est strictement positive, donc $f$ est strictement croissante sur $\\mathbb{R}$.\n- Comme $f$ est strictement croissante, elle va de $\\displaystyle\\lim_{x\\to -\\infty}f(x)=-\\infty$ à $\\displaystyle\\lim_{x\\to +\\infty}f(x)=+\\infty$ : le nombre $7$ est compris entre ces deux limites.\n- D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=7$ a une unique solution dans $\\mathbb{R}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Dériver demande d'abord que la fonction soit dérivable ; elle est alors continue.",
+					"Le signe de la dérivée donne la stricte monotonie.",
+					"On situe ensuite la valeur cherchée, puis on conclut avec les trois hypothèses."
+				]
+			},
+			"hint": "Pour lire les valeurs prises par la fonction, il faut connaître ses variations ; pour connaître ses variations, il faut dériver."
+		},
+		{
+			"statement": "On veut démontrer que l'équation $-x^3-4x=3$ a une unique solution dans $\\mathbb{R}$. On note $f(x)=-x^3-4x$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $f$ est dérivable, donc continue, sur $\\mathbb{R}$.\n- On peut donc dériver : pour tout réel $x$, $f'(x)=-3x^2-4<0$.\n- La dérivée est strictement négative, donc $f$ est strictement décroissante sur $\\mathbb{R}$.\n- Comme $f$ est strictement décroissante, elle va de $\\displaystyle\\lim_{x\\to -\\infty}f(x)=+\\infty$ à $\\displaystyle\\lim_{x\\to +\\infty}f(x)=-\\infty$ : le nombre $3$ est compris entre ces deux limites.\n- D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=3$ a une unique solution dans $\\mathbb{R}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Dériver demande d'abord que la fonction soit dérivable ; elle est alors continue.",
+					"Le signe de la dérivée donne la stricte monotonie.",
+					"On situe ensuite la valeur cherchée, puis on conclut avec les trois hypothèses."
+				]
+			},
+			"hint": "Pour lire les valeurs prises par la fonction, il faut connaître ses variations ; pour connaître ses variations, il faut dériver."
+		},
+		{
+			"statement": "On veut démontrer que l'équation $\\mathrm{e}^x+2x=-1$ a une unique solution dans $\\mathbb{R}$. On note $f(x)=\\mathrm{e}^x+2x$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $f$ est dérivable, donc continue, sur $\\mathbb{R}$.\n- On peut donc dériver : pour tout réel $x$, $f'(x)=\\mathrm{e}^x+2>0$.\n- La dérivée est strictement positive, donc $f$ est strictement croissante sur $\\mathbb{R}$.\n- Comme $f$ est strictement croissante, elle va de $\\displaystyle\\lim_{x\\to -\\infty}f(x)=-\\infty$ à $\\displaystyle\\lim_{x\\to +\\infty}f(x)=+\\infty$ : le nombre $-1$ est compris entre ces deux limites.\n- D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=-1$ a une unique solution dans $\\mathbb{R}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Dériver demande d'abord que la fonction soit dérivable ; elle est alors continue.",
+					"Le signe de la dérivée donne la stricte monotonie.",
+					"On situe ensuite la valeur cherchée, puis on conclut avec les trois hypothèses."
+				]
+			},
+			"hint": "Pour lire les valeurs prises par la fonction, il faut connaître ses variations ; pour connaître ses variations, il faut dériver."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux étapes échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "1", "0", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

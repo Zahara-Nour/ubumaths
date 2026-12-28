@@ -1,0 +1,411 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-429"
+	},
+	"title": "Trouver pour quelles valeurs de k une équation a un nombre donné de solutions : cas 2",
+	"description": "Deux solutions, avec une limite finie.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{L}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  +inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n```\n\nL'équation $f(x)=k$ a exactement deux solutions pour $k\\in ?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-4..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "L",
+					"expression": "-5..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "eval:L+w*h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|]{{L}};{{m}}[|]{{m}};{{L}}[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|[{{L}};{{m}}[|]{{m}};{{L}}]}}",
+							"label": "Limite comprise",
+							"message": "${{L}}$ est une limite : $f$ ne l'atteint pas de ce côté."
+						},
+						{
+							"answer": "{{if:w>0|]{{L}};{{m}}]|[{{m}};{{L}}[}}",
+							"label": "Extremum compris",
+							"message": "Pour $k={{m}}$, l'équation a une seule solution : regarde les bornes de ton intervalle."
+						},
+						{
+							"answer": "{{if:w>0|]-\\infty;{{m}}[|]{{m}};+\\infty[}}",
+							"label": "Une flèche oubliée",
+							"message": "L'une des flèches part de la limite ${{L}}$ : elle ne passe pas par toutes ces valeurs."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une flèche prend les valeurs entre ${{L}}$ et ${{m}}$, sans atteindre la limite ${{L}}$ ; l'autre prend toutes les valeurs {{if:w>0|inférieures|supérieures}} ou égales à ${{m}}$.",
+					"Pour $k={{m}}$, la seule solution est $x={{c}}$.",
+					"Donc $k\\in {{if:w>0|\\left]{{L}}\\,;{{m}}\\right[|\\left]{{m}}\\,;{{L}}\\right[}}$."
+				]
+			},
+			"hint": "Imagine une droite horizontale à la hauteur $k$ : combien de fois coupe-t-elle la courbe quand tu la fais monter ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  +inf: {{L}}, {{if:w>0|bottom|top}}\n```\n\nL'équation $f(x)=k$ a exactement deux solutions pour $k\\in ?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-4..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "L",
+					"expression": "-5..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "eval:L+w*h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|]{{L}};{{m}}[|]{{m}};{{L}}[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|[{{L}};{{m}}[|]{{m}};{{L}}]}}",
+							"label": "Limite comprise",
+							"message": "${{L}}$ est une limite : $f$ ne l'atteint pas de ce côté."
+						},
+						{
+							"answer": "{{if:w>0|]{{L}};{{m}}]|[{{m}};{{L}}[}}",
+							"label": "Extremum compris",
+							"message": "Pour $k={{m}}$, l'équation a une seule solution : regarde les bornes de ton intervalle."
+						},
+						{
+							"answer": "{{if:w>0|]-\\infty;{{m}}[|]{{m}};+\\infty[}}",
+							"label": "Une flèche oubliée",
+							"message": "L'une des flèches part de la limite ${{L}}$ : elle ne passe pas par toutes ces valeurs."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une flèche prend les valeurs entre ${{L}}$ et ${{m}}$, sans atteindre la limite ${{L}}$ ; l'autre prend toutes les valeurs {{if:w>0|inférieures|supérieures}} ou égales à ${{m}}$.",
+					"Pour $k={{m}}$, la seule solution est $x={{c}}$.",
+					"Donc $k\\in {{if:w>0|\\left]{{L}}\\,;{{m}}\\right[|\\left]{{m}}\\,;{{L}}\\right[}}$."
+				]
+			},
+			"hint": "Imagine une droite horizontale à la hauteur $k$ : combien de fois coupe-t-elle la courbe quand tu la fais monter ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x0}}\\,;+\\infty\\right[$.\n\n```variation\nvariable: x\ndomain: {{x0}}, {{c}}, +inf\n\nvariation: f(x)\n  {{x0}}: {{y}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  +inf: {{L}}, {{if:w>0|bottom|top}}\n```\n\nL'équation $f(x)=k$ a exactement deux solutions pour $k\\in ?$.",
+			"variables": [
+				{
+					"name": "x0",
+					"expression": "-4..0"
+				},
+				{
+					"name": "l",
+					"expression": "1..5"
+				},
+				{
+					"name": "c",
+					"expression": "eval:x0+l"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "L",
+					"expression": "-4..4"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:L+w*s"
+				},
+				{
+					"name": "m",
+					"expression": "eval:L+w*(s+h)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|[{{y}};{{m}}[|]{{m}};{{y}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|]{{L}};{{m}}[|]{{m}};{{L}}[}}",
+							"label": "Première flèche oubliée",
+							"message": "La première flèche part de ${{y}}$ : elle ne passe pas par toutes ces valeurs."
+						},
+						{
+							"answer": "{{if:w>0|]{{y}};{{m}}[|]{{m}};{{y}}[}}",
+							"label": "Borne exclue à tort",
+							"message": "Pour $k={{y}}$, la première flèche donne la solution $x={{x0}}$ : compte bien."
+						},
+						{
+							"answer": "{{if:w>0|[{{y}};{{m}}]|[{{m}};{{y}}]}}",
+							"label": "Extremum compris",
+							"message": "Pour $k={{m}}$, l'équation a une seule solution : regarde les bornes de ton intervalle."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première flèche va de ${{y}}$ à ${{m}}$, valeurs comprises ; la deuxième va de ${{m}}$ vers la limite ${{L}}$ et passe aussi par ces valeurs.",
+					"Pour $k={{y}}$ : deux solutions, dont $x={{x0}}$. Pour $k={{m}}$ : une seule.",
+					"Donc $k\\in {{if:w>0|\\left[{{y}}\\,;{{m}}\\right[|\\left]{{m}}\\,;{{y}}\\right]}}$."
+				]
+			},
+			"hint": "Imagine une droite horizontale à la hauteur $k$ : combien de fois coupe-t-elle la courbe quand tu la fais monter ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"w": "-1",
+				"L": "3",
+				"h": "4",
+				"m": "-1"
+			},
+			"answers": ["]-1;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite comprise",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"w": "-1",
+				"L": "3",
+				"h": "4",
+				"m": "-1"
+			},
+			"answers": ["]-1;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3$ est une limite : $f$ ne l'atteint pas de ce côté."
+			}
+		},
+		{
+			"description": "Extremum compris",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"w": "-1",
+				"L": "3",
+				"h": "4",
+				"m": "-1"
+			},
+			"answers": ["[-1;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $k = -1$, l'équation a une seule solution : regarde les bornes de ton intervalle."
+			}
+		},
+		{
+			"description": "Une flèche oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"w": "-1",
+				"L": "3",
+				"h": "4",
+				"m": "-1"
+			},
+			"answers": ["]-1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'une des flèches part de la limite $3$ : elle ne passe pas par toutes ces valeurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"w": "1",
+				"L": "1",
+				"h": "7",
+				"m": "8"
+			},
+			"answers": ["]1;8["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite comprise",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"w": "1",
+				"L": "1",
+				"h": "7",
+				"m": "8"
+			},
+			"answers": ["[1;8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1$ est une limite : $f$ ne l'atteint pas de ce côté."
+			}
+		},
+		{
+			"description": "Extremum compris",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"w": "1",
+				"L": "1",
+				"h": "7",
+				"m": "8"
+			},
+			"answers": ["]1;8]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $k = 8$, l'équation a une seule solution : regarde les bornes de ton intervalle."
+			}
+		},
+		{
+			"description": "Une flèche oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"w": "1",
+				"L": "1",
+				"h": "7",
+				"m": "8"
+			},
+			"answers": ["]-\\infty;8["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'une des flèches part de la limite $1$ : elle ne passe pas par toutes ces valeurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-3",
+				"l": "1",
+				"w": "1",
+				"L": "-1",
+				"s": "1",
+				"h": "5",
+				"c": "-2",
+				"y": "0",
+				"m": "5"
+			},
+			"answers": ["[0;5["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Première flèche oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-3",
+				"l": "1",
+				"w": "1",
+				"L": "-1",
+				"s": "1",
+				"h": "5",
+				"c": "-2",
+				"y": "0",
+				"m": "5"
+			},
+			"answers": ["]-1;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première flèche part de $0$ : elle ne passe pas par toutes ces valeurs."
+			}
+		},
+		{
+			"description": "Borne exclue à tort",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-3",
+				"l": "1",
+				"w": "1",
+				"L": "-1",
+				"s": "1",
+				"h": "5",
+				"c": "-2",
+				"y": "0",
+				"m": "5"
+			},
+			"answers": ["]0;5["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $k = 0$, la première flèche donne la solution $x = -3$ : compte bien."
+			}
+		},
+		{
+			"description": "Extremum compris",
+			"variationIndex": 2,
+			"variables": {
+				"x0": "-3",
+				"l": "1",
+				"w": "1",
+				"L": "-1",
+				"s": "1",
+				"h": "5",
+				"c": "-2",
+				"y": "0",
+				"m": "5"
+			},
+			"answers": ["[0;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $k = 5$, l'équation a une seule solution : regarde les bornes de ton intervalle."
+			}
+		}
+	]
+}
