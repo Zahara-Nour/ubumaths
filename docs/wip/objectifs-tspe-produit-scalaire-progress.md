@@ -1,0 +1,89 @@
+---
+title: Objectifs de « Mesurer l'espace : le produit scalaire » (Tle spé)
+date: 2026-12-28
+status: en cours
+---
+
+# Objectifs du chapitre « Mesurer l'espace : le produit scalaire » (Tle spé)
+
+## Reprendre ici
+
+- **État** : relevé en prod fait ; liste de 28 objectifs proposée à David, **pas encore validée**.
+- **Prochaine action** : après sa réponse, étape 2, les deux paquets, groupe par groupe.
+- **En attente de David** : validation de la liste (étape 1).
+- **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
+  les découper sur place.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
+
+Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
+[vecteurs de l'espace](../archive/wip/objectifs-tspe-vecteurs-de-l-espace-progress.md).
+
+## Relevé en prod (2026-12-28)
+
+- Un seul modèle de chapitre : `88ac2990-d8e7-4651-b875-940a5a558737`, en brouillon, aucune classe liée, aucun document,
+  25 séries, aucun objectif, 32 points du programme (28 attendus, 4 approfondissements).
+
+## Étape 1 : la liste (proposée le 2026-12-28, en attente de validation)
+
+**Calculer un produit scalaire**
+
+1. Calculer un produit scalaire avec des longueurs et un angle
+2. Calculer un produit scalaire sur une figure (cube, pavé, tétraèdre)
+3. Calculer un produit scalaire avec les règles de calcul
+4. Calculer la norme d'une somme ou d'une différence de vecteurs
+5. Calculer un produit scalaire à partir de normes
+6. Choisir l'expression du produit scalaire adaptée aux données
+
+**Dans un repère orthonormé**
+
+7. Dire si une base ou un repère de l'espace est orthonormé
+8. Calculer un produit scalaire avec des coordonnées
+9. Calculer la norme d'un vecteur avec ses coordonnées
+10. Calculer la distance entre deux points avec leurs coordonnées
+
+**Droites et plans orthogonaux**
+
+11. Dire si deux vecteurs de l'espace sont orthogonaux
+12. Trouver une coordonnée inconnue pour obtenir une orthogonalité
+13. Dire si deux droites de l'espace sont orthogonales
+14. Dire si une droite est orthogonale à un plan
+15. Choisir la démarche pour démontrer une orthogonalité
+16. Remettre dans l'ordre la démonstration d'une orthogonalité
+
+**Vecteur normal et plans**
+
+17. Dire si un vecteur est normal à un plan
+18. Dire si un point appartient à un plan donné par un point et un vecteur normal
+19. Dire si deux plans sont perpendiculaires
+20. Reconnaître un ensemble de points de l'espace (plan médiateur, plan, sphère)
+
+**Projeté orthogonal et distances**
+
+21. Trouver le projeté orthogonal d'un point sur une droite ou sur un plan, dans un solide
+22. Calculer la distance d'un point à une droite
+23. Calculer la distance d'un point à un plan
+24. Remettre dans l'ordre les étapes du calcul d'une distance
+
+**Angles, longueurs, aires et volumes**
+
+25. Calculer un angle dans l'espace
+26. Calculer une longueur dans un solide
+27. Calculer une aire ou un volume dans l'espace
+28. Choisir la démarche pour calculer un angle, une longueur, une distance ou une aire
+
+### Points du programme
+
+| Objectifs | Points (TSPE-)               |
+| --------- | ---------------------------- |
+| 1 à 6     | 342, 347, 555, 556, 558      |
+| 7 à 10    | 344, 345, 346, 557           |
+| 11 à 16   | 343, 348, 352, 357, 559, 563 |
+| 17 à 20   | 349, 351, 353, 358, 560      |
+| 21 à 24   | 350, 356, 561, 562           |
+| 25 à 28   | 354, 355, 625                |
+
+Attendu sans objectif : 359, la démonstration « le projeté orthogonal est le point le plus proche », qui reste dans la
+série Démonstrations. Approfondissements, donc jamais objectifs : 360, 361, 362, 564.
+
+Laissés au chapitre « équations », où le BO les range : coordonnées d'un projeté orthogonal, équation d'un plan,
+droites données par une représentation paramétrique.
