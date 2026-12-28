@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-28._
 
 - **État** : relevé en prod fait, liste de 18 objectifs validée par David le 2026-12-28.
 - **Prochaine action** : proposer les paquets, groupe par groupe (étape 2).
-- **En attente de David** : la validation des paquets du groupe « Reconnaître une fonction continue ».
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
@@ -80,7 +80,7 @@ l'intervalle à partir des variations de f.
 
 (vN = variation N)
 
-**Reconnaître une fonction continue : proposé le 2026-12-28, à valider.** 10 modèles à créer. `10393ff9` sert aussi en Tle
+**Reconnaître une fonction continue : validé par David le 2026-12-28.** 10 modèles à créer. `10393ff9` sert aussi en Tle
 complémentaires : repris tel quel. `147970b5` n'a que le niveau 1re spé.
 
 1. Repérer où une fonction n'est pas continue
