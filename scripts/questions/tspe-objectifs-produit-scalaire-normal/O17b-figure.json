@@ -1,0 +1,457 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-349"
+	},
+	"title": "Dire si un vecteur est normal à un plan : cas 2",
+	"description": "Sur une figure ; cocher tous les vecteurs normaux.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABC)\n```\n\nLes vecteurs normaux au plan $(ABC)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{EA}$\n- $\\overrightarrow{CG}$\n- $\\overrightarrow{AC}$\n- $\\overrightarrow{BG}$\n- $\\overrightarrow{EC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur du plan",
+							"message": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+						},
+						{
+							"answer": "3",
+							"label": "Pas orthogonal au plan",
+							"message": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+						},
+						{
+							"answer": "4",
+							"label": "Pas orthogonal au plan",
+							"message": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AE}\\cdot\\overrightarrow{AB}=0$ et $\\overrightarrow{AE}\\cdot\\overrightarrow{AC}=0$ : $\\overrightarrow{AE}$ est normal au plan.",
+					"Les vecteurs normaux sont tous les vecteurs non nuls colinéaires à celui-ci : $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{EA} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CG} }$."
+				]
+			},
+			"hint": "Un vecteur normal est orthogonal à deux directions du plan. Tous les vecteurs normaux sont colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ACG)\n```\n\nLes vecteurs normaux au plan $(ACG)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{DB}$\n- $\\overrightarrow{HF}$\n- $\\overrightarrow{AC}$\n- $\\overrightarrow{AE}$\n- $\\overrightarrow{BG}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur du plan",
+							"message": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur du plan",
+							"message": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+						},
+						{
+							"answer": "4",
+							"label": "Pas orthogonal au plan",
+							"message": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BD}\\cdot\\overrightarrow{AC}=0$ et $\\overrightarrow{BD}\\cdot\\overrightarrow{AG}=0$ : $\\overrightarrow{BD}$ est normal au plan.",
+					"Les vecteurs normaux sont tous les vecteurs non nuls colinéaires à celui-ci : $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{DB} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{HF} }$."
+				]
+			},
+			"hint": "Un vecteur normal est orthogonal à deux directions du plan. Tous les vecteurs normaux sont colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABG)\n```\n\nLes vecteurs normaux au plan $(ABG)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{ED}$\n- $\\overrightarrow{CF}$\n- $\\overrightarrow{BG}$\n- $\\overrightarrow{AD}$\n- $\\overrightarrow{CE}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur du plan",
+							"message": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+						},
+						{
+							"answer": "3",
+							"label": "Pas orthogonal au plan",
+							"message": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+						},
+						{
+							"answer": "4",
+							"label": "Pas orthogonal au plan",
+							"message": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DE}\\cdot\\overrightarrow{AB}=0$ et $\\overrightarrow{DE}\\cdot\\overrightarrow{AG}=0$ : $\\overrightarrow{DE}$ est normal au plan.",
+					"Les vecteurs normaux sont tous les vecteurs non nuls colinéaires à celui-ci : $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{ED} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CF} }$."
+				]
+			},
+			"hint": "Un vecteur normal est orthogonal à deux directions du plan. Tous les vecteurs normaux sont colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $O$ est le centre du cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: O centre ABCDEFGH\nplans: (BDG)\n```\n\nLes vecteurs normaux au plan $(BDG)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{EC}$\n- $\\overrightarrow{CO}$\n- $\\overrightarrow{AE}$\n- $\\overrightarrow{BG}$\n- $\\overrightarrow{BH}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Pas orthogonal au plan",
+							"message": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur du plan",
+							"message": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+						},
+						{
+							"answer": "4",
+							"label": "Pas orthogonal au plan",
+							"message": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EC}\\cdot\\overrightarrow{BD}=0$ et $\\overrightarrow{EC}\\cdot\\overrightarrow{BG}=0$ : $\\overrightarrow{EC}$ est normal au plan.",
+					"Les vecteurs normaux sont tous les vecteurs non nuls colinéaires à celui-ci : $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{EC} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CO} }$."
+				]
+			},
+			"hint": "Un vecteur normal est orthogonal à deux directions du plan. Tous les vecteurs normaux sont colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (CDH)\n```\n\nLes vecteurs normaux au plan $(CDH)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{BC}$\n- $\\overrightarrow{HE}$\n- $\\overrightarrow{DC}$\n- $\\overrightarrow{CH}$\n- $\\overrightarrow{BD}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur du plan",
+							"message": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur du plan",
+							"message": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+						},
+						{
+							"answer": "4",
+							"label": "Pas orthogonal au plan",
+							"message": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AD}\\cdot\\overrightarrow{CD}=0$ et $\\overrightarrow{AD}\\cdot\\overrightarrow{CH}=0$ : $\\overrightarrow{AD}$ est normal au plan.",
+					"Les vecteurs normaux sont tous les vecteurs non nuls colinéaires à celui-ci : $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BC} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{HE} }$."
+				]
+			},
+			"hint": "Un vecteur normal est orthogonal à deux directions du plan. Tous les vecteurs normaux sont colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (BCH)\n```\n\nLes vecteurs normaux au plan $(BCH)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{FA}$\n- $\\overrightarrow{GD}$\n- $\\overrightarrow{BE}$\n- $\\overrightarrow{AB}$\n- $\\overrightarrow{BC}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteur du plan",
+							"message": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+						},
+						{
+							"answer": "3",
+							"label": "Pas orthogonal au plan",
+							"message": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur du plan",
+							"message": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AF}\\cdot\\overrightarrow{BC}=0$ et $\\overrightarrow{AF}\\cdot\\overrightarrow{BH}=0$ : $\\overrightarrow{AF}$ est normal au plan.",
+					"Les vecteurs normaux sont tous les vecteurs non nuls colinéaires à celui-ci : $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{FA} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{GD} }$."
+				]
+			},
+			"hint": "Un vecteur normal est orthogonal à deux directions du plan. Tous les vecteurs normaux sont colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur du plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+			}
+		},
+		{
+			"description": "Pas orthogonal au plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+			}
+		},
+		{
+			"description": "Pas orthogonal au plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur du plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+			}
+		},
+		{
+			"description": "Vecteur du plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+			}
+		},
+		{
+			"description": "Pas orthogonal au plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur du plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+			}
+		},
+		{
+			"description": "Pas orthogonal au plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+			}
+		},
+		{
+			"description": "Pas orthogonal au plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal au plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+			}
+		},
+		{
+			"description": "Vecteur du plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+			}
+		},
+		{
+			"description": "Pas orthogonal au plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur du plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+			}
+		},
+		{
+			"description": "Vecteur du plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+			}
+		},
+		{
+			"description": "Pas orthogonal au plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur du plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+			}
+		},
+		{
+			"description": "Pas orthogonal au plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur n'est pas orthogonal à deux directions du plan."
+			}
+		},
+		{
+			"description": "Vecteur du plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur a la direction d'une droite du plan : il n'est pas normal."
+			}
+		}
+	]
+}

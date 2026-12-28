@@ -1,0 +1,389 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-557"
+	},
+	"title": "Calculer la norme d'un vecteur de l'espace : cas 2",
+	"description": "Norme d'une combinaison linéaire de deux vecteurs.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}3\\\\1\\\\1\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|2\\vec{u}-\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{19}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{51}",
+							"label": "Signe",
+							"message": "Vérifie le signe entre les deux vecteurs."
+						},
+						{
+							"answer": "19",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "7",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2\\vec{u}-\\vec{v}$ a pour coordonnées $\\begin{pmatrix}-1\\\\-3\\\\3\\end{pmatrix}$.",
+					"$\\|2\\vec{u}-\\vec{v}\\|=\\sqrt{(-1)^2+(-3)^2+3^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{19} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de la combinaison, puis sa norme."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}2\\\\0\\\\-1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-1\\\\1\\\\2\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|\\vec{u}+2\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{13}",
+					"expectedErrors": [
+						{
+							"answer": "3\\sqrt{5}",
+							"label": "Signe",
+							"message": "Vérifie le signe entre les deux vecteurs."
+						},
+						{
+							"answer": "13",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "5",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}+2\\vec{v}$ a pour coordonnées $\\begin{pmatrix}0\\\\2\\\\3\\end{pmatrix}$.",
+					"$\\|\\vec{u}+2\\vec{v}\\|=\\sqrt{0^2+2^2+3^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{13} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de la combinaison, puis sa norme."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}1\\\\-2\\\\0\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|3\\vec{u}-\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{17}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{29}",
+							"label": "Signe",
+							"message": "Vérifie le signe entre les deux vecteurs."
+						},
+						{
+							"answer": "17",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "7",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3\\vec{u}-\\vec{v}$ a pour coordonnées $\\begin{pmatrix}2\\\\2\\\\-3\\end{pmatrix}$.",
+					"$\\|3\\vec{u}-\\vec{v}\\|=\\sqrt{2^2+2^2+(-3)^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{17} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de la combinaison, puis sa norme."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}4\\\\-2\\\\1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}1\\\\1\\\\2\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|\\vec{u}-2\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{29}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{61}",
+							"label": "Signe",
+							"message": "Vérifie le signe entre les deux vecteurs."
+						},
+						{
+							"answer": "29",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "9",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}-2\\vec{v}$ a pour coordonnées $\\begin{pmatrix}2\\\\-4\\\\-3\\end{pmatrix}$.",
+					"$\\|\\vec{u}-2\\vec{v}\\|=\\sqrt{2^2+(-4)^2+(-3)^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{29} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de la combinaison, puis sa norme."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}-1\\\\2\\\\0\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}1\\\\-1\\\\1\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|2\\vec{u}+3\\vec{v}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{11}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{83}",
+							"label": "Signe",
+							"message": "Vérifie le signe entre les deux vecteurs."
+						},
+						{
+							"answer": "11",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "5",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$2\\vec{u}+3\\vec{v}$ a pour coordonnées $\\begin{pmatrix}1\\\\1\\\\3\\end{pmatrix}$.",
+					"$\\|2\\vec{u}+3\\vec{v}\\|=\\sqrt{1^2+1^2+3^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{11} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de la combinaison, puis sa norme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{19}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{51}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{13}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{17}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{61}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{11}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{83}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		}
+	]
+}

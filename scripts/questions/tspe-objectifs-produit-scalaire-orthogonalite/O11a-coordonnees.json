@@ -1,0 +1,429 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-343"
+	},
+	"title": "Dire si deux vecteurs de l'espace sont orthogonaux : cas 1",
+	"description": "Avec des coordonnées.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}4\\\\5\\\\-1\\end{pmatrix}$.\n\n$\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "Vérifie ton produit scalaire et compare les coordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=2\\times4+(-1)\\times5+3\\times(-1)=0$ : il est nul.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{orthogonaux} }$."
+				]
+			},
+			"hint": "Calcule leur produit scalaire : est-il nul ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}1\\\\2\\\\-2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-3\\\\1\\\\1\\end{pmatrix}$.\n\n$\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonaux",
+							"message": "Calcule leur produit scalaire : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=1\\times(-3)+2\\times1+(-2)\\times1=-3$ : il n'est pas nul.",
+					"Les coordonnées ne sont pas proportionnelles non plus.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{ni orthogonaux, ni colinéaires} }$."
+				]
+			},
+			"hint": "Calcule leur produit scalaire : est-il nul ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}3\\\\-6\\\\2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}-6\\\\12\\\\-4\\end{pmatrix}$.\n\n$\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonaux",
+							"message": "Calcule leur produit scalaire : il n'est pas nul."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "Vérifie ton produit scalaire et compare les coordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=3\\times(-6)+(-6)\\times12+2\\times(-4)=-98$ : il n'est pas nul.",
+					"De plus, $\\vec{v}=-2\\vec{u}$.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{colinéaires} }$."
+				]
+			},
+			"hint": "Calcule leur produit scalaire : est-il nul ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}0\\\\4\\\\-3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}5\\\\3\\\\4\\end{pmatrix}$.\n\n$\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "Vérifie ton produit scalaire et compare les coordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=0\\times5+4\\times3+(-3)\\times4=0$ : il est nul.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{orthogonaux} }$."
+				]
+			},
+			"hint": "Calcule leur produit scalaire : est-il nul ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}$.\n\n$\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonaux",
+							"message": "Calcule leur produit scalaire : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=2\\times1+1\\times2+(-1)\\times3=1$ : il n'est pas nul.",
+					"Les coordonnées ne sont pas proportionnelles non plus.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{ni orthogonaux, ni colinéaires} }$."
+				]
+			},
+			"hint": "Calcule leur produit scalaire : est-il nul ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}-1\\\\3\\\\2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}5\\\\1\\\\1\\end{pmatrix}$.\n\n$\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'un ni l'autre",
+							"message": "Vérifie ton produit scalaire et compare les coordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=-1\\times5+3\\times1+2\\times1=0$ : il est nul.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{orthogonaux} }$."
+				]
+			},
+			"hint": "Calcule leur produit scalaire : est-il nul ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}4\\\\-2\\\\1\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}1\\\\3\\\\1\\end{pmatrix}$.\n\n$\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- colinéaires\n- ni orthogonaux, ni colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthogonaux",
+							"message": "Calcule leur produit scalaire : il n'est pas nul."
+						},
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=4\\times1+(-2)\\times3+1\\times1=-1$ : il n'est pas nul.",
+					"Les coordonnées ne sont pas proportionnelles non plus.",
+					"$\\vec{u}$ et $\\vec{v}$ sont $\\textcolor{{{color:primary.0}}}{ \\text{ni orthogonaux, ni colinéaires} }$."
+				]
+			},
+			"hint": "Calcule leur produit scalaire : est-il nul ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ton produit scalaire et compare les coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonaux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule leur produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonaux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule leur produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ton produit scalaire et compare les coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ton produit scalaire et compare les coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonaux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule leur produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+			}
+		},
+		{
+			"description": "Ni l'un ni l'autre",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ton produit scalaire et compare les coordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonaux",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule leur produit scalaire : il n'est pas nul."
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche un même nombre pour les trois coordonnées : il n'y en a pas."
+			}
+		}
+	]
+}

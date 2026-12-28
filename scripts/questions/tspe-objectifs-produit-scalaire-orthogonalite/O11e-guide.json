@@ -1,0 +1,527 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"point": "TSPE-343"
+	},
+	"title": "Dire si deux vecteurs de l'espace sont orthogonaux : pas à pas",
+	"description": "Guidé : les trois produits, la somme, la conclusion.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}3\\\\1\\\\-2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}2\\\\4\\\\5\\end{pmatrix}$.\n\n$xx'=?$, $yy'=?$ et $zz'=?$\n\nDonc $\\vec{u}\\cdot\\vec{v}=?$.\n\nLes vecteurs $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6",
+					"expectedErrors": [
+						{
+							"answer": "-6",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-10",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "20",
+							"label": "Signes oubliés",
+							"message": "Ajoute les trois produits en gardant leurs signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "Deux vecteurs sont orthogonaux exactement quand leur produit scalaire est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=3\\times2+1\\times4+(-2)\\times5=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"Le produit scalaire est nul : les vecteurs sont $\\textcolor{{{color:primary.0}}}{ \\text{orthogonaux} }$."
+				]
+			},
+			"hint": "Multiplie les coordonnées qui se correspondent, puis ajoute les trois produits."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}1\\\\-4\\\\2\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}2\\\\3\\\\1\\end{pmatrix}$.\n\n$xx'=?$, $yy'=?$ et $zz'=?$\n\nDonc $\\vec{u}\\cdot\\vec{v}=?$.\n\nLes vecteurs $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-12",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-8",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Signes oubliés",
+							"message": "Ajoute les trois produits en gardant leurs signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvaise conclusion",
+							"message": "Deux vecteurs sont orthogonaux exactement quand leur produit scalaire est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=1\\times2+(-4)\\times3+2\\times1=\\textcolor{{{color:primary.0}}}{ -8 }$.",
+					"Le produit scalaire n'est pas nul : les vecteurs sont $\\textcolor{{{color:primary.0}}}{ \\text{non orthogonaux} }$."
+				]
+			},
+			"hint": "Multiplie les coordonnées qui se correspondent, puis ajoute les trois produits."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}-2\\\\5\\\\3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}4\\\\1\\\\1\\end{pmatrix}$.\n\n$xx'=?$, $yy'=?$ et $zz'=?$\n\nDonc $\\vec{u}\\cdot\\vec{v}=?$.\n\nLes vecteurs $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-8",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "16",
+							"label": "Signes oubliés",
+							"message": "Ajoute les trois produits en gardant leurs signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "Deux vecteurs sont orthogonaux exactement quand leur produit scalaire est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=-2\\times4+5\\times1+3\\times1=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"Le produit scalaire est nul : les vecteurs sont $\\textcolor{{{color:primary.0}}}{ \\text{orthogonaux} }$."
+				]
+			},
+			"hint": "Multiplie les coordonnées qui se correspondent, puis ajoute les trois produits."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}4\\\\0\\\\-3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}3\\\\7\\\\4\\end{pmatrix}$.\n\n$xx'=?$, $yy'=?$ et $zz'=?$\n\nDonc $\\vec{u}\\cdot\\vec{v}=?$.\n\nLes vecteurs $\\vec{u}$ et $\\vec{v}$ sont :\n\n```choix\nmelanger: non\n- orthogonaux\n- non orthogonaux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "12",
+					"expectedErrors": [
+						{
+							"answer": "-12",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Produit par zéro",
+							"message": "Un produit par $0$ est nul."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-12",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Signe",
+							"message": "Vérifie la règle des signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "24",
+							"label": "Signes oubliés",
+							"message": "Ajoute les trois produits en gardant leurs signes."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "Deux vecteurs sont orthogonaux exactement quand leur produit scalaire est nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=4\\times3+0\\times7+(-3)\\times4=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"Le produit scalaire est nul : les vecteurs sont $\\textcolor{{{color:primary.0}}}{ \\text{orthogonaux} }$."
+				]
+			},
+			"hint": "Multiplie les coordonnées qui se correspondent, puis ajoute les trois produits."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "4", "-10", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-6", "4", "-10", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "-4", "-10", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "4", "10", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "4", "-10", "20", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les trois produits en gardant leurs signes."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6", "4", "-10", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux exactement quand leur produit scalaire est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-12", "2", "-8", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-2", "-12", "2", "-8", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "12", "2", "-8", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-12", "-2", "-8", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-12", "2", "16", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les trois produits en gardant leurs signes."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "-12", "2", "-8", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux exactement quand leur produit scalaire est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-8", "5", "3", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8", "5", "3", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-8", "-5", "3", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-8", "5", "-3", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-8", "5", "3", "16", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les trois produits en gardant leurs signes."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-8", "5", "3", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux exactement quand leur produit scalaire est nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["12", "0", "-12", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-12", "0", "-12", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Produit par zéro",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["12", "1", "-12", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit par $0$ est nul."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["12", "0", "12", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la règle des signes."
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["12", "0", "-12", "24", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajoute les trois produits en gardant leurs signes."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["12", "0", "-12", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux vecteurs sont orthogonaux exactement quand leur produit scalaire est nul."
+			}
+		}
+	]
+}

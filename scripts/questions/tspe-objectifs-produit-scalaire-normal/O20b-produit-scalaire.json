@@ -1,0 +1,384 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-358"
+	},
+	"title": "Reconnaître un ensemble de points de l'espace : cas 2",
+	"description": "Condition sur un produit scalaire.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$A$ et $B$ sont deux points distincts de l'espace. On considère l'ensemble des points $M$ de l'espace tels que :\n\n$$\\overrightarrow{AM}\\cdot\\overrightarrow{AB}=0$$\n\nCet ensemble est :\n\n```choix\nmelanger: non\n- le plan médiateur de $[AB]$\n- le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$\n- une sphère de centre $A$\n- la sphère de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plan médiateur",
+							"message": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+						},
+						{
+							"answer": "2",
+							"label": "Sphère de centre A",
+							"message": "Sur cette sphère, seule la distance $AM$ compte."
+						},
+						{
+							"answer": "3",
+							"label": "Sphère de diamètre [AB]",
+							"message": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}$ est orthogonal à $\\overrightarrow{AB}$ : c'est la définition de ce plan.",
+					"Cet ensemble est **le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$**."
+				]
+			},
+			"hint": "Teste la condition avec $M=A$, avec $M=B$, puis avec le milieu de $[AB]$."
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points distincts de l'espace. On considère l'ensemble des points $M$ de l'espace tels que :\n\n$$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$$\n\nCet ensemble est :\n\n```choix\nmelanger: non\n- le plan médiateur de $[AB]$\n- le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$\n- une sphère de centre $A$\n- la sphère de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plan médiateur",
+							"message": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+						},
+						{
+							"answer": "1",
+							"label": "Plan passant par A",
+							"message": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Sphère de centre A",
+							"message": "Sur cette sphère, seule la distance $AM$ compte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'angle en $M$ est droit (ou $M$ est en $A$ ou en $B$).",
+					"Cet ensemble est **la sphère de diamètre $[AB]$**."
+				]
+			},
+			"hint": "Teste la condition avec $M=A$, avec $M=B$, puis avec le milieu de $[AB]$."
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points distincts de l'espace et $I$ est le milieu de $[AB]$. On considère l'ensemble des points $M$ de l'espace tels que :\n\n$$\\overrightarrow{IM}\\cdot\\overrightarrow{AB}=0$$\n\nCet ensemble est :\n\n```choix\nmelanger: non\n- le plan médiateur de $[AB]$\n- le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$\n- une sphère de centre $A$\n- la sphère de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Plan passant par A",
+							"message": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Sphère de centre A",
+							"message": "Sur cette sphère, seule la distance $AM$ compte."
+						},
+						{
+							"answer": "3",
+							"label": "Sphère de diamètre [AB]",
+							"message": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"C'est le plan passant par le milieu $I$ et de vecteur normal $\\overrightarrow{AB}$.",
+					"Cet ensemble est **le plan médiateur de $[AB]$**."
+				]
+			},
+			"hint": "Teste la condition avec $M=A$, avec $M=B$, puis avec le milieu de $[AB]$."
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points distincts de l'espace. On considère l'ensemble des points $M$ de l'espace tels que :\n\n$$\\overrightarrow{AM}\\cdot\\overrightarrow{AM}=9$$\n\nCet ensemble est :\n\n```choix\nmelanger: non\n- le plan médiateur de $[AB]$\n- le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$\n- une sphère de centre $A$\n- la sphère de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Plan médiateur",
+							"message": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+						},
+						{
+							"answer": "1",
+							"label": "Plan passant par A",
+							"message": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+						},
+						{
+							"answer": "3",
+							"label": "Sphère de diamètre [AB]",
+							"message": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AM^2=9$ équivaut à $AM=3$ : la distance de $M$ à $A$ est constante.",
+					"Cet ensemble est **une sphère de centre $A$**."
+				]
+			},
+			"hint": "Teste la condition avec $M=A$, avec $M=B$, puis avec le milieu de $[AB]$."
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points distincts de l'espace. On considère l'ensemble des points $M$ de l'espace tels que :\n\n$$\\left(\\overrightarrow{MA}+\\overrightarrow{MB}\\right)\\cdot\\overrightarrow{AB}=0$$\n\nCet ensemble est :\n\n```choix\nmelanger: non\n- le plan médiateur de $[AB]$\n- le plan passant par $A$ et de vecteur normal $\\overrightarrow{AB}$\n- une sphère de centre $A$\n- la sphère de diamètre $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Plan passant par A",
+							"message": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Sphère de centre A",
+							"message": "Sur cette sphère, seule la distance $AM$ compte."
+						},
+						{
+							"answer": "3",
+							"label": "Sphère de diamètre [AB]",
+							"message": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $I$ milieu de $[AB]$, $\\overrightarrow{MA}+\\overrightarrow{MB}=2\\overrightarrow{MI}$ : la condition devient $\\overrightarrow{MI}\\cdot\\overrightarrow{AB}=0$.",
+					"Cet ensemble est **le plan médiateur de $[AB]$**."
+				]
+			},
+			"hint": "Teste la condition avec $M=A$, avec $M=B$, puis avec le milieu de $[AB]$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan médiateur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+			}
+		},
+		{
+			"description": "Sphère de centre A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette sphère, seule la distance $AM$ compte."
+			}
+		},
+		{
+			"description": "Sphère de diamètre [AB]",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan médiateur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+			}
+		},
+		{
+			"description": "Sphère de centre A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette sphère, seule la distance $AM$ compte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+			}
+		},
+		{
+			"description": "Sphère de centre A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette sphère, seule la distance $AM$ compte."
+			}
+		},
+		{
+			"description": "Sphère de diamètre [AB]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan médiateur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le plan médiateur contient le milieu du segment : vérifie-t-il la condition ?"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+			}
+		},
+		{
+			"description": "Sphère de diamètre [AB]",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Plan passant par A",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Teste la condition au point $A$, puis cherche un angle droit en $A$."
+			}
+		},
+		{
+			"description": "Sphère de centre A",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette sphère, seule la distance $AM$ compte."
+			}
+		},
+		{
+			"description": "Sphère de diamètre [AB]",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette sphère contient $A$ et $B$ : vérifient-ils la condition ?"
+			}
+		}
+	]
+}

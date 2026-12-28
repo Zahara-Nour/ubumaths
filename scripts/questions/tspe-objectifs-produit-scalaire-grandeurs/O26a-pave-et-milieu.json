@@ -1,0 +1,469 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > angles",
+		"point": "TSPE-355"
+	},
+	"title": "Calculer une longueur dans un solide : cas 1",
+	"description": "Pavé droit, avec le milieu d'une arête.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=4$, $AD=3$ et $AE=2$. $I$ est le milieu de $[CG]$.\n\n```solide\nforme: pave 4 3 2\nsommets: A B C D E F G H\npoints: I milieu CG\nsegments: [AI]\n```\n\nDonne la valeur exacte.\n\n$AI=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{26}",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "\\sqrt{29}",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "26",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "8",
+							"label": "Longueurs ajoutées",
+							"message": "On ajoute les carrés des longueurs, pas les longueurs."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AI}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $AI^2=4^2+3^2+1^2=26$.",
+					"$AI=\\textcolor{{{color:primary.0}}}{ \\sqrt{26} }$."
+				]
+			},
+			"hint": "Décompose le vecteur avec les arêtes du pavé droit, puis calcule le carré de sa norme."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=2$, $AD=4$ et $AE=3$. $I$ est le milieu de $[EH]$.\n\n```solide\nforme: pave 2 4 3\nsommets: A B C D E F G H\npoints: I milieu EH\nsegments: [BI]\n```\n\nDonne la valeur exacte.\n\n$BI=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{17}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{13}",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "\\sqrt{29}",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "17",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "7",
+							"label": "Longueurs ajoutées",
+							"message": "On ajoute les carrés des longueurs, pas les longueurs."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BI}=-\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $BI^2=2^2+2^2+3^2=17$.",
+					"$BI=\\textcolor{{{color:primary.0}}}{ \\sqrt{17} }$."
+				]
+			},
+			"hint": "Décompose le vecteur avec les arêtes du pavé droit, puis calcule le carré de sa norme."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=5$, $AD=2$ et $AE=4$. $I$ est le milieu de $[BF]$.\n\n```solide\nforme: pave 5 2 4\nsommets: A B C D E F G H\npoints: I milieu BF\nsegments: [DI]\n```\n\nDonne la valeur exacte.\n\n$DI=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{33}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{29}",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "3\\sqrt{5}",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "33",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "9",
+							"label": "Longueurs ajoutées",
+							"message": "On ajoute les carrés des longueurs, pas les longueurs."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DI}=\\overrightarrow{AB}-\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $DI^2=5^2+2^2+2^2=33$.",
+					"$DI=\\textcolor{{{color:primary.0}}}{ \\sqrt{33} }$."
+				]
+			},
+			"hint": "Décompose le vecteur avec les arêtes du pavé droit, puis calcule le carré de sa norme."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=6$, $AD=2$ et $AE=1$. $I$ est le milieu de $[GH]$.\n\n```solide\nforme: pave 6 2 1\nsommets: A B C D E F G H\npoints: I milieu GH\nsegments: [BI]\n```\n\nDonne la valeur exacte.\n\n$BI=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{14}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{5}",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "\\sqrt{41}",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "14",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "6",
+							"label": "Longueurs ajoutées",
+							"message": "On ajoute les carrés des longueurs, pas les longueurs."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{BI}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $BI^2=3^2+2^2+1^2=14$.",
+					"$BI=\\textcolor{{{color:primary.0}}}{ \\sqrt{14} }$."
+				]
+			},
+			"hint": "Décompose le vecteur avec les arêtes du pavé droit, puis calcule le carré de sa norme."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit avec $AB=3$, $AD=6$ et $AE=2$. $I$ est le milieu de $[BC]$.\n\n```solide\nforme: pave 3 6 2\nsommets: A B C D E F G H\npoints: I milieu BC\nsegments: [EI]\n```\n\nDonne la valeur exacte.\n\n$EI=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{22}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{13}",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "7",
+							"label": "Milieu pris pour un sommet",
+							"message": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+						},
+						{
+							"answer": "22",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "8",
+							"label": "Longueurs ajoutées",
+							"message": "On ajoute les carrés des longueurs, pas les longueurs."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EI}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}-\\overrightarrow{AE}$.",
+					"Les arêtes sont perpendiculaires deux à deux : $EI^2=3^2+3^2+2^2=22$.",
+					"$EI=\\textcolor{{{color:primary.0}}}{ \\sqrt{22} }$."
+				]
+			},
+			"hint": "Décompose le vecteur avec les arêtes du pavé droit, puis calcule le carré de sa norme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{26}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les carrés des longueurs, pas les longueurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{17}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les carrés des longueurs, pas les longueurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{33}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les carrés des longueurs, pas les longueurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{14}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{41}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les carrés des longueurs, pas les longueurs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{22}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Milieu pris pour un sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$I$ est au milieu de l'arête : une des longueurs est à diviser par $2$."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Longueurs ajoutées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute les carrés des longueurs, pas les longueurs."
+			}
+		}
+	]
+}

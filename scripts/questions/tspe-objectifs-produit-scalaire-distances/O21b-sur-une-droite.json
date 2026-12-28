@@ -1,0 +1,463 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-350"
+	},
+	"title": "Trouver un projeté orthogonal dans un solide : cas 2",
+	"description": "Sur une droite.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $O$ est le centre de la face $ABCD$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: O centre ABCD\ndroites: (BD)\n```\n\nLe projeté orthogonal de $E$ sur la droite $(BD)$ est :\n\n```choix\n- $O$\n- $B$\n- $D$\n- $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Point extérieur",
+							"message": "Le projeté doit être sur la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est sur la droite.",
+					"$\\overrightarrow{EO}\\cdot\\overrightarrow{BD}=0$ : les droites sont perpendiculaires.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ O }$."
+				]
+			},
+			"hint": "Cherche le point de la droite qui forme un angle droit avec $E$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[AB]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB\ndroites: (AB)\n```\n\nLe projeté orthogonal de $G$ sur la droite $(AB)$ est :\n\n```choix\n- $B$\n- $A$\n- $I$\n- $F$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Point extérieur",
+							"message": "Le projeté doit être sur la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B$ est sur la droite.",
+					"$\\overrightarrow{GB}\\cdot\\overrightarrow{AB}=0$ : les droites sont perpendiculaires.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ B }$."
+				]
+			},
+			"hint": "Cherche le point de la droite qui forme un angle droit avec $G$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[EB]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu EB\ndroites: (EB)\n```\n\nLe projeté orthogonal de $D$ sur la droite $(EB)$ est :\n\n```choix\n- $I$\n- $E$\n- $B$\n- $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Point extérieur",
+							"message": "Le projeté doit être sur la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est sur la droite.",
+					"$\\overrightarrow{DI}\\cdot\\overrightarrow{EB}=0$ : les droites sont perpendiculaires.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ I }$."
+				]
+			},
+			"hint": "Cherche le point de la droite qui forme un angle droit avec $D$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $K$ est le centre du cube et $J$ est le point tel que $\\overrightarrow{CJ}=\\dfrac{1}{3}\\overrightarrow{CE}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: K centre ABCDEFGH, J tel que CJ = 1/3 CE\ndroites: (CE)\n```\n\nLe projeté orthogonal de $B$ sur la droite $(CE)$ est :\n\n```choix\n- $J$\n- $C$\n- $E$\n- $K$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$J$ est sur la droite.",
+					"$\\overrightarrow{BJ}\\cdot\\overrightarrow{CE}=0$ : les droites sont perpendiculaires.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ J }$."
+				]
+			},
+			"hint": "Cherche le point de la droite qui forme un angle droit avec $B$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $O$ est le centre de la face $ABCD$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: O centre ABCD\ndroites: (AC)\n```\n\nLe projeté orthogonal de $H$ sur la droite $(AC)$ est :\n\n```choix\n- $O$\n- $A$\n- $C$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Point extérieur",
+							"message": "Le projeté doit être sur la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$O$ est sur la droite.",
+					"$\\overrightarrow{HO}\\cdot\\overrightarrow{AC}=0$ : les droites sont perpendiculaires.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ O }$."
+				]
+			},
+			"hint": "Cherche le point de la droite qui forme un angle droit avec $H$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube d'arête $4$. $I$ est le milieu de $[AE]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AE\ndroites: (AE)\n```\n\nLe projeté orthogonal de $C$ sur la droite $(AE)$ est :\n\n```choix\n- $A$\n- $E$\n- $I$\n- $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Ce point est sur la droite, mais l'angle n'est pas droit."
+						},
+						{
+							"answer": "3",
+							"label": "Point extérieur",
+							"message": "Le projeté doit être sur la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ est sur la droite.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{AE}=0$ : les droites sont perpendiculaires.",
+					"Le projeté est $\\textcolor{{{color:primary.0}}}{ A }$."
+				]
+			},
+			"hint": "Cherche le point de la droite qui forme un angle droit avec $C$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Point extérieur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Point extérieur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Point extérieur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Point extérieur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté doit être sur la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point est sur la droite, mais l'angle n'est pas droit."
+			}
+		},
+		{
+			"description": "Point extérieur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le projeté doit être sur la droite."
+			}
+		}
+	]
+}
