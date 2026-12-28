@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Parcourir sans rupture » (Tle spé)
 date: 2026-12-28
-status: étape 1, liste proposée à David
+status: étape 2, paquets groupe par groupe
 ---
 
 # Objectifs du chapitre « Parcourir sans rupture : la continuité » (Tle spé)
@@ -10,9 +10,9 @@ status: étape 1, liste proposée à David
 
 _Mis à jour le 2026-12-28._
 
-- **État** : relevé en prod fait, liste de 18 objectifs proposée, pas encore validée.
-- **Prochaine action** : après l'accord de David, les paquets du premier groupe (étape 2).
-- **En attente de David** : la validation de la liste ci-dessous.
+- **État** : relevé en prod fait, liste de 18 objectifs validée par David le 2026-12-28.
+- **Prochaine action** : proposer les paquets, groupe par groupe (étape 2).
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
@@ -26,7 +26,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Le BO précise : « La justification de la continuité ou de la dérivabilité d'une fonction sur un intervalle n'est pas un
   objectif du programme. »
 
-## Étape 1 : la liste (proposée le 2026-12-28, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-28, telle quelle)
 
 **Reconnaître une fonction continue**
 
