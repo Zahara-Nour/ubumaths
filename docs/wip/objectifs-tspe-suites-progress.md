@@ -236,5 +236,5 @@ complémentaires, et n'a que ce niveau : repris tel quel, il est déjà dans une
 - Rangement : objectif 10 → TSPE-579 ; objectif 17 → TSPE-570 ; objectif 21, cas 2 → TSPE-569.
 - Négation (objectif 15) : « … à deux quantificateurs : cas N », pour ne pas porter le titre des modèles de 1re spé.
 - Vus au format iPhone, en local : les 216 variations photographiées (énoncé et correction) ; débordements cherchés par un
-  script sur plusieurs tirages, tous corrigés. Pièges trouvés à la lecture, specs vertes : `\\leqslant` collé à une lettre,
+  script sur plusieurs tirages, tous corrigés. Pièges trouvés à la lecture, specs vertes : `\leqslant` collé à une lettre,
   égalité à trou plus large que l'écran.
