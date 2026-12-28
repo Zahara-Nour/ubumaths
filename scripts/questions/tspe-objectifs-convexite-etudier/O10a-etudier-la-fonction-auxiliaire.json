@@ -366,7 +366,7 @@
 			"answers": ["6x^2-12x", "2", "-", "+", "↘", "11", "↗", "0", "0"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "C'est $g(0)$ : calcule $g(2)$."
+				"expectedErrorMessage": "C'est $g\\left( 0 \\right)$ : calcule $g\\left( 2 \\right)$."
 			}
 		},
 		{
