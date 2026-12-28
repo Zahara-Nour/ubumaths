@@ -1,23 +1,22 @@
 ---
 title: Objectifs du chapitre « Logarithme » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 3 (modèles écrits et vus, brouillons à créer en prod)
+status: en cours, étape 3 (brouillons créés en prod, rangement et relecture)
 ---
 
 # Objectifs du chapitre « Ramener l'immense à l'échelle humaine : la fonction logarithme » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste de 27 objectifs et paquets des cinq groupes validés par David le 2026-12-28 ; 71 modèles à créer.
-  Les 71 sont écrits et verts (specs, formules), tous vus en photo au format iPhone (question et correction de chaque
-  variation), aucune correction trop large. Pas de réponse tapée à l'écran : ce sont les specs qui vérifient. Aucun en prod.
-- **Prochaine action** : une fois les brouillons créés, commiter les `id` écrits dans les fichiers, puis migration de
-  rangement (`scripts/questions/migration-rangement.ts`) dans la même PR, `security-auditor`, merge, `db:migrate`.
-- **En attente de David** : lancer la création des 71 brouillons en prod (`create-questions.ts --dir … --publier`, cinq
-  dossiers `scripts/questions/tspe-objectifs-logarithme-*`, chemin absolu du worktree). Simulation verte le 2026-12-28.
+- **État** : 27 objectifs et paquets validés par David le 2026-12-28 ; 71 modèles neufs créés en prod en brouillon le même jour
+  (`id` dans les fichiers), PR #4794. Migration de rangement `20261228212614`, audit de sécurité sans point bloquant. Tous vus en
+  photo ; pas de réponse tapée à l'écran (les specs vérifient).
+- **Prochaine action** : merge de la PR, `db:migrate` (lister avant), vérification en prod ; après la relecture, simuler puis
+  donner à David la publication (`publier-lot.ts --publier`) ; ensuite étape 4 (fichier d'objectifs) dans un worktree neuf.
+- **En attente de David** : relecture des 71 brouillons dans `/dev/modeles`, une fois la migration passée.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
-- **Outils** : `docs/wip/questions/objectifs-tspe-logarithme/` ; un modèle se corrige dans `gN.py`, jamais dans le JSON. Dans
+- **Outils** : `docs/wip/questions/objectifs-tspe-logarithme/` ; un modèle se corrige dans `gN.py`, jamais dans le JSON ⚠️ `gN.py` efface les `id` : les remettre. Dans
   l'ordre : `python3 g1.py`, `specs.sh calculer`, `python3 msgs.py` (relancer les deux premiers s'il réécrit des messages),
   `node formules.mjs`, `python3 lire.py` ; `LOGS` = dossier des journaux.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-logarithme`, branche `feat/objectifs-tspe-logarithme`.
