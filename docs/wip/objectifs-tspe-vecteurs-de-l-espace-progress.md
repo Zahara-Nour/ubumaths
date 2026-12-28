@@ -1,16 +1,17 @@
 ---
 title: Objectifs de « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 date: 2026-12-28
-status: étape 2, paquets à valider groupe par groupe
+status: étape 3, écriture des 62 modèles neufs
 ---
 
 # Objectifs du chapitre « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 24 objectifs validée le 2026-12-28, rien d'écrit en prod.
-- **En attente de David** : la validation des paquets du groupe « Positions relatives », le dernier (§ « Étape 2 »).
-- **Prochaine action** : après sa validation, l'étape 3, écrire les 62 modèles neufs, groupe par groupe.
+- **État** : relevé en prod fait, liste de 24 objectifs et paquets des cinq groupes validés le 2026-12-28 ; rien d'écrit en prod.
+- **En attente de David** : rien.
+- **Prochaine action** : l'étape 3, écrire les 62 modèles neufs, groupe par groupe, en commençant par « Calculer avec des
+  vecteurs » (16).
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, branche `feat/objectifs-tspe-vecteurs-de-l-espace`.
@@ -181,7 +182,7 @@ deux séries Applications et deux Bilans : y penser à l'étape 5.
 `d6938108` a deux variations sur six qui relèvent de l'objectif 18 (coordonnées d'un vecteur, d'une combinaison) : ce sont
 des étapes de l'objectif 19, il est pris là seulement.
 
-**Positions relatives : proposé le 2026-12-28, NON validé.** 11 modèles à créer.
+**Positions relatives : validé par David le 2026-12-28.** 11 modèles à créer.
 
 20. Deux droites
     - M'entraîner : `d6d9d5f7`.
