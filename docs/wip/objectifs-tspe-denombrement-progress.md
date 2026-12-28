@@ -1,26 +1,24 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 4, publication des 44 modèles puis écriture des objectifs, par David
+status: étape 4, objectifs à écrire en prod par David
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 20 objectifs, leurs paquets et les 44 modèles neufs **validés par David le 2026-12-28** (relecture comprise,
-  dite dans la session ; aucun verdict posé dans `/dev/modeles`). Les 44 sont en prod, en brouillon, rangés et tagués.
-- **Fait** : simulation de `publier-lot.ts` sur les 4 dossiers, 0 refus. Fichier
-  `scripts/objectifs/chapitres/T_SPE-denombrement.json` généré : 20 objectifs, 4 groupes, les 44 neufs utilisés ; sa
-  simulation ne refuse que les brouillons pas encore publiés.
-- **En attente de David** : (1) `publier-lot.ts --dir … --publier` sur les 4 dossiers
-  `scripts/questions/tspe-objectifs-denombrement-*` ; (2) puis, dépôt principal à jour,
-  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-denombrement.json --publier`.
-- **Prochaine action** : après (1), relancer la simulation des objectifs (0 refus attendu) ; après (2), vérifier en base
-  (20, quatre groupes, section « Les exercices »), puis étape 5 : proposer les séries en double (`seriesRemplacees` est vide).
+- **État** : 20 objectifs, leurs paquets et les 44 modèles neufs validés par David ; les 44 **publiés en prod le 2026-12-28**.
+  Fichier `scripts/objectifs/chapitres/T_SPE-denombrement.json` mergé (#4773) ; sa simulation : 0 refus, prêt à écrire.
+- **En attente de David** : (1) lancer, depuis le dépôt principal,
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-denombrement.json --publier` ;
+  (2) puis son accord pour retirer les sept séries en double, § « Étape 5 ».
+- **Prochaine action** : après (1), vérifier en base (20, quatre groupes, section « Les exercices ») et relancer sans
+  `--publier` (« conformes »). Après (2), remplir `seriesRemplacees`, ôter les séries de
+  `scripts/series/chapitres/T_SPE-denombrement.json`, simuler, PR.
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
-- **Worktree** : `ubumaths-wt-objectifs-tspe-denombrement` (retiré au merge).
+- **Worktree** : aucun (retiré après #4773) ; en rouvrir un pour l'étape 5.
 
 ## Relecture des 44 brouillons
 
@@ -194,3 +192,19 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
     - Me tester, un par domaine : mots de passe de k ou k + 1 caractères, lettres et chiffres (tiré de v2 de `6af4b7a4`) ; séquences
       d'ADN, première et dernière bases imposées (tiré de v2 de `be10397e`) ; tournoi, aller simple ou aller-retour (tiré de v1
       et v2 de `d3d0a901`).
+
+## Étape 5 : séries à retirer (proposition, pas encore validée)
+
+Tous leurs modèles sont dans au moins un objectif ; rattachées à ce seul chapitre, dans aucune classe (relevé du 2026-12-28).
+`seriesRemplacees` reste vide tant que David n'a pas tranché.
+
+- Principes additif et multiplicatif · Applications : `a0cd1985`
+- k-uplets et parties d'un ensemble · Applications : `b6103d4a`
+- Arrangements et permutations · Applications : `0ee6bbd1`
+- Combinaisons · Applications : `505e2a7e`
+- Coefficients binomiaux et triangle de Pascal · Applications : `93433043`
+- Tirages et dénombrements · Applications : `547d2590`
+- Dénombrer en situation · Problèmes : `a25fab7d`
+
+Restent : Cours, Méthodes, Démonstrations, Algorithmes, Bilans, Pour aller plus loin, Préparation. La série Méthodes (`369886a8`)
+et les trois Bilans sont eux aussi entièrement couverts, mais gardés, comme pour les Suites.
