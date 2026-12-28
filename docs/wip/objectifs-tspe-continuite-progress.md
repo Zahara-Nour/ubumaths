@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Parcourir sans rupture » (Tle spé)
 date: 2026-12-28
-status: étape 2, paquets groupe par groupe
+status: étape 3, 48 modèles à écrire
 ---
 
 # Objectifs du chapitre « Parcourir sans rupture : la continuité » (Tle spé)
@@ -10,9 +10,10 @@ status: étape 2, paquets groupe par groupe
 
 _Mis à jour le 2026-12-28._
 
-- **État** : relevé en prod fait, liste de 18 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : proposer les paquets, groupe par groupe (étape 2).
-- **En attente de David** : la validation des paquets du groupe « Étudier une suite », le dernier.
+- **État** : liste de 18 objectifs et paquets des quatre groupes validés par David le 2026-12-28. Aucun modèle neuf écrit.
+- **Prochaine action** : étape 3, écrire les 48 modèles neufs (10, 15, 11, 12), un groupe à la fois, en commençant par
+  « Reconnaître une fonction continue ». Lire d'abord « Étape 3 » en bas de ce journal.
+- **En attente de David** : rien.
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
@@ -146,7 +147,7 @@ discriminant) non plus.
     - Me tester, à créer, contextes différents : grandeur qui ne fait que monter ou descendre ; grandeur qui monte puis descend,
       deux instants, durée au-dessus du seuil.
 
-**Étudier une suite uₙ₊₁ = f(uₙ) : proposé le 2026-12-28, à valider.** 12 modèles à créer, 48 en tout. `667a3618` sert aussi
+**Étudier une suite uₙ₊₁ = f(uₙ) : validé par David le 2026-12-28.** 12 modèles à créer, 48 en tout. `667a3618` sert aussi
 en Tle complémentaires : repris tel quel. `3603141b` n'est pas pris : sa v3 porte sur le logarithme.
 
 14. Limite de f(uₙ)
@@ -167,3 +168,15 @@ en Tle complémentaires : repris tel quel. `3603141b` n'est pas pris : sa v3 por
 18. Étude complète, questions enchaînées : encadrement, sens de variation, convergence, limite
     - M'entraîner : `ed95b1fe`, et les deux modèles neufs.
     - Me tester, à créer : suite croissante majorée ; suite décroissante minorée.
+
+## Étape 3 : les modèles neufs (à écrire)
+
+- Gabarit : le générateur du chapitre « Limites », `docs/wip/questions/objectifs-tspe-limites/` (un script par groupe,
+  `specs.sh`). Dossiers `scripts/questions/tspe-objectifs-continuite-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json`.
+- Courbes avec saut, points pleins et creux : s'inspirer de `10393ff9` (`idees-tle-continuite-combinatoire-publies/`) ;
+  courbe et droite y = x : `667a3618`. À vérifier avant d'écrire : un point isolé (O1), une courbe **sans** l'escalier (O15).
+- Objectif 5 : ne pas donner de formule quand la réponse est « au moins une » ; avec elle, « exactement une » pourrait être
+  vraie aussi.
+- Objectif 8 : vérifier que `answerKind: intervalles` accepte une réunion avec un nombre isolé, comme {m} ∪ [L ; +∞[.
+- Objectif 12 : vérifier que α est accepté comme borne d'un tableau de signes et d'un intervalle.
+- Objectif 7 et 18 : dérivée jamais donnée, et jamais de dérivée d'une composée ; aucun logarithme.
