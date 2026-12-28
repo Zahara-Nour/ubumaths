@@ -1,0 +1,635 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Mesurer l'espace : le produit scalaire",
+		"id": "88ac2990-d8e7-4651-b875-940a5a558737"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "2800aa68-6d15-4d01-a86c-84a2b24fa504",
+			"titre": "Term Spé · Définition et propriétés · Applications"
+		},
+		{
+			"id": "b5f0fc09-0949-4db7-9e0c-a1961673a43e",
+			"titre": "Term Spé · Coordonnées en base orthonormée · Applications"
+		},
+		{
+			"id": "3684973e-6027-45dd-8964-ba01c9e15100",
+			"titre": "Term Spé · Normes et polarisation · Applications"
+		},
+		{
+			"id": "9b263edf-f00b-4e24-93c4-38d045632ffe",
+			"titre": "Term Spé · Droites et plans orthogonaux · Applications"
+		},
+		{
+			"id": "39e575fd-9139-401f-9da2-69fd37d5ad02",
+			"titre": "Term Spé · Vecteur normal à un plan · Applications"
+		},
+		{
+			"id": "9a055333-51c9-481c-a95e-bbd41976e332",
+			"titre": "Term Spé · Projeté orthogonal et distances · Applications"
+		},
+		{
+			"id": "e6a6769a-5f43-4050-b54e-d0668df08459",
+			"titre": "Term Spé · Angles et longueurs · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer un produit scalaire avec des longueurs et un angle",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "4ba5da19-5cb6-49f3-8166-8a2e90dc6f20",
+					"modele": "Calculer un produit scalaire avec des longueurs et un angle : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cbc008c8-750e-4873-8621-4ed6cbca2630",
+					"modele": "Calculer un produit scalaire avec des longueurs et un angle : cas 1"
+				},
+				{
+					"templateId": "806afe94-90f8-46e2-9571-606f04775a30",
+					"modele": "Calculer un produit scalaire avec des longueurs et un angle : cas 2"
+				},
+				{
+					"templateId": "bdfbd4eb-5669-41b3-ba49-43afdddf9471",
+					"modele": "Calculer un produit scalaire avec des longueurs et un angle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire sur une figure (cube, pavé, tétraèdre)",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "eb3dd270-778f-46ec-a0ff-d001e7779663",
+					"modele": "Calculer un produit scalaire sur une figure : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2222562a-2bc6-4781-be25-065ebcf35754",
+					"modele": "Calculer un produit scalaire sur une figure : cas 1"
+				},
+				{
+					"templateId": "bdd81f22-24f8-41c2-88d3-f9d8a0625003",
+					"modele": "Calculer un produit scalaire sur une figure : cas 2"
+				},
+				{
+					"templateId": "62b5fee5-0394-4d05-8f25-510eaa0cd951",
+					"modele": "Calculer un produit scalaire sur une figure : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire avec les règles de calcul",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "f42d3f90-8f8e-4c5b-abe3-fcc1ae15fec0",
+					"modele": "Espace : bilinéarité du produit scalaire"
+				},
+				{
+					"templateId": "49b2182f-67e3-4243-b628-483dc9cea18a",
+					"modele": "Espace : symétrie du produit scalaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3bf65434-ccbe-4315-840a-056f36c04b1c",
+					"modele": "Calculer un produit scalaire avec les règles de calcul : cas 1"
+				},
+				{
+					"templateId": "d32d1624-54c1-4067-955c-fc2634578f21",
+					"modele": "Calculer un produit scalaire avec les règles de calcul : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la norme d'une somme ou d'une différence de vecteurs",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "2af3814b-0991-48b3-86bb-5046c91f6e56",
+					"modele": "Espace : développer ‖u + v‖²"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0745510e-9e45-4dc3-b6f1-d7f361770ddd",
+					"modele": "Calculer la norme d'une somme ou d'une différence de vecteurs : cas 1"
+				},
+				{
+					"templateId": "56db64cb-aa87-4277-982a-e44e79a8455c",
+					"modele": "Calculer la norme d'une somme ou d'une différence de vecteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire à partir de normes",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "7c8bd127-d67e-47ba-a4ad-1277833ab12f",
+					"modele": "Espace : produit scalaire par polarisation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e44c9940-5251-4c02-90d2-60ba6a7788f3",
+					"modele": "Calculer un produit scalaire à partir de normes : cas 1"
+				},
+				{
+					"templateId": "179857e9-d5f1-4fea-a63a-35d9be97e56f",
+					"modele": "Calculer un produit scalaire à partir de normes : cas 2"
+				},
+				{
+					"templateId": "0a3ee643-0a23-464d-ab54-124674855221",
+					"modele": "Calculer un produit scalaire à partir de normes : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Choisir l'expression du produit scalaire adaptée aux données",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "a684cde0-c0d7-43a1-b3f7-e267171419e4",
+					"modele": "Méthode : quelle expression du produit scalaire dans l'espace ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "17504a80-05b0-4a69-86d9-ff2af98530cb",
+					"modele": "Choisir l'expression du produit scalaire adaptée aux données : cas 1"
+				},
+				{
+					"templateId": "8f00a455-2656-4e2d-ad24-1b26b73d53bd",
+					"modele": "Choisir l'expression du produit scalaire adaptée aux données : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une base ou un repère de l'espace est orthonormé",
+			"group_name": "Dans un repère orthonormé",
+			"entrainer": [
+				{
+					"templateId": "49fc94d2-517a-42de-b793-dcb397d459af",
+					"modele": "Espace : la base est-elle orthonormée ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ea1beb1d-b470-4232-8473-e853f6165691",
+					"modele": "Dire si une base ou un repère de l'espace est orthonormé : cas 1"
+				},
+				{
+					"templateId": "18ef1365-f6a5-4642-9993-42a6c8cb8404",
+					"modele": "Dire si une base ou un repère de l'espace est orthonormé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire avec des coordonnées",
+			"group_name": "Dans un repère orthonormé",
+			"entrainer": [
+				{
+					"templateId": "1277a5b6-b979-4e3b-b5b6-e10aedfbedfb",
+					"modele": "Espace : calculer un produit scalaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0f270a5a-d352-4c99-adfb-4f0396882516",
+					"modele": "Calculer un produit scalaire avec des coordonnées : cas 1"
+				},
+				{
+					"templateId": "c8c1ac5a-a8f8-418c-bbbf-ab3fc492a9c0",
+					"modele": "Calculer un produit scalaire avec des coordonnées : cas 2"
+				},
+				{
+					"templateId": "66d7cca1-8b97-453e-970e-42993014c19a",
+					"modele": "Calculer un produit scalaire avec des coordonnées : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la norme d'un vecteur avec ses coordonnées",
+			"group_name": "Dans un repère orthonormé",
+			"entrainer": [
+				{
+					"templateId": "119b9148-e95b-4865-b0d4-52f0cf264de2",
+					"modele": "Espace : norme d'un vecteur"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0c9710f5-6637-4dd4-aba0-81a28311d8ca",
+					"modele": "Calculer la norme d'un vecteur de l'espace : cas 1"
+				},
+				{
+					"templateId": "86d4b7ee-6fb8-46c8-88a6-cdf58bafc877",
+					"modele": "Calculer la norme d'un vecteur de l'espace : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance entre deux points avec leurs coordonnées",
+			"group_name": "Dans un repère orthonormé",
+			"entrainer": [
+				{
+					"templateId": "62e446cb-624a-46ef-a627-c62636b7628a",
+					"modele": "Espace : distance entre deux points"
+				},
+				{
+					"templateId": "0a790258-974e-4b8b-91a1-3ddf5e670a57",
+					"modele": "Calculer la distance entre deux points de l'espace : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0b3c2e71-8a70-4793-bb77-131fa2da5474",
+					"modele": "Calculer la distance entre deux points de l'espace : cas 1"
+				},
+				{
+					"templateId": "3d21e44d-3ff4-4bf3-8866-957efa7f51d9",
+					"modele": "Calculer la distance entre deux points de l'espace : cas 2"
+				},
+				{
+					"templateId": "de5b043d-2771-4db2-bbcc-1085bb83d8b2",
+					"modele": "Calculer la distance entre deux points de l'espace : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux vecteurs de l'espace sont orthogonaux",
+			"group_name": "Droites et plans orthogonaux",
+			"entrainer": [
+				{
+					"templateId": "0aae846f-9d8c-4192-b52c-3c9b6ea26c77",
+					"modele": "Dire si deux vecteurs de l'espace sont orthogonaux : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8ddd985c-3624-4320-8770-a394666c163c",
+					"modele": "Dire si deux vecteurs de l'espace sont orthogonaux : cas 1"
+				},
+				{
+					"templateId": "6a46d22e-904b-4113-9c44-e7ebc3ff5eb7",
+					"modele": "Dire si deux vecteurs de l'espace sont orthogonaux : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une coordonnée inconnue pour obtenir une orthogonalité",
+			"group_name": "Droites et plans orthogonaux",
+			"entrainer": [
+				{
+					"templateId": "294206b9-0b78-412f-9528-505d53b372eb",
+					"modele": "Espace : orthogonalité, trouver le paramètre"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a867cd34-6687-42bf-b626-bafcb251b863",
+					"modele": "Trouver une coordonnée inconnue pour obtenir une orthogonalité : cas 1"
+				},
+				{
+					"templateId": "f103dc32-0ae0-42b8-8666-5f86a3c3e60f",
+					"modele": "Trouver une coordonnée inconnue pour obtenir une orthogonalité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux droites de l'espace sont orthogonales",
+			"group_name": "Droites et plans orthogonaux",
+			"entrainer": [
+				{
+					"templateId": "6fe7693c-f771-492a-8657-6d2bbe7cf3cd",
+					"modele": "Dire si deux droites de l'espace sont orthogonales : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "104eeafc-c44d-4154-a915-8c5d3f48e2c8",
+					"modele": "Dire si deux droites de l'espace sont orthogonales : cas 1"
+				},
+				{
+					"templateId": "df7548e0-41f7-4a9b-a802-cd188a7aeb76",
+					"modele": "Dire si deux droites de l'espace sont orthogonales : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si une droite est orthogonale à un plan",
+			"group_name": "Droites et plans orthogonaux",
+			"entrainer": [
+				{
+					"templateId": "ea68e63e-57ba-4064-978c-cdba5a477997",
+					"modele": "Espace : une droite du cube est-elle orthogonale à un plan ?"
+				},
+				{
+					"templateId": "3a324bb5-614e-4f4b-b214-0eb17c2d7566",
+					"modele": "Problème : la grande diagonale du cube orthogonale au plan (BDE)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f372ad79-2c3e-40be-9b07-d7f455cc3fe5",
+					"modele": "Dire si une droite est orthogonale à un plan : cas 1"
+				},
+				{
+					"templateId": "046fa238-f42e-446c-9635-2c18765d7371",
+					"modele": "Dire si une droite est orthogonale à un plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la démarche pour démontrer une orthogonalité",
+			"group_name": "Droites et plans orthogonaux",
+			"entrainer": [
+				{
+					"templateId": "6d817132-33b8-4d9d-97a3-93b0a857cdbd",
+					"modele": "Méthode : montrer une orthogonalité dans l'espace : quelle démarche ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "11f865ba-ecda-415a-a843-ca4ae82b950e",
+					"modele": "Choisir la démarche pour démontrer une orthogonalité : cas 1"
+				},
+				{
+					"templateId": "0ec53361-ac17-4f8a-8413-982507d829a6",
+					"modele": "Choisir la démarche pour démontrer une orthogonalité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Remettre dans l'ordre la démonstration d'une orthogonalité",
+			"group_name": "Droites et plans orthogonaux",
+			"entrainer": [
+				{
+					"templateId": "ec238174-75d7-471c-8fc0-ab2e7525f050",
+					"modele": "Remettre dans l'ordre la démonstration d'une orthogonalité : avec un coup de pouce"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "72c9622e-fce6-4aca-9190-30c223848688",
+					"modele": "Remettre dans l'ordre la démonstration d'une orthogonalité : cas 1"
+				},
+				{
+					"templateId": "70f7c748-1e0c-4be0-a4f1-32bee9ee0140",
+					"modele": "Remettre dans l'ordre la démonstration d'une orthogonalité : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un vecteur est normal à un plan",
+			"group_name": "Vecteur normal et plans",
+			"entrainer": [
+				{
+					"templateId": "7d44b657-c18f-4369-b27f-24adfd568c81",
+					"modele": "Espace : un vecteur est-il normal au plan (ABC) ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "06de0304-ca4e-4bae-af97-b3ab32f3e542",
+					"modele": "Dire si un vecteur est normal à un plan : cas 1"
+				},
+				{
+					"templateId": "e62f85d4-650c-47da-b4fa-b6d687dbe754",
+					"modele": "Dire si un vecteur est normal à un plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point appartient à un plan donné par un point et un vecteur normal",
+			"group_name": "Vecteur normal et plans",
+			"entrainer": [
+				{
+					"templateId": "6630dddb-1ebb-4f71-95de-7ae4e8e0c52e",
+					"modele": "Espace : un point appartient-il au plan défini par un point et un vecteur normal ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f2b884ff-e0b2-4edf-bcff-b456cb24ada6",
+					"modele": "Dire si un point appartient à un plan donné par un vecteur normal : cas 1"
+				},
+				{
+					"templateId": "c8273eb6-b818-4592-9b69-f1dfedee1d6a",
+					"modele": "Dire si un point appartient à un plan donné par un vecteur normal : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux plans sont perpendiculaires",
+			"group_name": "Vecteur normal et plans",
+			"entrainer": [
+				{
+					"templateId": "69ef1285-184f-4ffc-9706-12a4c504377a",
+					"modele": "Dire si deux plans sont perpendiculaires : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4c49dbcf-dfe4-496c-aaa3-f59ea944af9f",
+					"modele": "Dire si deux plans sont perpendiculaires : cas 1"
+				},
+				{
+					"templateId": "ea9819a9-84c4-4c8c-b490-d0b0dd77b0ff",
+					"modele": "Dire si deux plans sont perpendiculaires : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître un ensemble de points de l'espace (plan médiateur, plan, sphère)",
+			"group_name": "Vecteur normal et plans",
+			"entrainer": [
+				{
+					"templateId": "46e4857e-aaa9-42d2-be26-ecfa69d4c3b0",
+					"modele": "Reconnaître un ensemble de points de l'espace : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2cbdc387-231f-4796-96b9-348482a84546",
+					"modele": "Reconnaître un ensemble de points de l'espace : cas 1"
+				},
+				{
+					"templateId": "0cd828b0-8ddc-4e27-9e5a-c41f41333017",
+					"modele": "Reconnaître un ensemble de points de l'espace : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le projeté orthogonal d'un point sur une droite ou sur un plan, dans un solide",
+			"group_name": "Projeté orthogonal et distances",
+			"entrainer": [
+				{
+					"templateId": "952dbc31-a34f-42b5-a8cc-bf57b0a18cdd",
+					"modele": "Espace : projeté orthogonal d'un sommet du cube sur une face ou un plan diagonal"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f37ac41d-84fd-4b9b-90e8-9eaaa8ef8a42",
+					"modele": "Trouver un projeté orthogonal dans un solide : cas 1"
+				},
+				{
+					"templateId": "7a63c537-f9c6-484b-8a65-cda6875c0ce4",
+					"modele": "Trouver un projeté orthogonal dans un solide : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance d'un point à une droite",
+			"group_name": "Projeté orthogonal et distances",
+			"entrainer": [
+				{
+					"templateId": "ff980703-e969-456b-a7fd-1202132702a5",
+					"modele": "Calculer la distance d'un point à une droite : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6c040c8b-aa5d-421c-bcff-72412dd02b78",
+					"modele": "Calculer la distance d'un point à une droite : cas 1"
+				},
+				{
+					"templateId": "6b6efc06-a142-42da-ac51-5f074b3fc83d",
+					"modele": "Calculer la distance d'un point à une droite : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance d'un point à un plan",
+			"group_name": "Projeté orthogonal et distances",
+			"entrainer": [
+				{
+					"templateId": "2cd0196f-d23e-4a28-a9b1-b2a86bc5e5f2",
+					"modele": "Espace : distance d'un point au plan donné par un point et un vecteur normal"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0b111e06-8813-4f1c-ac2b-55b341b4f9df",
+					"modele": "Calculer la distance d'un point à un plan : cas 1"
+				},
+				{
+					"templateId": "e416f427-6d38-4a2b-8412-73723f5288b2",
+					"modele": "Calculer la distance d'un point à un plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Remettre dans l'ordre les étapes du calcul d'une distance",
+			"group_name": "Projeté orthogonal et distances",
+			"entrainer": [
+				{
+					"templateId": "fa5d969f-a952-480d-bf82-66f224bee32e",
+					"modele": "Méthode : les étapes du calcul d'une distance par le projeté orthogonal"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b9d624d6-991c-492c-9338-a74911330d4e",
+					"modele": "Remettre dans l'ordre le calcul d'une distance : cas 1"
+				},
+				{
+					"templateId": "d897e438-2193-4c2b-80c7-66aecda40ec7",
+					"modele": "Remettre dans l'ordre le calcul d'une distance : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un angle dans l'espace",
+			"group_name": "Angles, longueurs, aires et volumes",
+			"entrainer": [
+				{
+					"templateId": "ca36b9c4-27b9-4376-ac37-7351a100abf5",
+					"modele": "Espace : calculer un angle avec le produit scalaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a709b530-599b-4e0e-892f-69f16a8a761c",
+					"modele": "Calculer un angle dans l'espace : cas 1"
+				},
+				{
+					"templateId": "244bf8dc-ebd0-48dd-b119-2597ef790ea5",
+					"modele": "Calculer un angle dans l'espace : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une longueur dans un solide",
+			"group_name": "Angles, longueurs, aires et volumes",
+			"entrainer": [
+				{
+					"templateId": "2edf8213-0225-4ec8-b21f-1872e84661aa",
+					"modele": "Espace : calculer une longueur avec le produit scalaire"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7d8c8db4-d181-4693-b1d2-55a2bedbc474",
+					"modele": "Calculer une longueur dans un solide : cas 1"
+				},
+				{
+					"templateId": "d231664e-7c26-4f63-9e4c-22f0c83de0dd",
+					"modele": "Calculer une longueur dans un solide : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une aire ou un volume dans l'espace",
+			"group_name": "Angles, longueurs, aires et volumes",
+			"entrainer": [
+				{
+					"templateId": "8cde36ca-e959-4e1f-832c-32195428bb2f",
+					"modele": "Problème : volume, aire et distance dans le tétraèdre ABDE du cube"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cb0fbd81-836c-4123-ade1-ae66128c9830",
+					"modele": "Calculer une aire ou un volume dans l'espace : cas 1"
+				},
+				{
+					"templateId": "631cb34a-c4b8-4631-b434-bc8f86c26a99",
+					"modele": "Calculer une aire ou un volume dans l'espace : cas 2"
+				},
+				{
+					"templateId": "1e5bc5a1-af36-4147-ba41-5112ea3020bc",
+					"modele": "Calculer une aire ou un volume dans l'espace : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Choisir la démarche pour calculer un angle, une longueur, une distance ou une aire",
+			"group_name": "Angles, longueurs, aires et volumes",
+			"entrainer": [
+				{
+					"templateId": "4c1ddaa2-6e42-4789-81e4-6198dffb0028",
+					"modele": "Méthode : angle, longueur, distance ou aire dans l'espace : quelle démarche"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d9388f3c-74fa-4282-8574-3c0a0714ed8a",
+					"modele": "Choisir la démarche pour un angle, une longueur, une distance ou une aire : cas 1"
+				},
+				{
+					"templateId": "e25a8f94-54c1-4985-b465-010937ccfab8",
+					"modele": "Choisir la démarche pour un angle, une longueur, une distance ou une aire : cas 2"
+				}
+			]
+		}
+	]
+}

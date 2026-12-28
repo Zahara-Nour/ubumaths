@@ -39,37 +39,6 @@
 			]
 		},
 		{
-			"id": "2800aa68-6d15-4d01-a86c-84a2b24fa504",
-			"title": "Term Spé · Définition et propriétés · Applications",
-			"series_type": "applications",
-			"notion": "produit scalaire dans l'espace",
-			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
-			"group_name": "Définition et propriétés",
-			"part_name": "Le produit scalaire dans l'espace",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Espace : bilinéarité du produit scalaire",
-					"templateId": "f42d3f90-8f8e-4c5b-abe3-fcc1ae15fec0",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Espace : symétrie du produit scalaire",
-					"templateId": "49b2182f-67e3-4243-b628-483dc9cea18a",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Vecteurs orthogonaux dans l'espace",
-					"templateId": "f727b567-b58f-410b-ace1-e98de111196c",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1]
-				}
-			]
-		},
-		{
 			"id": "b3cb09dd-2bf6-4f1d-a8f0-2bca39aefe0a",
 			"title": "Term Spé · Coordonnées en base orthonormée · Cours",
 			"series_type": "course",
@@ -94,42 +63,6 @@
 			]
 		},
 		{
-			"id": "b5f0fc09-0949-4db7-9e0c-a1961673a43e",
-			"title": "Term Spé · Coordonnées en base orthonormée · Applications",
-			"series_type": "applications",
-			"notion": "produit scalaire dans l'espace",
-			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
-			"group_name": "Coordonnées en base orthonormée",
-			"part_name": "Le produit scalaire dans l'espace",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Espace : calculer un produit scalaire",
-					"templateId": "1277a5b6-b979-4e3b-b5b6-e10aedfbedfb",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Espace : norme d'un vecteur",
-					"templateId": "119b9148-e95b-4865-b0d4-52f0cf264de2",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Espace : distance entre deux points",
-					"templateId": "62e446cb-624a-46ef-a627-c62636b7628a",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Espace : la base est-elle orthonormée ?",
-					"templateId": "49fc94d2-517a-42de-b793-dcb397d459af",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "b4d2e3e6-0ff7-407c-bc6c-c5cbc75d84e6",
 			"title": "Term Spé · Normes et polarisation · Cours",
 			"series_type": "course",
@@ -149,30 +82,6 @@
 					"modele": "Cours : vrai ou faux sur les normes et la polarisation dans l'espace",
 					"templateId": "aede73bb-1c2c-4a34-beef-66c55e9dd8bf",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "3684973e-6027-45dd-8964-ba01c9e15100",
-			"title": "Term Spé · Normes et polarisation · Applications",
-			"series_type": "applications",
-			"notion": "produit scalaire dans l'espace",
-			"notion_node_id": "5d0029cf-79b8-4628-978c-789df16aa964",
-			"group_name": "Normes et polarisation",
-			"part_name": "Le produit scalaire dans l'espace",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Espace : développer ‖u + v‖²",
-					"templateId": "2af3814b-0991-48b3-86bb-5046c91f6e56",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Espace : produit scalaire par polarisation",
-					"templateId": "7c8bd127-d67e-47ba-a4ad-1277833ab12f",
-					"quantity": 1,
 					"delay": 0
 				}
 			]
@@ -328,37 +237,6 @@
 			]
 		},
 		{
-			"id": "9b263edf-f00b-4e24-93c4-38d045632ffe",
-			"title": "Term Spé · Droites et plans orthogonaux · Applications",
-			"series_type": "applications",
-			"notion": "orthogonalité de droites et plans",
-			"notion_node_id": "693da656-88cf-4b32-8215-6dfa91c4ce3f",
-			"group_name": "Droites et plans orthogonaux",
-			"part_name": "Orthogonalité dans l'espace",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Espace : orthogonalité, trouver le paramètre",
-					"templateId": "294206b9-0b78-412f-9528-505d53b372eb",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Espace : deux droites orthogonales ?",
-					"templateId": "dcabc409-b67b-4d21-8fe7-7c104d64c8a3",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [0]
-				},
-				{
-					"modele": "Espace : une droite du cube est-elle orthogonale à un plan ?",
-					"templateId": "ea68e63e-57ba-4064-978c-cdba5a477997",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "cab5cea7-1d13-40a1-98c6-6f3d1729ce4d",
 			"title": "Term Spé · Vecteur normal à un plan · Cours",
 			"series_type": "course",
@@ -384,44 +262,6 @@
 				{
 					"modele": "Cours : reconnaître un vecteur normal et le plan qu'il définit",
 					"templateId": "b20e0d47-9196-4205-86e4-74be8d903662",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "39e575fd-9139-401f-9da2-69fd37d5ad02",
-			"title": "Term Spé · Vecteur normal à un plan · Applications",
-			"series_type": "applications",
-			"notion": "vecteur normal et équation cartésienne",
-			"notion_node_id": "f3a922c4-4d93-418e-8569-d1783202b058",
-			"group_name": "Vecteur normal à un plan",
-			"part_name": "Orthogonalité dans l'espace",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Plans perpendiculaires et vecteurs normaux",
-					"templateId": "f81bbacb-2664-4abb-9721-60c59bda589e",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1]
-				},
-				{
-					"modele": "Espace : lieux géométriques",
-					"templateId": "8767110f-dedc-4315-bed7-7023c2d219ec",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [0]
-				},
-				{
-					"modele": "Espace : un vecteur est-il normal au plan (ABC) ?",
-					"templateId": "7d44b657-c18f-4369-b27f-24adfd568c81",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Espace : un point appartient-il au plan défini par un point et un vecteur normal ?",
-					"templateId": "6630dddb-1ebb-4f71-95de-7ae4e8e0c52e",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -544,37 +384,6 @@
 			]
 		},
 		{
-			"id": "9a055333-51c9-481c-a95e-bbd41976e332",
-			"title": "Term Spé · Projeté orthogonal et distances · Applications",
-			"series_type": "applications",
-			"notion": "projeté orthogonal",
-			"notion_node_id": "dacfeff0-0e33-466d-bce9-1abf37240b1b",
-			"group_name": "Projeté orthogonal et distances",
-			"part_name": "Projeté orthogonal, distances et angles",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Espace : distance d'un point à une droite",
-					"templateId": "4f056eb3-1626-44ad-828c-d0e39d1956da",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [0]
-				},
-				{
-					"modele": "Espace : distance d'un point au plan donné par un point et un vecteur normal",
-					"templateId": "2cd0196f-d23e-4a28-a9b1-b2a86bc5e5f2",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Espace : projeté orthogonal d'un sommet du cube sur une face ou un plan diagonal",
-					"templateId": "952dbc31-a34f-42b5-a8cc-bf57b0a18cdd",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "183ece68-ec12-4551-8595-fb3cb6c6c482",
 			"title": "Term Spé · Projeté orthogonal et distances · Démonstrations",
 			"series_type": "proofs",
@@ -606,30 +415,6 @@
 					"modele": "Méthode : angle, longueur, distance ou aire dans l'espace : quelle démarche",
 					"templateId": "4c1ddaa2-6e42-4789-81e4-6198dffb0028",
 					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "e6a6769a-5f43-4050-b54e-d0668df08459",
-			"title": "Term Spé · Angles et longueurs · Applications",
-			"series_type": "applications",
-			"notion": "angles",
-			"notion_node_id": "f9f20b89-f681-4985-b1f0-882f75ea8132",
-			"group_name": "Angles et longueurs",
-			"part_name": "Projeté orthogonal, distances et angles",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Espace : calculer un angle avec le produit scalaire",
-					"templateId": "ca36b9c4-27b9-4376-ac37-7351a100abf5",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Espace : calculer une longueur avec le produit scalaire",
-					"templateId": "2edf8213-0225-4ec8-b21f-1872e84661aa",
-					"quantity": 2,
 					"delay": 0
 				}
 			]
