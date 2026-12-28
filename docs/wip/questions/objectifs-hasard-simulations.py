@@ -1,6 +1,6 @@
 """Écrit les modèles neufs des objectifs 30 à 33 (« Simulations avec Python ») de « Quantifier le hasard », 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
 
 - Chaque essai d'un `python-a-ecrire` part de la même graine : une fonction `X()` sans argument serait toujours jugée sur
   le même tirage. L'élève complète donc `echantillon(n)`, où `u = random()` est déjà écrit.

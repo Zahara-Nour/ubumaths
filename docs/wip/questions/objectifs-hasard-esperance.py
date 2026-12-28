@@ -1,7 +1,7 @@
 """Écrit les modèles neufs des objectifs 25 à 27 (« Espérance, variance et écart type ») de « Quantifier le hasard »,
 1re spé. Les objectifs 23, 24, 28 et 29 n'ont que des modèles déjà publiés.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-quantifier-le-hasard-progress.md.
 
 Usage : python3 docs/wip/questions/objectifs-hasard-esperance.py scripts/questions/1spe-objectifs-hasard-esperance
 """

@@ -2,17 +2,13 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies, les 61 modèles publiés le 2026-12-28. Étape 4 : fichier
-  `scripts/objectifs/chapitres/1_SPE-quantifier-le-hasard.json` (33 objectifs, 132 modèles, 9 séries remplacées),
-  simulation verte. Retrait des 9 séries et série « Pour aller plus loin » validés par David le 2026-12-28.
-- **Prochaine action** : après le merge, trois commandes de David, dans cet ordre : `creer-objectifs-chapitre.ts --publier`,
-  `creer-series-chapitre.ts --publier --sans-publier` (série « Pour aller plus loin » ; son id s'écrit dans le fichier, à
-  commiter), `retirer-series-remplacees.ts --publier`. Puis vérifier en base, et étape 6.
-- **En attente de David** : rien avant le merge.
-- **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
-  (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
-  `feat/objectifs-1spe-quantifier-le-hasard-fichier`. Démarche : skill `/objectifs-chapitre`.
+- **État** : **terminé** le 2026-12-28 (#4752, #4755, #4758, #4759). En prod, vérifié en base : 33 objectifs en
+  6 groupes dans « Les exercices », 132 modèles tous publiés ; 9 séries retirées du modèle de chapitre ; série « Pour
+  aller plus loin » créée (`383ef4ea`). Les scripts relancés disent « conformes ».
+- **En attente de David** : publier les objectifs dans ses 2 classes (et « Pour aller plus loin », au choix). Les
+  9 séries retirées y sont encore publiées.
+- **Non vu à l'écran** : étapes détaillées des corrections, affichage au téléphone, saisie dans 52 des 61 modèles
+  neufs, O18a et O18b après leur retouche, les objectifs sur la page du chapitre.
 
 ## Relevé en prod (2026-12-28, lecture seule)
 
