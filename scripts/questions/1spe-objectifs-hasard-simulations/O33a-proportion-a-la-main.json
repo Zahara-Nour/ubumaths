@@ -1,0 +1,313 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "1SPE-365"
+	},
+	"title": "Proportion de moyennes proches de l'espérance",
+	"description": "Dix moyennes données.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire a pour espérance $\\mu={{u}}$ et pour écart type $\\sigma={{eval:c*r/10;d}}$. On simule $10$ échantillons de taille $n={{eval:r*r}}$. Voici leurs moyennes :\n\n${{eval:(100*u+t1)/100;d}}$ ; ${{eval:(100*u+t2)/100;d}}$ ; ${{eval:(100*u+t3)/100;d}}$ ; ${{eval:(100*u+t4)/100;d}}$ ; ${{eval:(100*u+t5)/100;d}}$ ; ${{eval:(100*u+t6)/100;d}}$ ; ${{eval:(100*u+t7)/100;d}}$ ; ${{eval:(100*u+t8)/100;d}}$ ; ${{eval:(100*u+t9)/100;d}}$ ; ${{eval:(100*u+t10)/100;d}}$\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$\\dfrac{2\\sigma}{\\sqrt{n}}=?$\n\nLa proportion des échantillons dont la moyenne est à une distance de $\\mu$ inférieure ou égale à $\\dfrac{2\\sigma}{\\sqrt{n}}$ est $?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "5..12"
+				},
+				{
+					"name": "c",
+					"expression": "2|3"
+				},
+				{
+					"name": "r",
+					"expression": "5|10|20"
+				},
+				{
+					"name": "t1",
+					"expression": "-79..79"
+				},
+				{
+					"name": "t2",
+					"expression": "-79..79"
+				},
+				{
+					"name": "t3",
+					"expression": "-79..79"
+				},
+				{
+					"name": "t4",
+					"expression": "-79..79"
+				},
+				{
+					"name": "t5",
+					"expression": "-79..79"
+				},
+				{
+					"name": "t6",
+					"expression": "-79..79"
+				},
+				{
+					"name": "t7",
+					"expression": "-79..79"
+				},
+				{
+					"name": "t8",
+					"expression": "-79..79"
+				},
+				{
+					"name": "t9",
+					"expression": "-79..79"
+				},
+				{
+					"name": "t10",
+					"expression": "-79..79"
+				},
+				{
+					"name": "k",
+					"expression": "eval:min(max(20*c+1-abs(t1),0),1)+min(max(20*c+1-abs(t2),0),1)+min(max(20*c+1-abs(t3),0),1)+min(max(20*c+1-abs(t4),0),1)+min(max(20*c+1-abs(t5),0),1)+min(max(20*c+1-abs(t6),0),1)+min(max(20*c+1-abs(t7),0),1)+min(max(20*c+1-abs(t8),0),1)+min(max(20*c+1-abs(t9),0),1)+min(max(20*c+1-abs(t10),0),1)"
+				}
+			],
+			"conditions": [
+				"k >= 5",
+				"k <= 9",
+				"mod(k,5) != 0",
+				"mod(t1,10) != 0",
+				"mod(t2,10) != 0",
+				"mod(t3,10) != 0",
+				"mod(t4,10) != 0",
+				"mod(t5,10) != 0",
+				"mod(t6,10) != 0",
+				"mod(t7,10) != 0",
+				"mod(t8,10) != 0",
+				"mod(t9,10) != 0",
+				"mod(t10,10) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/5}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/10}}",
+							"label": "Facteur 2 oublié",
+							"message": "Il manque le facteur 2 du numérateur."
+						},
+						{
+							"answer": "{{eval:c/(5*r)}}",
+							"label": "Racine oubliée",
+							"message": "Tu as divisé par n : il faut diviser par sa racine carrée."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Nombre au lieu de la proportion",
+							"message": "C'est un nombre d'échantillons : divise par leur nombre total."
+						},
+						{
+							"answer": "{{eval:(10-k)/10}}",
+							"label": "Contraire",
+							"message": "C'est la proportion des moyennes trop éloignées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{2\\sigma}{\\sqrt{n}}=\\dfrac{2\\times{{eval:c*r/10;d}}}{ {{r}} }={{eval:c/5;d}}$.",
+					"On compte les moyennes entre ${{eval:u-c/5;d}}$ et ${{eval:u+c/5;d}}$ : il y en a ${{k}}$ sur $10$, soit ${{eval:k/10;d}}$."
+				]
+			},
+			"hint": "Calcule la distance maximale, puis les deux nombres entre lesquels la moyenne doit se trouver."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "12",
+				"t2": "-35",
+				"t3": "41",
+				"t4": "5",
+				"t5": "-52",
+				"t6": "27",
+				"t7": "-8",
+				"t8": "39",
+				"t9": "-44",
+				"t10": "18",
+				"u": "7",
+				"c": "2",
+				"r": "10",
+				"k": "7"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "12",
+				"t2": "-35",
+				"t3": "41",
+				"t4": "5",
+				"t5": "-52",
+				"t6": "27",
+				"t7": "-8",
+				"t8": "39",
+				"t9": "-44",
+				"t10": "18",
+				"u": "7",
+				"c": "2",
+				"r": "10",
+				"k": "7"
+			},
+			"answers": ["0{,}4", "\\frac{7}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "12",
+				"t2": "-35",
+				"t3": "41",
+				"t4": "5",
+				"t5": "-52",
+				"t6": "27",
+				"t7": "-8",
+				"t8": "39",
+				"t9": "-44",
+				"t10": "18",
+				"u": "7",
+				"c": "2",
+				"r": "10",
+				"k": "7"
+			},
+			"answers": ["\\frac{1}{5}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur 2 du numérateur."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "12",
+				"t2": "-35",
+				"t3": "41",
+				"t4": "5",
+				"t5": "-52",
+				"t6": "27",
+				"t7": "-8",
+				"t8": "39",
+				"t9": "-44",
+				"t10": "18",
+				"u": "7",
+				"c": "2",
+				"r": "10",
+				"k": "7"
+			},
+			"answers": ["\\frac{1}{25}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par n : il faut diviser par sa racine carrée."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "12",
+				"t2": "-35",
+				"t3": "41",
+				"t4": "5",
+				"t5": "-52",
+				"t6": "27",
+				"t7": "-8",
+				"t8": "39",
+				"t9": "-44",
+				"t10": "18",
+				"u": "7",
+				"c": "2",
+				"r": "10",
+				"k": "7"
+			},
+			"answers": ["\\frac{2}{5}", "0{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre au lieu de la proportion",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "12",
+				"t2": "-35",
+				"t3": "41",
+				"t4": "5",
+				"t5": "-52",
+				"t6": "27",
+				"t7": "-8",
+				"t8": "39",
+				"t9": "-44",
+				"t10": "18",
+				"u": "7",
+				"c": "2",
+				"r": "10",
+				"k": "7"
+			},
+			"answers": ["\\frac{2}{5}", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un nombre d'échantillons : divise par leur nombre total."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"t1": "12",
+				"t2": "-35",
+				"t3": "41",
+				"t4": "5",
+				"t5": "-52",
+				"t6": "27",
+				"t7": "-8",
+				"t8": "39",
+				"t9": "-44",
+				"t10": "18",
+				"u": "7",
+				"c": "2",
+				"r": "10",
+				"k": "7"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la proportion des moyennes trop éloignées."
+			}
+		}
+	]
+}

@@ -1,0 +1,256 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Calculer P(A et B) : bien choisir le produit",
+	"description": "P(A), P(B) et une probabilité conditionnelle sont données.",
+	"grades": ["2", "1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)={{eval:a/10;d}}$, $P(B)={{eval:b/10;d}}$ et $P_A(B)={{eval:k/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b", "k != a", "k != b", "a*k < 10*b", "10*a+10*b-a*k <= 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*k/100}}",
+							"label": "Mauvais facteur",
+							"message": "Multiplie par la probabilité de l'évènement qui est la condition : c'est A."
+						},
+						{
+							"answer": "{{eval:a*b/100}}",
+							"label": "P(A) × P(B)",
+							"message": "Ce produit ne convient que pour deux évènements indépendants, et rien ne dit qu'ils le sont."
+						},
+						{
+							"answer": "{{eval:k/10}}",
+							"label": "Probabilité conditionnelle recopiée",
+							"message": "C'est une probabilité conditionnelle, pas celle de « A et B »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est $A$ : $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"$P(A\\cap B)={{eval:a/10;d}}\\times{{eval:k/10;d}}={{eval:a*k/100;d}}$."
+				]
+			},
+			"hint": "Repère l'évènement qui sert de condition dans la probabilité conditionnelle donnée."
+		},
+		{
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)={{eval:a/10;d}}$, $P(B)={{eval:b/10;d}}$ et $P_B(A)={{eval:k/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b", "k != a", "k != b", "b*k < 10*a", "10*a+10*b-b*k <= 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*k/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*k/100}}",
+							"label": "Mauvais facteur",
+							"message": "Multiplie par la probabilité de l'évènement qui est la condition : c'est B."
+						},
+						{
+							"answer": "{{eval:a*b/100}}",
+							"label": "P(A) × P(B)",
+							"message": "Ce produit ne convient que pour deux évènements indépendants, et rien ne dit qu'ils le sont."
+						},
+						{
+							"answer": "{{eval:k/10}}",
+							"label": "Probabilité conditionnelle recopiée",
+							"message": "C'est une probabilité conditionnelle, pas celle de « A et B »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est $B$ : $P(A\\cap B)=P(B)\\times P_B(A)$.",
+					"$P(A\\cap B)={{eval:b/10;d}}\\times{{eval:k/10;d}}={{eval:b*k/100;d}}$."
+				]
+			},
+			"hint": "Repère l'évènement qui sert de condition dans la probabilité conditionnelle donnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "3"
+			},
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie par la probabilité de l'évènement qui est la condition : c'est A."
+			}
+		},
+		{
+			"description": "P(A) × P(B)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "3"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit ne convient que pour deux évènements indépendants, et rien ne dit qu'ils le sont."
+			}
+		},
+		{
+			"description": "Probabilité conditionnelle recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une probabilité conditionnelle, pas celle de « A et B »."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{21}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["0{,}21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais facteur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{21}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie par la probabilité de l'évènement qui est la condition : c'est B."
+			}
+		},
+		{
+			"description": "P(A) × P(B)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce produit ne convient que pour deux évènements indépendants, et rien ne dit qu'ils le sont."
+			}
+		},
+		{
+			"description": "Probabilité conditionnelle recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"k": "7"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une probabilité conditionnelle, pas celle de « A et B »."
+			}
+		}
+	]
+}

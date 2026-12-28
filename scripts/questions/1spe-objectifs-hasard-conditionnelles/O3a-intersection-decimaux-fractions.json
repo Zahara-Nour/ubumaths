@@ -1,0 +1,263 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Calculer P(A et B) avec P(A) et P(B sachant A)",
+	"description": "Décimaux, puis fractions.",
+	"grades": ["2", "1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)={{eval:a/10;d}}$ et $P_A(B)={{eval:b/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/10}}",
+							"label": "Somme au lieu du produit",
+							"message": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+						},
+						{
+							"answer": "{{eval:b/10}}",
+							"label": "Probabilité conditionnelle recopiée",
+							"message": "C'est la probabilité de B quand A est réalisé, pas celle de « A et B »."
+						},
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Division au lieu du produit",
+							"message": "Tu as divisé : on obtient la probabilité du « et » en multipliant par la probabilité de A."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, donc $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"$P(A\\cap B)={{eval:a/10;d}}\\times{{eval:b/10;d}}={{eval:a*b/100;d}}$."
+				]
+			},
+			"hint": "Pars de la définition $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ et isole $P(A\\cap B)$."
+		},
+		{
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)=\\dfrac{ {{n}} }{ {{d}} }$ et $P_A(B)=\\dfrac{ {{r}} }{ {{s}} }$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "1..8"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "1..8"
+				}
+			],
+			"conditions": [
+				"n < d",
+				"gcd(n,d) = 1",
+				"r < s",
+				"gcd(r,s) = 1",
+				"d*s != d+s",
+				"gcd(n*r,d*s) > 1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*r/(d*s)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n/d+r/s}}",
+							"label": "Somme au lieu du produit",
+							"message": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+						},
+						{
+							"answer": "{{eval:n*r/(d+s)}}",
+							"label": "Dénominateurs additionnés",
+							"message": "Pour multiplier deux fractions, on multiplie aussi les dénominateurs entre eux."
+						},
+						{
+							"answer": "{{eval:r*d/(s*n)}}",
+							"label": "Division au lieu du produit",
+							"message": "Tu as divisé : on obtient la probabilité du « et » en multipliant par la probabilité de A."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, donc $P(A\\cap B)=P(A)\\times P_A(B)$.",
+					"$P(A\\cap B)=\\dfrac{ {{n}} }{ {{d}} }\\times\\dfrac{ {{r}} }{ {{s}} }={{eval:n*r/(d*s)}}$."
+				]
+			},
+			"hint": "Pars de la définition $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ et isole $P(A\\cap B)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+			}
+		},
+		{
+			"description": "Probabilité conditionnelle recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de B quand A est réalisé, pas celle de « A et B »."
+			}
+		},
+		{
+			"description": "Division au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé : on obtient la probabilité du « et » en multipliant par la probabilité de A."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"s": "4",
+				"r": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"s": "4",
+				"r": "3"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"s": "4",
+				"r": "3"
+			},
+			"answers": ["\\frac{17}{12}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+			}
+		},
+		{
+			"description": "Dénominateurs additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"s": "4",
+				"r": "3"
+			},
+			"answers": ["\\frac{6}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour multiplier deux fractions, on multiplie aussi les dénominateurs entre eux."
+			}
+		},
+		{
+			"description": "Division au lieu du produit",
+			"variationIndex": 1,
+			"variables": {
+				"d": "3",
+				"n": "2",
+				"s": "4",
+				"r": "3"
+			},
+			"answers": ["\\frac{9}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé : on obtient la probabilité du « et » en multipliant par la probabilité de A."
+			}
+		}
+	]
+}

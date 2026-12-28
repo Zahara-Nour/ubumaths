@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-355"
+	},
+	"title": "Donner la loi d'une variable aléatoire : cas 2",
+	"description": "Nombre de succès en deux épreuves.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un joueur réussit chaque lancer franc avec la probabilité ${{eval:a/10;d}}$. Il en tire deux, de façon indépendante. On note $X$ le nombre de lancers réussis.\n\nComplète la loi de $X$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n| $x$ | $0$ | $1$ | $2$ |\n|---|---|---|---|\n| $P(X=x)$ | $?$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10-a)*(10-a)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-a)/10}}",
+							"label": "Un seul lancer",
+							"message": "Il doit rater les deux lancers, pas un seul."
+						},
+						{
+							"answer": "{{eval:a*a/100}}",
+							"label": "Succès et échec échangés",
+							"message": "C'est la probabilité de réussir les deux lancers."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*a*(10-a)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(10-a)/100}}",
+							"label": "Un seul ordre",
+							"message": "La réussite peut arriver au premier ou au second lancer."
+						},
+						{
+							"answer": "{{eval:a/10}}",
+							"label": "Un seul lancer",
+							"message": "Il y a deux lancers : un réussi et un raté."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*a/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a/10}}",
+							"label": "Somme",
+							"message": "Tu as additionné : pour deux réussites de suite, on multiplie."
+						},
+						{
+							"answer": "{{eval:(10-a)*(10-a)/100}}",
+							"label": "Succès et échec échangés",
+							"message": "C'est la probabilité de rater les deux lancers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X=0)={{eval:(10-a)/10;d}}\\times{{eval:(10-a)/10;d}}={{eval:(10-a)*(10-a)/100;d}}$ et $P(X=2)={{eval:a/10;d}}\\times{{eval:a/10;d}}={{eval:a*a/100;d}}$.",
+					"Deux chemins donnent un seul succès : $P(X=1)=2\\times{{eval:a/10;d}}\\times{{eval:(10-a)/10;d}}={{eval:2*a*(10-a)/100;d}}$. La somme des trois vaut bien $1$."
+				]
+			},
+			"hint": "Dessine l'arbre des deux lancers et compte les réussites de chaque chemin."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{49}{100}", "\\frac{21}{50}", "\\frac{9}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0{,}49", "\\frac{21}{50}", "\\frac{9}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul lancer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{21}{50}", "\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il doit rater les deux lancers, pas un seul."
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{100}", "\\frac{21}{50}", "\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de réussir les deux lancers."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{49}{100}", "0{,}42", "\\frac{9}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{49}{100}", "\\frac{21}{100}", "\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La réussite peut arriver au premier ou au second lancer."
+			}
+		},
+		{
+			"description": "Un seul lancer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{49}{100}", "\\frac{3}{10}", "\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux lancers : un réussi et un raté."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{49}{100}", "\\frac{21}{50}", "0{,}09"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{49}{100}", "\\frac{21}{50}", "\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : pour deux réussites de suite, on multiplie."
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{49}{100}", "\\frac{21}{50}", "\\frac{49}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de rater les deux lancers."
+			}
+		}
+	]
+}

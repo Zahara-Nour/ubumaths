@@ -1,0 +1,132 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > indépendance",
+		"point": "1SPE-341"
+	},
+	"title": "Utiliser l'indépendance : retrouver une probabilité",
+	"description": "P(A) et P(A et B) sont données, on cherche P(B).",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$A$ et $B$ sont deux évènements **indépendants** tels que $P(A)={{eval:a/10;d}}$ et $P(A\\cap B)={{eval:a*b/100;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*a*b/1000}}",
+							"label": "Produit au lieu du quotient",
+							"message": "Tu as multiplié : la probabilité de « A et B » est déjà le produit des deux autres."
+						},
+						{
+							"answer": "{{eval:10/b}}",
+							"label": "Quotient à l'envers",
+							"message": "Ton quotient est à l'envers : une probabilité ne dépasse pas 1."
+						},
+						{
+							"answer": "{{eval:(10*a-a*b)/100}}",
+							"label": "Différence",
+							"message": "Tu as soustrait : utilise plutôt l'égalité qui définit l'indépendance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ et $B$ sont indépendants : $P(A\\cap B)=P(A)\\times P(B)$.",
+					"Donc $P(B)=\\dfrac{ {{eval:a*b/100;d}} }{ {{eval:a/10;d}} }={{eval:b/10;d}}$."
+				]
+			},
+			"hint": "Écris l'égalité qui définit l'indépendance : quel nombre y manque ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{14}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : la probabilité de « A et B » est déjà le produit des deux autres."
+			}
+		},
+		{
+			"description": "Quotient à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{10}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est à l'envers : une probabilité ne dépasse pas 1."
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait : utilise plutôt l'égalité qui définit l'indépendance."
+			}
+		}
+	]
+}

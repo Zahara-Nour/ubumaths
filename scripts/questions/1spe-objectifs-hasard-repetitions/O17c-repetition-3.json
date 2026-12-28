@@ -1,0 +1,220 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1SPE-426"
+	},
+	"title": "Probabilité d'une épreuve répétée : cas 3",
+	"description": "Au moins un succès.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un archer touche la cible à chaque tir avec la probabilité ${{eval:a/10;d}}$. Il fait trois tirs indépendants. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il touche la cible au moins une fois est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1000-(10-a)^3)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-a)^3/1000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de ne jamais toucher la cible : prends le contraire."
+						},
+						{
+							"answer": "{{eval:3*a/10}}",
+							"label": "Somme des probabilités",
+							"message": "On ne multiplie pas la probabilité par le nombre de tirs : passe par l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:(1000-a^3)/1000}}",
+							"label": "Mauvais contraire",
+							"message": "Le contraire de « au moins une fois » est « jamais », pas « à chaque fois »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire est « ne jamais toucher la cible », de probabilité ${{eval:(10-a)/10;d}}^3={{eval:(10-a)^3/1000;d}}$.",
+					"$1-{{eval:(10-a)^3/1000;d}}={{eval:(1000-(10-a)^3)/1000;d}}$."
+				]
+			},
+			"hint": "Quel est l'évènement contraire de « au moins une fois » ?"
+		},
+		{
+			"statement": "Un archer touche la cible à chaque tir avec la probabilité ${{eval:a/10;d}}$. Il fait quatre tirs indépendants. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il touche la cible au moins une fois est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10000-(10-a)^4)/10000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-a)^4/10000}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de ne jamais toucher la cible : prends le contraire."
+						},
+						{
+							"answer": "{{eval:4*a/10}}",
+							"label": "Somme des probabilités",
+							"message": "On ne multiplie pas la probabilité par le nombre de tirs : passe par l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:(10000-a^4)/10000}}",
+							"label": "Mauvais contraire",
+							"message": "Le contraire de « au moins une fois » est « jamais », pas « à chaque fois »."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le contraire est « ne jamais toucher la cible », de probabilité ${{eval:(10-a)/10;d}}^4={{eval:(10-a)^4/10000;d}}$.",
+					"$1-{{eval:(10-a)^4/10000;d}}={{eval:(10000-(10-a)^4)/10000;d}}$."
+				]
+			},
+			"hint": "Quel est l'évènement contraire de « au moins une fois » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{657}{1000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0{,}657"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{343}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne jamais toucher la cible : prends le contraire."
+			}
+		},
+		{
+			"description": "Somme des probabilités",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne multiplie pas la probabilité par le nombre de tirs : passe par l'évènement contraire."
+			}
+		},
+		{
+			"description": "Mauvais contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{973}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins une fois » est « jamais », pas « à chaque fois »."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{7599}{10000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0{,}7599"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{2401}{10000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne jamais toucher la cible : prends le contraire."
+			}
+		},
+		{
+			"description": "Somme des probabilités",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{6}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne multiplie pas la probabilité par le nombre de tirs : passe par l'évènement contraire."
+			}
+		},
+		{
+			"description": "Mauvais contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9919}{10000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de « au moins une fois » est « jamais », pas « à chaque fois »."
+			}
+		}
+	]
+}

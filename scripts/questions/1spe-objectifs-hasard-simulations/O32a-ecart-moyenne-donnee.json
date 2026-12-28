@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "1SPE-364"
+	},
+	"title": "Écart entre moyenne et espérance : cas 1",
+	"description": "La loi et la moyenne sont données.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La loi d'une variable aléatoire $X$ est donnée dans le tableau.\n\n| $x$ | $0$ | ${{a}}$ | ${{b}}$ |\n|---|---|---|---|\n| $P(X=x)$ | ${{eval:(10-p-q)/10;d}}$ | ${{eval:p/10;d}}$ | ${{eval:q/10;d}}$ |\n\nUn échantillon simulé de taille ${{n}}$ a pour moyenne $m={{eval:(10*(a*p+b*q)+t)/100;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(X)=?$\n\nL'écart entre $m$ et $E(X)$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "5..9"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..4"
+				},
+				{
+					"name": "t",
+					"expression": "-29..29"
+				},
+				{
+					"name": "n",
+					"expression": "100|200|500"
+				}
+			],
+			"conditions": ["mod(t,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*p+b*q)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/3}}",
+							"label": "Moyenne des valeurs",
+							"message": "Chaque valeur doit être multipliée par sa probabilité."
+						},
+						{
+							"answer": "{{eval:a*p+b*q}}",
+							"label": "Virgule mal placée",
+							"message": "Les probabilités sont des dixièmes : vérifie la place de la virgule."
+						},
+						{
+							"answer": "{{eval:(10*(a*p+b*q)+t)/100}}",
+							"label": "Moyenne recopiée",
+							"message": "C'est la moyenne de l'échantillon : l'espérance se calcule avec la loi."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:abs(t)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-abs(t)/100}}",
+							"label": "Écart négatif",
+							"message": "Un écart est toujours positif."
+						},
+						{
+							"answer": "{{eval:(20*(a*p+b*q)+t)/100}}",
+							"label": "Somme",
+							"message": "Un écart se calcule par une différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(X)=0\\times{{eval:(10-p-q)/10;d}}+{{a}}\\times{{eval:p/10;d}}+{{b}}\\times{{eval:q/10;d}}={{eval:(a*p+b*q)/10;d}}$.",
+					"L'écart entre ${{eval:(10*(a*p+b*q)+t)/100;d}}$ et ${{eval:(a*p+b*q)/10;d}}$ est ${{eval:abs(t)/100;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord l'espérance avec la loi."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "3",
+				"q": "4",
+				"t": "-13",
+				"n": "200"
+			},
+			"answers": ["\\frac{13}{5}", "\\frac{13}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "3",
+				"q": "4",
+				"t": "-13",
+				"n": "200"
+			},
+			"answers": ["2{,}6", "\\frac{13}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moyenne des valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "3",
+				"q": "4",
+				"t": "-13",
+				"n": "200"
+			},
+			"answers": ["\\frac{7}{3}", "\\frac{13}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque valeur doit être multipliée par sa probabilité."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "3",
+				"q": "4",
+				"t": "-13",
+				"n": "200"
+			},
+			"answers": ["26", "\\frac{13}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités sont des dixièmes : vérifie la place de la virgule."
+			}
+		},
+		{
+			"description": "Moyenne recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "3",
+				"q": "4",
+				"t": "-13",
+				"n": "200"
+			},
+			"answers": ["\\frac{247}{100}", "\\frac{13}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moyenne de l'échantillon : l'espérance se calcule avec la loi."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "3",
+				"q": "4",
+				"t": "-13",
+				"n": "200"
+			},
+			"answers": ["\\frac{13}{5}", "0{,}13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart négatif",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "3",
+				"q": "4",
+				"t": "-13",
+				"n": "200"
+			},
+			"answers": ["\\frac{13}{5}", "-\\frac{13}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un écart est toujours positif."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"p": "3",
+				"q": "4",
+				"t": "-13",
+				"n": "200"
+			},
+			"answers": ["\\frac{13}{5}", "\\frac{507}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un écart se calcule par une différence."
+			}
+		}
+	]
+}

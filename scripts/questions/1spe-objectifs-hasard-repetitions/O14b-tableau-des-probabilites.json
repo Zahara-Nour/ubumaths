@@ -1,0 +1,362 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1SPE-425"
+	},
+	"title": "Compléter le tableau de deux épreuves : probabilités",
+	"description": "Produits et totaux, deux épreuves indépendantes.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Sur un trajet, un cycliste rencontre deux feux indépendants. Le premier est vert avec la probabilité ${{eval:a/10;d}}$, le second avec la probabilité ${{eval:b/10;d}}$. On note $A$ « le premier feu est vert » et $B$ « le second feu est vert ».\n\nComplète le tableau des probabilités. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n|  | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $A$ | $?$ | $?$ | ${{eval:a/10;d}}$ |\n| $\\overline{A}$ | $?$ | $?$ | $?$ |\n| Total | ${{eval:b/10;d}}$ | $?$ | $1$ |",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["a != b", "a != 5", "b != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/10}}",
+							"label": "Somme",
+							"message": "Tu as additionné : les deux feux sont indépendants, on multiplie."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a*(10-b)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10+a-b)/10}}",
+							"label": "Somme",
+							"message": "Tu as additionné : les deux feux sont indépendants, on multiplie."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(10-a)*b/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-a+b)/10}}",
+							"label": "Somme",
+							"message": "Tu as additionné : les deux feux sont indépendants, on multiplie."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(10-a)*(10-b)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(20-a-b)/10}}",
+							"label": "Somme",
+							"message": "Tu as additionné : les deux feux sont indépendants, on multiplie."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(10-a)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/10}}",
+							"label": "Contraire oublié",
+							"message": "Cette ligne est celle du contraire de A : les deux totaux ont pour somme 1."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(10-b)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/10}}",
+							"label": "Contraire oublié",
+							"message": "Cette colonne est celle du contraire de B : les deux totaux ont pour somme 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Totaux : $P(\\overline{A})={{eval:(10-a)/10;d}}$ et $P(\\overline{B})={{eval:(10-b)/10;d}}$.",
+					"Les feux sont indépendants : chaque case est le produit du total de sa ligne et du total de sa colonne.\n\n|  | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $A$ | ${{eval:a*b/100;d}}$ | ${{eval:a*(10-b)/100;d}}$ | ${{eval:a/10;d}}$ |\n| $\\overline{A}$ | ${{eval:(10-a)*b/100;d}}$ | ${{eval:(10-a)*(10-b)/100;d}}$ | ${{eval:(10-a)/10;d}}$ |\n| Total | ${{eval:b/10;d}}$ | ${{eval:(10-b)/10;d}}$ | $1$ |"
+				]
+			},
+			"hint": "Commence par les totaux ; les deux feux sont indépendants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{50}",
+				"\\frac{7}{25}",
+				"\\frac{21}{50}",
+				"\\frac{7}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"0{,}12",
+				"\\frac{9}{50}",
+				"\\frac{7}{25}",
+				"\\frac{21}{50}",
+				"\\frac{7}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{7}{10}",
+				"\\frac{9}{50}",
+				"\\frac{7}{25}",
+				"\\frac{21}{50}",
+				"\\frac{7}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : les deux feux sont indépendants, on multiplie."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"0{,}18",
+				"\\frac{7}{25}",
+				"\\frac{21}{50}",
+				"\\frac{7}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{10}",
+				"\\frac{7}{25}",
+				"\\frac{21}{50}",
+				"\\frac{7}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : les deux feux sont indépendants, on multiplie."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{50}",
+				"0{,}28",
+				"\\frac{21}{50}",
+				"\\frac{7}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{50}",
+				"\\frac{11}{10}",
+				"\\frac{21}{50}",
+				"\\frac{7}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : les deux feux sont indépendants, on multiplie."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{50}",
+				"\\frac{7}{25}",
+				"0{,}42",
+				"\\frac{7}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{50}",
+				"\\frac{7}{25}",
+				"\\frac{13}{10}",
+				"\\frac{7}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : les deux feux sont indépendants, on multiplie."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{50}",
+				"\\frac{7}{25}",
+				"\\frac{21}{50}",
+				"0{,}7",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{50}",
+				"\\frac{7}{25}",
+				"\\frac{21}{50}",
+				"\\frac{3}{10}",
+				"\\frac{3}{5}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette ligne est celle du contraire de A : les deux totaux ont pour somme 1."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{50}",
+				"\\frac{7}{25}",
+				"\\frac{21}{50}",
+				"\\frac{7}{10}",
+				"0{,}6"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": [
+				"\\frac{3}{25}",
+				"\\frac{9}{50}",
+				"\\frac{7}{25}",
+				"\\frac{21}{50}",
+				"\\frac{7}{10}",
+				"\\frac{2}{5}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette colonne est celle du contraire de B : les deux totaux ont pour somme 1."
+			}
+		}
+	]
+}

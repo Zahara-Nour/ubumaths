@@ -1,0 +1,165 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1SPE-425"
+	},
+	"title": "Compléter le tableau de deux épreuves : issues",
+	"description": "Produit de deux nombres tirés.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On fait tourner deux roues équilibrées. La première s'arrête sur $1$, $2$ ou $3$ ; la seconde sur ${{m}}$, ${{eval:m+1}}$ ou ${{eval:m+2}}$. On note le **produit** des deux nombres obtenus.\n\nComplète le tableau (ligne : première roue ; colonne : seconde roue).\n\n| $\\times$ | ${{m}}$ | ${{eval:m+1}}$ | ${{eval:m+2}}$ |\n|---|---|---|---|\n| $1$ | ${{m}}$ | $?$ | ${{eval:m+2}}$ |\n| $2$ | $?$ | ${{eval:2*m+2}}$ | $?$ |\n| $3$ | ${{eval:3*m}}$ | $?$ | $?$ |",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1*(m+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1+m+1}}",
+							"label": "Somme",
+							"message": "Tu as additionné : on note ici le produit des deux nombres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*(m+0)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2+m+0}}",
+							"label": "Somme",
+							"message": "Tu as additionné : on note ici le produit des deux nombres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*(m+2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2+m+2}}",
+							"label": "Somme",
+							"message": "Tu as additionné : on note ici le produit des deux nombres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*(m+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3+m+1}}",
+							"label": "Somme",
+							"message": "Tu as additionné : on note ici le produit des deux nombres."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3*(m+2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3+m+2}}",
+							"label": "Somme",
+							"message": "Tu as additionné : on note ici le produit des deux nombres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans chaque case, on multiplie le nombre de la ligne par celui de la colonne.\n\n| $\\times$ | ${{m}}$ | ${{eval:m+1}}$ | ${{eval:m+2}}$ |\n|---|---|---|---|\n| $1$ | ${{m}}$ | ${{eval:m+1}}$ | ${{eval:m+2}}$ |\n| $2$ | ${{eval:2*m}}$ | ${{eval:2*m+2}}$ | ${{eval:2*m+4}}$ |\n| $3$ | ${{eval:3*m}}$ | ${{eval:3*m+3}}$ | ${{eval:3*m+6}}$ |"
+				]
+			},
+			"hint": "Croise le nombre de la ligne et celui de la colonne, puis relis ce que l'on note."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["5", "8", "12", "15", "18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["6", "8", "12", "15", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : on note ici le produit des deux nombres."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["5", "6", "12", "15", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : on note ici le produit des deux nombres."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["5", "8", "8", "15", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : on note ici le produit des deux nombres."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["5", "8", "12", "8", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : on note ici le produit des deux nombres."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4"
+			},
+			"answers": ["5", "8", "12", "15", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : on note ici le produit des deux nombres."
+			}
+		}
+	]
+}

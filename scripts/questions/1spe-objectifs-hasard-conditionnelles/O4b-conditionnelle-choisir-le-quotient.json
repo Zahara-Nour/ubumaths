@@ -1,0 +1,256 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Probabilité conditionnelle : bien choisir le quotient",
+	"description": "P(A), P(B) et P(A et B) sont données.",
+	"grades": ["2", "1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)={{eval:a/100;d}}$, $P(B)={{eval:b/100;d}}$ et $P(A\\cap B)={{eval:c/100;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_A(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..80"
+				},
+				{
+					"name": "b",
+					"expression": "20..80"
+				},
+				{
+					"name": "c",
+					"expression": "6..40"
+				}
+			],
+			"conditions": ["a != b", "c < a", "c < b", "a+b-c <= 100", "gcd(c,a) > 4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/b}}",
+							"label": "Mauvais dénominateur",
+							"message": "Divise par la probabilité de la condition : ici, on sait que A est réalisé."
+						},
+						{
+							"answer": "{{eval:c*a/10000}}",
+							"label": "Produit au lieu du quotient",
+							"message": "Tu as multiplié : pour une probabilité conditionnelle, on divise par la probabilité de la condition."
+						},
+						{
+							"answer": "{{eval:a/c}}",
+							"label": "Quotient à l'envers",
+							"message": "Ton quotient est à l'envers : la probabilité du « et » va au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est $A$ : $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.",
+					"$P_A(B)=\\dfrac{ {{eval:c/100;d}} }{ {{eval:a/100;d}} }={{eval:c/a}}$."
+				]
+			},
+			"hint": "Quel évènement sert de condition ? C'est sa probabilité qui va au dénominateur."
+		},
+		{
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)={{eval:a/100;d}}$, $P(B)={{eval:b/100;d}}$ et $P(A\\cap B)={{eval:c/100;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_B(A)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20..80"
+				},
+				{
+					"name": "b",
+					"expression": "20..80"
+				},
+				{
+					"name": "c",
+					"expression": "6..40"
+				}
+			],
+			"conditions": ["a != b", "c < a", "c < b", "a+b-c <= 100", "gcd(c,b) > 4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c/a}}",
+							"label": "Mauvais dénominateur",
+							"message": "Divise par la probabilité de la condition : ici, on sait que B est réalisé."
+						},
+						{
+							"answer": "{{eval:c*b/10000}}",
+							"label": "Produit au lieu du quotient",
+							"message": "Tu as multiplié : pour une probabilité conditionnelle, on divise par la probabilité de la condition."
+						},
+						{
+							"answer": "{{eval:b/c}}",
+							"label": "Quotient à l'envers",
+							"message": "Ton quotient est à l'envers : la probabilité du « et » va au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La condition est $B$ : $P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$.",
+					"$P_B(A)=\\dfrac{ {{eval:c/100;d}} }{ {{eval:b/100;d}} }={{eval:c/b}}$."
+				]
+			},
+			"hint": "Quel évènement sert de condition ? C'est sa probabilité qui va au dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "50",
+				"c": "30"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "50",
+				"c": "30"
+			},
+			"answers": ["0{,}75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "50",
+				"c": "30"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par la probabilité de la condition : ici, on sait que A est réalisé."
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "50",
+				"c": "30"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : pour une probabilité conditionnelle, on divise par la probabilité de la condition."
+			}
+		},
+		{
+			"description": "Quotient à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "40",
+				"b": "50",
+				"c": "30"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est à l'envers : la probabilité du « et » va au numérateur."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "45",
+				"c": "18"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "45",
+				"c": "18"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "45",
+				"c": "18"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par la probabilité de la condition : ici, on sait que B est réalisé."
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "45",
+				"c": "18"
+			},
+			"answers": ["\\frac{81}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : pour une probabilité conditionnelle, on divise par la probabilité de la condition."
+			}
+		},
+		{
+			"description": "Quotient à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "60",
+				"b": "45",
+				"c": "18"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est à l'envers : la probabilité du « et » va au numérateur."
+			}
+		}
+	]
+}

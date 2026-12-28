@@ -1,0 +1,163 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-337"
+	},
+	"title": "Reconnaître une partition de l'univers : cas 2",
+	"description": "Deux évènements se recoupent.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un sac contient ${{n}}$ jetons numérotés de $1$ à ${{n}}$. On tire un jeton au hasard et on considère les évènements :\n\n- $A$ : « le numéro est inférieur ou égal à ${{a}}$ » ;\n- $B$ : « le numéro est compris entre ${{a}}$ et ${{b}}$, bornes comprises » ;\n- $C$ : « le numéro est supérieur ou égal à ${{eval:b+1}}$ ».\n\nLes évènements $A$, $B$ et $C$ :\n\n```choix\nmelanger: non\n- forment une partition de l'univers\n- ne forment pas une partition : deux d'entre eux ont une issue en commun\n- ne forment pas une partition : une issue n'est dans aucun d'eux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "6..15"
+				}
+			],
+			"conditions": ["b >= a+3", "n >= b+3"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Partition",
+							"message": "Vérifie que chaque issue est dans un évènement, et dans un seul."
+						},
+						{
+							"answer": "2",
+							"label": "Issue oubliée",
+							"message": "Passe toutes les issues en revue : chacune est dans au moins un évènement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ va de $1$ à ${{a}}$, $B$ de ${{a}}$ à ${{b}}$ et $C$ de ${{eval:b+1}}$ à ${{n}}$.",
+					"L'issue ${{a}}$ est à la fois dans $A$ et dans $B$ : ce n'est pas une partition."
+				]
+			},
+			"hint": "Prends les issues une par une : dans combien d'évènements chacune se trouve-t-elle ?"
+		},
+		{
+			"statement": "On lance un dé à six faces et on considère les évènements :\n\n- $A$ : « le résultat est pair » ;\n- $B$ : « le résultat est un multiple de $3$ » ;\n- $C$ : « le résultat est $1$ ou $5$ ».\n\nLes évènements $A$, $B$ et $C$ :\n\n```choix\nmelanger: non\n- forment une partition de l'univers\n- ne forment pas une partition : deux d'entre eux ont une issue en commun\n- ne forment pas une partition : une issue n'est dans aucun d'eux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Partition",
+							"message": "Vérifie que chaque issue est dans un évènement, et dans un seul."
+						},
+						{
+							"answer": "2",
+							"label": "Issue oubliée",
+							"message": "Passe toutes les issues en revue : chacune est dans au moins un évènement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A=\\{2\\,;4\\,;6\\}$, $B=\\{3\\,;6\\}$ et $C=\\{1\\,;5\\}$.",
+					"L'issue $6$ est à la fois dans $A$ et dans $B$ : ce n'est pas une partition."
+				]
+			},
+			"hint": "Prends les issues une par une : dans combien d'évènements chacune se trouve-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "15",
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partition",
+			"variationIndex": 0,
+			"variables": {
+				"n": "15",
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que chaque issue est dans un évènement, et dans un seul."
+			}
+		},
+		{
+			"description": "Issue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "15",
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Passe toutes les issues en revue : chacune est dans au moins un évènement."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partition",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que chaque issue est dans un évènement, et dans un seul."
+			}
+		},
+		{
+			"description": "Issue oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Passe toutes les issues en revue : chacune est dans au moins un évènement."
+			}
+		}
+	]
+}
