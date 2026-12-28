@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-- **État** : étape 1. Liste de 36 objectifs proposée le 2026-12-28, pas encore validée.
-- **Prochaine action** : après validation de la liste, étape 2 (les deux paquets, groupe par groupe).
-- **En attente de David** : valider ou corriger la liste ci-dessous.
+- **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 en cours.
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; commencer par « Générer une suite ».
+- **En attente de David** : rien.
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
@@ -18,7 +18,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Points « attendus » absents de toute série du chapitre : listes Python (206 à 210, 367), quantification implicite
   et négation (203, 204). Des modèles publiés existent pour chacun.
 
-## Étape 1 : la liste (PROPOSÉE, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-28, telle quelle)
 
 **Générer une suite**
 
@@ -93,4 +93,4 @@ Attendus sans objectif :
 
 Approfondissements, donc jamais objectifs : 236 à 242, 380, 381 (algorithmes de termes, de sommes, de seuil, de
 factorielle, Syracuse et Fibonacci, Hanoï, sommes de carrés et de cubes, emprunt). **Le seuil** n'est au programme que
-par ce point : pas d'objectif, les séries « Seuil » restent. À confirmer par David.
+par ce point : pas d'objectif, les séries « Seuil » restent (liste validée ainsi par David le 2026-12-28).
