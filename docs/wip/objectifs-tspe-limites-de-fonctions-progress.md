@@ -8,14 +8,14 @@ status: étapes 1 et 2 validées ; étape 3, les 54 modèles écrits, brouillons
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 54 modèles neufs sont écrits et vérifiés (PR des
-  fichiers seuls).
+- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 54 modèles neufs sont écrits, vérifiés et
+  mergés (#4765, fichiers seuls).
 - **Prochaine action** : une fois les brouillons créés, commiter les `id`, générer la migration de rangement
   (`migration-rangement.ts`), puis relecture par David dans `/dev/modeles`.
 - **En attente de David** : lancer la création des brouillons des cinq dossiers `tspe-objectifs-limites-*`.
 - **Pièges** : `6d611634`, `806c10f4`, `04ec9518` et `a4d8dc52` ont aussi le niveau Tle complémentaires : ne pas les
   découper sur place. `tspe-suites` est mené en parallèle : ses objectifs 8, 10, 16 et 17 portent sur les limites de suites.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions-ids`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
