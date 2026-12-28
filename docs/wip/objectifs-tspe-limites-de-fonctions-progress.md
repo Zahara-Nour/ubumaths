@@ -1,17 +1,17 @@
 ---
 title: Objectifs de « Décrire le comportement aux bords » (Tle spé)
 date: 2026-12-28
-status: étape 1 validée ; étape 2, paquets validés pour 4 groupes sur 5
+status: étapes 1 et 2 validées ; étape 3, les 54 modèles neufs, en cours
 ---
 
 # Objectifs du chapitre « Décrire le comportement aux bords : les limites de fonctions » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (22 objectifs). Étape 2 : groupes 1 à 4 validés ; « Étudier une
-  fonction », le dernier, proposé, pas encore validé.
-- **Prochaine action** : après l'accord de David, étape 3 : écrire les 54 modèles neufs, un dossier par groupe.
-- **En attente de David** : valider les paquets du cinquième groupe.
+- **État** : étapes 1 et 2 validées par David le 2026-12-28 : 22 objectifs, paquets des cinq groupes.
+- **Prochaine action** : étape 3 : écrire les 54 modèles neufs (9, 12, 13, 10, 10), un dossier par groupe,
+  `scripts/questions/tspe-objectifs-limites-<groupe>/`.
+- **En attente de David** : rien.
 - **Pièges** : `6d611634`, `806c10f4`, `04ec9518` et `a4d8dc52` ont aussi le niveau Tle complémentaires : ne pas les
   découper sur place. `tspe-suites` est mené en parallèle : ses objectifs 8, 10, 16 et 17 portent sur les limites de suites.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-limites-de-fonctions`, branche `feat/objectifs-tspe-limites-de-fonctions`.
@@ -180,7 +180,7 @@ quotients et exponentielles : repris tels quels à l'entraînement de plusieurs 
     - Me tester, **4 à créer**, mêmes quatre choix partout, plusieurs formes d'expression chacun : opérations directes ;
       factoriser par le terme prépondérant ; croissances comparées ; comparer ou encadrer.
 
-**Étudier une fonction : proposé le 2026-12-28.** 10 modèles à créer, 54 en tout. ⚠️ La dérivée d'une composée est vue plus tard,
+**Étudier une fonction : validé par David le 2026-12-28.** 10 modèles à créer, 54 en tout. ⚠️ La dérivée d'une composée est vue plus tard,
 au chapitre « convexité » : aucun modèle de ce groupe ne doit la demander. `ba9f0b21` (Tle complémentaires seulement) n'est
 donc pas pris : sa v2 dérive e^(−(x − a)²).
 
