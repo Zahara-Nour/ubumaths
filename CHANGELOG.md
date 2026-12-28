@@ -2,6 +2,58 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.188.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.187.0...v0.188.0) (2026-12-28)
+
+### ✨ Features
+
+- **cours:** notes de cours lues dans le Google Drive du professeur ([dccb142](https://github.com/Zahara-Nour/ubumaths/commit/dccb142d2436b3318882cb167d2d76838c4c45cb))
+- **cours:** notes de cours, dossiers d'autres classes écartés, doc et registres ([e26f1c4](https://github.com/Zahara-Nour/ubumaths/commit/e26f1c4301e17b9987cf7ef30a2e88145c81bf30))
+- **objectifs:** 30 objectifs pour « Suites » de Tle spé ([ec06907](https://github.com/Zahara-Nour/ubumaths/commit/ec06907286b643da69a40f3890e4eba5a35f11f8))
+- **objectifs:** fichier des 20 objectifs du dénombrement de Terminale spé ([daa00c1](https://github.com/Zahara-Nour/ubumaths/commit/daa00c19d3625ffad27b8fb3f80bed0d328b5f1f))
+- **objectifs:** les 22 objectifs de « Limites de fonctions » (Tle spé) ([b43adc5](https://github.com/Zahara-Nour/ubumaths/commit/b43adc5323b8035a5c559ae57331b010358d7fad))
+- **objectifs:** sept séries remplacées dans « Dénombrement » de Tle spé ([ca3d189](https://github.com/Zahara-Nour/ubumaths/commit/ca3d189f535b0f9ee3239395488678cb78d5e825))
+- **objectifs:** sept séries remplacées dans « Suites » de Tle spé ([d42516a](https://github.com/Zahara-Nour/ubumaths/commit/d42516aba96f4714b4dce1f24e3bbc96d28182ee))
+- **questions:** modèle Nommer un solide avec mots proposés, banc, doc ([1f459c1](https://github.com/Zahara-Nour/ubumaths/commit/1f459c179ebb53b2bc5ac429aefbfdf9175e8b1d))
+- **questions:** mots proposés pendant la frappe dans une case de texte ([3dd800f](https://github.com/Zahara-Nour/ubumaths/commit/3dd800f5c7e51a46d3973fe90d22978762b14b0f))
+- **questions:** range les 44 modèles du dénombrement de Terminale spé ([d30185c](https://github.com/Zahara-Nour/ubumaths/commit/d30185c370264fc231ea37cee07c7e23e3733d25))
+
+### 🐛 Bug Fixes
+
+- **avatars:** plus aucune photo Google affichée, avatar de Chiphre à la place ([4dab1e3](https://github.com/Zahara-Nour/ubumaths/commit/4dab1e3ddb64b070e8190773e99434c70a0bd7aa))
+- **cours:** notes de cours jamais copiées dans la base locale ([4ff0e19](https://github.com/Zahara-Nour/ubumaths/commit/4ff0e19074f12afba193beba6cfdae00397f2acf))
+- **questions:** mots proposés, indices de la bonne réponse et placement de la liste ([6a93555](https://github.com/Zahara-Nour/ubumaths/commit/6a935557d37c2c716deeb06a856d287aff7ec4e2))
+
+### 📚 Documentation
+
+- **cours:** notes de cours dans la base, le serveur et la conformité ([81c82b0](https://github.com/Zahara-Nour/ubumaths/commit/81c82b0b3800cbb4f7f3f5accacade7a93c192f7))
+- **wip:** futurs chantiers, avatar en image personnelle validée par le prof ([0b7262b](https://github.com/Zahara-Nour/ubumaths/commit/0b7262b5bec26500dd18662545e1e0ed2b531877))
+- **wip:** identifiant-cours-particulier en ligne (v0.187.0) ([14df353](https://github.com/Zahara-Nour/ubumaths/commit/14df353ff8f8e9b840b984514ca2c5419520b1e7))
+- **wip:** identifiant-cours-particulier, avatars mergés, ce qui attend David ([c79278f](https://github.com/Zahara-Nour/ubumaths/commit/c79278fd66819cdc4c57c77dcafdc9a8f852b718))
+- **wip:** mots-proposes mergé ([#4777](https://github.com/Zahara-Nour/ubumaths/issues/4777)), publication et essai iPhone à faire ([77777c0](https://github.com/Zahara-Nour/ubumaths/commit/77777c0e4dd81851e110574bde620e8a0eb74f36))
+- **wip:** mots-proposes, modèle publié, outil à mettre en prod ([984e33c](https://github.com/Zahara-Nour/ubumaths/commit/984e33c27bf1df6e5c5240d74a6697e204e41634))
+- **wip:** mots-proposes, Q1 tranchée (pendant la frappe) ([f507bdb](https://github.com/Zahara-Nour/ubumaths/commit/f507bdbbcd710dba65199a10456b21ddb5f8761f))
+- **wip:** mots-proposes, Q2 tranchée (à partir de 2 lettres) ([94b5154](https://github.com/Zahara-Nour/ubumaths/commit/94b5154c796b12e7cd0066a982c6c38e62d6585b))
+- **wip:** mots-proposes, Q3 tranchée (liste sous la case) ([973ad44](https://github.com/Zahara-Nour/ubumaths/commit/973ad4430cf0cc929f6dc7732836ae34658b80bd))
+- **wip:** mots-proposes, Q4 tranchée (bonne réponse ajoutée d'office) ([03060eb](https://github.com/Zahara-Nour/ubumaths/commit/03060ebb03b7f8764873e7f2b50c1daa1102fc8f))
+- **wip:** mots-proposes, Q5 tranchée (3 mots au minimum) ([de00e8d](https://github.com/Zahara-Nour/ubumaths/commit/de00e8d8e324bbc72c0f31bcaa75b0fb7d3739be))
+- **wip:** mots-proposes, Q6 tranchée et récapitulatif à valider ([9f1451b](https://github.com/Zahara-Nour/ubumaths/commit/9f1451b292bbf67426d00eba3b84c2afbf0c4c20))
+- **wip:** notes-de-cours mergé ([#4778](https://github.com/Zahara-Nour/ubumaths/issues/4778)), essai avec le vrai Drive à faire ([ca6851d](https://github.com/Zahara-Nour/ubumaths/commit/ca6851df17288929a284629b4ce681f8f80f7ea7))
+- **wip:** notes-de-cours, phase 0 validée ([db3c1ca](https://github.com/Zahara-Nour/ubumaths/commit/db3c1cade533d64e01bfbf0d865dc3a4bc8cab5b))
+- **wip:** objectifs de « Limites de fonctions » (Tle spé) finis, journal archivé ([340a902](https://github.com/Zahara-Nour/ubumaths/commit/340a90231f061ce077a79073c7c70ee57fb37b57))
+- **wip:** objectifs-lots, lot tspe-continuite pris ([d90a37a](https://github.com/Zahara-Nour/ubumaths/commit/d90a37ae83ff7d2933c1687dd0533ef4e083e0a1))
+- **wip:** objectifs-lots, lots tspe-vecteurs-de-l-espace, tspe-convexite pris ([eb7e3c0](https://github.com/Zahara-Nour/ubumaths/commit/eb7e3c01375d7972888c66b8dfbedfaefda38951))
+- **wip:** objectifs-tspe-denombrement terminé, journal archivé ([f2ffaaf](https://github.com/Zahara-Nour/ubumaths/commit/f2ffaaf80382916f10a513a98499e1e4ca8ab99e))
+- **wip:** objectifs-tspe-denombrement, 20 objectifs écrits, séries à trancher ([37f1edd](https://github.com/Zahara-Nour/ubumaths/commit/37f1edd8ed94e6fdb4de0a17e5d6661ab49b4f67))
+- **wip:** objectifs-tspe-denombrement, 44 brouillons rangés, à relire ([20a0a4b](https://github.com/Zahara-Nour/ubumaths/commit/20a0a4b1663653b1d13b3b93b196c8d8bfb2dd79))
+- **wip:** objectifs-tspe-denombrement, 44 modèles publiés, objectifs à écrire ([5d56678](https://github.com/Zahara-Nour/ubumaths/commit/5d56678f41728eef54161cc9512b95f807dc4d23))
+- **wip:** objectifs-tspe-denombrement, brouillons à créer en prod ([bf73dd9](https://github.com/Zahara-Nour/ubumaths/commit/bf73dd91421ebbd5214fecd1d5d9c51def089de2))
+- **wip:** objectifs-tspe-denombrement, brouillons en prod, rangement prêt ([330084a](https://github.com/Zahara-Nour/ubumaths/commit/330084a9b86f4549d74879f679bdd6232878e94e))
+- **wip:** objectifs-tspe-limites-de-fonctions, modèles publiés, objectifs à écrire ([381a036](https://github.com/Zahara-Nour/ubumaths/commit/381a036b833a603782268963df4996af370cc0aa))
+- **wip:** objectifs-tspe-limites-de-fonctions, modèles rangés, relecture à faire ([b9811c9](https://github.com/Zahara-Nour/ubumaths/commit/b9811c9d22f8b663651bb73142f93ab9d2bb78d3))
+- **wip:** objectifs-tspe-suites clos, journal archivé ([da300f6](https://github.com/Zahara-Nour/ubumaths/commit/da300f6f0c82813f03190879da41ede3c12120fd))
+- **wip:** objectifs-tspe-suites, fichier mergé, objectifs à écrire ([2fb77fd](https://github.com/Zahara-Nour/ubumaths/commit/2fb77fdeb075d2139cf662265b072ea0899712bd))
+- **wip:** ouvre le chantier mots-proposes, constat et phase 0 ([40640e9](https://github.com/Zahara-Nour/ubumaths/commit/40640e9cc591fc30eb920a5f2e4433153fcfbbbc))
+
 ## [0.187.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.186.0...v0.187.0) (2026-12-28)
 
 ### ✨ Features

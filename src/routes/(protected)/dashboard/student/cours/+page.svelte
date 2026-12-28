@@ -11,7 +11,7 @@
 	import { navigating } from '$app/state';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
-	import { ChapterCard } from '#lib/components/cours/index.ts';
+	import { ChapterCard, ClassNotesSection } from '#lib/components/cours/index.ts';
 	import { Book, FolderOpen, GraduationCap } from '@lucide/svelte';
 	import type { PageData } from './$types';
 
@@ -23,7 +23,7 @@
 
 	// Derived values
 	let isNavigating = $derived(!!navigating.to);
-	let hasChapters = $derived(data.totalChapters > 0);
+	let hasContent = $derived(data.classesWithChapters.length > 0);
 </script>
 
 <svelte:head>
@@ -39,12 +39,14 @@
 			</div>
 			<div>
 				<h1 class="text-3xl font-bold tracking-tight">Mes cours</h1>
-				<p class="text-muted-foreground">
-					{data.totalChapters} chapitre{data.totalChapters > 1 ? 's' : ''} disponible{data.totalChapters >
-					1
-						? 's'
-						: ''}
-				</p>
+				{#if data.totalChapters > 0}
+					<p class="text-muted-foreground">
+						{data.totalChapters} chapitre{data.totalChapters > 1 ? 's' : ''} disponible{data.totalChapters >
+						1
+							? 's'
+							: ''}
+					</p>
+				{/if}
 			</div>
 		</div>
 	</div>
@@ -59,7 +61,7 @@
 				<p class="text-muted-foreground">Chargement...</p>
 			</div>
 		</div>
-	{:else if !hasChapters}
+	{:else if !hasContent}
 		<!-- Empty state -->
 		<Card.Root>
 			<Card.Content class="py-16 text-center">
@@ -84,10 +86,16 @@
 							<h2 class="text-xl font-semibold">{classData.className}</h2>
 							<p class="text-sm text-muted-foreground">{classData.teacherName}</p>
 						</div>
-						<Badge variant="outline">
-							{classData.chapters.length} chapitre{classData.chapters.length > 1 ? 's' : ''}
-						</Badge>
+						{#if classData.chapters.length > 0}
+							<Badge variant="outline">
+								{classData.chapters.length} chapitre{classData.chapters.length > 1 ? 's' : ''}
+							</Badge>
+						{/if}
 					</div>
+
+					{#if classData.notes}
+						<ClassNotesSection classId={classData.classId} notes={classData.notes} />
+					{/if}
 
 					<!-- Chapter cards grid -->
 					<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

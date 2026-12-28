@@ -62,6 +62,11 @@ export interface PublicBlank {
 	 * marque), que l'énoncé masqué montre déjà ; jamais la réponse
 	 */
 	cellule?: InstanceBlank['cellule'];
+	/**
+	 * Case texte : mots proposés pendant la frappe. La bonne réponse en fait partie, comme
+	 * parmi les choix d'une case choix ; l'ordre alphabétique ne la désigne pas
+	 */
+	pool?: string[];
 }
 
 export interface PublicQuestion {
@@ -109,6 +114,7 @@ function publicBlank(blank: InstanceBlank): PublicBlank {
 	else if (blank.construction) result.figure = true;
 	if (blank.construire) result.construire = blank.construire;
 	if (blank.cellule) result.cellule = blank.cellule;
+	if (blank.type === 'text' && blank.pool?.length) result.pool = [...blank.pool];
 	if (blank.choice) {
 		const { choices, order, multiple } = blank.choice;
 		result.choice = { choices: order.map((index) => choices[index]), multiple };
@@ -198,6 +204,7 @@ export function toDisplayInstance(question: PublicQuestion): QuestionInstance {
 		...(blank.answerKind && { answerKind: blank.answerKind }),
 		...(blank.construire && { construire: blank.construire }),
 		...(blank.cellule && { cellule: blank.cellule }),
+		...(blank.pool && { pool: blank.pool }),
 		// Figure de travail : la figure vient de l'énoncé, la case dit seulement qu'elle n'est pas notée
 		...(blank.workFigure && {
 			construction: { source: '', checks: [], work: true as const }

@@ -4,12 +4,17 @@
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 277
+			"count": 279
+		},
+		{
+			"doc": "systeme/questions.md",
+			"verifie": "2026-12-13",
+			"count": 272
 		},
 		{
 			"doc": "systeme/ubumark.md",
 			"verifie": "2026-12-08",
-			"count": 268
+			"count": 270
 		},
 		{
 			"doc": "systeme/mathast/README.md",
@@ -17,24 +22,19 @@
 			"count": 267
 		},
 		{
-			"doc": "systeme/questions.md",
-			"verifie": "2026-12-13",
-			"count": 267
-		},
-		{
 			"doc": "systeme/jeux-et-economie.md",
 			"verifie": "2026-12-08",
-			"count": 205
+			"count": 207
+		},
+		{
+			"doc": "systeme/cours-et-chapitres.md",
+			"verifie": "2026-12-08",
+			"count": 179
 		},
 		{
 			"doc": "systeme/fiches-et-pdf.md",
 			"verifie": "2026-12-08",
 			"count": 169
-		},
-		{
-			"doc": "systeme/cours-et-chapitres.md",
-			"verifie": "2026-12-08",
-			"count": 160
 		},
 		{
 			"doc": "systeme/geometrie/README.md",
@@ -69,15 +69,15 @@
 		{
 			"doc": "systeme/auth.md",
 			"verifie": "2026-12-09",
-			"count": 67
-		},
-		{
-			"doc": "systeme/python/README.md",
-			"verifie": "2026-12-08",
-			"count": 61
+			"count": 68
 		},
 		{
 			"doc": "systeme/utilitaires-et-demos.md",
+			"verifie": "2026-12-08",
+			"count": 63
+		},
+		{
+			"doc": "systeme/python/README.md",
 			"verifie": "2026-12-08",
 			"count": 61
 		},
@@ -257,14 +257,14 @@
 			"count": 6
 		},
 		{
-			"doc": "systeme/editeur-riche.md",
+			"doc": "pratiques/composants-ui.md",
 			"verifie": "2026-12-08",
 			"count": 5
 		},
 		{
-			"doc": "pratiques/composants-ui.md",
+			"doc": "systeme/editeur-riche.md",
 			"verifie": "2026-12-08",
-			"count": 4
+			"count": 5
 		},
 		{
 			"doc": "pratiques/evaluations.md",

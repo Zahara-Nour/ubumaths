@@ -37,6 +37,7 @@
 	} from '#lib/questions/choice-case-editor.ts';
 	import { readWorkFigureCases, type WorkFigureCase } from '#lib/questions/work-figure-editor.ts';
 	import ChoiceCaseEditor from './ChoiceCaseEditor.svelte';
+	import { hasEnoughWords, NOT_ENOUGH_WORDS_MESSAGE } from '#lib/questions/word-pool.ts';
 	import ExpectedErrorsEditor from './ExpectedErrorsEditor.svelte';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
@@ -113,10 +114,25 @@
 		blanks = blanks.filter((_, i) => i !== index);
 	}
 
+	function splitOutsideMarkers(text: string): string[] {
+		const entries = [''];
+		let depth = 0;
+		for (let i = 0; i < text.length; i++) {
+			const pair = text.slice(i, i + 2);
+			if (pair === '{{' || (pair === '}}' && depth > 0)) {
+				depth += pair === '{{' ? 1 : -1;
+				entries[entries.length - 1] += pair;
+				i++;
+			} else if (text[i] === ';' && depth === 0) entries.push('');
+			else entries[entries.length - 1] += text[i];
+		}
+		return entries;
+	}
+
 	// Case texte : « pavé ; pavé droit » → ['pavé', 'pavé droit'] ; rien d'écrit → champ retiré
-	function parseAlsoAccepted(text: string): string[] | undefined {
-		const entries = text
-			.split(';')
+	function parseWordList(text: string): string[] | undefined {
+		// « ; » dans un `{{…}}` : il n'y sépare pas deux entrées
+		const entries = splitOutsideMarkers(text)
 			.map((entry) => entry.trim())
 			.filter((entry) => entry !== '');
 		return entries.length > 0 ? entries : undefined;
@@ -195,6 +211,31 @@
 	{/if}
 {/snippet}
 
+<!-- Mots proposés restés sur une case qui n'est plus une case texte tapée -->
+{#snippet strayPool(blank: TemplateBlank, index: number)}
+	{#if (blank.pool?.length ?? 0) > 0 && !typedText.has(index)}
+		<div
+			class="flex items-center justify-between gap-2 rounded-md border border-destructive/40 p-2 text-xs text-destructive"
+			data-testid="mots-proposes-orphelins"
+		>
+			<p>
+				Cette case garde des mots proposés ({blank.pool?.join(' ; ')}), qui ne vont que sur une case
+				texte : le modèle ne se générera pas.
+			</p>
+			<Button
+				variant="outline"
+				size="sm"
+				type="button"
+				onclick={() => {
+					blank.pool = undefined;
+				}}
+			>
+				Retirer
+			</Button>
+		</div>
+	{/if}
+{/snippet}
+
 <div class="space-y-4">
 	<!-- Fill in Blanks -->
 	{#if questionType === 'fill_in_blanks'}
@@ -225,6 +266,7 @@
 							</div>
 							{@render strayErrors(blank)}
 							{@render strayAlsoAccepted(blank, index)}
+							{@render strayPool(blank, index)}
 						{:else if statement !== undefined && caseKinds[index] === 'choice'}
 							<ChoiceCaseEditor
 								bind:statement
@@ -235,6 +277,7 @@
 								editable={!statementShared}
 							/>
 							{@render strayAlsoAccepted(blank, index)}
+							{@render strayPool(blank, index)}
 						{:else}
 							<div class="flex gap-3">
 								<div class="flex-1 space-y-2">
@@ -255,9 +298,37 @@
 											data-testid="autres-reponses-justes"
 											value={(blank.alsoAccepted ?? []).join(' ; ')}
 											onchange={(event) =>
-												(blank.alsoAccepted = parseAlsoAccepted(event.currentTarget.value))}
+												(blank.alsoAccepted = parseWordList(event.currentTarget.value))}
 											class="font-mono"
 										/>
+										<Label for="blank-pool-{index}" class="text-xs text-muted-foreground">
+											Mots proposés pendant la frappe, séparés par « ; » (ex. : cône ; cube ; boule)
+										</Label>
+										<Input
+											id="blank-pool-{index}"
+											value={(blank.pool ?? []).join(' ; ')}
+											onchange={(event) => (blank.pool = parseWordList(event.currentTarget.value))}
+											aria-describedby="blank-pool-aide-{index}"
+											class="font-mono"
+										/>
+										<div id="blank-pool-aide-{index}" class="text-xs">
+											{#if blank.pool?.length}
+												<p class="text-muted-foreground">
+													La bonne réponse est toujours ajoutée aux mots proposés. Avec 5 mots ou
+													plus, l'élève ne la devine pas.
+												</p>
+												{#if [blank.expectedAnswer, ...blank.pool].some( (text) => text.includes('{{') )}
+													<p class="text-muted-foreground">
+														La réponse ou un mot change d'un tirage à l'autre : écris toutes les
+														réponses possibles, en toutes lettres. Sinon, en comparant deux tirages,
+														l'élève repère la bonne.
+													</p>
+												{/if}
+												{#if !hasEnoughWords(blank.pool, blank.expectedAnswer, blank.alsoAccepted)}
+													<p class="text-destructive">{NOT_ENOUGH_WORDS_MESSAGE}</p>
+												{/if}
+											{/if}
+										</div>
 									{/if}
 									<ExpectedErrorsEditor
 										bind:errors={blank.expectedErrors}
@@ -266,6 +337,7 @@
 										textCase={typedText.has(index)}
 									/>
 									{@render strayAlsoAccepted(blank, index)}
+									{@render strayPool(blank, index)}
 								</div>
 								<Button
 									variant="destructive"
