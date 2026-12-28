@@ -1,17 +1,17 @@
 ---
 title: Objectifs du chapitre « Dérivation » (1re spé)
 date: 2026-12-28
-status: liste de 29 objectifs proposée, à valider par David
+status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 ---
 
 # Objectifs du chapitre « Dérivation » (1re spé)
 
 ## Reprendre ici
 
-- **État** : étape 1. Liste de 29 objectifs proposée le 2026-12-28, **pas encore validée**.
-- **Prochaine action** : après la réponse de David, corriger la liste, puis préparer les paquets du premier groupe
+- **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
+- **Prochaine action** : proposer les paquets du groupe « Taux de variation et nombre dérivé »
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : la liste ci-dessous.
+- **En attente de David** : rien.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-derivation`, branche `feat/objectifs-1spe-derivation`.
 
@@ -22,7 +22,7 @@ status: liste de 29 objectifs proposée, à valider par David
 - « Étudier la parité d'une fonction » (`655d06ff`) et « Lire la parité sur une courbe » (`707aa89d`) sont publiés mais
   dans aucune série du chapitre.
 
-## Les objectifs (proposés le 2026-12-28, à valider)
+## Les objectifs (validés par David le 2026-12-28)
 
 **Taux de variation et nombre dérivé**
 
