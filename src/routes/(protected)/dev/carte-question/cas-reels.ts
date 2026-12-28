@@ -167,6 +167,15 @@ export const REAL_CASES: RealCase[] = [
 		wrong: ['36'],
 		wrongNote: 'prend le trajet le moins cher, qui arrive en retard'
 	},
+	{
+		id: 'b80d1619',
+		group: 'Cases',
+		kind: 'Un mot à écrire, mots proposés',
+		seed: 4,
+		right: ['cône'],
+		wrong: ['pyramide'],
+		wrongNote: 'pense à la pointe, pas à la face courbe'
+	},
 	// --- Cases de calcul
 	{
 		id: 'ae988cc8',

@@ -203,11 +203,11 @@ _Vérifié le 2026-12-08._
 | **Finalité(s)**                    | Enregistrer les réponses aux exercices, scores, progression, statistiques et historique d'apprentissage ; permettre à l'enseignant de suivre ses élèves.                                                                                                      |
 | **Base légale**                    | [À CONFIRMER] — intérêt légitime (art. 6.1.f) ou mission d'intérêt public (art. 6.1.e) selon le cas établissement.                                                                                                                                            |
 | **Personnes concernées**           | Élèves, enseignants.                                                                                                                                                                                                                                          |
-| **Catégories de données**          | Réponses aux questions, scores, niveaux de maîtrise par compétence, historique d'activité, statistiques agrégées (achievements).                                                                                                                              |
+| **Catégories de données**          | Réponses aux questions, scores, niveaux de maîtrise par compétence, historique d'activité, statistiques agrégées (achievements). Notes de cours du prof (PDF de son Google Drive ; consigne : aucun nom complet d'élève).                                     |
 | **Source**                         | Activité de l'élève sur l'application.                                                                                                                                                                                                                        |
-| **Destinataires / sous-traitants** | Supabase (BDD).                                                                                                                                                                                                                                               |
-| **Transferts hors UE**             | Néant (UE/France).                                                                                                                                                                                                                                            |
-| **Durée de conservation**          | Supprimées avec le compte élève, 5 ans après la dernière activité (aucune anonymisation).                                                                                                                                                                     |
+| **Destinataires / sous-traitants** | Supabase (BDD) ; Google Drive (notes de cours, compte du prof).                                                                                                                                                                                               |
+| **Transferts hors UE**             | BDD : néant (UE/France). Notes de cours : Google (USA) → CCT + Data Privacy Framework.                                                                                                                                                                        |
+| **Durée de conservation**          | Supprimées avec le compte élève, 5 ans après la dernière activité (aucune anonymisation). Notes de cours : gardées dans le Drive du prof, qui les supprime ; l'élève retiré de la classe n'y a plus accès.                                                    |
 | **Mesures de sécurité**            | RLS (un élève ne voit que ses données ; le professeur unique / l'admin accède aux données de **tous** les élèves — `is_my_student`, modèle mono-professeur ; frontière sociale = école entre élèves), journal des écritures (`audit_logs`, pas des lectures). |
 
 _Vérifié le 2026-12-08._
@@ -393,12 +393,12 @@ _Vérifié le 2026-12-08._
 
 ## Transferts de données hors Union Européenne
 
-| Destinataire      | Pays          | Encadrement                                                 | Donnée concernée                                                    |
-| ----------------- | ------------- | ----------------------------------------------------------- | ------------------------------------------------------------------- |
-| Google LLC        | USA           | Clauses Contractuelles Types (CCT) + Data Privacy Framework | Identifiants d'authentification (OAuth), emails élèves (Gmail API)  |
-| Vercel Inc.       | USA (société) | CCT — traitement effectif en UE (cdg1)                      | Logs techniques, métriques (sans cookie)                            |
-| Groq Inc.         | USA           | CCT (exiger zero-retention)                                 | Messages élève + contexte d'exercice (tuteur/chat)                  |
-| Hugging Face Inc. | USA           | CCT                                                         | Texte des cours indexé et question de l'élève, si le RAG est activé |
+| Destinataire      | Pays          | Encadrement                                                 | Donnée concernée                                                                                                            |
+| ----------------- | ------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Google LLC        | USA           | Clauses Contractuelles Types (CCT) + Data Privacy Framework | Identifiants d'authentification (OAuth), emails élèves (Gmail API) ; notes de cours du prof (PDF, sans nom complet d'élève) |
+| Vercel Inc.       | USA (société) | CCT — traitement effectif en UE (cdg1)                      | Logs techniques, métriques (sans cookie)                                                                                    |
+| Groq Inc.         | USA           | CCT (exiger zero-retention)                                 | Messages élève + contexte d'exercice (tuteur/chat)                                                                          |
+| Hugging Face Inc. | USA           | CCT                                                         | Texte des cours indexé et question de l'élève, si le RAG est activé                                                         |
 
 > **L'hébergement de la base de données ne donne plus lieu à aucun transfert hors UE** depuis la
 > migration du **15 juin 2026** (us-east-2/Ohio, USA → **eu-west-3/Paris, France**).
@@ -492,6 +492,7 @@ _Vérifié le 2026-12-08._
 
 | Date             | Version | Modification                                                                                                                                           |
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 28 décembre 2026 | 1.10    | T2 : notes de cours lues dans le Google Drive du prof (ADR 0061).                                                                                      |
 | 27 décembre 2026 | 1.9     | T1 : adresse personnelle de l'élève (`student_emails`).                                                                                                |
 | 23 décembre 2026 | 1.8     | T7 : réponse validée, attendu et verdict d'une correction ; modèle d'un contrôle ou d'un jeu joint quand l'admin lit, pas écrit avant la correction.   |
 | 23 décembre 2026 | 1.7     | T7 : image de la page jointe à un signalement, retirable ; politique de confidentialité v1.8, § 3.4.                                                   |

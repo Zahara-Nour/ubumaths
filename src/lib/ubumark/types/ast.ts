@@ -766,4 +766,6 @@ export interface InputState {
 	 * `isCorrect: true`. Absent = comportement historique (vert / rouge).
 	 */
 	unoptimal?: boolean;
+	/** Case texte : mots proposés pendant la frappe (`questions/word-pool.ts`) */
+	suggestions?: string[];
 }

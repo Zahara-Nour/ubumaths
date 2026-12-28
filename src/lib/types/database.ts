@@ -2473,6 +2473,63 @@ export type Database = {
 					}
 				];
 			};
+			class_note_folders: {
+				Row: {
+					class_id: string;
+					created_at: string;
+					drive_folder_id: string;
+					folder_name: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					class_id: string;
+					created_at?: string;
+					drive_folder_id: string;
+					folder_name: string;
+				};
+				Update: {
+					class_id?: string;
+					created_at?: string;
+					drive_folder_id?: string;
+					folder_name?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'class_note_folders_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: true;
+						referencedRelation: 'classes';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			class_note_hidden_files: {
+				Row: {
+					class_id: string;
+					created_at: string;
+					drive_file_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					class_id: string;
+					created_at?: string;
+					drive_file_id: string;
+				};
+				Update: {
+					class_id?: string;
+					created_at?: string;
+					drive_file_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'class_note_hidden_files_class_id_fkey';
+						columns: ['class_id'];
+						isOneToOne: false;
+						referencedRelation: 'class_note_folders';
+						referencedColumns: ['class_id'];
+					}
+				];
+			};
 			class_schedules: {
 				Row: {
 					class_id: string;

@@ -130,7 +130,8 @@ export function buildInputStates(blanks: InstanceBlank[], minDigits?: number): I
 				? toFrenchDecimal(blank.prefilled, minDigits === undefined ? {} : { minDigits })
 				: blank.prefilled
 			: '',
-		isCorrect: null
+		isCorrect: null,
+		...(blank.type === 'text' && blank.pool?.length && { suggestions: blank.pool })
 	}));
 }
 
