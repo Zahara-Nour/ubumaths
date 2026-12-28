@@ -1,7 +1,7 @@
 {
 	"rangement": {
 		"noeud": "Suites > Limites de suites > comparaison et encadrement",
-		"point": "TSPE-381"
+		"point": "TSPE-570"
 	},
 	"title": "Trouver la limite d'une suite encadrée : cas 3",
 	"description": "Deux suites de limites différentes : on ne peut pas conclure.",

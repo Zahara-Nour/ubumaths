@@ -1,0 +1,323 @@
+{
+	"rangement": {
+		"noeud": "Suites > Raisonnement par récurrence > structure d'une récurrence",
+		"point": "TSPE-386"
+	},
+	"title": "Étudier le sens de variation d'une suite définie par récurrence : cas 2",
+	"description": "Signe qui dépend d'une borne donnée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*m-d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{eval:k/10;d}}u_n+{{eval:m*(10-k)}}$. On admet que, pour tout entier naturel $n$, $u_n\\leqslant {{eval:10*m}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Vérifie le signe : la suite varie dans l'autre sens."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Le signe de $u_{n+1}-u_n$ est le même pour tous les entiers $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n=-{{eval:1-k/10;d}}u_n+{{eval:m*(10-k)}}={{eval:1-k/10;d}}({{eval:10*m}}-u_n)$.",
+					"$u_n\\leqslant {{eval:10*m}}$ : cette différence est positive ou nulle, la suite est croissante."
+				]
+			},
+			"hint": "Écris $u_{n+1}-u_n$ sous forme factorisée, puis utilise ce qu'on sait des termes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*m+d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{eval:k/10;d}}u_n+{{eval:m*(10-k)}}$. On admet que, pour tout entier naturel $n$, $u_n\\geqslant {{eval:10*m}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Vérifie le signe : la suite varie dans l'autre sens."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Le signe de $u_{n+1}-u_n$ est le même pour tous les entiers $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n=-{{eval:1-k/10;d}}u_n+{{eval:m*(10-k)}}={{eval:1-k/10;d}}({{eval:10*m}}-u_n)$.",
+					"$u_n\\geqslant {{eval:10*m}}$ : cette différence est négative ou nulle, la suite est décroissante."
+				]
+			},
+			"hint": "Écris $u_{n+1}-u_n$ sous forme factorisée, puis utilise ce qu'on sait des termes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et, pour tout entier naturel $n$, $u_{n+1}=2u_n-\\dfrac{u_n^2}{ {{c}} }$. On admet que, pour tout entier naturel $n$, $0\\leqslant u_n\\leqslant {{c}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Vérifie le signe : la suite varie dans l'autre sens."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Le signe de $u_{n+1}-u_n$ est le même pour tous les entiers $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n=u_n-\\dfrac{u_n^2}{ {{c}} }=\\dfrac{u_n({{c}}-u_n)}{ {{c}} }$.",
+					"$0\\leqslant u_n\\leqslant {{c}}$ : les deux facteurs sont positifs ou nuls, la suite est croissante."
+				]
+			},
+			"hint": "Écris $u_{n+1}-u_n$ sous forme factorisée, puis utilise ce qu'on sait des termes."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:c-1}}$ et, pour tout entier naturel $n$, $u_{n+1}=\\dfrac{u_n^2}{ {{c}} }$. On admet que, pour tout entier naturel $n$, $0\\leqslant u_n\\leqslant {{c}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Vérifie le signe : la suite varie dans l'autre sens."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Le signe de $u_{n+1}-u_n$ est le même pour tous les entiers $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n=\\dfrac{u_n^2}{ {{c}} }-u_n=\\dfrac{u_n(u_n-{{c}})}{ {{c}} }$.",
+					"$0\\leqslant u_n\\leqslant {{c}}$ : le premier facteur est positif, le second négatif ou nul, la suite est décroissante."
+				]
+			},
+			"hint": "Écris $u_{n+1}-u_n$ sous forme factorisée, puis utilise ce qu'on sait des termes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la suite varie dans l'autre sens."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $u_{n + 1} - u_n$ est le même pour tous les entiers $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la suite varie dans l'autre sens."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $u_{n + 1} - u_n$ est le même pour tous les entiers $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la suite varie dans l'autre sens."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $u_{n + 1} - u_n$ est le même pour tous les entiers $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la suite varie dans l'autre sens."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 3,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $u_{n + 1} - u_n$ est le même pour tous les entiers $n$."
+			}
+		}
+	]
+}

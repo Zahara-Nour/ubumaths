@@ -75,35 +75,35 @@ modele('O9b-indeterminee-quotient', 'Reconnaître une forme indéterminée : cas
 T10, H10 = 'Trouver la limite d\'une suite, forme indéterminée : cas %d', 'Mets en facteur le terme qui grandit le plus vite.'
 ZERO = ('0', 'Infinis qui se compensent', 'Deux infinis ne se compensent pas : mets en facteur le terme le plus fort.')
 FORT = 'Cherche quel terme l\'emporte quand $n$ est très grand.'
-modele('O10a-indeterminee-polynome', T10 % 1, 'Polynôme.', 'TSPE-382',
+modele('O10a-indeterminee-polynome', T10 % 1, 'Polynôme.', 'TSPE-579',
        [limite('{{a}}n^2-{{b}}n{{c;+}}', PINF, [(MINF, 'Mauvais terme dominant', FORT), ZERO], [A, var('b', '10..40'), var('c', '1..9;±')],
                ['$u_n=n^2\\left({{a}}-\\dfrac{ {{b}} }{n}{{c;+}}\\times\\dfrac{1}{n^2}\\right)$.', 'La parenthèse tend vers ${{a}}$, qui est positif : $u_n$ tend vers ' + P + '.'], H10, debut=N1),
         limite('{{b}}n-{{a}}n^3', MINF, [(PINF, 'Mauvais terme dominant', FORT), ZERO], [A, var('b', '10..40')],
                ['$u_n=n^3\\left(\\dfrac{ {{b}} }{n^2}-{{a}}\\right)$.', 'La parenthèse tend vers $-{{a}}$, qui est négatif : $u_n$ tend vers ' + M + '.'], H10, debut=N1),
         limite('-{{a}}n^3+{{b}}n^2+{{c}}', MINF, [(PINF, 'Mauvais terme dominant', FORT), ZERO, ('{{c}}', 'Termes en n oubliés', 'Les termes en $n$ ne tendent pas vers $0$.')], [A, var('b', '10..40'), var('c', '1..9')],
                ['$u_n=n^3\\left(-{{a}}+\\dfrac{ {{b}} }{n}+\\dfrac{ {{c}} }{n^3}\\right)$.', 'La parenthèse tend vers $-{{a}}$, qui est négatif : $u_n$ tend vers ' + M + '.'], H10, debut=N1)],
-       [{'a': 3, 'b': 20, 'c': 4}, {'a': 3, 'b': 20}, {'a': 3, 'b': 20, 'c': 4}], delay=60)
-modele('O10b-indeterminee-racine', T10 % 2, 'n et √n.', 'TSPE-382',
+       [{'a': 3, 'b': 20, 'c': 4}, {'a': 3, 'b': 20}, {'a': 3, 'b': 20, 'c': 4}], delay=60, noeud=LIMITES)
+modele('O10b-indeterminee-racine', T10 % 2, 'n et √n.', 'TSPE-579',
        [limite('{{b}}n-{{a}}\\sqrt{n}', PINF, [(MINF, 'Mauvais terme dominant', FORT), ZERO], [A, var('b', '1..5')],
                ['$n=\\sqrt{n}\\times\\sqrt{n}$, donc $u_n=\\sqrt{n}\\left({{b}}\\sqrt{n}-{{a}}\\right)$.', 'Les deux facteurs tendent vers ' + P + ' : $u_n$ aussi.'], '$n=\\sqrt{n}\\times\\sqrt{n}$ : mets $\\sqrt{n}$ en facteur.'),
         limite('{{a}}\\sqrt{n}-{{b}}n', MINF, [(PINF, 'Mauvais terme dominant', FORT), ZERO], [var('a', '5..20'), var('b', '1..5')],
                ['$n=\\sqrt{n}\\times\\sqrt{n}$, donc $u_n=\\sqrt{n}\\left({{a}}-{{b}}\\sqrt{n}\\right)$.', '$\\sqrt{n}$ tend vers ' + P + ' et la parenthèse vers ' + M + ' : $u_n$ tend vers ' + M + '.'], '$n=\\sqrt{n}\\times\\sqrt{n}$ : mets $\\sqrt{n}$ en facteur.')],
-       [{'a': 3, 'b': 2}, {'a': 8, 'b': 2}], delay=60)
+       [{'a': 3, 'b': 2}, {'a': 8, 'b': 2}], delay=60, noeud=LIMITES)
 H10Q = 'Mets en facteur la plus grande puissance de $n$, en haut et en bas, puis simplifie.'
-modele('O10c-indeterminee-quotient-memes-degres', T10 % 3, 'Quotient, mêmes degrés.', 'TSPE-382',
+modele('O10c-indeterminee-quotient-memes-degres', T10 % 3, 'Quotient, mêmes degrés.', 'TSPE-579',
        [limite('\\dfrac{ {{a}}n^2+{{b}}n}{ {{c}}n^2+{{d}}}', '{{eval:a/c}}', [('1', 'Infini sur infini', 'Un infini divisé par un infini ne donne pas toujours $1$.'), (PINF, 'Limite du numérateur', 'Le dénominateur a lui aussi une limite infinie.'), ('0', 'Limite du dénominateur', 'Le numérateur a lui aussi une limite infinie.')], [var('a', '2..9;±'), B, C, var('d', '1..9')],
                ['$u_n=\\dfrac{n^2\\left({{a}}+\\frac{ {{b}} }{n}\\right)}{n^2\\left({{c}}+\\frac{ {{d}} }{n^2}\\right)}=\\dfrac{ {{a}}+\\frac{ {{b}} }{n} }{ {{c}}+\\frac{ {{d}} }{n^2} }$ pour $n\\geqslant1$.', '$u_n$ tend vers ${{eval:a/c}}$.'], H10Q, ['a != c']),
         limite('\\dfrac{ {{a}}-{{b}}n}{ {{c}}n+{{d}}}', '{{eval:-b/c}}', [('{{eval:b/c}}', 'Signe', 'Garde le signe du coefficient de $n$.'), ('{{eval:a/d}}', 'Rapport des constantes', 'C\'est $u_0$ : ici, $n$ devient très grand.'), ('{{eval:a/c}}', 'Premiers nombres lus', 'Repère les coefficients de $n$, en haut et en bas.')], [A, B, C, var('d', '1..9')],
                ['$u_n=\\dfrac{n\\left(\\frac{ {{a}} }{n}-{{b}}\\right)}{n\\left({{c}}+\\frac{ {{d}} }{n}\\right)}=\\dfrac{\\frac{ {{a}} }{n}-{{b}}}{ {{c}}+\\frac{ {{d}} }{n} }$ pour $n\\geqslant1$.', '$u_n$ tend vers ${{eval:-b/c}}$.'], H10Q, distinctes('b/c', 'a/d', 'a/c'))],
-       [{'a': 3, 'b': 5, 'c': 4, 'd': 7}, {'a': 3, 'b': 5, 'c': 4, 'd': 7}], delay=60)
-modele('O10d-indeterminee-quotient-degres-differents', T10 % 4, 'Quotient, degrés différents.', 'TSPE-382',
+       [{'a': 3, 'b': 5, 'c': 4, 'd': 7}, {'a': 3, 'b': 5, 'c': 4, 'd': 7}], delay=60, noeud=LIMITES)
+modele('O10d-indeterminee-quotient-degres-differents', T10 % 4, 'Quotient, degrés différents.', 'TSPE-579',
        [limite('\\dfrac{ {{a}}n+{{b}}}{n^2+{{c}}}', '0', [('{{a}}', 'Rapport des coefficients', 'Les degrés sont différents : simplifie aussi les puissances de $n$.'), (PINF, 'Mauvais terme dominant', 'Le dénominateur grandit plus vite que le numérateur.')], [A, B, C],
                ['$u_n=\\dfrac{n\\left({{a}}+\\frac{ {{b}} }{n}\\right)}{n^2\\left(1+\\frac{ {{c}} }{n^2}\\right)}=\\dfrac{1}{n}\\times\\dfrac{ {{a}}+\\frac{ {{b}} }{n} }{1+\\frac{ {{c}} }{n^2} }$ pour $n\\geqslant1$.', 'Le premier facteur tend vers $0$, le second vers ${{a}}$ : $u_n$ tend vers $0$.'], H10Q),
         limite('\\dfrac{ {{b}}-{{a}}n^2}{n+{{c}}}', MINF, [(PINF, 'Signe', 'Regarde le signe du terme en $n^2$.'), ('0', 'Mauvais terme dominant', 'Le numérateur grandit plus vite que le dénominateur.'), ('-{{a}}', 'Rapport des coefficients', 'Les degrés sont différents : simplifie aussi les puissances de $n$.')], [A, B, C],
                ['$u_n=\\dfrac{n^2\\left(\\frac{ {{b}} }{n^2}-{{a}}\\right)}{n\\left(1+\\frac{ {{c}} }{n}\\right)}=n\\times\\dfrac{\\frac{ {{b}} }{n^2}-{{a}}}{1+\\frac{ {{c}} }{n} }$ pour $n\\geqslant1$.', 'Le premier facteur tend vers ' + P + ', le second vers $-{{a}}$ : $u_n$ tend vers ' + M + '.'], H10Q),
         limite('\\dfrac{ {{a}}n^3+n}{ {{c}}n^2+{{b}}}', PINF, [('0', 'Mauvais terme dominant', 'Le numérateur grandit plus vite que le dénominateur.'), ('{{eval:a/c}}', 'Rapport des coefficients', 'Les degrés sont différents : simplifie aussi les puissances de $n$.')], [A, B, C],
                ['$u_n=\\dfrac{n^3\\left({{a}}+\\frac{1}{n^2}\\right)}{n^2\\left({{c}}+\\frac{ {{b}} }{n^2}\\right)}=n\\times\\dfrac{ {{a}}+\\frac{1}{n^2} }{ {{c}}+\\frac{ {{b}} }{n^2} }$ pour $n\\geqslant1$.', 'Le premier facteur tend vers ' + P + ', le second vers ${{eval:a/c}}$ : $u_n$ tend vers ' + P + '.'], H10Q)],
-       [{'a': 3, 'b': 5, 'c': 4}] * 3, delay=60)
+       [{'a': 3, 'b': 5, 'c': 4}] * 3, delay=60, noeud=LIMITES)
 
 # --- Objectif 11 : limite de q puissance n ------------------------------------------------------------------------------
 CINQ = ['tend vers $+\\infty$', 'tend vers $-\\infty$', 'tend vers $0$', 'tend vers $1$', 'n\'a pas de limite']

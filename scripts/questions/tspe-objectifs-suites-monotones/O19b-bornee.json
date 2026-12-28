@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > convergence monotone",
+		"point": "TSPE-384"
+	},
+	"title": "Dire si une suite est majorée, minorée ou bornée : cas 2",
+	"description": "Bornée.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}+\\dfrac{ {{a}} }{n+1}$.\n\nCette suite est :\n\n```choix\nmelanger: non\n- majorée, mais pas minorée\n- minorée, mais pas majorée\n- bornée\n- ni majorée, ni minorée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Majorée seulement",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Minorée seulement",
+							"message": "Les termes ne montent pas aussi haut qu'on veut."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune borne",
+							"message": "Les termes restent entre deux nombres : lesquels ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0<\\dfrac{ {{a}} }{n+1}\\leqslant {{a}}$.",
+					"Tous les termes sont entre ${{c}}$ et ${{eval:a+c}}$ : la suite est bornée."
+				]
+			},
+			"hint": "Peux-tu trouver un nombre que les termes ne dépassent jamais ? Et un nombre sous lequel ils ne descendent jamais ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}+{{a}}\\cos n$.\n\nCette suite est :\n\n```choix\nmelanger: non\n- majorée, mais pas minorée\n- minorée, mais pas majorée\n- bornée\n- ni majorée, ni minorée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Majorée seulement",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Minorée seulement",
+							"message": "Les termes ne montent pas aussi haut qu'on veut."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune borne",
+							"message": "Les termes restent entre deux nombres : lesquels ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-1\\leqslant \\cos n\\leqslant 1$.",
+					"Tous les termes sont entre ${{eval:c-a}}$ et ${{eval:c+a}}$ : la suite est bornée."
+				]
+			},
+			"hint": "Peux-tu trouver un nombre que les termes ne dépassent jamais ? Et un nombre sous lequel ils ne descendent jamais ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}-{{a}}\\times{{eval:k/10;d}}^n$.\n\nCette suite est :\n\n```choix\nmelanger: non\n- majorée, mais pas minorée\n- minorée, mais pas majorée\n- bornée\n- ni majorée, ni minorée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Majorée seulement",
+							"message": "Les termes ne descendent pas aussi bas qu'on veut."
+						},
+						{
+							"answer": "1",
+							"label": "Minorée seulement",
+							"message": "Les termes ne montent pas aussi haut qu'on veut."
+						},
+						{
+							"answer": "3",
+							"label": "Aucune borne",
+							"message": "Les termes restent entre deux nombres : lesquels ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0<{{eval:k/10;d}}^n\\leqslant 1$.",
+					"Tous les termes sont entre ${{eval:c-a}}$ et ${{c}}$ : la suite est bornée."
+				]
+			},
+			"hint": "Peux-tu trouver un nombre que les termes ne dépassent jamais ? Et un nombre sous lequel ils ne descendent jamais ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Majorée seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Minorée seulement",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne montent pas aussi haut qu'on veut."
+			}
+		},
+		{
+			"description": "Aucune borne",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes restent entre deux nombres : lesquels ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Majorée seulement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Minorée seulement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne montent pas aussi haut qu'on veut."
+			}
+		},
+		{
+			"description": "Aucune borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes restent entre deux nombres : lesquels ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Majorée seulement",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne descendent pas aussi bas qu'on veut."
+			}
+		},
+		{
+			"description": "Minorée seulement",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes ne montent pas aussi haut qu'on veut."
+			}
+		},
+		{
+			"description": "Aucune borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "5",
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les termes restent entre deux nombres : lesquels ?"
+			}
+		}
+	]
+}

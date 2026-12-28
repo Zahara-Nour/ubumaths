@@ -98,7 +98,7 @@ H17 = 'Cherche la limite des deux suites qui encadrent $u_n$.'
 VERIF = 'La suite $(u_n)$ vérifie, %s, $%s$.'
 ZERO = ('0', 'Constante oubliée', 'Seuls les termes divisés par $n$ tendent vers $0$.')
 INF = ('+\\infty', 'Limite infinie', 'Les deux suites qui encadrent $u_n$ ont une limite finie.')
-modele('O17a-encadrement-donne', T17 % 1, 'Encadrement donné.', 'TSPE-381',
+modele('O17a-encadrement-donne', T17 % 1, 'Encadrement donné.', 'TSPE-570',
        [limite('', '{{l}}', [ZERO, INF, ('{{eval:l-a}}', 'n remplacé par 1', 'Ici, $n$ devient très grand.')], [var('l', '1..9;±'), A, B], ['$\\dfrac{ {{a}} }{n}$ et $\\dfrac{ {{b}} }{n^2}$ tendent vers $0$ : les deux suites qui encadrent $u_n$ tendent vers ${{l}}$.', 'D\'après le théorème des gendarmes, $u_n$ tend vers ${{l}}$.'], H17,
                distinctes('l-a', '0'), enonce=VERIF % (N1, '{{l}}-\\dfrac{ {{a}} }{n}' + LE + 'u_n' + LE + '{{l}}+\\dfrac{ {{b}} }{n^2}')),
         limite('', '{{l}}', [('0', 'Limite du dénominateur', 'Le numérateur a lui aussi une limite infinie.'), INF, ('{{eval:l-a}}', 'Nombres combinés', 'Les constantes ne comptent plus quand $n$ est très grand.')], [var('l', '2..9'), A, B], ['On met $n$ en facteur en haut et en bas : les deux quotients tendent vers ${{l}}$.', 'D\'après le théorème des gendarmes, $u_n$ tend vers ${{l}}$.'], H17,
@@ -108,7 +108,7 @@ modele('O17a-encadrement-donne', T17 % 1, 'Encadrement donné.', 'TSPE-381',
        [{'l': -4, 'a': 3, 'b': 5}, {'l': 4, 'a': 3, 'b': 5}, {'l': 4, 'k': 7}], delay=45)
 H17B = 'Encadre $\\cos n$, $\\sin n$ ou $(-1)^n$ entre $-1$ et $1$, puis cherche la limite des deux bornes.'
 QUOT = 'Le terme qui oscille reste entre deux nombres ; divisé par une quantité très grande, il tend vers $0$.'
-modele('O17b-encadrement-a-trouver', T17 % 2, 'Encadrement à trouver (cos n, sin n, (−1)ⁿ).', 'TSPE-381',
+modele('O17b-encadrement-a-trouver', T17 % 2, 'Encadrement à trouver (cos n, sin n, (−1)ⁿ).', 'TSPE-570',
        [limite('{{l}}+\\dfrac{ {{a}}\\cos n}{n}', '{{l}}', [ZERO, ('{{eval:l+a}}', 'Cosinus remplacé par 1', QUOT), ('+\\infty', 'Limite infinie', QUOT)], [var('l', '1..9;±'), A], ['$-1' + LE + '\\cos n' + LE + '1$, donc ${{l}}-\\dfrac{ {{a}} }{n}' + LE + 'u_n' + LE + '{{l}}+\\dfrac{ {{a}} }{n}$.', 'Les deux bornes tendent vers ${{l}}$ : d\'après le théorème des gendarmes, $u_n$ aussi.'], H17B, distinctes('l+a', '0'), debut=N1),
         limite('\\dfrac{ {{a}}n+{{c}}\\sin n}{ {{b}}n}', '{{eval:a/b}}', [('{{eval:(a+c)/b}}', 'Sinus remplacé par 1', QUOT), ('0', 'Limite du dénominateur', 'Le numérateur a lui aussi une limite infinie.'), ('+\\infty', 'Limite du numérateur', 'Le dénominateur a lui aussi une limite infinie.')], [A, B, var('c', '2..9')], ['$u_n=\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}}\\sin n}{ {{b}}n}$ et $-1' + LE + '\\sin n' + LE + '1$.', 'Le second terme est encadré par $-\\dfrac{ {{c}} }{ {{b}}n}$ et $\\dfrac{ {{c}} }{ {{b}}n}$, qui tendent vers $0$ : $u_n$ tend vers ${{eval:a/b}}$.'], H17B, debut=N1),
         limite('\\dfrac{ {{a}}\\times(-1)^n}{n+{{b}}}{{l;+}}', '{{l}}', [ZERO, ('{{eval:l+a}}', 'Puissance remplacée par 1', QUOT), ('{{eval:l+a/b}}', 'n remplacé par 0', 'C\'est $u_0$ : ici, $n$ devient très grand.')], [var('l', '1..9;±'), A, B], ['$-1' + LE + '(-1)^n' + LE + '1$, donc $-\\dfrac{ {{a}} }{n+{{b}}}{{l;+}}' + LE + 'u_n' + LE + '\\dfrac{ {{a}} }{n+{{b}}}{{l;+}}$.', 'Les deux bornes tendent vers ${{l}}$ : d\'après le théorème des gendarmes, $u_n$ aussi.'], H17B, distinctes('l+a', '0') + distinctes('l+a/b', '0'))],
@@ -118,7 +118,7 @@ PASUNE = 'Les deux suites qui encadrent $u_n$ n\'ont pas la même limite : le th
 E17 = {1: ('Limite de la borne basse', PASUNE), 2: ('Limite de la borne haute', PASUNE), 3: ('Milieu', 'Rien ne dit que $u_n$ se place au milieu.')}
 LM = [var('l', '-5..5'), var('d', '1..6'), var('m', 'eval:l+d'), A]
 S17 = ['La borne de gauche tend vers ${{l}}$ et celle de droite vers ${{m}}$ : les limites sont différentes.', 'La suite peut osciller entre les deux, ou converger : on ne peut pas conclure.']
-modele('O17c-bornes-de-limites-differentes', T17 % 3, 'Deux suites de limites différentes : on ne peut pas conclure.', 'TSPE-381',
+modele('O17c-bornes-de-limites-differentes', T17 % 3, 'Deux suites de limites différentes : on ne peut pas conclure.', 'TSPE-570',
        [qcm(VERIF % (N1, '{{l}}-\\dfrac{ {{a}} }{n}' + LE + 'u_n' + LE + '{{m}}+\\dfrac{1}{n}') + Q16, CONC, 0, E17, LM, S17, H17, melanger=True),
         qcm(VERIF % (N1, '{{l}}+\\dfrac{1}{n+1}' + LE + 'u_n' + LE + '{{m}}+\\dfrac{ {{a}} }{n}') + Q16, CONC, 0, E17, LM, S17, H17, melanger=True)],
        [{'l': -1, 'd': 4, 'a': 3}] * 2, delay=45)

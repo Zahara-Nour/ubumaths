@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > convergence monotone",
+		"point": "TSPE-384"
+	},
+	"title": "Dire si une suite converge : cas 3",
+	"description": "Informations insuffisantes.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait seulement que la suite $(u_n)$ est croissante et que, pour tout entier naturel $n$, $u_n\\geqslant {{c}}$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ converge\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Convergence",
+							"message": "La borne n'est pas du côté vers lequel va la suite : elle ne l'arrête pas."
+						},
+						{
+							"answer": "1",
+							"label": "Vers +∞",
+							"message": "Elle pourrait être majorée, sans qu'on le sache."
+						},
+						{
+							"answer": "2",
+							"label": "Vers −∞",
+							"message": "La suite est croissante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une suite croissante est toujours minorée par $u_0$ : on n'apprend rien.",
+					"Par exemple, $n+{{c}}$ tend vers $+\\infty$ et ${{eval:c+1}}-\\dfrac{1}{n+1}$ converge."
+				]
+			},
+			"hint": "La suite est-elle monotone ? Si oui, est-elle bornée du côté vers lequel elle va ?"
+		},
+		{
+			"statement": "On sait seulement que la suite $(u_n)$ vérifie, pour tout entier naturel $n$, $-{{c}}\\leqslant u_n\\leqslant {{c}}$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ converge\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Convergence",
+							"message": "On ne sait pas si la suite est monotone : elle peut osciller."
+						},
+						{
+							"answer": "1",
+							"label": "Vers +∞",
+							"message": "La suite est majorée."
+						},
+						{
+							"answer": "2",
+							"label": "Vers −∞",
+							"message": "La suite est minorée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est bornée, mais on ne sait pas si elle est monotone.",
+					"Par exemple, ${{c}}\\times(-1)^n$ n'a pas de limite, et $\\dfrac{ {{c}} }{n+1}$ converge."
+				]
+			},
+			"hint": "La suite est-elle monotone ? Si oui, est-elle bornée du côté vers lequel elle va ?"
+		},
+		{
+			"statement": "On sait seulement que la suite $(u_n)$ est décroissante et que, pour tout entier naturel $n$, $u_n\\leqslant {{c}}$.\n\nQue peut-on en déduire ?\n\n```choix\nmelanger: non\n- $(u_n)$ converge\n- $(u_n)$ tend vers $+\\infty$\n- $(u_n)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Convergence",
+							"message": "La borne n'est pas du côté vers lequel va la suite : elle ne l'arrête pas."
+						},
+						{
+							"answer": "1",
+							"label": "Vers +∞",
+							"message": "La suite est décroissante."
+						},
+						{
+							"answer": "2",
+							"label": "Vers −∞",
+							"message": "Elle pourrait être minorée, sans qu'on le sache."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une suite décroissante est toujours majorée par $u_0$ : on n'apprend rien.",
+					"Par exemple, ${{c}}-n$ tend vers $-\\infty$ et $\\dfrac{1}{n+1}+{{eval:c-1}}$ converge."
+				]
+			},
+			"hint": "La suite est-elle monotone ? Si oui, est-elle bornée du côté vers lequel elle va ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne n'est pas du côté vers lequel va la suite : elle ne l'arrête pas."
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle pourrait être majorée, sans qu'on le sache."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est croissante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne sait pas si la suite est monotone : elle peut osciller."
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est majorée."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est minorée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Convergence",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne n'est pas du côté vers lequel va la suite : elle ne l'arrête pas."
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est décroissante."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 2,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle pourrait être minorée, sans qu'on le sache."
+			}
+		}
+	]
+}

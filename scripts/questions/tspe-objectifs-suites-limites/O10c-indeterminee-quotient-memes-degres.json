@@ -1,7 +1,7 @@
 {
 	"rangement": {
-		"noeud": "Suites > Limites de suites > opérations",
-		"point": "TSPE-382"
+		"noeud": "Suites > Limites de suites",
+		"point": "TSPE-579"
 	},
 	"title": "Trouver la limite d'une suite, forme indéterminée : cas 3",
 	"description": "Quotient, mêmes degrés.",
