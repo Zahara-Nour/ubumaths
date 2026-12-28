@@ -1,0 +1,132 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Probabilité d'un « et » : énoncé en pourcentages",
+	"description": "Un pourcentage d'un pourcentage, sans notation donnée.",
+	"grades": ["2", "1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "${{x}}\\,\\%$ des adhérents d'une salle de sport suivent un cours collectif. Parmi eux, ${{y}}\\,\\%$ viennent le week-end.\n\nOn choisit un adhérent au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il suive un cours collectif et vienne le week-end est $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..60"
+				},
+				{
+					"name": "y",
+					"expression": "15..45"
+				}
+			],
+			"conditions": ["x != y", "mod(x*y,10) = 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x*y/10000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y/100}}",
+							"label": "Pourcentage recopié",
+							"message": "Ce pourcentage est pris parmi ceux qui suivent un cours collectif, pas parmi tous les adhérents."
+						},
+						{
+							"answer": "{{eval:x*(100-y)/10000}}",
+							"label": "Évènement contraire",
+							"message": "Tu as calculé la probabilité qu'il suive un cours collectif sans venir le week-end."
+						},
+						{
+							"answer": "{{eval:(x+y)/100}}",
+							"label": "Somme au lieu du produit",
+							"message": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $C$ « il suit un cours collectif » et $W$ « il vient le week-end ». L'énoncé donne $P(C)={{eval:x/100;d}}$ et $P_C(W)={{eval:y/100;d}}$.",
+					"$P(C\\cap W)=P(C)\\times P_C(W)={{eval:x/100;d}}\\times{{eval:y/100;d}}={{eval:x*y/10000;d}}$."
+				]
+			},
+			"hint": "Dans quel groupe le second pourcentage est-il pris ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "35"
+			},
+			"answers": ["\\frac{7}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "35"
+			},
+			"answers": ["0{,}14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage recopié",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "35"
+			},
+			"answers": ["\\frac{7}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage est pris parmi ceux qui suivent un cours collectif, pas parmi tous les adhérents."
+			}
+		},
+		{
+			"description": "Évènement contraire",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "35"
+			},
+			"answers": ["\\frac{13}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité qu'il suive un cours collectif sans venir le week-end."
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40",
+				"y": "35"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : la probabilité d'un « et » s'obtient ici par un produit."
+			}
+		}
+	]
+}

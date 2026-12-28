@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-395"
+	},
+	"title": "Quelle probabilité décrit la phrase : cas 2",
+	"description": "La phrase donne A sachant B.",
+	"grades": ["2", "1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On choisit au hasard un élève d'un lycée. On note $D$ l'évènement « l'élève est demi-pensionnaire » et $B$ l'évènement « l'élève vient en bus ».\n\nParmi les élèves qui viennent en bus, ${{x}}\\,\\%$ sont demi-pensionnaires. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P(D)$\n- $P(D\\cap B)$\n- $P_D(B)$\n- $P_B(D)$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "11..39"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix : A",
+							"message": "Cette probabilité ne parle que du premier évènement : la phrase parle des deux."
+						},
+						{
+							"answer": "1",
+							"label": "Choix : A et B",
+							"message": "Le pourcentage est pris dans un seul groupe, pas dans l'ensemble : ce n'est pas la probabilité du « et »."
+						},
+						{
+							"answer": "2",
+							"label": "Choix : B sachant A",
+							"message": "Le pourcentage n'est pas pris dans le groupe du premier évènement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le pourcentage est pris parmi les élèves qui viennent en bus, et on sait donc que $B$ est réalisé : c'est $P_B(D)$."
+				]
+			},
+			"hint": "Cherche dans quel groupe le pourcentage est pris : tout le monde, ou une partie seulement ?"
+		},
+		{
+			"statement": "Un site de vente choisit au hasard une de ses commandes. On note $L$ l'évènement « la commande est livrée en retard » et $R$ l'évènement « la commande est remboursée ».\n\n${{x}}\\,\\%$ des commandes remboursées ont été livrées en retard. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P(L)$\n- $P(L\\cap R)$\n- $P_L(R)$\n- $P_R(L)$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "11..39"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Choix : A",
+							"message": "Cette probabilité ne parle que du premier évènement : la phrase parle des deux."
+						},
+						{
+							"answer": "1",
+							"label": "Choix : A et B",
+							"message": "Le pourcentage est pris dans un seul groupe, pas dans l'ensemble : ce n'est pas la probabilité du « et »."
+						},
+						{
+							"answer": "2",
+							"label": "Choix : B sachant A",
+							"message": "Le pourcentage n'est pas pris dans le groupe du premier évènement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le pourcentage est pris parmi les commandes remboursées, et on sait donc que $R$ est réalisé : c'est $P_R(L)$."
+				]
+			},
+			"hint": "Cherche dans quel groupe le pourcentage est pris : tout le monde, ou une partie seulement ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : A",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette probabilité ne parle que du premier évènement : la phrase parle des deux."
+			}
+		},
+		{
+			"description": "Choix : A et B",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage est pris dans un seul groupe, pas dans l'ensemble : ce n'est pas la probabilité du « et »."
+			}
+		},
+		{
+			"description": "Choix : B sachant A",
+			"variationIndex": 0,
+			"variables": {
+				"x": "35"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage n'est pas pris dans le groupe du premier évènement."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"x": "24"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix : A",
+			"variationIndex": 1,
+			"variables": {
+				"x": "24"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette probabilité ne parle que du premier évènement : la phrase parle des deux."
+			}
+		},
+		{
+			"description": "Choix : A et B",
+			"variationIndex": 1,
+			"variables": {
+				"x": "24"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage est pris dans un seul groupe, pas dans l'ensemble : ce n'est pas la probabilité du « et »."
+			}
+		},
+		{
+			"description": "Choix : B sachant A",
+			"variationIndex": 1,
+			"variables": {
+				"x": "24"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage n'est pas pris dans le groupe du premier évènement."
+			}
+		}
+	]
+}
