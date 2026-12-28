@@ -12,9 +12,10 @@ status: étape 4, les 24 objectifs à écrire en prod par David
   (`scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`, 82 modèles) est écrit, simulation verte.
 - **En attente de David** : une fois la PR du fichier mergée, depuis le dépôt principal à jour :
   `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json --publier`
-- **Prochaine action** : vérifier les objectifs en base, puis étape 5 : demander l'accord pour retirer les 6 séries
+- **Prochaine action** : vérifier les objectifs en base, puis étape 5 : retirer (accord de David, 2026-12-28) les 6 séries
   « Applications » (Combinaisons linéaires, Droites et colinéarité, Plans et coplanarité, Bases et décomposition,
-  Repères et coordonnées, Positions relatives). Accord donné → `seriesRemplacees` et `scripts/series/chapitres/`, seconde PR.
+  Repères et coordonnées, Positions relatives). Fichiers prêts dans
+  la PR `data/objectifs-tspe-vecteurs-de-l-espace-retrait` ; après son merge, David lance `retirer-series-remplacees.ts --publier`.
 - **Pièges** : `a45a315b` n'est dans aucun paquet ; après le retrait il reste dans les deux Bilans. Le chapitre
   « équations » a deux modèles aux mêmes titres que les nôtres, mais d'ids différents.
 - **Worktree** : `ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, retiré après le merge.

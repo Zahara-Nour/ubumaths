@@ -4,7 +4,32 @@
 		"id": "504c0704-b722-4b20-a5e0-fe361f9a8fc1"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "d2a1f97f-7c24-4dc6-865e-c01fb077ef1d",
+			"titre": "Term Spé · Combinaisons linéaires · Applications"
+		},
+		{
+			"id": "4d7cbe44-16ae-485b-b3e7-bd477ce5004d",
+			"titre": "Term Spé · Droites et colinéarité · Applications"
+		},
+		{
+			"id": "adfe07f3-c0be-4425-950b-a4d7489d16ff",
+			"titre": "Term Spé · Plans et coplanarité · Applications"
+		},
+		{
+			"id": "04659230-2557-448c-821a-dd398cd32471",
+			"titre": "Term Spé · Bases et décomposition · Applications"
+		},
+		{
+			"id": "ac340953-9741-4e03-b796-a6a9001c7ad2",
+			"titre": "Term Spé · Repères et coordonnées · Applications"
+		},
+		{
+			"id": "2716fdd4-91e6-4e32-912b-4f9cb988b5a8",
+			"titre": "Term Spé · Positions relatives · Applications"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Représenter une combinaison linéaire de vecteurs sur un solide",
