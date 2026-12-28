@@ -2,16 +2,19 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies (validées par David le 2026-12-28). Étape 3 : les 61 modèles sont écrits (#4752) et créés
-  en prod en **brouillon** par David le 2026-12-28 ; ids dans les fichiers. Migration de rangement
-  `20261228060321` écrite, test d'intégration vert, audit sans finding.
-- **Prochaine action** : après le merge de la PR de rangement, `pnpm db:migrate` depuis le dépôt principal, vérifier en
-  prod (nœud, un tag, brouillon) ; puis relecture par David dans `/dev/modeles`, publication ; ensuite étape 4.
-- **En attente de David** : rien avant la relecture.
+- **État** : étapes 1 et 2 finies (validées par David le 2026-12-28). Étape 3 : les 61 modèles sont en prod en
+  **brouillon**, rangés et tagués (#4752, #4755, migration `20261228060321` appliquée et vérifiée le 2026-12-28).
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger ce qui est « À revoir », simuler
+  puis faire publier les 6 lots par David (`publier-lot.ts --publier`) ; ensuite étape 4.
+- **En attente de David** : la relecture des 61 brouillons, en quatre adresses :
+  - conditionnelles et arbres à compléter (13) : <https://www.chiph.re/dev/modeles?statut=draft&noeud=2~87b911ae-e40a-4459-b9cc-a6fd1115c8b2>
+  - probabilités totales, indépendance, répétitions (24) : <https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~87b911ae-e40a-4459-b9cc-a6fd1115c8b2>
+  - variables aléatoires, lois, espérance (17) : <https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~40a7c860-8472-4303-a39d-34980fa8a200>
+  - simulations et échantillons (7) : <https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~392180f1-d2ad-492b-bec2-6a70380a9818>
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
-  `feat/objectifs-1spe-quantifier-le-hasard-suite`. Démarche : skill `/objectifs-chapitre`, gabarit
+- **Worktree** : retiré au merge ; en rouvrir un du même nom (`../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`) pour
+  la suite. Démarche : skill `/objectifs-chapitre`, gabarit
   [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-28, lecture seule)
