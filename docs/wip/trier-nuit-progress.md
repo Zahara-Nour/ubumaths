@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, tri de la nuit du 2026-12-28._
+_Mis à jour le 2026-12-28, tri de la nuit du 2026-12-28, PR #4748 mergée._
 
 - **État** : nuit du 2026-12-28 triée : 21 rouges nouveaux, dix tests. Un vrai défaut, E127 (grille à traverser, chemin tracé à largeur nulle ; test laissé rouge). Q30 recalé. Sept tests rouges sous WebKit seulement : même cause (page rechargée par SvelteKit en dev), attentes corrigées. Un rouge Android non reproduit (`atelier-cartes`, lot 4a).
 - **Prochaine action** : à la prochaine nuit, vérifier sous WebKit `defilement-pages` V423, `constructions` #1750/#1619, `pages-prof-admin` #1675, `programme` #1581 (pas rejoués de jour) ; relire `atelier-cartes` lot 4a sur Android. E127 se prend par `/prendre-lot`.
-- **En attente de David** : merger la PR du tri (`pnpm pr:merger <n>`).
+- **En attente de David** : rien.
 - **Rouges à ne pas retrier** : E107, E120, E127 (`pages-prof-admin` #1764/#1767), `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-28`, `test/verifs-nuit-2026-12-28`. `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **Worktree / branche** : aucun pour la nuit du 28 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
 - **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -36,7 +36,7 @@ Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `edit
 _Main joué : 7caaa28207. 21 rouges nouveaux (dix tests), 0 preuve cassée ; 6517 verts, 26 rouges,
 9 instables, 648 sautés. Vérifications en panne la nuit du 27 : deux jours de changements d'un coup.
 La nuit a ouvert le tri. Rejoué sur 7caaa28207 (Chrome, Firefox, Android ; WebKit jamais de jour),
-PR `test/verifs-nuit-2026-12-28`._
+PR #4748._
 
 - **pages-prof-admin › #1764/#1767 catalogue des blocs** (cinq navigateurs, deux essais) : **vrai
   défaut, E127**. Fiche « Grille à traverser », exemple 4 (`solution: oui`) : la grille est dessinée
