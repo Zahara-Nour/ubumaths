@@ -22,7 +22,7 @@ import {
 } from '../helpers/database/trigger-test-helpers';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
-import { createChildAuthUser } from '#lib/server/child-registration.ts';
+import { createChildAuthUser, createParentRequest } from '#lib/server/child-registration.ts';
 import {
 	createChildResetToken,
 	findChildResetTarget,
@@ -94,6 +94,23 @@ async function eleve(confirmee = true): Promise<{ id: string; email: string }> {
 		.select('id');
 	if (refus || profil?.length !== 1) throw new Error(`profil : ${refus?.message}`);
 	return { id: data.user.id, email };
+}
+
+/** Élève approuvé à identifiant, sans adresse à lui (inscrit par son parent). */
+async function enfantAIdentifiant() {
+	const compte = await createChildAuthUser(service, {
+		childFirstname: 'Zélie',
+		password: MOT_DE_PASSE,
+		userMetadata: { firstname: 'Zélie', lastname: '' }
+	});
+	if (!compte.ok) throw new Error(compte.reason);
+	comptes.push(compte.userId);
+	await service
+		.from('profiles')
+		.update({ firstname: 'Zélie', status: 'approved', grade: '4' })
+		.eq('id', compte.userId)
+		.select('id');
+	return compte;
 }
 
 async function passer(studentId: string, studentEmail: string | null = null) {
@@ -210,22 +227,43 @@ describe('identifiant d’un élève déjà inscrit (base locale)', () => {
 	});
 
 	it('déjà un identifiant, sans adresse d’élève : le parent ne le lit pas', async () => {
-		const compte = await createChildAuthUser(service, {
-			childFirstname: 'Zélie',
-			password: MOT_DE_PASSE,
-			userMetadata: { firstname: 'Zélie', lastname: '' }
-		});
-		if (!compte.ok) throw new Error(compte.reason);
-		comptes.push(compte.userId);
-		await service
-			.from('profiles')
-			.update({ firstname: 'Zélie', status: 'approved', grade: '4' })
-			.eq('id', compte.userId)
-			.select('id');
+		const compte = await enfantAIdentifiant();
 		expect((await passer(compte.userId)).ok).toBe(true);
 		expect(finaux).toEqual([{ to: PARENT, loginId: null }]);
 		expect(annonces).toEqual([]);
 		expect(childLoginIdOf((await adresses(compte.userId)).auth)).toBe(compte.loginId);
+	});
+
+	it('passage avec une autre adresse de parent : « mot de passe oublié » reste au parent qui a inscrit', async () => {
+		const compte = await enfantAIdentifiant();
+		const inscrit = adresse();
+		const demande = await createParentRequest(service, compte.userId, inscrit);
+		const { auth } = await adresses(compte.userId);
+
+		// L'accord du passage ne vaut pas pour le lien, même si l'inscription n'est pas confirmée.
+		expect((await passer(compte.userId)).ok).toBe(true);
+		expect(await findChildResetTarget(service, auth!)).toEqual({
+			ok: false,
+			reason: 'unconfirmed'
+		});
+
+		const { data: accord, error } = await service.rpc('grant_parental_consent', {
+			p_token: demande!.token
+		});
+		if (error) throw new Error(error.message);
+		expect(accord).toMatchObject({ success: true });
+		expect(await findChildResetTarget(service, auth!)).toMatchObject({
+			ok: true,
+			recipient: 'parent',
+			email: inscrit
+		});
+	});
+
+	it('aucun parent à l’inscription : l’accord du passage n’ouvre pas « mot de passe oublié »', async () => {
+		const compte = await enfantAIdentifiant();
+		expect((await passer(compte.userId)).ok).toBe(true);
+		const { auth } = await adresses(compte.userId);
+		expect(await findChildResetTarget(service, auth!)).toEqual({ ok: false, reason: 'no_parent' });
 	});
 
 	it('refaire : même identifiant ; profil resté en arrière : remis d’accord', async () => {

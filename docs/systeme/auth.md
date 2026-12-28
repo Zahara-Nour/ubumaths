@@ -561,8 +561,11 @@ décisions R1-R4 du 2026-10-21), dans `src/lib/server/child-password.ts` :
 - **L'élève** à identifiant dont l'adresse personnelle est confirmée : le lien part à **lui**, à tout
   âge (`recipient: 'student'`, `&pour=eleve` : la page le tutoie), par le même chemin que ci-dessous.
 - **Le parent** d'un enfant à identifiant, sinon : « Mot de passe oublié » avec l'identifiant →
-  `findChildResetTarget` prend la demande `parental_consents` **la plus récente** ; le lien ne
-  part que si elle est `granted` (adresse confirmée, R1), sinon rien (réponse neutre, le prof
+  `findChildResetTarget` prend la demande `parental_consents` **la plus récente, hors passage en
+  cours particulier** : le lien reste au parent qui a inscrit l'élève (décision de David,
+  2026-12-28 ; s'il change d'adresse, mot de passe provisoire). L'accord d'un passage se reconnaît à
+  `created_at = consent_given_at` (une seule transaction, `apply_private_lesson_transfer`). Le lien ne
+  part que si la demande est `granted` (adresse confirmée, R1), sinon rien (réponse neutre, le prof
   reste le recours). Le jeton est **à nous**, jamais un jeton de GoTrue : celui de
   `auth.admin.generateLink`, présenté à `/auth/confirm` ou `/auth/v1/verify`, ouvrirait une
   session sur le compte de l'enfant (audit de la PR 3, B1). `createChildResetToken` tire 32
