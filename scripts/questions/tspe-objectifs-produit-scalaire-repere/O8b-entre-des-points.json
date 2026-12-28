@@ -1,0 +1,425 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-345"
+	},
+	"title": "Calculer un produit scalaire avec des coordonnées : cas 2",
+	"description": "Vecteurs entre des points.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$, $B({{eval:ax+u1}}\\,;\\,{{eval:ay+u2}}\\,;\\,{{eval:az+u3}})$, $C({{cx}}\\,;\\,{{cy}}\\,;\\,{{cz}})$ et $D({{eval:cx+v1}}\\,;\\,{{eval:cy+v2}}\\,;\\,{{eval:cz+v3}})$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ay",
+					"expression": "-4..4"
+				},
+				{
+					"name": "az",
+					"expression": "-4..4"
+				},
+				{
+					"name": "cx",
+					"expression": "-4..4"
+				},
+				{
+					"name": "cy",
+					"expression": "-4..4"
+				},
+				{
+					"name": "cz",
+					"expression": "-4..4"
+				},
+				{
+					"name": "u1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v3",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [
+				"u1*v1+u2*v2+u3*v3 != 0",
+				"((ax+u1)*(cx+v1)+(ay+u2)*(cy+v2)+(az+u3)*(cz+v3))-(u1*v1+u2*v2+u3*v3) != 0",
+				"((ax+u1)*(cx+v1)+(ay+u2)*(cy+v2)+(az+u3)*(cz+v3))+(u1*v1+u2*v2+u3*v3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u1*v1+u2*v2+u3*v3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ax+u1)*(cx+v1)+(ay+u2)*(cy+v2)+(az+u3)*(cz+v3)}}",
+							"label": "Coordonnées des points",
+							"message": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."
+						},
+						{
+							"answer": "{{eval:-(u1*v1+u2*v2+u3*v3)}}",
+							"label": "Sens d'un vecteur",
+							"message": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\\\{{u3}}\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\\\{{v3}}\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{CD}={{u1}}\\times{{v1;()}}+{{u2;()}}\\times{{v2;()}}+{{u3;()}}\\times{{v3;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3}} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les points $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$, $B({{eval:ax+u1}}\\,;\\,{{eval:ay+u2}}\\,;\\,{{eval:az+u3}})$ et $C({{eval:ax+v1}}\\,;\\,{{eval:ay+v2}}\\,;\\,{{eval:az+v3}})$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "-4..4"
+				},
+				{
+					"name": "ay",
+					"expression": "-4..4"
+				},
+				{
+					"name": "az",
+					"expression": "-4..4"
+				},
+				{
+					"name": "u1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "u3",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v1",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v2",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v3",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [
+				"u1*v1+u2*v2+u3*v3 != 0",
+				"((ax+u1)*(ax+v1)+(ay+u2)*(ay+v2)+(az+u3)*(az+v3))-(u1*v1+u2*v2+u3*v3) != 0",
+				"((ax+u1)*(ax+v1)+(ay+u2)*(ay+v2)+(az+u3)*(az+v3))+(u1*v1+u2*v2+u3*v3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u1*v1+u2*v2+u3*v3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(ax+u1)*(ax+v1)+(ay+u2)*(ay+v2)+(az+u3)*(az+v3)}}",
+							"label": "Coordonnées des points",
+							"message": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."
+						},
+						{
+							"answer": "{{eval:-(u1*v1+u2*v2+u3*v3)}}",
+							"label": "Sens d'un vecteur",
+							"message": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\\\{{u3}}\\end{pmatrix}$ et $\\overrightarrow{AC}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\\\{{v3}}\\end{pmatrix}$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}={{u1}}\\times{{v1;()}}+{{u2;()}}\\times{{v2;()}}+{{u3;()}}\\times{{v3;()}}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3}} }$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u1": "2",
+				"u2": "3",
+				"u3": "-1",
+				"v1": "-4",
+				"v2": "1",
+				"v3": "2",
+				"cx": "2",
+				"cy": "4",
+				"cz": "-1"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées des points",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u1": "2",
+				"u2": "3",
+				"u3": "-1",
+				"v1": "-4",
+				"v2": "1",
+				"v3": "2",
+				"cx": "2",
+				"cy": "4",
+				"cz": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Sens d'un vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u1": "2",
+				"u2": "3",
+				"u3": "-1",
+				"v1": "-4",
+				"v2": "1",
+				"v3": "2",
+				"cx": "2",
+				"cy": "4",
+				"cz": "-1"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "0",
+				"az": "2",
+				"u1": "1",
+				"u2": "-4",
+				"u3": "3",
+				"v1": "2",
+				"v2": "-2",
+				"v3": "1",
+				"cx": "2",
+				"cy": "4",
+				"cz": "-1"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées des points",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "0",
+				"az": "2",
+				"u1": "1",
+				"u2": "-4",
+				"u3": "3",
+				"v1": "2",
+				"v2": "-2",
+				"v3": "1",
+				"cx": "2",
+				"cy": "4",
+				"cz": "-1"
+			},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Sens d'un vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-3",
+				"ay": "0",
+				"az": "2",
+				"u1": "1",
+				"u2": "-4",
+				"u3": "3",
+				"v1": "2",
+				"v2": "-2",
+				"v3": "1",
+				"cx": "2",
+				"cy": "4",
+				"cz": "-1"
+			},
+			"answers": ["-13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u1": "2",
+				"u2": "3",
+				"u3": "-1",
+				"v1": "-4",
+				"v2": "1",
+				"v3": "2"
+			},
+			"answers": ["-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées des points",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u1": "2",
+				"u2": "3",
+				"u3": "-1",
+				"v1": "-4",
+				"v2": "1",
+				"v3": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Sens d'un vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u1": "2",
+				"u2": "3",
+				"u3": "-1",
+				"v1": "-4",
+				"v2": "1",
+				"v3": "2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-3",
+				"ay": "0",
+				"az": "2",
+				"u1": "1",
+				"u2": "-4",
+				"u3": "3",
+				"v1": "2",
+				"v2": "-2",
+				"v3": "1"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées des points",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-3",
+				"ay": "0",
+				"az": "2",
+				"u1": "1",
+				"u2": "-4",
+				"u3": "3",
+				"v1": "2",
+				"v2": "-2",
+				"v3": "1"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule d'abord les coordonnées des deux vecteurs : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Sens d'un vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-3",
+				"ay": "0",
+				"az": "2",
+				"u1": "1",
+				"u2": "-4",
+				"u3": "3",
+				"v1": "2",
+				"v2": "-2",
+				"v3": "1"
+			},
+			"answers": ["-13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens de chaque vecteur : arrivée moins départ."
+			}
+		}
+	]
+}

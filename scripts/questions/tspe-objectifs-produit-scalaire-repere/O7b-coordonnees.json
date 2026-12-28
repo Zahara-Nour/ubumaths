@@ -1,0 +1,371 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-344"
+	},
+	"title": "Dire si une base ou un repère de l'espace est orthonormé : cas 2",
+	"description": "Avec des coordonnées.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}=\\dfrac{1}{3}\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix}$, $\\vec{v}=\\dfrac{1}{3}\\begin{pmatrix}-2\\\\2\\\\1\\end{pmatrix}$ et $\\vec{w}=\\dfrac{1}{3}\\begin{pmatrix}1\\\\2\\\\-2\\end{pmatrix}$.\n\nLa base $(\\vec{u}\\,;\\,\\vec{v}\\,;\\,\\vec{w})$ est :\n\n```choix\nmelanger: non\n- orthonormée\n- orthogonale, mais pas orthonormée\n- ni orthonormée, ni orthogonale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Orthogonal seulement",
+							"message": "Vérifie les angles droits, puis chaque norme."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Vérifie à nouveau les angles : ils sont droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les produits scalaires $\\vec{u}\\cdot\\vec{v}$, $\\vec{u}\\cdot\\vec{w}$ et $\\vec{v}\\cdot\\vec{w}$ sont nuls : les vecteurs sont orthogonaux deux à deux.",
+					"$\\|\\vec{u}\\|=\\|\\vec{v}\\|=\\|\\vec{w}\\|=1$.",
+					"La base est $\\textcolor{{{color:primary.0}}}{ \\text{orthonormée} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$.\n\nLa base $(\\vec{u}\\,;\\,\\vec{v}\\,;\\,\\vec{w})$ est :\n\n```choix\nmelanger: non\n- orthonormée\n- orthogonale, mais pas orthonormée\n- ni orthonormée, ni orthogonale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthonormé",
+							"message": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Vérifie à nouveau les angles : ils sont droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les produits scalaires $\\vec{u}\\cdot\\vec{v}$, $\\vec{u}\\cdot\\vec{w}$ et $\\vec{v}\\cdot\\vec{w}$ sont nuls : les vecteurs sont orthogonaux deux à deux.",
+					"Mais $\\|\\vec{u}\\|=\\sqrt{2}$ : ce vecteur n'est pas de norme $1$.",
+					"La base est $\\textcolor{{{color:primary.0}}}{ \\text{orthogonale, mais pas orthonormée} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}=\\dfrac{1}{5}\\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}$, $\\vec{v}=\\dfrac{1}{5}\\begin{pmatrix}4\\\\3\\\\0\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$.\n\nLa base $(\\vec{u}\\,;\\,\\vec{v}\\,;\\,\\vec{w})$ est :\n\n```choix\nmelanger: non\n- orthonormée\n- orthogonale, mais pas orthonormée\n- ni orthonormée, ni orthogonale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthonormé",
+							"message": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+						},
+						{
+							"answer": "1",
+							"label": "Orthogonal seulement",
+							"message": "Vérifie les angles droits, puis chaque norme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\dfrac{24}{25}$ : ces deux vecteurs ne sont pas orthogonaux.",
+					"La base est $\\textcolor{{{color:primary.0}}}{ \\text{ni orthonormée, ni orthogonale} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}=\\dfrac{1}{7}\\begin{pmatrix}2\\\\3\\\\6\\end{pmatrix}$, $\\vec{v}=\\dfrac{1}{7}\\begin{pmatrix}3\\\\-6\\\\2\\end{pmatrix}$ et $\\vec{w}=\\dfrac{1}{7}\\begin{pmatrix}6\\\\2\\\\-3\\end{pmatrix}$.\n\nLa base $(\\vec{u}\\,;\\,\\vec{v}\\,;\\,\\vec{w})$ est :\n\n```choix\nmelanger: non\n- orthonormée\n- orthogonale, mais pas orthonormée\n- ni orthonormée, ni orthogonale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Orthogonal seulement",
+							"message": "Vérifie les angles droits, puis chaque norme."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Vérifie à nouveau les angles : ils sont droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les produits scalaires $\\vec{u}\\cdot\\vec{v}$, $\\vec{u}\\cdot\\vec{w}$ et $\\vec{v}\\cdot\\vec{w}$ sont nuls : les vecteurs sont orthogonaux deux à deux.",
+					"$\\|\\vec{u}\\|=\\|\\vec{v}\\|=\\|\\vec{w}\\|=1$.",
+					"La base est $\\textcolor{{{color:primary.0}}}{ \\text{orthonormée} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}=\\dfrac{1}{5}\\begin{pmatrix}0\\\\3\\\\4\\end{pmatrix}$, $\\vec{v}=\\dfrac{1}{5}\\begin{pmatrix}0\\\\-4\\\\3\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix}2\\\\0\\\\0\\end{pmatrix}$.\n\nLa base $(\\vec{u}\\,;\\,\\vec{v}\\,;\\,\\vec{w})$ est :\n\n```choix\nmelanger: non\n- orthonormée\n- orthogonale, mais pas orthonormée\n- ni orthonormée, ni orthogonale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthonormé",
+							"message": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Pas orthogonal",
+							"message": "Vérifie à nouveau les angles : ils sont droits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les produits scalaires $\\vec{u}\\cdot\\vec{v}$, $\\vec{u}\\cdot\\vec{w}$ et $\\vec{v}\\cdot\\vec{w}$ sont nuls : les vecteurs sont orthogonaux deux à deux.",
+					"Mais $\\|\\vec{w}\\|=2$ : ce vecteur n'est pas de norme $1$.",
+					"La base est $\\textcolor{{{color:primary.0}}}{ \\text{orthogonale, mais pas orthonormée} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}=\\dfrac{1}{3}\\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}$, $\\vec{v}=\\dfrac{1}{3}\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$ et $\\vec{w}=\\dfrac{1}{3}\\begin{pmatrix}2\\\\2\\\\1\\end{pmatrix}$.\n\nLa base $(\\vec{u}\\,;\\,\\vec{v}\\,;\\,\\vec{w})$ est :\n\n```choix\nmelanger: non\n- orthonormée\n- orthogonale, mais pas orthonormée\n- ni orthonormée, ni orthogonale\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Orthonormé",
+							"message": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+						},
+						{
+							"answer": "1",
+							"label": "Orthogonal seulement",
+							"message": "Vérifie les angles droits, puis chaque norme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{w}=\\dfrac{8}{9}$ : ces deux vecteurs ne sont pas orthogonaux.",
+					"La base est $\\textcolor{{{color:primary.0}}}{ \\text{ni orthonormée, ni orthogonale} }$."
+				]
+			},
+			"hint": "Deux vérifications : les vecteurs sont-ils orthogonaux deux à deux ? Sont-ils tous de norme $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonal seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les angles droits, puis chaque norme."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie à nouveau les angles : ils sont droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthonormé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie à nouveau les angles : ils sont droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthonormé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+			}
+		},
+		{
+			"description": "Orthogonal seulement",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les angles droits, puis chaque norme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthogonal seulement",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les angles droits, puis chaque norme."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie à nouveau les angles : ils sont droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthonormé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+			}
+		},
+		{
+			"description": "Pas orthogonal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie à nouveau les angles : ils sont droits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Orthonormé",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les deux conditions : angles droits et normes égales à $1$."
+			}
+		},
+		{
+			"description": "Orthogonal seulement",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les angles droits, puis chaque norme."
+			}
+		}
+	]
+}

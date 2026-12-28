@@ -1,0 +1,325 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-345"
+	},
+	"title": "Calculer un produit scalaire avec des coordonnées : cas 1",
+	"description": "Deux vecteurs donnés.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\\\{{u3}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{v1}}\\\\{{v2}}\\\\{{v3}}\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [
+				{
+					"name": "u1",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u3",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "v1",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "v2",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "v3",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [
+				"(u1*v1+u2*v2+u3*v3)-(u1*v1+u2*v2) != 0",
+				"(u1*v1+u2*v2+u3*v3)-(u1+u2+u3+v1+v2+v3) != 0",
+				"(u1*v1+u2*v2)-(u1+u2+u3+v1+v2+v3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u1*v1+u2*v2+u3*v3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u1*v1+u2*v2}}",
+							"label": "Troisième coordonnée oubliée",
+							"message": "Dans l'espace, il y a trois produits à ajouter."
+						},
+						{
+							"answer": "{{eval:u1+u2+u3+v1+v2+v3}}",
+							"label": "Coordonnées ajoutées",
+							"message": "On multiplie les coordonnées qui se correspondent, puis on ajoute les produits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}={{u1}}\\times{{v1;()}}+{{u2;()}}\\times{{v2;()}}+{{u3;()}}\\times{{v3;()}}$.",
+					"$\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u2*v2+u3*v3}} }$."
+				]
+			},
+			"hint": "Dans un repère orthonormé : $xx'+yy'+zz'$. Garde le signe de chaque coordonnée."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère les vecteurs $\\vec{u}\\begin{pmatrix}{{u1}}\\\\{{u2}}\\\\{{u3}}\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}{{v1}}\\\\0\\\\{{v3}}\\end{pmatrix}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [
+				{
+					"name": "u1",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u2",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u3",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "v1",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "v3",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": [
+				"(u1*v1+u3*v3)-(u1*v1+u2+u3*v3) != 0",
+				"(u1*v1+u3*v3)-(u1+u2+u3+v1+v3) != 0",
+				"(u1*v1+u2+u3*v3)-(u1+u2+u3+v1+v3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u1*v1+u3*v3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u1*v1+u2+u3*v3}}",
+							"label": "Produit par zéro",
+							"message": "Un produit par $0$ est nul."
+						},
+						{
+							"answer": "{{eval:u1+u2+u3+v1+v3}}",
+							"label": "Coordonnées ajoutées",
+							"message": "On multiplie les coordonnées qui se correspondent, puis on ajoute les produits."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}={{u1}}\\times{{v1;()}}+{{u2;()}}\\times0+{{u3;()}}\\times{{v3;()}}$.",
+					"$\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ {{eval:u1*v1+u3*v3}} }$."
+				]
+			},
+			"hint": "Dans un repère orthonormé : $xx'+yy'+zz'$. Garde le signe de chaque coordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "2",
+				"u2": "-3",
+				"u3": "4",
+				"v1": "6",
+				"v2": "1",
+				"v3": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Troisième coordonnée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "2",
+				"u2": "-3",
+				"u3": "4",
+				"v1": "6",
+				"v2": "1",
+				"v3": "-2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'espace, il y a trois produits à ajouter."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "2",
+				"u2": "-3",
+				"u3": "4",
+				"v1": "6",
+				"v2": "1",
+				"v3": "-2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les coordonnées qui se correspondent, puis on ajoute les produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "-1",
+				"u2": "6",
+				"u3": "-5",
+				"v1": "3",
+				"v2": "-2",
+				"v3": "4"
+			},
+			"answers": ["-35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Troisième coordonnée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "-1",
+				"u2": "6",
+				"u3": "-5",
+				"v1": "3",
+				"v2": "-2",
+				"v3": "4"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'espace, il y a trois produits à ajouter."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"u1": "-1",
+				"u2": "6",
+				"u3": "-5",
+				"v1": "3",
+				"v2": "-2",
+				"v3": "4"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les coordonnées qui se correspondent, puis on ajoute les produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "-3",
+				"u3": "4",
+				"v1": "6",
+				"v3": "-2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit par zéro",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "-3",
+				"u3": "4",
+				"v1": "6",
+				"v3": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit par $0$ est nul."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "2",
+				"u2": "-3",
+				"u3": "4",
+				"v1": "6",
+				"v3": "-2"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les coordonnées qui se correspondent, puis on ajoute les produits."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "-1",
+				"u2": "6",
+				"u3": "-5",
+				"v1": "3",
+				"v3": "4"
+			},
+			"answers": ["-23"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit par zéro",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "-1",
+				"u2": "6",
+				"u3": "-5",
+				"v1": "3",
+				"v3": "4"
+			},
+			"answers": ["-17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un produit par $0$ est nul."
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"u1": "-1",
+				"u2": "6",
+				"u3": "-5",
+				"v1": "3",
+				"v3": "4"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie les coordonnées qui se correspondent, puis on ajoute les produits."
+			}
+		}
+	]
+}

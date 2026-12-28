@@ -1,0 +1,682 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-342"
+	},
+	"title": "Calculer un produit scalaire avec des longueurs et un angle : cas 1",
+	"description": "Angle donné, aigu ou obtus.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{a}}$, $\\|\\vec{v}\\|={{b}}$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $60^\\circ$.\n\n$\\vec{u}\\cdot\\vec{v}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*b/2}}",
+							"label": "Signe du cosinus",
+							"message": "L'angle est aigu : son cosinus est positif."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "{{eval:a*b/2}}\\sqrt{3}",
+							"label": "Sinus au lieu de cosinus",
+							"message": "C'est le cosinus de l'angle qu'il faut prendre, pas son sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, où $\\theta$ est l'angle entre les deux vecteurs.",
+					"$\\vec{u}\\cdot\\vec{v}={{a}}\\times{{b}}\\times\\dfrac{1}{2}=\\textcolor{{{color:primary.0}}}{ {{eval:a*b/2}} }$."
+				]
+			},
+			"hint": "Multiplie les deux normes par le cosinus de l'angle entre les vecteurs."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{a}}$, $\\|\\vec{v}\\|={{b}}$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $120^\\circ$.\n\n$\\vec{u}\\cdot\\vec{v}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*b/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/2}}",
+							"label": "Signe du cosinus",
+							"message": "Le cosinus d'un angle obtus est négatif."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "{{eval:a*b/2}}\\sqrt{3}",
+							"label": "Sinus au lieu de cosinus",
+							"message": "C'est le cosinus de l'angle qu'il faut prendre, pas son sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, où $\\theta$ est l'angle entre les deux vecteurs.",
+					"$\\vec{u}\\cdot\\vec{v}={{a}}\\times{{b}}\\times\\left(-\\dfrac{1}{2}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:-a*b/2}} }$."
+				]
+			},
+			"hint": "Multiplie les deux normes par le cosinus de l'angle entre les vecteurs."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{a}}$, $\\|\\vec{v}\\|={{b}}$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $45^\\circ$.\n\n$\\vec{u}\\cdot\\vec{v}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/2}}\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*b/2}}\\sqrt{2}",
+							"label": "Signe du cosinus",
+							"message": "L'angle est aigu : son cosinus est positif."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, où $\\theta$ est l'angle entre les deux vecteurs.",
+					"$\\vec{u}\\cdot\\vec{v}={{a}}\\times{{b}}\\times\\dfrac{\\sqrt{2}}{2}=\\textcolor{{{color:primary.0}}}{ {{eval:a*b/2}}\\sqrt{2} }$."
+				]
+			},
+			"hint": "Multiplie les deux normes par le cosinus de l'angle entre les vecteurs."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{a}}$, $\\|\\vec{v}\\|={{b}}$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $135^\\circ$.\n\n$\\vec{u}\\cdot\\vec{v}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*b/2}}\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/2}}\\sqrt{2}",
+							"label": "Signe du cosinus",
+							"message": "Le cosinus d'un angle obtus est négatif."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, où $\\theta$ est l'angle entre les deux vecteurs.",
+					"$\\vec{u}\\cdot\\vec{v}={{a}}\\times{{b}}\\times\\left(-\\dfrac{\\sqrt{2}}{2}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:-a*b/2}}\\sqrt{2} }$."
+				]
+			},
+			"hint": "Multiplie les deux normes par le cosinus de l'angle entre les vecteurs."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{a}}$, $\\|\\vec{v}\\|={{b}}$ et l'angle entre $\\vec{u}$ et $\\vec{v}$ mesure $150^\\circ$.\n\n$\\vec{u}\\cdot\\vec{v}=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3|5|7|9"
+				},
+				{
+					"name": "b",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*b/2}}\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/2}}\\sqrt{3}",
+							"label": "Signe du cosinus",
+							"message": "Le cosinus d'un angle obtus est négatif."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Cosinus oublié",
+							"message": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "{{eval:a*b/2}}",
+							"label": "Sinus au lieu de cosinus",
+							"message": "C'est le cosinus de l'angle qu'il faut prendre, pas son sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$, où $\\theta$ est l'angle entre les deux vecteurs.",
+					"$\\vec{u}\\cdot\\vec{v}={{a}}\\times{{b}}\\times\\left(-\\dfrac{\\sqrt{3}}{2}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:-a*b/2}}\\sqrt{3} }$."
+				]
+			},
+			"hint": "Multiplie les deux normes par le cosinus de l'angle entre les vecteurs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle est aigu : son cosinus est positif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de l'angle qu'il faut prendre, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle est aigu : son cosinus est positif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de l'angle qu'il faut prendre, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus d'un angle obtus est négatif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de l'angle qu'il faut prendre, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus d'un angle obtus est négatif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de l'angle qu'il faut prendre, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle est aigu : son cosinus est positif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle est aigu : son cosinus est positif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus d'un angle obtus est négatif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus d'un angle obtus est négatif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus d'un angle obtus est négatif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de l'angle qu'il faut prendre, pas son sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["-15\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du cosinus",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le cosinus d'un angle obtus est négatif."
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux normes : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu de cosinus",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "6"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de l'angle qu'il faut prendre, pas son sinus."
+			}
+		}
+	]
+}

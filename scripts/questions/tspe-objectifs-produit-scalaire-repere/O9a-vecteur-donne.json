@@ -1,0 +1,427 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-557"
+	},
+	"title": "Calculer la norme d'un vecteur de l'espace : cas 1",
+	"description": "Vecteur donné, avec des coordonnées négatives.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le vecteur $\\vec{u}\\begin{pmatrix}3\\\\-1\\\\2\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|\\vec{u}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{14}",
+					"expectedErrors": [
+						{
+							"answer": "2\\sqrt{3}",
+							"label": "Carré d'un nombre négatif",
+							"message": "Le carré d'un nombre négatif est positif : les trois carrés s'ajoutent."
+						},
+						{
+							"answer": "14",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "6",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{3^2+(-1)^2+2^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{14} }$."
+				]
+			},
+			"hint": "Ajoute les carrés des trois coordonnées, puis prends la racine carrée. Un carré est toujours positif."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le vecteur $\\vec{u}\\begin{pmatrix}-2\\\\1\\\\2\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|\\vec{u}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Carré d'un nombre négatif",
+							"message": "Le carré d'un nombre négatif est positif : les trois carrés s'ajoutent."
+						},
+						{
+							"answer": "9",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "5",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{(-2)^2+1^2+2^2}=\\sqrt{9}=\\textcolor{{{color:primary.0}}}{ 3 }$."
+				]
+			},
+			"hint": "Ajoute les carrés des trois coordonnées, puis prends la racine carrée. Un carré est toujours positif."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le vecteur $\\vec{u}\\begin{pmatrix}-4\\\\2\\\\-2\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|\\vec{u}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{6}",
+					"expectedErrors": [
+						{
+							"answer": "24",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "8",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{(-4)^2+2^2+(-2)^2}=\\sqrt{24}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{6} }$."
+				]
+			},
+			"hint": "Ajoute les carrés des trois coordonnées, puis prends la racine carrée. Un carré est toujours positif."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le vecteur $\\vec{u}\\begin{pmatrix}5\\\\0\\\\-3\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|\\vec{u}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{34}",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Carré d'un nombre négatif",
+							"message": "Le carré d'un nombre négatif est positif : les trois carrés s'ajoutent."
+						},
+						{
+							"answer": "34",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "8",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{5^2+0^2+(-3)^2}=\\textcolor{{{color:primary.0}}}{ \\sqrt{34} }$."
+				]
+			},
+			"hint": "Ajoute les carrés des trois coordonnées, puis prends la racine carrée. Un carré est toujours positif."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le vecteur $\\vec{u}\\begin{pmatrix}-1\\\\-5\\\\1\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|\\vec{u}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "27",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "7",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{(-1)^2+(-5)^2+1^2}=\\sqrt{27}=\\textcolor{{{color:primary.0}}}{ 3\\sqrt{3} }$."
+				]
+			},
+			"hint": "Ajoute les carrés des trois coordonnées, puis prends la racine carrée. Un carré est toujours positif."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le vecteur $\\vec{u}\\begin{pmatrix}6\\\\-2\\\\3\\end{pmatrix}$. Donne la valeur exacte.\n\n$\\|\\vec{u}\\|=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "7",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{41}",
+							"label": "Carré d'un nombre négatif",
+							"message": "Le carré d'un nombre négatif est positif : les trois carrés s'ajoutent."
+						},
+						{
+							"answer": "49",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						},
+						{
+							"answer": "11",
+							"label": "Racine prise terme à terme",
+							"message": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\|\\vec{u}\\|=\\sqrt{6^2+(-2)^2+3^2}=\\sqrt{49}=\\textcolor{{{color:primary.0}}}{ 7 }$."
+				]
+			},
+			"hint": "Ajoute les carrés des trois coordonnées, puis prends la racine carrée. Un carré est toujours positif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{14}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'un nombre négatif",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : les trois carrés s'ajoutent."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'un nombre négatif",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : les trois carrés s'ajoutent."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{34}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'un nombre négatif",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : les trois carrés s'ajoutent."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'un nombre négatif",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\sqrt{41}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif : les trois carrés s'ajoutent."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "Racine prise terme à terme",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine d'une somme n'est pas la somme des racines : ajoute les carrés d'abord."
+			}
+		}
+	]
+}

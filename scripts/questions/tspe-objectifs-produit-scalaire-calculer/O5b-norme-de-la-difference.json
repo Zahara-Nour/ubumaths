@@ -1,0 +1,282 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-558"
+	},
+	"title": "Calculer un produit scalaire à partir de normes : cas 2",
+	"description": "On donne la norme de u − v.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{a}}$, $\\|\\vec{v}\\|={{b}}$ et $\\|\\vec{u}-\\vec{v}\\|={{c}}$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "3..10"
+				}
+			],
+			"conditions": ["c < a+b", "c > abs(a-b)", "c^2-a^2-b^2 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a^2+b^2-c^2)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2+b^2-c^2}}",
+							"label": "Division par 2 oubliée",
+							"message": "Tu as trouvé le double de $\\vec{u}\\cdot\\vec{v}$ : divise par $2$."
+						},
+						{
+							"answer": "{{eval:-(a^2+b^2-c^2)/2}}",
+							"label": "Signe",
+							"message": "Vérifie les signes en développant le carré de cette norme."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\|\\vec{u}-\\vec{v}\\|^2=\\|\\vec{u}\\|^2-2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"${{c}}^2={{a}}^2-2\\,\\vec{u}\\cdot\\vec{v}+{{b}}^2$.",
+					"Donc $\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ {{eval:(a^2+b^2-c^2)/2}} }$."
+				]
+			},
+			"hint": "Développe le carré de la norme de $\\vec{u}-\\vec{v}$, puis isole $\\vec{u}\\cdot\\vec{v}$."
+		},
+		{
+			"statement": "Dans l'espace, $\\|\\vec{u}\\|={{a}}$, $\\|\\vec{v}\\|={{b}}$ et $\\|\\vec{u}-\\vec{v}\\|=\\sqrt{ {{c}} }$.\n\n$\\vec{u}\\cdot\\vec{v}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "b",
+					"expression": "3..8"
+				},
+				{
+					"name": "c",
+					"expression": "5..90"
+				}
+			],
+			"conditions": [
+				"c < (a+b)^2",
+				"c > (a-b)^2",
+				"c-a^2-b^2 != 0",
+				"c != 9",
+				"c != 16",
+				"c != 25",
+				"c != 36",
+				"c != 49",
+				"c != 64",
+				"c != 81"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a^2+b^2-c)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2+b^2-c}}",
+							"label": "Division par 2 oubliée",
+							"message": "Tu as trouvé le double de $\\vec{u}\\cdot\\vec{v}$ : divise par $2$."
+						},
+						{
+							"answer": "{{eval:-(a^2+b^2-c)/2}}",
+							"label": "Signe",
+							"message": "Vérifie les signes en développant le carré de cette norme."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\|\\vec{u}-\\vec{v}\\|^2=\\|\\vec{u}\\|^2-2\\,\\vec{u}\\cdot\\vec{v}+\\|\\vec{v}\\|^2$.",
+					"${{c}}={{a}}^2-2\\,\\vec{u}\\cdot\\vec{v}+{{b}}^2$.",
+					"Donc $\\vec{u}\\cdot\\vec{v}=\\textcolor{{{color:primary.0}}}{ {{eval:(a^2+b^2-c)/2}} }$."
+				]
+			},
+			"hint": "Développe le carré de la norme de $\\vec{u}-\\vec{v}$, puis isole $\\vec{u}\\cdot\\vec{v}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "7"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par 2 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "7"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le double de $\\vec{u}\\cdot\\vec{v}$ : divise par $2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant le carré de cette norme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par 2 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le double de $\\vec{u}\\cdot\\vec{v}$ : divise par $2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant le carré de cette norme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "51"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par 2 oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "51"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le double de $\\vec{u}\\cdot\\vec{v}$ : divise par $2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5",
+				"c": "51"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant le carré de cette norme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "22"
+			},
+			"answers": ["\\frac{23}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par 2 oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "22"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé le double de $\\vec{u}\\cdot\\vec{v}$ : divise par $2$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"b": "3",
+				"c": "22"
+			},
+			"answers": ["-\\frac{23}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant le carré de cette norme."
+			}
+		}
+	]
+}

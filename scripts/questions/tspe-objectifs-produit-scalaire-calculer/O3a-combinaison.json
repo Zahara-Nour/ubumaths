@@ -1,0 +1,571 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-555"
+	},
+	"title": "Calculer un produit scalaire avec les règles de calcul : cas 1",
+	"description": "Produit d'un vecteur par une combinaison de deux vecteurs.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace, $\\vec{u}\\cdot\\vec{v}={{p}}$ et $\\vec{u}\\cdot\\vec{w}={{q}}$.\n\n$\\vec{u}\\cdot\\left({{a}}\\vec{v}+{{b}}\\vec{w}\\right)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(a*p+b*q)-(a*p+q) != 0",
+				"(a*p+b*q)-(a*p-b*q) != 0",
+				"(a*p+q)-(a*p-b*q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*p+b*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*p+q}}",
+							"label": "Coefficient oublié",
+							"message": "Un coefficient manque : il multiplie tout le produit scalaire."
+						},
+						{
+							"answer": "{{eval:a*p-b*q}}",
+							"label": "Signe",
+							"message": "Vérifie les signes en développant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\vec{u}\\cdot\\left({{a}}\\vec{v}+{{b}}\\vec{w}\\right)={{a}}\\times{{p;()}}+{{b}}\\times{{q;()}}$.",
+					"$\\vec{u}\\cdot\\left({{a}}\\vec{v}+{{b}}\\vec{w}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:a*p+b*q}} }$."
+				]
+			},
+			"hint": "Développe comme avec des nombres, puis remplace chaque produit scalaire par sa valeur."
+		},
+		{
+			"statement": "Dans l'espace, $\\vec{u}\\cdot\\vec{v}={{p}}$ et $\\vec{u}\\cdot\\vec{w}={{q}}$.\n\n$\\vec{u}\\cdot\\left({{a}}\\vec{v}-{{b}}\\vec{w}\\right)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(a*p-b*q)-(a*p-q) != 0",
+				"(a*p-b*q)-(a*p+b*q) != 0",
+				"(a*p-q)-(a*p+b*q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*p-b*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*p-q}}",
+							"label": "Coefficient oublié",
+							"message": "Un coefficient manque : il multiplie tout le produit scalaire."
+						},
+						{
+							"answer": "{{eval:a*p+b*q}}",
+							"label": "Signe",
+							"message": "Vérifie les signes en développant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\vec{u}\\cdot\\left({{a}}\\vec{v}-{{b}}\\vec{w}\\right)={{a}}\\times{{p;()}}-{{b}}\\times{{q;()}}$.",
+					"$\\vec{u}\\cdot\\left({{a}}\\vec{v}-{{b}}\\vec{w}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:a*p-b*q}} }$."
+				]
+			},
+			"hint": "Développe comme avec des nombres, puis remplace chaque produit scalaire par sa valeur."
+		},
+		{
+			"statement": "Dans l'espace, $\\vec{v}\\cdot\\vec{u}={{p}}$ et $\\vec{w}\\cdot\\vec{u}={{q}}$.\n\n$\\left(\\vec{v}-{{b}}\\vec{w}\\right)\\cdot\\left({{a}}\\vec{u}\\right)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(a*p-a*b*q)-(a*p-b*q) != 0",
+				"(a*p-a*b*q)-(a*p+a*b*q) != 0",
+				"(a*p-b*q)-(a*p+a*b*q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*p-a*b*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*p-b*q}}",
+							"label": "Coefficient oublié",
+							"message": "Un coefficient manque : il multiplie tout le produit scalaire."
+						},
+						{
+							"answer": "{{eval:a*p+a*b*q}}",
+							"label": "Signe",
+							"message": "Vérifie les signes en développant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\left(\\vec{v}-{{b}}\\vec{w}\\right)\\cdot\\left({{a}}\\vec{u}\\right)={{a}}\\times{{p;()}}-{{b}}\\times{{a}}\\times{{q;()}}$.",
+					"$\\left(\\vec{v}-{{b}}\\vec{w}\\right)\\cdot\\left({{a}}\\vec{u}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:a*p-a*b*q}} }$."
+				]
+			},
+			"hint": "Développe comme avec des nombres, puis remplace chaque produit scalaire par sa valeur."
+		},
+		{
+			"statement": "Dans l'espace, $\\vec{u}\\cdot\\vec{v}={{p}}$ et $\\vec{u}\\cdot\\vec{w}={{q}}$.\n\n$\\left(-{{a}}\\vec{u}\\right)\\cdot\\left(\\vec{v}+{{b}}\\vec{w}\\right)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"(-a*p-a*b*q)-(-a*p-b*q) != 0",
+				"(-a*p-a*b*q)-(a*p+a*b*q) != 0",
+				"(-a*p-b*q)-(a*p+a*b*q) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a*p-a*b*q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a*p-b*q}}",
+							"label": "Coefficient oublié",
+							"message": "Un coefficient manque : il multiplie tout le produit scalaire."
+						},
+						{
+							"answer": "{{eval:a*p+a*b*q}}",
+							"label": "Signe",
+							"message": "Vérifie les signes en développant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe : $\\left(-{{a}}\\vec{u}\\right)\\cdot\\left(\\vec{v}+{{b}}\\vec{w}\\right)=-{{a}}\\times{{p;()}}-{{a}}\\times{{b}}\\times{{q;()}}$.",
+					"$\\left(-{{a}}\\vec{u}\\right)\\cdot\\left(\\vec{v}+{{b}}\\vec{w}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:-a*p-a*b*q}} }$."
+				]
+			},
+			"hint": "Développe comme avec des nombres, puis remplace chaque produit scalaire par sa valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient manque : il multiplie tout le produit scalaire."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient manque : il multiplie tout le produit scalaire."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient manque : il multiplie tout le produit scalaire."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient manque : il multiplie tout le produit scalaire."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient manque : il multiplie tout le produit scalaire."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["-24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-90"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient manque : il multiplie tout le produit scalaire."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient manque : il multiplie tout le produit scalaire."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "-5",
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["-24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["-50"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un coefficient manque : il multiplie tout le produit scalaire."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"p": "-4",
+				"q": "7",
+				"a": "5",
+				"b": "2"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes en développant."
+			}
+		}
+	]
+}

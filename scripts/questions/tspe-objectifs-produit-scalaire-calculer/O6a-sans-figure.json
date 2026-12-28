@@ -1,0 +1,457 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
+		"point": "TSPE-342"
+	},
+	"title": "Choisir l'expression du produit scalaire adaptée aux données : cas 1",
+	"description": "Données sans figure.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé de l'espace, on connaît les coordonnées de $\\vec{u}$ et de $\\vec{v}$.\n\nPour calculer $\\vec{u}\\cdot\\vec{v}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+						},
+						{
+							"answer": "2",
+							"label": "Cosinus",
+							"message": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+						},
+						{
+							"answer": "3",
+							"label": "Décomposition",
+							"message": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coordonnées donnent directement le produit scalaire : $xx'+yy'+zz'$.",
+					"On choisit donc **celle avec les coordonnées**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		},
+		{
+			"statement": "Dans un repère orthonormé de l'espace, on connaît les coordonnées des points $A$, $B$ et $C$.\n\nPour calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+						},
+						{
+							"answer": "2",
+							"label": "Cosinus",
+							"message": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+						},
+						{
+							"answer": "3",
+							"label": "Décomposition",
+							"message": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les coordonnées donnent directement le produit scalaire : $xx'+yy'+zz'$.",
+					"On choisit donc **celle avec les coordonnées**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		},
+		{
+			"statement": "Dans l'espace, on connaît $\\|\\vec{u}\\|$, $\\|\\vec{v}\\|$ et $\\|\\vec{u}+\\vec{v}\\|$.\n\nPour calculer $\\vec{u}\\cdot\\vec{v}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "2",
+							"label": "Cosinus",
+							"message": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+						},
+						{
+							"answer": "3",
+							"label": "Décomposition",
+							"message": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré d'une norme : $\\|\\vec{u}+\\vec{v}\\|^2$ ou $\\|\\vec{u}-\\vec{v}\\|^2$.",
+					"On choisit donc **celle avec trois normes**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		},
+		{
+			"statement": "Dans l'espace, $ABC$ est un triangle dont on connaît les longueurs $AB$, $AC$ et $BC$.\n\nPour calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "2",
+							"label": "Cosinus",
+							"message": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+						},
+						{
+							"answer": "3",
+							"label": "Décomposition",
+							"message": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On développe le carré d'une norme : $\\|\\vec{u}+\\vec{v}\\|^2$ ou $\\|\\vec{u}-\\vec{v}\\|^2$.",
+					"On choisit donc **celle avec trois normes**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		},
+		{
+			"statement": "Dans l'espace, on connaît $\\|\\vec{u}\\|$, $\\|\\vec{v}\\|$ et l'angle entre $\\vec{u}$ et $\\vec{v}$.\n\nPour calculer $\\vec{u}\\cdot\\vec{v}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "1",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+						},
+						{
+							"answer": "3",
+							"label": "Décomposition",
+							"message": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$.",
+					"On choisit donc **celle avec deux normes et le cosinus d'un angle**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		},
+		{
+			"statement": "Dans l'espace, $ABC$ est un triangle dont on connaît $AB$, $AC$ et l'angle $\\widehat{BAC}$.\n\nPour calculer $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$, l'expression qui utilise directement ces données est :\n\n```choix\nmelanger: non\n- celle avec les coordonnées\n- celle avec trois normes\n- celle avec deux normes et le cosinus d'un angle\n- la décomposition des vecteurs avec des arêtes perpendiculaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnées",
+							"message": "L'énoncé ne donne pas de coordonnées."
+						},
+						{
+							"answer": "1",
+							"label": "Trois normes",
+							"message": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+						},
+						{
+							"answer": "3",
+							"label": "Décomposition",
+							"message": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\times\\|\\vec{v}\\|\\times\\cos\\theta$.",
+					"On choisit donc **celle avec deux normes et le cosinus d'un angle**."
+				]
+			},
+			"hint": "Fais la liste de ce que l'énoncé donne : des coordonnées, des longueurs, un angle, des arêtes perpendiculaires ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Décomposition",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Décomposition",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Décomposition",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas l'angle entre les deux vecteurs."
+			}
+		},
+		{
+			"description": "Décomposition",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+			}
+		},
+		{
+			"description": "Décomposition",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas de coordonnées."
+			}
+		},
+		{
+			"description": "Trois normes",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas les trois normes qu'il faudrait."
+			}
+		},
+		{
+			"description": "Décomposition",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé ne donne pas d'arêtes perpendiculaires."
+			}
+		}
+	]
+}
