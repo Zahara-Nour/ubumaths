@@ -17,6 +17,8 @@ from fractions import Fraction
 FORME = 'Réponds par une fraction irréductible ou par un nombre décimal exact.'
 OPERATIONS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
 
+FONCTIONS = {'abs': abs, 'mod': operator.mod}
+
 
 def var(nom, expression):
     return {'name': nom, 'expression': expression}
@@ -39,7 +41,7 @@ def variation(enonce, variables, cases, etapes, hint, conditions=None):
 
 
 def valeur(expression, valeurs):
-    """Valeur exacte (Fraction) d'une expression + − × ÷ ^ sur les variables tirées."""
+    """Valeur exacte (Fraction) d'une expression + − × ÷ ^ abs mod sur les variables tirées."""
     def calcul(n):
         if isinstance(n, ast.Expression):
             return calcul(n.body)
@@ -53,6 +55,8 @@ def valeur(expression, valeurs):
             if isinstance(n.op, ast.Pow):
                 return calcul(n.left) ** int(calcul(n.right))
             return OPERATIONS[type(n.op)](calcul(n.left), calcul(n.right))
+        if isinstance(n, ast.Call) and n.func.id in FONCTIONS:
+            return FONCTIONS[n.func.id](*[calcul(a) for a in n.args])
         raise ValueError(ast.dump(n))
     return calcul(ast.parse(expression.replace('^', '**'), mode='eval'))
 

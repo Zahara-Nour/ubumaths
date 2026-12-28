@@ -1,0 +1,137 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > indépendance",
+		"point": "1SPE-424"
+	},
+	"title": "Deux évènements sont-ils indépendants : cas 1",
+	"description": "P(A et B) est égale au produit.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(A)={{eval:a/10;d}}$, $P(B)={{eval:b/10;d}}$ et $P(A\\cap B)={{eval:a*b/100;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A)\\times P(B)=?$\n\nLes évènements $A$ et $B$ :\n\n```choix\nmelanger: non\n- sont indépendants\n- ne sont pas indépendants\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["mod(a*b,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/10}}",
+							"label": "Somme au lieu du produit",
+							"message": "Tu as additionné : on demande un produit."
+						},
+						{
+							"answer": "{{eval:a*b/10}}",
+							"label": "Virgule mal placée",
+							"message": "Le produit de deux dixièmes donne des centièmes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise conclusion",
+							"message": "Les deux nombres sont égaux : c'est l'égalité qui définit l'indépendance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(A)\\times P(B)={{eval:a/10;d}}\\times{{eval:b/10;d}}={{eval:a*b/100;d}}$.",
+					"$A$ et $B$ sont indépendants quand $P(A\\cap B)=P(A)\\times P(B)$. C'est le cas : ils sont indépendants."
+				]
+			},
+			"hint": "Compare le produit que tu viens de calculer avec la probabilité de « A et B »."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{3}{25}", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0{,}12", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme au lieu du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{7}{10}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : on demande un produit."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{6}{5}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit de deux dixièmes donne des centièmes."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{3}{25}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux nombres sont égaux : c'est l'égalité qui définit l'indépendance."
+			}
+		}
+	]
+}
