@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets)
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 27 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : étape 2, proposer les paquets du groupe « Calculer avec ln ».
-- **En attente de David** : rien pour l'instant.
+- **Prochaine action** : dès que les paquets de « Calculer avec ln » sont validés, inventaire du groupe « Résoudre ».
+- **En attente de David** : la validation des paquets de « Calculer avec ln » (étape 2).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-logarithme`, branche `feat/objectifs-tspe-logarithme`.
@@ -98,3 +98,33 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
   « continuité », qui les a écartées aussi.
 - 27 est un ajout : il répond au titre du chapitre, mais aucun modèle de Tle spé ne le couvre, et le logarithme décimal
   n'est pas au programme.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**.
+
+**Calculer avec ln : PROPOSÉ le 2026-12-28, pas encore validé.** 13 modèles à créer.
+
+1. Valeur exacte, ln et exponentielle
+   - M'entraîner : `1a57c0a4`.
+   - Me tester, à créer : logarithme d'une exponentielle, comme ln(1/e³) ou ln(√e) (tiré de v0, v3) ; exponentielle d'un
+     logarithme, comme e^(2 ln 3), e^(−ln 5) ou e^(1 + ln 4) (tiré de v1, v2, v4).
+2. Exprimer un logarithme en fonction de logarithmes donnés
+   - M'entraîner : `ffd5c051`, `d895cd63`.
+   - Me tester, à créer : entier, comme ln 72 avec ln 2 et ln 3 (tiré de v0 de `ffd5c051`) ; quotient ou inverse (tiré de v2,
+     v5) ; racine carrée, comme ln(9√2) (tiré de v3).
+3. Écrire sous la forme d'un seul logarithme
+   - M'entraîner : `ffd5c051`, et les modèles neufs « nombres » et « avec x ».
+   - Me tester, à créer : nombres, avec un coefficient, comme 2 ln 3 + ln 5 − ln 15 (tiré de v1) ; avec x, comme
+     2 ln x − ln(x + 1) ; avec un entier seul, comme 1 + ln 5 = ln(5e).
+4. Transformer une expression qui contient des exponentielles
+   - M'entraîner : `560effd0`, `a4272b10`, `a540eb67`.
+   - Me tester, à créer : une seule exponentielle (tiré de `a4272b10`) ; factoriser par une exponentielle (tiré de v0 de
+     `560effd0`) ; réécrire un quotient en divisant par eˣ (tiré de v1).
+5. Comparer deux logarithmes, signe d'un logarithme
+   - M'entraîner : `86c59a05`.
+   - Me tester, à créer : comparer, comme 2 ln 3 et 3 ln 2 (tiré de v1) ; signe, comme celui de ln(3/4) ou de
+     ln 5 − ln 7 (tiré de v2).
+
+Niveaux : `d895cd63` n'a que le niveau Tle complémentaires (déjà dans deux séries du chapitre) ; `a4272b10` et `a540eb67` ont
+la 1re spé et la Tle complémentaires. `ffd5c051` mélange les objectifs 2 et 3 : il sert à l'entraînement des deux.
