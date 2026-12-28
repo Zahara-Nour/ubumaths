@@ -37,7 +37,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On ajoute les trois produits : $m\\times3$, $2\\timesm$ et $(-1)\\times10$.",
+					"On ajoute les trois produits : $m\\times 3$, $2\\times m$ et $(-1)\\times 10$.",
 					"On obtient $\\vec{u}\\cdot\\vec{v}=5m-10$.",
 					"$\\vec{u}$ et $\\vec{v}$ sont orthogonaux quand $5m-10=0$, soit $m=\\textcolor{{{color:primary.0}}}{ 2 }$."
 				]
@@ -68,7 +68,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On ajoute les trois produits : $2\\timesm$, $m\\times(-4)$ et $3\\times2$.",
+					"On ajoute les trois produits : $2\\times m$, $m\\times (-4)$ et $3\\times 2$.",
 					"On obtient $\\vec{u}\\cdot\\vec{v}=-2m+6$.",
 					"$\\vec{u}$ et $\\vec{v}$ sont orthogonaux quand $-2m+6=0$, soit $m=\\textcolor{{{color:primary.0}}}{ 3 }$."
 				]
@@ -99,7 +99,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On ajoute les trois produits : $(m+1)\\times4$, $3\\times(-1)$ et $(-2)\\timesm$.",
+					"On ajoute les trois produits : $(m+1)\\times 4$, $3\\times (-1)$ et $(-2)\\times m$.",
 					"On obtient $\\vec{u}\\cdot\\vec{v}=2m+1$.",
 					"$\\vec{u}$ et $\\vec{v}$ sont orthogonaux quand $2m+1=0$, soit $m=\\textcolor{{{color:primary.0}}}{ -\\dfrac{1}{2} }$."
 				]
@@ -130,7 +130,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On ajoute les trois produits : $(-1)\\timesm$, $m\\times3$ et $5$.",
+					"On ajoute les trois produits : $(-1)\\times m$, $m\\times 3$ et $5$.",
 					"On obtient $\\vec{u}\\cdot\\vec{v}=2m+5$.",
 					"$\\vec{u}$ et $\\vec{v}$ sont orthogonaux quand $2m+5=0$, soit $m=\\textcolor{{{color:primary.0}}}{ -\\dfrac{5}{2} }$."
 				]
@@ -161,7 +161,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On ajoute les trois produits : $2m\\times3$, $1\\times(m-2)$ et $4\\times2$.",
+					"On ajoute les trois produits : $2m\\times 3$, $1\\times (m-2)$ et $4\\times 2$.",
 					"On obtient $\\vec{u}\\cdot\\vec{v}=7m+6$.",
 					"$\\vec{u}$ et $\\vec{v}$ sont orthogonaux quand $7m+6=0$, soit $m=\\textcolor{{{color:primary.0}}}{ -\\dfrac{6}{7} }$."
 				]
@@ -192,7 +192,7 @@
 			],
 			"correction": {
 				"steps": [
-					"On ajoute les trois produits : $(m-2)\\times2$, $1\\timesm$ et $2\\times(-1)$.",
+					"On ajoute les trois produits : $(m-2)\\times 2$, $1\\times m$ et $2\\times (-1)$.",
 					"On obtient $\\vec{u}\\cdot\\vec{v}=3m-6$.",
 					"$\\vec{u}$ et $\\vec{v}$ sont orthogonaux quand $3m-6=0$, soit $m=\\textcolor{{{color:primary.0}}}{ 2 }$."
 				]

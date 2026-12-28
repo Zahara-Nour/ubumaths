@@ -103,7 +103,7 @@ def inconnue12(u, v):
     s = F(-b, a)
     ecrit = lambda x: m_tex(*x)
     p_ = lambda x: f'({ecrit(x)})' if ecrit(x)[0] == '-' or (x[0] and x[1]) else ecrit(x)
-    prod = [f'${ecrit(p)}$' if q == (0, 1) else f'${p_(p)}\\times{p_(q)}$' for p, q in zip(u, v)]
+    prod = [f'${ecrit(p)}$' if q == (0, 1) else f'${p_(p)}\\times {p_(q)}$' for p, q in zip(u, v)]
     return variation(REPERE + f'les vecteurs ${U}{col(*map(ecrit, u))}$ et ${V}{col(*map(ecrit, v))}$, où $m$ est un réel.\n\n${U}$ et ${V}$ sont orthogonaux pour $m=?$.', [],
                      [reponse(fr(s), (fr(-s), 'Signe', 'Vérifie le signe quand tu isoles $m$.'), (fr(F(a, -b)), 'Division inversée', 'Vérifie par quel nombre tu divises pour isoler $m$.'))],
                      [f'On ajoute les trois produits : {prod[0]}, {prod[1]} et {prod[2]}.', f'On obtient ${UV}={m_tex(a, b)}$.', f'${U}$ et ${V}$ sont orthogonaux quand ${m_tex(a, b)}=0$, soit $m={COULEUR % fr(s)}$.'], 'Écris le produit scalaire en fonction de $m$ : il doit être nul.')

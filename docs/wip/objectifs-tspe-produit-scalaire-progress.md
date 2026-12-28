@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28 : 28 objectifs, 6 groupes, 71 modèles à créer.
-- **Prochaine action** : étape 3, écrire les modèles, un dossier par groupe
-  (`scripts/questions/tspe-objectifs-produit-scalaire-<groupe>/`), en commençant par « Calculer un produit scalaire ».
-  Générateurs à imiter : `docs/wip/questions/objectifs-tspe-espace-*.py`.
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 validées par David le 2026-12-28 (28 objectifs, 71 modèles neufs). Étape 3 : les 71 modèles
+  sont écrits et contrôlés (specs, sonde des solides, photos, essai réel en base locale), pas encore en prod.
+- **Prochaine action** : après le merge des fichiers, commandes `create-questions … --publier` données à David (chemin
+  absolu du worktree de la suite), puis ids commités, migration de rangement, relecture dans `/dev/modeles`.
+- **En attente de David** : rien avant le merge.
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
@@ -220,3 +220,15 @@ chapitre « équations ».
 Dans aucun paquet : `aaa16821`, une de ses trois variations donne l'équation d'un plan (chapitre « équations »).
 
 **Total : 71 modèles à créer** (17, 11, 15, 10, 9, 9).
+
+## Étape 3 : les 71 modèles (2026-12-28)
+
+Générateurs `docs/wip/questions/objectifs-tspe-prodscal-<groupe>.py`, briques dans `objectifs_prodscal_commun.py`,
+contrôles par `controler-prodscal.sh <groupe>`. Dossiers `scripts/questions/tspe-objectifs-produit-scalaire-<groupe>/` :
+calculer (17), repere (11), orthogonalite (15), normal (10), distances (9), grandeurs (9).
+
+- Specs vertes, 0 refus en simulation, 0 débordement sur téléphone, essai réel : 71 réponses justes acceptées, 71
+  fausses refusées.
+- Vu à l'écran seulement, specs vertes : `\timesm` (espace oubliée devant une lettre), `centre BDG` (le bloc solide ne
+  prend que le centre d'une face), un projeté nommé H dans un cube qui a déjà un sommet H, une étape à ranger qui
+  pouvait se placer à plusieurs endroits.
