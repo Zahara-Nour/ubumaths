@@ -1098,13 +1098,24 @@ _Vérifié le 2026-12-19._
 ### 4. Affichage et saisie
 
 L'énoncé est du markdown ubumark ; les cases sont des `\placeholder[N]{}` d'un champ MathLive
-(`FillBlanksInput.svelte`) ou des cases de texte (`BlankInput.svelte` ; `pool` est recopié dans
-l'instance mais aucun composant ne le lit : pas d'autocomplétion, et il ne restreint pas la
-validation). Le clavier virtuel suit la nature de la case (unités,
+(`FillBlanksInput.svelte`) ou des cases de texte (`BlankInput.svelte`). Le clavier virtuel suit la nature de la case (unités,
 intervalles, vecteurs, matrices, dénombrement). Instance en mode longueur : les raccourcis
 MathLive qui transforment deux majuscules (`AA` → ∀, `EE`, `!EE`, `NN`, `ZZ`, `QQ`, `RR`, `CC`,
 `TT`) sont retirés du champ au montage (`MathPrompt`, `withoutCapitalPairShortcuts`) : `AA'` reste
 la longueur AA'. Ailleurs, ils restent.
+
+**Mots proposés (`pool`, case de texte tapée seulement ; `questions/word-pool.ts`).** L'élève
+retrouve le mot, la liste l'aide à l'écrire : elle s'ouvre à la 2e lettre, sur les mots dont un
+des mots commence par ce qu'il a tapé (« dr » montre « prisme droit »), casse et accents ignorés.
+Toucher un mot, ou flèches puis Entrée, remplit la case **sans valider** ; Échap ferme ; aucun mot
+ne correspond : rien ne s'affiche ; case jugée : jamais de liste. Elle ne restreint pas la
+correction. Au tirage, les `{{…}}` sont résolus, la bonne réponse est ajoutée d'office, les
+doublons (au sens du juge) retirés, le tout par ordre alphabétique (`buildWordPool`). Moins de
+3 mots différents, bonne réponse comprise : refusé à l'enregistrement (`refineWordPool`, sur les
+textes écrits) et au tirage ; 30 mots au plus ; sur une autre case : refusé au tirage. Formulaire
+du modèle (`AnswerEditor.svelte`) : champ « Mots proposés », séparés par « ; ». En évaluation, la
+liste part au navigateur (`PublicBlank.pool`), sans rien qui désigne la bonne réponse. La liste est
+un `popover` placé à la main : ni coupée par la carte, ni cachée par le clavier du téléphone.
 
 **Points de suspension : `\ldots` ou `\cdots`, jamais `\dots`.** MathLive ne connaît pas `\dots`
 (`convertLatexToMarkup` → `ML__error`) : l'élève verrait la commande brute. `\cdots` dans une somme ou

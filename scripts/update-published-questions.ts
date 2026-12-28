@@ -57,7 +57,7 @@
  *          calcul-litteral-erreurs-5, statistiques-erreurs-4, statistiques-erreurs-5,
  *          equations-erreurs-4, milieux-erreurs-4, equations-erreurs-5, ratios-erreurs-4,
  *          fonctions-erreurs-5, pourcentages-erreurs-4, volumes-erreurs-5,
- *          espace-erreurs-4, ecarts-modeles-pool
+ *          espace-erreurs-4, ecarts-modeles-pool, mots-proposes
  *   … --seulement <id8>[,<id8>]   restreint aux cibles dont l'id commence ainsi
  *   … --sans-diff                 simulation sans le diff (preuves rouges seulement)
  */
@@ -1678,6 +1678,12 @@ const ECARTS_MODELES_POOL: readonly string[] = [
 	'0113c53d-ee4a-4da9-9327-537461ffdc85' // 1_SPE « Variations et extremum d'une fonction du second degré »
 ];
 
+/** Chantier `mots-proposes` : la devinette « Qui suis-je ? » (5e variation) reçoit des mots proposés
+ *  pendant la frappe (`pool`) ; rien d'autre ne change. ⚠️ Après la mise en prod de l'outil */
+const MOTS_PROPOSES: readonly string[] = [
+	'b80d1619-1738-4a0e-ba1a-4d13fc9f2507' // CM1, CM2 « Nommer un solide, prisme droit compris »
+];
+
 const LOTS: Record<string, Lot> = {
 	'second-degre': { dossier: 'scripts/questions/second-degre-existants', cibles: SECOND_DEGRE },
 	suites: { dossier: 'scripts/questions/suites-existants', cibles: SUITES },
@@ -2021,6 +2027,7 @@ const LOTS: Record<string, Lot> = {
 		dossier: 'scripts/questions/ecarts-modeles-pool',
 		cibles: ECARTS_MODELES_POOL
 	},
+	'mots-proposes': { dossier: 'scripts/questions/mots-proposes', cibles: MOTS_PROPOSES },
 	'racine-carree-erreurs-3': {
 		dossier: 'scripts/questions/3-series-racine-carree-publies',
 		cibles: RACINE_CARREE_ERREURS_3

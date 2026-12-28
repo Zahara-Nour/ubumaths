@@ -10,10 +10,12 @@ status: en cours
 
 _Mis à jour le 2026-12-28, ouverture._
 
-- **État** : phase 0, six questions tranchées, rien de codé.
-- **Prochaine action** : validation du récapitulatif, puis tests rouges.
-- **En attente de David** : validation du récapitulatif.
-- **Pièges en cours** : `pool` n'est lu par aucun composant ; la recopie dans l'instance ne résout pas les `{{…}}`.
+- **État** : récapitulatif validé par David le 2026-12-28 ; outil codé, testé et vu à l'écran ; modèle `b80d1619` prêt
+  (`scripts/questions/mots-proposes/`).
+- **Prochaine action** : PR, puis, **après la mise en prod de l'outil**, publication du modèle.
+- **En attente de David** : `deploy:prod`, puis
+  `pnpm tsx scripts/update-published-questions.ts --lot mots-proposes --publier` (d'abord sans `--publier`).
+- **Pièges en cours** : publier le modèle avant l'outil n'afficherait rien ; clavier réel de l'iPhone non vu.
 - **Worktree / branche** : `../ubumaths-wt-mots-proposes`, `feat/mots-proposes`.
 
 ## Constat (2026-12-28)
@@ -48,7 +50,7 @@ _Mis à jour le 2026-12-28, ouverture._
   `b80d1619` est le seul à attendre un mot, et dans sa **5e variation seulement** (« Qui suis-je ? ») ; les quatre autres
   sont des choix à cocher, inchangées.
 
-## Récapitulatif des comportements (à valider par David)
+## Récapitulatif des comportements (validé par David le 2026-12-28)
 
 **Nominal**
 
@@ -74,3 +76,12 @@ _Mis à jour le 2026-12-28, ouverture._
 
 **Contenu** : 5e variation de `b80d1619`, mots : boule, cône, cube, cylindre, pavé droit, prisme droit, pyramide, sphère.
 Publication par David, une fois l'outil en prod.
+
+## Fait (2026-12-28)
+
+- `questions/word-pool.ts` (recherche, liste d'un tirage, minimum), schémas, générateur, `BlankInput.svelte`,
+  `AnswerEditor.svelte`. Tests : `word-pool`, `generation-mots-proposes`, `BlankInput-mots-proposes`,
+  `AnswerEditor-mots-proposes`, et à l'écran `e2e/verifs/mots-proposes.spec.ts` (téléphone, écran raccourci, ordinateur).
+- **Évaluation** : la version publique d'une question est une liste blanche ; `pool` y est ajouté (sinon rien ne
+  s'afficherait en évaluation). Trié, sans marque de la bonne réponse.
+- Banc `/dev/carte-question` : cas « Un mot à écrire, mots proposés ».
