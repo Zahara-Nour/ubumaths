@@ -181,7 +181,7 @@ M23C[1] = ('Une seule relation', 'Une seule relation ne suffit pas : il faut deu
 
 
 def methode(but, juste, explication):
-    return au_choix(f'Pour démontrer que {but}, on montre que :', Q23, juste, M23C if juste == 2 else M23, [explication, f'On montre que ${COULEUR % ("\\text{" + Q23[juste].split(" chacun")[0] + "}")}${" chacun une combinaison linéaire de deux autres" if juste == 2 else ""}.' if juste != 1 else f'On montre qu\'${COLORE % "un vecteur est une combinaison"}$ linéaire de deux autres.'],
+    return au_choix(f'Pour démontrer que {but}, on montre que :', Q23, juste, M23C if juste == 2 else M23, [explication, f'On montre donc que **{Q23[juste]}**.'],
                     'Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?')
 
 
@@ -241,7 +241,7 @@ def demo_alignement(a, s, t, x, forme=CUBE):
 H24 = 'Commence par la relation de Chasles et finis par la phrase qui conclut.'
 ranger(modele, 'O24a-alignement', T24 % 1, 'Un alignement, sur une figure.', 'TSPE-339', H24,
        ['On part de la relation de Chasles, puis on transforme le vecteur jusqu\'à obtenir un multiple de l\'autre.', 'La colinéarité de deux vecteurs qui partent du même point donne l\'alignement.'],
-       [demo_alignement('D', 'A', 'B', 'C'), demo_alignement('F', 'B', 'C', 'G'), demo_alignement('B', 'A', 'E', 'F')], noeud=ESPACE, level=2, delay=150)
+       [demo_alignement('D', 'A', 'B', 'C'), demo_alignement('F', 'B', 'C', 'G'), demo_alignement('G', 'C', 'D', 'H')], noeud=ESPACE, level=2, delay=150)
 
 
 def demo_parallele(s, t, u, image, forme=CUBE):

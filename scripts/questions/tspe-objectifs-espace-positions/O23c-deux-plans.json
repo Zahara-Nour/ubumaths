@@ -42,7 +42,7 @@
 			"correction": {
 				"steps": [
 					"Les plans sont parallèles quand $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, qui dirigent le premier, s'écrivent chacun avec $\\overrightarrow{DE}$ et $\\overrightarrow{DF}$.",
-					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs non colinéaires sont} }$ chacun une combinaison linéaire de deux autres."
+					"On montre donc que **deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
@@ -76,7 +76,7 @@
 			"correction": {
 				"steps": [
 					"Les plans sont parallèles quand $\\overrightarrow{IJ}$ et $\\overrightarrow{IK}$, qui dirigent le premier, s'écrivent chacun avec $\\overrightarrow{BC}$ et $\\overrightarrow{BD}$.",
-					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs non colinéaires sont} }$ chacun une combinaison linéaire de deux autres."
+					"On montre donc que **deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
@@ -110,7 +110,7 @@
 			"correction": {
 				"steps": [
 					"Les plans sont parallèles quand $\\overrightarrow{BD}$ et $\\overrightarrow{BE}$, qui dirigent le premier, s'écrivent chacun avec $\\overrightarrow{CF}$ et $\\overrightarrow{CH}$.",
-					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs non colinéaires sont} }$ chacun une combinaison linéaire de deux autres."
+					"On montre donc que **deux vecteurs non colinéaires sont chacun une combinaison linéaire de deux autres**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"

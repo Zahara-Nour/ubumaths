@@ -42,7 +42,7 @@
 			"correction": {
 				"steps": [
 					"$A$, $B$ et $C$ sont alignés quand $\\overrightarrow{AC}=k\\,\\overrightarrow{AB}$.",
-					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs sont colinéaires} }$."
+					"On montre donc que **deux vecteurs sont colinéaires**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
@@ -76,7 +76,7 @@
 			"correction": {
 				"steps": [
 					"$I$, $J$ et $K$ sont alignés quand $\\overrightarrow{IK}=k\\,\\overrightarrow{IJ}$.",
-					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs sont colinéaires} }$."
+					"On montre donc que **deux vecteurs sont colinéaires**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
@@ -110,7 +110,7 @@
 			"correction": {
 				"steps": [
 					"Les droites sont parallèles quand $\\overrightarrow{CD}=k\\,\\overrightarrow{AB}$.",
-					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs sont colinéaires} }$."
+					"On montre donc que **deux vecteurs sont colinéaires**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
@@ -144,7 +144,7 @@
 			"correction": {
 				"steps": [
 					"Les droites sont parallèles quand $\\overrightarrow{EG}=k\\,\\overrightarrow{IJ}$.",
-					"On montre que $\\textcolor{{{color:primary.0}}}{ \\text{deux vecteurs sont colinéaires} }$."
+					"On montre donc que **deux vecteurs sont colinéaires**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"

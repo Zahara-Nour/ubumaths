@@ -42,7 +42,7 @@
 			"correction": {
 				"steps": [
 					"$D$ est dans le plan quand $\\overrightarrow{AD}=x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AC}$.",
-					"On montre qu'$\\textcolor{{{color:primary.0}}}{ \\text{un vecteur est une combinaison} }$ linéaire de deux autres."
+					"On montre donc que **un vecteur est une combinaison linéaire de deux autres**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
@@ -76,7 +76,7 @@
 			"correction": {
 				"steps": [
 					"$M$ est dans le plan quand $\\overrightarrow{EM}=x\\,\\overrightarrow{EF}+y\\,\\overrightarrow{EG}$.",
-					"On montre qu'$\\textcolor{{{color:primary.0}}}{ \\text{un vecteur est une combinaison} }$ linéaire de deux autres."
+					"On montre donc que **un vecteur est une combinaison linéaire de deux autres**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
@@ -110,7 +110,7 @@
 			"correction": {
 				"steps": [
 					"La droite est parallèle au plan quand $\\overrightarrow{DE}=x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AC}$.",
-					"On montre qu'$\\textcolor{{{color:primary.0}}}{ \\text{un vecteur est une combinaison} }$ linéaire de deux autres."
+					"On montre donc que **un vecteur est une combinaison linéaire de deux autres**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
@@ -144,7 +144,7 @@
 			"correction": {
 				"steps": [
 					"La droite est parallèle au plan quand $\\overrightarrow{IJ}=x\\,\\overrightarrow{BC}+y\\,\\overrightarrow{BD}$.",
-					"On montre qu'$\\textcolor{{{color:primary.0}}}{ \\text{un vecteur est une combinaison} }$ linéaire de deux autres."
+					"On montre donc que **un vecteur est une combinaison linéaire de deux autres**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
@@ -178,7 +178,7 @@
 			"correction": {
 				"steps": [
 					"Les points sont coplanaires quand, par exemple, $\\overrightarrow{AD}=x\\,\\overrightarrow{AB}+y\\,\\overrightarrow{AC}$.",
-					"On montre qu'$\\textcolor{{{color:primary.0}}}{ \\text{un vecteur est une combinaison} }$ linéaire de deux autres."
+					"On montre donc que **un vecteur est une combinaison linéaire de deux autres**."
 				]
 			},
 			"hint": "Traduis avec des vecteurs : combien de vecteurs faut-il, et quelle relation entre eux ?"
