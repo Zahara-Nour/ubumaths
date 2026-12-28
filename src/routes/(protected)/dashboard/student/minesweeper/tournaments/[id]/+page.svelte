@@ -335,8 +335,9 @@
 	<div class="space-y-4">
 		<div class="flex items-center justify-between">
 			<h2 class="text-2xl font-bold text-foreground">
-				{#if isTournamentEnded}<span class="mr-2">🏁</span>{/if}Classement{#if isTournamentEnded}
-					final{/if}
+				{#if isTournamentEnded}<span class="mr-2">🏁</span>{/if}{isTournamentEnded
+					? 'Classement final'
+					: 'Classement'}
 				{#if isRefreshingStandings}
 					<span
 						class="ml-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent"
