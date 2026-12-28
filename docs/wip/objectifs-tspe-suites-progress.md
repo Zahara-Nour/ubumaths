@@ -8,9 +8,9 @@ status: étape 1 validée ; étape 2, les paquets, en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets du 1er groupe validés, ceux du 2e proposés.
-- **Prochaine action** : après la validation du 2e groupe, proposer les paquets des trois derniers groupes.
-- **En attente de David** : la validation des paquets « Calculer une limite ».
+- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets des groupes 1 et 2 validés.
+- **Prochaine action** : proposer les paquets de « Définition, comparaison et encadrement », puis des deux derniers groupes.
+- **En attente de David** : rien.
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -124,7 +124,7 @@ qu'en Tle spé, dans ce chapitre.
 `495d24d5` (récurrence ou calcul direct ?) et `11afe257` (vrai ou faux) ne sont dans aucun paquet : ils restent dans les
 séries Méthodes et Cours.
 
-**Calculer une limite : proposé le 2026-12-28, à valider.** 20 modèles à créer. `94e4d691`, `07bce646`, `22d00398`,
+**Calculer une limite : validé par David le 2026-12-28.** 20 modèles à créer. `94e4d691`, `07bce646`, `22d00398`,
 `1ebd1c86`, `708f8a08` et `9105f61f` servent aussi en Tle complémentaires : repris tels quels. `22d00398` et `9105f61f`
 n'ont que le niveau Tle complémentaires, mais sont déjà dans les séries Cours de ce chapitre.
 
