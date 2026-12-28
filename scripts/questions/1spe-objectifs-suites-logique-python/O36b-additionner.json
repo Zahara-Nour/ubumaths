@@ -1,0 +1,38 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Listes > parcourir une liste",
+		"point": "1SPE-210"
+	},
+	"title": "Écrire un parcours de liste : cas 2",
+	"description": "Additionner.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Écris la fonction `somme_carres(L)` qui renvoie la somme des carrés des éléments de la liste `L`.\n\n```python-a-ecrire\nfonction: somme_carres\ndepart: |\n  def somme_carres(L):\n      ...\nsolution: |\n  def somme_carres(L):\n      s = 0\n      for x in L:\n          s = s + x ** 2\n      return s\nessais: somme_carres([1, 2, 3]) ; somme_carres([-4, 5]) ; somme_carres([]) ; somme_carres([10])\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["La somme part de $0$, et on lui ajoute le carré de chaque élément."]
+			},
+			"hint": "Pars de $0$ et ajoute le carré de chaque élément."
+		},
+		{
+			"statement": "Écris la fonction `somme_positifs(L)` qui renvoie la somme des éléments positifs de la liste `L`.\n\n```python-a-ecrire\nfonction: somme_positifs\ndepart: |\n  def somme_positifs(L):\n      ...\nsolution: |\n  def somme_positifs(L):\n      s = 0\n      for x in L:\n          if x > 0:\n              s = s + x\n      return s\nessais: somme_positifs([3, -8, 5]) ; somme_positifs([-1, -2]) ; somme_positifs([]) ; somme_positifs([4, 0, 6, -10, 1])\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["La somme part de $0$, et on lui ajoute seulement les éléments positifs."]
+			},
+			"hint": "Pars de $0$ et n'ajoute un élément que s'il est positif."
+		}
+	]
+}

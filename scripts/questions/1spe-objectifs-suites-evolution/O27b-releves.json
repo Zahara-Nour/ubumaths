@@ -1,0 +1,293 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-230"
+	},
+	"title": "Reconnaître le type de suite d'un tableau de relevés",
+	"description": "Arithmétique, géométrique ou ni l'une ni l'autre.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On a relevé le nombre d'adhérents d'un club.\n\n| Année | 2022 | 2023 | 2024 | 2025 |\n| --- | --- | --- | --- | --- |\n| Adhérents | ${{a}}$ | ${{eval:a+r}}$ | ${{eval:a+2*r}}$ | ${{eval:a+3*r}}$ |\n\nLa suite de ces valeurs peut être :\n\n```choix\nmelanger: non\n- arithmétique\n- géométrique\n- ni arithmétique, ni géométrique\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "80..200"
+				},
+				{
+					"name": "r",
+					"expression": "6..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Géométrique",
+							"message": "Calcule les trois quotients : ils ne sont pas égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Calcule les trois écarts, puis les trois quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les trois écarts valent ${{r}}$ : la suite peut être arithmétique."]
+			},
+			"hint": "Compare les écarts entre deux années, puis les quotients."
+		},
+		{
+			"statement": "On a relevé la population d'un village.\n\n| Année | 2022 | 2023 | 2024 | 2025 |\n| --- | --- | --- | --- | --- |\n| Habitants | ${{eval:1000*k}}$ | ${{eval:1100*k}}$ | ${{eval:1210*k}}$ | ${{eval:1331*k}}$ |\n\nLa suite de ces valeurs peut être :\n\n```choix\nmelanger: non\n- arithmétique\n- géométrique\n- ni arithmétique, ni géométrique\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Arithmétique",
+							"message": "Calcule les trois écarts : ils ne sont pas égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Calcule les trois écarts, puis les trois quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les trois quotients valent $1{,}1$ : la suite peut être géométrique."]
+			},
+			"hint": "Compare les écarts entre deux années, puis les quotients."
+		},
+		{
+			"statement": "On a relevé le nombre d'arbres d'un verger.\n\n| Année | 2022 | 2023 | 2024 | 2025 |\n| --- | --- | --- | --- | --- |\n| Arbres | ${{eval:1000*k}}$ | ${{eval:800*k}}$ | ${{eval:640*k}}$ | ${{eval:512*k}}$ |\n\nLa suite de ces valeurs peut être :\n\n```choix\nmelanger: non\n- arithmétique\n- géométrique\n- ni arithmétique, ni géométrique\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Arithmétique",
+							"message": "Calcule les trois écarts : ils ne sont pas égaux."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Calcule les trois écarts, puis les trois quotients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les trois quotients valent $0{,}8$ : la suite peut être géométrique."]
+			},
+			"hint": "Compare les écarts entre deux années, puis les quotients."
+		},
+		{
+			"statement": "On a relevé le nombre de visiteurs d'un musée.\n\n| Année | 2022 | 2023 | 2024 | 2025 |\n| --- | --- | --- | --- | --- |\n| Visiteurs | ${{eval:100*a}}$ | ${{eval:110*a}}$ | ${{eval:130*a}}$ | ${{eval:160*a}}$ |\n\nLa suite de ces valeurs peut être :\n\n```choix\nmelanger: non\n- arithmétique\n- géométrique\n- ni arithmétique, ni géométrique\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Arithmétique",
+							"message": "Calcule les trois écarts : ils ne sont pas égaux."
+						},
+						{
+							"answer": "1",
+							"label": "Géométrique",
+							"message": "Calcule les trois quotients : ils ne sont pas égaux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Écarts : ${{eval:10*a}}$, ${{eval:20*a}}$, ${{eval:30*a}}$. Ils ne sont pas égaux.",
+					"Quotients : $\\dfrac{110}{100}=1{,}1$ et $\\dfrac{130}{110}\\approx1{,}18$. Ils ne sont pas égaux non plus."
+				]
+			},
+			"hint": "Compare les écarts entre deux années, puis les quotients."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "120",
+				"r": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Géométrique",
+			"variationIndex": 0,
+			"variables": {
+				"a": "120",
+				"r": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois quotients : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "120",
+				"r": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts, puis les trois quotients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts, puis les trois quotients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arithmétique",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts, puis les trois quotients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arithmétique",
+			"variationIndex": 3,
+			"variables": {
+				"a": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois écarts : ils ne sont pas égaux."
+			}
+		},
+		{
+			"description": "Géométrique",
+			"variationIndex": 3,
+			"variables": {
+				"a": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule les trois quotients : ils ne sont pas égaux."
+			}
+		}
+	]
+}

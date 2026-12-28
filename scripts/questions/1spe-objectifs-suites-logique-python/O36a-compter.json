@@ -1,0 +1,38 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Listes > parcourir une liste",
+		"point": "1SPE-210"
+	},
+	"title": "Écrire un parcours de liste : cas 1",
+	"description": "Compter.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Écris la fonction `nb_pairs(L)` qui renvoie le nombre d'éléments pairs de la liste d'entiers `L`.\n\n```python-a-ecrire\nfonction: nb_pairs\ndepart: |\n  def nb_pairs(L):\n      ...\nsolution: |\n  def nb_pairs(L):\n      n = 0\n      for x in L:\n          if x % 2 == 0:\n              n = n + 1\n      return n\nessais: nb_pairs([3, 8, 5, 10]) ; nb_pairs([1, 7]) ; nb_pairs([]) ; nb_pairs([2, 2, 0, -4, 9])\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["Le compteur part de $0$ et augmente de $1$ à chaque élément pair."]
+			},
+			"hint": "Un entier `x` est pair quand `x % 2` vaut $0$."
+		},
+		{
+			"statement": "Écris la fonction `nb_fois(L, a)` qui renvoie le nombre de fois où la valeur `a` apparaît dans la liste `L`, sans utiliser `count`.\n\n```python-a-ecrire\nfonction: nb_fois\ndepart: |\n  def nb_fois(L, a):\n      ...\nsolution: |\n  def nb_fois(L, a):\n      n = 0\n      for x in L:\n          if x == a:\n              n = n + 1\n      return n\nessais: nb_fois([3, 8, 3, 10], 3) ; nb_fois([1, 7], 4) ; nb_fois([], 2) ; nb_fois([5, 5, 5], 5)\nexiger: boucle\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["Le compteur part de $0$ et augmente de $1$ à chaque élément égal à `a`."]
+			},
+			"hint": "Compare chaque élément à `a`, et compte."
+		}
+	]
+}

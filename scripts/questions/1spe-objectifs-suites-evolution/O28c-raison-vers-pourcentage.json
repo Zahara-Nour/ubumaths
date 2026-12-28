@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-230"
+	},
+	"title": "Passer d'une raison à un pourcentage",
+	"description": "Hausse ou baisse à trouver.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La population d'une ville est modélisée par une suite géométrique de raison ${{q;d}}$.\n\nChaque année, cette population :\n\n```choix\nmelanger: non\n- augmente\n- diminue\n```\n\nde $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2|3|5|8|12|15|20|25|30|1.5|2.5|4.5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:1+t/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Compare la raison à $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100+t;d}}",
+							"label": "Raison en pourcentage",
+							"message": "C'est ce que devient la population : quelle part a été ajoutée ou retirée ?"
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Écriture décimale",
+							"message": "Écris ce nombre en pourcentage."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{q;d}}=1+{{eval:t/100;d}}$, et ${{eval:t/100;d}}={{t;d}}\\,\\%$ : la population augmente de ${{t;d}}\\,\\%$ par an."
+				]
+			},
+			"hint": "Compare la raison à $1$ : quel est l'écart ?"
+		},
+		{
+			"statement": "La population d'une ville est modélisée par une suite géométrique de raison ${{q;d}}$.\n\nChaque année, cette population :\n\n```choix\nmelanger: non\n- augmente\n- diminue\n```\n\nde $?\\,\\%$.",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2|3|5|8|12|15|20|25|30|1.5|2.5|4.5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:1-t/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sens",
+							"message": "Compare la raison à $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:100-t;d}}",
+							"label": "Raison en pourcentage",
+							"message": "C'est ce que devient la population : quelle part a été ajoutée ou retirée ?"
+						},
+						{
+							"answer": "{{eval:t/100;d}}",
+							"label": "Écriture décimale",
+							"message": "Écris ce nombre en pourcentage."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{q;d}}=1-{{eval:t/100;d}}$, et ${{eval:t/100;d}}={{t;d}}\\,\\%$ : la population diminue de ${{t;d}}\\,\\%$ par an."
+				]
+			},
+			"hint": "Compare la raison à $1$ : quel est l'écart ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"q": "1.05"
+			},
+			"answers": ["0", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"q": "1.05"
+			},
+			"answers": ["1", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la raison à $1$."
+			}
+		},
+		{
+			"description": "Raison en pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"q": "1.05"
+			},
+			"answers": ["0", "105"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient la population : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"t": "5",
+				"q": "1.05"
+			},
+			"answers": ["0", "0.05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2.5",
+				"q": "1.025"
+			},
+			"answers": ["0", "2.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2.5",
+				"q": "1.025"
+			},
+			"answers": ["1", "2.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la raison à $1$."
+			}
+		},
+		{
+			"description": "Raison en pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2.5",
+				"q": "1.025"
+			},
+			"answers": ["0", "102.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient la population : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"t": "2.5",
+				"q": "1.025"
+			},
+			"answers": ["0", "0.025"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "12",
+				"q": "0.88"
+			},
+			"answers": ["1", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"t": "12",
+				"q": "0.88"
+			},
+			"answers": ["0", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare la raison à $1$."
+			}
+		},
+		{
+			"description": "Raison en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"t": "12",
+				"q": "0.88"
+			},
+			"answers": ["1", "88"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient la population : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "Écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"t": "12",
+				"q": "0.88"
+			},
+			"answers": ["1", "0.12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris ce nombre en pourcentage."
+			}
+		}
+	]
+}

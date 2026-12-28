@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Logique > Quantificateurs et négation > négation d'une proposition",
+		"point": "1SPE-204"
+	},
+	"title": "Écrire la négation d'une proposition : cas 2",
+	"description": "« Il existe ».",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La négation de la proposition « il existe un entier $n$ tel que $n^2={{c}}$ » est :\n\n```choix\n- pour tout entier $n$, $n^2\\neq{{c}}$\n- il existe un entier $n$ tel que $n^2\\neq{{c}}$\n- pour tout entier $n$, $n^2={{c}}$\n- il existe un seul entier $n$ tel que $n^2={{c}}$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantificateur gardé",
+							"message": "Change aussi le début : « pour tout » devient « il existe », et inversement."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion gardée",
+							"message": "Tu as changé le début, mais pas la suite."
+						},
+						{
+							"answer": "3",
+							"label": "Un seul",
+							"message": "La négation dit qu'il n'y en a aucun."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dire qu'il n'en existe aucun, c'est dire que tous vérifient le contraire : « pour tout ».",
+					"Le contraire de $=$ est $\\neq$."
+				]
+			},
+			"hint": "Quand cette proposition est-elle fausse ?"
+		},
+		{
+			"statement": "La négation de la proposition « il existe un réel $x$ tel que $x^2{{b;+}}x\\leqslant-{{c}}$ » est :\n\n```choix\n- pour tout réel $x$, $x^2{{b;+}}x > -{{c}}$\n- il existe un réel $x$ tel que $x^2{{b;+}}x > -{{c}}$\n- pour tout réel $x$, $x^2{{b;+}}x\\geqslant-{{c}}$\n- pour tout réel $x$, $x^2{{b;+}}x\\leqslant-{{c}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantificateur gardé",
+							"message": "Change aussi le début : « pour tout » devient « il existe », et inversement."
+						},
+						{
+							"answer": "2",
+							"label": "Contraire mal formé",
+							"message": "Le contraire de $\\leqslant$ est $>$ : l'égalité change de côté."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion gardée",
+							"message": "Tu as changé le début, mais pas la suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dire qu'il n'en existe aucun, c'est dire que tous vérifient le contraire : « pour tout ».",
+					"Le contraire de $\\leqslant$ est $>$."
+				]
+			},
+			"hint": "Quand cette proposition est-elle fausse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantificateur gardé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Change aussi le début : « pour tout » devient « il existe », et inversement."
+			}
+		},
+		{
+			"description": "Conclusion gardée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le début, mais pas la suite."
+			}
+		},
+		{
+			"description": "Un seul",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La négation dit qu'il n'y en a aucun."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantificateur gardé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Change aussi le début : « pour tout » devient « il existe », et inversement."
+			}
+		},
+		{
+			"description": "Contraire mal formé",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de $\\leqslant$ est $>$ : l'égalité change de côté."
+			}
+		},
+		{
+			"description": "Conclusion gardée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as changé le début, mais pas la suite."
+			}
+		}
+	]
+}

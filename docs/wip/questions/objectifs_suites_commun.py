@@ -5,7 +5,9 @@ prévue avec son message. Les gabarits `{{nom}}`, `{{eval:…}}`, `{{…;+}}`, `
 calculés ici ; ne pas y mettre de calcul littéral (`{{eval:a*n+b}}`) : écrire `{{a}}n{{b;+}}`.
 """
 import itertools
+import json
 import math
+import os
 import re
 from fractions import Fraction
 
@@ -147,6 +149,14 @@ def groupe(chemin, noeud_defaut):
     """
     ecrire = dossier(chemin, noeud_defaut)
 
+    def sans_specs(nom):
+        chemin_fichier = os.path.join(chemin, nom + '.json')
+        m = json.load(open(chemin_fichier, encoding='utf-8'))
+        del m['testSpecs']
+        with open(chemin_fichier, 'w', encoding='utf-8') as f:
+            json.dump(m, f, ensure_ascii=False, indent='\t')
+            f.write('\n')
+
     def modele(nom, titre, description, point, variations, valeurs, en_plus=(), options=None, **autres):
         if any(b.get('requiredForm') == {'pattern': 'u'} for v in variations for b in v['blanks']):
             options = {'constraints': {'products': 'off'}, **(options or {})}
@@ -155,5 +165,7 @@ def groupe(chemin, noeud_defaut):
             if not v['blanks']:
                 del v['blanks']
         ecrire(nom, titre, description, point, variations, specs, options=options, **autres)
+        if not specs:  # programme Python : jugé dans le navigateur, aucune spec possible
+            sans_specs(nom)
 
     return modele

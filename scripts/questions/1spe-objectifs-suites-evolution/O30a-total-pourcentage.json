@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-230"
+	},
+	"title": "Calculer un total avec une évolution en pourcentage",
+	"description": "Somme de termes d'une suite géométrique, à la calculatrice.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un site reçoit ${{a}}$ visiteurs le premier mois. Ce nombre augmente de ${{t}}\\,\\%$ chaque mois.\n\nEn ${{m}}$ mois, le site reçoit en tout environ $?$ visiteurs (arrondis à l'unité).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "200|300|400|500"
+				},
+				{
+					"name": "t",
+					"expression": "2|3|4|5|10"
+				},
+				{
+					"name": "m",
+					"expression": "6..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(a*((1+t/100)^(m)-1)/((1+t/100)-1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(a*((1+t/100)^(m-1)-1)/((1+t/100)-1))}}",
+							"label": "Un terme oublié",
+							"message": "Compte les termes : il y en a ${{m}}$."
+						},
+						{
+							"answer": "{{eval:round(a*(1+t/100)^(m-1))}}",
+							"label": "Dernier terme seul",
+							"message": "C'est la dernière quantité seule : il faut tout additionner."
+						},
+						{
+							"answer": "{{eval:a*m}}",
+							"label": "Quantités égales",
+							"message": "La quantité change à chaque fois."
+						}
+					],
+					"precision": {
+						"type": "tolerance",
+						"mode": "absolute",
+						"tolerance": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quantités forment une suite géométrique de premier terme ${{a}}$ et de raison ${{eval:1+t/100;d}}$.",
+					"La somme des ${{m}}$ termes est ${{a}}\\times\\dfrac{1-{{eval:(1+t/100);d}}^{ {{m}} }}{1-{{eval:(1+t/100);d}}}\\approx{{eval:round(a*((1+t/100)^(m)-1)/((1+t/100)-1))}}$."
+				]
+			},
+			"hint": "Quelle est la raison de la suite ? Combien de termes faut-il additionner ?"
+		},
+		{
+			"statement": "Une mine produit ${{a}}$ tonnes de minerai la première année. Sa production baisse de ${{t}}\\,\\%$ chaque année.\n\nEn ${{m}}$ ans, la mine produit en tout environ $?$ tonnes (arrondis à l'unité).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "400|500|600|800"
+				},
+				{
+					"name": "t",
+					"expression": "3|4|5|10|15"
+				},
+				{
+					"name": "m",
+					"expression": "6..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(a*((1-t/100)^(m)-1)/((1-t/100)-1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(a*((1-t/100)^(m-1)-1)/((1-t/100)-1))}}",
+							"label": "Un terme oublié",
+							"message": "Compte les termes : il y en a ${{m}}$."
+						},
+						{
+							"answer": "{{eval:round(a*(1-t/100)^(m-1))}}",
+							"label": "Dernier terme seul",
+							"message": "C'est la dernière quantité seule : il faut tout additionner."
+						},
+						{
+							"answer": "{{eval:a*m}}",
+							"label": "Quantités égales",
+							"message": "La quantité change à chaque fois."
+						}
+					],
+					"precision": {
+						"type": "tolerance",
+						"mode": "absolute",
+						"tolerance": 3
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les quantités forment une suite géométrique de premier terme ${{a}}$ et de raison ${{eval:1-t/100;d}}$.",
+					"La somme des ${{m}}$ termes est ${{a}}\\times\\dfrac{1-{{eval:(1-t/100);d}}^{ {{m}} }}{1-{{eval:(1-t/100);d}}}\\approx{{eval:round(a*((1-t/100)^(m)-1)/((1-t/100)-1))}}$."
+				]
+			},
+			"hint": "Quelle est la raison de la suite ? Combien de termes faut-il additionner ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "300",
+				"t": "5",
+				"m": "10"
+			},
+			"answers": ["3773"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "300",
+				"t": "5",
+				"m": "10"
+			},
+			"answers": ["3308"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les termes : il y en a $10$."
+			}
+		},
+		{
+			"description": "Dernier terme seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "300",
+				"t": "5",
+				"m": "10"
+			},
+			"answers": ["465"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dernière quantité seule : il faut tout additionner."
+			}
+		},
+		{
+			"description": "Quantités égales",
+			"variationIndex": 0,
+			"variables": {
+				"a": "300",
+				"t": "5",
+				"m": "10"
+			},
+			"answers": ["3000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité change à chaque fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "500",
+				"t": "10",
+				"m": "8"
+			},
+			"answers": ["2848"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "500",
+				"t": "10",
+				"m": "8"
+			},
+			"answers": ["2609"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les termes : il y en a $8$."
+			}
+		},
+		{
+			"description": "Dernier terme seul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "500",
+				"t": "10",
+				"m": "8"
+			},
+			"answers": ["239"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dernière quantité seule : il faut tout additionner."
+			}
+		},
+		{
+			"description": "Quantités égales",
+			"variationIndex": 1,
+			"variables": {
+				"a": "500",
+				"t": "10",
+				"m": "8"
+			},
+			"answers": ["4000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité change à chaque fois."
+			}
+		}
+	]
+}
