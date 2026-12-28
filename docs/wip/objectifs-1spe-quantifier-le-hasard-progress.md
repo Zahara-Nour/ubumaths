@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies (validées par David le 2026-12-28). Étape 3 : les 61 modèles sont écrits, simulation
+- **État** : étapes 1 et 2 finies (validées par David le 2026-12-28). Étape 3 : les 61 modèles sont écrits et mergés (#4752), simulation
   verte, vus à l'écran en base locale (87 variations), 9 joués avec une réponse juste et une fausse. Rien d'écrit en prod.
 - **Prochaine action** : David crée les brouillons (6 commandes `create-questions --dir <chemin absolu> --publier`),
   puis commiter les ids, migration de rangement, relecture dans `/dev/modeles`, publication ; ensuite étape 4.
@@ -10,7 +10,7 @@
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
-  `feat/objectifs-1spe-quantifier-le-hasard`. Démarche : skill `/objectifs-chapitre`, gabarit
+  `feat/objectifs-1spe-quantifier-le-hasard-suite`. Démarche : skill `/objectifs-chapitre`, gabarit
   [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-28, lecture seule)
