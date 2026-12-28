@@ -4,7 +4,36 @@
 		"id": "fa176f0d-28a1-41d5-afbb-7d201e75b371"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "968316e4-11c3-47cc-be51-b3d4d634bff8",
+			"titre": "Term Spé · Récurrence et suites · Applications"
+		},
+		{
+			"id": "47753081-2da9-4acc-b58b-1a08e44784eb",
+			"titre": "Term Spé · Définition d'une limite · Applications"
+		},
+		{
+			"id": "54cf0585-7995-41aa-bf13-0157f55e2171",
+			"titre": "Term Spé · Opérations · Applications"
+		},
+		{
+			"id": "12e376e4-863a-4943-b101-47fe93ec5b6e",
+			"titre": "Term Spé · Suites géométriques · Applications"
+		},
+		{
+			"id": "2dc015b3-3018-4ef0-91e7-cac66f5e5ba3",
+			"titre": "Term Spé · Comparaison et encadrement · Applications"
+		},
+		{
+			"id": "b52e5625-e87a-4bc6-93fa-3a08ff814e08",
+			"titre": "Term Spé · Convergence monotone · Applications"
+		},
+		{
+			"id": "cb34c9a0-da81-4303-ac1d-fb0a97800be5",
+			"titre": "Term Spé · Phénomènes d'évolution · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Initialiser une récurrence au bon rang",
