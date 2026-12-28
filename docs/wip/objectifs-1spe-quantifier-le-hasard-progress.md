@@ -4,8 +4,8 @@
 
 - **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
 - **Prochaine action** : étape 2 (les deux paquets), groupe par groupe ; « Probabilités conditionnelles »
-  est validé, « Arbres pondérés et probabilités totales » suit.
-- **En attente de David** : valider les paquets du groupe « Arbres pondérés et probabilités totales » (n° 5 à 10).
+  et « Arbres pondérés et probabilités totales » sont validés, « Indépendance et répétitions » suit.
+- **En attente de David** : rien.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -112,7 +112,7 @@ en 2de et en 1re générale, plusieurs en Terminale : aucun ne se découpe, les 
 Dans aucun paquet : `289a085b` (mélange les n° 3 et 4 ; reste dans le Bilan) et `cf548ea1` (P(A) et P(A et B) dans un
 tableau, programme de 2de).
 
-**Arbres pondérés et probabilités totales : proposé le 2026-12-28, à valider.** Tous les modèles existants servent aussi en
+**Arbres pondérés et probabilités totales : validé par David le 2026-12-28.** Tous les modèles existants servent aussi en
 1re générale ou en Terminale, sauf `e0520082` : les 11 nouveaux se créent à côté.
 
 5. Construire un arbre pondéré à partir d'un énoncé
