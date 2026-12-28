@@ -9,9 +9,9 @@ status: 29 objectifs écrits en prod ; reste le retrait des 11 séries en double
 ## Reprendre ici
 
 - **État** : étapes 1 à 4 finies. Les 29 objectifs sont écrits en prod et conformes au fichier (#4761, 2026-12-28).
-- **Prochaine action** : étape 5, après l'accord de David : PR qui ôte les 11 séries de
-  `scripts/series/chapitres/1_SPE-derivation.json`, puis `retirer-series-remplacees.ts --publier` (David) ; puis étape 6.
-- **En attente de David** : l'accord pour retirer les 11 séries.
+- **Prochaine action** : David lance `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/1_SPE-derivation.json
+--publier` depuis le dépôt principal ; vérifier (23 séries restantes), puis étape 6.
+- **En attente de David** : cette commande (retrait des 11 séries accepté le 2026-12-28, fichier de séries déjà allégé).
 - **Séries à retirer** : les 9 séries Applications et les 2 Problèmes (elles ne servent nulle part ailleurs :
   ni autre chapitre, ni évaluation, ni devoir) ; les ôter aussi de `scripts/series/chapitres/1_SPE-derivation.json`.
   Trois de leurs modèles ne sont repris par aucun objectif : « Établir une inégalité par les variations » (V432), « Allure
