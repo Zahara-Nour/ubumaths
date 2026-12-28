@@ -1,0 +1,193 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-612"
+	},
+	"title": "Issues d'une succession d'épreuves : cas 1",
+	"description": "Reconnaître les écritures qui sont une issue.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé à six faces, puis une pièce (pile $P$ ou face $F$), puis on tire une boule rouge, verte ou bleue ($R$, $V$ ou $B$).\n\nCoche toutes les issues de cette expérience.\n\n```choix\nplusieurs: oui\n- $({{d}}\\,;F\\,;V)$\n- $({{h}}\\,;P\\,;R)$\n- $\\{ {{d}}\\,;F\\,;V \\}$\n- $(F\\,;{{d}}\\,;V)$\n- $({{d}}\\,;F)$\n```",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "h",
+					"expression": "4..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Accolades",
+							"message": "Avec des accolades, l'ordre ne compte pas : une issue est une liste ordonnée."
+						},
+						{
+							"answer": "3",
+							"label": "Ordre",
+							"message": "L'ordre compte : le dé vient en premier, puis la pièce."
+						},
+						{
+							"answer": "4",
+							"label": "Épreuve oubliée",
+							"message": "Il manque le résultat de la troisième épreuve."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une issue est une **liste** de trois résultats, dans l'ordre des épreuves : dé, pièce, boule.",
+					"$({{d}}\\,;F\\,;V)$ et $({{h}}\\,;P\\,;R)$ conviennent. Les autres écritures ne respectent pas l'ordre, le nombre d'épreuves, ou ne sont pas des listes."
+				]
+			},
+			"hint": "Combien d'épreuves y a-t-il, et dans quel ordre ?"
+		},
+		{
+			"statement": "On lance quatre fois de suite une pièce, et on note à chaque lancer pile $P$ ou face $F$.\n\nCoche toutes les issues de cette expérience.\n\n```choix\nplusieurs: oui\n- $(P\\,;F\\,;F\\,;P)$\n- $(F\\,;F\\,;F\\,;F)$\n- $(P\\,;F\\,;P)$\n- $\\{P\\,;F\\}$\n- $(P\\,;4)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Trop courte",
+							"message": "Il y a quatre lancers : une issue est une liste de quatre résultats."
+						},
+						{
+							"answer": "3",
+							"label": "Univers d'un lancer",
+							"message": "C'est l'ensemble des résultats d'un seul lancer, pas une issue des quatre lancers."
+						},
+						{
+							"answer": "4",
+							"label": "Nombre de lancers",
+							"message": "Le second terme d'une issue est le résultat d'un lancer, pas un nombre de lancers."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une issue est une **liste** de quatre résultats, un par lancer, chacun égal à $P$ ou à $F$.",
+					"$(P\\,;F\\,;F\\,;P)$ et $(F\\,;F\\,;F\\,;F)$ conviennent : un même résultat peut revenir."
+				]
+			},
+			"hint": "Une issue donne le résultat de chaque lancer, dans l'ordre. Combien y en a-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"d": "2",
+				"h": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Accolades",
+			"variationIndex": 0,
+			"variables": {
+				"d": "2",
+				"h": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec des accolades, l'ordre ne compte pas : une issue est une liste ordonnée."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"d": "2",
+				"h": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : le dé vient en premier, puis la pièce."
+			}
+		},
+		{
+			"description": "Épreuve oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"d": "2",
+				"h": "4"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le résultat de la troisième épreuve."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trop courte",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a quatre lancers : une issue est une liste de quatre résultats."
+			}
+		},
+		{
+			"description": "Univers d'un lancer",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble des résultats d'un seul lancer, pas une issue des quatre lancers."
+			}
+		},
+		{
+			"description": "Nombre de lancers",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second terme d'une issue est le résultat d'un lancer, pas un nombre de lancers."
+			}
+		}
+	]
+}

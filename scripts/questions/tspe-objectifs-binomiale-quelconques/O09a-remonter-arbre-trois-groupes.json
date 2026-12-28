@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "TSPE-616"
+	},
+	"title": "Remonter un arbre à trois branches",
+	"description": "A sachant B, sans demander d'abord P(B).",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une usine a trois machines. La machine $A$ fabrique ${{eval:10*v}}~\\%$ des pièces, la machine $B$ en fabrique ${{eval:10*w}}~\\%$ et la machine $C$ le reste. ${{d}}~\\%$ des pièces de $A$ sont défectueuses, ${{t}}~\\%$ de celles de $B$ et ${{u}}~\\%$ de celles de $C$. On prend une pièce au hasard. Elle est défectueuse. Réponds par une fraction irréductible.\n\nLa probabilité qu'elle vienne de la machine $A$ est $?$.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "t",
+					"expression": "5..8"
+				},
+				{
+					"name": "u",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["v+w <= 8", "v != w", "u != d", "u != t", "v != 10-v-w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v*d/(v*d+w*t+(10-v-w)*u)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v*d+w*t+(10-v-w)*u)/(10*100)}}",
+							"label": "Probabilité totale",
+							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+						},
+						{
+							"answer": "{{eval:v*d/(10*100)}}",
+							"label": "Probabilité du chemin",
+							"message": "C'est la probabilité du chemin entier : on sait déjà que la condition est réalisée."
+						},
+						{
+							"answer": "{{eval:d/100}}",
+							"label": "Conditionnelle à l'envers",
+							"message": "C'est la probabilité donnée dans l'énoncé, avec la condition dans l'autre sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Probabilité du chemin : ${{eval:v/10;d}}\\times{{eval:d/100;d}}={{eval:v*d/(10*100);d}}$.",
+					"Probabilité totale, trois chemins : ${{eval:(v*d+w*t+(10-v-w)*u)/(10*100);d}}$.",
+					"On divise : $\\dfrac{ {{eval:v*d/(10*100);d}} }{ {{eval:(v*d+w*t+(10-v-w)*u)/(10*100);d}} }={{eval:v*d/(v*d+w*t+(10-v-w)*u)}}$."
+				]
+			},
+			"hint": "Deux probabilités à calculer d'abord : celle du chemin, et celle de la condition."
+		},
+		{
+			"statement": "Dans un lycée, ${{eval:10*v}}~\\%$ des élèves sont en Seconde, ${{eval:10*w}}~\\%$ en Première et les autres en Terminale. ${{eval:10*d}}~\\%$ des élèves de Seconde viennent en bus, ${{eval:10*t}}~\\%$ de ceux de Première et ${{eval:10*u}}~\\%$ de ceux de Terminale. On choisit un élève au hasard. Il vient en bus. Réponds par une fraction irréductible.\n\nLa probabilité qu'il soit en Seconde est $?$.",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "t",
+					"expression": "5..6"
+				},
+				{
+					"name": "u",
+					"expression": "7..9"
+				}
+			],
+			"conditions": ["v+w <= 8", "v != w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:v*d/(v*d+w*t+(10-v-w)*u)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v*d+w*t+(10-v-w)*u)/(10*10)}}",
+							"label": "Probabilité totale",
+							"message": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+						},
+						{
+							"answer": "{{eval:v*d/(10*10)}}",
+							"label": "Probabilité du chemin",
+							"message": "C'est la probabilité du chemin entier : on sait déjà que la condition est réalisée."
+						},
+						{
+							"answer": "{{eval:d/10}}",
+							"label": "Conditionnelle à l'envers",
+							"message": "C'est la probabilité donnée dans l'énoncé, avec la condition dans l'autre sens."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Probabilité du chemin : ${{eval:v/10;d}}\\times{{eval:d/10;d}}={{eval:v*d/(10*10);d}}$.",
+					"Probabilité totale, trois chemins : ${{eval:(v*d+w*t+(10-v-w)*u)/(10*10);d}}$.",
+					"On divise : $\\dfrac{ {{eval:v*d/(10*10);d}} }{ {{eval:(v*d+w*t+(10-v-w)*u)/(10*10);d}} }={{eval:v*d/(v*d+w*t+(10-v-w)*u)}}$."
+				]
+			},
+			"hint": "Deux probabilités à calculer d'abord : celle du chemin, et celle de la condition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"v": "2",
+				"w": "3",
+				"d": "1",
+				"t": "6",
+				"u": "2"
+			},
+			"answers": ["\\frac{1}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité totale",
+			"variationIndex": 0,
+			"variables": {
+				"v": "2",
+				"w": "3",
+				"d": "1",
+				"t": "6",
+				"u": "2"
+			},
+			"answers": ["\\frac{3}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"v": "2",
+				"w": "3",
+				"d": "1",
+				"t": "6",
+				"u": "2"
+			},
+			"answers": ["\\frac{1}{500}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du chemin entier : on sait déjà que la condition est réalisée."
+			}
+		},
+		{
+			"description": "Conditionnelle à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"v": "2",
+				"w": "3",
+				"d": "1",
+				"t": "6",
+				"u": "2"
+			},
+			"answers": ["\\frac{1}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité donnée dans l'énoncé, avec la condition dans l'autre sens."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"v": "2",
+				"w": "1",
+				"d": "2",
+				"t": "5",
+				"u": "9"
+			},
+			"answers": ["\\frac{1}{18}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité totale",
+			"variationIndex": 1,
+			"variables": {
+				"v": "2",
+				"w": "1",
+				"d": "2",
+				"t": "5",
+				"u": "9"
+			},
+			"answers": ["\\frac{18}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité que la condition soit réalisée : il reste une division à faire."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 1,
+			"variables": {
+				"v": "2",
+				"w": "1",
+				"d": "2",
+				"t": "5",
+				"u": "9"
+			},
+			"answers": ["\\frac{1}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du chemin entier : on sait déjà que la condition est réalisée."
+			}
+		},
+		{
+			"description": "Conditionnelle à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"v": "2",
+				"w": "1",
+				"d": "2",
+				"t": "5",
+				"u": "9"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité donnée dans l'énoncé, avec la condition dans l'autre sens."
+			}
+		}
+	]
+}

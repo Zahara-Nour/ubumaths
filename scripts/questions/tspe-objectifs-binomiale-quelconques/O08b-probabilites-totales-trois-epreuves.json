@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "TSPE-617"
+	},
+	"title": "Probabilités totales : cas 2",
+	"description": "Trois épreuves liées, quatre chemins, sans arbre donné.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Noé joue trois parties. Il gagne la première avec la probabilité ${{eval:a/10;d}}$. Ensuite, s'il vient de gagner, il gagne la partie suivante avec la probabilité ${{eval:g/10;d}}$ ; s'il vient de perdre, avec la probabilité ${{eval:h/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il gagne la troisième partie est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "g",
+					"expression": "6..9"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a != 5", "g+h != 10", "a != g", "a != h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*g*g+a*(10-g)*h+(10-a)*h*g+(10-a)*(10-h)*h)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*g*g/1000}}",
+							"label": "Un seul chemin",
+							"message": "Tu n'as pris qu'un chemin : quatre chemins mènent à cet évènement."
+						},
+						{
+							"answer": "{{eval:(a*g+(10-a)*h)/100}}",
+							"label": "Deuxième épreuve",
+							"message": "C'est la probabilité pour la deuxième épreuve : il en reste une."
+						},
+						{
+							"answer": "{{eval:(a*g*g+(10-a)*h*g)/1000}}",
+							"label": "Deux chemins oubliés",
+							"message": "La deuxième épreuve peut aussi échouer : il manque deux chemins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quatre chemins conviennent, selon les deux premiers résultats.",
+					"gagné, gagné : ${{eval:a*g*g/1000;d}}$ ; gagné, perdu : ${{eval:a*(10-g)*h/1000;d}}$ ; perdu, gagné : ${{eval:(10-a)*h*g/1000;d}}$ ; perdu, perdu : ${{eval:(10-a)*(10-h)*h/1000;d}}$.",
+					"On additionne : ${{eval:(a*g*g+a*(10-g)*h+(10-a)*h*g+(10-a)*(10-h)*h)/1000;d}}$."
+				]
+			},
+			"hint": "Quels sont les résultats possibles des deux premières épreuves ?"
+		},
+		{
+			"statement": "Il pleut lundi avec la probabilité ${{eval:a/10;d}}$. Après un jour de pluie, il pleut le lendemain avec la probabilité ${{eval:g/10;d}}$ ; après un jour sans pluie, avec la probabilité ${{eval:h/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il pleuve mercredi est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "g",
+					"expression": "6..9"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a != 5", "g+h != 10", "a != g", "a != h"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*g*g+a*(10-g)*h+(10-a)*h*g+(10-a)*(10-h)*h)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*g*g/1000}}",
+							"label": "Un seul chemin",
+							"message": "Tu n'as pris qu'un chemin : quatre chemins mènent à cet évènement."
+						},
+						{
+							"answer": "{{eval:(a*g+(10-a)*h)/100}}",
+							"label": "Deuxième épreuve",
+							"message": "C'est la probabilité pour la deuxième épreuve : il en reste une."
+						},
+						{
+							"answer": "{{eval:(a*g*g+(10-a)*h*g)/1000}}",
+							"label": "Deux chemins oubliés",
+							"message": "La deuxième épreuve peut aussi échouer : il manque deux chemins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quatre chemins conviennent, selon les deux premiers résultats.",
+					"pluie, pluie : ${{eval:a*g*g/1000;d}}$ ; pluie, sans pluie : ${{eval:a*(10-g)*h/1000;d}}$ ; sans pluie, pluie : ${{eval:(10-a)*h*g/1000;d}}$ ; sans pluie, sans pluie : ${{eval:(10-a)*(10-h)*h/1000;d}}$.",
+					"On additionne : ${{eval:(a*g*g+a*(10-g)*h+(10-a)*h*g+(10-a)*(10-h)*h)/1000;d}}$."
+				]
+			},
+			"hint": "Quels sont les résultats possibles des deux premières épreuves ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"g": "6",
+				"h": "1"
+			},
+			"answers": ["\\frac{13}{40}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"g": "6",
+				"h": "1"
+			},
+			"answers": ["\\frac{63}{250}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pris qu'un chemin : quatre chemins mènent à cet évènement."
+			}
+		},
+		{
+			"description": "Deuxième épreuve",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"g": "6",
+				"h": "1"
+			},
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité pour la deuxième épreuve : il en reste une."
+			}
+		},
+		{
+			"description": "Deux chemins oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"g": "6",
+				"h": "1"
+			},
+			"answers": ["\\frac{27}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La deuxième épreuve peut aussi échouer : il manque deux chemins."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{76}{125}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{24}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pris qu'un chemin : quatre chemins mènent à cet évènement."
+			}
+		},
+		{
+			"description": "Deuxième épreuve",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{13}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité pour la deuxième épreuve : il en reste une."
+			}
+		},
+		{
+			"description": "Deux chemins oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{52}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La deuxième épreuve peut aussi échouer : il manque deux chemins."
+			}
+		}
+	]
+}

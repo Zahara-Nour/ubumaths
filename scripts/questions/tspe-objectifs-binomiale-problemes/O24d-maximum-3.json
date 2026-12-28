@@ -1,0 +1,121 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-509"
+	},
+	"title": "Rendre une probabilité la plus grande possible : cas 3",
+	"description": "La valeur de p qui rend P(X = k) la plus grande.",
+	"grades": ["T_SPE"],
+	"level": 4,
+	"delay": 240,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un jeu compte ${{n}}$ manches indépendantes ; on gagne chaque manche avec la probabilité $p$, que l'on peut régler entre $0$ et $1$. On veut gagner exactement ${{k}}$ manches. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa valeur de $p$ qui rend cette probabilité la plus grande possible est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["n-k >= 2", "2*k != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/2}}",
+							"label": "Une chance sur deux",
+							"message": "$0{,}5$ favorise la moitié de succès : ce n'est pas ce que l'on veut ici."
+						},
+						{
+							"answer": "{{eval:(n-k)/n}}",
+							"label": "Échecs",
+							"message": "C'est la part des échecs : $p$ est la probabilité du succès."
+						},
+						{
+							"answer": "{{eval:k/(n-k)}}",
+							"label": "Succès sur échecs",
+							"message": "Quand tu résous l'équation $f'(p)=0$, tous les termes en $p$ comptent : on divise par $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(p)=P(X={{k}})=\\dbinom{ {{n}} }{ {{k}} }p^{ {{k}} }(1-p)^{ {{eval:n-k}} }$.",
+					"$f'(p)=\\dbinom{ {{n}} }{ {{k}} }p^{ {{eval:k-1}} }(1-p)^{ {{eval:n-k-1}} }({{k}}-{{n}}p)$ : elle a le signe de ${{k}}-{{n}}p$ sur $]0\\,;1[$.",
+					"$f$ augmente jusqu'à $p={{eval:k/n}}$, puis diminue : la valeur cherchée est ${{eval:k/n}}$."
+				]
+			},
+			"hint": "Écris la probabilité en fonction de $p$, puis étudie les variations de cette fonction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0{,}5$ favorise la moitié de succès : ce n'est pas ce que l'on veut ici."
+			}
+		},
+		{
+			"description": "Échecs",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part des échecs : $p$ est la probabilité du succès."
+			}
+		},
+		{
+			"description": "Succès sur échecs",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand tu résous l'équation $f'\\left( p \\right) = 0$, tous les termes en $p$ comptent : on divise par $n$."
+			}
+		}
+	]
+}

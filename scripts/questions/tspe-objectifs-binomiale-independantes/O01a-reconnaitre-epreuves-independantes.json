@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-505"
+	},
+	"title": "Reconnaître des épreuves indépendantes : cas 1",
+	"description": "Expériences à cocher ; les épreuves peuvent être différentes.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Coche toutes les expériences qui se modélisent par une succession d'épreuves **indépendantes**.\n\n```choix\nplusieurs: oui\n- On tire une boule dans une urne, on note sa couleur et on la remet ; on fait cela trois fois.\n- On lance un dé, puis une pièce, puis on fait tourner une roue.\n- On tire trois boules dans une urne, l'une après l'autre, sans les remettre.\n- On lance une pièce : si l'on obtient pile, on tire une boule dans l'urne A, sinon dans l'urne B.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Sans remise",
+							"message": "Sans remise, le contenu de l'urne change après chaque tirage."
+						},
+						{
+							"answer": "3",
+							"label": "Urne qui dépend de la pièce",
+							"message": "L'urne dépend du résultat de la pièce : les deux épreuves sont liées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec remise, l'urne est la même à chaque tirage : les épreuves sont indépendantes.",
+					"Un dé, une pièce et une roue n'ont aucun effet l'un sur l'autre : des épreuves **différentes** peuvent être indépendantes.",
+					"Sans remise, l'urne change ; et quand la pièce choisit l'urne, le second résultat dépend du premier."
+				]
+			},
+			"hint": "Pour chaque expérience : le résultat d'une épreuve change-t-il les probabilités de la suivante ?"
+		},
+		{
+			"statement": "Coche toutes les expériences qui se modélisent par une succession d'épreuves **indépendantes**.\n\n```choix\nplusieurs: oui\n- On lance quatre fois de suite la même pièce truquée.\n- Trois amis lancent chacun un dé ; les dés ont $6$, $8$ et $12$ faces.\n- On distribue trois cartes d'un jeu, l'une après l'autre.\n- Un joueur tire trois fois au but ; après un but, il a plus de chances de réussir le tir suivant.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Cartes distribuées",
+							"message": "Une carte distribuée n'est plus dans le jeu : la suivante est prise dans un jeu différent."
+						},
+						{
+							"answer": "3",
+							"label": "Réussite qui change",
+							"message": "La probabilité de réussir dépend du tir précédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une pièce truquée garde la même probabilité à chaque lancer : les épreuves sont indépendantes.",
+					"Chaque dé ignore les deux autres, même s'ils n'ont pas le même nombre de faces.",
+					"Une carte distribuée manque ensuite dans le jeu ; et le joueur change ses chances après un but."
+				]
+			},
+			"hint": "Pour chaque expérience : le résultat d'une épreuve change-t-il les probabilités de la suivante ?"
+		},
+		{
+			"statement": "Coche toutes les expériences qui se modélisent par une succession d'épreuves **indépendantes**.\n\n```choix\nplusieurs: oui\n- On fait tourner cinq fois de suite la même roue de loterie.\n- On tire au sort deux délégués, l'un après l'autre, dans une classe.\n- On choisit un sac au hasard, puis une bille dans ce sac ; les sacs n'ont pas le même contenu.\n- On mange trois bonbons pris au hasard dans un paquet, l'un après l'autre.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Délégués",
+							"message": "Le premier délégué ne peut pas être tiré une seconde fois : le second tirage dépend du premier."
+						},
+						{
+							"answer": "2",
+							"label": "Sac choisi",
+							"message": "Les probabilités du second tirage dépendent du sac choisi."
+						},
+						{
+							"answer": "3",
+							"label": "Bonbons mangés",
+							"message": "Un bonbon mangé n'est plus dans le paquet : la composition change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La roue est la même à chaque fois et n'a pas de mémoire : les épreuves sont indépendantes.",
+					"Dans les trois autres expériences, le premier résultat change ce qui peut arriver ensuite."
+				]
+			},
+			"hint": "Pour chaque expérience : le résultat d'une épreuve change-t-il les probabilités de la suivante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sans remise",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans remise, le contenu de l'urne change après chaque tirage."
+			}
+		},
+		{
+			"description": "Urne qui dépend de la pièce",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'urne dépend du résultat de la pièce : les deux épreuves sont liées."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cartes distribuées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une carte distribuée n'est plus dans le jeu : la suivante est prise dans un jeu différent."
+			}
+		},
+		{
+			"description": "Réussite qui change",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité de réussir dépend du tir précédent."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Délégués",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier délégué ne peut pas être tiré une seconde fois : le second tirage dépend du premier."
+			}
+		},
+		{
+			"description": "Sac choisi",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités du second tirage dépendent du sac choisi."
+			}
+		},
+		{
+			"description": "Bonbons mangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un bonbon mangé n'est plus dans le paquet : la composition change."
+			}
+		}
+	]
+}

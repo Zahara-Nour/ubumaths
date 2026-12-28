@@ -1,0 +1,376 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-506"
+	},
+	"title": "Compléter l'arbre d'épreuves qui ne sont pas indépendantes : cas 1",
+	"description": "La probabilité dépend de l'épreuve précédente.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Noé joue trois parties. Il gagne la première avec la probabilité ${{eval:a/10;d}}$. Ensuite, s'il vient de gagner, il gagne la partie suivante avec la probabilité ${{eval:g/10;d}}$ ; s'il vient de perdre, avec la probabilité ${{eval:h/10;d}}$. On note $G_1$, $G_2$ et $G_3$ ses victoires.\n\n```probtree\nG_1:{{eval:a/10;d}}\n  G_2:{{eval:g/10;d}}\n    G_3:{{eval:g/10;d}}\n    \\overline{G_3}:?\n  \\overline{G_2}:?\n    G_3:r\n    \\overline{G_3}:?\n\\overline{G_1}:p\n  G_2:q\n    G_3:?\n    \\overline{G_3}:s\n  \\overline{G_2}:?\n    G_3:?\n    \\overline{G_3}:?\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$p=?$\n\n$q=?$\n\n$r=?$\n\n$s=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "g",
+					"expression": "6..9"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a != 5", "g+h != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/10}}",
+							"label": "Branche recopiée",
+							"message": "Les deux branches d'un même nœud ont pour somme 1."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g/10}}",
+							"label": "Mauvais cas",
+							"message": "Regarde ce qui s'est passé juste avant : ce n'est pas la même probabilité."
+						},
+						{
+							"answer": "{{eval:(10-a)*h/100}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g/10}}",
+							"label": "Mauvais cas",
+							"message": "C'est l'épreuve juste avant qui compte, pas la première."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-g/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-h/10}}",
+							"label": "Mauvais cas",
+							"message": "C'est l'épreuve juste avant qui compte, pas la première."
+						},
+						{
+							"answer": "{{eval:g/10}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'autre branche du même nœud."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$p=1-{{eval:a/10;d}}={{eval:1-a/10;d}}$.",
+					"$q$ et $r$ suivent une défaite : $q=r={{eval:h/10;d}}$.",
+					"$s$ suit une victoire, et c'est la branche contraire : $s=1-{{eval:g/10;d}}={{eval:1-g/10;d}}$."
+				]
+			},
+			"hint": "Pour chaque branche, regarde seulement ce qui s'est passé juste avant."
+		},
+		{
+			"statement": "On observe le temps trois jours de suite. Il fait beau le premier jour avec la probabilité ${{eval:a/10;d}}$. Après un jour de beau temps, il fait beau le lendemain avec la probabilité ${{eval:g/10;d}}$ ; sinon, avec la probabilité ${{eval:h/10;d}}$. On note $B_1$, $B_2$ et $B_3$ « il fait beau le premier, le deuxième, le troisième jour ».\n\n```probtree\nB_1:{{eval:a/10;d}}\n  B_2:{{eval:g/10;d}}\n    B_3:{{eval:g/10;d}}\n    \\overline{B_3}:?\n  \\overline{B_2}:?\n    B_3:r\n    \\overline{B_3}:?\n\\overline{B_1}:p\n  B_2:q\n    B_3:?\n    \\overline{B_3}:s\n  \\overline{B_2}:?\n    B_3:?\n    \\overline{B_3}:?\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$p=?$\n\n$q=?$\n\n$r=?$\n\n$s=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "g",
+					"expression": "6..9"
+				},
+				{
+					"name": "h",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a != 5", "g+h != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/10}}",
+							"label": "Branche recopiée",
+							"message": "Les deux branches d'un même nœud ont pour somme 1."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g/10}}",
+							"label": "Mauvais cas",
+							"message": "Regarde ce qui s'est passé juste avant : ce n'est pas la même probabilité."
+						},
+						{
+							"answer": "{{eval:(10-a)*h/100}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g/10}}",
+							"label": "Mauvais cas",
+							"message": "C'est l'épreuve juste avant qui compte, pas la première."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-g/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-h/10}}",
+							"label": "Mauvais cas",
+							"message": "C'est l'épreuve juste avant qui compte, pas la première."
+						},
+						{
+							"answer": "{{eval:g/10}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'autre branche du même nœud."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$p=1-{{eval:a/10;d}}={{eval:1-a/10;d}}$.",
+					"$q$ et $r$ suivent un jour sans beau temps : $q=r={{eval:h/10;d}}$.",
+					"$s$ suit un jour de beau temps, et c'est la branche contraire : $s=1-{{eval:g/10;d}}={{eval:1-g/10;d}}$."
+				]
+			},
+			"hint": "Pour chaque branche, regarde seulement ce qui s'est passé juste avant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"g": "7",
+				"h": "4"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{2}{5}", "\\frac{2}{5}", "\\frac{3}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Branche recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"g": "7",
+				"h": "4"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{2}{5}", "\\frac{2}{5}", "\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux branches d'un même nœud ont pour somme 1."
+			}
+		},
+		{
+			"description": "Mauvais cas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"g": "7",
+				"h": "4"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{7}{10}", "\\frac{2}{5}", "\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce qui s'est passé juste avant : ce n'est pas la même probabilité."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"g": "7",
+				"h": "4"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{6}{25}", "\\frac{2}{5}", "\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+			}
+		},
+		{
+			"description": "Mauvais cas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"g": "7",
+				"h": "4"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{2}{5}", "\\frac{7}{10}", "\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'épreuve juste avant qui compte, pas la première."
+			}
+		},
+		{
+			"description": "Mauvais cas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"g": "7",
+				"h": "4"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{2}{5}", "\\frac{2}{5}", "\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'épreuve juste avant qui compte, pas la première."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"g": "7",
+				"h": "4"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{2}{5}", "\\frac{2}{5}", "\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'autre branche du même nœud."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{2}{5}", "\\frac{2}{5}", "\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Branche recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{3}{10}", "\\frac{2}{5}", "\\frac{2}{5}", "\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux branches d'un même nœud ont pour somme 1."
+			}
+		},
+		{
+			"description": "Mauvais cas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{4}{5}", "\\frac{2}{5}", "\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde ce qui s'est passé juste avant : ce n'est pas la même probabilité."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{7}{25}", "\\frac{2}{5}", "\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+			}
+		},
+		{
+			"description": "Mauvais cas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{2}{5}", "\\frac{4}{5}", "\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'épreuve juste avant qui compte, pas la première."
+			}
+		},
+		{
+			"description": "Mauvais cas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{2}{5}", "\\frac{2}{5}", "\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'épreuve juste avant qui compte, pas la première."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"g": "8",
+				"h": "4"
+			},
+			"answers": ["\\frac{7}{10}", "\\frac{2}{5}", "\\frac{2}{5}", "\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'autre branche du même nœud."
+			}
+		}
+	]
+}

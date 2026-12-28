@@ -1,0 +1,262 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-509"
+	},
+	"title": "Trouver le nombre d'épreuves : cas 2",
+	"description": "Plus grand n pour « aucune panne ».",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans une journée, une machine tombe en panne avec la probabilité ${{p}}$, indépendamment des autres. Un atelier veut installer le plus de machines possible.\n\nLe plus grand nombre de machines pour que la probabilité de n'avoir **aucune** panne dans la journée soit supérieure ou égale à ${{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..6"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.02|{{if:c==1|0.03|{{if:c==2|0.05|{{if:c==3|0.04|{{if:c==4|0.02|{{if:c==5|0.03|0.01}}}}}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|0.8|{{if:c==1|0.75|{{if:c==2|0.6|{{if:c==3|0.7|{{if:c==4|0.7|{{if:c==5|0.6|0.75}}}}}}}}}}}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|11|{{if:c==1|9|{{if:c==2|9|{{if:c==3|8|{{if:c==4|17|{{if:c==5|16|28}}}}}}}}}}}}"
+				},
+				{
+					"name": "o",
+					"expression": "{{if:c==0|80|{{if:c==1|46|{{if:c==2|18|{{if:c==3|30|{{if:c==4|60|{{if:c==5|31|138}}}}}}}}}}}}"
+				},
+				{
+					"name": "l",
+					"expression": "{{if:c==0|10|{{if:c==1|8|{{if:c==2|8|{{if:c==3|7|{{if:c==4|15|{{if:c==5|13|25}}}}}}}}}}}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:c==0|0.98|{{if:c==1|0.97|{{if:c==2|0.95|{{if:c==3|0.96|{{if:c==4|0.98|{{if:c==5|0.97|0.99}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.801|{{if:c==1|0.760|{{if:c==2|0.630|{{if:c==3|0.721|{{if:c==4|0.709|{{if:c==5|0.614|0.755}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.785|{{if:c==1|0.737|{{if:c==2|0.599|{{if:c==3|0.693|{{if:c==4|0.695|{{if:c==5|0.596|0.747}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Un rang trop loin",
+							"message": "À ce rang, la probabilité est déjà passée sous le seuil."
+						},
+						{
+							"answer": "{{o}}",
+							"label": "Au moins un",
+							"message": "Tu as cherché pour « au moins un » : ici, on veut qu'il n'y en ait aucun."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "n fois p",
+							"message": "Les probabilités ne s'ajoutent pas : celle de « aucun » est une puissance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun incident sur $n$ : ${{q}}^n$. Cette probabilité diminue quand $n$ augmente.",
+					"${{q}}^{ {{n}} }\\approx{{u}}$ et ${{q}}^{ {{eval:n+1}} }\\approx{{v}}$ : le plus grand nombre est ${{n}}$."
+				]
+			},
+			"hint": "Écris la probabilité qu'il n'y ait aucun incident sur $n$. Comment varie-t-elle avec $n$ ?"
+		},
+		{
+			"statement": "Un œuf se casse pendant le transport avec la probabilité ${{p}}$, indépendamment des autres.\n\nLe plus grand nombre d'œufs à transporter pour que la probabilité de n'en casser **aucun** soit supérieure ou égale à ${{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..6"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.02|{{if:c==1|0.03|{{if:c==2|0.05|{{if:c==3|0.04|{{if:c==4|0.02|{{if:c==5|0.03|0.01}}}}}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|0.8|{{if:c==1|0.75|{{if:c==2|0.6|{{if:c==3|0.7|{{if:c==4|0.7|{{if:c==5|0.6|0.75}}}}}}}}}}}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|11|{{if:c==1|9|{{if:c==2|9|{{if:c==3|8|{{if:c==4|17|{{if:c==5|16|28}}}}}}}}}}}}"
+				},
+				{
+					"name": "o",
+					"expression": "{{if:c==0|80|{{if:c==1|46|{{if:c==2|18|{{if:c==3|30|{{if:c==4|60|{{if:c==5|31|138}}}}}}}}}}}}"
+				},
+				{
+					"name": "l",
+					"expression": "{{if:c==0|10|{{if:c==1|8|{{if:c==2|8|{{if:c==3|7|{{if:c==4|15|{{if:c==5|13|25}}}}}}}}}}}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:c==0|0.98|{{if:c==1|0.97|{{if:c==2|0.95|{{if:c==3|0.96|{{if:c==4|0.98|{{if:c==5|0.97|0.99}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.801|{{if:c==1|0.760|{{if:c==2|0.630|{{if:c==3|0.721|{{if:c==4|0.709|{{if:c==5|0.614|0.755}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.785|{{if:c==1|0.737|{{if:c==2|0.599|{{if:c==3|0.693|{{if:c==4|0.695|{{if:c==5|0.596|0.747}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n+1}}",
+							"label": "Un rang trop loin",
+							"message": "À ce rang, la probabilité est déjà passée sous le seuil."
+						},
+						{
+							"answer": "{{o}}",
+							"label": "Au moins un",
+							"message": "Tu as cherché pour « au moins un » : ici, on veut qu'il n'y en ait aucun."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "n fois p",
+							"message": "Les probabilités ne s'ajoutent pas : celle de « aucun » est une puissance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Aucun incident sur $n$ : ${{q}}^n$. Cette probabilité diminue quand $n$ augmente.",
+					"${{q}}^{ {{n}} }\\approx{{u}}$ et ${{q}}^{ {{eval:n+1}} }\\approx{{v}}$ : le plus grand nombre est ${{n}}$."
+				]
+			},
+			"hint": "Écris la probabilité qu'il n'y ait aucun incident sur $n$. Comment varie-t-elle avec $n$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, la probabilité est déjà passée sous le seuil."
+			}
+		},
+		{
+			"description": "Au moins un",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché pour « au moins un » : ici, on veut qu'il n'y en ait aucun."
+			}
+		},
+		{
+			"description": "n fois p",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités ne s'ajoutent pas : celle de « aucun » est une puissance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop loin",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, la probabilité est déjà passée sous le seuil."
+			}
+		},
+		{
+			"description": "Au moins un",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché pour « au moins un » : ici, on veut qu'il n'y en ait aucun."
+			}
+		},
+		{
+			"description": "n fois p",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités ne s'ajoutent pas : celle de « aucun » est une puissance."
+			}
+		}
+	]
+}

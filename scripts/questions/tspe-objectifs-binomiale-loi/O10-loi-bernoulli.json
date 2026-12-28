@@ -1,0 +1,299 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TSPE-502"
+	},
+	"title": "Donner la loi d'une variable de Bernoulli",
+	"description": "La donnée porte parfois sur le contraire.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "${{t}}~\\%$ des pièces d'un stock sont défectueuses. On prend une pièce au hasard ; $X$ vaut $1$ si la pièce est **conforme** (sans défaut), et $0$ sinon.\n\n$P(X=1)=?$ et $P(X=0)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "2..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100}}",
+							"label": "Les deux valeurs échangées",
+							"message": "$X$ vaut $1$ dans l'autre cas : relis ce que compte $X$ et sur quoi porte la donnée."
+						},
+						{
+							"answer": "{{eval:100-t}}",
+							"label": "Pourcentage",
+							"message": "Une probabilité est comprise entre 0 et 1 : divise le pourcentage par 100."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-t/100}}",
+							"label": "Les deux valeurs échangées",
+							"message": "$P(X=0)$ est la probabilité de l'échec : vérifie quel évènement donne $X=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X=1$ quand la pièce est conforme : $P(X=1)=1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"$P(X=0)={{eval:t/100;d}}$ : c'est la probabilité que la pièce soit défectueuse."
+				]
+			},
+			"hint": "Dans quel cas $X$ vaut-il $1$ ? Cherche la probabilité de ce cas."
+		},
+		{
+			"statement": "${{t}}~\\%$ des abonnés d'une salle de sport viennent le samedi. On choisit un abonné au hasard ; $X$ vaut $1$ s'il vient le samedi, et $0$ sinon.\n\n$P(X=1)=?$ et $P(X=0)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "15..45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-t/100}}",
+							"label": "Les deux valeurs échangées",
+							"message": "$X$ vaut $1$ dans l'autre cas : relis ce que compte $X$ et sur quoi porte la donnée."
+						},
+						{
+							"answer": "{{t}}",
+							"label": "Pourcentage",
+							"message": "Une probabilité est comprise entre 0 et 1 : divise le pourcentage par 100."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-t/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/100}}",
+							"label": "Les deux valeurs échangées",
+							"message": "$P(X=0)$ est la probabilité de l'échec : vérifie quel évènement donne $X=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X=1$ quand l'abonné vient le samedi : $P(X=1)={{eval:t/100;d}}$.",
+					"$P(X=0)=1-{{eval:t/100;d}}={{eval:1-t/100;d}}$."
+				]
+			},
+			"hint": "Dans quel cas $X$ vaut-il $1$ ? Cherche la probabilité de ce cas."
+		},
+		{
+			"statement": "On lance un dé équilibré à six faces ; $X$ vaut $1$ si le résultat est **strictement supérieur** à ${{m}}$, et $0$ sinon. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(X=1)=?$ et $P(X=0)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1|2|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(6-m)/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m/6}}",
+							"label": "Les deux valeurs échangées",
+							"message": "$X$ vaut $1$ dans l'autre cas : relis ce que compte $X$ et sur quoi porte la donnée."
+						},
+						{
+							"answer": "{{eval:(7-m)/6}}",
+							"label": "Nombre compris",
+							"message": "« Strictement supérieur » ne compte pas ce nombre lui-même."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(6-m)/6}}",
+							"label": "Les deux valeurs échangées",
+							"message": "$P(X=0)$ est la probabilité de l'échec : vérifie quel évènement donne $X=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:6-m}}$ faces portent un nombre strictement supérieur à ${{m}}$ : $P(X=1)={{eval:(6-m)/6}}$.",
+					"$P(X=0)=1-{{eval:(6-m)/6}}={{eval:m/6}}$."
+				]
+			},
+			"hint": "Dans quel cas $X$ vaut-il $1$ ? Cherche la probabilité de ce cas."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "7"
+			},
+			"answers": ["\\frac{93}{100}", "\\frac{7}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les deux valeurs échangées",
+			"variationIndex": 0,
+			"variables": {
+				"t": "7"
+			},
+			"answers": ["\\frac{7}{100}", "\\frac{7}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ vaut $1$ dans l'autre cas : relis ce que compte $X$ et sur quoi porte la donnée."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"t": "7"
+			},
+			"answers": ["93", "\\frac{7}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est comprise entre 0 et 1 : divise le pourcentage par 100."
+			}
+		},
+		{
+			"description": "Les deux valeurs échangées",
+			"variationIndex": 0,
+			"variables": {
+				"t": "7"
+			},
+			"answers": ["\\frac{93}{100}", "\\frac{93}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P \\left( X = 0 \\right)$ est la probabilité de l'échec : vérifie quel évènement donne $X = 0$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "22"
+			},
+			"answers": ["\\frac{11}{50}", "\\frac{39}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les deux valeurs échangées",
+			"variationIndex": 1,
+			"variables": {
+				"t": "22"
+			},
+			"answers": ["\\frac{39}{50}", "\\frac{39}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ vaut $1$ dans l'autre cas : relis ce que compte $X$ et sur quoi porte la donnée."
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"t": "22"
+			},
+			"answers": ["22", "\\frac{39}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est comprise entre 0 et 1 : divise le pourcentage par 100."
+			}
+		},
+		{
+			"description": "Les deux valeurs échangées",
+			"variationIndex": 1,
+			"variables": {
+				"t": "22"
+			},
+			"answers": ["\\frac{11}{50}", "\\frac{11}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P \\left( X = 0 \\right)$ est la probabilité de l'échec : vérifie quel évènement donne $X = 0$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\frac{2}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Les deux valeurs échangées",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\frac{1}{3}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$X$ vaut $1$ dans l'autre cas : relis ce que compte $X$ et sur quoi porte la donnée."
+			}
+		},
+		{
+			"description": "Nombre compris",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\frac{5}{6}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Strictement supérieur » ne compte pas ce nombre lui-même."
+			}
+		},
+		{
+			"description": "Les deux valeurs échangées",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["\\frac{2}{3}", "\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P \\left( X = 0 \\right)$ est la probabilité de l'échec : vérifie quel évènement donne $X = 0$."
+			}
+		}
+	]
+}

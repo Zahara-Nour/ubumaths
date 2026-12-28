@@ -1,0 +1,140 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TSPE-511"
+	},
+	"title": "Résoudre un problème avec une loi binomiale : cas 1",
+	"description": "Nombre de places d'un avion, d'un bus.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une compagnie vend ${{n}}$ billets pour un vol. Chaque passager se présente avec la probabilité ${{p}}$, indépendamment des autres. $X$ est le nombre de passagers qui se présentent.\n\nLe plus petit nombre de places de l'avion pour que tous les passagers présents soient assis avec une probabilité d'au moins ${{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..4"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|100|{{if:c==1|150|{{if:c==2|200|{{if:c==3|120|180}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.9|{{if:c==1|0.9|{{if:c==2|0.95|{{if:c==3|0.85|0.95}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|0.95|{{if:c==1|0.99|{{if:c==2|0.9|{{if:c==3|0.95|0.95}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|95|{{if:c==1|143|{{if:c==2|194|{{if:c==3|108|176}}}}}}}}"
+				},
+				{
+					"name": "m",
+					"expression": "{{if:c==0|90|{{if:c==1|135|{{if:c==2|190|{{if:c==3|102|171}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.942|{{if:c==1|0.986|{{if:c==2|0.876|{{if:c==3|0.925|0.949}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.976|{{if:c==1|0.994|{{if:c==2|0.938|{{if:c==3|0.958|0.981}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-1}}",
+							"label": "Rang juste avant",
+							"message": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Nombre moyen",
+							"message": "C'est le nombre moyen de passagers présents : une fois sur deux environ, il en vient plus."
+						},
+						{
+							"answer": "{{n}}",
+							"label": "Tous",
+							"message": "Avec autant de places que de billets, on est sûr que tout le monde est assis, mais on peut en prévoir moins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$. On cherche le plus petit entier $k$ tel que $P(X\\leqslant k)\\geqslant{{s}}$.",
+					"$P(X\\leqslant{{eval:k-1}})\\approx{{u}}$ et $P(X\\leqslant{{k}})\\approx{{v}}$ : il en faut ${{k}}$."
+				]
+			},
+			"hint": "Quelle loi suit $X$ ? Traduis la phrase par une condition sur $P(X\\leqslant k)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["194"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["193"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+			}
+		},
+		{
+			"description": "Nombre moyen",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["190"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de passagers présents : une fois sur deux environ, il en vient plus."
+			}
+		},
+		{
+			"description": "Tous",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec autant de places que de billets, on est sûr que tout le monde est assis, mais on peut en prévoir moins."
+			}
+		}
+	]
+}

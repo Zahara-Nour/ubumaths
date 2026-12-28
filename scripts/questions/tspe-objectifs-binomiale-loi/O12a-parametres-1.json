@@ -1,0 +1,331 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TSPE-508"
+	},
+	"title": "Donner les paramètres d'une loi binomiale : cas 1",
+	"description": "Données directes.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{n}}$ fois un dé équilibré à six faces. $X$ est le nombre de lancers dont le résultat est inférieur ou égal à ${{m}}$. $X$ suit la loi $\\mathcal{B}(n\\,;p)$.\n\n$n=?$ et $p=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..20"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Nombre de faces",
+							"message": "$n$ est le nombre de répétitions, pas le nombre de faces."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:m/6}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/6}}",
+							"label": "Une seule face",
+							"message": "Plusieurs faces donnent un succès : compte-les."
+						},
+						{
+							"answer": "{{eval:m/n}}",
+							"label": "Divisé par n",
+							"message": "$p$ se calcule sur un seul lancer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On répète ${{n}}$ fois la même épreuve, de façon indépendante : $n={{n}}$.",
+					"${{m}}$ faces sur $6$ donnent un succès : $p={{eval:m/6}}$."
+				]
+			},
+			"hint": "Combien d'épreuves ? Quel est le succès compté par $X$ ?"
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules blanches. On tire ${{n}}$ fois une boule, en la remettant à chaque fois. $X$ est le nombre de boules rouges obtenues. $X$ suit la loi $\\mathcal{B}(n\\,;p)$.\n\n$n=?$ et $p=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "n",
+					"expression": "5..12"
+				}
+			],
+			"conditions": ["r != b", "n != r+b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+b}}",
+							"label": "Nombre de boules",
+							"message": "$n$ est le nombre de tirages, pas le nombre de boules."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r/(r+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/b}}",
+							"label": "Rouges sur blanches",
+							"message": "Divise par le nombre total de boules."
+						},
+						{
+							"answer": "{{eval:b/(r+b)}}",
+							"label": "Mauvaise couleur",
+							"message": "C'est la probabilité de tirer une blanche : $X$ compte les rouges."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tirages avec remise : ${{n}}$ épreuves identiques et indépendantes, $n={{n}}$.",
+					"${{r}}$ boules rouges sur ${{eval:r+b}}$ : $p={{eval:r/(r+b)}}$."
+				]
+			},
+			"hint": "Combien d'épreuves ? Quel est le succès compté par $X$ ?"
+		},
+		{
+			"statement": "Un questionnaire compte ${{n}}$ questions, avec ${{q}}$ réponses proposées à chaque fois, dont une seule est juste. Un élève répond au hasard à toutes les questions. $X$ est le nombre de réponses justes. $X$ suit la loi $\\mathcal{B}(n\\,;p)$.\n\n$n=?$ et $p=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..20"
+				},
+				{
+					"name": "q",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Nombre de réponses proposées",
+							"message": "$n$ est le nombre de questions, pas le nombre de réponses proposées."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/2}}",
+							"label": "Une chance sur deux",
+							"message": "Juste et faux n'ont pas la même probabilité : compte les réponses proposées."
+						},
+						{
+							"answer": "{{eval:(q-1)/q}}",
+							"label": "Échec",
+							"message": "C'est la probabilité de se tromper."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une question est une épreuve ; il y en a ${{n}}$ : $n={{n}}$.",
+					"Une réponse juste sur ${{q}}$ : $p={{eval:1/q}}$."
+				]
+			},
+			"hint": "Combien d'épreuves ? Quel est le succès compté par $X$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "13",
+				"m": "4"
+			},
+			"answers": ["13", "\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre de faces",
+			"variationIndex": 0,
+			"variables": {
+				"n": "13",
+				"m": "4"
+			},
+			"answers": ["6", "\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$n$ est le nombre de répétitions, pas le nombre de faces."
+			}
+		},
+		{
+			"description": "Une seule face",
+			"variationIndex": 0,
+			"variables": {
+				"n": "13",
+				"m": "4"
+			},
+			"answers": ["13", "\\frac{1}{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs faces donnent un succès : compte-les."
+			}
+		},
+		{
+			"description": "Divisé par n",
+			"variationIndex": 0,
+			"variables": {
+				"n": "13",
+				"m": "4"
+			},
+			"answers": ["13", "\\frac{4}{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$p$ se calcule sur un seul lancer."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "5",
+				"n": "11"
+			},
+			"answers": ["11", "\\frac{3}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre de boules",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "5",
+				"n": "11"
+			},
+			"answers": ["8", "\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$n$ est le nombre de tirages, pas le nombre de boules."
+			}
+		},
+		{
+			"description": "Rouges sur blanches",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "5",
+				"n": "11"
+			},
+			"answers": ["11", "\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par le nombre total de boules."
+			}
+		},
+		{
+			"description": "Mauvaise couleur",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3",
+				"b": "5",
+				"n": "11"
+			},
+			"answers": ["11", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une blanche : $X$ compte les rouges."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "13",
+				"q": "5"
+			},
+			"answers": ["13", "\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre de réponses proposées",
+			"variationIndex": 2,
+			"variables": {
+				"n": "13",
+				"q": "5"
+			},
+			"answers": ["5", "\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$n$ est le nombre de questions, pas le nombre de réponses proposées."
+			}
+		},
+		{
+			"description": "Une chance sur deux",
+			"variationIndex": 2,
+			"variables": {
+				"n": "13",
+				"q": "5"
+			},
+			"answers": ["13", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Juste et faux n'ont pas la même probabilité : compte les réponses proposées."
+			}
+		},
+		{
+			"description": "Échec",
+			"variationIndex": 2,
+			"variables": {
+				"n": "13",
+				"q": "5"
+			},
+			"answers": ["13", "\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de se tromper."
+			}
+		}
+	]
+}

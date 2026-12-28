@@ -1,0 +1,284 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-504"
+	},
+	"title": "Dire si une variable suit une loi binomiale",
+	"description": "Piège : une variable qui ne compte pas des succès.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{n}}$ fois un dé équilibré. $X$ est le numéro du lancer qui donne le premier $6$, et $X=0$ s'il n'y a aucun $6$.\n\n$X$ suit-elle une loi binomiale ?\n\n```choix\n- Oui.\n- Non : $X$ n'est pas un nombre de succès.\n- Non : les épreuves ne sont pas indépendantes.\n- Non : la probabilité du succès change d'une épreuve à l'autre.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "Une loi binomiale compte les succès : que mesure $X$ ici ?"
+						},
+						{
+							"answer": "2",
+							"label": "Dépendance inexistante",
+							"message": "Un lancer n'a aucun effet sur les suivants : les épreuves sont indépendantes."
+						},
+						{
+							"answer": "3",
+							"label": "Changement inexistant",
+							"message": "L'épreuve est la même à chaque fois : la probabilité ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les lancers forment un schéma de Bernoulli, de succès « obtenir un $6$ ».",
+					"Mais $X$ donne le **rang** du premier succès, pas le nombre de succès : $X$ ne suit pas une loi binomiale."
+				]
+			},
+			"hint": "Que mesure $X$ : combien de fois un évènement se produit, ou autre chose ?"
+		},
+		{
+			"statement": "On lance ${{n}}$ fois un dé équilibré. $X$ est la somme des résultats obtenus.\n\n$X$ suit-elle une loi binomiale ?\n\n```choix\n- Oui.\n- Non : $X$ n'est pas un nombre de succès.\n- Non : les épreuves ne sont pas indépendantes.\n- Non : la probabilité du succès change d'une épreuve à l'autre.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Loi acceptée à tort",
+							"message": "Une loi binomiale compte les succès : que mesure $X$ ici ?"
+						},
+						{
+							"answer": "2",
+							"label": "Dépendance inexistante",
+							"message": "Un lancer n'a aucun effet sur les suivants : les épreuves sont indépendantes."
+						},
+						{
+							"answer": "3",
+							"label": "Changement inexistant",
+							"message": "L'épreuve est la même à chaque fois : la probabilité ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ est une somme de numéros, elle ne compte pas combien de fois un évènement se produit.",
+					"$X$ ne suit pas une loi binomiale ; elle peut d'ailleurs dépasser ${{n}}$."
+				]
+			},
+			"hint": "Que mesure $X$ : combien de fois un évènement se produit, ou autre chose ?"
+		},
+		{
+			"statement": "On lance ${{n}}$ fois un dé équilibré. $X$ est le nombre de lancers qui **ne donnent pas** $6$.\n\n$X$ suit-elle une loi binomiale ?\n\n```choix\n- Oui.\n- Non : $X$ n'est pas un nombre de succès.\n- Non : les épreuves ne sont pas indépendantes.\n- Non : la probabilité du succès change d'une épreuve à l'autre.\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Succès non reconnu",
+							"message": "Reformule : $X$ compte combien de fois un même évènement se produit."
+						},
+						{
+							"answer": "2",
+							"label": "Dépendance inexistante",
+							"message": "Un lancer n'a aucun effet sur les suivants : les épreuves sont indépendantes."
+						},
+						{
+							"answer": "3",
+							"label": "Changement inexistant",
+							"message": "L'épreuve est la même à chaque fois : la probabilité ne change pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On peut appeler succès « ne pas obtenir $6$ » : sa probabilité est $\\dfrac{5}{6}$ à chaque lancer.",
+					"$X$ compte ces succès dans ${{n}}$ épreuves indépendantes : $X$ suit la loi $\\mathcal{B}\\left({{n}}\\,;\\dfrac{5}{6}\\right)$."
+				]
+			},
+			"hint": "Que mesure $X$ : combien de fois un évènement se produit, ou autre chose ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une loi binomiale compte les succès : que mesure $X$ ici ?"
+			}
+		},
+		{
+			"description": "Dépendance inexistante",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un lancer n'a aucun effet sur les suivants : les épreuves sont indépendantes."
+			}
+		},
+		{
+			"description": "Changement inexistant",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'épreuve est la même à chaque fois : la probabilité ne change pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Loi acceptée à tort",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une loi binomiale compte les succès : que mesure $X$ ici ?"
+			}
+		},
+		{
+			"description": "Dépendance inexistante",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un lancer n'a aucun effet sur les suivants : les épreuves sont indépendantes."
+			}
+		},
+		{
+			"description": "Changement inexistant",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'épreuve est la même à chaque fois : la probabilité ne change pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès non reconnu",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Reformule : $X$ compte combien de fois un même évènement se produit."
+			}
+		},
+		{
+			"description": "Dépendance inexistante",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un lancer n'a aucun effet sur les suivants : les épreuves sont indépendantes."
+			}
+		},
+		{
+			"description": "Changement inexistant",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'épreuve est la même à chaque fois : la probabilité ne change pas."
+			}
+		}
+	]
+}

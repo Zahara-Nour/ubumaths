@@ -1,0 +1,409 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-506"
+	},
+	"title": "Compléter l'arbre d'épreuves qui ne sont pas indépendantes : cas 2",
+	"description": "Tirages sans remise.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{n}}$ boules noires. On tire deux boules, l'une après l'autre, **sans remise**. On note $R$ « la boule est rouge » et $N$ « la boule est noire ».\n\n```probtree\nR:x\n  R:y\n  N:?\nN:?\n  R:z\n  N:t\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$x=?$\n\n$y=?$\n\n$z=?$\n\n$t=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..8"
+				},
+				{
+					"name": "n",
+					"expression": "3..8"
+				}
+			],
+			"conditions": ["r != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r/(r+n)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r/n}}",
+							"label": "Rouges sur noires",
+							"message": "Divise par le nombre total de boules, pas par le nombre de noires."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(r-1)/(r+n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(r-1)/(r+n)}}",
+							"label": "Total inchangé",
+							"message": "Il reste un élément de moins : le nombre total change aussi."
+						},
+						{
+							"answer": "{{eval:r/(r+n)}}",
+							"label": "Avec remise",
+							"message": "Le premier tirage est sans remise : il change ce qui reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r/(r+n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(r-1)/(r+n-1)}}",
+							"label": "Rouge retirée",
+							"message": "La première boule était noire : toutes les rouges sont encore là."
+						},
+						{
+							"answer": "{{eval:r/(r+n)}}",
+							"label": "Avec remise",
+							"message": "Le premier tirage est sans remise : il change ce qui reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(n-1)/(r+n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n-1)/(r+n)}}",
+							"label": "Total inchangé",
+							"message": "Il reste un élément de moins : le nombre total change aussi."
+						},
+						{
+							"answer": "{{eval:n/(r+n)}}",
+							"label": "Avec remise",
+							"message": "Le premier tirage est sans remise : il change ce qui reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier tirage : ${{r}}$ rouges parmi ${{eval:r+n}}$ boules, $x={{eval:r/(r+n)}}$.",
+					"Après une rouge, il reste ${{eval:r-1}}$ rouges parmi ${{eval:r+n-1}}$ boules : $y={{eval:(r-1)/(r+n-1)}}$.",
+					"Après une noire, il reste ${{r}}$ rouges et ${{eval:n-1}}$ noires parmi ${{eval:r+n-1}}$ boules : $z={{eval:r/(r+n-1)}}$ et $t={{eval:(n-1)/(r+n-1)}}$."
+				]
+			},
+			"hint": "Après le premier tirage, que reste-t-il dans l'urne ?"
+		},
+		{
+			"statement": "Un club compte ${{r}}$ filles et ${{n}}$ garçons. On tire au sort trois membres, l'un après l'autre ; un même membre n'est pas tiré deux fois. On note $F$ « c'est une fille » et $G$ « c'est un garçon ».\n\n```probtree\nF:?\n  F:x\n    F:?\n    G:?\n  G:?\n    F:y\n    G:?\nG:?\n  F:z\n    F:?\n    G:?\n  G:?\n    F:?\n    G:t\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$x=?$\n\n$y=?$\n\n$z=?$\n\n$t=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..8"
+				},
+				{
+					"name": "n",
+					"expression": "4..8"
+				}
+			],
+			"conditions": ["r != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(r-1)/(r+n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(r-1)/(r+n)}}",
+							"label": "Total inchangé",
+							"message": "Il reste un élément de moins : le nombre total change aussi."
+						},
+						{
+							"answer": "{{eval:r/(r+n)}}",
+							"label": "Avec remise",
+							"message": "Le premier tirage est sans remise : il change ce qui reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(r-1)/(r+n-2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(r-1)/(r+n-1)}}",
+							"label": "Un seul tirage retiré",
+							"message": "Deux membres ont déjà été tirés : il en reste deux de moins."
+						},
+						{
+							"answer": "{{eval:(r-2)/(r+n-2)}}",
+							"label": "Deux filles retirées",
+							"message": "Une seule fille a déjà été tirée : suis le chemin depuis le début."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r/(r+n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(r-1)/(r+n-1)}}",
+							"label": "Fille retirée",
+							"message": "Le premier membre était un garçon : toutes les filles sont encore là."
+						},
+						{
+							"answer": "{{eval:r/(r+n)}}",
+							"label": "Avec remise",
+							"message": "Le premier tirage est sans remise : il change ce qui reste."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(n-2)/(r+n-2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n-1)/(r+n-2)}}",
+							"label": "Un seul garçon retiré",
+							"message": "Sur ce chemin, deux garçons ont déjà été tirés."
+						},
+						{
+							"answer": "{{eval:n/(r+n)}}",
+							"label": "Avec remise",
+							"message": "Le premier tirage est sans remise : il change ce qui reste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x$ : une fille est déjà tirée, il en reste ${{eval:r-1}}$ parmi ${{eval:r+n-1}}$ membres. $x={{eval:(r-1)/(r+n-1)}}$.",
+					"$y$ : une fille et un garçon sont tirés, il reste ${{eval:r-1}}$ filles parmi ${{eval:r+n-2}}$. $y={{eval:(r-1)/(r+n-2)}}$.",
+					"$z$ : un garçon est tiré, il reste ${{r}}$ filles parmi ${{eval:r+n-1}}$. $z={{eval:r/(r+n-1)}}$.",
+					"$t$ : deux garçons sont tirés, il en reste ${{eval:n-2}}$ parmi ${{eval:r+n-2}}$. $t={{eval:(n-2)/(r+n-2)}}$."
+				]
+			},
+			"hint": "Suis le chemin depuis le début : qui a déjà été tiré ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{9}", "\\frac{1}{2}", "\\frac{5}{8}", "\\frac{3}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rouges sur noires",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{4}", "\\frac{1}{2}", "\\frac{5}{8}", "\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par le nombre total de boules, pas par le nombre de noires."
+			}
+		},
+		{
+			"description": "Total inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{9}", "\\frac{4}{9}", "\\frac{5}{8}", "\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste un élément de moins : le nombre total change aussi."
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{9}", "\\frac{5}{9}", "\\frac{5}{8}", "\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier tirage est sans remise : il change ce qui reste."
+			}
+		},
+		{
+			"description": "Rouge retirée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{9}", "\\frac{1}{2}", "\\frac{1}{2}", "\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première boule était noire : toutes les rouges sont encore là."
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{9}", "\\frac{1}{2}", "\\frac{5}{9}", "\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier tirage est sans remise : il change ce qui reste."
+			}
+		},
+		{
+			"description": "Total inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{9}", "\\frac{1}{2}", "\\frac{5}{8}", "\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste un élément de moins : le nombre total change aussi."
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{9}", "\\frac{1}{2}", "\\frac{5}{8}", "\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier tirage est sans remise : il change ce qui reste."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{4}{9}", "\\frac{1}{2}", "\\frac{4}{9}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total inchangé",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["\\frac{4}{11}", "\\frac{4}{9}", "\\frac{1}{2}", "\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste un élément de moins : le nombre total change aussi."
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["\\frac{5}{11}", "\\frac{4}{9}", "\\frac{1}{2}", "\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier tirage est sans remise : il change ce qui reste."
+			}
+		},
+		{
+			"description": "Un seul tirage retiré",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{2}{5}", "\\frac{1}{2}", "\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux membres ont déjà été tirés : il en reste deux de moins."
+			}
+		},
+		{
+			"description": "Deux filles retirées",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{1}{3}", "\\frac{1}{2}", "\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une seule fille a déjà été tirée : suis le chemin depuis le début."
+			}
+		},
+		{
+			"description": "Fille retirée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{4}{9}", "\\frac{2}{5}", "\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier membre était un garçon : toutes les filles sont encore là."
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{4}{9}", "\\frac{5}{11}", "\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier tirage est sans remise : il change ce qui reste."
+			}
+		},
+		{
+			"description": "Un seul garçon retiré",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{4}{9}", "\\frac{1}{2}", "\\frac{5}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur ce chemin, deux garçons ont déjà été tirés."
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 1,
+			"variables": {
+				"r": "5",
+				"n": "6"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{4}{9}", "\\frac{1}{2}", "\\frac{6}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier tirage est sans remise : il change ce qui reste."
+			}
+		}
+	]
+}

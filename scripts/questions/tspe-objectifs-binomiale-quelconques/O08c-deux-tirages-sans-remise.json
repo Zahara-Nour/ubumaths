@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "TSPE-615"
+	},
+	"title": "Probabilités totales : cas 3",
+	"description": "Deux tirages sans remise, même couleur ou couleurs différentes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules blanches. On tire deux boules, l'une après l'autre, **sans remise**. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que les deux boules soient de la **même couleur** est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["r != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(r*(r-1)+b*(b-1))/((r+b)*(r+b-1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(r^2+b^2)/(r+b)^2}}",
+							"label": "Avec remise",
+							"message": "Sans remise, il reste une boule de moins au second tirage."
+						},
+						{
+							"answer": "{{eval:r*(r-1)/((r+b)*(r+b-1))}}",
+							"label": "Rouges seules",
+							"message": "Deux chemins conviennent : deux rouges, ou deux blanches."
+						},
+						{
+							"answer": "{{eval:2*r*b/((r+b)*(r+b-1))}}",
+							"label": "Couleurs différentes",
+							"message": "C'est la probabilité d'obtenir deux couleurs différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux rouges : $\\dfrac{ {{r}} }{ {{eval:r+b}} }\\times\\dfrac{ {{eval:r-1}} }{ {{eval:r+b-1}} }={{eval:r*(r-1)/((r+b)*(r+b-1))}}$. Deux blanches : $\\dfrac{ {{b}} }{ {{eval:r+b}} }\\times\\dfrac{ {{eval:b-1}} }{ {{eval:r+b-1}} }={{eval:b*(b-1)/((r+b)*(r+b-1))}}$.",
+					"On additionne : ${{eval:(r*(r-1)+b*(b-1))/((r+b)*(r+b-1))}}$."
+				]
+			},
+			"hint": "Quels chemins donnent deux boules de la même couleur ?"
+		},
+		{
+			"statement": "Un tiroir contient ${{r}}$ chaussettes noires et ${{b}}$ chaussettes grises. Dans le noir, Léo en prend deux au hasard, l'une après l'autre. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité que les deux chaussettes soient de **couleurs différentes** est $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["r != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*r*b/((r+b)*(r+b-1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r*b/((r+b)*(r+b-1))}}",
+							"label": "Un seul chemin",
+							"message": "Deux chemins conviennent : noire puis grise, ou grise puis noire."
+						},
+						{
+							"answer": "{{eval:2*r*b/(r+b)^2}}",
+							"label": "Avec remise",
+							"message": "La première chaussette n'est pas remise : il en reste une de moins."
+						},
+						{
+							"answer": "{{eval:(r*(r-1)+b*(b-1))/((r+b)*(r+b-1))}}",
+							"label": "Même couleur",
+							"message": "C'est la probabilité d'obtenir deux chaussettes de la même couleur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Noire puis grise : $\\dfrac{ {{r}} }{ {{eval:r+b}} }\\times\\dfrac{ {{b}} }{ {{eval:r+b-1}} }={{eval:r*b/((r+b)*(r+b-1))}}$. Grise puis noire : $\\dfrac{ {{b}} }{ {{eval:r+b}} }\\times\\dfrac{ {{r}} }{ {{eval:r+b-1}} }={{eval:r*b/((r+b)*(r+b-1))}}$.",
+					"On additionne : ${{eval:2*r*b/((r+b)*(r+b-1))}}$."
+				]
+			},
+			"hint": "Quels chemins donnent deux couleurs différentes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "3"
+			},
+			"answers": ["\\frac{13}{28}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "3"
+			},
+			"answers": ["\\frac{17}{32}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans remise, il reste une boule de moins au second tirage."
+			}
+		},
+		{
+			"description": "Rouges seules",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "3"
+			},
+			"answers": ["\\frac{5}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux chemins conviennent : deux rouges, ou deux blanches."
+			}
+		},
+		{
+			"description": "Couleurs différentes",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"b": "3"
+			},
+			"answers": ["\\frac{15}{28}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'obtenir deux couleurs différentes."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "2"
+			},
+			"answers": ["\\frac{8}{15}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "2"
+			},
+			"answers": ["\\frac{4}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux chemins conviennent : noire puis grise, ou grise puis noire."
+			}
+		},
+		{
+			"description": "Avec remise",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "2"
+			},
+			"answers": ["\\frac{4}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première chaussette n'est pas remise : il en reste une de moins."
+			}
+		},
+		{
+			"description": "Même couleur",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"b": "2"
+			},
+			"answers": ["\\frac{7}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'obtenir deux chaussettes de la même couleur."
+			}
+		}
+	]
+}
