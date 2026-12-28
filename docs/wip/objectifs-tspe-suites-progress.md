@@ -12,11 +12,11 @@ status: étape 4, fichier des objectifs prêt, à écrire en prod par David
   publiés le même jour. Étape 4 : `scripts/objectifs/chapitres/T_SPE-suites.json`, 30 objectifs, simulation à 0 refus.
 - **Prochaine action** : une fois les objectifs écrits, vérifier en base (30, cinq groupes, section « Les exercices »),
   relancer le script sans `--publier` (« conformes »), puis étape 5.
-- **En attente de David** : (1) écrire les objectifs, `creer-objectifs-chapitre.ts --publier`, après le merge ;
+- **En attente de David** : (1) écrire les objectifs, `creer-objectifs-chapitre.ts --publier` (#4770 mergée) ;
   (2) son accord pour retirer les sept séries en double, § « Étape 5 ».
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites-fichier`, retiré au merge.
+- **Worktree** : aucun (retiré au merge de #4770).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
