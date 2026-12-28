@@ -8,14 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28 (28 objectifs, 71 modèles neufs). Étape 3 : les 71 modèles
-  sont écrits et contrôlés (specs, sonde des solides, photos, essai réel en base locale), pas encore en prod.
-- **Prochaine action** : après le merge des fichiers, commandes `create-questions … --publier` données à David (chemin
-  absolu du worktree de la suite), puis ids commités, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant le merge.
+- **État** : étape 3, les 71 modèles sont mergés (#4795), contrôlés, simulation en prod sans refus ; pas encore en base.
+- **Prochaine action** : dès que David a créé les brouillons, commiter les ids écrits dans les fichiers de CE worktree,
+  générer la migration de rangement (`scripts/questions/migration-rangement.ts`, les 6 dossiers), PR, puis donner les
+  adresses de relecture dans `/dev/modeles`. Ensuite étape 4 (fichier des objectifs).
+- **En attente de David** : la commande `create-questions … --publier` sur les 6 dossiers (chemins absolus).
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [vecteurs de l'espace](../archive/wip/objectifs-tspe-vecteurs-de-l-espace-progress.md).
