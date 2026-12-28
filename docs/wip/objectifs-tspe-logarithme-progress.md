@@ -1,16 +1,17 @@
 ---
 title: Objectifs du chapitre « Logarithme » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 2 (paquets)
+status: en cours, étape 3 (écriture des modèles)
 ---
 
 # Objectifs du chapitre « Ramener l'immense à l'échelle humaine : la fonction logarithme » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 27 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : dès que les paquets de « Résoudre un problème » sont validés, étape 3 : écrire les modèles du groupe « Calculer avec ln ».
-- **En attente de David** : la validation des paquets de « Résoudre un problème » (étape 2, dernier groupe).
+- **État** : liste de 27 objectifs et paquets des cinq groupes validés par David le 2026-12-28 ; 71 modèles à créer,
+  aucun écrit.
+- **Prochaine action** : étape 3, écrire les 13 modèles du groupe « Calculer avec ln », puis les quatre autres groupes.
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
   sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-logarithme`, branche `feat/objectifs-tspe-logarithme`.
@@ -215,7 +216,8 @@ Niveaux : `e49adb14` n'a que le niveau Tle complémentaires (déjà dans deux s�
 seule variation avec ln). Niveaux : `ae42147e`, `00290647` et `447167a7` n'ont que le niveau Tle complémentaires (déjà dans des
 séries du chapitre). La v4 de `7f13ca89` demande déjà les limites, une croissance comparée étant admise.
 
-**Résoudre un problème : PROPOSÉ le 2026-12-28, pas encore validé.** 10 modèles à créer, 71 en tout.
+**Résoudre un problème : validé par David le 2026-12-28**, formule de l'objectif 27 écrite avec ln comprise. 10 modèles à
+créer, 71 en tout.
 
 24. Durée dans une évolution exponentielle
     - M'entraîner : `28ede1b8`, `28359b03`.
