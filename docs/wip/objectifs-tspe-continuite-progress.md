@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Parcourir sans rupture » (Tle spé)
 date: 2026-12-28
-status: étape 3, 48 modèles à écrire
+status: étape 3, 48 modèles écrits, brouillons à créer en prod
 ---
 
 # Objectifs du chapitre « Parcourir sans rupture : la continuité » (Tle spé)
@@ -10,10 +10,12 @@ status: étape 3, 48 modèles à écrire
 
 _Mis à jour le 2026-12-28._
 
-- **État** : liste de 18 objectifs et paquets des quatre groupes validés par David le 2026-12-28. Aucun modèle neuf écrit.
-- **Prochaine action** : étape 3, écrire les 48 modèles neufs (10, 15, 11, 12), un groupe à la fois, en commençant par
-  « Reconnaître une fonction continue ». Lire d'abord « Étape 3 » en bas de ce journal.
-- **En attente de David** : rien.
+- **État** : étape 3, les 48 modèles neufs sont écrits (10, 15, 11, 12), contrôles verts, énoncés vus à l'écran (format
+  téléphone, base locale). PR des fichiers : voir `gh pr list --search "head:feat/objectifs-tspe-continuite" --state all`.
+- **Prochaine action** : une fois la PR mergée, David crée les brouillons en prod (4 commandes, § Étape 3) ; puis je commite
+  les `id` écrits dans les fichiers, migration de rangement (nœud et point : champ `rangement` de chaque fichier), adresses
+  de relecture dans `/dev/modeles`.
+- **En attente de David** : les 4 commandes de création des brouillons, après le merge.
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
@@ -169,14 +171,32 @@ en Tle complémentaires : repris tel quel. `3603141b` n'est pas pris : sa v3 por
     - M'entraîner : `ed95b1fe`, et les deux modèles neufs.
     - Me tester, à créer : suite croissante majorée ; suite décroissante minorée.
 
-## Étape 3 : les modèles neufs (à écrire)
+## Étape 3 : les modèles neufs (écrits le 2026-12-28)
 
-- Gabarit : le générateur du chapitre « Limites », `docs/wip/questions/objectifs-tspe-limites/` (un script par groupe,
-  `specs.sh`). Dossiers `scripts/questions/tspe-objectifs-continuite-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json`.
-- Courbes avec saut, points pleins et creux : s'inspirer de `10393ff9` (`idees-tle-continuite-combinatoire-publies/`) ;
-  courbe et droite y = x : `667a3618`. À vérifier avant d'écrire : un point isolé (O1), une courbe **sans** l'escalier (O15).
-- Objectif 5 : ne pas donner de formule quand la réponse est « au moins une » ; avec elle, « exactement une » pourrait être
-  vraie aussi.
-- Objectif 8 : vérifier que `answerKind: intervalles` accepte une réunion avec un nombre isolé, comme {m} ∪ [L ; +∞[.
-- Objectif 12 : vérifier que α est accepté comme borne d'un tableau de signes et d'un intervalle.
-- Objectif 7 et 18 : dérivée jamais donnée, et jamais de dérivée d'une composée ; aucun logarithme.
+Générateurs : `docs/wip/questions/objectifs-tspe-continuite/` (`g1.py` à `g4.py`, `lib.py`) ; ne jamais corriger un JSON à la
+main. Après un changement : `python3 gN.py`, `./specs.sh <groupe>`, `python3 msgs.py`, relancer les deux, puis prettier.
+
+| Groupe        | Objectifs | Modèles |
+| ------------- | --------- | ------- |
+| `reconnaitre` | 1 à 4     | 10      |
+| `compter`     | 5 à 9     | 15      |
+| `encadrer`    | 10 à 13   | 11      |
+| `suites`      | 14 à 18   | 12      |
+
+Commandes de David, depuis le dépôt principal à jour, une par groupe :
+`pnpm tsx scripts/create-questions.ts --dir scripts/questions/tspe-objectifs-continuite-<groupe> --publier`
+(`--publier` écrit les modèles, en brouillon). Le script écrit l'`id` dans chaque fichier : à commiter.
+
+Contrôles : specs toutes vertes, sonde des courbes sans problème sur `reconnaitre`, `compter` et `suites` (aucune courbe
+dans `encadrer`), énoncés des 48 modèles regardés à l'écran avec un tirage par variation. **Pas vus à l'écran** : les
+corrections, les coups de pouce et les messages d'erreur (textes relus en partie seulement).
+
+Constats :
+
+- α n'est **pas** accepté comme borne d'une réponse `answerKind: intervalles` ; il l'est dans un tableau de signes. D'où des
+  choix d'intervalles dans l'objectif 12.
+- Un tableau de variations n'a pas d'écriture pour une valeur au milieu d'une flèche (`middle` efface les flèches, specs
+  vertes) : la donner dans une phrase, « De plus, f(a) = … » (objectif 16).
+- Point isolé d'une courbe : deux morceaux ouverts et `points: A(a ; y)` ; l'intervalle `[a ; a]` est refusé.
+- `answerKind: intervalles` accepte une réunion avec un nombre isolé (objectif 8).
+- 48 brouillons d'essai sont dans la base **locale**, avec d'autres `id` que ceux de la prod.
