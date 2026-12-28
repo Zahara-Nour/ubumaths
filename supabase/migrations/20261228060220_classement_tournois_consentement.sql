@@ -18,8 +18,8 @@
 --
 -- ROLLBACK :
 --   · vue et policy : rejouer celles de 20260616220000_baseline_schema.sql (ALTER POLICY) ;
---   · shares_tournament : rejouer 20260902105000_security_frontier_hardening.sql, avec
---     SET search_path = public, pg_temp ;
+--   · shares_tournament : rejouer le SEUL bloc M21 de 20260902105000_security_frontier_hardening.sql
+--     (le reste du fichier est dépassé), avec SET search_path = public, pg_temp ;
 --   · puis DROP FUNCTION public.i_have_full_access();
 -- ============================================================================
 

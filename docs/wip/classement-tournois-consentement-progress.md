@@ -10,8 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-28, avant la PR._
 
-- **État** : route, page et migration `20261228060220` écrites, tests rouges puis verts. Suite de #4721.
-- **Prochaine action** : revues, PR, merge sur CI verte, puis `db:migrate` depuis `main`.
+- **État** : route, page et migration `20261228060220` écrites, tests rouges puis verts, page
+  vue à l'écran avec et sans consentement, revues faites (rien de bloquant). Suite de #4721.
+- **Prochaine action** : PR ouverte, merge sur CI verte, puis `db:migrate` depuis `main`.
 - **En attente de David** : rien.
 - **Pièges** : `db:migrate` pousse toutes les migrations en attente, lister avant.
 - **Worktree / branche** : `../ubumaths-wt-classement-tournois-consentement`,

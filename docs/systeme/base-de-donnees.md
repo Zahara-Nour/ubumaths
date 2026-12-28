@@ -225,7 +225,8 @@ Accès :
 
 - **Élève** : lit son profil, ses adhésions, ses classes, et les adhésions des classes **actives** où
   il est actif (`is_classmate`). Il lit le profil d'un autre élève seulement s'il est ami, camarade,
-  demandeur d'amitié en attente ou co-participant d'un tournoi. Il modifie son profil sans pouvoir
+  demandeur d'amitié en attente ou co-participant d'un tournoi (ce dernier cas : consentement parental
+  valide requis). Il modifie son profil sans pouvoir
   changer son `role`, son `status` ni son `school_id`, ni augmenter ses `gidouilles` ou son `bonus`,
   ni toucher à son avatar (voir « Avatar » ci-dessous), à `is_test`, à son niveau (`grade`), à
   `class_ids`, à ses cartes VIP ni aux champs de consentement
