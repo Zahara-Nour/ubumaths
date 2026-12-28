@@ -1,0 +1,687 @@
+{
+	"id": "4431832d-d125-442d-8fe2-1fb15a2e6459",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-338"
+	},
+	"title": "Lire sur une figure les coordonnées d'un vecteur dans une base : cas 2",
+	"description": "Base qui contient une diagonale.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AB, AC, AE\n```\n\nDans la base $(\\overrightarrow{AB},\\,\\overrightarrow{AC},\\,\\overrightarrow{AE})$, le vecteur $\\overrightarrow{AH}$ a pour coordonnées :\n\n$(?\\,;\\,?\\,;\\,?)$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AC}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{AH}=\\overrightarrow{AD}+\\overrightarrow{DH}$.",
+					"$\\overrightarrow{DH}=\\overrightarrow{AE}$.",
+					"$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$, donc $\\overrightarrow{AD}=\\overrightarrow{AC}-\\overrightarrow{AB}$.",
+					"Donc $\\overrightarrow{AH}=-\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AE}$.",
+					"Les coordonnées de $\\overrightarrow{AH}$ sont $\\textcolor{{{color:primary.0}}}{ (-1\\,;\\,1\\,;\\,1) }$."
+				]
+			},
+			"hint": "Écris ce vecteur en fonction des trois vecteurs de la base : ses coordonnées sont les coefficients, dans l'ordre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: AC, AD, AE\n```\n\nDans la base $(\\overrightarrow{AC},\\,\\overrightarrow{AD},\\,\\overrightarrow{AE})$, le vecteur $\\overrightarrow{DF}$ a pour coordonnées :\n\n$(?\\,;\\,?\\,;\\,?)$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AC}$."
+						},
+						{
+							"answer": "-2",
+							"label": "Ordre des coordonnées",
+							"message": "Les coordonnées suivent l'ordre des vecteurs de la base."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "1",
+							"label": "Ordre des coordonnées",
+							"message": "Les coordonnées suivent l'ordre des vecteurs de la base."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "-2",
+							"label": "Ordre des coordonnées",
+							"message": "Les coordonnées suivent l'ordre des vecteurs de la base."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{DF}=\\overrightarrow{DA}+\\overrightarrow{AB}+\\overrightarrow{BF}$.",
+					"$\\overrightarrow{DA}=-\\overrightarrow{AD}$ et $\\overrightarrow{BF}=\\overrightarrow{AE}$.",
+					"$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$, donc $\\overrightarrow{AB}=\\overrightarrow{AC}-\\overrightarrow{AD}$.",
+					"Donc $\\overrightarrow{DF}=\\overrightarrow{AC}-2\\overrightarrow{AD}+\\overrightarrow{AE}$.",
+					"Les coordonnées de $\\overrightarrow{DF}$ sont $\\textcolor{{{color:primary.0}}}{ (1\\,;\\,-2\\,;\\,1) }$."
+				]
+			},
+			"hint": "Écris ce vecteur en fonction des trois vecteurs de la base : ses coordonnées sont les coefficients, dans l'ordre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AB, AD, AF\n```\n\nDans la base $(\\overrightarrow{AB},\\,\\overrightarrow{AD},\\,\\overrightarrow{AF})$, le vecteur $\\overrightarrow{BG}$ a pour coordonnées :\n\n$(?\\,;\\,?\\,;\\,?)$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AF}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{BG}=\\overrightarrow{BC}+\\overrightarrow{CG}$.",
+					"$\\overrightarrow{BC}=\\overrightarrow{AD}$ et $\\overrightarrow{CG}=\\overrightarrow{AE}$.",
+					"$\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{AE}$, donc $\\overrightarrow{AE}=\\overrightarrow{AF}-\\overrightarrow{AB}$.",
+					"Donc $\\overrightarrow{BG}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AF}$.",
+					"Les coordonnées de $\\overrightarrow{BG}$ sont $\\textcolor{{{color:primary.0}}}{ (-1\\,;\\,1\\,;\\,1) }$."
+				]
+			},
+			"hint": "Écris ce vecteur en fonction des trois vecteurs de la base : ses coordonnées sont les coefficients, dans l'ordre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AB, AH, AE\n```\n\nDans la base $(\\overrightarrow{AB},\\,\\overrightarrow{AH},\\,\\overrightarrow{AE})$, le vecteur $\\overrightarrow{FD}$ a pour coordonnées :\n\n$(?\\,;\\,?\\,;\\,?)$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "-2",
+							"label": "Ordre des coordonnées",
+							"message": "Les coordonnées suivent l'ordre des vecteurs de la base."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AH}$."
+						},
+						{
+							"answer": "-2",
+							"label": "Ordre des coordonnées",
+							"message": "Les coordonnées suivent l'ordre des vecteurs de la base."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "-1",
+							"label": "Ordre des coordonnées",
+							"message": "Les coordonnées suivent l'ordre des vecteurs de la base."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{FD}=\\overrightarrow{FB}+\\overrightarrow{BA}+\\overrightarrow{AD}$.",
+					"$\\overrightarrow{FB}=-\\overrightarrow{AE}$ et $\\overrightarrow{BA}=-\\overrightarrow{AB}$.",
+					"$\\overrightarrow{AH}=\\overrightarrow{AD}+\\overrightarrow{AE}$, donc $\\overrightarrow{AD}=\\overrightarrow{AH}-\\overrightarrow{AE}$.",
+					"Donc $\\overrightarrow{FD}=-\\overrightarrow{AB}+\\overrightarrow{AH}-2\\overrightarrow{AE}$.",
+					"Les coordonnées de $\\overrightarrow{FD}$ sont $\\textcolor{{{color:primary.0}}}{ (-1\\,;\\,1\\,;\\,-2) }$."
+				]
+			},
+			"hint": "Écris ce vecteur en fonction des trois vecteurs de la base : ses coordonnées sont les coefficients, dans l'ordre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AB, AD, AG\n```\n\nDans la base $(\\overrightarrow{AB},\\,\\overrightarrow{AD},\\,\\overrightarrow{AG})$, le vecteur $\\overrightarrow{AE}$ a pour coordonnées :\n\n$(?\\,;\\,?\\,;\\,?)$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AG}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$, donc $\\overrightarrow{AE}=\\overrightarrow{AG}-\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"Donc $\\overrightarrow{AE}=-\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AG}$.",
+					"Les coordonnées de $\\overrightarrow{AE}$ sont $\\textcolor{{{color:primary.0}}}{ (-1\\,;\\,-1\\,;\\,1) }$."
+				]
+			},
+			"hint": "Écris ce vecteur en fonction des trois vecteurs de la base : ses coordonnées sont les coefficients, dans l'ordre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: AB, AC, AE\n```\n\nDans la base $(\\overrightarrow{AB},\\,\\overrightarrow{AC},\\,\\overrightarrow{AE})$, le vecteur $\\overrightarrow{EC}$ a pour coordonnées :\n\n$(?\\,;\\,?\\,;\\,?)$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vecteur en trop",
+							"message": "$\\overrightarrow{AB}$ ne sert pas ici : cette coordonnée est $0$."
+						},
+						{
+							"answer": "-1",
+							"label": "Ordre des coordonnées",
+							"message": "Les coordonnées suivent l'ordre des vecteurs de la base."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AC}$."
+						},
+						{
+							"answer": "0",
+							"label": "Ordre des coordonnées",
+							"message": "Les coordonnées suivent l'ordre des vecteurs de la base."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "0",
+							"label": "Ordre des coordonnées",
+							"message": "Les coordonnées suivent l'ordre des vecteurs de la base."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\overrightarrow{EC}=\\overrightarrow{EA}+\\overrightarrow{AB}+\\overrightarrow{BC}$.",
+					"$\\overrightarrow{EA}=-\\overrightarrow{AE}$ et $\\overrightarrow{BC}=\\overrightarrow{AD}$.",
+					"$\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}$, donc $\\overrightarrow{AD}=\\overrightarrow{AC}-\\overrightarrow{AB}$.",
+					"Donc $\\overrightarrow{EC}=\\overrightarrow{AC}-\\overrightarrow{AE}$.",
+					"Les coordonnées de $\\overrightarrow{EC}$ sont $\\textcolor{{{color:primary.0}}}{ (0\\,;\\,1\\,;\\,-1) }$."
+				]
+			},
+			"hint": "Écris ce vecteur en fonction des trois vecteurs de la base : ses coordonnées sont les coefficients, dans l'ordre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-1", "1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-1", "1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "Ordre des coordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-2", "-2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées suivent l'ordre des vecteurs de la base."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Ordre des coordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées suivent l'ordre des vecteurs de la base."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Ordre des coordonnées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées suivent l'ordre des vecteurs de la base."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AF}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Ordre des coordonnées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées suivent l'ordre des vecteurs de la base."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "-1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AH}$."
+			}
+		},
+		{
+			"description": "Ordre des coordonnées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "-2", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées suivent l'ordre des vecteurs de la base."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Ordre des coordonnées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées suivent l'ordre des vecteurs de la base."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1", "-1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AG}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "1", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteur en trop",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AB}$ ne sert pas ici : cette coordonnée est $0$."
+			}
+		},
+		{
+			"description": "Ordre des coordonnées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-1", "1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées suivent l'ordre des vecteurs de la base."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "Ordre des coordonnées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "0", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées suivent l'ordre des vecteurs de la base."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Ordre des coordonnées",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées suivent l'ordre des vecteurs de la base."
+			}
+		}
+	]
+}

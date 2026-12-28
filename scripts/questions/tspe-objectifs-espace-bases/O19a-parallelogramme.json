@@ -1,0 +1,500 @@
+{
+	"id": "55b4b8bc-0a35-4652-b91e-4da883b7c42f",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coordonnées",
+		"point": "TSPE-332"
+	},
+	"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 1",
+	"description": "Sommet d'un parallélogramme.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}}\\,;\\,{{eval:az}})$, $B({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$ et $C({{eval:ax+u+r}}\\,;\\,{{eval:ay+v+s}}\\,;\\,{{eval:az+w+t}})$.\n\nLe quadrilatère $ABCD$ est un parallélogramme quand $D$ a pour coordonnées :\n\n$D(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax+r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ax+2*u+r}}",
+							"label": "Ordre des sommets",
+							"message": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ay+s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ay+2*v+s}}",
+							"label": "Ordre des sommets",
+							"message": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:az+t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:az+2*w+t}}",
+							"label": "Ordre des sommets",
+							"message": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABCD$ est un parallélogramme : $\\overrightarrow{AD}=\\overrightarrow{BC}$.",
+					"$\\overrightarrow{BC}\\begin{pmatrix}{{eval:r}}\\\\{{eval:s}}\\\\{{eval:t}}\\end{pmatrix}$ : on ajoute ces coordonnées à celles de $A$.",
+					"Donc $D\\textcolor{{{color:primary.0}}}{ ({{eval:ax+r}}\\,;\\,{{eval:ay+s}}\\,;\\,{{eval:az+t}}) }$."
+				]
+			},
+			"hint": "Fais un schéma, puis écris deux côtés opposés comme des vecteurs égaux."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}}\\,;\\,{{eval:az}})$, $B({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$ et $D({{eval:ax+r}}\\,;\\,{{eval:ay+s}}\\,;\\,{{eval:az+t}})$.\n\nLe quadrilatère $ABCD$ est un parallélogramme quand $C$ a pour coordonnées :\n\n$C(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax+u+r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ax-u+r}}",
+							"label": "Ordre des sommets",
+							"message": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ay+v+s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ay-v+s}}",
+							"label": "Ordre des sommets",
+							"message": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:az+w+t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:az-w+t}}",
+							"label": "Ordre des sommets",
+							"message": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$ABCD$ est un parallélogramme : $\\overrightarrow{BC}=\\overrightarrow{AD}$.",
+					"$\\overrightarrow{AD}\\begin{pmatrix}{{eval:r}}\\\\{{eval:s}}\\\\{{eval:t}}\\end{pmatrix}$ : on ajoute ces coordonnées à celles de $B$.",
+					"Donc $C\\textcolor{{{color:primary.0}}}{ ({{eval:ax+u+r}}\\,;\\,{{eval:ay+v+s}}\\,;\\,{{eval:az+w+t}}) }$."
+				]
+			},
+			"hint": "Fais un schéma, puis écris deux côtés opposés comme des vecteurs égaux."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["4", "-4", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["8", "-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["4", "-2", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["4", "-4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-9", "9", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-11", "9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-9", "15", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-9", "9", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["6", "-3", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "-3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["6", "-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["6", "-3", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-10", "12", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-8", "12", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-10", "6", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		},
+		{
+			"description": "Ordre des sommets",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-10", "12", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'ordre des sommets : fais le tour du quadrilatère."
+			}
+		}
+	]
+}

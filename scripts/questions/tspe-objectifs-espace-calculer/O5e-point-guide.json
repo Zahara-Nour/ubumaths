@@ -1,0 +1,456 @@
+{
+	"id": "b3308b23-c75b-4034-b84b-fb263a82c772",
+	"rangement": {
+		"noeud": "Géométrie > Espace > vecteurs de l'espace",
+		"point": "TSPE-327"
+	},
+	"title": "Trouver le point défini par une égalité de vecteurs : pas à pas",
+	"description": "Guidé : le trajet, puis le point.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nmarquer: arete AB, arete AE\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$. En partant de $A$, le vecteur $\\overrightarrow{AB}$ mène en :\n\n```choix\n- $B$\n- $E$\n- $F$\n```\n\nLe point $M$ est :\n\n```choix\n- le milieu de $[BF]$\n- le milieu de $[AE]$\n- le milieu de $[EF]$\n- le milieu de $[AB]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre arête",
+							"message": "$\\overrightarrow{AE}$ est l'autre vecteur."
+						},
+						{
+							"answer": "2",
+							"label": "Somme entière",
+							"message": "$\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{AE}$ : tu as déjà ajouté tout le second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Premier vecteur oublié",
+							"message": "Tu es parti de $A$ : il faut partir de $B$, où mène $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteurs échangés",
+							"message": "C'est la moitié de $\\overrightarrow{AE}$ qu'on ajoute, pas celle de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "3",
+							"label": "Second vecteur oublié",
+							"message": "Il faut aller jusqu'en $B$, puis ajouter la moitié de $\\overrightarrow{AE}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En partant de $A$, $\\overrightarrow{AB}$ mène en $B$.",
+					"$\\overrightarrow{AE}=\\overrightarrow{BF}$ : on ajoute la moitié de $\\overrightarrow{BF}$.",
+					"$M$ est $\\textcolor{{{color:primary.0}}}{ \\text{le milieu de }[BF] }$."
+				]
+			},
+			"hint": "Fais le trajet : le premier vecteur en entier, puis la moitié du second à partir du point où tu es."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nmarquer: arete AE, arete AB\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\overrightarrow{AE}+\\dfrac{1}{2}\\overrightarrow{AB}$. En partant de $A$, le vecteur $\\overrightarrow{AE}$ mène en :\n\n```choix\n- $E$\n- $B$\n- $F$\n```\n\nLe point $M$ est :\n\n```choix\n- le milieu de $[EF]$\n- le milieu de $[AB]$\n- le milieu de $[BF]$\n- le milieu de $[AE]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre arête",
+							"message": "$\\overrightarrow{AB}$ est l'autre vecteur."
+						},
+						{
+							"answer": "2",
+							"label": "Somme entière",
+							"message": "$\\overrightarrow{AF}=\\overrightarrow{AE}+\\overrightarrow{AB}$ : tu as déjà ajouté tout le second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Premier vecteur oublié",
+							"message": "Tu es parti de $A$ : il faut partir de $E$, où mène $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteurs échangés",
+							"message": "C'est la moitié de $\\overrightarrow{AB}$ qu'on ajoute, pas celle de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Second vecteur oublié",
+							"message": "Il faut aller jusqu'en $E$, puis ajouter la moitié de $\\overrightarrow{AB}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En partant de $A$, $\\overrightarrow{AE}$ mène en $E$.",
+					"$\\overrightarrow{AB}=\\overrightarrow{EF}$ : on ajoute la moitié de $\\overrightarrow{EF}$.",
+					"$M$ est $\\textcolor{{{color:primary.0}}}{ \\text{le milieu de }[EF] }$."
+				]
+			},
+			"hint": "Fais le trajet : le premier vecteur en entier, puis la moitié du second à partir du point où tu es."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nmarquer: arete AD, arete AB\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AB}$. En partant de $A$, le vecteur $\\overrightarrow{AD}$ mène en :\n\n```choix\n- $D$\n- $B$\n- $C$\n```\n\nLe point $M$ est :\n\n```choix\n- le milieu de $[DC]$\n- le milieu de $[AB]$\n- le milieu de $[BC]$\n- le milieu de $[AD]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre arête",
+							"message": "$\\overrightarrow{AB}$ est l'autre vecteur."
+						},
+						{
+							"answer": "2",
+							"label": "Somme entière",
+							"message": "$\\overrightarrow{AC}=\\overrightarrow{AD}+\\overrightarrow{AB}$ : tu as déjà ajouté tout le second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Premier vecteur oublié",
+							"message": "Tu es parti de $A$ : il faut partir de $D$, où mène $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteurs échangés",
+							"message": "C'est la moitié de $\\overrightarrow{AB}$ qu'on ajoute, pas celle de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "3",
+							"label": "Second vecteur oublié",
+							"message": "Il faut aller jusqu'en $D$, puis ajouter la moitié de $\\overrightarrow{AB}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En partant de $A$, $\\overrightarrow{AD}$ mène en $D$.",
+					"$\\overrightarrow{AB}=\\overrightarrow{DC}$ : on ajoute la moitié de $\\overrightarrow{DC}$.",
+					"$M$ est $\\textcolor{{{color:primary.0}}}{ \\text{le milieu de }[DC] }$."
+				]
+			},
+			"hint": "Fais le trajet : le premier vecteur en entier, puis la moitié du second à partir du point où tu es."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nmarquer: arete AE, arete AD\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\overrightarrow{AE}+\\dfrac{1}{2}\\overrightarrow{AD}$. En partant de $A$, le vecteur $\\overrightarrow{AE}$ mène en :\n\n```choix\n- $E$\n- $D$\n- $H$\n```\n\nLe point $M$ est :\n\n```choix\n- le milieu de $[EH]$\n- le milieu de $[AD]$\n- le milieu de $[DH]$\n- le milieu de $[AE]$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre arête",
+							"message": "$\\overrightarrow{AD}$ est l'autre vecteur."
+						},
+						{
+							"answer": "2",
+							"label": "Somme entière",
+							"message": "$\\overrightarrow{AH}=\\overrightarrow{AE}+\\overrightarrow{AD}$ : tu as déjà ajouté tout le second vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Premier vecteur oublié",
+							"message": "Tu es parti de $A$ : il faut partir de $E$, où mène $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "2",
+							"label": "Vecteurs échangés",
+							"message": "C'est la moitié de $\\overrightarrow{AD}$ qu'on ajoute, pas celle de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Second vecteur oublié",
+							"message": "Il faut aller jusqu'en $E$, puis ajouter la moitié de $\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En partant de $A$, $\\overrightarrow{AE}$ mène en $E$.",
+					"$\\overrightarrow{AD}=\\overrightarrow{EH}$ : on ajoute la moitié de $\\overrightarrow{EH}$.",
+					"$M$ est $\\textcolor{{{color:primary.0}}}{ \\text{le milieu de }[EH] }$."
+				]
+			},
+			"hint": "Fais le trajet : le premier vecteur en entier, puis la moitié du second à partir du point où tu es."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre arête",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AE}$ est l'autre vecteur."
+			}
+		},
+		{
+			"description": "Somme entière",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AF}=\\overrightarrow{AB}+\\overrightarrow{AE}$ : tu as déjà ajouté tout le second vecteur."
+			}
+		},
+		{
+			"description": "Premier vecteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti de $A$ : il faut partir de $B$, où mène $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Vecteurs échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de $\\overrightarrow{AE}$ qu'on ajoute, pas celle de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Second vecteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aller jusqu'en $B$, puis ajouter la moitié de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre arête",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AB}$ est l'autre vecteur."
+			}
+		},
+		{
+			"description": "Somme entière",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AF}=\\overrightarrow{AE}+\\overrightarrow{AB}$ : tu as déjà ajouté tout le second vecteur."
+			}
+		},
+		{
+			"description": "Premier vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti de $A$ : il faut partir de $E$, où mène $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Vecteurs échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de $\\overrightarrow{AB}$ qu'on ajoute, pas celle de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Second vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aller jusqu'en $E$, puis ajouter la moitié de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre arête",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AB}$ est l'autre vecteur."
+			}
+		},
+		{
+			"description": "Somme entière",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AC}=\\overrightarrow{AD}+\\overrightarrow{AB}$ : tu as déjà ajouté tout le second vecteur."
+			}
+		},
+		{
+			"description": "Premier vecteur oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti de $A$ : il faut partir de $D$, où mène $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Vecteurs échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de $\\overrightarrow{AB}$ qu'on ajoute, pas celle de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Second vecteur oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aller jusqu'en $D$, puis ajouter la moitié de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre arête",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AD}$ est l'autre vecteur."
+			}
+		},
+		{
+			"description": "Somme entière",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AH}=\\overrightarrow{AE}+\\overrightarrow{AD}$ : tu as déjà ajouté tout le second vecteur."
+			}
+		},
+		{
+			"description": "Premier vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti de $A$ : il faut partir de $E$, où mène $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Vecteurs échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de $\\overrightarrow{AD}$ qu'on ajoute, pas celle de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Second vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aller jusqu'en $E$, puis ajouter la moitié de $\\overrightarrow{AD}$."
+			}
+		}
+	]
+}

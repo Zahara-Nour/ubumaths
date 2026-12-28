@@ -1,0 +1,462 @@
+{
+	"id": "f5ae3e09-b9c9-4200-890d-620310292879",
+	"rangement": {
+		"noeud": "Géométrie > Espace > vecteurs de l'espace",
+		"point": "TSPE-327"
+	},
+	"title": "Trouver le point défini par une égalité de vecteurs : cas 2",
+	"description": "M est l'origine du vecteur : le sens est à inverser.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MC}=\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $D$\n- $B$\n- $A$\n- $I$\n- $J$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AB}+\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MC}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici, la flèche arrive en $C$ : $\\overrightarrow{CM}=-\\overrightarrow{AB}$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ D }$."
+				]
+			},
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MB}=\\dfrac{1}{2}\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $I$\n- $A$\n- $K$\n- $D$\n- $J$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MB}=\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MB}=-\\dfrac{1}{2}\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MB}=\\overrightarrow{AB}-\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MB}=\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici, la flèche arrive en $B$ : $\\overrightarrow{BM}=-\\dfrac{1}{2}\\overrightarrow{AB}$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ I }$."
+				]
+			},
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MH}=\\overrightarrow{AD}-\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $F$\n- $E$\n- $G$\n- $C$\n- $K$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MH}=\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MH}=-\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MH}=-\\overrightarrow{AB}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici, la flèche arrive en $H$ : $\\overrightarrow{HM}=\\overrightarrow{AB}-\\overrightarrow{AD}$.",
+					"On passe par $E$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ F }$."
+				]
+			},
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MB}=-\\dfrac{1}{2}\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $K$\n- $F$\n- $I$\n- $A$\n- $C$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MB}=-\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MB}=\\dfrac{1}{2}\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MB}=\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MB}=-\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici, la flèche arrive en $B$ : $\\overrightarrow{BM}=\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ K }$."
+				]
+			},
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AD]$ et $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu AD, K milieu BF\n```\n\nLe point $M$ vérifie $\\overrightarrow{MC}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$. C'est le point :\n\n```choix\n- $J$\n- $D$\n- $I$\n- $A$\n- $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MC}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AB}+\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici, la flèche arrive en $C$ : $\\overrightarrow{CM}=-\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}$.",
+					"On passe par $D$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ J }$."
+				]
+			},
+			"hint": "La flèche part de $M$ : écris d'abord l'égalité avec le vecteur qui part du point connu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AB}+\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MC}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MB}=\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MB}=-\\dfrac{1}{2}\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MB}=\\overrightarrow{AB}-\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MB}=\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MH}=\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MH}=-\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MH}=-\\overrightarrow{AB}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MH}=-\\overrightarrow{AB}+\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MB}=-\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MB}=\\dfrac{1}{2}\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MB}=\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MB}=-\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MC}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AB}+\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{MC}=\\overrightarrow{AD}$."
+			}
+		}
+	]
+}

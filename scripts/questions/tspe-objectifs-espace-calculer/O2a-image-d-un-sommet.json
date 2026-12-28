@@ -1,0 +1,548 @@
+{
+	"id": "afabe04f-c345-45cd-8674-14fb4d8f71ab",
+	"rangement": {
+		"noeud": "Géométrie > Espace > vecteurs de l'espace",
+		"point": "TSPE-549"
+	},
+	"title": "Trouver l'image d'un point par une translation : cas 1",
+	"description": "Image d'un sommet.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: DH\n```\n\nL'image de $B$ par la translation de vecteur $\\overrightarrow{DH}$ est :\n\n```choix\n- $F$\n- $H$\n- $A$\n- $C$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$H$ est l'image de $D$, pas celle de $B$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BA}$ n'est pas égal à $\\overrightarrow{DH}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BC}$ n'est pas égal à $\\overrightarrow{DH}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BD}$ n'est pas égal à $\\overrightarrow{DH}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point $M$ tel que $\\overrightarrow{BM}=\\overrightarrow{DH}$.",
+					"$\\overrightarrow{BF}=\\overrightarrow{DH}$ : l'image de $B$ est $\\textcolor{{{color:primary.0}}}{ F }$."
+				]
+			},
+			"hint": "L'image de $B$ est le point $M$ tel que $\\overrightarrow{BM}$ soit égal au vecteur de la translation."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: FE\n```\n\nL'image de $G$ par la translation de vecteur $\\overrightarrow{FE}$ est :\n\n```choix\n- $H$\n- $E$\n- $A$\n- $B$\n- $C$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$E$ est l'image de $F$, pas celle de $G$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{GA}$ n'est pas égal à $\\overrightarrow{FE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{GB}$ n'est pas égal à $\\overrightarrow{FE}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{GC}$ n'est pas égal à $\\overrightarrow{FE}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point $M$ tel que $\\overrightarrow{GM}=\\overrightarrow{FE}$.",
+					"$\\overrightarrow{GH}=\\overrightarrow{FE}$ : l'image de $G$ est $\\textcolor{{{color:primary.0}}}{ H }$."
+				]
+			},
+			"hint": "L'image de $G$ est le point $M$ tel que $\\overrightarrow{GM}$ soit égal au vecteur de la translation."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AF\n```\n\nL'image de $D$ par la translation de vecteur $\\overrightarrow{AF}$ est :\n\n```choix\n- $G$\n- $F$\n- $A$\n- $B$\n- $C$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$F$ est l'image de $A$, pas celle de $D$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{DA}$ n'est pas égal à $\\overrightarrow{AF}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{DB}$ n'est pas égal à $\\overrightarrow{AF}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{DC}$ n'est pas égal à $\\overrightarrow{AF}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point $M$ tel que $\\overrightarrow{DM}=\\overrightarrow{AF}$.",
+					"$\\overrightarrow{DG}=\\overrightarrow{AF}$ : l'image de $D$ est $\\textcolor{{{color:primary.0}}}{ G }$."
+				]
+			},
+			"hint": "L'image de $D$ est le point $M$ tel que $\\overrightarrow{DM}$ soit égal au vecteur de la translation."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: HA\n```\n\nL'image de $G$ par la translation de vecteur $\\overrightarrow{HA}$ est :\n\n```choix\n- $B$\n- $A$\n- $C$\n- $D$\n- $E$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$A$ est l'image de $H$, pas celle de $G$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{GC}$ n'est pas égal à $\\overrightarrow{HA}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{GD}$ n'est pas égal à $\\overrightarrow{HA}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{GE}$ n'est pas égal à $\\overrightarrow{HA}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point $M$ tel que $\\overrightarrow{GM}=\\overrightarrow{HA}$.",
+					"$\\overrightarrow{GB}=\\overrightarrow{HA}$ : l'image de $G$ est $\\textcolor{{{color:primary.0}}}{ B }$."
+				]
+			},
+			"hint": "L'image de $G$ est le point $M$ tel que $\\overrightarrow{GM}$ soit égal au vecteur de la translation."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: BD\n```\n\nL'image de $F$ par la translation de vecteur $\\overrightarrow{BD}$ est :\n\n```choix\n- $H$\n- $D$\n- $A$\n- $B$\n- $C$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$D$ est l'image de $B$, pas celle de $F$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{FA}$ n'est pas égal à $\\overrightarrow{BD}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{FB}$ n'est pas égal à $\\overrightarrow{BD}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{FC}$ n'est pas égal à $\\overrightarrow{BD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point $M$ tel que $\\overrightarrow{FM}=\\overrightarrow{BD}$.",
+					"$\\overrightarrow{FH}=\\overrightarrow{BD}$ : l'image de $F$ est $\\textcolor{{{color:primary.0}}}{ H }$."
+				]
+			},
+			"hint": "L'image de $F$ est le point $M$ tel que $\\overrightarrow{FM}$ soit égal au vecteur de la translation."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: CH\n```\n\nL'image de $B$ par la translation de vecteur $\\overrightarrow{CH}$ est :\n\n```choix\n- $E$\n- $H$\n- $A$\n- $C$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$H$ est l'image de $C$, pas celle de $B$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BA}$ n'est pas égal à $\\overrightarrow{CH}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BC}$ n'est pas égal à $\\overrightarrow{CH}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BD}$ n'est pas égal à $\\overrightarrow{CH}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point $M$ tel que $\\overrightarrow{BM}=\\overrightarrow{CH}$.",
+					"$\\overrightarrow{BE}=\\overrightarrow{CH}$ : l'image de $B$ est $\\textcolor{{{color:primary.0}}}{ E }$."
+				]
+			},
+			"hint": "L'image de $B$ est le point $M$ tel que $\\overrightarrow{BM}$ soit égal au vecteur de la translation."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$H$ est l'image de $D$, pas celle de $B$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BA}$ n'est pas égal à $\\overrightarrow{DH}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BC}$ n'est pas égal à $\\overrightarrow{DH}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BD}$ n'est pas égal à $\\overrightarrow{DH}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E$ est l'image de $F$, pas celle de $G$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{GA}$ n'est pas égal à $\\overrightarrow{FE}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{GB}$ n'est pas égal à $\\overrightarrow{FE}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{GC}$ n'est pas égal à $\\overrightarrow{FE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F$ est l'image de $A$, pas celle de $D$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DA}$ n'est pas égal à $\\overrightarrow{AF}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DB}$ n'est pas égal à $\\overrightarrow{AF}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DC}$ n'est pas égal à $\\overrightarrow{AF}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$A$ est l'image de $H$, pas celle de $G$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{GC}$ n'est pas égal à $\\overrightarrow{HA}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{GD}$ n'est pas égal à $\\overrightarrow{HA}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{GE}$ n'est pas égal à $\\overrightarrow{HA}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$D$ est l'image de $B$, pas celle de $F$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{FA}$ n'est pas égal à $\\overrightarrow{BD}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{FB}$ n'est pas égal à $\\overrightarrow{BD}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{FC}$ n'est pas égal à $\\overrightarrow{BD}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$H$ est l'image de $C$, pas celle de $B$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BA}$ n'est pas égal à $\\overrightarrow{CH}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BC}$ n'est pas égal à $\\overrightarrow{CH}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BD}$ n'est pas égal à $\\overrightarrow{CH}$."
+			}
+		}
+	]
+}

@@ -1,0 +1,426 @@
+{
+	"id": "5416d1a9-8a13-4009-9c0c-b02b0c7ac803",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coordonnées",
+		"point": "TSPE-332"
+	},
+	"title": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 3",
+	"description": "Extrémité d'un segment dont on connaît le milieu.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}}\\,;\\,{{eval:az}})$ et $I({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$.\n\n$I$ est le milieu du segment $[AB]$. On cherche le point $B$. Il a pour coordonnées :\n\n$B(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax+2*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ax-u}}",
+							"label": "Points échangés",
+							"message": "Vérifie : $I$ est au milieu, entre $A$ et $B$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ay+2*v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ay-v}}",
+							"label": "Points échangés",
+							"message": "Vérifie : $I$ est au milieu, entre $A$ et $B$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:az+2*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:az-w}}",
+							"label": "Points échangés",
+							"message": "Vérifie : $I$ est au milieu, entre $A$ et $B$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[AB]$ : $\\overrightarrow{IB}=\\overrightarrow{AI}$, avec $\\overrightarrow{AI}\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\\\{{eval:w}}\\end{pmatrix}$.",
+					"On ajoute ces coordonnées à celles de $I$ : $B\\textcolor{{{color:primary.0}}}{ ({{eval:ax+2*u}}\\,;\\,{{eval:ay+2*v}}\\,;\\,{{eval:az+2*w}}) }$."
+				]
+			},
+			"hint": "Écris l'égalité de vecteurs qui dit que $I$ est le milieu de $[AB]$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $C({{eval:ax}}\\,;\\,{{eval:ay}}\\,;\\,{{eval:az}})$ et $I({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$.\n\nLe point $D$ est le symétrique de $C$ par rapport à $I$. Il a pour coordonnées :\n\n$D(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ax+2*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ax-u}}",
+							"label": "Points échangés",
+							"message": "Vérifie : $I$ est au milieu, entre $C$ et $D$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:ay+2*v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:ay-v}}",
+							"label": "Points échangés",
+							"message": "Vérifie : $I$ est au milieu, entre $C$ et $D$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:az+2*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:az-w}}",
+							"label": "Points échangés",
+							"message": "Vérifie : $I$ est au milieu, entre $C$ et $D$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[CD]$ : $\\overrightarrow{ID}=\\overrightarrow{CI}$, avec $\\overrightarrow{CI}\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\\\{{eval:w}}\\end{pmatrix}$.",
+					"On ajoute ces coordonnées à celles de $I$ : $D\\textcolor{{{color:primary.0}}}{ ({{eval:ax+2*u}}\\,;\\,{{eval:ay+2*v}}\\,;\\,{{eval:az+2*w}}) }$."
+				]
+			},
+			"hint": "Écris l'égalité de vecteurs qui dit que $I$ est le milieu de $[CD]$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4"
+			},
+			"answers": ["5", "0", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4"
+			},
+			"answers": ["-1", "0", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $A$ et $B$."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4"
+			},
+			"answers": ["5", "-3", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $A$ et $B$."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4"
+			},
+			"answers": ["5", "0", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $A$ et $B$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["-6", "11", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["-3", "11", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $A$ et $B$."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["-6", "2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $A$ et $B$."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["-6", "11", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $A$ et $B$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4"
+			},
+			"answers": ["5", "0", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4"
+			},
+			"answers": ["-1", "0", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $C$ et $D$."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4"
+			},
+			"answers": ["5", "-3", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $C$ et $D$."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4"
+			},
+			"answers": ["5", "0", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $C$ et $D$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["-6", "11", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["-3", "11", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $C$ et $D$."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["-6", "2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $C$ et $D$."
+			}
+		},
+		{
+			"description": "Points échangés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4"
+			},
+			"answers": ["-6", "11", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : $I$ est au milieu, entre $C$ et $D$."
+			}
+		}
+	]
+}

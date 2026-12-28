@@ -1,0 +1,140 @@
+{
+	"id": "30137043-21c1-4a90-acb7-ee63dc8f5fbd",
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Remettre dans l'ordre une démonstration de géométrie dans l'espace : cas 1",
+	"description": "Un alignement, sur une figure.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $K$ est le point tel que $\\overrightarrow{AK}=\\dfrac{1}{3}\\overrightarrow{AC}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, K tel que AK = 1/3 AC\n```\n\nOn veut démontrer que les points $D$, $K$ et $I$ sont alignés. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Relation de Chasles : $\\overrightarrow{DK}=\\overrightarrow{DA}+\\dfrac{1}{3}\\overrightarrow{AC}$.\n- Or $\\overrightarrow{AC}=\\overrightarrow{AD}+\\overrightarrow{AB}$, donc $\\overrightarrow{DK}=\\dfrac{2}{3}\\overrightarrow{DA}+\\dfrac{1}{3}\\overrightarrow{AB}$.\n- On met $\\dfrac{2}{3}$ en facteur : $\\overrightarrow{DK}=\\dfrac{2}{3}\\left(\\overrightarrow{DA}+\\dfrac{1}{2}\\overrightarrow{AB}\\right)$.\n- $I$ est le milieu de $[AB]$, donc $\\overrightarrow{DK}=\\dfrac{2}{3}\\overrightarrow{DI}$.\n- Les vecteurs $\\overrightarrow{DK}$ et $\\overrightarrow{DI}$ sont colinéaires : les points $D$, $K$ et $I$ sont alignés.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de la relation de Chasles, puis on transforme le vecteur jusqu'à obtenir un multiple de l'autre.",
+					"La colinéarité de deux vecteurs qui partent du même point donne l'alignement."
+				]
+			},
+			"hint": "Commence par la relation de Chasles et finis par la phrase qui conclut."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BC]$ et $K$ est le point tel que $\\overrightarrow{BK}=\\dfrac{1}{3}\\overrightarrow{BG}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BC, K tel que BK = 1/3 BG\n```\n\nOn veut démontrer que les points $F$, $K$ et $I$ sont alignés. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Relation de Chasles : $\\overrightarrow{FK}=\\overrightarrow{FB}+\\dfrac{1}{3}\\overrightarrow{BG}$.\n- Or $\\overrightarrow{BG}=\\overrightarrow{BF}+\\overrightarrow{BC}$, donc $\\overrightarrow{FK}=\\dfrac{2}{3}\\overrightarrow{FB}+\\dfrac{1}{3}\\overrightarrow{BC}$.\n- On met $\\dfrac{2}{3}$ en facteur : $\\overrightarrow{FK}=\\dfrac{2}{3}\\left(\\overrightarrow{FB}+\\dfrac{1}{2}\\overrightarrow{BC}\\right)$.\n- $I$ est le milieu de $[BC]$, donc $\\overrightarrow{FK}=\\dfrac{2}{3}\\overrightarrow{FI}$.\n- Les vecteurs $\\overrightarrow{FK}$ et $\\overrightarrow{FI}$ sont colinéaires : les points $F$, $K$ et $I$ sont alignés.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de la relation de Chasles, puis on transforme le vecteur jusqu'à obtenir un multiple de l'autre.",
+					"La colinéarité de deux vecteurs qui partent du même point donne l'alignement."
+				]
+			},
+			"hint": "Commence par la relation de Chasles et finis par la phrase qui conclut."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[CD]$ et $K$ est le point tel que $\\overrightarrow{CK}=\\dfrac{1}{3}\\overrightarrow{CH}$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu CD, K tel que CK = 1/3 CH\n```\n\nOn veut démontrer que les points $G$, $K$ et $I$ sont alignés. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Relation de Chasles : $\\overrightarrow{GK}=\\overrightarrow{GC}+\\dfrac{1}{3}\\overrightarrow{CH}$.\n- Or $\\overrightarrow{CH}=\\overrightarrow{CG}+\\overrightarrow{CD}$, donc $\\overrightarrow{GK}=\\dfrac{2}{3}\\overrightarrow{GC}+\\dfrac{1}{3}\\overrightarrow{CD}$.\n- On met $\\dfrac{2}{3}$ en facteur : $\\overrightarrow{GK}=\\dfrac{2}{3}\\left(\\overrightarrow{GC}+\\dfrac{1}{2}\\overrightarrow{CD}\\right)$.\n- $I$ est le milieu de $[CD]$, donc $\\overrightarrow{GK}=\\dfrac{2}{3}\\overrightarrow{GI}$.\n- Les vecteurs $\\overrightarrow{GK}$ et $\\overrightarrow{GI}$ sont colinéaires : les points $G$, $K$ et $I$ sont alignés.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de la relation de Chasles, puis on transforme le vecteur jusqu'à obtenir un multiple de l'autre.",
+					"La colinéarité de deux vecteurs qui partent du même point donne l'alignement."
+				]
+			},
+			"hint": "Commence par la relation de Chasles et finis par la phrase qui conclut."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

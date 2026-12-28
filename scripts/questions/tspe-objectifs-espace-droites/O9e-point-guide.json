@@ -1,0 +1,281 @@
+{
+	"id": "8054fa75-b21d-41b2-a4be-3dac33b0be93",
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-329"
+	},
+	"title": "Dire si un point appartient à une droite donnée par un point et un vecteur : pas à pas",
+	"description": "Guidé : le vecteur, puis le réel.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère la droite $d$ qui passe par $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}{{u}}\\\\{{v}}\\\\{{w}}\\end{pmatrix}$. On donne aussi le point $M({{eval:ax+k*u}}\\,;\\,{{eval:ay+k*v}}\\,;\\,{{eval:az+k*w}})$.\n\n$\\overrightarrow{AM}$ a pour coordonnées $(?\\,;\\,?\\,;\\,?)$.\n\nDonc $\\overrightarrow{AM}=?\\,\\vec{u}$ : $M$ est sur la droite $d$.",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k*u}}",
+							"label": "Sens du vecteur",
+							"message": "On retranche les coordonnées de $A$ à celles de $M$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k*v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k*v}}",
+							"label": "Sens du vecteur",
+							"message": "On retranche les coordonnées de $A$ à celles de $M$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k*w}}",
+							"label": "Sens du vecteur",
+							"message": "On retranche les coordonnées de $A$ à celles de $M$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k}}",
+							"label": "Signe",
+							"message": "Vérifie le signe avec chaque coordonnée."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AM}\\begin{pmatrix}{{eval:k*u}}\\\\{{eval:k*v}}\\\\{{eval:k*w}}\\end{pmatrix}$ : on retranche les coordonnées de $A$ à celles de $M$.",
+					"$\\overrightarrow{AM}=\\textcolor{{{color:primary.0}}}{ {{k}} }\\,\\vec{u}$ : ce nombre convient pour les trois coordonnées, donc $M$ est sur $d$."
+				]
+			},
+			"hint": "Pour les coordonnées de $\\overrightarrow{AM}$ : celles de $M$ moins celles de $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["4", "2", "-6", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["-4", "2", "-6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $M$."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["4", "-2", "-6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $M$."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["4", "2", "6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $M$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["4", "2", "-6", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe avec chaque coordonnée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3"
+			},
+			"answers": ["3", "-9", "-12", "-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3"
+			},
+			"answers": ["-3", "-9", "-12", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $M$."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3"
+			},
+			"answers": ["3", "9", "-12", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $M$."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3"
+			},
+			"answers": ["3", "-9", "12", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $M$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "-3"
+			},
+			"answers": ["3", "-9", "-12", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe avec chaque coordonnée."
+			}
+		}
+	]
+}

@@ -1,0 +1,755 @@
+{
+	"id": "ee45b544-3e8a-4607-97c0-b6529e590b95",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-335"
+	},
+	"title": "Exprimer un vecteur dans une figure avec des points sur les arêtes : cas 1",
+	"description": "Un milieu dans un cube ou un pavé.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF\n```\n\n$\\overrightarrow{DI}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "-1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "1",
+							"label": "Point pris pour un sommet",
+							"message": "On ne parcourt qu'une partie de $\\overrightarrow{AE}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par la relation de Chasles, $\\overrightarrow{DI}=\\overrightarrow{DA}+\\overrightarrow{AB}+\\overrightarrow{BI}$.",
+					"$\\overrightarrow{DA}=-\\overrightarrow{AD}$, $\\overrightarrow{BI}=\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"Donc $\\overrightarrow{DI}=\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AB}-\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE} }$."
+				]
+			},
+			"hint": "Passe par les sommets : relation de Chasles, puis écris chaque morceau d'arête avec $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ ou $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB\n```\n\n$\\overrightarrow{GI}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1/2",
+					"expectedErrors": [
+						{
+							"answer": "1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "-1",
+							"label": "Point pris pour un sommet",
+							"message": "On ne parcourt qu'une partie de $\\overrightarrow{AB}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par la relation de Chasles, $\\overrightarrow{GI}=\\overrightarrow{GC}+\\overrightarrow{CB}+\\overrightarrow{BI}$.",
+					"$\\overrightarrow{GC}=-\\overrightarrow{AE}$, $\\overrightarrow{CB}=-\\overrightarrow{AD}$, $\\overrightarrow{BI}=-\\dfrac{1}{2}\\overrightarrow{AB}$.",
+					"Donc $\\overrightarrow{GI}=\\textcolor{{{color:primary.0}}}{ -\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}-\\overrightarrow{AE} }$."
+				]
+			},
+			"hint": "Passe par les sommets : relation de Chasles, puis écris chaque morceau d'arête avec $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ ou $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[GH]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu GH\n```\n\n$\\overrightarrow{BI}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1/2",
+					"expectedErrors": [
+						{
+							"answer": "1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "-1",
+							"label": "Point pris pour un sommet",
+							"message": "On ne parcourt qu'une partie de $\\overrightarrow{AB}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par la relation de Chasles, $\\overrightarrow{BI}=\\overrightarrow{BC}+\\overrightarrow{CG}+\\overrightarrow{GI}$.",
+					"$\\overrightarrow{BC}=\\overrightarrow{AD}$, $\\overrightarrow{CG}=\\overrightarrow{AE}$, $\\overrightarrow{GI}=-\\dfrac{1}{2}\\overrightarrow{AB}$.",
+					"Donc $\\overrightarrow{BI}=\\textcolor{{{color:primary.0}}}{ -\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE} }$."
+				]
+			},
+			"hint": "Passe par les sommets : relation de Chasles, puis écris chaque morceau d'arête avec $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ ou $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AD]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AD\n```\n\n$\\overrightarrow{FI}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1/2",
+					"expectedErrors": [
+						{
+							"answer": "-1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "1",
+							"label": "Point pris pour un sommet",
+							"message": "On ne parcourt qu'une partie de $\\overrightarrow{AD}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par la relation de Chasles, $\\overrightarrow{FI}=\\overrightarrow{FB}+\\overrightarrow{BA}+\\overrightarrow{AI}$.",
+					"$\\overrightarrow{FB}=-\\overrightarrow{AE}$, $\\overrightarrow{BA}=-\\overrightarrow{AB}$, $\\overrightarrow{AI}=\\dfrac{1}{2}\\overrightarrow{AD}$.",
+					"Donc $\\overrightarrow{FI}=\\textcolor{{{color:primary.0}}}{ -\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}-\\overrightarrow{AE} }$."
+				]
+			},
+			"hint": "Passe par les sommets : relation de Chasles, puis écris chaque morceau d'arête avec $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ ou $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[CG]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu CG\n```\n\n$\\overrightarrow{EI}=a\\,\\overrightarrow{AB}+b\\,\\overrightarrow{AD}+c\\,\\overrightarrow{AE}$, avec :\n\n$a=?$, $b=?$ et $c=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1/2",
+					"expectedErrors": [
+						{
+							"answer": "1/2",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "-1",
+							"label": "Point pris pour un sommet",
+							"message": "On ne parcourt qu'une partie de $\\overrightarrow{AE}$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par la relation de Chasles, $\\overrightarrow{EI}=\\overrightarrow{EF}+\\overrightarrow{FG}+\\overrightarrow{GI}$.",
+					"$\\overrightarrow{EF}=\\overrightarrow{AB}$, $\\overrightarrow{FG}=\\overrightarrow{AD}$, $\\overrightarrow{GI}=-\\dfrac{1}{2}\\overrightarrow{AE}$.",
+					"Donc $\\overrightarrow{EI}=\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AB}+\\overrightarrow{AD}-\\dfrac{1}{2}\\overrightarrow{AE} }$."
+				]
+			},
+			"hint": "Passe par les sommets : relation de Chasles, puis écris chaque morceau d'arête avec $\\overrightarrow{AB}$, $\\overrightarrow{AD}$ ou $\\overrightarrow{AE}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "-1", "1/2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-1", "-1", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-1", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "0", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "-1", "-1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Point pris pour un sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne parcourt qu'une partie de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1/2", "-1", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1/2", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Point pris pour un sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne parcourt qu'une partie de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1/2", "1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1/2", "0", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1/2", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1/2", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1/2", "1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1/2", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Point pris pour un sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne parcourt qu'une partie de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1/2", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1/2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1/2", "1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1/2", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1/2", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1/2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "1/2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "-1/2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "0", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Point pris pour un sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne parcourt qu'une partie de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1/2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1/2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "1", "-1/2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1", "1", "-1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "1", "-1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "-1", "-1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "0", "-1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "1", "1/2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement : compare-le à celui de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans la direction de $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Point pris pour un sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne parcourt qu'une partie de $\\overrightarrow{AE}$."
+			}
+		}
+	]
+}

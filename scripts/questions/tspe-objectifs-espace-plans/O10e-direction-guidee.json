@@ -1,0 +1,905 @@
+{
+	"id": "f5c651ef-7e72-422e-8b93-d60cb3f92b21",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-330"
+	},
+	"title": "Reconnaître deux vecteurs qui dirigent un plan : pas à pas",
+	"description": "Guidé : les deux vecteurs dans le plan, puis la conclusion.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABC)\n```\n\n$\\overrightarrow{EG}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$\n\n$\\overrightarrow{HG}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$\n\nCe sont donc deux vecteurs du plan $(ABC)$. Ces deux vecteurs :\n\n```choix\nmelanger: non\n- dirigent le plan\n- ne dirigent pas le plan : ils sont colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vecteur en trop",
+							"message": "Ce vecteur ne sert pas ici : son coefficient est $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Compare les coefficients : aucun réel ne convient pour les deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{EG}=\\overrightarrow{AB}+\\overrightarrow{AD}$ et $\\overrightarrow{HG}=\\overrightarrow{AB}$ : ce sont des vecteurs du plan $(ABC)$.",
+					"Ils ne sont pas colinéaires : ils $\\textcolor{{{color:primary.0}}}{ \\text{dirigent le plan} }$."
+				]
+			},
+			"hint": "Remplace chaque vecteur par un vecteur égal dessiné dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (BCG)\n```\n\n$\\overrightarrow{AH}=?\\,\\overrightarrow{BC}+?\\,\\overrightarrow{BF}$\n\n$\\overrightarrow{ED}=?\\,\\overrightarrow{BC}+?\\,\\overrightarrow{BF}$\n\nCe sont donc deux vecteurs du plan $(BCG)$. Ces deux vecteurs :\n\n```choix\nmelanger: non\n- dirigent le plan\n- ne dirigent pas le plan : ils sont colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Compare les coefficients : aucun réel ne convient pour les deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AH}=\\overrightarrow{BC}+\\overrightarrow{BF}$ et $\\overrightarrow{ED}=\\overrightarrow{BC}-\\overrightarrow{BF}$ : ce sont des vecteurs du plan $(BCG)$.",
+					"Ils ne sont pas colinéaires : ils $\\textcolor{{{color:primary.0}}}{ \\text{dirigent le plan} }$."
+				]
+			},
+			"hint": "Remplace chaque vecteur par un vecteur égal dessiné dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nplans: (ABF)\n```\n\n$\\overrightarrow{DG}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AE}$\n\n$\\overrightarrow{GH}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AE}$\n\nCe sont donc deux vecteurs du plan $(ABF)$. Ces deux vecteurs :\n\n```choix\nmelanger: non\n- dirigent le plan\n- ne dirigent pas le plan : ils sont colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vecteur en trop",
+							"message": "Ce vecteur ne sert pas ici : son coefficient est $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Colinéaires",
+							"message": "Compare les coefficients : aucun réel ne convient pour les deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{DG}=\\overrightarrow{AB}+\\overrightarrow{AE}$ et $\\overrightarrow{GH}=-\\overrightarrow{AB}$ : ce sont des vecteurs du plan $(ABF)$.",
+					"Ils ne sont pas colinéaires : ils $\\textcolor{{{color:primary.0}}}{ \\text{dirigent le plan} }$."
+				]
+			},
+			"hint": "Remplace chaque vecteur par un vecteur égal dessiné dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (BCG)\n```\n\n$\\overrightarrow{AH}=?\\,\\overrightarrow{BC}+?\\,\\overrightarrow{BF}$\n\n$\\overrightarrow{GB}=?\\,\\overrightarrow{BC}+?\\,\\overrightarrow{BF}$\n\nCe sont donc deux vecteurs du plan $(BCG)$. Ces deux vecteurs :\n\n```choix\nmelanger: non\n- dirigent le plan\n- ne dirigent pas le plan : ils sont colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vecteurs du plan",
+							"message": "Ce sont des vecteurs du plan, mais compare leurs coefficients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AH}=\\overrightarrow{BC}+\\overrightarrow{BF}$ et $\\overrightarrow{GB}=-\\overrightarrow{BC}-\\overrightarrow{BF}$ : ce sont des vecteurs du plan $(BCG)$.",
+					"$\\overrightarrow{GB}=-\\overrightarrow{AH}$ : ils sont colinéaires, ils $\\textcolor{{{color:primary.0}}}{ \\text{ne dirigent pas le plan} }$."
+				]
+			},
+			"hint": "Remplace chaque vecteur par un vecteur égal dessiné dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABC)\n```\n\n$\\overrightarrow{HF}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$\n\n$\\overrightarrow{BD}=?\\,\\overrightarrow{AB}+?\\,\\overrightarrow{AD}$\n\nCe sont donc deux vecteurs du plan $(ABC)$. Ces deux vecteurs :\n\n```choix\nmelanger: non\n- dirigent le plan\n- ne dirigent pas le plan : ils sont colinéaires\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Signe",
+							"message": "Vérifie le sens du déplacement."
+						},
+						{
+							"answer": "0",
+							"label": "Vecteur oublié",
+							"message": "On se déplace aussi dans cette direction."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vecteurs du plan",
+							"message": "Ce sont des vecteurs du plan, mais compare leurs coefficients."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{HF}=\\overrightarrow{AB}-\\overrightarrow{AD}$ et $\\overrightarrow{BD}=-\\overrightarrow{AB}+\\overrightarrow{AD}$ : ce sont des vecteurs du plan $(ABC)$.",
+					"$\\overrightarrow{BD}=-\\overrightarrow{HF}$ : ils sont colinéaires, ils $\\textcolor{{{color:primary.0}}}{ \\text{ne dirigent pas le plan} }$."
+				]
+			},
+			"hint": "Remplace chaque vecteur par un vecteur égal dessiné dans le plan."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "1", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-1", "1", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "-1", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "0", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Vecteur en trop",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur ne sert pas ici : son coefficient est $0$."
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "1", "1", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les coefficients : aucun réel ne convient pour les deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "1", "-1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "1", "1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "-1", "1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "0", "1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "-1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "0", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "1", "1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les coefficients : aucun réel ne convient pour les deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1", "-1", "0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "1", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "-1", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "0", "-1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1", "1", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1", "0", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Vecteur en trop",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1", "-1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce vecteur ne sert pas ici : son coefficient est $0$."
+			}
+		},
+		{
+			"description": "Colinéaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "1", "-1", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les coefficients : aucun réel ne convient pour les deux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1", "-1", "-1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-1", "1", "-1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "1", "-1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "-1", "-1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "0", "-1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1", "1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1", "0", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1", "-1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1", "-1", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Vecteurs du plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "1", "-1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des vecteurs du plan, mais compare leurs coefficients."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "-1", "-1", "1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1", "-1", "-1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0", "-1", "-1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "1", "-1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "0", "-1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "-1", "1", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "-1", "0", "1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "-1", "-1", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le sens du déplacement."
+			}
+		},
+		{
+			"description": "Vecteur oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "-1", "-1", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace aussi dans cette direction."
+			}
+		},
+		{
+			"description": "Vecteurs du plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1", "-1", "-1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont des vecteurs du plan, mais compare leurs coefficients."
+			}
+		}
+	]
+}

@@ -1,0 +1,458 @@
+{
+	"id": "2a6babf7-3341-4c8a-b880-7a3adc410bc5",
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-329"
+	},
+	"title": "Dire si un point appartient à une droite donnée par un point et un vecteur : cas 1",
+	"description": "Avec des coordonnées.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère la droite $d$ qui passe par $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}{{u}}\\\\{{v}}\\\\{{w}}\\end{pmatrix}$.\n\nParmi ces points, donnés par leurs coordonnées, ceux de la droite $d$ sont :\n\n```choix\nplusieurs: oui\n- $({{eval:ax+k*u}}\\,;\\,{{eval:ay+k*v}}\\,;\\,{{eval:az+k*w}})$\n- $({{eval:ax-1*u}}\\,;\\,{{eval:ay-1*v}}\\,;\\,{{eval:az-1*w}})$\n- $({{u}}\\,;\\,{{v}}\\,;\\,{{w}})$\n- $({{eval:2*ax+u}}\\,;\\,{{eval:2*ay+v}}\\,;\\,{{eval:2*az+w}})$\n- $({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w+d}})$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": ["ax*v - ay*u != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur directeur, pas celles d'un point de la droite."
+						},
+						{
+							"answer": "3",
+							"label": "Point et vecteur échangés",
+							"message": "On part de $A$ et on ajoute un multiple de $\\vec{u}$, pas l'inverse."
+						},
+						{
+							"answer": "4",
+							"label": "Troisième coordonnée",
+							"message": "Vérifie la troisième coordonnée : elle ne convient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est sur $d$ quand $\\overrightarrow{AM}$ est colinéaire à $\\vec{u}$.",
+					"$\\textcolor{{{color:primary.0}}}{ ({{eval:ax+k*u}}\\,;\\,{{eval:ay+k*v}}\\,;\\,{{eval:az+k*w}}) }$ : $\\overrightarrow{AM}={{k}}\\vec{u}$.",
+					"$\\textcolor{{{color:primary.0}}}{ ({{eval:ax-1*u}}\\,;\\,{{eval:ay-1*v}}\\,;\\,{{eval:az-1*w}}) }$ : $\\overrightarrow{AM}=-\\vec{u}$.",
+					"Pour les autres points, $\\overrightarrow{AM}$ n'est pas colinéaire à $\\vec{u}$."
+				]
+			},
+			"hint": "Pour chaque point $M$, calcule les coordonnées de $\\overrightarrow{AM}$ et compare-les à celles de $\\vec{u}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère la droite $d$ qui passe par $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}{{u}}\\\\{{v}}\\\\{{w}}\\end{pmatrix}$.\n\nParmi ces points, donnés par leurs coordonnées, ceux de la droite $d$ sont :\n\n```choix\nplusieurs: oui\n- $({{eval:ax+k*u}}\\,;\\,{{eval:ay+k*v}}\\,;\\,{{eval:az+k*w}})$\n- $({{eval:ax-2*u}}\\,;\\,{{eval:ay-2*v}}\\,;\\,{{eval:az-2*w}})$\n- $({{u}}\\,;\\,{{v}}\\,;\\,{{w}})$\n- $({{eval:2*ax+u}}\\,;\\,{{eval:2*ay+v}}\\,;\\,{{eval:2*az+w}})$\n- $({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w+d}})$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				},
+				{
+					"name": "d",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": ["ax*v - ay*u != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées du vecteur",
+							"message": "Ce sont les coordonnées du vecteur directeur, pas celles d'un point de la droite."
+						},
+						{
+							"answer": "3",
+							"label": "Point et vecteur échangés",
+							"message": "On part de $A$ et on ajoute un multiple de $\\vec{u}$, pas l'inverse."
+						},
+						{
+							"answer": "4",
+							"label": "Troisième coordonnée",
+							"message": "Vérifie la troisième coordonnée : elle ne convient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est sur $d$ quand $\\overrightarrow{AM}$ est colinéaire à $\\vec{u}$.",
+					"$\\textcolor{{{color:primary.0}}}{ ({{eval:ax+k*u}}\\,;\\,{{eval:ay+k*v}}\\,;\\,{{eval:az+k*w}}) }$ : $\\overrightarrow{AM}={{k}}\\vec{u}$.",
+					"$\\textcolor{{{color:primary.0}}}{ ({{eval:ax-2*u}}\\,;\\,{{eval:ay-2*v}}\\,;\\,{{eval:az-2*w}}) }$ : $\\overrightarrow{AM}=-2\\vec{u}$.",
+					"Pour les autres points, $\\overrightarrow{AM}$ n'est pas colinéaire à $\\vec{u}$."
+				]
+			},
+			"hint": "Pour chaque point $M$, calcule les coordonnées de $\\overrightarrow{AM}$ et compare-les à celles de $\\vec{u}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur, pas celles d'un point de la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part de $A$ et on ajoute un multiple de $\\vec{u}$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée : elle ne convient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur, pas celles d'un point de la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part de $A$ et on ajoute un multiple de $\\vec{u}$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée : elle ne convient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur, pas celles d'un point de la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part de $A$ et on ajoute un multiple de $\\vec{u}$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2",
+				"d": "1"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée : elle ne convient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées du vecteur",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du vecteur directeur, pas celles d'un point de la droite."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On part de $A$ et on ajoute un multiple de $\\vec{u}$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3",
+				"d": "-2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée : elle ne convient pas."
+			}
+		}
+	]
+}

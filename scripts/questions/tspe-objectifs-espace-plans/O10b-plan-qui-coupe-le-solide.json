@@ -1,0 +1,464 @@
+{
+	"id": "58528112-7282-49b5-a219-a51aeb6e5a20",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coplanarité et décomposition",
+		"point": "TSPE-330"
+	},
+	"title": "Reconnaître deux vecteurs qui dirigent un plan : cas 2",
+	"description": "Plan qui coupe le solide.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (BDE)\n```\n\nParmi ces couples de vecteurs, ceux qui dirigent le plan $(BDE)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{FH}$ et $\\overrightarrow{CH}$\n- $\\overrightarrow{CF}$ et $\\overrightarrow{BD}$\n- $\\overrightarrow{BD}$ et $\\overrightarrow{FH}$\n- $\\overrightarrow{BD}$ et $\\overrightarrow{BH}$\n- $\\overrightarrow{CF}$ et $\\overrightarrow{CE}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteurs colinéaires",
+							"message": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{BH}$ n'est pas un vecteur du plan $(BDE)$."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{CE}$ n'est pas un vecteur du plan $(BDE)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le plan $(BDE)$ : $\\overrightarrow{FH}=\\overrightarrow{BD}$, $\\overrightarrow{CH}=\\overrightarrow{BE}$ et $\\overrightarrow{CF}=-\\overrightarrow{BD}+\\overrightarrow{BE}$.",
+					"Dans chaque couple, les deux vecteurs ne sont pas colinéaires.",
+					"Les couples sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{FH} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CH} }$ ; $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CF} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BD} }$."
+				]
+			},
+			"hint": "Deux conditions : chaque vecteur est un vecteur du plan, et les deux ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ACG)\n```\n\nParmi ces couples de vecteurs, ceux qui dirigent le plan $(ACG)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{BF}$ et $\\overrightarrow{EG}$\n- $\\overrightarrow{DH}$ et $\\overrightarrow{AC}$\n- $\\overrightarrow{BF}$ et $\\overrightarrow{DH}$\n- $\\overrightarrow{AC}$ et $\\overrightarrow{BD}$\n- $\\overrightarrow{EG}$ et $\\overrightarrow{EH}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteurs colinéaires",
+							"message": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{BD}$ n'est pas un vecteur du plan $(ACG)$."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{EH}$ n'est pas un vecteur du plan $(ACG)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le plan $(ACG)$ : $\\overrightarrow{BF}=-\\overrightarrow{AC}+\\overrightarrow{AG}$, $\\overrightarrow{EG}=\\overrightarrow{AC}$ et $\\overrightarrow{DH}=-\\overrightarrow{AC}+\\overrightarrow{AG}$.",
+					"Dans chaque couple, les deux vecteurs ne sont pas colinéaires.",
+					"Les couples sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BF} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{EG} }$ ; $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{DH} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AC} }$."
+				]
+			},
+			"hint": "Deux conditions : chaque vecteur est un vecteur du plan, et les deux ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nplans: (BDH)\n```\n\nParmi ces couples de vecteurs, ceux qui dirigent le plan $(BDH)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{AE}$ et $\\overrightarrow{FH}$\n- $\\overrightarrow{CG}$ et $\\overrightarrow{BD}$\n- $\\overrightarrow{BD}$ et $\\overrightarrow{FH}$\n- $\\overrightarrow{AE}$ et $\\overrightarrow{AC}$\n- $\\overrightarrow{BD}$ et $\\overrightarrow{BG}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteurs colinéaires",
+							"message": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{AC}$ n'est pas un vecteur du plan $(BDH)$."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{BG}$ n'est pas un vecteur du plan $(BDH)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le plan $(BDH)$ : $\\overrightarrow{AE}=-\\overrightarrow{BD}+\\overrightarrow{BH}$, $\\overrightarrow{FH}=\\overrightarrow{BD}$ et $\\overrightarrow{CG}=-\\overrightarrow{BD}+\\overrightarrow{BH}$.",
+					"Dans chaque couple, les deux vecteurs ne sont pas colinéaires.",
+					"Les couples sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AE} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{FH} }$ ; $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CG} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BD} }$."
+				]
+			},
+			"hint": "Deux conditions : chaque vecteur est un vecteur du plan, et les deux ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ABG)\n```\n\nParmi ces couples de vecteurs, ceux qui dirigent le plan $(ABG)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{EF}$ et $\\overrightarrow{BG}$\n- $\\overrightarrow{DC}$ et $\\overrightarrow{AH}$\n- $\\overrightarrow{AH}$ et $\\overrightarrow{BG}$\n- $\\overrightarrow{AB}$ et $\\overrightarrow{AF}$\n- $\\overrightarrow{EF}$ et $\\overrightarrow{EH}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteurs colinéaires",
+							"message": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{AF}$ n'est pas un vecteur du plan $(ABG)$."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{EH}$ n'est pas un vecteur du plan $(ABG)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le plan $(ABG)$ : $\\overrightarrow{EF}=\\overrightarrow{AB}$, $\\overrightarrow{BG}=-\\overrightarrow{AB}+\\overrightarrow{AG}$, $\\overrightarrow{DC}=\\overrightarrow{AB}$ et $\\overrightarrow{AH}=-\\overrightarrow{AB}+\\overrightarrow{AG}$.",
+					"Dans chaque couple, les deux vecteurs ne sont pas colinéaires.",
+					"Les couples sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{EF} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BG} }$ ; $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{DC} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AH} }$."
+				]
+			},
+			"hint": "Deux conditions : chaque vecteur est un vecteur du plan, et les deux ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nplans: (ACF)\n```\n\nParmi ces couples de vecteurs, ceux qui dirigent le plan $(ACF)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{EG}$ et $\\overrightarrow{DG}$\n- $\\overrightarrow{EG}$ et $\\overrightarrow{AF}$\n- $\\overrightarrow{AC}$ et $\\overrightarrow{EG}$\n- $\\overrightarrow{AC}$ et $\\overrightarrow{AH}$\n- $\\overrightarrow{DG}$ et $\\overrightarrow{DF}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteurs colinéaires",
+							"message": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{AH}$ n'est pas un vecteur du plan $(ACF)$."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{DF}$ n'est pas un vecteur du plan $(ACF)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le plan $(ACF)$ : $\\overrightarrow{EG}=\\overrightarrow{AC}$ et $\\overrightarrow{DG}=\\overrightarrow{AF}$.",
+					"Dans chaque couple, les deux vecteurs ne sont pas colinéaires.",
+					"Les couples sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{EG} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{DG} }$ ; $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{EG} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AF} }$."
+				]
+			},
+			"hint": "Deux conditions : chaque vecteur est un vecteur du plan, et les deux ne sont pas colinéaires."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nplans: (CDE)\n```\n\nParmi ces couples de vecteurs, ceux qui dirigent le plan $(CDE)$ sont :\n\n```choix\nplusieurs: oui\n- $\\overrightarrow{AB}$ et $\\overrightarrow{CF}$\n- $\\overrightarrow{HG}$ et $\\overrightarrow{DE}$\n- $\\overrightarrow{CF}$ et $\\overrightarrow{DE}$\n- $\\overrightarrow{CD}$ et $\\overrightarrow{CG}$\n- $\\overrightarrow{DE}$ et $\\overrightarrow{DA}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Vecteurs colinéaires",
+							"message": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+						},
+						{
+							"answer": "3",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{CG}$ n'est pas un vecteur du plan $(CDE)$."
+						},
+						{
+							"answer": "4",
+							"label": "Vecteur hors du plan",
+							"message": "$\\overrightarrow{DA}$ n'est pas un vecteur du plan $(CDE)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le plan $(CDE)$ : $\\overrightarrow{AB}=-\\overrightarrow{CD}$, $\\overrightarrow{CF}=-\\overrightarrow{CD}+\\overrightarrow{CE}$, $\\overrightarrow{HG}=-\\overrightarrow{CD}$ et $\\overrightarrow{DE}=-\\overrightarrow{CD}+\\overrightarrow{CE}$.",
+					"Dans chaque couple, les deux vecteurs ne sont pas colinéaires.",
+					"Les couples sont $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AB} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CF} }$ ; $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{HG} }$ et $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{DE} }$."
+				]
+			},
+			"hint": "Deux conditions : chaque vecteur est un vecteur du plan, et les deux ne sont pas colinéaires."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BH}$ n'est pas un vecteur du plan $\\left( BDE \\right)$."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CE}$ n'est pas un vecteur du plan $\\left( BDE \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BD}$ n'est pas un vecteur du plan $\\left( ACG \\right)$."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{EH}$ n'est pas un vecteur du plan $\\left( ACG \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AC}$ n'est pas un vecteur du plan $\\left( BDH \\right)$."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BG}$ n'est pas un vecteur du plan $\\left( BDH \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AF}$ n'est pas un vecteur du plan $\\left( ABG \\right)$."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{EH}$ n'est pas un vecteur du plan $\\left( ABG \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AH}$ n'est pas un vecteur du plan $\\left( ACF \\right)$."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DF}$ n'est pas un vecteur du plan $\\left( ACF \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vecteurs colinéaires",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces deux vecteurs sont colinéaires : ils ne donnent qu'une direction."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CG}$ n'est pas un vecteur du plan $\\left( CDE \\right)$."
+			}
+		},
+		{
+			"description": "Vecteur hors du plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DA}$ n'est pas un vecteur du plan $\\left( CDE \\right)$."
+			}
+		}
+	]
+}

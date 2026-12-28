@@ -1,0 +1,362 @@
+{
+	"id": "bb8a61fc-ba01-43b5-b10e-4063797278e7",
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-551"
+	},
+	"title": "Décrire la position relative d'une droite et d'un plan : cas 2",
+	"description": "Droite passant par des milieux.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BC\ndroites: (IJ)\nplans: (ACG)\n```\n\nPosition relative de la droite $(IJ)$ et du plan $(ACG)$ :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- la droite est contenue dans le plan\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Compare : un vecteur directeur de la droite est aussi un vecteur du plan."
+						},
+						{
+							"answer": "2",
+							"label": "Droite contenue dans le plan",
+							"message": "Un point de la droite n'est pas dans le plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AC}$ : $\\overrightarrow{IJ}$ est un vecteur du plan $(ACG)$. $I$ n'est pas dans ce plan : ils sont $\\textcolor{{{color:primary.0}}}{ \\text{strictement parallèles} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite s'écrit-il avec deux vecteurs du plan ? Si oui, regarde si un point de la droite est dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[GH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu GH\ndroites: (IJ)\nplans: (ADH)\n```\n\nPosition relative de la droite $(IJ)$ et du plan $(ADH)$ :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- la droite est contenue dans le plan\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Compare : un vecteur directeur de la droite est aussi un vecteur du plan."
+						},
+						{
+							"answer": "2",
+							"label": "Droite contenue dans le plan",
+							"message": "Un point de la droite n'est pas dans le plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\overrightarrow{AH}$ : $\\overrightarrow{IJ}$ est un vecteur du plan $(ADH)$. $I$ n'est pas dans ce plan : ils sont $\\textcolor{{{color:primary.0}}}{ \\text{strictement parallèles} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite s'écrit-il avec deux vecteurs du plan ? Si oui, regarde si un point de la droite est dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$ et $J$ est le milieu de $[DH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu DH\ndroites: (IJ)\nplans: (BDH)\n```\n\nPosition relative de la droite $(IJ)$ et du plan $(BDH)$ :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- la droite est contenue dans le plan\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Compare : un vecteur directeur de la droite est aussi un vecteur du plan."
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Vérifie deux choses : la direction de la droite, puis un point de la droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\overrightarrow{BD}$ : $\\overrightarrow{IJ}$ est un vecteur du plan $(BDH)$. $I$ est dans ce plan : la droite est $\\textcolor{{{color:primary.0}}}{ \\text{contenue dans le plan} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite s'écrit-il avec deux vecteurs du plan ? Si oui, regarde si un point de la droite est dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AE]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AE, J milieu BC\ndroites: (IJ)\nplans: (ABC)\n```\n\nPosition relative de la droite $(IJ)$ et du plan $(ABC)$ :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- la droite est contenue dans le plan\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Vérifie deux choses : la direction de la droite, puis un point de la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Droite contenue dans le plan",
+							"message": "Un point de la droite n'est pas dans le plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}$ n'est pas un vecteur du plan $(ABC)$ : la droite et le plan sont $\\textcolor{{{color:primary.0}}}{ \\text{sécants} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite s'écrit-il avec deux vecteurs du plan ? Si oui, regarde si un point de la droite est dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[BF]$ et $J$ est le milieu de $[FG]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu FG\ndroites: (IJ)\nplans: (ADH)\n```\n\nPosition relative de la droite $(IJ)$ et du plan $(ADH)$ :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- la droite est contenue dans le plan\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Compare : un vecteur directeur de la droite est aussi un vecteur du plan."
+						},
+						{
+							"answer": "2",
+							"label": "Droite contenue dans le plan",
+							"message": "Un point de la droite n'est pas dans le plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AH}$ : $\\overrightarrow{IJ}$ est un vecteur du plan $(ADH)$. $I$ n'est pas dans ce plan : ils sont $\\textcolor{{{color:primary.0}}}{ \\text{strictement parallèles} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite s'écrit-il avec deux vecteurs du plan ? Si oui, regarde si un point de la droite est dans le plan."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[CG]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CG\ndroites: (IJ)\nplans: (BDH)\n```\n\nPosition relative de la droite $(IJ)$ et du plan $(BDH)$ :\n\n```choix\nmelanger: non\n- sécants\n- strictement parallèles\n- la droite est contenue dans le plan\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Vérifie deux choses : la direction de la droite, puis un point de la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Droite contenue dans le plan",
+							"message": "Un point de la droite n'est pas dans le plan."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{IJ}$ n'est pas un vecteur du plan $(BDH)$ : la droite et le plan sont $\\textcolor{{{color:primary.0}}}{ \\text{sécants} }$."
+				]
+			},
+			"hint": "Un vecteur directeur de la droite s'écrit-il avec deux vecteurs du plan ? Si oui, regarde si un point de la droite est dans le plan."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare : un vecteur directeur de la droite est aussi un vecteur du plan."
+			}
+		},
+		{
+			"description": "Droite contenue dans le plan",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point de la droite n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare : un vecteur directeur de la droite est aussi un vecteur du plan."
+			}
+		},
+		{
+			"description": "Droite contenue dans le plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point de la droite n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare : un vecteur directeur de la droite est aussi un vecteur du plan."
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie deux choses : la direction de la droite, puis un point de la droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie deux choses : la direction de la droite, puis un point de la droite."
+			}
+		},
+		{
+			"description": "Droite contenue dans le plan",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point de la droite n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare : un vecteur directeur de la droite est aussi un vecteur du plan."
+			}
+		},
+		{
+			"description": "Droite contenue dans le plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point de la droite n'est pas dans le plan."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie deux choses : la direction de la droite, puis un point de la droite."
+			}
+		},
+		{
+			"description": "Droite contenue dans le plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un point de la droite n'est pas dans le plan."
+			}
+		}
+	]
+}

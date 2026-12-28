@@ -1,0 +1,430 @@
+{
+	"id": "0cdeb3f9-759a-452d-b148-cab175bf3689",
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-328"
+	},
+	"title": "Reconnaître un vecteur directeur d'une droite : cas 3",
+	"description": "Droite donnée par les coordonnées de deux points.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$ et $B({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$.\n\nParmi ces vecteurs, donnés par leurs coordonnées, ceux qui dirigent la droite $(AB)$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:k*u}}\\\\{{eval:k*v}}\\\\{{eval:k*w}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-1*u}}\\\\{{eval:-1*v}}\\\\{{eval:-1*w}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:2*ax+u}}\\\\{{eval:2*ay+v}}\\\\{{eval:2*az+w}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:ax+u}}\\\\{{eval:ay+v}}\\\\{{eval:az+w}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{u}}\\\\{{v}}\\\\{{eval:-w}}\\end{pmatrix}$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": ["ax*v - ay*u != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées ajoutées",
+							"message": "Les coordonnées de $A$ et $B$ se soustraient, elles ne s'ajoutent pas."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées du point B",
+							"message": "Ce sont les coordonnées du point $B$, pas celles d'un vecteur de la droite."
+						},
+						{
+							"answer": "4",
+							"label": "Troisième coordonnée",
+							"message": "Vérifie la troisième coordonnée : son signe ne convient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{u}}\\\\{{v}}\\\\{{w}}\\end{pmatrix}$ : on retranche les coordonnées de $A$ à celles de $B$.",
+					"Les vecteurs directeurs sont colinéaires à $\\overrightarrow{AB}$ : $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}{{eval:k*u}}\\\\{{eval:k*v}}\\\\{{eval:k*w}}\\end{pmatrix} }={{k}}\\overrightarrow{AB}$ et $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}{{eval:-1*u}}\\\\{{eval:-1*v}}\\\\{{eval:-1*w}}\\end{pmatrix} }=-\\overrightarrow{AB}$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de $\\overrightarrow{AB}$, puis cherche les vecteurs qui en sont un multiple sur les trois coordonnées."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{ax}}\\,;\\,{{ay}}\\,;\\,{{az}})$ et $B({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$.\n\nParmi ces vecteurs, donnés par leurs coordonnées, ceux qui dirigent la droite $(AB)$ sont :\n\n```choix\nplusieurs: oui\n- $\\begin{pmatrix}{{eval:k*u}}\\\\{{eval:k*v}}\\\\{{eval:k*w}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:-2*u}}\\\\{{eval:-2*v}}\\\\{{eval:-2*w}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:2*ax+u}}\\\\{{eval:2*ay+v}}\\\\{{eval:2*az+w}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{eval:ax+u}}\\\\{{eval:ay+v}}\\\\{{eval:az+w}}\\end{pmatrix}$\n- $\\begin{pmatrix}{{u}}\\\\{{v}}\\\\{{eval:-w}}\\end{pmatrix}$\n```",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": ["ax*v - ay*u != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Coordonnées ajoutées",
+							"message": "Les coordonnées de $A$ et $B$ se soustraient, elles ne s'ajoutent pas."
+						},
+						{
+							"answer": "3",
+							"label": "Coordonnées du point B",
+							"message": "Ce sont les coordonnées du point $B$, pas celles d'un vecteur de la droite."
+						},
+						{
+							"answer": "4",
+							"label": "Troisième coordonnée",
+							"message": "Vérifie la troisième coordonnée : son signe ne convient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{u}}\\\\{{v}}\\\\{{w}}\\end{pmatrix}$ : on retranche les coordonnées de $A$ à celles de $B$.",
+					"Les vecteurs directeurs sont colinéaires à $\\overrightarrow{AB}$ : $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}{{eval:k*u}}\\\\{{eval:k*v}}\\\\{{eval:k*w}}\\end{pmatrix} }={{k}}\\overrightarrow{AB}$ et $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}{{eval:-2*u}}\\\\{{eval:-2*v}}\\\\{{eval:-2*w}}\\end{pmatrix} }=-2\\overrightarrow{AB}$."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées de $\\overrightarrow{AB}$, puis cherche les vecteurs qui en sont un multiple sur les trois coordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées de $A$ et $B$ se soustraient, elles ne s'ajoutent pas."
+			}
+		},
+		{
+			"description": "Coordonnées du point B",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du point $B$, pas celles d'un vecteur de la droite."
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée : son signe ne convient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées de $A$ et $B$ se soustraient, elles ne s'ajoutent pas."
+			}
+		},
+		{
+			"description": "Coordonnées du point B",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du point $B$, pas celles d'un vecteur de la droite."
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée : son signe ne convient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées de $A$ et $B$ se soustraient, elles ne s'ajoutent pas."
+			}
+		},
+		{
+			"description": "Coordonnées du point B",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du point $B$, pas celles d'un vecteur de la droite."
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-3",
+				"k": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée : son signe ne convient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnées ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coordonnées de $A$ et $B$ se soustraient, elles ne s'ajoutent pas."
+			}
+		},
+		{
+			"description": "Coordonnées du point B",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les coordonnées du point $B$, pas celles d'un vecteur de la droite."
+			}
+		},
+		{
+			"description": "Troisième coordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"k": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la troisième coordonnée : son signe ne convient pas."
+			}
+		}
+	]
+}

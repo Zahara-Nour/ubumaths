@@ -1,0 +1,126 @@
+/**
+ * Joue chaque modèle d'un lot créé en base LOCALE : une réponse juste puis une fausse, dans la carte
+ * « Contrôle blanc » de l'aperçu admin (la même que l'élève). Choix, cases à remplir, flèche à tracer et étapes à ranger.
+ *
+ *   pnpm exec tsx docs/wip/questions/essai-du-lot.ts <dossier avec ids locaux> <sortie> <port> [filtre]
+ */
+import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { chromium, type Page } from '@playwright/test';
+import { login } from '../../../scripts/voir/navigateur';
+
+const [dossier, sortie, port, filtre = ''] = process.argv.slice(2);
+const origine = `http://localhost:${port}`;
+const PAGES = 3;
+mkdirSync(sortie, { recursive: true });
+
+interface Case {
+	expectedAnswer: string;
+	type: string;
+	construire?: string;
+	choice?: { order: number[]; choices: string[] };
+}
+const file = readdirSync(dossier, { recursive: true })
+	.map(String)
+	.filter((f) => f.endsWith('.json') && f.includes(filtre))
+	.sort();
+const bilan: string[] = [];
+
+const navigateur = await chromium.launch();
+const contexte = await navigateur.newContext({ viewport: { width: 390, height: 1800 } });
+const premiere = await contexte.newPage();
+await login(premiere, origine, 'admin');
+
+// La pastille en haut de la carte de correction
+const verdict = (t: string) => t.match(/Question 1\s+(\S+)/)?.[1].toLowerCase() ?? '?';
+
+async function repondre(page: Page, cases: Case[], juste: boolean): Promise<void> {
+	const cadre = page.locator('[role="tabpanel"]:visible');
+	let choix = 0;
+	const champs: string[] = [];
+	const etiquettes = await cadre.locator('[aria-label^="Étiquette"]').elementHandles();
+	for (const [i, c] of cases.entries()) {
+		if (c.construire === 'solide') {
+			const [origineFleche, fin] = c.expectedAnswer.split('/');
+			const points = cadre.locator('circle[role="button"]');
+			const vise = juste
+				? points.and(cadre.locator(`[aria-label="Point ${fin}"]`))
+				: points
+						.and(
+							cadre.locator(
+								`:not([aria-label="Point ${fin}"]):not([aria-label="Point ${origineFleche}"])`
+							)
+						)
+						.first();
+			await vise.click({ force: true });
+			continue;
+		}
+		if (c.construire === 'ranger') {
+			// Fausse réponse : les deux premières étapes échangées
+			const rang = juste || i > 1 ? i : 1 - i;
+			await etiquettes[Number(cases[rang].expectedAnswer)].click();
+			await cadre.locator(`[data-ranger-place="${i}"]`).click();
+			continue;
+		}
+		if (c.construire) throw new Error(`geste ${c.construire}`);
+		if (c.choice) {
+			const bons = c.expectedAnswer.split(';').map(Number);
+			const pris = juste || i ? bons : [c.choice.choices.findIndex((_, n) => !bons.includes(n))];
+			const options = cadre.locator(
+				'[role="radio"], [role="checkbox"], input[type="radio"], input[type="checkbox"]'
+			);
+			for (const n of pris)
+				await options.nth(choix + c.choice.order.indexOf(n)).click({ force: true });
+			choix += c.choice.order.length;
+		} else champs.push(juste || i ? c.expectedAnswer : '77');
+	}
+	if (!champs.length) return;
+	await cadre.locator('math-field').evaluateAll((els, valeurs) => {
+		const reste = [...valeurs];
+		for (const e of els as unknown as {
+			getPrompts?(): string[];
+			setPromptValue(id: string, v: string, o: object): void;
+			dispatchEvent(e: Event): void;
+		}[]) {
+			const trous = e.getPrompts?.() ?? [];
+			for (const id of trous) e.setPromptValue(id, reste.shift() ?? '', {});
+			if (trous.length) e.dispatchEvent(new Event('input', { bubbles: true }));
+		}
+		if (reste.length) throw new Error(`${reste.length} valeurs non posées`);
+	}, champs);
+}
+
+async function travailler(page: Page): Promise<void> {
+	for (let f = file.shift(); f; f = file.shift()) {
+		const { id } = JSON.parse(readFileSync(join(dossier, f), 'utf8'));
+		const nom = f.split('/').pop()!.replace('.json', '');
+		const verdicts: string[] = [];
+		for (const juste of [true, false]) {
+			try {
+				const reponse = page.waitForResponse((r) => r.url().includes('/api/questions/generate/'));
+				await page.goto(`${origine}/dashboard/admin/questions/${id}/preview`);
+				const { instance } = await (await reponse).json();
+				const cadre = page.locator('[role="tabpanel"]:visible');
+				await cadre.waitFor();
+				await page.getByRole('tab', { name: 'Contrôle blanc' }).click();
+				await page.waitForTimeout(500);
+				await repondre(page, instance.blanks, juste);
+				await cadre.getByRole('button', { name: 'Valider' }).click({ timeout: 4000 });
+				await page.waitForTimeout(700);
+				await cadre.screenshot({ path: join(sortie, `${nom}-${juste ? 'juste' : 'faux'}.png`) });
+				verdicts.push(verdict(await cadre.innerText()));
+			} catch (e) {
+				verdicts.push('ÉCHEC ' + String(e).split('\n')[0].slice(0, 120));
+			}
+		}
+		bilan.push(`${nom}\n  juste : ${verdicts[0]}\n  faux  : ${verdicts[1]}`);
+	}
+}
+await Promise.all([
+	travailler(premiere),
+	...Array.from({ length: PAGES - 1 }, async () => travailler(await contexte.newPage()))
+]);
+await navigateur.close();
+const mauvais = bilan.filter((b) => !/juste : juste\n {2}faux {2}: faux$/.test(b));
+console.log(`${bilan.length} modèles joués, ${mauvais.length} à regarder`);
+if (mauvais.length) console.log(mauvais.sort().join('\n'));

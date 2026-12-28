@@ -1,0 +1,548 @@
+{
+	"id": "2fde5eba-7342-47a5-9f87-2de5ed783d1a",
+	"rangement": {
+		"noeud": "Géométrie > Espace > colinéarité et alignement",
+		"point": "TSPE-329"
+	},
+	"title": "Dire si un point appartient à une droite donnée par un point et un vecteur : cas 2",
+	"description": "Sur une figure.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AC\n```\n\nLa droite qui passe par $E$ et de vecteur directeur $\\overrightarrow{AC}$ passe aussi par :\n\n```choix\n- $G$\n- $C$\n- $H$\n- $F$\n- $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$C$ est une extrémité de $\\overrightarrow{AC}$, mais $\\overrightarrow{EC}$ n'a pas sa direction."
+						},
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{EH}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{EF}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{EB}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un point $M$ tel que $\\overrightarrow{EM}$ soit colinéaire à $\\overrightarrow{AC}$.",
+					"$\\overrightarrow{EG}=\\overrightarrow{AC}$ : la droite passe par $\\textcolor{{{color:primary.0}}}{ G }$."
+				]
+			},
+			"hint": "Fais partir de $E$ une flèche colinéaire à $\\overrightarrow{AC}$, dans un sens ou dans l'autre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: CF\n```\n\nLa droite qui passe par $E$ et de vecteur directeur $\\overrightarrow{CF}$ passe aussi par :\n\n```choix\n- $D$\n- $F$\n- $C$\n- $A$\n- $H$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$F$ est une extrémité de $\\overrightarrow{CF}$, mais $\\overrightarrow{EF}$ n'a pas sa direction."
+						},
+						{
+							"answer": "2",
+							"label": "Extrémité du vecteur",
+							"message": "$C$ est une extrémité de $\\overrightarrow{CF}$, mais $\\overrightarrow{EC}$ n'a pas sa direction."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{EA}$ n'est pas colinéaire à $\\overrightarrow{CF}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{EH}$ n'est pas colinéaire à $\\overrightarrow{CF}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un point $M$ tel que $\\overrightarrow{EM}$ soit colinéaire à $\\overrightarrow{CF}$.",
+					"$\\overrightarrow{ED}=-\\overrightarrow{CF}$ : la droite passe par $\\textcolor{{{color:primary.0}}}{ D }$."
+				]
+			},
+			"hint": "Fais partir de $E$ une flèche colinéaire à $\\overrightarrow{CF}$, dans un sens ou dans l'autre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: DB\n```\n\nLa droite qui passe par $H$ et de vecteur directeur $\\overrightarrow{DB}$ passe aussi par :\n\n```choix\n- $F$\n- $B$\n- $G$\n- $E$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$B$ est une extrémité de $\\overrightarrow{DB}$, mais $\\overrightarrow{HB}$ n'a pas sa direction."
+						},
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{HG}$ n'est pas colinéaire à $\\overrightarrow{DB}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{HE}$ n'est pas colinéaire à $\\overrightarrow{DB}$."
+						},
+						{
+							"answer": "4",
+							"label": "Extrémité du vecteur",
+							"message": "$D$ est une extrémité de $\\overrightarrow{DB}$, mais $\\overrightarrow{HD}$ n'a pas sa direction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un point $M$ tel que $\\overrightarrow{HM}$ soit colinéaire à $\\overrightarrow{DB}$.",
+					"$\\overrightarrow{HF}=\\overrightarrow{DB}$ : la droite passe par $\\textcolor{{{color:primary.0}}}{ F }$."
+				]
+			},
+			"hint": "Fais partir de $H$ une flèche colinéaire à $\\overrightarrow{DB}$, dans un sens ou dans l'autre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BC\nvecteurs: AC\n```\n\nLa droite qui passe par $I$ et de vecteur directeur $\\overrightarrow{AC}$ passe aussi par :\n\n```choix\n- $J$\n- $C$\n- $D$\n- $B$\n- $G$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$C$ est une extrémité de $\\overrightarrow{AC}$, mais $\\overrightarrow{IC}$ n'a pas sa direction."
+						},
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{ID}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{IB}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{IG}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un point $M$ tel que $\\overrightarrow{IM}$ soit colinéaire à $\\overrightarrow{AC}$.",
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AC}$ : la droite passe par $\\textcolor{{{color:primary.0}}}{ J }$."
+				]
+			},
+			"hint": "Fais partir de $I$ une flèche colinéaire à $\\overrightarrow{AC}$, dans un sens ou dans l'autre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AE]$ et $J$ est le milieu de $[EH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AE, J milieu EH\nvecteurs: BG\n```\n\nLa droite qui passe par $I$ et de vecteur directeur $\\overrightarrow{BG}$ passe aussi par :\n\n```choix\n- $J$\n- $G$\n- $H$\n- $D$\n- $F$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$G$ est une extrémité de $\\overrightarrow{BG}$, mais $\\overrightarrow{IG}$ n'a pas sa direction."
+						},
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{IH}$ n'est pas colinéaire à $\\overrightarrow{BG}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{ID}$ n'est pas colinéaire à $\\overrightarrow{BG}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{IF}$ n'est pas colinéaire à $\\overrightarrow{BG}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un point $M$ tel que $\\overrightarrow{IM}$ soit colinéaire à $\\overrightarrow{BG}$.",
+					"$\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{BG}$ : la droite passe par $\\textcolor{{{color:primary.0}}}{ J }$."
+				]
+			},
+			"hint": "Fais partir de $I$ une flèche colinéaire à $\\overrightarrow{BG}$, dans un sens ou dans l'autre."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le milieu de $[BF]$ et $J$ est le milieu de $[DH]$.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu DH\nvecteurs: BD\n```\n\nLa droite qui passe par $I$ et de vecteur directeur $\\overrightarrow{BD}$ passe aussi par :\n\n```choix\n- $J$\n- $D$\n- $H$\n- $A$\n- $E$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$D$ est une extrémité de $\\overrightarrow{BD}$, mais $\\overrightarrow{ID}$ n'a pas sa direction."
+						},
+						{
+							"answer": "2",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{IH}$ n'est pas colinéaire à $\\overrightarrow{BD}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{IA}$ n'est pas colinéaire à $\\overrightarrow{BD}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre direction",
+							"message": "$\\overrightarrow{IE}$ n'est pas colinéaire à $\\overrightarrow{BD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche un point $M$ tel que $\\overrightarrow{IM}$ soit colinéaire à $\\overrightarrow{BD}$.",
+					"$\\overrightarrow{IJ}=\\overrightarrow{BD}$ : la droite passe par $\\textcolor{{{color:primary.0}}}{ J }$."
+				]
+			},
+			"hint": "Fais partir de $I$ une flèche colinéaire à $\\overrightarrow{BD}$, dans un sens ou dans l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C$ est une extrémité de $\\overrightarrow{AC}$, mais $\\overrightarrow{EC}$ n'a pas sa direction."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{EH}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{EF}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{EB}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$F$ est une extrémité de $\\overrightarrow{CF}$, mais $\\overrightarrow{EF}$ n'a pas sa direction."
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C$ est une extrémité de $\\overrightarrow{CF}$, mais $\\overrightarrow{EC}$ n'a pas sa direction."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{EA}$ n'est pas colinéaire à $\\overrightarrow{CF}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{EH}$ n'est pas colinéaire à $\\overrightarrow{CF}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$B$ est une extrémité de $\\overrightarrow{DB}$, mais $\\overrightarrow{HB}$ n'a pas sa direction."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{HG}$ n'est pas colinéaire à $\\overrightarrow{DB}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{HE}$ n'est pas colinéaire à $\\overrightarrow{DB}$."
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$D$ est une extrémité de $\\overrightarrow{DB}$, mais $\\overrightarrow{HD}$ n'a pas sa direction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$C$ est une extrémité de $\\overrightarrow{AC}$, mais $\\overrightarrow{IC}$ n'a pas sa direction."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{ID}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IB}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IG}$ n'est pas colinéaire à $\\overrightarrow{AC}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$G$ est une extrémité de $\\overrightarrow{BG}$, mais $\\overrightarrow{IG}$ n'a pas sa direction."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IH}$ n'est pas colinéaire à $\\overrightarrow{BG}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{ID}$ n'est pas colinéaire à $\\overrightarrow{BG}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IF}$ n'est pas colinéaire à $\\overrightarrow{BG}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$D$ est une extrémité de $\\overrightarrow{BD}$, mais $\\overrightarrow{ID}$ n'a pas sa direction."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IH}$ n'est pas colinéaire à $\\overrightarrow{BD}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IA}$ n'est pas colinéaire à $\\overrightarrow{BD}$."
+			}
+		},
+		{
+			"description": "Autre direction",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{IE}$ n'est pas colinéaire à $\\overrightarrow{BD}$."
+			}
+		}
+	]
+}

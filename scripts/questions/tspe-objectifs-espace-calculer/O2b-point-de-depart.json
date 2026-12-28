@@ -1,0 +1,548 @@
+{
+	"id": "ac5e3f15-7fd5-4dd6-a333-cd6f15a6b8bd",
+	"rangement": {
+		"noeud": "Géométrie > Espace > vecteurs de l'espace",
+		"point": "TSPE-549"
+	},
+	"title": "Trouver l'image d'un point par une translation : cas 2",
+	"description": "Retrouver le point de départ.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AB\n```\n\n$G$ est l'image du point $M$ par la translation de vecteur $\\overrightarrow{AB}$. Le point $M$ est :\n\n```choix\n- $H$\n- $A$\n- $B$\n- $C$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine du vecteur",
+							"message": "L'image de $A$ est $B$, pas $G$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BG}$ n'est pas égal à $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{CG}$ n'est pas égal à $\\overrightarrow{AB}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{DG}$ n'est pas égal à $\\overrightarrow{AB}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ vérifie $\\overrightarrow{MG}=\\overrightarrow{AB}$ : la flèche arrive en $G$.",
+					"$\\overrightarrow{HG}=\\overrightarrow{AB}$, donc $M=\\textcolor{{{color:primary.0}}}{ H }$."
+				]
+			},
+			"hint": "La flèche part de $M$ et arrive en $G$ : dans quel sens vas-tu pour revenir à $M$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: BA\n```\n\n$H$ est l'image du point $M$ par la translation de vecteur $\\overrightarrow{BA}$. Le point $M$ est :\n\n```choix\n- $G$\n- $B$\n- $A$\n- $C$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine du vecteur",
+							"message": "L'image de $B$ est $A$, pas $H$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{AH}$ n'est pas égal à $\\overrightarrow{BA}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{CH}$ n'est pas égal à $\\overrightarrow{BA}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{DH}$ n'est pas égal à $\\overrightarrow{BA}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ vérifie $\\overrightarrow{MH}=\\overrightarrow{BA}$ : la flèche arrive en $H$.",
+					"$\\overrightarrow{GH}=\\overrightarrow{BA}$, donc $M=\\textcolor{{{color:primary.0}}}{ G }$."
+				]
+			},
+			"hint": "La flèche part de $M$ et arrive en $H$ : dans quel sens vas-tu pour revenir à $M$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AF\n```\n\n$G$ est l'image du point $M$ par la translation de vecteur $\\overrightarrow{AF}$. Le point $M$ est :\n\n```choix\n- $D$\n- $A$\n- $B$\n- $C$\n- $E$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine du vecteur",
+							"message": "L'image de $A$ est $F$, pas $G$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BG}$ n'est pas égal à $\\overrightarrow{AF}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{CG}$ n'est pas égal à $\\overrightarrow{AF}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{EG}$ n'est pas égal à $\\overrightarrow{AF}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ vérifie $\\overrightarrow{MG}=\\overrightarrow{AF}$ : la flèche arrive en $G$.",
+					"$\\overrightarrow{DG}=\\overrightarrow{AF}$, donc $M=\\textcolor{{{color:primary.0}}}{ D }$."
+				]
+			},
+			"hint": "La flèche part de $M$ et arrive en $G$ : dans quel sens vas-tu pour revenir à $M$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: BD\n```\n\n$H$ est l'image du point $M$ par la translation de vecteur $\\overrightarrow{BD}$. Le point $M$ est :\n\n```choix\n- $F$\n- $B$\n- $A$\n- $C$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine du vecteur",
+							"message": "L'image de $B$ est $D$, pas $H$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{AH}$ n'est pas égal à $\\overrightarrow{BD}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{CH}$ n'est pas égal à $\\overrightarrow{BD}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{DH}$ n'est pas égal à $\\overrightarrow{BD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ vérifie $\\overrightarrow{MH}=\\overrightarrow{BD}$ : la flèche arrive en $H$.",
+					"$\\overrightarrow{FH}=\\overrightarrow{BD}$, donc $M=\\textcolor{{{color:primary.0}}}{ F }$."
+				]
+			},
+			"hint": "La flèche part de $M$ et arrive en $H$ : dans quel sens vas-tu pour revenir à $M$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: DB\n```\n\n$F$ est l'image du point $M$ par la translation de vecteur $\\overrightarrow{DB}$. Le point $M$ est :\n\n```choix\n- $H$\n- $D$\n- $A$\n- $B$\n- $C$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine du vecteur",
+							"message": "L'image de $D$ est $B$, pas $F$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{AF}$ n'est pas égal à $\\overrightarrow{DB}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BF}$ n'est pas égal à $\\overrightarrow{DB}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{CF}$ n'est pas égal à $\\overrightarrow{DB}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ vérifie $\\overrightarrow{MF}=\\overrightarrow{DB}$ : la flèche arrive en $F$.",
+					"$\\overrightarrow{HF}=\\overrightarrow{DB}$, donc $M=\\textcolor{{{color:primary.0}}}{ H }$."
+				]
+			},
+			"hint": "La flèche part de $M$ et arrive en $F$ : dans quel sens vas-tu pour revenir à $M$ ?"
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: DA\n```\n\n$F$ est l'image du point $M$ par la translation de vecteur $\\overrightarrow{DA}$. Le point $M$ est :\n\n```choix\n- $G$\n- $D$\n- $A$\n- $B$\n- $C$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine du vecteur",
+							"message": "L'image de $D$ est $A$, pas $F$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{AF}$ n'est pas égal à $\\overrightarrow{DA}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BF}$ n'est pas égal à $\\overrightarrow{DA}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{CF}$ n'est pas égal à $\\overrightarrow{DA}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ vérifie $\\overrightarrow{MF}=\\overrightarrow{DA}$ : la flèche arrive en $F$.",
+					"$\\overrightarrow{GF}=\\overrightarrow{DA}$, donc $M=\\textcolor{{{color:primary.0}}}{ G }$."
+				]
+			},
+			"hint": "La flèche part de $M$ et arrive en $F$ : dans quel sens vas-tu pour revenir à $M$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image de $A$ est $B$, pas $G$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BG}$ n'est pas égal à $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CG}$ n'est pas égal à $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DG}$ n'est pas égal à $\\overrightarrow{AB}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image de $B$ est $A$, pas $H$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AH}$ n'est pas égal à $\\overrightarrow{BA}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CH}$ n'est pas égal à $\\overrightarrow{BA}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DH}$ n'est pas égal à $\\overrightarrow{BA}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image de $A$ est $F$, pas $G$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BG}$ n'est pas égal à $\\overrightarrow{AF}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CG}$ n'est pas égal à $\\overrightarrow{AF}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{EG}$ n'est pas égal à $\\overrightarrow{AF}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image de $B$ est $D$, pas $H$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AH}$ n'est pas égal à $\\overrightarrow{BD}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CH}$ n'est pas égal à $\\overrightarrow{BD}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{DH}$ n'est pas égal à $\\overrightarrow{BD}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine du vecteur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image de $D$ est $B$, pas $F$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AF}$ n'est pas égal à $\\overrightarrow{DB}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BF}$ n'est pas égal à $\\overrightarrow{DB}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CF}$ n'est pas égal à $\\overrightarrow{DB}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine du vecteur",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image de $D$ est $A$, pas $F$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AF}$ n'est pas égal à $\\overrightarrow{DA}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BF}$ n'est pas égal à $\\overrightarrow{DA}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CF}$ n'est pas égal à $\\overrightarrow{DA}$."
+			}
+		}
+	]
+}

@@ -1,0 +1,559 @@
+{
+	"id": "83297790-d483-43c1-b528-0188775cc982",
+	"rangement": {
+		"noeud": "Géométrie > Espace > coordonnées",
+		"point": "TSPE-332"
+	},
+	"title": "Calculer les coordonnées d'un vecteur ou d'une combinaison linéaire : pas à pas",
+	"description": "Guidé : le vecteur, le multiple, puis la combinaison.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère, on considère les points $A({{eval:ax}}\\,;\\,{{eval:ay}}\\,;\\,{{eval:az}})$ et $B({{eval:ax+u}}\\,;\\,{{eval:ay+v}}\\,;\\,{{eval:az+w}})$, et le vecteur $\\vec{v}\\begin{pmatrix}{{eval:r}}\\\\{{eval:s}}\\\\{{eval:t}}\\end{pmatrix}$.\n\nCoordonnées de $\\overrightarrow{AB}$ : $(?\\,;\\,?\\,;\\,?)$\n\nCoordonnées de $2\\vec{v}$ : $(?\\,;\\,?\\,;\\,?)$\n\nCoordonnées de $\\overrightarrow{AB}-2\\vec{v}$ : $(?\\,;\\,?\\,;\\,?)$",
+			"variables": [
+				{
+					"name": "ax",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "ay",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "az",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "v",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "s",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-u}}",
+							"label": "Sens du vecteur",
+							"message": "On retranche les coordonnées de $A$ à celles de $B$, pas l'inverse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-v}}",
+							"label": "Sens du vecteur",
+							"message": "On retranche les coordonnées de $A$ à celles de $B$, pas l'inverse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-w}}",
+							"label": "Sens du vecteur",
+							"message": "On retranche les coordonnées de $A$ à celles de $B$, pas l'inverse."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie chaque coordonnée par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:s}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie chaque coordonnée par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t}}",
+							"label": "Coefficient oublié",
+							"message": "Multiplie chaque coordonnée par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:u-2*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+2*r}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:v-2*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v+2*s}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:w-2*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:w+2*t}}",
+							"label": "Signe moins oublié",
+							"message": "Le second vecteur se retranche : attention aux signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}{{eval:u}}\\\\{{eval:v}}\\\\{{eval:w}}\\end{pmatrix}$ et $2\\vec{v}\\begin{pmatrix}{{eval:2*r}}\\\\{{eval:2*s}}\\\\{{eval:2*t}}\\end{pmatrix}$.",
+					"On soustrait : $\\textcolor{{{color:primary.0}}}{ \\begin{pmatrix}{{eval:u-2*r}}\\\\{{eval:v-2*s}}\\\\{{eval:w-2*t}}\\end{pmatrix} }$."
+				]
+			},
+			"hint": "Une étape à la fois : le vecteur, le double, puis la différence des coordonnées."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "1", "-4", "6", "-4", "2", "-4", "5", "-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["-2", "1", "-4", "6", "-4", "2", "-4", "5", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $B$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "-1", "-4", "6", "-4", "2", "-4", "5", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $B$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "1", "4", "6", "-4", "2", "-4", "5", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $B$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "1", "-4", "3", "-4", "2", "-4", "5", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie chaque coordonnée par $2$."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "1", "-4", "6", "-2", "2", "-4", "5", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie chaque coordonnée par $2$."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "1", "-4", "6", "-4", "1", "-4", "5", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie chaque coordonnée par $2$."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "1", "-4", "6", "-4", "2", "8", "5", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "1", "-4", "6", "-4", "2", "-4", "-3", "-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "1",
+				"ay": "-2",
+				"az": "3",
+				"u": "2",
+				"v": "1",
+				"w": "-4",
+				"r": "3",
+				"s": "-2",
+				"t": "1"
+			},
+			"answers": ["2", "1", "-4", "6", "-4", "2", "-4", "5", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-1", "3", "4", "-10", "8", "4", "9", "-5", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["1", "3", "4", "-10", "8", "4", "9", "-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $B$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-1", "-3", "4", "-10", "8", "4", "9", "-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $B$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-1", "3", "-4", "-10", "8", "4", "9", "-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retranche les coordonnées de $A$ à celles de $B$, pas l'inverse."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-1", "3", "4", "-5", "8", "4", "9", "-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie chaque coordonnée par $2$."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-1", "3", "4", "-10", "4", "4", "9", "-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie chaque coordonnée par $2$."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-1", "3", "4", "-10", "8", "2", "9", "-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie chaque coordonnée par $2$."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-1", "3", "4", "-10", "8", "4", "-11", "-5", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-1", "3", "4", "-10", "8", "4", "9", "11", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		},
+		{
+			"description": "Signe moins oublié",
+			"variationIndex": 0,
+			"variables": {
+				"ax": "-4",
+				"ay": "5",
+				"az": "-2",
+				"u": "-1",
+				"v": "3",
+				"w": "4",
+				"r": "-5",
+				"s": "4",
+				"t": "2"
+			},
+			"answers": ["-1", "3", "4", "-10", "8", "4", "9", "-5", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second vecteur se retranche : attention aux signes."
+			}
+		}
+	]
+}

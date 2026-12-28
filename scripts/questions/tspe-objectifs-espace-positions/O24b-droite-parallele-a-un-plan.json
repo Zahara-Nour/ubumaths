@@ -1,0 +1,140 @@
+{
+	"id": "090c16cb-1644-4445-97bd-cebf5732912e",
+	"rangement": {
+		"noeud": "Géométrie > Espace",
+		"point": "TSPE-339"
+	},
+	"title": "Remettre dans l'ordre une démonstration de géométrie dans l'espace : cas 2",
+	"description": "Une droite parallèle à un plan, sur une figure.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu BC\n```\n\nOn veut démontrer que la droite $(IJ)$ est parallèle au plan $(EFG)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Relation de Chasles : $\\overrightarrow{IJ}=\\overrightarrow{IB}+\\overrightarrow{BJ}$.\n- $I$ et $J$ sont des milieux, donc $\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{BC}$.\n- Or $\\overrightarrow{AB}=\\overrightarrow{EF}$ et $\\overrightarrow{BC}=\\overrightarrow{FG}$, donc $\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{EF}+\\dfrac{1}{2}\\overrightarrow{FG}$.\n- Ainsi, $\\overrightarrow{IJ}$ est une combinaison linéaire de deux vecteurs du plan $(EFG)$.\n- Conclusion : la droite $(IJ)$ est parallèle au plan $(EFG)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On écrit un vecteur directeur de la droite, puis on le transforme jusqu'à obtenir deux vecteurs du plan.",
+					"Un vecteur directeur de la droite est une combinaison linéaire de deux vecteurs du plan : la droite est parallèle au plan."
+				]
+			},
+			"hint": "Commence par la relation de Chasles et finis par la phrase qui conclut."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$ et $J$ est le milieu de $[FG]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu FG\n```\n\nOn veut démontrer que la droite $(IJ)$ est parallèle au plan $(AEH)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Relation de Chasles : $\\overrightarrow{IJ}=\\overrightarrow{IF}+\\overrightarrow{FJ}$.\n- $I$ et $J$ sont des milieux, donc $\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{BF}+\\dfrac{1}{2}\\overrightarrow{FG}$.\n- Or $\\overrightarrow{BF}=\\overrightarrow{AE}$ et $\\overrightarrow{FG}=\\overrightarrow{EH}$, donc $\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{AE}+\\dfrac{1}{2}\\overrightarrow{EH}$.\n- Ainsi, $\\overrightarrow{IJ}$ est une combinaison linéaire de deux vecteurs du plan $(AEH)$.\n- Conclusion : la droite $(IJ)$ est parallèle au plan $(AEH)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On écrit un vecteur directeur de la droite, puis on le transforme jusqu'à obtenir deux vecteurs du plan.",
+					"Un vecteur directeur de la droite est une combinaison linéaire de deux vecteurs du plan : la droite est parallèle au plan."
+				]
+			},
+			"hint": "Commence par la relation de Chasles et finis par la phrase qui conclut."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[CD]$ et $J$ est le milieu de $[DH]$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu CD, J milieu DH\n```\n\nOn veut démontrer que la droite $(IJ)$ est parallèle au plan $(BAE)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Relation de Chasles : $\\overrightarrow{IJ}=\\overrightarrow{ID}+\\overrightarrow{DJ}$.\n- $I$ et $J$ sont des milieux, donc $\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{CD}+\\dfrac{1}{2}\\overrightarrow{DH}$.\n- Or $\\overrightarrow{CD}=\\overrightarrow{BA}$ et $\\overrightarrow{DH}=\\overrightarrow{AE}$, donc $\\overrightarrow{IJ}=\\dfrac{1}{2}\\overrightarrow{BA}+\\dfrac{1}{2}\\overrightarrow{AE}$.\n- Ainsi, $\\overrightarrow{IJ}$ est une combinaison linéaire de deux vecteurs du plan $(BAE)$.\n- Conclusion : la droite $(IJ)$ est parallèle au plan $(BAE)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On écrit un vecteur directeur de la droite, puis on le transforme jusqu'à obtenir deux vecteurs du plan.",
+					"Un vecteur directeur de la droite est une combinaison linéaire de deux vecteurs du plan : la droite est parallèle au plan."
+				]
+			},
+			"hint": "Commence par la relation de Chasles et finis par la phrase qui conclut."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
