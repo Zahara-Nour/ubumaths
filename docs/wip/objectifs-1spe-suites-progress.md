@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 36 objectifs validée par David le 2026-12-28. Étape 2 en cours.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; « Graphique, variations et limite » proposé, puis « Suites arithmétiques ».
-- **En attente de David** : valider les paquets du groupe « Graphique, variations et limite ».
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe ; groupes 1 et 2 validés, préparer « Suites arithmétiques ».
+- **En attente de David** : rien.
 - **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie).
   Beaucoup de modèles servent aussi en 1re générale et en 1re techno : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites`.
@@ -124,7 +124,7 @@ Tle complémentaires). Donc rien n'est découpé sur place : les « Me tester »
    - Me tester, à créer : prix ou quantité au bout de n (formule explicite) ; premier terme u₁ (décalage de rang) ;
      pourcentage puis ajout ou retrait (récurrence).
 
-**Graphique, variations et limite : PROPOSÉ le 2026-12-28.** 19 modèles à créer.
+**Graphique, variations et limite : validé par David le 2026-12-28.** 19 modèles à créer.
 
 7. Placer les premiers termes
    - M'entraîner : `b2aead94`.
