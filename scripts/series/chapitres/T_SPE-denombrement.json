@@ -45,36 +45,6 @@
 			]
 		},
 		{
-			"id": "a0cd1985-d0f3-49f3-bc56-1b6fd2d2d96c",
-			"title": "Term Spé · Principes additif et multiplicatif · Applications",
-			"series_type": "applications",
-			"notion": "principes additif et multiplicatif",
-			"notion_node_id": "6674a0eb-a289-46fb-abbf-15b0b27ab724",
-			"group_name": "Principes additif et multiplicatif",
-			"part_name": "Principes de dénombrement",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Principe additif : « ou », sans compter deux fois",
-					"templateId": "89d49fae-5f08-439d-a531-a0b1966dab99",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Principe multiplicatif : produit cartésien, menus, identifiants",
-					"templateId": "ed01a843-e3ff-4383-8933-fe7593000693",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Cardinal d'un produit cartésien",
-					"templateId": "a26e6e50-aa5b-42d0-ac68-1e24a646345c",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "0c9445dc-4048-4b64-9bb9-26afc206bd53",
 			"title": "Term Spé · k-uplets et parties d'un ensemble · Cours",
 			"series_type": "course",
@@ -99,42 +69,6 @@
 				{
 					"modele": "Cours : associer les parties d'un ensemble à des mots binaires",
 					"templateId": "8ea76767-ec2e-466c-8426-7d45dc0e7386",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "b6103d4a-7b3c-4b26-b44f-b427ccc8cff7",
-			"title": "Term Spé · k-uplets et parties d'un ensemble · Applications",
-			"series_type": "applications",
-			"notion": "Principes de dénombrement",
-			"notion_node_id": "e31afec7-a8fe-4363-8046-974bc89f6c54",
-			"group_name": "k-uplets et parties d'un ensemble",
-			"part_name": "Principes de dénombrement",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "k-uplets (avec répétition) : n puissance k",
-					"templateId": "67b349ab-02c1-4e06-9026-b31d918acd46",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Nombre de parties d'un ensemble : 2 puissance n",
-					"templateId": "dfb727cd-c55b-439c-8738-0e20484369c5",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Nombre de mots binaires de longueur n",
-					"templateId": "c0b45c61-a141-4ef5-8ec6-4a319f7bd75c",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Nombre de chemins d'un arbre à n niveaux",
-					"templateId": "6a9a3d5b-cc46-4be3-83dd-f3e5490d2794",
 					"quantity": 1,
 					"delay": 0
 				}
@@ -255,42 +189,6 @@
 			]
 		},
 		{
-			"id": "0ee6bbd1-2326-4976-a368-a5457221829e",
-			"title": "Term Spé · Arrangements et permutations · Applications",
-			"series_type": "applications",
-			"notion": "Arrangements et permutations",
-			"notion_node_id": "165f30d8-7132-46e5-a194-5fa009b579ae",
-			"group_name": "Arrangements et permutations",
-			"part_name": "Arrangements et combinaisons",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Factorielle : calculer, simplifier",
-					"templateId": "ecc7bf70-34d1-4ca6-8c14-bdb74b1c39e5",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Arrangements : nombre de podiums",
-					"templateId": "e76a43eb-2a92-4480-a596-0fe9a22fa6a4",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "k-uplets d'éléments distincts : codes, bureaux, places, anagrammes",
-					"templateId": "0965c56c-7808-4698-8c1f-8124d3a6505d",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Permutations : ranger n objets",
-					"templateId": "dd23bf2d-2c62-4441-9b3d-fa73c1130107",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "e289294f-f5bf-4215-83af-8bc1cb8f8fb2",
 			"title": "Term Spé · Combinaisons · Cours",
 			"series_type": "course",
@@ -316,42 +214,6 @@
 					"modele": "Cours : représenter une combinaison par un mot ou un chemin",
 					"templateId": "a764137a-2de4-4ff1-b297-084399ee19ad",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "505e2a7e-7e90-4138-92e1-1a049e89e314",
-			"title": "Term Spé · Combinaisons · Applications",
-			"series_type": "applications",
-			"notion": "combinaisons",
-			"notion_node_id": "45184632-f878-4a46-94a4-cbbf3906a930",
-			"group_name": "Combinaisons",
-			"part_name": "Arrangements et combinaisons",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Combinaisons en situation : délégués, mains de cartes, loto, poignées de main",
-					"templateId": "3aca54e9-28c7-4ea4-930b-30be6979549b",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Mots à deux lettres : combinaisons",
-					"templateId": "74604a26-fd67-45ae-bff7-1d095bea3e0c",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Chemins sur un quadrillage : combinaisons",
-					"templateId": "0bde6091-c122-46c0-94d5-a97cdde28d9d",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Coefficients binomiaux : chemins à k succès",
-					"templateId": "07ebdcbe-dc7c-45cf-ad81-df70231719a2",
-					"quantity": 1,
 					"delay": 0
 				}
 			]
@@ -388,42 +250,6 @@
 					"modele": "Cours : symétrie des coefficients binomiaux",
 					"templateId": "cbe5b289-b2f9-495c-9439-fbd5f5642bef",
 					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "93433043-b719-4926-a8a0-d33c1f22bb59",
-			"title": "Term Spé · Coefficients binomiaux et triangle de Pascal · Applications",
-			"series_type": "applications",
-			"notion": "Combinaisons",
-			"notion_node_id": "b0d50484-f7a8-4afd-83e0-c4349028cf7a",
-			"group_name": "Coefficients binomiaux et triangle de Pascal",
-			"part_name": "Arrangements et combinaisons",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Formule des coefficients binomiaux",
-					"templateId": "7d9d9b81-e11f-4572-8221-21e95107112d",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Symétrie des coefficients binomiaux",
-					"templateId": "970dab52-4ded-45f7-988f-0ddf6e68c554",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Relation et triangle de Pascal",
-					"templateId": "ef3c495c-632b-40ec-840d-fbbf7bfc879a",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Somme des coefficients binomiaux : 2 puissance n",
-					"templateId": "2bae040c-347b-401f-a646-6cd2914b3399",
-					"quantity": 2,
 					"delay": 0
 				}
 			]
@@ -682,72 +508,6 @@
 					"modele": "Méthode : choisir un arbre, un tableau ou un diagramme",
 					"templateId": "ded7cf3a-0385-4858-818d-8a32a0bca68b",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "547d2590-2f93-42a7-9b33-fef3aa41c9d2",
-			"title": "Term Spé · Tirages et dénombrements · Applications",
-			"series_type": "applications",
-			"notion": "Problèmes de dénombrement",
-			"notion_node_id": "b6b9da4f-d0f5-495e-828a-286c76dc8192",
-			"group_name": "Tirages et dénombrements",
-			"part_name": "Problèmes de dénombrement",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Tirages dans une urne : avec remise, sans remise, simultanés",
-					"templateId": "b500b44e-af29-4a2e-a2bd-67a57ed5ab20",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "« Exactement » : produit de combinaisons",
-					"templateId": "0feeabaf-e90d-45a1-b5f1-997b3da067a7",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "« Au moins un » : compter par le complémentaire",
-					"templateId": "4a1deda8-d1a1-4222-8763-453750dc8412",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "a25fab7d-4ee5-4b6f-a0f0-146c10b033c3",
-			"title": "Term Spé · Dénombrer en situation · Problèmes",
-			"series_type": "problems",
-			"notion": "Problèmes de dénombrement",
-			"notion_node_id": "b6b9da4f-d0f5-495e-828a-286c76dc8192",
-			"group_name": "Dénombrer en situation",
-			"part_name": "Problèmes de dénombrement",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Probabilité par dénombrement",
-					"templateId": "c3f70ab6-930a-4641-98e6-5eadb0a7d209",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Dénombrer en informatique : mots binaires et mots de passe",
-					"templateId": "6af4b7a4-0e98-4d3b-9b10-cf8976379eaf",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Dénombrer en génétique : séquences de bases",
-					"templateId": "be10397e-5cd9-44b2-bebd-0cefd53a2d76",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Dénombrer dans les jeux : tournois et mains de cartes",
-					"templateId": "d3d0a901-15fc-4fea-ac7f-ffdd47d8e13f",
-					"quantity": 1,
 					"delay": 0
 				}
 			]

@@ -4,7 +4,36 @@
 		"id": "7fdfdb25-592f-4fc5-98c9-8ebc574e9f97"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "a0cd1985-d0f3-49f3-bc56-1b6fd2d2d96c",
+			"titre": "Term Spé · Principes additif et multiplicatif · Applications"
+		},
+		{
+			"id": "b6103d4a-7b3c-4b26-b44f-b427ccc8cff7",
+			"titre": "Term Spé · k-uplets et parties d'un ensemble · Applications"
+		},
+		{
+			"id": "0ee6bbd1-2326-4976-a368-a5457221829e",
+			"titre": "Term Spé · Arrangements et permutations · Applications"
+		},
+		{
+			"id": "505e2a7e-7e90-4138-92e1-1a049e89e314",
+			"titre": "Term Spé · Combinaisons · Applications"
+		},
+		{
+			"id": "93433043-b719-4926-a8a0-d33c1f22bb59",
+			"titre": "Term Spé · Coefficients binomiaux et triangle de Pascal · Applications"
+		},
+		{
+			"id": "547d2590-2f93-42a7-9b33-fef3aa41c9d2",
+			"titre": "Term Spé · Tirages et dénombrements · Applications"
+		},
+		{
+			"id": "a25fab7d-4ee5-4b6f-a0f0-146c10b033c3",
+			"titre": "Term Spé · Dénombrer en situation · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Reconnaître les éléments d'un produit cartésien",
