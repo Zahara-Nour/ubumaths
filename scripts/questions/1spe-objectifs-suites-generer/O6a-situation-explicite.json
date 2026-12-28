@@ -1,0 +1,179 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-375"
+	},
+	"title": "Traduire une situation par une formule",
+	"description": "Prix ou quantité au bout de n.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un taxi facture ${{f}}~\\unit{€}$ de prise en charge, puis ${{k}}~\\unit{€}$ par kilomètre. On note $u_n$ le prix, en euros, d'une course de $n$ kilomètres.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "4..9"
+				},
+				{
+					"name": "k",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{f}}+{{k}}n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{f}}n+{{k}}",
+							"label": "Nombres échangés",
+							"message": "C'est le prix par kilomètre qui multiplie $n$."
+						},
+						{
+							"answer": "{{eval:f+k}}n",
+							"label": "Prise en charge répétée",
+							"message": "La prise en charge se paie une seule fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On paie ${{f}}~\\unit{€}$ une seule fois, et ${{k}}~\\unit{€}$ pour chacun des $n$ kilomètres.",
+					"$u_n={{f}}+{{k}}n$."
+				]
+			},
+			"hint": "Écris le prix pour $1$, puis $2$ kilomètres."
+		},
+		{
+			"statement": "Une cuve contient ${{f}}$ litres d'eau. On la vide de ${{k}}$ litres par minute. On note $u_n$ le volume d'eau, en litres, au bout de $n$ minutes, tant que la cuve n'est pas vide.\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "300|400|500|600|800"
+				},
+				{
+					"name": "k",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{f}}-{{k}}n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{f}}+{{k}}n",
+							"label": "Hausse au lieu d'une baisse",
+							"message": "La cuve se vide : le volume diminue."
+						},
+						{
+							"answer": "{{f}}-{{k}}",
+							"label": "Une seule minute",
+							"message": "Tu as retiré l'eau d'une seule minute."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["En $n$ minutes, on retire ${{k}}\\times n$ litres.", "$u_n={{f}}-{{k}}n$."]
+			},
+			"hint": "Écris le volume au bout de $1$, puis de $2$ minutes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"f": "5",
+				"k": "2"
+			},
+			"answers": ["5+2n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"f": "5",
+				"k": "2"
+			},
+			"answers": ["5n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le prix par kilomètre qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Prise en charge répétée",
+			"variationIndex": 0,
+			"variables": {
+				"f": "5",
+				"k": "2"
+			},
+			"answers": ["7n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La prise en charge se paie une seule fois."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"f": "400",
+				"k": "12"
+			},
+			"answers": ["400-12n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hausse au lieu d'une baisse",
+			"variationIndex": 1,
+			"variables": {
+				"f": "400",
+				"k": "12"
+			},
+			"answers": ["400+12n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La cuve se vide : le volume diminue."
+			}
+		},
+		{
+			"description": "Une seule minute",
+			"variationIndex": 1,
+			"variables": {
+				"f": "400",
+				"k": "12"
+			},
+			"answers": ["400-12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré l'eau d'une seule minute."
+			}
+		}
+	]
+}

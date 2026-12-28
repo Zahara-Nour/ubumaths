@@ -1,0 +1,147 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-223"
+	},
+	"title": "Calculer un terme avec une puissance de −1",
+	"description": "uₙ = a + b × (−1)ⁿ.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}{{b;+}}\\times(-1)^n$.\n\n$u_{ {{k}} }=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "k",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [
+				"(a+b*(-1)^k) - (a-b*(-1)^k) != 0",
+				"(a+b*(-1)^k) - (a-b*k) != 0",
+				"(a-b*(-1)^k) - (a-b*k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b*(-1)^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b*(-1)^k}}",
+							"label": "Parité",
+							"message": "La puissance de $-1$ vaut $1$ si l'exposant est pair, $-1$ s'il est impair."
+						},
+						{
+							"answer": "{{eval:a-b*k}}",
+							"label": "Exposant pris pour un facteur",
+							"message": "L'exposant n'est pas un facteur : une puissance de $-1$ vaut $1$ ou $-1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}$ est {{if:mod(k,2)==0|pair|impair}}, donc $(-1)^{ {{k}} }={{eval:(-1)^k}}$.",
+					"$u_{ {{k}} }={{a}}{{b;+}}\\times{{eval:(-1)^k;()}}={{eval:a+b*(-1)^k}}$."
+				]
+			},
+			"hint": "Que vaut une puissance de $-1$ quand l'exposant est pair ? impair ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "-2",
+				"k": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "-2",
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance de $-1$ vaut $1$ si l'exposant est pair, $-1$ s'il est impair."
+			}
+		},
+		{
+			"description": "Exposant pris pour un facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "-2",
+				"k": "7"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas un facteur : une puissance de $-1$ vaut $1$ ou $-1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "-2",
+				"k": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parité",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "-2",
+				"k": "8"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance de $-1$ vaut $1$ si l'exposant est pair, $-1$ s'il est impair."
+			}
+		},
+		{
+			"description": "Exposant pris pour un facteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "-2",
+				"k": "8"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant n'est pas un facteur : une puissance de $-1$ vaut $1$ ou $-1$."
+			}
+		}
+	]
+}

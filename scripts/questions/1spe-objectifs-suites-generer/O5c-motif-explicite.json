@@ -1,0 +1,203 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-222"
+	},
+	"title": "Motif : trouver la formule explicite",
+	"description": "Ajout constant.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Des points sont disposés en U. Voici les trois premières étapes.\n\n```figure\nfenetre: -1 ; 12 ; -1.7 ; 3.7\ntaille: grande\ndescription: Trois étapes d'un motif de points en U : une base de 3 points et deux branches de 1, 2 puis 3 points, soit 5, 7 puis 9 points.\n---\nQ1 = point(0, 0, visible=faux)\nJ1 = cercle(Q1, 0.3)\nstyle(J1, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ2 = point(1, 0, visible=faux)\nJ2 = cercle(Q2, 0.3)\nstyle(J2, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ3 = point(2, 0, visible=faux)\nJ3 = cercle(Q3, 0.3)\nstyle(J3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ4 = point(0, 1, visible=faux)\nJ4 = cercle(Q4, 0.3)\nstyle(J4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ5 = point(2, 1, visible=faux)\nJ5 = cercle(Q5, 0.3)\nstyle(J5, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(1, -1.1, \"Étape {{eval:p+0}}\")\nQ6 = point(4.5, 0, visible=faux)\nJ6 = cercle(Q6, 0.3)\nstyle(J6, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ7 = point(5.5, 0, visible=faux)\nJ7 = cercle(Q7, 0.3)\nstyle(J7, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ8 = point(6.5, 0, visible=faux)\nJ8 = cercle(Q8, 0.3)\nstyle(J8, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ9 = point(4.5, 1, visible=faux)\nJ9 = cercle(Q9, 0.3)\nstyle(J9, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ10 = point(6.5, 1, visible=faux)\nJ10 = cercle(Q10, 0.3)\nstyle(J10, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ11 = point(4.5, 2, visible=faux)\nJ11 = cercle(Q11, 0.3)\nstyle(J11, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ12 = point(6.5, 2, visible=faux)\nJ12 = cercle(Q12, 0.3)\nstyle(J12, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(5.5, -1.1, \"Étape {{eval:p+1}}\")\nQ13 = point(9, 0, visible=faux)\nJ13 = cercle(Q13, 0.3)\nstyle(J13, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ14 = point(10, 0, visible=faux)\nJ14 = cercle(Q14, 0.3)\nstyle(J14, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ15 = point(11, 0, visible=faux)\nJ15 = cercle(Q15, 0.3)\nstyle(J15, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ16 = point(9, 1, visible=faux)\nJ16 = cercle(Q16, 0.3)\nstyle(J16, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ17 = point(11, 1, visible=faux)\nJ17 = cercle(Q17, 0.3)\nstyle(J17, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ18 = point(9, 2, visible=faux)\nJ18 = cercle(Q18, 0.3)\nstyle(J18, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ19 = point(11, 2, visible=faux)\nJ19 = cercle(Q19, 0.3)\nstyle(J19, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ20 = point(9, 3, visible=faux)\nJ20 = cercle(Q20, 0.3)\nstyle(J20, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nQ21 = point(11, 3, visible=faux)\nJ21 = cercle(Q21, 0.3)\nstyle(J21, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(10, -1.1, \"Étape {{eval:p+2}}\")\n```\n\nOn note $u_n$ le nombre de points de l'étape $n$ (la première étape dessinée est l'étape ${{p}}$).\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2n{{eval:5-2*p;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2n{{eval:3+2*p;+}}",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule sur la première étape dessinée."
+						},
+						{
+							"answer": "n+2",
+							"label": "Récurrence prise pour la formule",
+							"message": "Ce qu'on ajoute à chaque étape devient le nombre devant $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque étape, on ajoute un point à chacune des deux branches.",
+					"La suite est arithmétique de raison $2$, et $u_{ {{p}} }=5$ : $u_n=2n{{eval:5-2*p;+}}$."
+				]
+			},
+			"hint": "Compte les éléments des trois étapes : de combien augmentent-ils ? Vérifie ta formule sur l'étape ${{p}}$."
+		},
+		{
+			"statement": "Des tables carrées sont mises bout à bout, avec des chaises autour. Voici les trois premières étapes.\n\n```figure\nfenetre: -0.8 ; 14 ; -1.7 ; 2.7\ntaille: grande\ndescription: Trois étapes : 1, 2 puis 3 tables en rangée, entourées de 4, 6 puis 8 chaises.\n---\nQ1 = point(0.6, 0.6, visible=faux)\nQ2 = point(1.6, 0.6, visible=faux)\nsegment(Q1, Q2, couleur=\"marron\", epaisseur=3)\nQ3 = point(1.6, 0.6, visible=faux)\nQ4 = point(1.6, 1.6, visible=faux)\nsegment(Q3, Q4, couleur=\"marron\", epaisseur=3)\nQ5 = point(1.6, 1.6, visible=faux)\nQ6 = point(0.6, 1.6, visible=faux)\nsegment(Q5, Q6, couleur=\"marron\", epaisseur=3)\nQ7 = point(0.6, 1.6, visible=faux)\nQ8 = point(0.6, 0.6, visible=faux)\nsegment(Q7, Q8, couleur=\"marron\", epaisseur=3)\nQ9 = point(1.1, 0.2, visible=faux)\nJ9 = cercle(Q9, 0.22)\nstyle(J9, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ10 = point(1.1, 2, visible=faux)\nJ10 = cercle(Q10, 0.22)\nstyle(J10, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ11 = point(0.2, 1.1, visible=faux)\nJ11 = cercle(Q11, 0.22)\nstyle(J11, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ12 = point(2, 1.1, visible=faux)\nJ12 = cercle(Q12, 0.22)\nstyle(J12, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\ntexte(1.1, -1.1, \"Étape {{eval:p+0}}\")\nQ13 = point(4.6, 0.6, visible=faux)\nQ14 = point(5.6, 0.6, visible=faux)\nsegment(Q13, Q14, couleur=\"marron\", epaisseur=3)\nQ15 = point(5.6, 0.6, visible=faux)\nQ16 = point(5.6, 1.6, visible=faux)\nsegment(Q15, Q16, couleur=\"marron\", epaisseur=3)\nQ17 = point(5.6, 1.6, visible=faux)\nQ18 = point(4.6, 1.6, visible=faux)\nsegment(Q17, Q18, couleur=\"marron\", epaisseur=3)\nQ19 = point(4.6, 1.6, visible=faux)\nQ20 = point(4.6, 0.6, visible=faux)\nsegment(Q19, Q20, couleur=\"marron\", epaisseur=3)\nQ21 = point(5.1, 0.2, visible=faux)\nJ21 = cercle(Q21, 0.22)\nstyle(J21, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ22 = point(5.1, 2, visible=faux)\nJ22 = cercle(Q22, 0.22)\nstyle(J22, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ23 = point(5.6, 0.6, visible=faux)\nQ24 = point(6.6, 0.6, visible=faux)\nsegment(Q23, Q24, couleur=\"marron\", epaisseur=3)\nQ25 = point(6.6, 0.6, visible=faux)\nQ26 = point(6.6, 1.6, visible=faux)\nsegment(Q25, Q26, couleur=\"marron\", epaisseur=3)\nQ27 = point(6.6, 1.6, visible=faux)\nQ28 = point(5.6, 1.6, visible=faux)\nsegment(Q27, Q28, couleur=\"marron\", epaisseur=3)\nQ29 = point(5.6, 1.6, visible=faux)\nQ30 = point(5.6, 0.6, visible=faux)\nsegment(Q29, Q30, couleur=\"marron\", epaisseur=3)\nQ31 = point(6.1, 0.2, visible=faux)\nJ31 = cercle(Q31, 0.22)\nstyle(J31, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ32 = point(6.1, 2, visible=faux)\nJ32 = cercle(Q32, 0.22)\nstyle(J32, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ33 = point(4.2, 1.1, visible=faux)\nJ33 = cercle(Q33, 0.22)\nstyle(J33, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ34 = point(7, 1.1, visible=faux)\nJ34 = cercle(Q34, 0.22)\nstyle(J34, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\ntexte(5.6, -1.1, \"Étape {{eval:p+1}}\")\nQ35 = point(9.6, 0.6, visible=faux)\nQ36 = point(10.6, 0.6, visible=faux)\nsegment(Q35, Q36, couleur=\"marron\", epaisseur=3)\nQ37 = point(10.6, 0.6, visible=faux)\nQ38 = point(10.6, 1.6, visible=faux)\nsegment(Q37, Q38, couleur=\"marron\", epaisseur=3)\nQ39 = point(10.6, 1.6, visible=faux)\nQ40 = point(9.6, 1.6, visible=faux)\nsegment(Q39, Q40, couleur=\"marron\", epaisseur=3)\nQ41 = point(9.6, 1.6, visible=faux)\nQ42 = point(9.6, 0.6, visible=faux)\nsegment(Q41, Q42, couleur=\"marron\", epaisseur=3)\nQ43 = point(10.1, 0.2, visible=faux)\nJ43 = cercle(Q43, 0.22)\nstyle(J43, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ44 = point(10.1, 2, visible=faux)\nJ44 = cercle(Q44, 0.22)\nstyle(J44, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ45 = point(10.6, 0.6, visible=faux)\nQ46 = point(11.6, 0.6, visible=faux)\nsegment(Q45, Q46, couleur=\"marron\", epaisseur=3)\nQ47 = point(11.6, 0.6, visible=faux)\nQ48 = point(11.6, 1.6, visible=faux)\nsegment(Q47, Q48, couleur=\"marron\", epaisseur=3)\nQ49 = point(11.6, 1.6, visible=faux)\nQ50 = point(10.6, 1.6, visible=faux)\nsegment(Q49, Q50, couleur=\"marron\", epaisseur=3)\nQ51 = point(10.6, 1.6, visible=faux)\nQ52 = point(10.6, 0.6, visible=faux)\nsegment(Q51, Q52, couleur=\"marron\", epaisseur=3)\nQ53 = point(11.1, 0.2, visible=faux)\nJ53 = cercle(Q53, 0.22)\nstyle(J53, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ54 = point(11.1, 2, visible=faux)\nJ54 = cercle(Q54, 0.22)\nstyle(J54, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ55 = point(11.6, 0.6, visible=faux)\nQ56 = point(12.6, 0.6, visible=faux)\nsegment(Q55, Q56, couleur=\"marron\", epaisseur=3)\nQ57 = point(12.6, 0.6, visible=faux)\nQ58 = point(12.6, 1.6, visible=faux)\nsegment(Q57, Q58, couleur=\"marron\", epaisseur=3)\nQ59 = point(12.6, 1.6, visible=faux)\nQ60 = point(11.6, 1.6, visible=faux)\nsegment(Q59, Q60, couleur=\"marron\", epaisseur=3)\nQ61 = point(11.6, 1.6, visible=faux)\nQ62 = point(11.6, 0.6, visible=faux)\nsegment(Q61, Q62, couleur=\"marron\", epaisseur=3)\nQ63 = point(12.1, 0.2, visible=faux)\nJ63 = cercle(Q63, 0.22)\nstyle(J63, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ64 = point(12.1, 2, visible=faux)\nJ64 = cercle(Q64, 0.22)\nstyle(J64, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ65 = point(9.2, 1.1, visible=faux)\nJ65 = cercle(Q65, 0.22)\nstyle(J65, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\nQ66 = point(13, 1.1, visible=faux)\nJ66 = cercle(Q66, 0.22)\nstyle(J66, couleur=\"orange\", remplissage=\"orange\", opacite_fond=0.85)\ntexte(11.1, -1.1, \"Étape {{eval:p+2}}\")\n```\n\nOn note $u_n$ le nombre de chaises de l'étape $n$ (la première étape dessinée est l'étape ${{p}}$).\n\nEn fonction de $n$ : $u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2n{{eval:4-2*p;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "2n{{eval:2+2*p;+}}",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule sur la première étape dessinée."
+						},
+						{
+							"answer": "n+2",
+							"label": "Récurrence prise pour la formule",
+							"message": "Ce qu'on ajoute à chaque étape devient le nombre devant $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque étape, une table de plus apporte deux chaises.",
+					"La suite est arithmétique de raison $2$, et $u_{ {{p}} }=4$ : $u_n=2n{{eval:4-2*p;+}}$."
+				]
+			},
+			"hint": "Compte les éléments des trois étapes : de combien augmentent-ils ? Vérifie ta formule sur l'étape ${{p}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["2n+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["2n+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur la première étape dessinée."
+			}
+		},
+		{
+			"description": "Récurrence prise pour la formule",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0"
+			},
+			"answers": ["n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce qu'on ajoute à chaque étape devient le nombre devant $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["2n+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["2n+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur la première étape dessinée."
+			}
+		},
+		{
+			"description": "Récurrence prise pour la formule",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce qu'on ajoute à chaque étape devient le nombre devant $n$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["2n+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["2n+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule sur la première étape dessinée."
+			}
+		},
+		{
+			"description": "Récurrence prise pour la formule",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1"
+			},
+			"answers": ["n+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce qu'on ajoute à chaque étape devient le nombre devant $n$."
+			}
+		}
+	]
+}

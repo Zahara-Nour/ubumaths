@@ -1,0 +1,109 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites",
+		"point": "1SPE-212"
+	},
+	"title": "Écrire le terme suivant : avec un quotient",
+	"description": "uₙ = (an + b)/(n + c).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}}n{{b;+}} }{n+{{c}}}$.\n\nEn fonction de $n$ : $u_{n+1}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..8"
+				}
+			],
+			"conditions": ["a*c-b != 0", "a+b != 0", "b != -1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{a}}n{{eval:a+b;+}} }{n+{{eval:c+1}}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{a}}n{{eval:b+1;+}} }{n+{{eval:c+1}}}",
+							"label": "Parenthèses oubliées",
+							"message": "Il manque des parenthèses : le nombre devant multiplie $n + 1$ en entier."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}n{{eval:a+b;+}} }{n+{{c}}}",
+							"label": "Dénominateur inchangé",
+							"message": "Remplace aussi $n$ par $n + 1$ au dénominateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}=\\dfrac{ {{a}}(n+1){{b;+}} }{(n+1)+{{c}}}=\\dfrac{ {{a}}n{{eval:a+b;+}} }{n+{{eval:c+1}}}$."
+				]
+			},
+			"hint": "Remplace $n$ par $n+1$ partout, entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["\\dfrac{ 3n+5 }{n+5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["\\dfrac{ 3n+3 }{n+5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : le nombre devant multiplie $n + 1$ en entier."
+			}
+		},
+		{
+			"description": "Dénominateur inchangé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "4"
+			},
+			"answers": ["\\dfrac{ 3n+5 }{n+4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace aussi $n$ par $n + 1$ au dénominateur."
+			}
+		}
+	]
+}

@@ -1,0 +1,136 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-223"
+	},
+	"title": "Calculer un terme avec un carré",
+	"description": "uₙ = an² + bn + c, avec des signes.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}n^2{{b;+}}n{{c;+}}$.\n\n$u_{ {{k}} }=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4|-3|-2|-1|2|3"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [
+				"(a*k^2+b*k+c) - ((a*k)^2+b*k+c) != 0",
+				"(a*k^2+b*k+c) - (2*a*k+b*k+c) != 0",
+				"(a*k^2+b*k+c) - (a*k^2-b*k+c) != 0",
+				"((a*k)^2+b*k+c) - (2*a*k+b*k+c) != 0",
+				"((a*k)^2+b*k+c) - (a*k^2-b*k+c) != 0",
+				"(2*a*k+b*k+c) - (a*k^2-b*k+c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*k^2+b*k+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*k)^2+b*k+c}}",
+							"label": "Carré du produit",
+							"message": "Le carré ne porte que sur $n$, pas sur le nombre devant."
+						},
+						{
+							"answer": "{{eval:2*a*k+b*k+c}}",
+							"label": "Double au lieu du carré",
+							"message": "Le carré de $n$, c'est $n$ fois $n$, pas $2$ fois $n$."
+						},
+						{
+							"answer": "{{eval:a*k^2-b*k+c}}",
+							"label": "Signe du terme en n",
+							"message": "Attention au signe du terme en $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par ${{k}}$ partout, en calculant d'abord le carré.",
+					"$u_{ {{k}} }={{a}}\\times{{k}}^2{{b;+}}\\times{{k}}{{c;+}}={{eval:a*k^2}}{{eval:b*k;+}}{{c;+}}={{eval:a*k^2+b*k+c}}$."
+				]
+			},
+			"hint": "Remplace $n$ par ${{k}}$ partout, et calcule le carré avant de multiplier."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"c": "-5",
+				"k": "4"
+			},
+			"answers": ["-25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré du produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"c": "-5",
+				"k": "4"
+			},
+			"answers": ["71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré ne porte que sur $n$, pas sur le nombre devant."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"c": "-5",
+				"k": "4"
+			},
+			"answers": ["-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré de $n$, c'est $n$ fois $n$, pas $2$ fois $n$."
+			}
+		},
+		{
+			"description": "Signe du terme en n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "3",
+				"c": "-5",
+				"k": "4"
+			},
+			"answers": ["-49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe du terme en $n$."
+			}
+		}
+	]
+}

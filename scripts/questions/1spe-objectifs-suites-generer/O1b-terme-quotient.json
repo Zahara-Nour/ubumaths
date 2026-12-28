@@ -1,0 +1,125 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-223"
+	},
+	"title": "Calculer un terme avec un quotient",
+	"description": "uₙ = (an + b)/(cn + d), valeur exacte.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}}n{{b;+}} }{ {{c}}n{{d;+}} }$.\n\n$u_{ {{k}} }=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"a*d-b*c != 0",
+				"a*k+b != 0",
+				"a+b != 0",
+				"mod(a*k+b, c*k+d) != 0",
+				"((a*k+b)/(c*k+d)) - ((a+b)/(c+d)) != 0",
+				"((a*k+b)/(c*k+d)) - ((c*k+d)/(a*k+b)) != 0",
+				"((a+b)/(c+d)) - ((c*k+d)/(a*k+b)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*k+b)/(c*k+d)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/(c+d)}}",
+							"label": "Simplification par n",
+							"message": "On ne simplifie pas par $n$ dans une somme : remplace $n$ par ${{k}}$ en haut et en bas."
+						},
+						{
+							"answer": "{{eval:(c*k+d)/(a*k+b)}}",
+							"label": "Quotient inversé",
+							"message": "Tu as échangé le numérateur et le dénominateur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On remplace $n$ par ${{k}}$ au numérateur et au dénominateur.",
+					"$u_{ {{k}} }=\\dfrac{ {{a}}\\times{{k}}{{b;+}} }{ {{c}}\\times{{k}}{{d;+}} }=\\dfrac{ {{eval:a*k+b}} }{ {{eval:c*k+d}} }={{eval:(a*k+b)/(c*k+d)}}$."
+				]
+			},
+			"hint": "Remplace $n$ par ${{k}}$ en haut et en bas, puis simplifie la fraction obtenue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"c": "2",
+				"d": "5",
+				"k": "4"
+			},
+			"answers": ["\\frac{11}{13}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Simplification par n",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"c": "2",
+				"d": "5",
+				"k": "4"
+			},
+			"answers": ["\\frac{2}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne simplifie pas par $n$ dans une somme : remplace $n$ par $4$ en haut et en bas."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"c": "2",
+				"d": "5",
+				"k": "4"
+			},
+			"answers": ["\\frac{13}{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé le numérateur et le dénominateur."
+			}
+		}
+	]
+}

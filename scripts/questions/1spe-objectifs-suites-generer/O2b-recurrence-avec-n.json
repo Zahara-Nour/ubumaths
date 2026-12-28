@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-377"
+	},
+	"title": "Calculer un terme quand n intervient",
+	"description": "La relation contient n ; de u₀ à u₃.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n{{b;+}}n{{c;+}}$.\n\n$u_3=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "p",
+					"expression": "eval:a+c"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+b+c"
+				},
+				{
+					"name": "w",
+					"expression": "eval:q+2*b+c"
+				}
+			],
+			"conditions": ["(w) - (a+6*b+3*c) != 0", "(w) - (q) != 0", "(a+6*b+3*c) - (q) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+6*b+3*c}}",
+							"label": "Rang décalé",
+							"message": "Attention au rang : pour calculer $u_1$, on prend $n$ égal à $0$."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Un terme trop tôt",
+							"message": "Tu t'es arrêté trop tôt : c'est le terme précédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n$ change à chaque étape : $0$, puis $1$, puis $2$.",
+					"$u_1=u_0{{b;+}}\\times0{{c;+}}={{p}}$",
+					"$u_2=u_1{{b;+}}\\times1{{c;+}}={{q}}$",
+					"$u_3=u_2{{b;+}}\\times2{{c;+}}={{w}}$"
+				]
+			},
+			"hint": "Pour calculer $u_1$, quelle valeur de $n$ faut-il prendre dans la relation ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}={{b}}u_n-n$.\n\n$u_3=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2|3"
+				},
+				{
+					"name": "p",
+					"expression": "eval:b*a"
+				},
+				{
+					"name": "q",
+					"expression": "eval:b*p-1"
+				},
+				{
+					"name": "w",
+					"expression": "eval:b*q-2"
+				},
+				{
+					"name": "d",
+					"expression": "eval:b*(b*(b*a-1)-2)-3"
+				}
+			],
+			"conditions": ["(w) - (d) != 0", "(w) - (q) != 0", "(d) - (q) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Rang décalé",
+							"message": "Attention au rang : pour calculer $u_1$, on prend $n$ égal à $0$."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Un terme trop tôt",
+							"message": "Tu t'es arrêté trop tôt : c'est le terme précédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$n$ change à chaque étape : $0$, puis $1$, puis $2$.",
+					"$u_1={{b}}u_0-0={{p}}$",
+					"$u_2={{b}}u_1-1={{q}}$",
+					"$u_3={{b}}u_2-2={{w}}$"
+				]
+			},
+			"hint": "Pour calculer $u_1$, quelle valeur de $n$ faut-il prendre dans la relation ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "-3",
+				"p": "1",
+				"q": "0",
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "-3",
+				"p": "1",
+				"q": "0",
+				"w": "1"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au rang : pour calculer $u_1$, on prend $n$ égal à $0$."
+			}
+		},
+		{
+			"description": "Un terme trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "2",
+				"c": "-3",
+				"p": "1",
+				"q": "0",
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté trop tôt : c'est le terme précédent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"p": "4",
+				"q": "7",
+				"w": "12",
+				"d": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"p": "4",
+				"q": "7",
+				"w": "12",
+				"d": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au rang : pour calculer $u_1$, on prend $n$ égal à $0$."
+			}
+		},
+		{
+			"description": "Un terme trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "2",
+				"p": "4",
+				"q": "7",
+				"w": "12",
+				"d": "5"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté trop tôt : c'est le terme précédent."
+			}
+		}
+	]
+}

@@ -1,0 +1,240 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-378"
+	},
+	"title": "Suivre un compteur dans une boucle",
+	"description": "Le compteur sert dans le calcul.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef terme(n):\n    u = {{a}}\n    for k in range(1, n + 1):\n        u = u + {{b}} * k\n    return u\n```\n\nLa valeur renvoyée par `terme(4)` est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+10*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+16*b}}",
+							"label": "Compteur constant",
+							"message": "Le compteur change à chaque tour : il vaut $1$, puis $2$, puis $3$, puis $4$."
+						},
+						{
+							"answer": "{{eval:a+6*b}}",
+							"label": "Dernier tour oublié",
+							"message": "Il manque le dernier tour de boucle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`k` vaut $1$, $2$, $3$, puis $4$.",
+					"On ajoute donc ${{b}}\\times(1+2+3+4)={{eval:10*b}}$ : ${{a}}+{{eval:10*b}}={{eval:a+10*b}}$."
+				]
+			},
+			"hint": "Que vaut `k` au premier tour ? au dernier ?"
+		},
+		{
+			"statement": "On considère l'algorithme suivant.\n\n```\nu ← {{a}}\nPour k allant de 1 à 4 :\n    u ← u + {{b}} × k\nFin Pour\n```\n\nÀ la fin, $u$ vaut $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..12"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+10*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a+16*b}}",
+							"label": "Compteur constant",
+							"message": "Le compteur change à chaque tour : il vaut $1$, puis $2$, puis $3$, puis $4$."
+						},
+						{
+							"answer": "{{eval:a+6*b}}",
+							"label": "Dernier tour oublié",
+							"message": "Il manque le dernier tour de boucle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`k` vaut $1$, $2$, $3$, puis $4$.",
+					"On ajoute donc ${{b}}\\times(1+2+3+4)={{eval:10*b}}$ : ${{a}}+{{eval:10*b}}={{eval:a+10*b}}$."
+				]
+			},
+			"hint": "Que vaut `k` au premier tour ? au dernier ?"
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef terme(n):\n    u = {{a}}\n    for k in range(n):\n        u = 2 * u + k\n    return u\n```\n\nLa valeur renvoyée par `terme(4)` est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:16*a+11}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:16*a+26}}",
+							"label": "Compteur décalé",
+							"message": "Le compteur commence à $0$, pas à $1$."
+						},
+						{
+							"answer": "{{eval:8*a+4}}",
+							"label": "Dernier tour oublié",
+							"message": "Il manque le dernier tour de boucle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"`k` vaut $0$, $1$, $2$, puis $3$.",
+					"Valeurs successives de `u` : ${{a}}$, ${{eval:2*a}}$, ${{eval:4*a+1}}$, ${{eval:8*a+4}}$, ${{eval:16*a+11}}$."
+				]
+			},
+			"hint": "Que vaut `k` au premier tour ? au dernier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Compteur constant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le compteur change à chaque tour : il vaut $1$, puis $2$, puis $3$, puis $4$."
+			}
+		},
+		{
+			"description": "Dernier tour oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le dernier tour de boucle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "2"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Compteur constant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "2"
+			},
+			"answers": ["39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le compteur change à chaque tour : il vaut $1$, puis $2$, puis $3$, puis $4$."
+			}
+		},
+		{
+			"description": "Dernier tour oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7",
+				"b": "2"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le dernier tour de boucle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["59"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Compteur décalé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le compteur commence à $0$, pas à $1$."
+			}
+		},
+		{
+			"description": "Dernier tour oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le dernier tour de boucle."
+			}
+		}
+	]
+}

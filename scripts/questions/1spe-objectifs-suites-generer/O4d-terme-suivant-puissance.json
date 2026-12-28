@@ -1,0 +1,188 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites",
+		"point": "1SPE-212"
+	},
+	"title": "Écrire le terme suivant : avec une puissance",
+	"description": "uₙ = a × qⁿ, uₙ = qⁿ + c.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}\\times{{q}}^n$.\n\nEn fonction de $n$ : $u_{n+1}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["a != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{q}}^{n+1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times{{q}}^n+1",
+							"label": "Terme plus 1",
+							"message": "Tu as ajouté $1$ au terme : il faut remplacer $n$ par $n + 1$."
+						},
+						{
+							"answer": "{{eval:a+1}}\\times{{q}}^n",
+							"label": "Coefficient plus 1",
+							"message": "C'est l'exposant qui augmente de $1$, pas le nombre devant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On remplace $n$ par $n+1$ dans l'exposant : $u_{n+1}={{a}}\\times{{q}}^{n+1}$."]
+			},
+			"hint": "Où se trouve $n$ dans la formule ? Remplace-le par $n+1$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{q}}^n{{c;+}}$.\n\nEn fonction de $n$ : $u_{n+1}=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["c != -1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}^{n+1}{{c;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{q}}^n{{eval:c+1;+}}",
+							"label": "Terme plus 1",
+							"message": "Tu as ajouté $1$ au terme : il faut remplacer $n$ par $n + 1$."
+						},
+						{
+							"answer": "{{eval:q+1}}^n{{c;+}}",
+							"label": "Base plus 1",
+							"message": "C'est l'exposant qui augmente de $1$, pas le nombre du bas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["On remplace $n$ par $n+1$ dans l'exposant : $u_{n+1}={{q}}^{n+1}{{c;+}}$."]
+			},
+			"hint": "Où se trouve $n$ dans la formule ? Remplace-le par $n+1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "2"
+			},
+			"answers": ["5\\times2^{n+1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme plus 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "2"
+			},
+			"answers": ["5\\times2^n+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $1$ au terme : il faut remplacer $n$ par $n + 1$."
+			}
+		},
+		{
+			"description": "Coefficient plus 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "2"
+			},
+			"answers": ["6\\times2^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant qui augmente de $1$, pas le nombre devant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"c": "-4"
+			},
+			"answers": ["3^{n+1}-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme plus 1",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"c": "-4"
+			},
+			"answers": ["3^n-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté $1$ au terme : il faut remplacer $n$ par $n + 1$."
+			}
+		},
+		{
+			"description": "Base plus 1",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"c": "-4"
+			},
+			"answers": ["4^n-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant qui augmente de $1$, pas le nombre du bas."
+			}
+		},
+		{
+			"description": "autre écriture",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "2"
+			},
+			"answers": ["10\\times2^n"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

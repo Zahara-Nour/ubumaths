@@ -1,0 +1,112 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites",
+		"point": "1SPE-212"
+	},
+	"title": "Écrire le terme suivant : forme an + b",
+	"description": "uₙ = an + b.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}n{{b;+}}$.\n\nEn fonction de $n$ : $u_{n+1}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a+b != 0", "b != -1", "a != -1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}n{{eval:a+b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}n{{eval:b+1;+}}",
+							"label": "Terme plus 1",
+							"message": "Il manque des parenthèses : le nombre devant multiplie $n + 1$ en entier."
+						},
+						{
+							"answer": "{{eval:a+1}}n{{b;+}}",
+							"label": "Coefficient plus 1",
+							"message": "C'est $n$ qui augmente de $1$, pas le nombre devant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$u_{n+1}={{a}}(n+1){{b;+}}={{a}}n{{a;+}}{{b;+}}={{a}}n{{eval:a+b;+}}$."]
+			},
+			"hint": "Remplace $n$ par $n+1$ partout, entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["3n-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme plus 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["3n-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque des parenthèses : le nombre devant multiplie $n + 1$ en entier."
+			}
+		},
+		{
+			"description": "Coefficient plus 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["4n-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $n$ qui augmente de $1$, pas le nombre devant."
+			}
+		},
+		{
+			"description": "forme non développée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["3(n+1)-5"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

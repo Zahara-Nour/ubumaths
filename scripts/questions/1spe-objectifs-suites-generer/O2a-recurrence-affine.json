@@ -1,0 +1,131 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-377"
+	},
+	"title": "Calculer un terme par récurrence",
+	"description": "uₙ₊₁ = buₙ + c, de u₀ à u₃.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}={{b}}u_n{{c;+}}$.\n\n$u_3=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..5"
+				},
+				{
+					"name": "b",
+					"expression": "-3|-2|2|3"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "p",
+					"expression": "eval:b*a+c"
+				},
+				{
+					"name": "q",
+					"expression": "eval:b*p+c"
+				},
+				{
+					"name": "w",
+					"expression": "eval:b*q+c"
+				}
+			],
+			"conditions": [
+				"a != 0",
+				"p != a",
+				"(w) - (q) != 0",
+				"(w) - (3*b+c) != 0",
+				"(q) - (3*b+c) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Un terme trop tôt",
+							"message": "Tu t'es arrêté trop tôt : c'est le terme précédent."
+						},
+						{
+							"answer": "{{eval:3*b+c}}",
+							"label": "Rang pris pour le terme",
+							"message": "Tu as mis le rang à la place du terme précédent : calcule un terme après l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On calcule les termes un par un, chacun à partir du précédent.",
+					"$u_1={{b}}\\times{{a;()}}{{c;+}}={{p}}$",
+					"$u_2={{b}}\\times{{p;()}}{{c;+}}={{q}}$",
+					"$u_3={{b}}\\times{{q;()}}{{c;+}}={{w}}$"
+				]
+			},
+			"hint": "Calcule d'abord $u_1$ à partir de $u_0$, puis $u_2$, puis $u_3$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-2",
+				"p": "4",
+				"q": "10",
+				"w": "28"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-2",
+				"p": "4",
+				"q": "10",
+				"w": "28"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu t'es arrêté trop tôt : c'est le terme précédent."
+			}
+		},
+		{
+			"description": "Rang pris pour le terme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "-2",
+				"p": "4",
+				"q": "10",
+				"w": "28"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis le rang à la place du terme précédent : calcule un terme après l'autre."
+			}
+		}
+	]
+}

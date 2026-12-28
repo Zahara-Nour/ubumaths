@@ -1,0 +1,373 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > explicite ou par récurrence",
+		"point": "1SPE-378"
+	},
+	"title": "Trouver la valeur renvoyée par une boucle",
+	"description": "Compter les tours : range(n), range(1, n), range(n + 1).",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef terme(n):\n    u = {{a}}\n    for i in range(n):\n        u = {{b}} * u + {{c}}\n    return u\n```\n\nLa valeur renvoyée par `terme(3)` est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2|3"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:b*a+c"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:b*t1+c"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:b*t2+c"
+				},
+				{
+					"name": "t4",
+					"expression": "eval:b*t3+c"
+				},
+				{
+					"name": "t5",
+					"expression": "eval:b*t4+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t4}}",
+							"label": "Un tour de trop",
+							"message": "Tu as fait un tour de boucle de trop."
+						},
+						{
+							"answer": "{{t2}}",
+							"label": "Un tour oublié",
+							"message": "Il manque un tour de boucle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec `n = 3`, `i` vaut $0$, $1$, $2$ : la boucle fait $3$ tours.",
+					"Valeurs successives de `u` : ${{a}}$, ${{t1}}$, ${{t2}}$, ${{t3}}$."
+				]
+			},
+			"hint": "Écris les valeurs que prend `i`, puis compte les tours de boucle."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef terme(n):\n    u = {{a}}\n    for i in range(1, n):\n        u = {{b}} * u + {{c}}\n    return u\n```\n\nLa valeur renvoyée par `terme(3)` est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2|3"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:b*a+c"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:b*t1+c"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:b*t2+c"
+				},
+				{
+					"name": "t4",
+					"expression": "eval:b*t3+c"
+				},
+				{
+					"name": "t5",
+					"expression": "eval:b*t4+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t3}}",
+							"label": "Un tour de trop",
+							"message": "Tu as fait un tour de boucle de trop."
+						},
+						{
+							"answer": "{{t1}}",
+							"label": "Un tour oublié",
+							"message": "Il manque un tour de boucle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec `n = 3`, `i` vaut $1$, $2$ : la boucle fait $2$ tours.",
+					"Valeurs successives de `u` : ${{a}}$, ${{t1}}$, ${{t2}}$."
+				]
+			},
+			"hint": "Écris les valeurs que prend `i`, puis compte les tours de boucle."
+		},
+		{
+			"statement": "On considère la fonction Python suivante.\n\n```python\ndef terme(n):\n    u = {{a}}\n    for i in range(n + 1):\n        u = {{b}} * u + {{c}}\n    return u\n```\n\nLa valeur renvoyée par `terme(3)` est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2|3"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "t1",
+					"expression": "eval:b*a+c"
+				},
+				{
+					"name": "t2",
+					"expression": "eval:b*t1+c"
+				},
+				{
+					"name": "t3",
+					"expression": "eval:b*t2+c"
+				},
+				{
+					"name": "t4",
+					"expression": "eval:b*t3+c"
+				},
+				{
+					"name": "t5",
+					"expression": "eval:b*t4+c"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{t5}}",
+							"label": "Un tour de trop",
+							"message": "Tu as fait un tour de boucle de trop."
+						},
+						{
+							"answer": "{{t3}}",
+							"label": "Un tour oublié",
+							"message": "Il manque un tour de boucle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec `n = 3`, `i` vaut $0$, $1$, $2$, $3$ : la boucle fait $4$ tours.",
+					"Valeurs successives de `u` : ${{a}}$, ${{t1}}$, ${{t2}}$, ${{t3}}$, ${{t4}}$."
+				]
+			},
+			"hint": "Écris les valeurs que prend `i`, puis compte les tours de boucle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"t1": "7",
+				"t2": "22",
+				"t3": "67",
+				"t4": "202",
+				"t5": "607"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"t1": "7",
+				"t2": "22",
+				"t3": "67",
+				"t4": "202",
+				"t5": "607"
+			},
+			"answers": ["202"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait un tour de boucle de trop."
+			}
+		},
+		{
+			"description": "Un tour oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"t1": "7",
+				"t2": "22",
+				"t3": "67",
+				"t4": "202",
+				"t5": "607"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un tour de boucle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"t1": "7",
+				"t2": "22",
+				"t3": "67",
+				"t4": "202",
+				"t5": "607"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"t1": "7",
+				"t2": "22",
+				"t3": "67",
+				"t4": "202",
+				"t5": "607"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait un tour de boucle de trop."
+			}
+		},
+		{
+			"description": "Un tour oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"t1": "7",
+				"t2": "22",
+				"t3": "67",
+				"t4": "202",
+				"t5": "607"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un tour de boucle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"t1": "7",
+				"t2": "22",
+				"t3": "67",
+				"t4": "202",
+				"t5": "607"
+			},
+			"answers": ["202"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour de trop",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"t1": "7",
+				"t2": "22",
+				"t3": "67",
+				"t4": "202",
+				"t5": "607"
+			},
+			"answers": ["607"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as fait un tour de boucle de trop."
+			}
+		},
+		{
+			"description": "Un tour oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "1",
+				"t1": "7",
+				"t2": "22",
+				"t3": "67",
+				"t4": "202",
+				"t5": "607"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un tour de boucle."
+			}
+		}
+	]
+}
