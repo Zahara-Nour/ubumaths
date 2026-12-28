@@ -44,7 +44,7 @@ function accountSentence(data: PrivateLessonTransferDoneData): string {
 }
 
 function loginSentence(data: PrivateLessonTransferDoneData): string {
-	return `Pour se connecter, ${data.childFirstname} utilise au choix cet identifiant ou son adresse habituelle. Si le mot de passe est oublié, le lien arrive à l'adresse de ${data.childFirstname}.`;
+	return `Pour se connecter, ${data.childFirstname} utilise au choix cet identifiant ou son adresse habituelle. Mot de passe oublié, ou jamais choisi (connexion par Google auparavant) : « Mot de passe oublié » sur la page de connexion. Le lien arrive à l'adresse de ${data.childFirstname}.`;
 }
 
 function loginText(data: PrivateLessonTransferDoneData): string {
@@ -59,7 +59,7 @@ ${loginSentence(data)}
 
 function loginHtml(data: PrivateLessonTransferDoneData): string {
 	if (!data.loginId) return '';
-	return `${loginIdBox(data.loginId, 'Mot de passe : inchangé.')}
+	return `${loginIdBox(data.loginId, 'Mot de passe : inchangé, s’il y en avait un.')}
         <p>${escapeHtml(loginSentence(data))}</p>`;
 }
 

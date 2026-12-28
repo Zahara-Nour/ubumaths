@@ -84,12 +84,18 @@ describe('POST /api/admin/users/[id]/login-id', () => {
 		await expect(appel()).rejects.toMatchObject({ status: 409 });
 		mocks.getPrivateLessonsSchool.mockResolvedValueOnce(null);
 		await expect(appel()).rejects.toMatchObject({ status: 409 });
+		// Le prénom, que l'élève peut changer, part dans un courriel.
+		mocks.eleve.mockResolvedValueOnce({
+			data: { firstname: 'www.zz.test', role: 'student', status: 'approved' }
+		});
+		await expect(appel()).rejects.toMatchObject({ status: 409 });
 		expect(mocks.giveLoginId).not.toHaveBeenCalled();
 	});
 
 	it.each([
 		['unconfirmed', 409],
 		['invalid_firstname', 409],
+		['email_unusable', 409],
 		['server_error', 500]
 	])('refus %s → %i, personne n’est prévenu', async (reason, status) => {
 		mocks.giveLoginId.mockResolvedValue({ ok: false, reason });
@@ -104,7 +110,10 @@ describe('POST /api/admin/users/[id]/login-id', () => {
 			personalEmail: null,
 			created: false
 		});
-		expect(await (await appel()).json()).toMatchObject({ parentInformed: null });
+		expect(await (await appel()).json()).toMatchObject({
+			parentInformed: null,
+			studentInformed: null
+		});
 		expect(mocks.announceLoginId).not.toHaveBeenCalled();
 	});
 });

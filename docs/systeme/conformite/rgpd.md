@@ -712,7 +712,9 @@ _Vérifié le 2026-12-08._
 > le dit (version de l'ajout, v1.5, non vérifiée le 2026-12-08 ; la page est en v1.7 depuis le
 > 2026-12-19). Élève qui a déjà un compte (2026-12-27) : même lien, pour le seul accord
 > (`sendPrivateLessonTransferDone` ensuite) ; sa nouvelle adresse, s'il y en a une, est effacée de
-> l'invitation dès l'accord ou l'annulation.
+> l'invitation dès l'accord ou l'annulation. Il reçoit un identifiant (2026-12-28) : son adresse passe de
+> `profiles.email` à `student_emails`, sans donnée de plus ; `sendLoginIdCreated` dit l'identifiant à l'élève
+> et, depuis le bouton de la fiche, au parent, sans dire au parent l'adresse de l'élève.
 > Le jeton du lien ne sort pas : pas de
 > referer, chemin masqué dans l'analytique et le journal des erreurs.
 > Le courriel d'inscription dit aussi comment réinitialiser le mot de passe (PR 3). « Mot de passe

@@ -45,6 +45,13 @@ describe('StudentLoginId', () => {
 		expect(echec).toHaveBeenCalledWith('Le courriel n’est pas parti : prévenir le parent.');
 	});
 
+	it('rien à envoyer au parent : aucune consigne de le prévenir', async () => {
+		const echec = vi.spyOn(toaster, 'error');
+		await creer({ loginId: 'zoe042', parentInformed: null, studentInformed: null });
+		await vi.waitFor(() => expect(oncreated).toHaveBeenCalled());
+		expect(echec).not.toHaveBeenCalled();
+	});
+
 	it('refus : le message du serveur, la fiche ne change pas', async () => {
 		const echec = vi.spyOn(toaster, 'error');
 		await creer({ message: 'Adresse jamais confirmée' }, 409);

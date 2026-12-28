@@ -37,6 +37,10 @@ function introSentence(data: LoginIdCreatedData): string {
 	return `Le compte Chiphre de ${data.firstname} a maintenant un identifiant, plus court à taper qu'une adresse.`;
 }
 
+function forgottenSentence(data: LoginIdCreatedData): string {
+	return `Mot de passe oublié, ou jamais choisi (connexion par Google auparavant) : « Mot de passe oublié » sur la page de connexion. Le lien arrive à l'adresse de ${data.firstname}.`;
+}
+
 export function getLoginIdCreatedText(data: LoginIdCreatedData): string {
 	return `Bonjour,
 
@@ -47,6 +51,8 @@ Adresse de connexion : ${getPrivateLessonLoginLink()}
 
 ${CHOICE}
 
+${forgottenSentence(data)}
+
 ${PRIVATE_LESSON_SIGNATURE_TEXT}`;
 }
 
@@ -56,10 +62,11 @@ export function getLoginIdCreatedHtml(data: LoginIdCreatedData): string {
 		`L'identifiant de ${escapeHtml(data.firstname)}`,
 		`<p>Bonjour,</p>
         <p>${escapeHtml(introSentence(data))}</p>
-        ${loginIdBox(data.loginId, 'Mot de passe : inchangé.')}
+        ${loginIdBox(data.loginId, 'Mot de passe : inchangé, s’il y en avait un.')}
         <div style="text-align: center; margin: 28px 0;">
           ${privateLessonButton(getPrivateLessonLoginLink(), 'Se connecter')}
         </div>
-        <p style="${PRIVATE_LESSON_STYLES.muted}">${escapeHtml(CHOICE)}</p>`
+        <p style="${PRIVATE_LESSON_STYLES.muted}">${escapeHtml(CHOICE)}</p>
+        <p style="${PRIVATE_LESSON_STYLES.muted}">${escapeHtml(forgottenSentence(data))}</p>`
 	);
 }

@@ -10,8 +10,8 @@ status: en cours
 
 _Mis à jour le 2026-12-28, avant la PR._
 
-- **État** : phase 0 validée par David, code en cours. Aucune migration.
-- **Prochaine action** : tests, revues (`code-reviewer` et `security-auditor`), PR.
+- **État** : codé, revues faites et corrigées, écran vu. Aucune migration.
+- **Prochaine action** : CI de la PR, merge, puis clôture après la mise en ligne.
 - **En attente de David** : la mise en ligne (`deploy:prod`), puis le bouton « Créer un identifiant » sur la
   fiche de l'élève déjà passé en cours particulier.
 - **Pièges en cours** : ne jamais dire l'identifiant au parent d'un compte sans adresse d'élève confirmée (voir plus bas).
@@ -42,6 +42,13 @@ Les élèves en classe ne sont pas concernés.
   adresse réelle rangée, déjà confirmée, dans `student_emails`. Connexion et mot de passe oublié resservent tels quels.
 - Ordre : adresse rangée d'abord (sans effet tant que le compte la porte), puis le compte, puis le profil. Un échec
   défait ; l'élève peut se connecter à chaque étape.
+- **Marque `reset_to_student_only`** (revue de sécurité, point bloquant) : sans elle, retirer plus tard l'adresse de
+  l'élève aurait renvoyé « Mot de passe oublié » vers le parent, qui connaît l'identifiant.
+- Appels simultanés : le profil suit le compte relu ; rien n'est défait sans relire le compte.
+- Adresse confirmée remplacée : l'ancienne est prévenue, aussi pour un compte à identifiant.
+- `/auth/register` : l'adresse rangée d'un élève n'ouvre plus de second compte (réponse neutre inchangée).
+- **71 élèves sur 92 viennent de Google, sans mot de passe** (mesuré en prod le 2026-12-28) : les courriels disent d'en
+  choisir un par « Mot de passe oublié ».
 - Adresse du compte jamais confirmée : pas d'identifiant (elle deviendrait « confirmée » sans preuve).
 - Compte qui avait **déjà** un identifiant et **aucune** adresse d'élève confirmée : le courriel au parent dit que
   l'identifiant ne change pas, sans l'écrire. « Mot de passe oublié » écrirait à ce parent : si son adresse est mal

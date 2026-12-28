@@ -19,9 +19,9 @@
 	const FAILED = 'L’identifiant n’a pas pu être créé.';
 	const answerSchema = z.object({
 		loginId: z.string(),
-		/** null : aucun parent connu. */
+		/** null : rien à envoyer (aucun parent connu, ou aucune adresse d'élève). */
 		parentInformed: z.boolean().nullable(),
-		studentInformed: z.boolean()
+		studentInformed: z.boolean().nullable()
 	});
 
 	// Variables
@@ -44,8 +44,8 @@
 			const answer = answerSchema.parse(body);
 			toaster.success(`Identifiant créé : ${answer.loginId}`);
 			const missed = [
-				...(answer.parentInformed ? [] : ['le parent']),
-				...(answer.studentInformed ? [] : ['l’élève'])
+				...(answer.parentInformed === false ? ['le parent'] : []),
+				...(answer.studentInformed === false ? ['l’élève'] : [])
 			];
 			if (missed.length > 0) {
 				toaster.error(`Le courriel n’est pas parti : prévenir ${missed.join(' et ')}.`);

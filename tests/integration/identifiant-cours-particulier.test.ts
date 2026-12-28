@@ -23,7 +23,11 @@ import {
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { createChildAuthUser } from '#lib/server/child-registration.ts';
-import { findChildResetTarget } from '#lib/server/child-password.ts';
+import {
+	createChildResetToken,
+	findChildResetTarget,
+	setChildPasswordFromToken
+} from '#lib/server/child-password.ts';
 import {
 	announceLoginId,
 	giveLoginId,
@@ -32,7 +36,9 @@ import {
 import type { InvitationEmailSender } from '#lib/server/private-lessons/invitations.ts';
 import { acceptTransfer, requestTransfer } from '#lib/server/private-lessons/transfers.ts';
 import {
+	confirmStudentEmail,
 	getStudentEmailState,
+	removeStudentEmail,
 	requestStudentEmail,
 	resolveLoginEmail
 } from '#lib/server/student-email.ts';
@@ -231,6 +237,84 @@ describe('identifiant d’un élève déjà inscrit (base locale)', () => {
 		expect(await donner(e.id)).toEqual({ ...premier, created: false });
 		const { auth, profil } = await adresses(e.id);
 		expect(profil).toBe(auth);
+	});
+
+	it('adresse de l’élève retirée plus tard : « mot de passe oublié » n’écrit jamais au parent', async () => {
+		const e = await eleve();
+		expect((await passer(e.id)).ok).toBe(true);
+		const { auth } = await adresses(e.id);
+		expect(await removeStudentEmail(service, e.id)).toBe(true);
+		expect(await findChildResetTarget(service, auth!)).toEqual({
+			ok: false,
+			reason: 'student_only'
+		});
+	});
+
+	it('adresse remplacée : le lien exige l’identifiant, l’ancienne adresse est prévenue', async () => {
+		const e = await eleve();
+		const donne = await donner(e.id);
+		if (!donne.ok) throw new Error(donne.reason);
+		let lien = '';
+		const neuve = adresse();
+		await requestStudentEmail(
+			service,
+			async (_to, data) => {
+				lien = data.token;
+				return accepte;
+			},
+			{ studentId: e.id, firstname: 'Zélie', email: neuve }
+		);
+		const prevenus: string[] = [];
+		const prevenir = async (to: string) => {
+			prevenus.push(to);
+			return accepte;
+		};
+		expect(await confirmStudentEmail(service, prevenir, lien)).toMatchObject({
+			reason: 'login_id_required'
+		});
+		expect(prevenus).toEqual([]);
+		expect((await confirmStudentEmail(service, prevenir, lien, donne.loginId)).ok).toBe(true);
+		expect(prevenus).toEqual([e.email]);
+		expect(await seConnecte(neuve)).toBe(e.id);
+		expect(await seConnecte(e.email)).toBeUndefined();
+	});
+
+	it('ancien compte Google, sans mot de passe : il en choisit un, puis les deux connexions', async () => {
+		const e = await eleve();
+		const pg = await getPostgresClient();
+		await pg.query(
+			`update auth.users set encrypted_password = null,
+				raw_app_meta_data = '{"provider":"google","providers":["google"]}' where id = $1`,
+			[e.id]
+		);
+		await pg.query(`update auth.identities set provider = 'google' where user_id = $1`, [e.id]);
+		expect(await seConnecte(e.email)).toBeUndefined();
+		const donne = await donner(e.id);
+		if (!donne.ok) throw new Error(donne.reason);
+		const { auth } = await adresses(e.id);
+		expect(await findChildResetTarget(service, auth!)).toMatchObject({ email: e.email });
+		const jetonMdp = await createChildResetToken(service, e.id);
+		expect((await setChildPasswordFromToken(service, e.id, jetonMdp!, MOT_DE_PASSE)).ok).toBe(true);
+		expect(await seConnecte(e.email)).toBe(e.id);
+		expect(await seConnecte(auth!)).toBe(e.id);
+	});
+
+	it('deux appels simultanés : compte, profil et adresse d’accord', async () => {
+		const e = await eleve();
+		const issues = await Promise.all([donner(e.id), donner(e.id), donner(e.id)]);
+		expect(issues.some((i) => i.ok)).toBe(true);
+		const { auth, profil } = await adresses(e.id);
+		expect(childLoginIdOf(auth)).not.toBeNull();
+		expect(profil).toBe(auth);
+		expect(await seConnecte(e.email)).toBe(e.id);
+	});
+
+	it('adresse que la table refuse : motif lisible, rien ne change', async () => {
+		const e = await eleve();
+		const bizarre = `zz.o'neil-${crypto.randomUUID().slice(0, 8)}@example.test`;
+		await service.auth.admin.updateUserById(e.id, { email: bizarre, email_confirm: true });
+		expect(await donner(e.id)).toEqual({ ok: false, reason: 'email_unusable' });
+		expect((await adresses(e.id)).auth).toBe(bizarre);
 	});
 
 	it('adresse jamais confirmée : refus, rien ne change', async () => {

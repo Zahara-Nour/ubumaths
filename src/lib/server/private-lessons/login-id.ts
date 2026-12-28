@@ -9,7 +9,8 @@
  * dans `student_emails` (voir `student-email.ts`).
  *
  * Ordre : l'adresse rangée d'abord (sans effet tant que le compte la porte), puis le compte, puis
- * le profil. À chaque étape l'élève peut se connecter par son adresse ; un échec défait.
+ * le profil. À chaque étape l'élève peut se connecter par son adresse ; un échec défait. Rien n'est
+ * défait sans relire le compte : un autre appel a pu réussir entre-temps.
  *
  * Client SERVICE : l'appelant a DÉJÀ passé sa garde. Aucune adresse au journal.
  */
@@ -17,7 +18,7 @@ import type { SupabaseClient, User } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 import type { EmailSendResult } from '#lib/server/email/brevo.ts';
 import type { LoginIdCreatedData } from '#lib/email-templates/login-id-created.ts';
-import { isChildUser } from '#lib/server/child-password.ts';
+import { isChildUser, RESET_TO_STUDENT_ONLY } from '#lib/server/child-password.ts';
 import { takenLoginIds } from '#lib/server/child-registration.ts';
 import { getStudentEmailState } from '#lib/server/student-email.ts';
 import {
@@ -38,11 +39,12 @@ export type LoginIdSender = (to: string, data: LoginIdCreatedData) => Promise<Em
  * - `personalEmail` : adresse confirmée de l'élève ; null pour un compte qui avait déjà un
  *   identifiant et aucune adresse ;
  * - `unconfirmed` : l'adresse du compte n'a jamais été confirmée ;
- * - `invalid_firstname` : aucun identifiant ne se tire de ce prénom.
+ * - `invalid_firstname` : aucun identifiant ne se tire de ce prénom ;
+ * - `email_unusable` : l'adresse ne peut pas être rangée (forme refusée, ou prise par un autre).
  */
 export type GiveLoginIdOutcome =
 	| { ok: true; loginId: string; personalEmail: string | null; created: boolean }
-	| { ok: false; reason: 'unconfirmed' | 'invalid_firstname' | 'server_error' };
+	| { ok: false; reason: 'unconfirmed' | 'invalid_firstname' | 'email_unusable' | 'server_error' };
 
 // Constantes
 
@@ -69,7 +71,7 @@ async function storePersonalEmail(
 	studentId: string,
 	email: string,
 	confirmedAt: string
-): Promise<void> {
+): Promise<'stored' | 'unusable'> {
 	const { data, error } = await service
 		.from('student_emails')
 		.upsert(
@@ -77,11 +79,18 @@ async function storePersonalEmail(
 			{ onConflict: 'student_id' }
 		)
 		.select('student_id');
+	// 23514 : forme refusée par la table (apostrophe…) ; 23505 : confirmée par un autre élève.
+	if (error?.code === '23514' || error?.code === '23505') return 'unusable';
 	if (error || data?.length !== 1) throw failure('Adresse non rangée', error?.code);
+	return 'stored';
 }
 
-/** Défait `storePersonalEmail` : la ligne part, sauf s'il y a une demande en attente. */
+/**
+ * Défait `storePersonalEmail` : la ligne part, sauf s'il y a une demande en attente. Un compte
+ * devenu « à identifiant » (autre appel) garde la sienne : c'est sa connexion par adresse.
+ */
 async function dropPersonalEmail(service: Client, studentId: string): Promise<void> {
+	if (isChildUser(await readAccount(service, studentId))) return;
 	const kept = await service
 		.from('student_emails')
 		.update({ email: null, confirmed_at: null })
@@ -117,7 +126,7 @@ async function renameAccount(
 			const { error } = await service.auth.admin.updateUserById(studentId, {
 				email: childAccountEmail(candidate),
 				email_confirm: true,
-				app_metadata: { child_account: true }
+				app_metadata: { child_account: true, [RESET_TO_STUDENT_ONLY]: true }
 			});
 			if (!error) return candidate;
 			code = error.code;
@@ -151,17 +160,35 @@ async function saveProfileEmail(
 	return false;
 }
 
+/**
+ * Le profil suit le COMPTE, relu après l'écriture : deux appels simultanés finissent d'accord.
+ * Rend l'identifiant en vigueur, ou `null`.
+ */
+async function alignProfile(service: Client, studentId: string): Promise<string | null> {
+	let account = await readAccount(service, studentId);
+	for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+		if (!isChildUser(account)) return null;
+		const { email } = account;
+		if (!(await saveProfileEmail(service, studentId, email))) return null;
+		account = await readAccount(service, studentId);
+		if (account.email === email) return childLoginIdOf(email);
+	}
+	return null;
+}
+
 /** Le compte reprend sa vraie adresse. Échec : l'élève garde ses deux connexions. */
 async function restoreAccount(service: Client, studentId: string, email: string): Promise<void> {
 	const { error } = await service.auth.admin.updateUserById(studentId, {
 		email,
 		email_confirm: true,
-		app_metadata: { child_account: null }
+		app_metadata: { child_account: null, [RESET_TO_STUDENT_ONLY]: null }
 	});
 	if (error) {
 		logger.error(`[Élève ${studentId}] Adresse du compte NON remise : ${error.code}`);
 		return;
 	}
+	// L'écriture du profil a pu réussir, réponse perdue.
+	await saveProfileEmail(service, studentId, email);
 	await dropPersonalEmail(service, studentId);
 }
 
@@ -178,11 +205,16 @@ export async function giveLoginId(
 		// `profiles.email` est modifiable par l'élève : seul le compte fait foi.
 		const user = await readAccount(service, studentId);
 		if (isChildUser(user)) {
-			const loginId = childLoginIdOf(user.email);
-			if (!loginId || !(await saveProfileEmail(service, studentId, user.email))) {
-				return { ok: false, reason: 'server_error' };
-			}
+			const loginId = await alignProfile(service, studentId);
+			if (!loginId) return { ok: false, reason: 'server_error' };
 			const { email } = await getStudentEmailState(service, studentId);
+			// `personalEmail` rendu = identifiant dicible au parent : la marque d'abord.
+			if (email && user.app_metadata?.[RESET_TO_STUDENT_ONLY] !== true) {
+				const { error } = await service.auth.admin.updateUserById(studentId, {
+					app_metadata: { [RESET_TO_STUDENT_ONLY]: true }
+				});
+				if (error) throw failure('Marque', error.code);
+			}
 			return { ok: true, loginId, personalEmail: email, created: false };
 		}
 
@@ -192,13 +224,14 @@ export async function giveLoginId(
 		const base = childLoginBase(input.firstname);
 		if (!base) return { ok: false, reason: 'invalid_firstname' };
 
-		await storePersonalEmail(service, studentId, email, user.email_confirmed_at);
-		const loginId = await renameAccount(service, studentId, base);
-		if (!loginId) {
+		const stored = await storePersonalEmail(service, studentId, email, user.email_confirmed_at);
+		if (stored === 'unusable') return { ok: false, reason: 'email_unusable' };
+		if (!(await renameAccount(service, studentId, base))) {
 			await dropPersonalEmail(service, studentId);
 			return { ok: false, reason: 'server_error' };
 		}
-		if (!(await saveProfileEmail(service, studentId, childAccountEmail(loginId)))) {
+		const loginId = await alignProfile(service, studentId);
+		if (!loginId) {
 			await restoreAccount(service, studentId, email);
 			return { ok: false, reason: 'server_error' };
 		}

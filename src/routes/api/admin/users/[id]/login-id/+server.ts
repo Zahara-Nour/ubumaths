@@ -27,6 +27,7 @@ import {
 	type GiveLoginIdOutcome
 } from '#lib/server/private-lessons/login-id.ts';
 import { isInPrivateLessons } from '#lib/server/private-lessons/transfers.ts';
+import { childFirstnameSchema } from '#lib/server/validation/auth.ts';
 import { uuidSchema } from '#lib/server/validation/common.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -39,7 +40,14 @@ const FAILED = 'L’identifiant n’a pas pu être créé. Réessayer.';
 
 const REFUSALS: Record<Extract<GiveLoginIdOutcome, { ok: false }>['reason'], [number, string]> = {
 	unconfirmed: [409, 'L’élève n’a jamais confirmé son adresse : la confirmer d’abord.'],
-	invalid_firstname: [409, 'Aucun identifiant ne se tire de ce prénom : le corriger sur la fiche.'],
+	invalid_firstname: [
+		409,
+		'Corriger d’abord le prénom sur la fiche : lettres, espaces, tirets, apostrophes.'
+	],
+	email_unusable: [
+		409,
+		'Cette adresse ne peut pas servir avec un identifiant : la changer d’abord.'
+	],
 	server_error: [500, FAILED]
 };
 
@@ -80,7 +88,10 @@ export const POST: RequestHandler = async ({ locals, params }) => {
 		throw error(409, 'Réservé aux élèves en cours particulier.');
 	}
 
-	const firstname = student.firstname ?? '';
+	// L'élève peut changer son prénom : il part dans un courriel, donc ni texte ni adresse web.
+	const parsedName = childFirstnameSchema.safeParse(student.firstname ?? '');
+	if (!parsedName.success) throw error(...REFUSALS.invalid_firstname);
+	const firstname = parsedName.data;
 	const given = await giveLoginId(service, { studentId, firstname });
 	if (!given.ok) throw error(...REFUSALS[given.reason]);
 
@@ -93,7 +104,7 @@ export const POST: RequestHandler = async ({ locals, params }) => {
 				loginId,
 				personalEmail
 			})
-		: { parent: null, student: false };
+		: { parent: null, student: null };
 	return Response.json(
 		{ loginId, parentInformed: sent.parent, studentInformed: sent.student },
 		{ headers: { 'Cache-Control': 'no-store' } }
