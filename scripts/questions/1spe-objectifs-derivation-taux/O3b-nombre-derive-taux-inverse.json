@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-260"
+	},
+	"title": "Trouver un nombre dérivé par le taux de variation : cas 2",
+	"description": "Fonction k/x.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"form": "warn"
+		}
+	},
+	"variations": [
+		{
+			"hint": "Mets $f({{a}}+h)-f({{a}})$ au même dénominateur, puis divise par $h$.",
+			"blanks": [
+				{
+					"expectedAnswer": "-\\frac{ {{k}} }{ {{a}}({{a}}+h)}",
+					"expectedErrors": [
+						{
+							"label": "Signe du taux",
+							"answer": "\\frac{ {{k}} }{ {{a}}({{a}}+h)}",
+							"message": "Réduis au même dénominateur : le numérateur vaut $-{{k}}h$, donc le taux est négatif."
+						},
+						{
+							"label": "Facteur k oublié",
+							"answer": "-\\frac{1}{ {{a}}({{a}}+h)}",
+							"message": "N'oublie pas le facteur ${{k}}$ devant $\\dfrac{1}{x}$."
+						},
+						{
+							"label": "Limite donnée à la place du taux",
+							"answer": "{{eval:-k/a^2}}",
+							"message": "Le taux dépend encore de $h$ : écris-le en fonction de $h$, la limite vient ensuite."
+						}
+					]
+				},
+				{
+					"acceptDecimal": true,
+					"expectedAnswer": "{{eval:-k/a^2}}",
+					"expectedErrors": [
+						{
+							"label": "Signe du nombre dérivé",
+							"answer": "{{eval:k/a^2}}",
+							"message": "Le nombre dérivé est la limite du taux, qui est négatif : garde le signe −."
+						},
+						{
+							"label": "Facteur k oublié",
+							"answer": "{{eval:-1/a^2}}",
+							"message": "N'oublie pas le facteur ${{k}}$ devant $\\dfrac{1}{x}$."
+						},
+						{
+							"label": "Dénominateur a au lieu de a²",
+							"answer": "{{eval:-k/a}}",
+							"message": "Quand $h$ tend vers $0$, le dénominateur tend vers ${{a;()}}^2$, pas vers ${{a}}$."
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $]-\\infty\\,;0[\\cup]0\\,;+\\infty[$ par $f(x)=\\dfrac{ {{k}} }{x}$.\n\nPour $h\\neq0$ assez petit, le taux de variation de $f$ entre ${{a}}$ et ${{a}}+h$ est égal, sous forme simplifiée, à $?$.\n\nDonc $f'({{a}})=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..7"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["gcd(k,a) = 1"],
+			"correction": {
+				"steps": [
+					"$f({{a}}+h)-f({{a}})=\\dfrac{ {{k}} }{ {{a}}+h}-\\dfrac{ {{k}} }{ {{a}} }=\\dfrac{ {{k}}\\left({{a}}-({{a}}+h)\\right)}{ {{a}}({{a}}+h)}=\\dfrac{-{{k}}h}{ {{a}}({{a}}+h)}$.",
+					"Pour $h\\neq0$, on divise par $h$ : $$\\dfrac{f({{a}}+h)-f({{a}})}{h}=\\textcolor{{{color:primary.0}}}{-\\dfrac{ {{k}} }{ {{a}}({{a}}+h)} }$$",
+					"Quand $h$ tend vers $0$, ${{a}}({{a}}+h)$ tend vers ${{a}}^2={{eval:a^2}}$.",
+					"Donc $f'({{a}})=\\textcolor{{{color:primary.0}}}{ {{eval:-k/a^2}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["-\\frac{3}{2(2+h)}", "-\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"description": "3/x, a = 2 : −3/(2(2 + h)) et −3/4",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{3}{2(2+h)}", "-0{,}75"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"description": "3/x, a = 2 : −0,75",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{2(2+h)}", "-\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Réduis au même dénominateur : le numérateur vaut $-3 h$, donc le taux est négatif."
+			},
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"description": "Signe du taux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{1}{2(2+h)}", "-\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur $3$ devant $\\dfrac{1}{x}$."
+			},
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"description": "Facteur k oublié (taux)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{3}{4}", "-\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le taux dépend encore de $h$ : écris-le en fonction de $h$, la limite vient ensuite."
+			},
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"description": "Limite à la place du taux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{3}{2(2+h)}", "\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre dérivé est la limite du taux, qui est négatif : garde le signe −."
+			},
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"description": "Signe du nombre dérivé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{3}{2(2+h)}", "-\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le facteur $3$ devant $\\dfrac{1}{x}$."
+			},
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"description": "Facteur k oublié (nombre dérivé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-\\frac{3}{2(2+h)}", "-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $h$ tend vers $0$, le dénominateur tend vers $2^2$, pas vers $2$."
+			},
+			"variables": {
+				"a": "2",
+				"k": "3"
+			},
+			"description": "−k/a au lieu de −k/a²",
+			"variationIndex": 0
+		}
+	]
+}

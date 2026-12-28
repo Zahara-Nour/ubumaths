@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Dérivation » (1re spé)
 date: 2026-12-28
-status: 29 objectifs et leurs paquets validés ; 64 modèles neufs à écrire
+status: 29 objectifs et leurs paquets validés ; 64 modèles neufs écrits, à créer en brouillon
 ---
 
 # Objectifs du chapitre « Dérivation » (1re spé)
@@ -9,9 +9,9 @@ status: 29 objectifs et leurs paquets validés ; 64 modèles neufs à écrire
 ## Reprendre ici
 
 - **État** : étapes 1 et 2 finies, 29 objectifs et leurs paquets validés par David le 2026-12-28. Étape 3 (écrire) en cours.
-- **Prochaine action** : écrire les 64 modèles neufs, un dossier par groupe
-  (`scripts/questions/1spe-objectifs-derivation-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json`)
-  (étape 2 du skill `/objectifs-chapitre`).
+- **Prochaine action** : les 64 modèles neufs sont écrits (`scripts/questions/1spe-objectifs-derivation-{taux,calcul,tangente,variations,extremums}/`,
+  écrits par `docs/wip/questions/objectifs-derivation-<groupe>.py`), specs et sonde des courbes vertes. Les voir en local,
+  ouvrir la PR, puis David crée les brouillons en prod.
 - **En attente de David** : rien.
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
@@ -200,3 +200,12 @@ objectifs 9, 10 et 11 demandent de dériver.
 28. Inégalité : entraînement `4a1eb1ac`. ⚠️ v2 de `3fa3af6c` utilise eˣ, vu plus tard : ne pas prendre ce modèle, en tirer
     v1 (degré 3) et v3 (a²/x) dans les deux paquets.
 29. Position relative : entraînement `807a99ce`, `1e097d3d`. Tester : différence du second degré (v1) ; du degré 3.
+
+## Écarts à la liste validée (étape 3, 2026-12-28)
+
+- **O19b** (signe constant) : le tableau se **choisit** parmi quatre au lieu de se compléter. Un tableau à compléter d'une
+  seule case dirait déjà que le signe ne change pas.
+- **O20a** : le tableau de variations se **choisit** parmi quatre, les mêmes partout. Le tableau à compléter ne sait pas
+  placer deux flèches de même sens de part et d'autre d'un zéro sans changement de signe.
+- **O24b** : une variation avec un vrai extremum en plus des deux sans extremum, sinon la réponse serait toujours la même.
+- Défaut relevé en chemin : V432 (`3fa3af6c`, exponentielle avant son chapitre).

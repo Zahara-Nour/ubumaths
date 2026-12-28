@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > taux de variation",
+		"point": "1SPE-397"
+	},
+	"title": "Trouver la pente d'une sécante par le calcul",
+	"description": "Deux points donnés par leurs abscisses.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:x^3+n*x}}$, de courbe $\\mathcal{C}_f$. $A$ et $B$ sont les points de $\\mathcal{C}_f$ d'abscisses ${{a}}$ et ${{b}}$.\n\nLa sécante $(AB)$ a pour coefficient directeur $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "n",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "a",
+					"expression": "-2..1"
+				},
+				{
+					"name": "d",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				},
+				{
+					"name": "fa",
+					"expression": "eval:a^3+n*a"
+				},
+				{
+					"name": "fb",
+					"expression": "eval:b^3+n*b"
+				},
+				{
+					"name": "t",
+					"expression": "eval:a^2+a*b+b^2+n"
+				}
+			],
+			"conditions": ["a != 0", "fa != 0", "t != 0", "abs(t) != 1", "abs(fb) <= 40"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:d*t}}",
+							"label": "Pas de division",
+							"message": "Tu as calculé la différence des images : il reste à diviser par la différence des abscisses."
+						},
+						{
+							"answer": "{{eval:-t}}",
+							"label": "Ordre",
+							"message": "Garde le même ordre en haut et en bas du quotient."
+						},
+						{
+							"answer": "{{eval:1/t}}",
+							"label": "Quotient renversé",
+							"message": "Le quotient est renversé : les images sont au numérateur, les abscisses au dénominateur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A({{a}}\\,;{{fa}})$ et $B({{b}}\\,;{{fb}})$ : on calcule les ordonnées avec $f$.",
+					"$$\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{fb}}{{eval:-fa;+}} }{ {{b}}{{eval:-a;+}} }=\\dfrac{ {{eval:fb-fa}} }{ {{d}} }={{t}}$$"
+				]
+			},
+			"hint": "Trouve les ordonnées de $A$ et de $B$ avec la fonction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"a": "1",
+				"d": "2",
+				"b": "3",
+				"fa": "2",
+				"fb": "30",
+				"t": "14"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas de division",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"a": "1",
+				"d": "2",
+				"b": "3",
+				"fa": "2",
+				"fb": "30",
+				"t": "14"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la différence des images : il reste à diviser par la différence des abscisses."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"a": "1",
+				"d": "2",
+				"b": "3",
+				"fa": "2",
+				"fb": "30",
+				"t": "14"
+			},
+			"answers": ["-14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le même ordre en haut et en bas du quotient."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"n": "1",
+				"a": "1",
+				"d": "2",
+				"b": "3",
+				"fa": "2",
+				"fb": "30",
+				"t": "14"
+			},
+			"answers": ["\\frac{1}{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est renversé : les images sont au numérateur, les abscisses au dénominateur."
+			}
+		}
+	]
+}

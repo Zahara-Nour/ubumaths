@@ -1,0 +1,122 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > taux de variation",
+		"point": "1SPE-268"
+	},
+	"title": "Calculer un taux de variation : cas 2",
+	"description": "Fonction inverse, quotient à écrire.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $]0\\,;+\\infty[$ par $f(x)=\\dfrac{1}{x}$.\n\nLe taux de variation de $f$ entre ${{a}}$ et ${{b}}$ est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-1/(a*b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-d/(a*b)}}",
+							"label": "Pas de division",
+							"message": "Tu as calculé la différence des images : il reste à diviser par la différence des abscisses."
+						},
+						{
+							"answer": "{{eval:1/(a*b)}}",
+							"label": "Ordre",
+							"message": "Garde le même ordre en haut et en bas du quotient."
+						},
+						{
+							"answer": "{{eval:-a*b}}",
+							"label": "Quotient renversé",
+							"message": "Le quotient est renversé : les images sont au numérateur, les abscisses au dénominateur."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{b}})-f({{a}})=\\dfrac{1}{ {{b}} }-\\dfrac{1}{ {{a}} }=\\dfrac{ {{a}}-{{b}} }{ {{eval:a*b}} }=\\dfrac{ {{eval:a-b}} }{ {{eval:a*b}} }$.",
+					"On divise par ${{b}}-{{a}}={{d}}$ : le taux est $\\dfrac{ {{eval:a-b}} }{ {{eval:a*b}}\\times{{d}} }=-\\dfrac{1}{ {{eval:a*b}} }$."
+				]
+			},
+			"hint": "Calcule les deux images, puis compare leur écart à celui des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["-\\frac{1}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas de division",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["-\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la différence des images : il reste à diviser par la différence des abscisses."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le même ordre en haut et en bas du quotient."
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"d": "3",
+				"b": "5"
+			},
+			"answers": ["-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient est renversé : les images sont au numérateur, les abscisses au dénominateur."
+			}
+		}
+	]
+}

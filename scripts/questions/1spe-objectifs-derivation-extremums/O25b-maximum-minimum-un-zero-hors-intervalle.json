@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-401"
+	},
+	"title": "Trouver le maximum et le minimum sur un intervalle : cas 2",
+	"description": "Un zéro de la dérivée hors de l'intervalle.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $[{{m}}\\,;{{n}}]$ par $f(x)={{eval:2*w*x^3-3*w*(p+q)*x^2+6*w*p*q*x+k}}$.\n\nSur cet intervalle, le maximum de $f$ est $?$ et son minimum est $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-3..1"
+				},
+				{
+					"name": "d",
+					"expression": "2..3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "l",
+					"expression": "1..2"
+				},
+				{
+					"name": "m",
+					"expression": "eval:p-l"
+				},
+				{
+					"name": "n",
+					"expression": "eval:q-1"
+				},
+				{
+					"name": "ym",
+					"expression": "eval:w*(2*m^3-3*(p+q)*m^2+6*p*q*m)+k"
+				},
+				{
+					"name": "yp",
+					"expression": "eval:w*(2*p^3-3*(p+q)*p^2+6*p*q*p)+k"
+				},
+				{
+					"name": "yq",
+					"expression": "eval:w*(2*q^3-3*(p+q)*q^2+6*p*q*q)+k"
+				},
+				{
+					"name": "yn",
+					"expression": "eval:w*(2*n^3-3*(p+q)*n^2+6*p*q*n)+k"
+				}
+			],
+			"conditions": [
+				"p != 0",
+				"q != 0",
+				"p + q != 0",
+				"ym != yn",
+				"yp != p",
+				"max(ym,yn) != p",
+				"min(ym,yn) != p",
+				"ym != yq"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|{{yp}}|{{eval:max(ym,yn)}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|{{eval:max(ym,yn)}}|{{yq}}}}",
+							"label": "Valeurs à comparer",
+							"message": "Compare $f$ aux bornes et là où la dérivée s'annule, dans l'intervalle seulement."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Valeur de x",
+							"message": "Tu as donné la valeur de $x$ : on demande la valeur de $f$ en ce point."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:w>0|{{eval:min(ym,yn)}}|{{yp}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|{{yq}}|{{eval:min(ym,yn)}}}}",
+							"label": "Valeurs à comparer",
+							"message": "Compare $f$ aux bornes et là où la dérivée s'annule, dans l'intervalle seulement."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Valeur de x",
+							"message": "Tu as donné la valeur de $x$ : on demande la valeur de $f$ en ce point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:6*w*x^2-6*w*(p+q)*x+6*w*p*q}}$ s'annule en ${{p}}$ et en ${{q}}$, mais ${{q}}$ n'est pas dans l'intervalle.",
+					"$f({{m}})={{ym}}$, $f({{p}})={{yp}}$ et $f({{n}})={{yn}}$.",
+					"Le maximum est ${{if:w>0|{{yp}}|{{eval:max(ym,yn)}}}}$ et le minimum est ${{if:w>0|{{eval:min(ym,yn)}}|{{yp}}}}$."
+				]
+			},
+			"hint": "Compare les valeurs de $f$ aux bornes et là où la dérivée s'annule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "2",
+				"q": "3",
+				"k": "2",
+				"l": "1",
+				"m": "0",
+				"n": "2",
+				"ym": "2",
+				"yp": "10",
+				"yq": "2",
+				"yn": "6"
+			},
+			"answers": ["10", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs à comparer (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "2",
+				"q": "3",
+				"k": "2",
+				"l": "1",
+				"m": "0",
+				"n": "2",
+				"ym": "2",
+				"yp": "10",
+				"yq": "2",
+				"yn": "6"
+			},
+			"answers": ["6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $f$ aux bornes et là où la dérivée s'annule, dans l'intervalle seulement."
+			}
+		},
+		{
+			"description": "Valeur de x (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "2",
+				"q": "3",
+				"k": "2",
+				"l": "1",
+				"m": "0",
+				"n": "2",
+				"ym": "2",
+				"yp": "10",
+				"yq": "2",
+				"yn": "6"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de $x$ : on demande la valeur de $f$ en ce point."
+			}
+		},
+		{
+			"description": "Valeur de x (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "2",
+				"q": "3",
+				"k": "2",
+				"l": "1",
+				"m": "0",
+				"n": "2",
+				"ym": "2",
+				"yp": "10",
+				"yq": "2",
+				"yn": "6"
+			},
+			"answers": ["10", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la valeur de $x$ : on demande la valeur de $f$ en ce point."
+			}
+		}
+	]
+}

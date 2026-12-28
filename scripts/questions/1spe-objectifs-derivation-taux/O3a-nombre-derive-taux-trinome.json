@@ -1,0 +1,212 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > nombre dérivé",
+		"point": "1SPE-260"
+	},
+	"title": "Trouver un nombre dérivé par le taux de variation : cas 1",
+	"description": "Fonction du second degré.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"hint": "Développe $f({{a}}+h)$, retire $f({{a}})$, puis divise par $h$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:al*h+2*al*a+b}}",
+					"expectedErrors": [
+						{
+							"label": "Coefficient de h oublié",
+							"answer": "{{eval:h+2*al*a+b}}",
+							"message": "Le terme en $h^2$ garde son coefficient : après division par $h$, il reste ${{al}}h$."
+						},
+						{
+							"label": "α oublié devant 2ah",
+							"answer": "{{eval:al*h+2*a+b}}",
+							"message": "N'oublie pas de multiplier $2\\times{{a;()}}\\,h$ par ${{al}}$."
+						},
+						{
+							"label": "Terme βx oublié",
+							"answer": "{{eval:al*h+2*al*a}}",
+							"message": "N'oublie pas le terme ${{b}}x$ : il donne ${{b}}h$ dans la différence."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2*al*a+b}}",
+					"expectedErrors": [
+						{
+							"label": "α oublié",
+							"answer": "{{eval:2*a+b}}",
+							"message": "N'oublie pas de multiplier $2\\times{{a;()}}$ par ${{al}}$."
+						},
+						{
+							"label": "Image au lieu du nombre dérivé",
+							"answer": "{{eval:al*a^2+b*a+c}}",
+							"message": "Tu as donné l'image de ${{a}}$ : le nombre dérivé est la limite du taux quand $h$ tend vers $0$."
+						}
+					]
+				}
+			],
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:al*x^2+b*x+c}}$.\n\nPour $h\\neq0$, le taux de variation de $f$ entre ${{a}}$ et ${{a}}+h$ est égal, sous forme simplifiée, à $?$.\n\nDonc $f'({{a}})=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "h",
+					"expression": "h|h"
+				},
+				{
+					"name": "al",
+					"expression": "2|3|-1|-2|-3"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "-6..6"
+				},
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["2*al*a+b != 0", "al*a^2+b*a+c != 2*al*a+b", "abs(b) != 1"],
+			"correction": {
+				"steps": [
+					"$f({{a}}+h)-f({{a}})={{if:al==-1|-|{{al}}}}\\left(({{a}}+h)^2-{{a;()}}^2\\right){{b;+}}h$.",
+					"Or $({{a}}+h)^2-{{a;()}}^2={{eval:2*a}}h+h^2$, donc $f({{a}}+h)-f({{a}})={{eval:al*h^2+(2*al*a+b)*h}}$.",
+					"Pour $h\\neq0$, on divise par $h$ : $$\\dfrac{f({{a}}+h)-f({{a}})}{h}=\\textcolor{{{color:primary.0}}}{ {{eval:al*h+2*al*a+b}} }$$",
+					"Quand $h$ tend vers $0$, ce taux tend vers ${{eval:2*al*a+b}}$ : $f'({{a}})=\\textcolor{{{color:primary.0}}}{ {{eval:2*al*a+b}} }$."
+				]
+			}
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2h+7", "7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "1",
+				"al": "2"
+			},
+			"description": "2x² + 3x + 1, a = 1 : 2h + 7 et 7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7+2h", "7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "1",
+				"al": "2"
+			},
+			"description": "2x² + 3x + 1, a = 1 : 7 + 2h",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["h+7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme en $h^2$ garde son coefficient : après division par $h$, il reste $2 h$."
+			},
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "1",
+				"al": "2"
+			},
+			"description": "Coefficient de h oublié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2h+5", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de multiplier $2\\times1\\,h$ par $2$."
+			},
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "1",
+				"al": "2"
+			},
+			"description": "α oublié devant 2ah",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2h+4", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas le terme $3 x$ : il donne $3 h$ dans la différence."
+			},
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "1",
+				"al": "2"
+			},
+			"description": "Terme βx oublié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2h+7", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas de multiplier $2\\times1$ par $2$."
+			},
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "1",
+				"al": "2"
+			},
+			"description": "α oublié (nombre dérivé)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2h+7", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'image de $1$ : le nombre dérivé est la limite du taux quand $h$ tend vers $0$."
+			},
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "1",
+				"al": "2"
+			},
+			"description": "Image au lieu du nombre dérivé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-h-2", "-2"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "-2",
+				"al": "-1"
+			},
+			"description": "−x² + 4x − 2, a = 3 : −h − 2 et −2",
+			"variationIndex": 0
+		}
+	]
+}

@@ -1,0 +1,297 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-401"
+	},
+	"title": "Trouver les extremums locaux : cas 1",
+	"description": "Degré 3 : un maximum et un minimum locaux.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par $f(x)={{eval:2*w*x^3-3*w*(p+q)*x^2+6*w*p*q*x+k}}$ admet :\n\n- un maximum local égal à $?$, atteint en $x=?$ ;\n- un minimum local égal à $?$, atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-3..2"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "yp",
+					"expression": "eval:w*(2*p^3-3*(p+q)*p^2+6*p*q*p)+k"
+				},
+				{
+					"name": "yq",
+					"expression": "eval:w*(2*q^3-3*(p+q)*q^2+6*p*q*q)+k"
+				}
+			],
+			"conditions": [
+				"q <= 3",
+				"p != 0",
+				"q != 0",
+				"p + q != 0",
+				"yp != p",
+				"yq != q",
+				"yp != q",
+				"yq != p"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|{{yp}}|{{yq}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|{{yq}}|{{yp}}}}",
+							"label": "Minimum",
+							"message": "C'est l'autre extremum : regarde le sens de variation de part et d'autre."
+						},
+						{
+							"answer": "{{if:w>0|{{p}}|{{q}}}}",
+							"label": "Valeur de x",
+							"message": "C'est la valeur de $x$ : on demande ici la valeur de l'extremum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:w>0|{{p}}|{{q}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|{{q}}|{{p}}}}",
+							"label": "Minimum",
+							"message": "C'est l'autre extremum : regarde le sens de variation de part et d'autre."
+						},
+						{
+							"answer": "{{if:w>0|{{yp}}|{{yq}}}}",
+							"label": "Valeur de l'extremum",
+							"message": "C'est la valeur de l'extremum : on demande ici la valeur de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:w>0|{{yq}}|{{yp}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|{{yp}}|{{yq}}}}",
+							"label": "Maximum",
+							"message": "C'est l'autre extremum : regarde le sens de variation de part et d'autre."
+						},
+						{
+							"answer": "{{if:w>0|{{q}}|{{p}}}}",
+							"label": "Valeur de x",
+							"message": "C'est la valeur de $x$ : on demande ici la valeur de l'extremum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:w>0|{{q}}|{{p}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|{{p}}|{{q}}}}",
+							"label": "Maximum",
+							"message": "C'est l'autre extremum : regarde le sens de variation de part et d'autre."
+						},
+						{
+							"answer": "{{if:w>0|{{yq}}|{{yp}}}}",
+							"label": "Valeur de l'extremum",
+							"message": "C'est la valeur de l'extremum : on demande ici la valeur de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:6*w*x^2-6*w*(p+q)*x+6*w*p*q}}$ s'annule en ${{p}}$ et en ${{q}}$, en changeant de signe.",
+					"$f$ est {{if:w>0|croissante, décroissante puis croissante|décroissante, croissante puis décroissante}} : le maximum local est atteint en ${{if:w>0|{{p}}|{{q}}}}$, le minimum local en ${{if:w>0|{{q}}|{{p}}}}$.",
+					"$f({{p}})={{yp}}$ et $f({{q}})={{yq}}$."
+				]
+			},
+			"hint": "Dérive $f$, puis étudie le signe de $f'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"q": "2",
+				"k": "2",
+				"yp": "7",
+				"yq": "6"
+			},
+			"answers": ["7", "1", "6", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Minimum (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"q": "2",
+				"k": "2",
+				"yp": "7",
+				"yq": "6"
+			},
+			"answers": ["6", "1", "6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre extremum : regarde le sens de variation de part et d'autre."
+			}
+		},
+		{
+			"description": "Valeur de x (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"q": "2",
+				"k": "2",
+				"yp": "7",
+				"yq": "6"
+			},
+			"answers": ["1", "1", "6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : on demande ici la valeur de l'extremum."
+			}
+		},
+		{
+			"description": "Minimum (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"q": "2",
+				"k": "2",
+				"yp": "7",
+				"yq": "6"
+			},
+			"answers": ["7", "2", "6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre extremum : regarde le sens de variation de part et d'autre."
+			}
+		},
+		{
+			"description": "Valeur de l'extremum (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"q": "2",
+				"k": "2",
+				"yp": "7",
+				"yq": "6"
+			},
+			"answers": ["7", "7", "6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de l'extremum : on demande ici la valeur de $x$."
+			}
+		},
+		{
+			"description": "Maximum (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"q": "2",
+				"k": "2",
+				"yp": "7",
+				"yq": "6"
+			},
+			"answers": ["7", "1", "7", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre extremum : regarde le sens de variation de part et d'autre."
+			}
+		},
+		{
+			"description": "Valeur de x (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"q": "2",
+				"k": "2",
+				"yp": "7",
+				"yq": "6"
+			},
+			"answers": ["7", "1", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $x$ : on demande ici la valeur de l'extremum."
+			}
+		},
+		{
+			"description": "Maximum (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"q": "2",
+				"k": "2",
+				"yp": "7",
+				"yq": "6"
+			},
+			"answers": ["7", "1", "6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre extremum : regarde le sens de variation de part et d'autre."
+			}
+		},
+		{
+			"description": "Valeur de l'extremum (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"p": "1",
+				"d": "1",
+				"q": "2",
+				"k": "2",
+				"yp": "7",
+				"yq": "6"
+			},
+			"answers": ["7", "1", "6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de l'extremum : on demande ici la valeur de $x$."
+			}
+		}
+	]
+}

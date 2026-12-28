@@ -1,0 +1,205 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-281"
+	},
+	"title": "Associer une courbe à celle de la dérivée : de f′ à f",
+	"description": "Quatre courbes proposées.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe de la **dérivée** $f'$ d'une fonction $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{s}})*((x-({{h}}))^2/2-2)   bleu\ntaille: moyenne\ndescription: Parabole dont le sommet a pour abscisse {{h}}.\n```\n\nLa courbe de $f$ peut être :\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = ({{s}})*((x-({{h}}))^3/6-2*(x-({{h}})))   bleu\n  taille: petite\n  description: Courbe avec un maximum local et un minimum local, centrée en x = {{h}}.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -1*({{s}})*((x-({{h}}))^3/6-2*(x-({{h}})))   bleu\n  taille: petite\n  description: Courbe avec un maximum local et un minimum local, centrée en x = {{h}}.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = ({{s}})*((x-({{eval:-h}}))^3/6-2*(x-({{eval:-h}})))   bleu\n  taille: petite\n  description: Courbe avec un maximum local et un minimum local, centrée en x = {{eval:-h}}.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -1*({{s}})*((x-({{eval:-h}}))^3/6-2*(x-({{eval:-h}})))   bleu\n  taille: petite\n  description: Courbe avec un maximum local et un minimum local, centrée en x = {{eval:-h}}.\n  ```\n````",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Où $f$ est croissante, $f'(x)$ est positif : compare le sens de variation et le signe."
+						},
+						{
+							"answer": "2",
+							"label": "Zéros",
+							"message": "Où $f$ a un maximum ou un minimum, $f'(x)$ est nul : compare les abscisses."
+						},
+						{
+							"answer": "3",
+							"label": "Signe et zéros",
+							"message": "Ni le signe ni les zéros de $f'(x)$ ne conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ {{if:s>0|croît, décroît puis croît|décroît, croît puis décroît}} : $f'(x)$ s'annule en ${{eval:h-2}}$ et en ${{eval:h+2}}$, et il est {{if:s>0|positif, négatif puis positif|négatif, positif puis négatif}}."
+				]
+			},
+			"hint": "Où la courbe de $f'$ coupe l'axe des abscisses, que fait la courbe de $f$ ?"
+		},
+		{
+			"statement": "Voici la courbe de la **dérivée** $f'$ d'une fonction $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{s}})*(x-({{h}}))   bleu\ntaille: moyenne\ndescription: Droite qui coupe l'axe des abscisses en {{h}}.\n```\n\nLa courbe de $f$ peut être :\n\n````choix\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = ({{s}})*((x-({{h}}))^2/2-2)   bleu\n  taille: petite\n  description: Parabole dont le sommet a pour abscisse {{h}}.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -1*({{s}})*((x-({{h}}))^2/2-2)   bleu\n  taille: petite\n  description: Parabole dont le sommet a pour abscisse {{h}}.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = ({{s}})*((x-({{eval:-h}}))^2/2-2)   bleu\n  taille: petite\n  description: Parabole dont le sommet a pour abscisse {{eval:-h}}.\n  ```\n- ```courbe\n  x: -6 ; 6\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = -1*({{s}})*((x-({{eval:-h}}))^2/2-2)   bleu\n  taille: petite\n  description: Parabole dont le sommet a pour abscisse {{eval:-h}}.\n  ```\n````",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "1..2;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Où $f$ est croissante, $f'(x)$ est positif : compare le sens de variation et le signe."
+						},
+						{
+							"answer": "2",
+							"label": "Zéros",
+							"message": "Où $f$ a un maximum ou un minimum, $f'(x)$ est nul : compare les abscisses."
+						},
+						{
+							"answer": "3",
+							"label": "Signe et zéros",
+							"message": "Ni le signe ni les zéros de $f'(x)$ ne conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ {{if:s>0|décroît puis croît|croît puis décroît}} : $f'(x)$ s'annule en ${{h}}$, et il est {{if:s>0|négatif puis positif|positif puis négatif}}."
+				]
+			},
+			"hint": "Où la courbe de $f'$ coupe l'axe des abscisses, que fait la courbe de $f$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Où $f$ est croissante, $f'\\left( x \\right)$ est positif : compare le sens de variation et le signe."
+			}
+		},
+		{
+			"description": "Zéros",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Où $f$ a un maximum ou un minimum, $f'\\left( x \\right)$ est nul : compare les abscisses."
+			}
+		},
+		{
+			"description": "Signe et zéros",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ni le signe ni les zéros de $f'\\left( x \\right)$ ne conviennent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Où $f$ est croissante, $f'\\left( x \\right)$ est positif : compare le sens de variation et le signe."
+			}
+		},
+		{
+			"description": "Zéros",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Où $f$ a un maximum ou un minimum, $f'\\left( x \\right)$ est nul : compare les abscisses."
+			}
+		},
+		{
+			"description": "Signe et zéros",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ni le signe ni les zéros de $f'\\left( x \\right)$ ne conviennent."
+			}
+		}
+	]
+}
