@@ -8,9 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 28 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (5 sur 6 validés).
-- **En attente de David** : validation des paquets de « Angles, longueurs, aires et volumes ».
+- **État** : étapes 1 et 2 validées par David le 2026-12-28 : 28 objectifs, 6 groupes, 71 modèles à créer.
+- **Prochaine action** : étape 3, écrire les modèles, un dossier par groupe
+  (`scripts/questions/tspe-objectifs-produit-scalaire-<groupe>/`), en commençant par « Calculer un produit scalaire ».
+  Générateurs à imiter : `docs/wip/questions/objectifs-tspe-espace-*.py`.
+- **En attente de David** : rien.
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
@@ -197,7 +199,7 @@ commence par une question de cours, il reste dans les séries.
 Dans aucun paquet : `4f056eb3` (une variation avec une représentation paramétrique) et `31b49cdf` (équation d'un plan),
 chapitre « équations ».
 
-**Angles, longueurs, aires et volumes : proposé le 2026-12-28, en attente de validation.** 9 modèles à créer.
+**Angles, longueurs, aires et volumes : validé par David le 2026-12-28.** 9 modèles à créer.
 
 25. Angle dans l'espace
     - M'entraîner : `ca36b9c4`.
