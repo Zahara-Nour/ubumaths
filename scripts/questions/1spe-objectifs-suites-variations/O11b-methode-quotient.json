@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > sens de variation",
+		"point": "1SPE-219"
+	},
+	"title": "Choisir la méthode pour le sens de variation : cas 2",
+	"description": "Le quotient.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{n}{ {{k}}^n}$.\n\nPour étudier son sens de variation, la méthode la plus rapide est de :\n\n```choix\nmelanger: non\n- étudier le signe de $u_{n+1}-u_n$\n- comparer $\\dfrac{u_{n+1}}{u_n}$ à $1$\n- étudier les variations d'une fonction $f$ telle que $u_n=f(n)$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Différence",
+							"message": "Le signe de la différence n'est pas simple à trouver ici."
+						},
+						{
+							"answer": "2",
+							"label": "Fonction",
+							"message": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les termes sont strictement positifs, et les puissances se simplifient : $\\dfrac{u_{n+1}}{u_n}=\\dfrac{n+1}{ {{k}}n}$."
+				]
+			},
+			"hint": "La différence se lit-elle ? Le quotient se simplifie-t-il ? Reconnais-tu une fonction de référence ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=n\\times{{k}}^n$.\n\nPour étudier son sens de variation, la méthode la plus rapide est de :\n\n```choix\nmelanger: non\n- étudier le signe de $u_{n+1}-u_n$\n- comparer $\\dfrac{u_{n+1}}{u_n}$ à $1$\n- étudier les variations d'une fonction $f$ telle que $u_n=f(n)$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Différence",
+							"message": "Le signe de la différence n'est pas simple à trouver ici."
+						},
+						{
+							"answer": "2",
+							"label": "Fonction",
+							"message": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les termes sont strictement positifs, et les puissances se simplifient : $\\dfrac{u_{n+1}}{u_n}=\\dfrac{ {{k}}(n+1)}{n}$."
+				]
+			},
+			"hint": "La différence se lit-elle ? Le quotient se simplifie-t-il ? Reconnais-tu une fonction de référence ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{ {{a}}^n}{ {{k}}^{n+1}}$.\n\nPour étudier son sens de variation, la méthode la plus rapide est de :\n\n```choix\nmelanger: non\n- étudier le signe de $u_{n+1}-u_n$\n- comparer $\\dfrac{u_{n+1}}{u_n}$ à $1$\n- étudier les variations d'une fonction $f$ telle que $u_n=f(n)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "7|11"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Différence",
+							"message": "Le signe de la différence n'est pas simple à trouver ici."
+						},
+						{
+							"answer": "2",
+							"label": "Fonction",
+							"message": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les termes sont strictement positifs, et les puissances se simplifient : $\\dfrac{u_{n+1}}{u_n}=\\dfrac{ {{a}} }{ {{k}} }$."
+				]
+			},
+			"hint": "La différence se lit-elle ? Le quotient se simplifie-t-il ? Reconnais-tu une fonction de référence ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de la différence n'est pas simple à trouver ici."
+			}
+		},
+		{
+			"description": "Fonction",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de la différence n'est pas simple à trouver ici."
+			}
+		},
+		{
+			"description": "Fonction",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Différence",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de la différence n'est pas simple à trouver ici."
+			}
+		},
+		{
+			"description": "Fonction",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+			}
+		}
+	]
+}

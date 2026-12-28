@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > représentation graphique",
+		"point": "1SPE-221"
+	},
+	"title": "Choisir le nuage de points d'une suite",
+	"description": "Formule → nuage.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{r}}n{{a;+}}$.\n\nLe nuage de points qui représente ses premiers termes est :\n\n````choix\n- ```courbe\n  x: -1 ; 4\n  y: -11 ; 11\n  grille: 1 ; 1\n  u(n) = {{a}}+({{r}})*n pour n de 0 à 3   bleu\n  taille: petite\n  description: Nuage de points : le rang en abscisse, le terme en ordonnée.\n  ```\n- ```courbe\n  x: -1 ; 4\n  y: -11 ; 11\n  grille: 1 ; 1\n  u(n) = {{a}}-({{r}})*n pour n de 0 à 3   bleu\n  taille: petite\n  description: Nuage de points : le rang en abscisse, le terme en ordonnée.\n  ```\n- ```courbe\n  x: -1 ; 4\n  y: -11 ; 11\n  grille: 1 ; 1\n  u(n) = -({{a}})+({{r}})*n pour n de 0 à 3   bleu\n  taille: petite\n  description: Nuage de points : le rang en abscisse, le terme en ordonnée.\n  ```\n- ```courbe\n  x: -1 ; 4\n  y: -11 ; 11\n  grille: 1 ; 1\n  u(n) = -({{a}})-({{r}})*n pour n de 0 à 3   bleu\n  taille: petite\n  description: Nuage de points : le rang en abscisse, le terme en ordonnée.\n  ```\n````",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-2|-1|1|2"
+				},
+				{
+					"name": "a",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Regarde le signe du nombre devant $n$ : les termes augmentent-ils ou diminuent-ils ?"
+						},
+						{
+							"answer": "2",
+							"label": "Premier terme",
+							"message": "Vérifie le premier terme : c'est le point d'abscisse $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Sens et premier terme",
+							"message": "Vérifie le premier terme, puis le sens dans lequel vont les points."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_0={{a}}$ : le premier point a pour ordonnée ${{a}}$.",
+					"D'un point au suivant, on {{if:r>0|monte|descend}} de ${{eval:abs(r)}}$."
+				]
+			},
+			"hint": "Calcule $u_0$ et $u_1$, puis cherche-les sur les nuages."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{c}}{{s;+}}n^2$.\n\nLe nuage de points qui représente ses premiers termes est :\n\n````choix\n- ```courbe\n  x: -1 ; 4\n  y: -12 ; 12\n  grille: 1 ; 2\n  u(n) = {{c}}+({{s}})*n^2 pour n de 0 à 3   bleu\n  taille: petite\n  description: Nuage de points : le rang en abscisse, le terme en ordonnée.\n  ```\n- ```courbe\n  x: -1 ; 4\n  y: -12 ; 12\n  grille: 1 ; 2\n  u(n) = {{c}}-({{s}})*n^2 pour n de 0 à 3   bleu\n  taille: petite\n  description: Nuage de points : le rang en abscisse, le terme en ordonnée.\n  ```\n- ```courbe\n  x: -1 ; 4\n  y: -12 ; 12\n  grille: 1 ; 2\n  u(n) = {{c}}+({{s}})*2*n pour n de 0 à 3   bleu\n  taille: petite\n  description: Nuage de points : le rang en abscisse, le terme en ordonnée.\n  ```\n- ```courbe\n  x: -1 ; 4\n  y: -12 ; 12\n  grille: 1 ; 2\n  u(n) = {{c}}-({{s}})*2*n pour n de 0 à 3   bleu\n  taille: petite\n  description: Nuage de points : le rang en abscisse, le terme en ordonnée.\n  ```\n````",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "-1|1"
+				},
+				{
+					"name": "c",
+					"expression": "-2|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe du carré",
+							"message": "Regarde le signe devant $n^2$."
+						},
+						{
+							"answer": "2",
+							"label": "Double au lieu du carré",
+							"message": "Ces points sont alignés : le carré de $n$ n'est pas le double de $n$."
+						},
+						{
+							"answer": "3",
+							"label": "Double au lieu du carré",
+							"message": "Ces points sont alignés : le carré de $n$ n'est pas le double de $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_0={{c}}$, $u_1={{eval:c+s}}$, $u_2={{eval:c+4*s}}$, $u_3={{eval:c+9*s}}$.",
+					"Les points s'écartent de plus en plus : ils ne sont pas alignés."
+				]
+			},
+			"hint": "Calcule $u_1$, $u_2$ et $u_3$, puis cherche-les sur les nuages."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"a": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"a": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du nombre devant $n$ : les termes augmentent-ils ou diminuent-ils ?"
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"a": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le premier terme : c'est le point d'abscisse $0$."
+			}
+		},
+		{
+			"description": "Sens et premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"r": "2",
+				"a": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le premier terme, puis le sens dans lequel vont les points."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du carré",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe devant $n^2$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces points sont alignés : le carré de $n$ n'est pas le double de $n$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ces points sont alignés : le carré de $n$ n'est pas le double de $n$."
+			}
+		}
+	]
+}

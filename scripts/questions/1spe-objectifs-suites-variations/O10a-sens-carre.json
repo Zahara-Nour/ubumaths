@@ -1,0 +1,171 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > sens de variation",
+		"point": "1SPE-219"
+	},
+	"title": "Étudier le sens de variation d'une suite : cas 1",
+	"description": "Formule avec n².",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=n^2{{b;+}}n-{{c}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "10..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Vérifie le signe : la suite varie dans l'autre sens."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Regarde le résultat pour tous les entiers $n$ : le sens ne change jamais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n=2n+1{{b;+}}=2n{{eval:b+1;+}}$.",
+					"C'est positif pour tout entier naturel $n$ : la suite est croissante."
+				]
+			},
+			"hint": "Choisis une méthode : le signe de $u_{n+1}-u_n$, le quotient comparé à $1$, ou une fonction."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=-n^2-{{b}}n+{{c}}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "10..40"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Vérifie le signe : la suite varie dans l'autre sens."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Regarde le résultat pour tous les entiers $n$ : le sens ne change jamais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n=-2n-1-{{b}}=-2n-{{eval:b+1}}$.",
+					"C'est négatif pour tout entier naturel $n$ : la suite est décroissante."
+				]
+			},
+			"hint": "Choisis une méthode : le signe de $u_{n+1}-u_n$, le quotient comparé à $1$, ou une fonction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la suite varie dans l'autre sens."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"b": "3",
+				"c": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le résultat pour tous les entiers $n$ : le sens ne change jamais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "20"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "20"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la suite varie dans l'autre sens."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"b": "3",
+				"c": "20"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le résultat pour tous les entiers $n$ : le sens ne change jamais."
+			}
+		}
+	]
+}

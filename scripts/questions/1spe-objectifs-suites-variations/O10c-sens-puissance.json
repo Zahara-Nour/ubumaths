@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > sens de variation",
+		"point": "1SPE-219"
+	},
+	"title": "Étudier le sens de variation d'une suite : cas 3",
+	"description": "Quotient avec une puissance.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{n}{ {{k}}^n}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Vérifie le signe : la suite varie dans l'autre sens."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Regarde le résultat pour tous les entiers $n$ : le sens ne change jamais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les termes sont strictement positifs et $\\dfrac{u_{n+1}}{u_n}=\\dfrac{n+1}{ {{k}}n}$.",
+					"$n+1\\leqslant2n<{{k}}n$ : le quotient est inférieur à $1$, la suite est décroissante."
+				]
+			},
+			"hint": "Choisis une méthode : le signe de $u_{n+1}-u_n$, le quotient comparé à $1$, ou une fonction."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\dfrac{ {{k}}^n}{n}$.\n\nLa suite $(u_n)$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Vérifie le signe : la suite varie dans l'autre sens."
+						},
+						{
+							"answer": "2",
+							"label": "Ni l'une ni l'autre",
+							"message": "Regarde le résultat pour tous les entiers $n$ : le sens ne change jamais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les termes sont strictement positifs et $\\dfrac{u_{n+1}}{u_n}=\\dfrac{ {{k}}n}{n+1}$.",
+					"${{k}}n>2n\\geqslant n+1$ : le quotient est supérieur à $1$, la suite est croissante."
+				]
+			},
+			"hint": "Choisis une méthode : le signe de $u_{n+1}-u_n$, le quotient comparé à $1$, ou une fonction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la suite varie dans l'autre sens."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le résultat pour tous les entiers $n$ : le sens ne change jamais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la suite varie dans l'autre sens."
+			}
+		},
+		{
+			"description": "Ni l'une ni l'autre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le résultat pour tous les entiers $n$ : le sens ne change jamais."
+			}
+		}
+	]
+}

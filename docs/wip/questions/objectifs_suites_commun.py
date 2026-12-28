@@ -10,7 +10,7 @@ from fractions import Fraction
 
 from objectifs_second_degre_commun import case as _case, dossier, err as _err, spec, var, variation
 
-__all__ = ['groupe', 'case', 'dossier', 'err', 'spec', 'var', 'variation', 'choix', 'tester', 'distinctes', 'suite', 'rendre']
+__all__ = ['groupe', 'qcm', 'case', 'dossier', 'err', 'spec', 'var', 'variation', 'choix', 'tester', 'distinctes', 'suite', 'rendre']
 
 GEN = 'Suites > Généralités sur les suites'
 FORME = GEN + ' > explicite ou par récurrence'
@@ -31,6 +31,12 @@ def err(answer, label, message):
 def choix(options, plusieurs=False, melanger=True):
     return ('```choix\n' + ('plusieurs: oui\n' if plusieurs else '') + ('' if melanger else 'melanger: non\n')
             + ''.join('- ' + o + '\n' for o in options) + '```')
+
+
+def qcm(enonce, options, juste, erreurs, variables, etapes, hint, conditions=None, melanger=False):
+    """Question à une bonne option ; `erreurs` : {indice: (nom, message)}."""
+    return variation(enonce + '\n\n' + choix(options, melanger=melanger), variables,
+                     [case(str(juste), [err(str(i), *e) for i, e in erreurs.items()])], etapes, hint, conditions)
 
 
 def suite(formule, debut='pour tout entier naturel $n$'):
@@ -97,6 +103,8 @@ def tester(variations, valeurs, en_plus=()):
                     jeu[x['name']] = _ecrire(_valeur(x['expression'][5:], jeu), 'd')
             for c in v['conditions']:
                 assert _valeur(c, jeu), ('condition fausse', c, jeu)
+            if not v['blanks']:
+                continue  # geste (points à placer) : specs écrites par le script
             justes = [rendre(b['expectedAnswer'], jeu) for b in v['blanks']]
             specs.append(spec('juste', vi, justes, 'correct', jeu))
             for i, b in enumerate(v['blanks']):
@@ -117,6 +125,10 @@ def groupe(chemin, noeud_defaut):
     def modele(nom, titre, description, point, variations, valeurs, en_plus=(), options=None, **autres):
         if any(b.get('requiredForm') == {'pattern': 'u'} for v in variations for b in v['blanks']):
             options = {'constraints': {'products': 'off'}, **(options or {})}
-        ecrire(nom, titre, description, point, variations, tester(variations, valeurs, en_plus), options=options, **autres)
+        specs = tester(variations, valeurs, en_plus)
+        for v in variations:
+            if not v['blanks']:
+                del v['blanks']
+        ecrire(nom, titre, description, point, variations, specs, options=options, **autres)
 
     return modele

@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > sens de variation",
+		"point": "1SPE-219"
+	},
+	"title": "Choisir la méthode pour le sens de variation : cas 1",
+	"description": "La différence.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+n^2+{{c}}$.\n\nPour étudier son sens de variation, la méthode la plus rapide est de :\n\n```choix\nmelanger: non\n- étudier le signe de $u_{n+1}-u_n$\n- comparer $\\dfrac{u_{n+1}}{u_n}$ à $1$\n- étudier les variations d'une fonction $f$ telle que $u_n=f(n)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quotient",
+							"message": "Le quotient ne se simplifie pas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Fonction",
+							"message": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La relation donne tout de suite $u_{n+1}-u_n=n^2+{{c}}$, dont le signe est connu."
+				]
+			},
+			"hint": "La différence se lit-elle ? Le quotient se simplifie-t-il ? Reconnais-tu une fonction de référence ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n-{{q}}^n$.\n\nPour étudier son sens de variation, la méthode la plus rapide est de :\n\n```choix\nmelanger: non\n- étudier le signe de $u_{n+1}-u_n$\n- comparer $\\dfrac{u_{n+1}}{u_n}$ à $1$\n- étudier les variations d'une fonction $f$ telle que $u_n=f(n)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quotient",
+							"message": "Le quotient ne se simplifie pas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Fonction",
+							"message": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La relation donne tout de suite $u_{n+1}-u_n=-{{q}}^n$, dont le signe est connu."
+				]
+			},
+			"hint": "La différence se lit-elle ? Le quotient se simplifie-t-il ? Reconnais-tu une fonction de référence ?"
+		},
+		{
+			"statement": "Pour tout entier $n\\geqslant1$, $u_n=1+\\dfrac{1}{2}+\\dfrac{1}{3}+\\cdots+\\dfrac{1}{n}$.\n\nPour étudier son sens de variation, la méthode la plus rapide est de :\n\n```choix\nmelanger: non\n- étudier le signe de $u_{n+1}-u_n$\n- comparer $\\dfrac{u_{n+1}}{u_n}$ à $1$\n- étudier les variations d'une fonction $f$ telle que $u_n=f(n)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quotient",
+							"message": "Le quotient ne se simplifie pas ici."
+						},
+						{
+							"answer": "2",
+							"label": "Fonction",
+							"message": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u_n$ à $u_{n+1}$, on ajoute un seul terme : $u_{n+1}-u_n=\\dfrac{1}{n+1}$, qui est positif."
+				]
+			},
+			"hint": "La différence se lit-elle ? Le quotient se simplifie-t-il ? Reconnais-tu une fonction de référence ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient ne se simplifie pas ici."
+			}
+		},
+		{
+			"description": "Fonction",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"q": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"q": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient ne se simplifie pas ici."
+			}
+		},
+		{
+			"description": "Fonction",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"q": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient ne se simplifie pas ici."
+			}
+		},
+		{
+			"description": "Fonction",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu ne connais pas les variations d'une fonction qui donne cette suite."
+			}
+		}
+	]
+}

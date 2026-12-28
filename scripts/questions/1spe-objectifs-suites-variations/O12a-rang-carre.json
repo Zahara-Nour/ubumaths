@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > sens de variation",
+		"point": "1SPE-219"
+	},
+	"title": "Trouver le rang où une suite devient monotone : cas 1",
+	"description": "Formule avec n².",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{a}}n^2-{{m}}n{{c;+}}$.\n\nLe plus petit entier $N$ tel que $(u_n)$ est croissante à partir du rang $N$ est $N=?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "3..10"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..20;±"
+				},
+				{
+					"name": "m",
+					"expression": "eval:2*a*N"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Un rang trop tôt",
+							"message": "Un rang trop tôt : vérifie le signe de la différence à ce rang."
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"label": "Un rang trop tard",
+							"message": "Un rang trop tard : essaie le rang d'avant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n={{a}}(2n+1)-{{m}}={{eval:2*a}}n-{{eval:m-a}}$.",
+					"${{eval:2*a}}n-{{eval:m-a}}\\geqslant0\\iff n\\geqslant{{eval:N-1/2;d}}$, donc à partir de $N={{N}}$."
+				]
+			},
+			"hint": "Calcule $u_{n+1}-u_n$, puis cherche à partir de quel entier son signe ne change plus."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=-{{a}}n^2+{{m}}n{{c;+}}$.\n\nLe plus petit entier $N$ tel que $(u_n)$ est décroissante à partir du rang $N$ est $N=?$.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "3..10"
+				},
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "c",
+					"expression": "1..20;±"
+				},
+				{
+					"name": "m",
+					"expression": "eval:2*a*N"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Un rang trop tôt",
+							"message": "Un rang trop tôt : vérifie le signe de la différence à ce rang."
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"label": "Un rang trop tard",
+							"message": "Un rang trop tard : essaie le rang d'avant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}-u_n=-{{a}}(2n+1)+{{m}}=-{{eval:2*a}}n+{{eval:m-a}}$.",
+					"$-{{eval:2*a}}n+{{eval:m-a}}\\leqslant0\\iff n\\geqslant{{eval:N-1/2;d}}$, donc à partir de $N={{N}}$."
+				]
+			},
+			"hint": "Calcule $u_{n+1}-u_n$, puis cherche à partir de quel entier son signe ne change plus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "5",
+				"a": "2",
+				"c": "3",
+				"m": "20"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"N": "5",
+				"a": "2",
+				"c": "3",
+				"m": "20"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang trop tôt : vérifie le signe de la différence à ce rang."
+			}
+		},
+		{
+			"description": "Un rang trop tard",
+			"variationIndex": 0,
+			"variables": {
+				"N": "5",
+				"a": "2",
+				"c": "3",
+				"m": "20"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang trop tard : essaie le rang d'avant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "4",
+				"a": "1",
+				"c": "-7",
+				"m": "8"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"N": "4",
+				"a": "1",
+				"c": "-7",
+				"m": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang trop tôt : vérifie le signe de la différence à ce rang."
+			}
+		},
+		{
+			"description": "Un rang trop tard",
+			"variationIndex": 1,
+			"variables": {
+				"N": "4",
+				"a": "1",
+				"c": "-7",
+				"m": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un rang trop tard : essaie le rang d'avant."
+			}
+		}
+	]
+}
