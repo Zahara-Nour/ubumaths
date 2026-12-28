@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-28._
 
 - **État** : relevé en prod fait, liste de 18 objectifs validée par David le 2026-12-28.
 - **Prochaine action** : proposer les paquets, groupe par groupe (étape 2).
-- **En attente de David** : rien pour l'instant.
+- **En attente de David** : la validation des paquets du groupe « Compter les solutions ».
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
@@ -100,3 +100,29 @@ complémentaires : repris tel quel. `147970b5` n'a que le niveau 1re spé.
    - M'entraîner : `382698b8`, `147970b5`, et les deux modèles neufs.
    - Me tester, à créer : un saut, un point anguleux et une tangente horizontale sur la même courbe ; une tangente
      verticale.
+
+**Compter les solutions d'une équation f(x) = k : proposé le 2026-12-28, à valider.** 15 modèles à créer. `c10096eb`,
+`928de202`, `3207b0f8`, `a476f893`, `bb7dc033`, `8f1bf0e5`, `8edbace3`, `f3957863` et `3bc9090d` servent aussi en Tle complémentaires : repris
+tels quels. `2491dd75` n'est pas pris : sa v4 porte sur x − a ln x, avant le chapitre du logarithme. `29f4ca68` (1re spé,
+discriminant) non plus.
+
+5. Forcément une solution ?
+   - M'entraîner : `c10096eb`, `a1795515`, `928de202`, `3207b0f8`, `a476f893`, `bb7dc033`.
+   - Me tester, à créer, f donnée par ses propriétés et ses valeurs aux bornes, mêmes quatre choix (au moins une ; exactement
+     une ; aucune ; on ne peut pas savoir) : f continue, k entre les deux valeurs ; f continue, k en dehors ; f non continue ;
+     f continue et strictement monotone.
+6. Nombre de solutions dans un tableau de variations
+   - M'entraîner : `8f1bf0e5`, `18d38677`, `86a9382a`, et les trois modèles neufs.
+   - Me tester, à créer : tableau avec des valeurs seulement ; tableau avec des limites, dont une finie qui n'est pas
+     atteinte ; k égal à un extremum.
+7. Nombre de solutions en étudiant une fonction, dérivée jamais donnée
+   - M'entraîner : `8edbace3`, `b838be78`, `f3957863`.
+   - Me tester, à créer : fonction strictement monotone sur un intervalle ; degré 3 sur ℝ ; avec une exponentielle, sur ℝ,
+     sans dérivée de composée.
+8. Pour quelles valeurs de k
+   - M'entraîner : `1cebdc08`, et les trois modèles neufs.
+   - Me tester, à créer, réponse en intervalle, à partir d'un tableau : trois solutions ; deux solutions, avec une limite
+     finie ; une seule solution (réunion).
+9. Remettre la démonstration dans l'ordre
+   - M'entraîner : `3bc9090d`, `f3957863`.
+   - Me tester, à créer : sur un intervalle [a ; b] ; sur ℝ, avec les limites.
