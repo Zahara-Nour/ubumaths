@@ -11,7 +11,7 @@ from objectifs_second_degre_commun import X, case, dossier, err, reprendre, spec
 
 DERIV = 'Fonctions > Dérivation > '
 WARN = {'constraints': {'form': 'warn'}}
-ETAT = 'docs/wip/objectifs-1spe-derivation/etat-prod-2026-12-28/'
+ETAT = 'docs/archive/wip/objectifs-1spe-derivation/etat-prod-2026-12-28/'
 # Le générateur réécrit les formules d'un message (`$f(x)$` → `$f\left( x \right)$`), selon le modèle :
 # {fichier: {écrit: affiché}}, relevé par `question:specs`, écarts d'espacement et de parenthèses seulement.
 REECRITS = json.load(open(os.path.join(os.path.dirname(__file__), 'objectifs-derivation-messages.json'), encoding='utf-8'))

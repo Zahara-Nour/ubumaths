@@ -1,6 +1,6 @@
 """Écrit les modèles neufs des objectifs « Calculer une dérivée » (12 à 18) de la dérivation, 1re spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-1spe-derivation-progress.md.
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-1spe-derivation-progress.md.
 Les modèles publiés d'où viennent les variations servent à la Préparation de Terminale : ils restent tels quels.
 Objectif 17 : les quatre mêmes formules proposées dans les quatre modèles.
 

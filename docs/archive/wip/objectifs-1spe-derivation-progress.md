@@ -1,25 +1,23 @@
 ---
 title: Objectifs du chapitre « Dérivation » (1re spé)
 date: 2026-12-28
-status: 29 objectifs écrits en prod ; reste le retrait des 11 séries en double
+status: terminé le 2026-12-28 (#4754, #4757, #4761, #4762)
 ---
 
 # Objectifs du chapitre « Dérivation » (1re spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 4 finies. Les 29 objectifs sont écrits en prod et conformes au fichier (#4761, 2026-12-28).
-- **Prochaine action** : David lance `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/1_SPE-derivation.json
---publier` depuis le dépôt principal ; vérifier (23 séries restantes), puis étape 6.
-- **En attente de David** : cette commande (retrait des 11 séries accepté le 2026-12-28, fichier de séries déjà allégé).
-- **Séries à retirer** : les 9 séries Applications et les 2 Problèmes (elles ne servent nulle part ailleurs :
-  ni autre chapitre, ni évaluation, ni devoir) ; les ôter aussi de `scripts/series/chapitres/1_SPE-derivation.json`.
-  Trois de leurs modèles ne sont repris par aucun objectif : « Établir une inégalité par les variations » (V432), « Allure
-  de la parabole selon le signe de a », « Déterminer la nature de l'extremum ».
+- **État** : **terminé** le 2026-12-28 (#4754, #4757, #4761, #4762). En prod, vérifié en base : 29 objectifs en 5 groupes
+  dans « Les exercices », 135 modèles publiés (64 neufs) ; 11 séries retirées du modèle de chapitre, 23 restent.
+- **En attente de David** : rien. Le modèle de chapitre est en brouillon, sans classe.
+- **Non vu à l'écran** : les objectifs sur la page du chapitre ; une réponse saisie dans les modèles neufs (les
+  réponses n'ont été jouées que par les contrôles automatiques).
+- **Modèles sortis avec les séries, repris par aucun objectif** : « Établir une inégalité par les variations » (V432),
+  « Allure de la parabole selon le signe de a », « Déterminer la nature de l'extremum ». Ils restent publiés.
 - **Ordre des groupes** (David, 2026-12-28) : Taux de variation et nombre dérivé, Calculer une dérivée, Tangente, Variations,
   Extremums. Les numéros des objectifs ne changent pas dans ce journal.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
-- **Worktree** : retiré au merge ; en rouvrir un du même nom pour l'étape 5.
 
 ## Relevé en prod (2026-12-28)
 

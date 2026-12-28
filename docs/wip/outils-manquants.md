@@ -17,7 +17,9 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 ## 1. À faire
 
-_2026-12-26 : n° 128 ajouté, fait le jour même (§ 4) ; aucun outil à faire._
+_2026-12-28 : n° 129 ajouté, à faire._
+
+_2026-12-26 : n° 128 ajouté, fait le jour même (§ 4)._
 
 _2026-12-13 : n° 123 passé au § 4 ; aucun outil à faire._
 
@@ -27,8 +29,9 @@ _2026-12-11 : n° 120 passé au § 4._
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste | Points | Où c'est écrit | État |
-| --- | ------------- | ------ | -------------- | ---- |
+| #   | Outil / geste                                                                                                                    | Points                                            | Où c'est écrit                                                                                                                         | État    |
+| --- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 129 | Tableau de variations à compléter : cacher deux flèches de même sens de part et d'autre d'un zéro de f′ sans changement de signe | 1re spé, sens de variation et signe de la dérivée | [objectifs-1spe-derivation](../archive/wip/objectifs-1spe-derivation-progress.md), O20a (`f4aa8965`, remplacé par un choix de phrases) | À faire |
 
 ## 2. Transformations géométriques
 
