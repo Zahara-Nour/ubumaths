@@ -8,9 +8,9 @@ status: étape 1 validée ; étape 2, les paquets, en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets du 1er groupe validés.
-- **Prochaine action** : proposer les paquets de « Calculer une limite », puis des trois derniers groupes.
-- **En attente de David** : rien.
+- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets du 1er groupe validés, ceux du 2e proposés.
+- **Prochaine action** : après la validation du 2e groupe, proposer les paquets des trois derniers groupes.
+- **En attente de David** : la validation des paquets « Calculer une limite ».
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -123,3 +123,29 @@ qu'en Tle spé, dans ce chapitre.
 
 `495d24d5` (récurrence ou calcul direct ?) et `11afe257` (vrai ou faux) ne sont dans aucun paquet : ils restent dans les
 séries Méthodes et Cours.
+
+**Calculer une limite : proposé le 2026-12-28, à valider.** 20 modèles à créer. `94e4d691`, `07bce646`, `22d00398`,
+`1ebd1c86`, `708f8a08` et `9105f61f` servent aussi en Tle complémentaires : repris tels quels. `22d00398` et `9105f61f`
+n'ont que le niveau Tle complémentaires, mais sont déjà dans les séries Cours de ce chapitre.
+
+8. Limite par opérations
+   - M'entraîner : `3d7d1d25`, `07bce646`, `94e4d691`.
+   - Me tester, à créer : somme ; produit (règle des signes) ; quotient.
+9. Reconnaître une forme indéterminée
+   - M'entraîner : `07bce646`.
+   - Me tester, à créer, « coche les suites dont la limite est une forme indéterminée » : parmi des sommes et des
+     produits ; parmi des quotients.
+10. Limite dans le cas d'une forme indéterminée
+    - M'entraîner : `c611f92b`.
+    - Me tester, à créer : polynôme ; n et √n ; quotient, mêmes degrés ; quotient, degrés différents.
+11. Limite de qⁿ
+    - M'entraîner : `22d00398`, `ea9d2de8`, `77137730`.
+    - Me tester, à créer, même question et mêmes choix : q > 1 ; 0 < q < 1 ; −1 < q < 0 ; q ⩽ −1.
+12. Formule qui contient des puissances
+    - M'entraîner : `1ebd1c86`, et le modèle neuf « différence de deux puissances ».
+    - Me tester, à créer : a × qⁿ + b, raison entre −1 et 1 ; a × qⁿ + b, raison plus grande que 1 et a négatif ;
+      différence de deux puissances (3ⁿ − 2ⁿ) ; quotient de puissances.
+13. Limite d'une somme géométrique
+    - M'entraîner : `708f8a08`, `9105f61f`, `df02afc2`.
+    - Me tester, à créer : raison entre 0 et 1, premier terme différent de 1 ; raison entre −1 et 0 ; raison plus grande
+      que 1.
