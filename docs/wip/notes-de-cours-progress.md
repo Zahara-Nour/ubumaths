@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, à l'ouverture de la première PR._
+_Mis à jour le 2026-12-28, après #4778._
 
-- **État** : code, tests, doc et registres faits (ADR 0061), revue et audit corrigés, parcours prof et élève vérifié à l'écran avec un FAUX Drive · **Prochaine action** : merger, jouer la migration (`db:migrate`), puis essai avec le vrai Drive · **En attente de David** : créer le compte robot (Google Cloud), mettre sa clé dans `.env.local` puis sur Vercel (`GOOGLE_NOTES_SERVICE_ACCOUNT_KEY`), lui partager « Élève test » ; `deploy:prod` · **Pièges en cours** : rien n'a encore été essayé contre le vrai Google ; les connecteurs Google de claude.ai ne sont pas le compte de David · **Worktree / branche** : `../ubumaths-wt-notes-de-cours`, `feat/notes-de-cours`
+- **État** : #4778 mergée, migration jouée en prod ; tout est vérifié avec un FAUX Drive, rien encore contre le vrai · **Prochaine action** : dans un worktree neuf, mettre la clé (base64) dans `.env.local` sous `GOOGLE_NOTES_SERVICE_ACCOUNT_KEY`, essayer avec « Élève test », puis la clé sur Vercel · **En attente de David** : copier la clé du compte robot sur le Mac mini (`~/chiphre-notes-cle.json`), partager « Élève test » en Lecteur avec `chiphre-notes` ; plus tard la clé sur Vercel et `deploy:prod` · **Pièges en cours** : `~/Downloads` est illisible par Claude (macOS) ; ne jamais afficher la clé ; les connecteurs Google de claude.ai ne sont pas le compte de David · **Worktree / branche** : aucun (retirés au merge)
 
 ## Demande de David (2026-12-24)
 
