@@ -1,16 +1,17 @@
 ---
 title: Objectifs du chapitre « Convexité » (Tle spé)
 date: 2026-12-28
-status: étape 1, liste de 23 objectifs à valider par David
+status: étape 2, les deux paquets de chaque objectif, groupe par groupe
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste de 23 objectifs proposée le 2026-12-28, § « Étape 1 ». Rien d'autre n'est commencé.
-- **En attente de David** : la validation de cette liste.
-- **Prochaine action** : après son accord, les deux paquets, groupe par groupe (étape 2 du skill `/objectifs-chapitre`).
+- **État** : liste de 23 objectifs validée par David le 2026-12-28, telle quelle. Étape 2 commencée : inventaire du
+  groupe « Composer et dériver ».
+- **En attente de David** : rien tant que les paquets de ce groupe ne lui sont pas proposés.
+- **Prochaine action** : proposer les paquets, une validation par groupe (étape 2 du skill `/objectifs-chapitre`).
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
@@ -23,7 +24,7 @@ status: étape 1, liste de 23 objectifs à valider par David
 - `74d73d4e` (fonction auxiliaire) : sa v1 demande ln a, alors que le logarithme vient deux chapitres plus loin.
   À régler à l'étape 2.
 
-## Étape 1 : la liste (proposée, pas encore validée)
+## Étape 1 : la liste (validée par David le 2026-12-28, telle quelle)
 
 **Composer et dériver**
 
