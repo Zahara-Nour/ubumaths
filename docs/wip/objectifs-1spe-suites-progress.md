@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-- **État** (2026-12-28) : étapes 1 à 3 finies, les 86 modèles neufs sont relus (accord d'ensemble de David, aucun verdict
-  en base) et publiés en prod. Étape 4 : `scripts/objectifs/chapitres/1_SPE-suites.json` écrit (36 objectifs, 189
-  modèles), simulation sans refus.
-- **Prochaine action** : après le `--publier` de David, vérifier en base (36 objectifs, 6 groupes, ordre, section « Les
-  exercices »), relancer sans `--publier` (« conformes »), puis étape 5 (retrait des séries).
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis valider le retrait de 12 séries :
-  les 10 « Applications » (sauf « Seuil ») et les 2 « Problèmes ». Restent 24 séries.
-- **Pièges** : le modèle de chapitre est lié à 2 classes, les objectifs y arriveront non publiés (David les publie). Les
-  36 séries sont déjà publiées dans ces 2 classes : les 12 retirées du modèle y resteront.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-suites`, branche `feat/objectifs-1spe-suites-fichier`.
+- **État** (2026-12-28) : étapes 1 à 4 finies (PR #4756, #4760). Les 36 objectifs sont en prod, conformes au fichier
+  `scripts/objectifs/chapitres/1_SPE-suites.json` : 6 groupes, section « Les exercices ». Ils sont aussi dans les 2
+  classes liées, non publiés.
+- **Prochaine action** : étape 5, puis étape 6 de la skill (aperçu, `objectifs-lots.md`, archivage du journal).
+- **En attente de David** : son accord sur le retrait de 12 séries (les 10 « Applications » sauf « Seuil », les 2
+  « Problèmes »), puis `retirer-series-remplacees.ts --publier`. Simulation verte, 24 séries restent.
+- **Pièges** : les 36 séries sont déjà publiées dans les 2 classes, les 12 retirées du modèle y resteront. Aucune ne sert
+  à un autre modèle de chapitre, une évaluation ou un devoir.
+- **Worktree** : retiré.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
