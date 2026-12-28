@@ -1,18 +1,18 @@
+---
+title: Lot d'écarts modeles-pool (V430)
+date: 2026-12-27
+status: fini, archivé le 2026-12-28
+---
+
 # Chantier `ecarts-modeles-pool` — mots à placer jamais montrés (V430)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-27._
+_Mis à jour le 2026-12-28, après publication._
 
-- **État** : retouche de `0113c53d` mergée (#4743, 2026-12-27), pas encore publiée en prod.
-- **Prochaine action** : quand David a publié, relire la prod (plus aucun `pool` dans `question_templates`, 4 cases par
-  variation), barrer V430, clore le lot dans `ecarts-lots.md`, archiver ce journal.
-- **En attente de David** : lancer, depuis le dépôt principal,
-  `pnpm tsx scripts/update-published-questions.ts --lot ecarts-modeles-pool --publier`.
-- **Pièges** : `--publier` est lancé par David seul ; partir de la version **en base** du modèle, pas des anciens
-  instantanés de `scripts/questions/` ; une case choix répond par des indices (« 0 », « 1 »), donc les `testSpecs`
-  changent aussi.
-- **Worktree** : aucun (retiré au merge) ; le reste est de la doc, sur `main`.
+- **État** : lot fini, V430 clos ; #4743 mergée, en prod (0.186.0) ; `0113c53d` publié par David et relu en prod
+  (4 cases par variation, plus aucun modèle avec `pool`).
+- **Prochaine action** : aucune. **En attente de David** : rien. **Worktree / branche** : retirés.
 
 ## Constat (2026-12-27)
 
