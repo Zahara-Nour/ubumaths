@@ -1,7 +1,7 @@
 {
 	"id": "4b10bd45-584c-4ed1-ad57-68fab47f4f09",
 	"rangement": {
-		"noeud": "Fonctions > Convexité",
+		"noeud": "Fonctions > Convexité > point d'inflexion",
 		"point": "TSPE-587"
 	},
 	"title": "Lire la convexité sur la courbe de f : cas 2",

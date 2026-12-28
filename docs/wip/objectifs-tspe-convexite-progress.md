@@ -1,19 +1,18 @@
 ---
 title: Objectifs du chapitre « Convexité » (Tle spé)
 date: 2026-12-28
-status: étape 3, les 54 modèles sont écrits, à créer en prod par David
+status: étape 3, les 54 modèles sont en brouillon en prod, rangement en cours
 ---
 
 # Objectifs du chapitre « Décrire la courbure d'une courbe : la convexité » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste (23 objectifs) et paquets validés par David le 2026-12-28. Les 54 modèles neufs sont écrits et
-  contrôlés (specs, formules, courbes, écran), dans `scripts/questions/tspe-objectifs-convexite-<groupe>/`
-  (`composer` 13, `etudier` 9, `calcul` 12, `graphique` 10, `inegalites` 10). Mergés (#4781). Aucun n'a encore son `id` de prod.
-- **En attente de David** : créer les brouillons en prod depuis le worktree (`create-questions.ts --dir … --publier`, cinq
-  dossiers) : le script écrit les `id` dans les fichiers.
-- **Prochaine action** : commiter les `id`, migration de rangement, relecture dans `/dev/modeles`, publication ; puis
+- **État** : liste (23 objectifs) et paquets validés par David le 2026-12-28. Les 54 modèles neufs sont en prod, en
+  brouillon (#4781 ; `id` dans `scripts/questions/tspe-objectifs-convexite-<groupe>/`). Migration de rangement
+  `20261228141420` : PR ouverte, à merger puis `db:migrate`.
+- **En attente de David** : après le rangement, la relecture dans `/dev/modeles`, puis la publication.
+- **Prochaine action** : merger la migration, l'appliquer, vérifier en prod, donner les adresses de relecture ; puis
   étape 4 (fichier des objectifs) et étape 5 (séries en double).
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
