@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 5, retrait des séries en double, à valider par David
+status: étape 5, retrait des sept séries en double, à lancer par David
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
@@ -10,12 +10,14 @@ status: étape 5, retrait des séries en double, à valider par David
 
 - **État** : les 44 modèles neufs sont publiés et les **20 objectifs écrits en prod le 2026-12-28**, vérifiés en base :
   quatre groupes, section « Les exercices », 0 modèle non publié, « conformes » au fichier (#4773).
-- **En attente de David** : son accord pour retirer les sept séries en double, § « Étape 5 ».
-- **Prochaine action** : après son accord, remplir `seriesRemplacees`, ôter les sept séries de
-  `scripts/series/chapitres/T_SPE-denombrement.json`, simuler `retirer-series-remplacees.ts`, PR ; puis David lance `--publier`.
+- **Retrait des sept séries en double : validé par David le 2026-12-28** ; `seriesRemplacees` rempli, séries ôtées de
+  `scripts/series/chapitres/T_SPE-denombrement.json`, simulation : 7 à retirer, 14 restent.
+- **En attente de David** : depuis le dépôt principal à jour,
+  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_SPE-denombrement.json --publier`.
+- **Prochaine action** : vérifier en base (14 séries au modèle de chapitre), puis étape 6 de la skill `objectifs-chapitre` (finir).
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
-- **Worktree** : aucun (retiré après #4773) ; en rouvrir un pour l'étape 5.
+- **Worktree** : aucun (retiré au merge de la PR du retrait).
 
 ## Relecture des 44 brouillons
 
@@ -190,10 +192,9 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
       d'ADN, première et dernière bases imposées (tiré de v2 de `be10397e`) ; tournoi, aller simple ou aller-retour (tiré de v1
       et v2 de `d3d0a901`).
 
-## Étape 5 : séries à retirer (proposition, pas encore validée)
+## Étape 5 : séries à retirer (validé par David le 2026-12-28)
 
 Tous leurs modèles sont dans au moins un objectif ; rattachées à ce seul chapitre, dans aucune classe (relevé du 2026-12-28).
-`seriesRemplacees` reste vide tant que David n'a pas tranché.
 
 - Principes additif et multiplicatif · Applications : `a0cd1985`
 - k-uplets et parties d'un ensemble · Applications : `b6103d4a`
