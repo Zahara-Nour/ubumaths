@@ -1,21 +1,21 @@
 ---
 title: Objectifs du chapitre « Loi binomiale » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 3 (52 modèles écrits, brouillons à créer)
+status: en cours, étape 3 (52 brouillons en prod, relecture à faire)
 ---
 
 # Objectifs du chapitre « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste des 25 objectifs et paquets des cinq groupes validés par David le 2026-12-28. Les 52 modèles neufs sont
-  écrits, simulés sans refus et joués en base locale ; PR des fichiers seuls.
-- **Prochaine action** : après le merge, David crée les brouillons dossier par dossier (`create-questions --dir <chemin absolu>
---publier`) ; puis commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : le lancement de la création des brouillons.
+- **État** : liste des 25 objectifs et paquets validés par David le 2026-12-28. Les 52 modèles neufs (#4793) sont en base
+  de prod, en brouillon, créés par David le 2026-12-28 ; leurs ids sont dans les fichiers.
+- **Prochaine action** : merger la PR de rangement, `pnpm db:migrate` (lister avant les migrations en attente), garde
+  `scripts/questions/garde-niveaux-tags.ts`, puis donner à David les adresses de relecture `/dev/modeles`.
+- **En attente de David** : rien avant la relecture ; ensuite `publier-lot.ts --publier`, puis l'étape 4.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 

@@ -1,0 +1,475 @@
+{
+	"migration": "supabase/migrations/20261228212622_questions_objectifs_tspe_binomiale_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9a3a524b-a492-4727-ab30-70a05a8603da",
+			"title": "Reconnaître des épreuves indépendantes : cas 1",
+			"fichier": "tspe-objectifs-binomiale-independantes/O01a-reconnaitre-epreuves-independantes.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-505"]
+		},
+		{
+			"id": "8f21362d-df4b-49eb-96e7-4da225a78c28",
+			"title": "Reconnaître des épreuves indépendantes : cas 2",
+			"fichier": "tspe-objectifs-binomiale-independantes/O01b-independance-sur-un-arbre.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-613"]
+		},
+		{
+			"id": "2568ec77-a142-48ce-923e-fc6403cb34a2",
+			"title": "Issues d'une succession d'épreuves : cas 1",
+			"fichier": "tspe-objectifs-binomiale-independantes/O02a-ecrire-une-issue.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-612"]
+		},
+		{
+			"id": "b6df13de-9a96-4612-a0b9-f9fc6f9cb468",
+			"title": "Issues d'une succession d'épreuves : cas 2",
+			"fichier": "tspe-objectifs-binomiale-independantes/O02b-compter-les-issues.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-612"]
+		},
+		{
+			"id": "dae1702b-2be8-4509-a7d7-30280d9ba35c",
+			"title": "Issues d'une succession d'épreuves : cas 3",
+			"fichier": "tspe-objectifs-binomiale-independantes/O02c-compter-les-issues-repetition.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-612"]
+		},
+		{
+			"id": "061072e1-bbbb-4792-b485-90351b74c01e",
+			"title": "Compléter l'arbre d'épreuves indépendantes",
+			"fichier": "tspe-objectifs-binomiale-independantes/O03-completer-arbre-independant.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-506"]
+		},
+		{
+			"id": "b278031a-1ab9-448b-9703-476462bf4733",
+			"title": "Probabilité d'une issue, épreuves indépendantes : cas 1",
+			"fichier": "tspe-objectifs-binomiale-independantes/O04a-probabilite-issue.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-501"]
+		},
+		{
+			"id": "991f71d7-bb9a-467e-b626-125bfdfa883b",
+			"title": "Probabilité d'une issue, épreuves indépendantes : cas 2",
+			"fichier": "tspe-objectifs-binomiale-independantes/O04b-probabilite-issue-repetition.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-501"]
+		},
+		{
+			"id": "cfa45942-ad26-4402-b8c1-6849cbe82f16",
+			"title": "Évènement et épreuves indépendantes : cas 1",
+			"fichier": "tspe-objectifs-binomiale-independantes/O05a-exactement-un.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TSPE-507"]
+		},
+		{
+			"id": "22ed9bcd-21d0-4767-8e7a-7ae0a2f1a831",
+			"title": "Évènement et épreuves indépendantes : cas 2",
+			"fichier": "tspe-objectifs-binomiale-independantes/O05b-au-moins-un.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TSPE-507"]
+		},
+		{
+			"id": "f22df68b-128b-46f1-88ed-6b09d68b4aad",
+			"title": "Compléter l'arbre d'épreuves qui ne sont pas indépendantes : cas 1",
+			"fichier": "tspe-objectifs-binomiale-quelconques/O06a-arbre-parties.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-506"]
+		},
+		{
+			"id": "b34c3447-ef16-40c9-baeb-81c12c23eb61",
+			"title": "Compléter l'arbre d'épreuves qui ne sont pas indépendantes : cas 2",
+			"fichier": "tspe-objectifs-binomiale-quelconques/O06b-arbre-sans-remise.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-506"]
+		},
+		{
+			"id": "a425c3b4-9e13-4aee-ae1c-c22a007f01ae",
+			"title": "Probabilité d'une issue, épreuves qui ne sont pas indépendantes : cas 1",
+			"fichier": "tspe-objectifs-binomiale-quelconques/O07a-issue-sans-remise.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-615"]
+		},
+		{
+			"id": "0c962657-f31e-4d84-9af8-e50d118bb8e7",
+			"title": "Probabilité d'une issue, épreuves qui ne sont pas indépendantes : cas 2",
+			"fichier": "tspe-objectifs-binomiale-quelconques/O07b-issue-dependante.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TSPE-616"]
+		},
+		{
+			"id": "556eba1f-a5c7-45ea-acb7-b7b638f6a4af",
+			"title": "Probabilités totales : cas 1",
+			"fichier": "tspe-objectifs-binomiale-quelconques/O08a-probabilites-totales-trois-groupes.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TSPE-617"]
+		},
+		{
+			"id": "8f8bb740-a03e-4958-bd88-e61fc3cc4a97",
+			"title": "Probabilités totales : cas 2",
+			"fichier": "tspe-objectifs-binomiale-quelconques/O08b-probabilites-totales-trois-epreuves.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TSPE-617"]
+		},
+		{
+			"id": "85914bd0-695f-4d4d-91b8-74f5fa1fed65",
+			"title": "Probabilités totales : cas 3",
+			"fichier": "tspe-objectifs-binomiale-quelconques/O08c-deux-tirages-sans-remise.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": "épreuves indépendantes successives",
+			"points": ["TSPE-615"]
+		},
+		{
+			"id": "7273068d-e6fc-426f-98c3-09b279430f86",
+			"title": "Remonter un arbre à trois branches",
+			"fichier": "tspe-objectifs-binomiale-quelconques/O09a-remonter-arbre-trois-groupes.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TSPE-616"]
+		},
+		{
+			"id": "f0239d72-c259-4d13-b18a-b703d78c07ea",
+			"title": "Remonter un arbre : une donnée sur le contraire",
+			"fichier": "tspe-objectifs-binomiale-quelconques/O09b-remonter-arbre-depistage.json",
+			"branche": "Probabilités",
+			"notion": "Probabilités conditionnelles",
+			"sousNotion": null,
+			"points": ["TSPE-616"]
+		},
+		{
+			"id": "1978aebc-8080-4720-a8be-d69cfc7a7a61",
+			"title": "Donner la loi d'une variable de Bernoulli",
+			"fichier": "tspe-objectifs-binomiale-loi/O10-loi-bernoulli.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TSPE-502"]
+		},
+		{
+			"id": "5c7519bf-10ec-4c6f-9834-2d8ab15ec489",
+			"title": "Schéma de Bernoulli ou non : cas 1",
+			"fichier": "tspe-objectifs-binomiale-loi/O11a-schema-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TSPE-508"]
+		},
+		{
+			"id": "4c370b7c-070d-4ef8-bf67-dd9c14f9f76a",
+			"title": "Schéma de Bernoulli ou non : cas 2",
+			"fichier": "tspe-objectifs-binomiale-loi/O11b-schema-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TSPE-508"]
+		},
+		{
+			"id": "b0d0ef53-efd8-4892-b956-47fff1c92c25",
+			"title": "Schéma de Bernoulli ou non : cas 3",
+			"fichier": "tspe-objectifs-binomiale-loi/O11c-schema-3.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TSPE-508"]
+		},
+		{
+			"id": "a125d2bd-c969-4c9d-b54d-2e951822a0da",
+			"title": "Donner les paramètres d'une loi binomiale : cas 1",
+			"fichier": "tspe-objectifs-binomiale-loi/O12a-parametres-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TSPE-508"]
+		},
+		{
+			"id": "7284b1b3-eda0-4a12-a431-67fbee6ed73d",
+			"title": "Donner les paramètres d'une loi binomiale : cas 2",
+			"fichier": "tspe-objectifs-binomiale-loi/O12b-parametres-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "schéma de Bernoulli",
+			"points": ["TSPE-508"]
+		},
+		{
+			"id": "7f589107-8991-42b8-940a-6d8b0e1f9fe1",
+			"title": "Dire si une variable suit une loi binomiale",
+			"fichier": "tspe-objectifs-binomiale-loi/O12c-binomiale-ou-non.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-504"]
+		},
+		{
+			"id": "24c08ff5-4234-491d-b452-be1318888790",
+			"title": "Compter les chemins qui ont un nombre de succès donné",
+			"fichier": "tspe-objectifs-binomiale-loi/O13-chemins-k-succes.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-614"]
+		},
+		{
+			"id": "067df4b5-82db-4629-a723-0f24a6372f0f",
+			"title": "Calculer la probabilité d'avoir exactement k succès : cas 1",
+			"fichier": "tspe-objectifs-binomiale-loi/O14a-exactement-k-valeur-exacte.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-510"]
+		},
+		{
+			"id": "3c80bd46-d11f-4c83-b52b-3f3099124270",
+			"title": "Calculer la probabilité d'avoir exactement k succès : cas 2",
+			"fichier": "tspe-objectifs-binomiale-loi/O14b-exactement-k-calculatrice.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-510"]
+		},
+		{
+			"id": "fc407a50-e96d-4c0c-809d-3e9c5b85c325",
+			"title": "Calculer la probabilité d'avoir au moins un succès : cas 1",
+			"fichier": "tspe-objectifs-binomiale-loi/O15a-au-moins-un-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-510"]
+		},
+		{
+			"id": "3f020576-8149-4cc6-bfd6-990b18b0c034",
+			"title": "Calculer la probabilité d'avoir au moins un succès : cas 2",
+			"fichier": "tspe-objectifs-binomiale-loi/O15b-au-moins-un-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-510"]
+		},
+		{
+			"id": "bcaeb7a6-77dc-4817-a3d0-37e018b53535",
+			"title": "Calculer P(X ⩽ k) à la calculatrice : cas 1",
+			"fichier": "tspe-objectifs-binomiale-cumulees/O17a-au-plus.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-619"]
+		},
+		{
+			"id": "a5cf16f8-9fc2-40a6-b899-0618f3a8742c",
+			"title": "Calculer P(X ⩽ k) à la calculatrice : cas 2",
+			"fichier": "tspe-objectifs-binomiale-cumulees/O17b-moins-de.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-619"]
+		},
+		{
+			"id": "8195c7ab-892a-492a-a15a-9159af12f867",
+			"title": "Calculer P(X > k) ou P(X ⩾ k) à la calculatrice : cas 1",
+			"fichier": "tspe-objectifs-binomiale-cumulees/O18a-plus-de.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-619"]
+		},
+		{
+			"id": "c4f411f5-0e66-4e52-af22-a328e9bd0bf8",
+			"title": "Calculer P(X > k) ou P(X ⩾ k) à la calculatrice : cas 2",
+			"fichier": "tspe-objectifs-binomiale-cumulees/O18b-au-moins.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-619"]
+		},
+		{
+			"id": "3740a4fb-7b0a-4c60-b5af-08083e4e5c45",
+			"title": "Calculer la probabilité d'être entre deux valeurs : cas 1",
+			"fichier": "tspe-objectifs-binomiale-cumulees/O19a-entre-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-620"]
+		},
+		{
+			"id": "76a86ffc-8e9f-4bc7-b93c-95fa04a794c0",
+			"title": "Calculer la probabilité d'être entre deux valeurs : cas 2",
+			"fichier": "tspe-objectifs-binomiale-cumulees/O19b-entre-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-620"]
+		},
+		{
+			"id": "e8694f14-7909-46dc-a340-c6934c7c3f1e",
+			"title": "Trouver le plus petit entier qui atteint un seuil : cas 1",
+			"fichier": "tspe-objectifs-binomiale-problemes/O20a-plus-petit-k-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TSPE-511"]
+		},
+		{
+			"id": "0ceeb367-072f-4dcb-b8fa-8dc6b6147509",
+			"title": "Trouver le plus petit entier qui atteint un seuil : cas 2",
+			"fichier": "tspe-objectifs-binomiale-problemes/O20b-plus-petit-k-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TSPE-511"]
+		},
+		{
+			"id": "8d9d2c8f-3fd9-4af1-b322-1d2c2532e245",
+			"title": "Trouver des valeurs qui encadrent X avec une probabilité donnée : cas 1",
+			"fichier": "tspe-objectifs-binomiale-problemes/O21a-intervalle-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TSPE-511"]
+		},
+		{
+			"id": "0accc508-c95d-43b1-bcd7-eed297b01a64",
+			"title": "Trouver des valeurs qui encadrent X avec une probabilité donnée : cas 2",
+			"fichier": "tspe-objectifs-binomiale-problemes/O21b-intervalle-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TSPE-511"]
+		},
+		{
+			"id": "dc8174d3-b161-4004-950f-4438a94f6347",
+			"title": "Trouver le nombre d'épreuves : cas 1",
+			"fichier": "tspe-objectifs-binomiale-problemes/O22a-nombre-epreuves-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-509"]
+		},
+		{
+			"id": "0777f9ef-63f3-4291-80c5-465599a65eed",
+			"title": "Trouver le nombre d'épreuves : cas 2",
+			"fichier": "tspe-objectifs-binomiale-problemes/O22b-nombre-epreuves-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-509"]
+		},
+		{
+			"id": "8ca24c22-13de-4896-9db5-15457c2fcefb",
+			"title": "Comparer les chances dans deux situations : cas 1",
+			"fichier": "tspe-objectifs-binomiale-problemes/O23a-comparer-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-509"]
+		},
+		{
+			"id": "451e1e97-6b97-4564-8de0-7e1640623572",
+			"title": "Comparer les chances dans deux situations : cas 2",
+			"fichier": "tspe-objectifs-binomiale-problemes/O23b-comparer-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-509"]
+		},
+		{
+			"id": "2bee1278-507d-45c8-8927-235698c70980",
+			"title": "Rendre une probabilité la plus grande possible : entraînement",
+			"fichier": "tspe-objectifs-binomiale-problemes/O24a-maximum-entrainement.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-509"]
+		},
+		{
+			"id": "54de2690-255e-481e-8106-91dedb82d06f",
+			"title": "Rendre une probabilité la plus grande possible : cas 1",
+			"fichier": "tspe-objectifs-binomiale-problemes/O24b-maximum-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-509"]
+		},
+		{
+			"id": "6dd093da-eb50-499f-b17f-5d13dc62cccc",
+			"title": "Rendre une probabilité la plus grande possible : cas 2",
+			"fichier": "tspe-objectifs-binomiale-problemes/O24c-maximum-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-509"]
+		},
+		{
+			"id": "9af6793c-129a-4c2c-b467-fbfe1bd534ba",
+			"title": "Rendre une probabilité la plus grande possible : cas 3",
+			"fichier": "tspe-objectifs-binomiale-problemes/O24d-maximum-3.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "expression de la loi",
+			"points": ["TSPE-509"]
+		},
+		{
+			"id": "84edae7b-d0d3-4cab-9dd1-54875628bc3a",
+			"title": "Résoudre un problème avec une loi binomiale : cas 1",
+			"fichier": "tspe-objectifs-binomiale-problemes/O25a-probleme-1.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TSPE-511"]
+		},
+		{
+			"id": "45d7126c-19f4-464b-a5c5-c22543b12955",
+			"title": "Résoudre un problème avec une loi binomiale : cas 2",
+			"fichier": "tspe-objectifs-binomiale-problemes/O25b-probleme-2.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TSPE-511"]
+		},
+		{
+			"id": "6c7e406a-cdcb-4b3d-9f7b-f4abfbd71c57",
+			"title": "Résoudre un problème avec une loi binomiale : cas 3",
+			"fichier": "tspe-objectifs-binomiale-problemes/O25c-probleme-3.json",
+			"branche": "Probabilités",
+			"notion": "Loi binomiale",
+			"sousNotion": "intervalle de fluctuation",
+			"points": ["TSPE-511"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
