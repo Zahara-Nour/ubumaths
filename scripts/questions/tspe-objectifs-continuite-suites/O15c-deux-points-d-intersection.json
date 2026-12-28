@@ -1,0 +1,443 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Conjecturer le comportement d'une suite sur un graphique : cas 3",
+	"description": "Deux points d'intersection : la limite dépend de u₀.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une suite vérifie $u_0={{z}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = (x^2+{{eval:p*q}})/{{eval:p+q}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```\n\nSa limite semble être $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "z",
+					"expression": "eval:p-w"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-w)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1+w)/2}}",
+							"label": "Sens de variation",
+							"message": "Compare $u_1=f(u_0)$ et $u_0$ : en $x={{z}}$, la courbe est-elle au-dessus de la droite ?"
+						},
+						{
+							"answer": "2",
+							"label": "Sens de variation",
+							"message": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Autre point",
+							"message": "C'est l'autre point d'intersection : l'escalier partant de ${{z}}$ ne va pas vers lui."
+						},
+						{
+							"answer": "{{z}}",
+							"label": "Premier terme",
+							"message": "C'est $u_0$ : suis l'escalier jusqu'au bout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe coupe la droite en deux points, d'abscisses ${{p}}$ et ${{q}}$.",
+					"En $x={{z}}$, la courbe est {{if:w>0|au-dessus|au-dessous}} de la droite : la suite semble {{if:w>0|croissante|décroissante}}. L'escalier va vers le point d'abscisse ${{p}}$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : monte ou descends jusqu'à la courbe, puis va à l'horizontale jusqu'à la droite $y=x$, et recommence."
+		},
+		{
+			"statement": "Une suite vérifie $u_0={{z}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = x+(x-{{p}})*({{q}}-x)/{{eval:2*h}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```\n\nSa limite semble être $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(1+w)/2*(p+1)+(1-w)/2*(q+1)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-w)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1+w)/2}}",
+							"label": "Sens de variation",
+							"message": "Compare $u_1=f(u_0)$ et $u_0$ : en $x={{z}}$, la courbe est-elle au-dessus de la droite ?"
+						},
+						{
+							"answer": "2",
+							"label": "Sens de variation",
+							"message": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Autre point",
+							"message": "C'est l'autre point d'intersection : l'escalier partant de ${{z}}$ ne va pas vers lui."
+						},
+						{
+							"answer": "{{z}}",
+							"label": "Premier terme",
+							"message": "C'est $u_0$ : suis l'escalier jusqu'au bout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe coupe la droite en deux points, d'abscisses ${{p}}$ et ${{q}}$.",
+					"En $x={{z}}$, la courbe est {{if:w>0|au-dessus|au-dessous}} de la droite : la suite semble {{if:w>0|croissante|décroissante}}. L'escalier va vers le point d'abscisse ${{q}}$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : monte ou descends jusqu'à la courbe, puis va à l'horizontale jusqu'à la droite $y=x$, et recommence."
+		},
+		{
+			"statement": "Une suite vérifie $u_0={{z}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:q+2}}\ny: -1 ; {{eval:q+2}}\ngrille: 1 ; 1\nf(x) = (x^2+{{eval:p*q}})/{{eval:p+q}} sur [0 ; {{eval:q+2}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```\n\nSa limite semble être $?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "h",
+					"expression": "3..4"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				},
+				{
+					"name": "z",
+					"expression": "eval:q+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de variation",
+							"message": "Compare $u_1=f(u_0)$ et $u_0$ : en $x={{z}}$, la courbe est-elle au-dessus de la droite ?"
+						},
+						{
+							"answer": "2",
+							"label": "Sens de variation",
+							"message": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Autre point",
+							"message": "C'est l'autre point d'intersection : l'escalier partant de ${{z}}$ ne va pas vers lui."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Autre point",
+							"message": "C'est l'autre point d'intersection : l'escalier partant de ${{z}}$ ne va pas vers lui."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe coupe la droite en deux points, d'abscisses ${{p}}$ et ${{q}}$.",
+					"En $x={{z}}$, à droite de ces deux points, la courbe est au-dessus de la droite : la suite semble croissante.",
+					"L'escalier monte sans s'arrêter : la limite semble être $+\\infty$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : monte ou descends jusqu'à la courbe, puis va à l'horizontale jusqu'à la droite $y=x$, et recommence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "-1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "-1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_1 = f\\left( u_0 \\right)$ et $u_0$ : en $x = 2$, la courbe est-elle au-dessus de la droite ?"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "-1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+			}
+		},
+		{
+			"description": "Autre point (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "-1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre point d'intersection : l'escalier partant de $2$ ne va pas vers lui."
+			}
+		},
+		{
+			"description": "Premier terme (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "-1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : suis l'escalier jusqu'au bout."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_1 = f\\left( u_0 \\right)$ et $u_0$ : en $x = 2$, la courbe est-elle au-dessus de la droite ?"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["2", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+			}
+		},
+		{
+			"description": "Autre point (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre point d'intersection : l'escalier partant de $2$ ne va pas vers lui."
+			}
+		},
+		{
+			"description": "Premier terme (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"w": "1",
+				"q": "4",
+				"z": "2"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : suis l'escalier jusqu'au bout."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4",
+				"z": "5"
+			},
+			"answers": ["0", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4",
+				"z": "5"
+			},
+			"answers": ["1", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_1 = f\\left( u_0 \\right)$ et $u_0$ : en $x = 5$, la courbe est-elle au-dessus de la droite ?"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4",
+				"z": "5"
+			},
+			"answers": ["2", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+			}
+		},
+		{
+			"description": "Autre point (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4",
+				"z": "5"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre point d'intersection : l'escalier partant de $5$ ne va pas vers lui."
+			}
+		},
+		{
+			"description": "Autre point (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"p": "1",
+				"h": "3",
+				"q": "4",
+				"z": "5"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre point d'intersection : l'escalier partant de $5$ ne va pas vers lui."
+			}
+		}
+	]
+}

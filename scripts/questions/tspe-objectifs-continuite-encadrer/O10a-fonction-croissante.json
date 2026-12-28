@@ -1,0 +1,292 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-431"
+	},
+	"title": "Encadrer une solution avec un tableau de valeurs : cas 1",
+	"description": "Fonction croissante, f(x) = k avec k non nul.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true,
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=x^3+{{p}}x$ est continue et strictement croissante. Voici quelques valeurs, arrondies au centième.\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:(n+0)/10;d}}$ | ${{eval:round((((n+0)/10)^3+p*(n+0)/10)*100)/100;d}}$ |\n| ${{eval:(n+1)/10;d}}$ | ${{eval:round((((n+1)/10)^3+p*(n+1)/10)*100)/100;d}}$ |\n| ${{eval:(n+2)/10;d}}$ | ${{eval:round((((n+2)/10)^3+p*(n+2)/10)*100)/100;d}}$ |\n| ${{eval:(n+3)/10;d}}$ | ${{eval:round((((n+3)/10)^3+p*(n+3)/10)*100)/100;d}}$ |\n| ${{eval:(n+4)/10;d}}$ | ${{eval:round((((n+4)/10)^3+p*(n+4)/10)*100)/100;d}}$ |\n| ${{eval:(n+5)/10;d}}$ | ${{eval:round((((n+5)/10)^3+p*(n+5)/10)*100)/100;d}}$ |\n\nL'équation $f(x)={{eval:K/10;d}}$ a une unique solution $\\alpha$. L'encadrement de $\\alpha$ le plus précis donné par ce tableau est :\n\n$?<\\alpha<?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..18"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "K",
+					"expression": "eval:round(5*((((n+j)/10)^3+p*(n+j)/10)+(((n+j+1)/10)^3+p*(n+j+1)/10)))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+j)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+j+1)/10;d}}",
+							"label": "Encadrement décalé",
+							"message": "C'est la borne de droite : l'encadrement commence une ligne plus haut."
+						},
+						{
+							"answer": "{{eval:round((((n+j)/10)^3+p*(n+j)/10)*100)/100;d}}",
+							"label": "Image",
+							"message": "C'est une valeur de $f(x)$ : $\\alpha$ est une valeur de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(n+j+1)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+j)/10;d}}",
+							"label": "Encadrement décalé",
+							"message": "C'est la borne de gauche : l'encadrement finit une ligne plus bas."
+						},
+						{
+							"answer": "{{eval:round((((n+j+1)/10)^3+p*(n+j+1)/10)*100)/100;d}}",
+							"label": "Image",
+							"message": "C'est une valeur de $f(x)$ : $\\alpha$ est une valeur de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre ${{eval:K/10;d}}$ est compris entre $f({{eval:(n+j)/10;d}})\\approx {{eval:round((((n+j)/10)^3+p*(n+j)/10)*100)/100;d}}$ et $f({{eval:(n+j+1)/10;d}})\\approx {{eval:round((((n+j+1)/10)^3+p*(n+j+1)/10)*100)/100;d}}$.",
+					"$f$ est continue et strictement croissante, donc ${{eval:(n+j)/10;d}}<\\alpha<{{eval:(n+j+1)/10;d}}$."
+				]
+			},
+			"hint": "Cherche dans la colonne $f(x)$ entre quelles valeurs passe le nombre cherché, puis lis les valeurs de $x$ sur les mêmes lignes."
+		},
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^x+{{p}}x$ est continue et strictement croissante. Voici quelques valeurs, arrondies au centième.\n\n| $x$ | $f(x)$ |\n|---|---|\n| ${{eval:(n+0)/10;d}}$ | ${{eval:round((exp((n+0)/10)+p*(n+0)/10)*100)/100;d}}$ |\n| ${{eval:(n+1)/10;d}}$ | ${{eval:round((exp((n+1)/10)+p*(n+1)/10)*100)/100;d}}$ |\n| ${{eval:(n+2)/10;d}}$ | ${{eval:round((exp((n+2)/10)+p*(n+2)/10)*100)/100;d}}$ |\n| ${{eval:(n+3)/10;d}}$ | ${{eval:round((exp((n+3)/10)+p*(n+3)/10)*100)/100;d}}$ |\n| ${{eval:(n+4)/10;d}}$ | ${{eval:round((exp((n+4)/10)+p*(n+4)/10)*100)/100;d}}$ |\n| ${{eval:(n+5)/10;d}}$ | ${{eval:round((exp((n+5)/10)+p*(n+5)/10)*100)/100;d}}$ |\n\nL'équation $f(x)={{eval:K/10;d}}$ a une unique solution $\\alpha$. L'encadrement de $\\alpha$ le plus précis donné par ce tableau est :\n\n$?<\\alpha<?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..15"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "j",
+					"expression": "1..3"
+				},
+				{
+					"name": "K",
+					"expression": "eval:round(5*((exp((n+j)/10)+p*(n+j)/10)+(exp((n+j+1)/10)+p*(n+j+1)/10)))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+j)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+j+1)/10;d}}",
+							"label": "Encadrement décalé",
+							"message": "C'est la borne de droite : l'encadrement commence une ligne plus haut."
+						},
+						{
+							"answer": "{{eval:round((exp((n+j)/10)+p*(n+j)/10)*100)/100;d}}",
+							"label": "Image",
+							"message": "C'est une valeur de $f(x)$ : $\\alpha$ est une valeur de $x$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(n+j+1)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+j)/10;d}}",
+							"label": "Encadrement décalé",
+							"message": "C'est la borne de gauche : l'encadrement finit une ligne plus bas."
+						},
+						{
+							"answer": "{{eval:round((exp((n+j+1)/10)+p*(n+j+1)/10)*100)/100;d}}",
+							"label": "Image",
+							"message": "C'est une valeur de $f(x)$ : $\\alpha$ est une valeur de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre ${{eval:K/10;d}}$ est compris entre $f({{eval:(n+j)/10;d}})\\approx {{eval:round((exp((n+j)/10)+p*(n+j)/10)*100)/100;d}}$ et $f({{eval:(n+j+1)/10;d}})\\approx {{eval:round((exp((n+j+1)/10)+p*(n+j+1)/10)*100)/100;d}}$.",
+					"$f$ est continue et strictement croissante, donc ${{eval:(n+j)/10;d}}<\\alpha<{{eval:(n+j+1)/10;d}}$."
+				]
+			},
+			"hint": "Cherche dans la colonne $f(x)$ entre quelles valeurs passe le nombre cherché, puis lis les valeurs de $x$ sur les mêmes lignes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"p": "2",
+				"j": "2",
+				"K": "60"
+			},
+			"answers": ["1.4", "1.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Encadrement décalé (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"p": "2",
+				"j": "2",
+				"K": "60"
+			},
+			"answers": ["1.5", "1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne de droite : l'encadrement commence une ligne plus haut."
+			}
+		},
+		{
+			"description": "Image (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"p": "2",
+				"j": "2",
+				"K": "60"
+			},
+			"answers": ["5.54", "1.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une valeur de $f\\left( x \\right)$ : $\\alpha$ est une valeur de $x$."
+			}
+		},
+		{
+			"description": "Encadrement décalé (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"p": "2",
+				"j": "2",
+				"K": "60"
+			},
+			"answers": ["1.4", "1.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne de gauche : l'encadrement finit une ligne plus bas."
+			}
+		},
+		{
+			"description": "Image (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12",
+				"p": "2",
+				"j": "2",
+				"K": "60"
+			},
+			"answers": ["1.4", "6.38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une valeur de $f\\left( x \\right)$ : $\\alpha$ est une valeur de $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"p": "2",
+				"j": "2",
+				"K": "50"
+			},
+			"answers": ["1", "1.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Encadrement décalé (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"p": "2",
+				"j": "2",
+				"K": "50"
+			},
+			"answers": ["1.1", "1.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne de droite : l'encadrement commence une ligne plus haut."
+			}
+		},
+		{
+			"description": "Image (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"p": "2",
+				"j": "2",
+				"K": "50"
+			},
+			"answers": ["4.72", "1.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une valeur de $f\\left( x \\right)$ : $\\alpha$ est une valeur de $x$."
+			}
+		},
+		{
+			"description": "Encadrement décalé (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"p": "2",
+				"j": "2",
+				"K": "50"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne de gauche : l'encadrement finit une ligne plus bas."
+			}
+		},
+		{
+			"description": "Image (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8",
+				"p": "2",
+				"j": "2",
+				"K": "50"
+			},
+			"answers": ["1", "5.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une valeur de $f\\left( x \\right)$ : $\\alpha$ est une valeur de $x$."
+			}
+		}
+	]
+}

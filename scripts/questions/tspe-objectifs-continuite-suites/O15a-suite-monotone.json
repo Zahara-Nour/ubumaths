@@ -1,0 +1,233 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Conjecturer le comportement d'une suite sur un graphique : cas 1",
+	"description": "Suite monotone.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une suite vérifie $u_0={{z}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:L+3}}\ny: -1 ; {{eval:L+3}}\ngrille: 1 ; 1\nf(x) = sqrt(x+{{eval:L*(L-1)}}) sur [0 ; {{eval:L+3}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```\n\nSa limite semble être $?$.",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(1-w)/2*(L+2)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-w)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1+w)/2}}",
+							"label": "Sens de variation",
+							"message": "Compare $u_1=f(u_0)$ et $u_0$ : en $x={{z}}$, la courbe est-elle au-dessus de la droite ?"
+						},
+						{
+							"answer": "2",
+							"label": "Sens de variation",
+							"message": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{L}}",
+					"expectedErrors": [
+						{
+							"answer": "{{z}}",
+							"label": "Premier terme",
+							"message": "C'est $u_0$ : suis l'escalier jusqu'au bout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{z}}$, la courbe est {{if:w>0|au-dessus|au-dessous}} de la droite : $u_1{{if:w>0|>|<}}u_0$, et l'escalier continue dans le même sens.",
+					"Il se rapproche du point d'intersection, d'abscisse ${{L}}$ : la suite semble {{if:w>0|croissante|décroissante}}, de limite ${{L}}$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : monte ou descends jusqu'à la courbe, puis va à l'horizontale jusqu'à la droite $y=x$, et recommence."
+		},
+		{
+			"statement": "Une suite vérifie $u_0={{z}}$ et $u_{n+1}=f(u_n)$. Voici la courbe de $f$, en rouge, et la droite d'équation $y=x$, en bleu.\n\n```courbe\nx: -1 ; {{eval:L+3}}\ny: -1 ; {{eval:L+3}}\ngrille: 1 ; 1\nf(x) = (x+{{L}})/2 sur [0 ; {{eval:L+3}}]   rouge   nom=C_f\ng(x) = x   bleu\ntaille: moyenne\ndescription: Courbe de la fonction f et droite d'équation y = x.\n```\n\nLa suite $(u_n)$ semble :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- ni croissante, ni décroissante\n```\n\nSa limite semble être $?$.",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..5"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "z",
+					"expression": "eval:(1-w)/2*(L+2)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-w)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1+w)/2}}",
+							"label": "Sens de variation",
+							"message": "Compare $u_1=f(u_0)$ et $u_0$ : en $x={{z}}$, la courbe est-elle au-dessus de la droite ?"
+						},
+						{
+							"answer": "2",
+							"label": "Sens de variation",
+							"message": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{L}}",
+					"expectedErrors": [
+						{
+							"answer": "{{z}}",
+							"label": "Premier terme",
+							"message": "C'est $u_0$ : suis l'escalier jusqu'au bout."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{z}}$, la courbe est {{if:w>0|au-dessus|au-dessous}} de la droite : $u_1{{if:w>0|>|<}}u_0$, et l'escalier continue dans le même sens.",
+					"Il se rapproche du point d'intersection, d'abscisse ${{L}}$ : la suite semble {{if:w>0|croissante|décroissante}}, de limite ${{L}}$."
+				]
+			},
+			"hint": "Construis l'escalier depuis $u_0$ : monte ou descends jusqu'à la courbe, puis va à l'horizontale jusqu'à la droite $y=x$, et recommence."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"L": "3",
+				"w": "1",
+				"z": "0"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "3",
+				"w": "1",
+				"z": "0"
+			},
+			"answers": ["1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_1 = f\\left( u_0 \\right)$ et $u_0$ : en $x = 0$, la courbe est-elle au-dessus de la droite ?"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "3",
+				"w": "1",
+				"z": "0"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+			}
+		},
+		{
+			"description": "Premier terme (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"L": "3",
+				"w": "1",
+				"z": "0"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : suis l'escalier jusqu'au bout."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4",
+				"w": "-1",
+				"z": "6"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4",
+				"w": "-1",
+				"z": "6"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_1 = f\\left( u_0 \\right)$ et $u_0$ : en $x = 6$, la courbe est-elle au-dessus de la droite ?"
+			}
+		},
+		{
+			"description": "Sens de variation (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4",
+				"w": "-1",
+				"z": "6"
+			},
+			"answers": ["2", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Construis quelques termes : l'escalier avance toujours dans le même sens."
+			}
+		},
+		{
+			"description": "Premier terme (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "4",
+				"w": "-1",
+				"z": "6"
+			},
+			"answers": ["1", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$ : suis l'escalier jusqu'au bout."
+			}
+		}
+	]
+}

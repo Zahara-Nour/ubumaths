@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Trouver un intervalle qui contient tous les termes d'une suite : cas 1",
+	"description": "Fonction croissante.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{eval:a-2}}, {{eval:b+3}}\n\nvariation: f(x)\n  {{eval:a-2}}: {{eval:a-1}}, bottom\n  {{eval:b+3}}: {{eval:b+4}}, top\n```\n\nDe plus, $f({{a}})={{eval:a+1}}$ et $f({{b}})={{b}}$.\n\nUne suite vérifie $u_0={{a}}$ et $u_{n+1}=f(u_n)$. Un intervalle qui contient tous les termes de cette suite est :\n\n```choix\n- $\\left[{{a}}\\,;{{b}}\\right]$\n- $\\left[{{eval:a+1}}\\,;{{b}}\\right]$\n- $\\left[{{eval:a-2}}\\,;{{eval:a+1}}\\right]$\n- $\\left[{{b}}\\,;{{eval:b+3}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..3"
+				},
+				{
+					"name": "r",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Intervalle 1",
+							"message": "$u_0={{a}}$ n'est pas dans cet intervalle."
+						},
+						{
+							"answer": "2",
+							"label": "Intervalle 2",
+							"message": "Calcule $u_1$, puis place $u_2=f(u_1)$ : il dépasse ${{eval:a+1}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Intervalle 3",
+							"message": "$u_0={{a}}$ n'est pas dans cet intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est croissante : si ${{a}}\\leqslant x\\leqslant {{b}}$, alors ${{eval:a+1}}\\leqslant f(x)\\leqslant {{b}}$, donc $f(x)$ est dans $\\left[{{a}}\\,;{{b}}\\right]$.",
+					"$u_0={{a}}$ est dans cet intervalle. Par récurrence, tous les termes sont donc dans $\\left[{{a}}\\,;{{b}}\\right]$."
+				]
+			},
+			"hint": "Cherche un intervalle qui contient $u_0$ et tel que, si $x$ est dedans, $f(x)$ y est aussi."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$.\n\n```variation\nvariable: x\ndomain: {{eval:a-2}}, {{eval:b+3}}\n\nvariation: f(x)\n  {{eval:a-2}}: {{eval:a-1}}, bottom\n  {{eval:b+3}}: {{eval:b+2}}, top\n```\n\nDe plus, $f({{a}})={{a}}$ et $f({{b}})={{eval:b-1}}$.\n\nUne suite vérifie $u_0={{b}}$ et $u_{n+1}=f(u_n)$. Un intervalle qui contient tous les termes de cette suite est :\n\n```choix\n- $\\left[{{a}}\\,;{{b}}\\right]$\n- $\\left[{{a}}\\,;{{eval:b-1}}\\right]$\n- $\\left[{{eval:b-1}}\\,;{{eval:b+3}}\\right]$\n- $\\left[{{eval:a-2}}\\,;{{a}}\\right]$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..3"
+				},
+				{
+					"name": "r",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Intervalle 1",
+							"message": "$u_0={{b}}$ n'est pas dans cet intervalle."
+						},
+						{
+							"answer": "2",
+							"label": "Intervalle 2",
+							"message": "Calcule $u_1$, puis place $u_2=f(u_1)$ : il est plus petit que ${{eval:b-1}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Intervalle 3",
+							"message": "$u_0={{b}}$ n'est pas dans cet intervalle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est croissante : si ${{a}}\\leqslant x\\leqslant {{b}}$, alors ${{a}}\\leqslant f(x)\\leqslant {{eval:b-1}}$, donc $f(x)$ est dans $\\left[{{a}}\\,;{{b}}\\right]$.",
+					"$u_0={{b}}$ est dans cet intervalle. Par récurrence, tous les termes sont donc dans $\\left[{{a}}\\,;{{b}}\\right]$."
+				]
+			},
+			"hint": "Cherche un intervalle qui contient $u_0$ et tel que, si $x$ est dedans, $f(x)$ y est aussi."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"r": "4",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intervalle 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"r": "4",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u_0 = -1$ n'est pas dans cet intervalle."
+			}
+		},
+		{
+			"description": "Intervalle 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"r": "4",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $u_1$, puis place $u_2 = f\\left( u_1 \\right)$ : il dépasse $0$."
+			}
+		},
+		{
+			"description": "Intervalle 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"r": "4",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u_0 = -1$ n'est pas dans cet intervalle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"r": "4",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intervalle 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"r": "4",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u_0 = 3$ n'est pas dans cet intervalle."
+			}
+		},
+		{
+			"description": "Intervalle 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"r": "4",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $u_1$, puis place $u_2 = f\\left( u_1 \\right)$ : il est plus petit que $2$."
+			}
+		},
+		{
+			"description": "Intervalle 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"r": "4",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u_0 = 3$ n'est pas dans cet intervalle."
+			}
+		}
+	]
+}

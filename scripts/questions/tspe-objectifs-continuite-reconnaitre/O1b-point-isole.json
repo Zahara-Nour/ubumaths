@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Repérer où une fonction n'est pas continue : cas 2",
+	"description": "Les deux côtés se rejoignent, mais la valeur est ailleurs.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$. Un point creux n'appartient pas à la courbe ; le point $A$ lui appartient.\n\n```courbe\nx: {{eval:c-5}} ; {{eval:c+5}}\ny: {{eval:b-5}} ; {{eval:b+5}}\ngrille: 1 ; 1\nf(x) = {{b}}+({{w}})*(x-({{c}}))^2/4 sur [{{eval:c-4}} ; {{s}}[   bleu\ng(x) = {{b}}+({{w}})*(x-({{c}}))^2/4 sur ]{{s}} ; {{eval:c+4}}]   bleu\npoints: A({{s}} ; {{z}})\ntaille: moyenne\ndescription: Courbe arrondie avec un point creux ; le point A, plein, a la même abscisse que le point creux.\n```\n\n$f$ est continue sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$, sauf en $x=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-1..1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "1|-1"
+				},
+				{
+					"name": "j",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+2*m"
+				},
+				{
+					"name": "h",
+					"expression": "eval:b+w"
+				},
+				{
+					"name": "z",
+					"expression": "eval:h+2*w*j"
+				}
+			],
+			"conditions": ["z != s", "z != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Extremum",
+							"message": "En ${{c}}$, la courbe se trace sans lever le crayon : $f$ y est continue."
+						},
+						{
+							"answer": "{{z}}",
+							"label": "Ordonnée de A",
+							"message": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{s}}$, les deux morceaux se rejoignent au point creux, d'ordonnée ${{h}}$ : les limites à gauche et à droite sont égales à ${{h}}$.",
+					"Mais le point de la courbe est $A$ : $f({{s}})={{z}}$. La limite n'est pas égale à $f({{s}})$, donc $f$ n'est pas continue en ${{s}}$.",
+					"En ${{c}}$, la courbe a un sommet arrondi : $f$ y est continue."
+				]
+			},
+			"hint": "Pour que $f$ soit continue en un nombre, la courbe doit passer par le point de même abscisse, sans trou."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$. Un point creux n'appartient pas à la courbe ; le point $A$ lui appartient.\n\n```courbe\nx: {{eval:c-5}} ; {{eval:c+5}}\ny: {{eval:b-5}} ; {{eval:b+5}}\ngrille: 1 ; 1\nf(x) = {{b}}+({{w}})*abs(x-({{c}})) sur [{{eval:c-4}} ; {{s}}[   bleu\ng(x) = {{b}}+({{w}})*abs(x-({{c}})) sur ]{{s}} ; {{eval:c+4}}]   bleu\npoints: A({{s}} ; {{z}})\ntaille: moyenne\ndescription: Courbe en pointe avec un point creux ; le point A, plein, a la même abscisse que le point creux.\n```\n\n$f$ est continue sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$, sauf en $x=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-1..1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "1|-1"
+				},
+				{
+					"name": "j",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+2*m"
+				},
+				{
+					"name": "h",
+					"expression": "eval:b+2*w"
+				},
+				{
+					"name": "z",
+					"expression": "eval:h+2*w*j"
+				}
+			],
+			"conditions": ["z != s", "z != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Extremum",
+							"message": "En ${{c}}$, la courbe se trace sans lever le crayon : $f$ y est continue."
+						},
+						{
+							"answer": "{{z}}",
+							"label": "Ordonnée de A",
+							"message": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{s}}$, les deux morceaux se rejoignent au point creux, d'ordonnée ${{h}}$ : les limites à gauche et à droite sont égales à ${{h}}$.",
+					"Mais le point de la courbe est $A$ : $f({{s}})={{z}}$. La limite n'est pas égale à $f({{s}})$, donc $f$ n'est pas continue en ${{s}}$.",
+					"En $x={{c}}$, la courbe a une pointe, mais elle se trace sans lever le crayon : $f$ y est continue."
+				]
+			},
+			"hint": "Pour que $f$ soit continue en un nombre, la courbe doit passer par le point de même abscisse, sans trou."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"m": "1",
+				"j": "1",
+				"s": "1",
+				"h": "1",
+				"z": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"m": "1",
+				"j": "1",
+				"s": "1",
+				"h": "1",
+				"z": "3"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-1$, la courbe se trace sans lever le crayon : $f$ y est continue."
+			}
+		},
+		{
+			"description": "Ordonnée de A",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"m": "1",
+				"j": "1",
+				"s": "1",
+				"h": "1",
+				"z": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"m": "1",
+				"j": "1",
+				"s": "1",
+				"h": "2",
+				"z": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"m": "1",
+				"j": "1",
+				"s": "1",
+				"h": "2",
+				"z": "4"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-1$, la courbe se trace sans lever le crayon : $f$ y est continue."
+			}
+		},
+		{
+			"description": "Ordonnée de A",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"b": "0",
+				"w": "1",
+				"m": "1",
+				"j": "1",
+				"s": "1",
+				"h": "2",
+				"z": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+			}
+		}
+	]
+}

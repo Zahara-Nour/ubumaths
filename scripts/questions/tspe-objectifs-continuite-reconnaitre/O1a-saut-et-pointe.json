@@ -1,0 +1,213 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Repérer où une fonction n'est pas continue : cas 1",
+	"description": "Un saut et une pointe sur la même courbe.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$. Un point plein appartient à la courbe, un point creux n'y appartient pas.\n\n```courbe\nx: {{eval:c-5}} ; {{eval:c+5}}\ny: {{eval:b-5}} ; {{eval:b+5}}\ngrille: 1 ; 1\nf(x) = {{b}}+({{w}})*abs(x-({{c}})) sur [{{eval:c-4}} ; {{eval:c+2}}[   bleu\ng(x) = {{eval:b-w}}+({{w}})*(x-({{eval:c+2}}))/2 sur [{{eval:c+2}} ; {{eval:c+4}}]   bleu\ntaille: moyenne\ndescription: Courbe en deux morceaux, avec une pointe et un saut.\n```\n\n$f$ est continue sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$, sauf en $x=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-1..1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c+2"
+				},
+				{
+					"name": "z",
+					"expression": "eval:b-w"
+				}
+			],
+			"conditions": ["z != s", "z != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Pointe",
+							"message": "La courbe a une pointe en ${{c}}$, mais on la trace sans lever le crayon : $f$ y est continue."
+						},
+						{
+							"answer": "{{z}}",
+							"label": "Ordonnée",
+							"message": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{s}}$, la courbe fait un saut : il faut lever le crayon, donc $f$ n'est pas continue en ${{s}}$.",
+					"En $x={{c}}$, la courbe a une pointe, mais elle se trace sans lever le crayon : $f$ y est continue."
+				]
+			},
+			"hint": "Suis la courbe avec le doigt : où faut-il le lever pour continuer ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$. Un point plein appartient à la courbe, un point creux n'y appartient pas.\n\n```courbe\nx: {{eval:c-5}} ; {{eval:c+5}}\ny: {{eval:b-5}} ; {{eval:b+5}}\ngrille: 1 ; 1\nf(x) = {{eval:b-w}}+({{w}})*(x-({{eval:c-2}}))/2 sur [{{eval:c-4}} ; {{eval:c-2}}]   bleu\ng(x) = {{b}}+({{w}})*abs(x-({{c}})) sur ]{{eval:c-2}} ; {{eval:c+4}}]   bleu\ntaille: moyenne\ndescription: Courbe en deux morceaux, avec une pointe et un saut.\n```\n\n$f$ est continue sur $\\left[{{eval:c-4}}\\,;{{eval:c+4}}\\right]$, sauf en $x=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-2..2"
+				},
+				{
+					"name": "b",
+					"expression": "-1..1"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "s",
+					"expression": "eval:c-2"
+				},
+				{
+					"name": "z",
+					"expression": "eval:b-w"
+				}
+			],
+			"conditions": ["z != s", "z != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Pointe",
+							"message": "La courbe a une pointe en ${{c}}$, mais on la trace sans lever le crayon : $f$ y est continue."
+						},
+						{
+							"answer": "{{z}}",
+							"label": "Ordonnée",
+							"message": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $x={{s}}$, la courbe fait un saut : il faut lever le crayon, donc $f$ n'est pas continue en ${{s}}$.",
+					"En $x={{c}}$, la courbe a une pointe, mais elle se trace sans lever le crayon : $f$ y est continue."
+				]
+			},
+			"hint": "Suis la courbe avec le doigt : où faut-il le lever pour continuer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"b": "0",
+				"w": "1",
+				"s": "0",
+				"z": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pointe",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"b": "0",
+				"w": "1",
+				"s": "0",
+				"z": "-1"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe a une pointe en $-2$, mais on la trace sans lever le crayon : $f$ y est continue."
+			}
+		},
+		{
+			"description": "Ordonnée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"b": "0",
+				"w": "1",
+				"s": "0",
+				"z": "-1"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"b": "1",
+				"w": "1",
+				"s": "-1",
+				"z": "0"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pointe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"b": "1",
+				"w": "1",
+				"s": "-1",
+				"z": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe a une pointe en $1$, mais on la trace sans lever le crayon : $f$ y est continue."
+			}
+		},
+		{
+			"description": "Ordonnée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"b": "1",
+				"w": "1",
+				"s": "-1",
+				"z": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : le nombre cherché se lit sur l'axe des abscisses."
+			}
+		}
+	]
+}

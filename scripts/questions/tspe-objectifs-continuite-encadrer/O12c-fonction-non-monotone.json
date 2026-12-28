@@ -1,0 +1,290 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-431"
+	},
+	"title": "Trouver le signe d'une fonction à partir de la solution de f(x) = 0 : cas 2",
+	"description": "Fonction non monotone qui s'annule une seule fois.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true,
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$. L'équation $f(x)=0$ a une unique solution $\\alpha$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{l}}, {{if:w>0|top|bottom}}\n  {{c}}: {{m}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```\n\nOn a $f(x){{if:g==1|>|<}}0$ pour $x$ dans :\n\n```choix\n- $\\left]-\\infty\\,;\\alpha\\right[$\n- $\\left]\\alpha\\,;+\\infty\\right[$\n- $\\left]{{c}}\\,;+\\infty\\right[$\n- $\\left]-\\infty\\,;{{c}}\\right[$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-5..5"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..5"
+				},
+				{
+					"name": "l",
+					"expression": "eval:-w*p"
+				},
+				{
+					"name": "m",
+					"expression": "eval:-w*(p+q)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1+w*(2*g-1))/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-w*(2*g-1))/2}}",
+							"label": "Côtés échangés",
+							"message": "De ce côté de $\\alpha$, les valeurs de $f$ sont de l'autre signe."
+						},
+						{
+							"answer": "2",
+							"label": "Variations et signe confondus",
+							"message": "Tu as regardé le sens des flèches. Le signe de $f(x)$ se lit en comparant ses valeurs à $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Variations et signe confondus",
+							"message": "Tu as regardé le sens des flèches. Le signe de $f(x)$ se lit en comparant ses valeurs à $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La flèche entre ${{l}}$ et ${{m}}$ ne contient que des valeurs {{if:w>0|négatives|positives}} : $f$ ne s'y annule pas.",
+					"$\\alpha$ est donc après ${{c}}$. $f(x)$ est {{if:w>0|négatif|positif}} avant $\\alpha$ et {{if:w>0|positif|négatif}} après."
+				]
+			},
+			"hint": "Sur quelle flèche se trouve $\\alpha$ ? Quel est le signe des valeurs sur l'autre flèche ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$. L'équation $f(x)=0$ a une unique solution $\\alpha$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n  {{c}}: {{m}}, {{if:w>0|bottom|top}}\n  +inf: {{l}}, {{if:w>0|top|bottom}}\n```\n\nOn a $f(x){{if:g==1|>|<}}0$ pour $x$ dans :\n\n```choix\n- $\\left]-\\infty\\,;\\alpha\\right[$\n- $\\left]\\alpha\\,;+\\infty\\right[$\n- $\\left]{{c}}\\,;+\\infty\\right[$\n- $\\left]-\\infty\\,;{{c}}\\right[$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-5..5"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..5"
+				},
+				{
+					"name": "l",
+					"expression": "eval:-w*p"
+				},
+				{
+					"name": "m",
+					"expression": "eval:-w*(p+q)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-w*(2*g-1))/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1+w*(2*g-1))/2}}",
+							"label": "Côtés échangés",
+							"message": "De ce côté de $\\alpha$, les valeurs de $f$ sont de l'autre signe."
+						},
+						{
+							"answer": "2",
+							"label": "Variations et signe confondus",
+							"message": "Tu as regardé le sens des flèches. Le signe de $f(x)$ se lit en comparant ses valeurs à $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Variations et signe confondus",
+							"message": "Tu as regardé le sens des flèches. Le signe de $f(x)$ se lit en comparant ses valeurs à $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La flèche entre ${{l}}$ et ${{m}}$ ne contient que des valeurs {{if:w>0|négatives|positives}} : $f$ ne s'y annule pas.",
+					"$\\alpha$ est donc avant ${{c}}$. $f(x)$ est {{if:w>0|négatif|positif}} après $\\alpha$ et {{if:w>0|positif|négatif}} avant."
+				]
+			},
+			"hint": "Sur quelle flèche se trouve $\\alpha$ ? Quel est le signe des valeurs sur l'autre flèche ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"w": "1",
+				"g": "0",
+				"p": "2",
+				"q": "3",
+				"l": "-2",
+				"m": "-5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"w": "1",
+				"g": "0",
+				"p": "2",
+				"q": "3",
+				"l": "-2",
+				"m": "-5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De ce côté de $\\alpha$, les valeurs de $f$ sont de l'autre signe."
+			}
+		},
+		{
+			"description": "Variations et signe confondus",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"w": "1",
+				"g": "0",
+				"p": "2",
+				"q": "3",
+				"l": "-2",
+				"m": "-5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as regardé le sens des flèches. Le signe de $f\\left( x \\right)$ se lit en comparant ses valeurs à $0$."
+			}
+		},
+		{
+			"description": "Variations et signe confondus",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"w": "1",
+				"g": "0",
+				"p": "2",
+				"q": "3",
+				"l": "-2",
+				"m": "-5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as regardé le sens des flèches. Le signe de $f\\left( x \\right)$ se lit en comparant ses valeurs à $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"w": "-1",
+				"g": "0",
+				"p": "2",
+				"q": "1",
+				"l": "2",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"w": "-1",
+				"g": "0",
+				"p": "2",
+				"q": "1",
+				"l": "2",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "De ce côté de $\\alpha$, les valeurs de $f$ sont de l'autre signe."
+			}
+		},
+		{
+			"description": "Variations et signe confondus",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"w": "-1",
+				"g": "0",
+				"p": "2",
+				"q": "1",
+				"l": "2",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as regardé le sens des flèches. Le signe de $f\\left( x \\right)$ se lit en comparant ses valeurs à $0$."
+			}
+		},
+		{
+			"description": "Variations et signe confondus",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3",
+				"w": "-1",
+				"g": "0",
+				"p": "2",
+				"q": "1",
+				"l": "2",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as regardé le sens des flèches. Le signe de $f\\left( x \\right)$ se lit en comparant ses valeurs à $0$."
+			}
+		}
+	]
+}

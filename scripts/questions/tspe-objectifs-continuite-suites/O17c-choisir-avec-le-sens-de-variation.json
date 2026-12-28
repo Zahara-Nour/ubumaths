@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Trouver la limite d'une suite convergente : cas 3",
+	"description": "Deux solutions : choisir avec u₀ et le sens de variation.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:q-1}}$ et $u_{n+1}=\\dfrac{u_n^2+{{eval:p*q}} }{ {{eval:p+q}} }$. On admet qu'elle est décroissante et qu'elle converge.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Autre solution",
+							"message": "La suite est décroissante : sa limite ne peut pas être plus grande que $u_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite $\\ell$ vérifie $\\ell=\\dfrac{\\ell^2+{{eval:p*q}} }{ {{eval:p+q}} }$, donc $\\ell^2-{{eval:p+q}}\\ell+{{eval:p*q}}=0$.",
+					"Les solutions sont ${{p}}$ et ${{q}}$. La suite décroît à partir de ${{eval:q-1}}$, donc $\\ell\\leqslant {{eval:q-1}}$ : $\\ell={{p}}$."
+				]
+			},
+			"hint": "Résous $f(\\ell)=\\ell$, puis compare chaque solution à $u_0$ : la suite monte-t-elle ou descend-elle ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:p+1}}$ et $u_{n+1}={{eval:p+q}}-\\dfrac{ {{eval:p*q}} }{u_n}$. On admet qu'elle est croissante et qu'elle converge.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Autre solution",
+							"message": "La suite est croissante : sa limite ne peut pas être plus petite que $u_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite $\\ell$ vérifie $\\ell={{eval:p+q}}-\\dfrac{ {{eval:p*q}} }{\\ell}$, donc $\\ell^2-{{eval:p+q}}\\ell+{{eval:p*q}}=0$.",
+					"Les solutions sont ${{p}}$ et ${{q}}$. La suite croît à partir de ${{eval:p+1}}$, donc $\\ell\\geqslant {{eval:p+1}}$ : $\\ell={{q}}$."
+				]
+			},
+			"hint": "Résous $f(\\ell)=\\ell$, puis compare chaque solution à $u_0$ : la suite monte-t-elle ou descend-elle ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:q-1}}$ et $u_{n+1}=\\dfrac{u_n^2}{ {{q}} }$. On admet qu'elle est décroissante et qu'elle converge.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Autre solution",
+							"message": "La suite est décroissante : sa limite ne peut pas être plus grande que $u_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite $\\ell$ vérifie $\\ell=\\dfrac{\\ell^2}{ {{q}} }$, donc $\\ell(\\ell-{{q}})=0$.",
+					"Les solutions sont $0$ et ${{q}}$. La suite décroît à partir de ${{eval:q-1}}$, donc $\\ell\\leqslant {{eval:q-1}}$ : $\\ell=0$."
+				]
+			},
+			"hint": "Résous $f(\\ell)=\\ell$, puis compare chaque solution à $u_0$ : la suite monte-t-elle ou descend-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre solution",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est décroissante : sa limite ne peut pas être plus grande que $u_0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre solution",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"h": "3",
+				"q": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est croissante : sa limite ne peut pas être plus petite que $u_0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre solution",
+			"variationIndex": 2,
+			"variables": {
+				"q": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est décroissante : sa limite ne peut pas être plus grande que $u_0$."
+			}
+		}
+	]
+}

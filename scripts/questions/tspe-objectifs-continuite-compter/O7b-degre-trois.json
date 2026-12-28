@@ -1,0 +1,388 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Trouver le nombre de solutions en étudiant une fonction : cas 2",
+	"description": "Fonction de degré 3 sur ℝ.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^3-{{p}}x{{c;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:3*a^2"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "r",
+					"expression": "-3..3"
+				},
+				{
+					"name": "y",
+					"expression": "eval:c+2*a^3"
+				},
+				{
+					"name": "z",
+					"expression": "eval:c-2*a^3"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c+a^3*r"
+				},
+				{
+					"name": "n",
+					"expression": "eval:2-sign(abs(r)-2)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Degré",
+							"message": "Une équation de degré $3$ n'a pas toujours trois solutions : compare ${{k}}$ aux valeurs du tableau."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "$f$ change deux fois de sens de variation : traite les trois intervalles."
+						},
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Les limites de $f$ en $-\\infty$ et en $+\\infty$ sont infinies, de signes contraires : $f$ prend toutes les valeurs réelles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3x^2-{{p}}$ s'annule en $-{{a}}$ et en ${{a}}$ : $f$ est croissante, puis décroissante sur $\\left[-{{a}}\\,;{{a}}\\right]$, puis croissante.",
+					"$f(-{{a}})={{y}}$ et $f({{a}})={{z}}$ ; les limites sont $-\\infty$ en $-\\infty$ et $+\\infty$ en $+\\infty$.",
+					"{{if:n==3|${{k}}$ est strictement compris entre ${{y}}$ et ${{z}}$ : une solution sur chacun des trois intervalles.|{{if:n==2|${{k}}$ est l'une de ces deux valeurs : une solution au changement de sens, et une autre sur un autre intervalle.|${{k}}$ n'est pas compris entre ${{y}}$ et ${{z}}$ : une seule solution.}}}}"
+				]
+			},
+			"hint": "Étudie $f$ : dérivée, signe, tableau de variations. Puis compare ${{k}}$ aux valeurs du tableau."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=-x^3+{{p}}x^2{{c;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:3*a"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "r",
+					"expression": "-1..5"
+				},
+				{
+					"name": "y",
+					"expression": "eval:c"
+				},
+				{
+					"name": "z",
+					"expression": "eval:c+4*a^3"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c+a^3*r"
+				},
+				{
+					"name": "n",
+					"expression": "eval:2-sign(abs(r-2)-2)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Degré",
+							"message": "Une équation de degré $3$ n'a pas toujours trois solutions : compare ${{k}}$ aux valeurs du tableau."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "$f$ change deux fois de sens de variation : traite les trois intervalles."
+						},
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Les limites de $f$ en $-\\infty$ et en $+\\infty$ sont infinies, de signes contraires : $f$ prend toutes les valeurs réelles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-3x^2+{{eval:2*p}}x=3x({{eval:2*a}}-x)$ s'annule en $0$ et en ${{eval:2*a}}$ : $f$ est décroissante, puis croissante sur $\\left[0\\,;{{eval:2*a}}\\right]$, puis décroissante.",
+					"$f(0)={{y}}$ et $f({{eval:2*a}})={{z}}$ ; les limites sont $+\\infty$ en $-\\infty$ et $-\\infty$ en $+\\infty$.",
+					"{{if:n==3|${{k}}$ est strictement compris entre ${{y}}$ et ${{z}}$ : une solution sur chacun des trois intervalles.|{{if:n==2|${{k}}$ est l'une de ces deux valeurs : une solution au changement de sens, et une autre sur un autre intervalle.|${{k}}$ n'est pas compris entre ${{y}}$ et ${{z}}$ : une seule solution.}}}}"
+				]
+			},
+			"hint": "Étudie $f$ : dérivée, signe, tableau de variations. Puis compare ${{k}}$ aux valeurs du tableau."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^3+{{p}}x{{c;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Degré",
+							"message": "Une équation de degré $3$ n'a pas toujours trois solutions : étudie le signe de $f'(x)$."
+						},
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Les limites de $f$ en $-\\infty$ et en $+\\infty$ sont infinies, de signes contraires : $f$ prend toutes les valeurs réelles."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3x^2+{{p}}>0$ : $f$ est strictement croissante sur $\\mathbb{R}$.",
+					"Ses limites sont $-\\infty$ en $-\\infty$ et $+\\infty$ en $+\\infty$ : elle prend une seule fois chaque valeur, donc ${{k}}$ aussi."
+				]
+			},
+			"hint": "Étudie $f$ : dérivée, signe, tableau de variations. Puis compare ${{k}}$ aux valeurs du tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "3",
+				"r": "2",
+				"p": "3",
+				"y": "5",
+				"z": "1",
+				"k": "5",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Degré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "3",
+				"r": "2",
+				"p": "3",
+				"y": "5",
+				"z": "1",
+				"k": "5",
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de degré $3$ n'a pas toujours trois solutions : compare $5$ aux valeurs du tableau."
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "3",
+				"r": "2",
+				"p": "3",
+				"y": "5",
+				"z": "1",
+				"k": "5",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ change deux fois de sens de variation : traite les trois intervalles."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "3",
+				"r": "2",
+				"p": "3",
+				"y": "5",
+				"z": "1",
+				"k": "5",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les limites de $f$ en $-\\infty$ et en $+\\infty$ sont infinies, de signes contraires : $f$ prend toutes les valeurs réelles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"c": "3",
+				"r": "4",
+				"p": "3",
+				"y": "3",
+				"z": "7",
+				"k": "7",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Degré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"c": "3",
+				"r": "4",
+				"p": "3",
+				"y": "3",
+				"z": "7",
+				"k": "7",
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de degré $3$ n'a pas toujours trois solutions : compare $7$ aux valeurs du tableau."
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"c": "3",
+				"r": "4",
+				"p": "3",
+				"y": "3",
+				"z": "7",
+				"k": "7",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ change deux fois de sens de variation : traite les trois intervalles."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"c": "3",
+				"r": "4",
+				"p": "3",
+				"y": "3",
+				"z": "7",
+				"k": "7",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les limites de $f$ en $-\\infty$ et en $+\\infty$ sont infinies, de signes contraires : $f$ prend toutes les valeurs réelles."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "8",
+				"c": "-4",
+				"k": "-8"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Degré",
+			"variationIndex": 2,
+			"variables": {
+				"p": "8",
+				"c": "-4",
+				"k": "-8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de degré $3$ n'a pas toujours trois solutions : étudie le signe de $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {
+				"p": "8",
+				"c": "-4",
+				"k": "-8"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les limites de $f$ en $-\\infty$ et en $+\\infty$ sont infinies, de signes contraires : $f$ prend toutes les valeurs réelles."
+			}
+		}
+	]
+}

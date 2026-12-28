@@ -1,0 +1,341 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Trouver le nombre qui rend une fonction continue : cas 3",
+	"description": "Avec une exponentielle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $m$ un nombre réel et $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}m\\,\\mathrm{e}^x{{q;+}} & \\text{si } x<0\\\\{{p}}x{{r;+}} & \\text{si } x\\geqslant 0\\end{cases}$$\n\n$f$ est continue en $0$ pour $m=?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "eval:s+q"
+				}
+			],
+			"conditions": ["r != 0", "p != s", "p != r", "p != r+q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Constante oubliée",
+							"message": "À gauche de $0$, la limite est $m{{q;+}}$, pas $m$."
+						},
+						{
+							"answer": "{{eval:r+q}}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles $m$."
+						},
+						{
+							"answer": "{{p}}",
+							"label": "Même pente",
+							"message": "Être continue ne demande pas la même pente : compare les valeurs en $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{r}}$, et à gauche de $0$ la limite est $m\\,\\mathrm{e}^0{{q;+}}=m{{q;+}}$, car $\\mathrm{e}^0=1$.",
+					"On veut $m{{q;+}}={{r}}$, donc $m={{s}}$."
+				]
+			},
+			"hint": "Écris que les deux expressions donnent la même valeur en $0$, puis résous l'équation d'inconnue $m$."
+		},
+		{
+			"statement": "Soit $m$ un nombre réel et $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}\\mathrm{e}^{ {{k}}x }+m & \\text{si } x\\leqslant 0\\\\{{p}}x{{r;+}} & \\text{si } x>0\\end{cases}$$\n\n$f$ est continue en $0$ pour $m=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{r}}",
+							"label": "Exponentielle de 0",
+							"message": "$\\mathrm{e}^0=1$, pas $0$."
+						},
+						{
+							"answer": "{{eval:r+1}}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles $m$."
+						},
+						{
+							"answer": "{{eval:r-k}}",
+							"label": "Exposant au lieu de la puissance",
+							"message": "$\\mathrm{e}^{ {{k}}\\times 0 }=\\mathrm{e}^0=1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=\\mathrm{e}^0+m=1+m$, et à droite de $0$ la limite est ${{r}}$.",
+					"On veut $1+m={{r}}$, donc $m={{eval:r-1}}$."
+				]
+			},
+			"hint": "Écris que les deux expressions donnent la même valeur en $0$, puis résous l'équation d'inconnue $m$."
+		},
+		{
+			"statement": "Soit $m$ un nombre réel et $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}{{k}}x+m & \\text{si } x<{{a}}\\\\{{p}}\\mathrm{e}^{x-{{a}}} & \\text{si } x\\geqslant {{a}}\\end{cases}$$\n\n$f$ est continue en ${{a}}$ pour $m=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "s",
+					"expression": "eval:p-k*a"
+				}
+			],
+			"conditions": ["p+k*a != 0", "p+2*k*a != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Terme en x oublié",
+							"message": "En ${{a}}$, la première expression ne vaut pas seulement $m$ : compte aussi ${{k}}x$."
+						},
+						{
+							"answer": "{{eval:p+k*a}}",
+							"label": "Signe",
+							"message": "Vérifie le signe quand tu isoles $m$."
+						},
+						{
+							"answer": "{{eval:-k*a}}",
+							"label": "Exponentielle de 0",
+							"message": "$\\mathrm{e}^0=1$, pas $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{a}})={{p}}\\mathrm{e}^{ {{a}}-{{a}} }={{p}}\\mathrm{e}^0={{p}}$, et à gauche de ${{a}}$ la limite est ${{k}}\\times {{a}}+m={{eval:k*a}}+m$.",
+					"On veut ${{eval:k*a}}+m={{p}}$, donc $m={{s}}$."
+				]
+			},
+			"hint": "Écris que les deux expressions donnent la même valeur en ${{a}}$, puis résous l'équation d'inconnue $m$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"q": "-1",
+				"p": "4",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"q": "-1",
+				"p": "4",
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche de $0$, la limite est $m - 1$, pas $m$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"q": "-1",
+				"p": "4",
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles $m$."
+			}
+		},
+		{
+			"description": "Même pente",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"q": "-1",
+				"p": "4",
+				"r": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Être continue ne demande pas la même pente : compare les valeurs en $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"p": "3",
+				"r": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle de 0",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"p": "3",
+				"r": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^0=1$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"p": "3",
+				"r": "5"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles $m$."
+			}
+		},
+		{
+			"description": "Exposant au lieu de la puissance",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"p": "3",
+				"r": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 2\\times 0 }=\\mathrm{e}^0=1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"p": "4",
+				"s": "-2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme en x oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"p": "4",
+				"s": "-2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $2$, la première expression ne vaut pas seulement $m$ : compte aussi $3 x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"p": "4",
+				"s": "-2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles $m$."
+			}
+		},
+		{
+			"description": "Exponentielle de 0",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"p": "4",
+				"s": "-2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^0=1$, pas $0$."
+			}
+		}
+	]
+}

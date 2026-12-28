@@ -1,0 +1,319 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-431"
+	},
+	"title": "Trouver à quel moment un seuil est atteint : cas 2",
+	"description": "Grandeur qui monte puis descend : deux instants et une durée.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true,
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Après la prise d'un médicament, sa concentration dans le sang, en mg/L, au bout de $t$ heures est $C(t)=12t\\,\\mathrm{e}^{-0{,}5t}$, pour $t\\in\\left[0\\,;12\\right]$. Elle augmente jusqu'à $t=2$, puis diminue. Le médicament est efficace quand la concentration dépasse $4$ mg/L.\n\nAvec la calculatrice, donne les arrondis au dixième.\n\nPremier instant où la concentration est égale à $4$ mg/L : $t\\approx ?$\n\nDeuxième instant : $t\\approx ?$\n\nDurée pendant laquelle le seuil est dépassé : environ $?$ heures.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:57/10;d}}",
+							"label": "Deuxième instant",
+							"message": "C'est le deuxième instant : cherche d'abord avant le maximum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:57/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4/10;d}}",
+							"label": "Premier instant",
+							"message": "C'est le premier instant : cherche maintenant après le maximum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:53/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:57/10;d}}",
+							"label": "Durée depuis le départ",
+							"message": "La durée se compte à partir du premier instant, pas à partir de $0$."
+						},
+						{
+							"answer": "{{eval:61/10;d}}",
+							"label": "Somme",
+							"message": "La durée est l'écart entre les deux instants : soustrais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avant le maximum, la grandeur est continue et strictement croissante : elle atteint le seuil une seule fois, pour $t\\approx 0{,}41$.",
+					"Après le maximum, elle est strictement décroissante : elle le retrouve une seule fois, pour $t\\approx 5{,}67$.",
+					"Entre ces deux instants, le seuil est dépassé : la durée est d'environ $5{,}67-0{,}41\\approx {{eval:53/10;d}}$ heures."
+				]
+			},
+			"hint": "Avant le maximum, puis après : une solution de chaque côté. Resserre ton tableau de valeurs autour de chacune."
+		},
+		{
+			"statement": "Pendant une crue, la hauteur d'eau d'une rivière, en mètres, au bout de $t$ jours est $H(t)=1+t^2\\,\\mathrm{e}^{-0{,}5t}$, pour $t\\in\\left[0\\,;15\\right]$. Elle augmente jusqu'à $t=4$, puis diminue. L'alerte est donnée quand la hauteur dépasse $2$ mètres.\n\nAvec la calculatrice, donne les arrondis au dixième.\n\nPremier instant où la hauteur est égale à $2$ mètres : $t\\approx ?$\n\nDeuxième instant : $t\\approx ?$\n\nDurée pendant laquelle le seuil est dépassé : environ $?$ jours.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:14/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:86/10;d}}",
+							"label": "Deuxième instant",
+							"message": "C'est le deuxième instant : cherche d'abord avant le maximum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:86/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:14/10;d}}",
+							"label": "Premier instant",
+							"message": "C'est le premier instant : cherche maintenant après le maximum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:72/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:86/10;d}}",
+							"label": "Durée depuis le départ",
+							"message": "La durée se compte à partir du premier instant, pas à partir de $0$."
+						},
+						{
+							"answer": "{{eval:100/10;d}}",
+							"label": "Somme",
+							"message": "La durée est l'écart entre les deux instants : soustrais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avant le maximum, la grandeur est continue et strictement croissante : elle atteint le seuil une seule fois, pour $t\\approx 1{,}43$.",
+					"Après le maximum, elle est strictement décroissante : elle le retrouve une seule fois, pour $t\\approx 8{,}61$.",
+					"Entre ces deux instants, le seuil est dépassé : la durée est d'environ $8{,}61-1{,}43\\approx {{eval:72/10;d}}$ jours."
+				]
+			},
+			"hint": "Avant le maximum, puis après : une solution de chaque côté. Resserre ton tableau de valeurs autour de chacune."
+		},
+		{
+			"statement": "Un drone vole pendant $6$ minutes. Son altitude, en mètres, au bout de $t$ minutes est $h(t)=6t^2-t^3$, pour $t\\in\\left[0\\,;6\\right]$. Elle augmente jusqu'à $t=4$, puis diminue. On s'intéresse au moment où il vole à plus de $25$ mètres.\n\nAvec la calculatrice, donne les arrondis au dixième.\n\nPremier instant où l'altitude est égale à $25$ mètres : $t\\approx ?$\n\nDeuxième instant : $t\\approx ?$\n\nDurée pendant laquelle le seuil est dépassé : environ $?$ minutes.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:28/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:50/10;d}}",
+							"label": "Deuxième instant",
+							"message": "C'est le deuxième instant : cherche d'abord avant le maximum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:50/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:28/10;d}}",
+							"label": "Premier instant",
+							"message": "C'est le premier instant : cherche maintenant après le maximum."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:22/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:50/10;d}}",
+							"label": "Durée depuis le départ",
+							"message": "La durée se compte à partir du premier instant, pas à partir de $0$."
+						},
+						{
+							"answer": "{{eval:78/10;d}}",
+							"label": "Somme",
+							"message": "La durée est l'écart entre les deux instants : soustrais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avant le maximum, la grandeur est continue et strictement croissante : elle atteint le seuil une seule fois, pour $t\\approx 2{,}79$.",
+					"Après le maximum, elle est strictement décroissante : elle le retrouve une seule fois, pour $t\\approx 5{,}00$.",
+					"Entre ces deux instants, le seuil est dépassé : la durée est d'environ $5{,}00-2{,}79\\approx {{eval:22/10;d}}$ minutes."
+				]
+			},
+			"hint": "Avant le maximum, puis après : une solution de chaque côté. Resserre ton tableau de valeurs autour de chacune."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0.4", "5.7", "5.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deuxième instant (case 1)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5.7", "5.7", "5.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le deuxième instant : cherche d'abord avant le maximum."
+			}
+		},
+		{
+			"description": "Premier instant (case 2)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0.4", "0.4", "5.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le premier instant : cherche maintenant après le maximum."
+			}
+		},
+		{
+			"description": "Durée depuis le départ (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0.4", "5.7", "5.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée se compte à partir du premier instant, pas à partir de $0$."
+			}
+		},
+		{
+			"description": "Somme (case 3)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0.4", "5.7", "6.1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée est l'écart entre les deux instants : soustrais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1.4", "8.6", "7.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deuxième instant (case 1)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["8.6", "8.6", "7.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le deuxième instant : cherche d'abord avant le maximum."
+			}
+		},
+		{
+			"description": "Premier instant (case 2)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1.4", "1.4", "7.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le premier instant : cherche maintenant après le maximum."
+			}
+		},
+		{
+			"description": "Durée depuis le départ (case 3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1.4", "8.6", "8.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée se compte à partir du premier instant, pas à partir de $0$."
+			}
+		},
+		{
+			"description": "Somme (case 3)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1.4", "8.6", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée est l'écart entre les deux instants : soustrais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2.8", "5", "2.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deuxième instant (case 1)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5", "5", "2.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le deuxième instant : cherche d'abord avant le maximum."
+			}
+		},
+		{
+			"description": "Premier instant (case 2)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2.8", "2.8", "2.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le premier instant : cherche maintenant après le maximum."
+			}
+		},
+		{
+			"description": "Durée depuis le départ (case 3)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2.8", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée se compte à partir du premier instant, pas à partir de $0$."
+			}
+		},
+		{
+			"description": "Somme (case 3)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2.8", "5", "7.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La durée est l'écart entre les deux instants : soustrais."
+			}
+		}
+	]
+}

@@ -1,0 +1,283 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-431"
+	},
+	"title": "Trouver le signe d'une fonction à partir de la solution de f(x) = 0 : cas 3",
+	"description": "La dérivée de f a le signe de g : en déduire les variations de f.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true,
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $g$ est continue et strictement {{if:w>0|croissante|décroissante}} sur $\\mathbb{R}$, et $g(\\alpha)=0$. Une fonction $f$ est dérivable sur $\\mathbb{R}$, avec $f'(x)=\\mathrm{e}^x\\,g(x)$.\n\nAlors $f$ est :\n\n```choix\n- décroissante sur $\\left]-\\infty\\,;\\alpha\\right]$ et croissante sur $\\left[\\alpha\\,;+\\infty\\right[$\n- croissante sur $\\left]-\\infty\\,;\\alpha\\right]$ et décroissante sur $\\left[\\alpha\\,;+\\infty\\right[$\n- croissante sur $\\mathbb{R}$\n- décroissante sur $\\mathbb{R}$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(1)*w)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1+(1)*w)/2}}",
+							"label": "Signe de la dérivée",
+							"message": "Trouve le signe de $g(x)$ avant $\\alpha$, puis celui de $f'(x)$."
+						},
+						{
+							"answer": "2",
+							"label": "Variations de g",
+							"message": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'(x)$ aussi, donc $f$ change de sens de variation."
+						},
+						{
+							"answer": "3",
+							"label": "Un seul sens",
+							"message": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'(x)$ aussi, donc $f$ change de sens de variation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g(\\alpha)=0$ et $g$ est {{if:w>0|croissante|décroissante}} : $g(x)$ est {{if:w>0|négatif|positif}} avant $\\alpha$ et {{if:w>0|positif|négatif}} après.",
+					"$\\mathrm{e}^x>0$, donc $f'(x)$ a le même signe que $g(x)$.",
+					"$f$ est donc {{if:1*w>0|décroissante puis croissante|croissante puis décroissante}}."
+				]
+			},
+			"hint": "Cherche le signe de $g(x)$ de chaque côté de $\\alpha$, puis celui de $f'(x)$."
+		},
+		{
+			"statement": "Une fonction $g$ est continue et strictement {{if:w>0|croissante|décroissante}} sur $\\left]0\\,;+\\infty\\right[$, et $g(\\alpha)=0$. Une fonction $f$ est dérivable sur $\\left]0\\,;+\\infty\\right[$, avec $f'(x)=\\dfrac{g(x)}{x^2}$.\n\nAlors $f$ est :\n\n```choix\n- décroissante sur $\\left]0\\,;\\alpha\\right]$ et croissante sur $\\left[\\alpha\\,;+\\infty\\right[$\n- croissante sur $\\left]0\\,;\\alpha\\right]$ et décroissante sur $\\left[\\alpha\\,;+\\infty\\right[$\n- croissante sur $\\left]0\\,;+\\infty\\right[$\n- décroissante sur $\\left]0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(1)*w)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1+(1)*w)/2}}",
+							"label": "Signe de la dérivée",
+							"message": "Trouve le signe de $g(x)$ avant $\\alpha$, puis celui de $f'(x)$."
+						},
+						{
+							"answer": "2",
+							"label": "Variations de g",
+							"message": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'(x)$ aussi, donc $f$ change de sens de variation."
+						},
+						{
+							"answer": "3",
+							"label": "Un seul sens",
+							"message": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'(x)$ aussi, donc $f$ change de sens de variation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g(\\alpha)=0$ et $g$ est {{if:w>0|croissante|décroissante}} : $g(x)$ est {{if:w>0|négatif|positif}} avant $\\alpha$ et {{if:w>0|positif|négatif}} après.",
+					"$x^2>0$, donc $f'(x)$ a le même signe que $g(x)$.",
+					"$f$ est donc {{if:1*w>0|décroissante puis croissante|croissante puis décroissante}}."
+				]
+			},
+			"hint": "Cherche le signe de $g(x)$ de chaque côté de $\\alpha$, puis celui de $f'(x)$."
+		},
+		{
+			"statement": "Une fonction $g$ est continue et strictement {{if:w>0|croissante|décroissante}} sur $\\left]0\\,;+\\infty\\right[$, et $g(\\alpha)=0$. Une fonction $f$ est dérivable sur $\\left]0\\,;+\\infty\\right[$, avec $f'(x)=-\\dfrac{g(x)}{x^2}$.\n\nAlors $f$ est :\n\n```choix\n- décroissante sur $\\left]0\\,;\\alpha\\right]$ et croissante sur $\\left[\\alpha\\,;+\\infty\\right[$\n- croissante sur $\\left]0\\,;\\alpha\\right]$ et décroissante sur $\\left[\\alpha\\,;+\\infty\\right[$\n- croissante sur $\\left]0\\,;+\\infty\\right[$\n- décroissante sur $\\left]0\\,;+\\infty\\right[$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(1-(-1)*w)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1+(-1)*w)/2}}",
+							"label": "Signe de la dérivée",
+							"message": "Trouve le signe de $g(x)$ avant $\\alpha$, puis celui de $f'(x)$."
+						},
+						{
+							"answer": "2",
+							"label": "Variations de g",
+							"message": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'(x)$ aussi, donc $f$ change de sens de variation."
+						},
+						{
+							"answer": "3",
+							"label": "Un seul sens",
+							"message": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'(x)$ aussi, donc $f$ change de sens de variation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g(\\alpha)=0$ et $g$ est {{if:w>0|croissante|décroissante}} : $g(x)$ est {{if:w>0|négatif|positif}} avant $\\alpha$ et {{if:w>0|positif|négatif}} après.",
+					"$x^2>0$, donc $f'(x)$ est du signe contraire de $g(x)$.",
+					"$f$ est donc {{if:-1*w>0|décroissante puis croissante|croissante puis décroissante}}."
+				]
+			},
+			"hint": "Cherche le signe de $g(x)$ de chaque côté de $\\alpha$, puis celui de $f'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trouve le signe de $g\\left( x \\right)$ avant $\\alpha$, puis celui de $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Variations de g",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'\\left( x \\right)$ aussi, donc $f$ change de sens de variation."
+			}
+		},
+		{
+			"description": "Un seul sens",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'\\left( x \\right)$ aussi, donc $f$ change de sens de variation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trouve le signe de $g\\left( x \\right)$ avant $\\alpha$, puis celui de $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Variations de g",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'\\left( x \\right)$ aussi, donc $f$ change de sens de variation."
+			}
+		},
+		{
+			"description": "Un seul sens",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'\\left( x \\right)$ aussi, donc $f$ change de sens de variation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la dérivée",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Trouve le signe de $g\\left( x \\right)$ avant $\\alpha$, puis celui de $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Variations de g",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'\\left( x \\right)$ aussi, donc $f$ change de sens de variation."
+			}
+		},
+		{
+			"description": "Un seul sens",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g$ s'annule en $\\alpha$ en changeant de signe : $f'\\left( x \\right)$ aussi, donc $f$ change de sens de variation."
+			}
+		}
+	]
+}

@@ -1,0 +1,153 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Trouver la limite d'une suite convergente : cas 1",
+	"description": "Avec une racine carrée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=\\sqrt{ {{p}}u_n+{{q}} }$. On admet que tous ses termes sont positifs et qu'elle converge.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..7"
+				},
+				{
+					"name": "s",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "eval:r-s"
+				},
+				{
+					"name": "q",
+					"expression": "eval:r*s"
+				}
+			],
+			"conditions": ["r-s >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{s}}",
+							"label": "Solution négative",
+							"message": "Tous les termes sont positifs : la limite ne peut pas être négative."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite $\\ell$ vérifie $\\ell=\\sqrt{ {{p}}\\ell+{{q}} }$, donc $\\ell^2-{{p}}\\ell-{{q}}=0$.",
+					"Les solutions sont ${{r}}$ et $-{{s}}$. Comme $\\ell\\geqslant 0$, $\\ell={{r}}$."
+				]
+			},
+			"hint": "$f$ est continue : quelle équation la limite $\\ell$ vérifie-t-elle ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=0$ et $u_{n+1}=\\sqrt{ {{q}}-{{p}}u_n}$. On admet que tous ses termes sont positifs et qu'elle converge.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..7"
+				},
+				{
+					"name": "p",
+					"expression": "2..3"
+				},
+				{
+					"name": "q",
+					"expression": "eval:r^2+p*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r-p}}",
+							"label": "Solution négative",
+							"message": "Tous les termes sont positifs : la limite ne peut pas être négative."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite $\\ell$ vérifie $\\ell=\\sqrt{ {{q}}-{{p}}\\ell}$, donc $\\ell^2+{{p}}\\ell-{{q}}=0$.",
+					"Les solutions sont ${{r}}$ et ${{eval:-r-p}}$. Comme $\\ell\\geqslant 0$, $\\ell={{r}}$."
+				]
+			},
+			"hint": "$f$ est continue : quelle équation la limite $\\ell$ vérifie-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"s": "2",
+				"p": "3",
+				"q": "10"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative",
+			"variationIndex": 0,
+			"variables": {
+				"r": "5",
+				"s": "2",
+				"p": "3",
+				"q": "10"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les termes sont positifs : la limite ne peut pas être négative."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"p": "2",
+				"q": "24"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution négative",
+			"variationIndex": 1,
+			"variables": {
+				"r": "4",
+				"p": "2",
+				"q": "24"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les termes sont positifs : la limite ne peut pas être négative."
+			}
+		}
+	]
+}

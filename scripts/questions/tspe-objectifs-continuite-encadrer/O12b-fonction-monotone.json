@@ -1,0 +1,328 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-431"
+	},
+	"title": "Trouver le signe d'une fonction à partir de la solution de f(x) = 0 : cas 1",
+	"description": "Fonction strictement monotone.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true,
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x^3+{{p}}x-{{q}}$. On admet que l'équation $f(x)=0$ a une unique solution $\\alpha$.\n\nOn a $f(x){{if:g==1|>|<}}0$ pour $x$ dans :\n\n```choix\n- $\\left]-\\infty\\,;\\alpha\\right[$\n- $\\left]\\alpha\\,;+\\infty\\right[$\n- $\\left]0\\,;+\\infty\\right[$\n- $\\mathbb{R}\\setminus\\left\\{\\alpha\\right\\}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "g",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-g}}",
+							"label": "Sens de variation",
+							"message": "Étudie le sens de variation de $f$ : de ce côté de $\\alpha$, le signe est l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "0 à la place de α",
+							"message": "$f$ s'annule en $\\alpha$, pas en $0$ : le signe change en $\\alpha$."
+						},
+						{
+							"answer": "3",
+							"label": "Même signe partout",
+							"message": "$f$ est strictement monotone : son signe change en $\\alpha$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3x^2+{{p}}>0$ : $f$ est strictement croissante.",
+					"$f(\\alpha)=0$, donc $f(x)<0$ avant $\\alpha$ et $f(x)>0$ après."
+				]
+			},
+			"hint": "Trouve d'abord le sens de variation de $f$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{q}}-{{p}}x-x^3$. On admet que l'équation $f(x)=0$ a une unique solution $\\alpha$.\n\nOn a $f(x){{if:g==1|>|<}}0$ pour $x$ dans :\n\n```choix\n- $\\left]-\\infty\\,;\\alpha\\right[$\n- $\\left]\\alpha\\,;+\\infty\\right[$\n- $\\left]0\\,;+\\infty\\right[$\n- $\\mathbb{R}\\setminus\\left\\{\\alpha\\right\\}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "g",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{g}}",
+							"label": "Sens de variation",
+							"message": "Étudie le sens de variation de $f$ : de ce côté de $\\alpha$, le signe est l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "0 à la place de α",
+							"message": "$f$ s'annule en $\\alpha$, pas en $0$ : le signe change en $\\alpha$."
+						},
+						{
+							"answer": "3",
+							"label": "Même signe partout",
+							"message": "$f$ est strictement monotone : son signe change en $\\alpha$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-{{p}}-3x^2<0$ : $f$ est strictement décroissante.",
+					"$f(\\alpha)=0$, donc $f(x)<0$ après $\\alpha$ et $f(x)>0$ avant."
+				]
+			},
+			"hint": "Trouve d'abord le sens de variation de $f$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^x+{{p}}x-{{q}}$. On admet que l'équation $f(x)=0$ a une unique solution $\\alpha$.\n\nOn a $f(x){{if:g==1|>|<}}0$ pour $x$ dans :\n\n```choix\n- $\\left]-\\infty\\,;\\alpha\\right[$\n- $\\left]\\alpha\\,;+\\infty\\right[$\n- $\\left]0\\,;+\\infty\\right[$\n- $\\mathbb{R}\\setminus\\left\\{\\alpha\\right\\}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "g",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-g}}",
+							"label": "Sens de variation",
+							"message": "Étudie le sens de variation de $f$ : de ce côté de $\\alpha$, le signe est l'autre."
+						},
+						{
+							"answer": "2",
+							"label": "0 à la place de α",
+							"message": "$f$ s'annule en $\\alpha$, pas en $0$ : le signe change en $\\alpha$."
+						},
+						{
+							"answer": "3",
+							"label": "Même signe partout",
+							"message": "$f$ est strictement monotone : son signe change en $\\alpha$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\mathrm{e}^x+{{p}}>0$ : $f$ est strictement croissante.",
+					"$f(\\alpha)=0$, donc $f(x)<0$ avant $\\alpha$ et $f(x)>0$ après."
+				]
+			},
+			"hint": "Trouve d'abord le sens de variation de $f$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"q": "9",
+				"g": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"q": "9",
+				"g": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Étudie le sens de variation de $f$ : de ce côté de $\\alpha$, le signe est l'autre."
+			}
+		},
+		{
+			"description": "0 à la place de α",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"q": "9",
+				"g": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ s'annule en $\\alpha$, pas en $0$ : le signe change en $\\alpha$."
+			}
+		},
+		{
+			"description": "Même signe partout",
+			"variationIndex": 0,
+			"variables": {
+				"p": "4",
+				"q": "9",
+				"g": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : son signe change en $\\alpha$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "9",
+				"g": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "9",
+				"g": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Étudie le sens de variation de $f$ : de ce côté de $\\alpha$, le signe est l'autre."
+			}
+		},
+		{
+			"description": "0 à la place de α",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "9",
+				"g": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ s'annule en $\\alpha$, pas en $0$ : le signe change en $\\alpha$."
+			}
+		},
+		{
+			"description": "Même signe partout",
+			"variationIndex": 1,
+			"variables": {
+				"p": "6",
+				"q": "9",
+				"g": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : son signe change en $\\alpha$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"g": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"g": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Étudie le sens de variation de $f$ : de ce côté de $\\alpha$, le signe est l'autre."
+			}
+		},
+		{
+			"description": "0 à la place de α",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"g": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ s'annule en $\\alpha$, pas en $0$ : le signe change en $\\alpha$."
+			}
+		},
+		{
+			"description": "Même signe partout",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"g": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : son signe change en $\\alpha$."
+			}
+		}
+	]
+}

@@ -1,0 +1,389 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-429"
+	},
+	"title": "Trouver le nombre de solutions dans un tableau de variations : cas 3",
+	"description": "k égal à un extremum.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, {{d}}, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n  {{c}}: {{y}}, {{if:w>0|top|bottom}}\n  {{d}}: {{z}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "d",
+					"expression": "0..5"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "g",
+					"expression": "0|1"
+				},
+				{
+					"name": "y",
+					"expression": "-4..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..7"
+				},
+				{
+					"name": "z",
+					"expression": "eval:y-w*h"
+				},
+				{
+					"name": "k",
+					"expression": "eval:y+g*(z-y)"
+				},
+				{
+					"name": "q",
+					"expression": "eval:c+g*(d-c)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Extremum compté deux fois",
+							"message": "$f$ vaut ${{k}}$ exactement au changement de sens, en $x={{q}}$ : cette solution ne compte qu'une fois."
+						},
+						{
+							"answer": "1",
+							"label": "Autre flèche oubliée",
+							"message": "Une autre flèche passe aussi par la valeur ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{q}})={{k}}$ : ${{q}}$ est une solution, commune à deux flèches.",
+					"{{if:g==0|Sur $\\left[{{d}}\\,;+\\infty\\right[$, $f$ part de ${{z}}$ et passe une fois par ${{k}}$|Sur $\\left]-\\infty\\,;{{c}}\\right]$, $f$ arrive à ${{y}}$ et passe une fois par ${{k}}$}} : une autre solution.",
+					"En tout : $2$."
+				]
+			},
+			"hint": "Traite chaque flèche séparément : ${{k}}$ est-il entre les deux valeurs de la flèche ? Puis additionne."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{L}}, {{if:w>0|bottom|top}}\n  {{c}}: {{k}}, {{if:w>0|top|bottom}}\n  +inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n```\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-4..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-4..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..7"
+				},
+				{
+					"name": "L",
+					"expression": "eval:k-w*h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Extremum compté deux fois",
+							"message": "$f$ vaut ${{k}}$ exactement au changement de sens, en $x={{c}}$ : cette solution ne compte qu'une fois."
+						},
+						{
+							"answer": "0",
+							"label": "Valeur extrême",
+							"message": "La valeur ${{k}}$ est atteinte, en $x={{c}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{k}}$ est le {{if:w>0|maximum|minimum}} de $f$, atteint seulement en $x={{c}}$.",
+					"L'équation a donc exactement $1$ solution."
+				]
+			},
+			"hint": "Traite chaque flèche séparément : ${{k}}$ est-il entre les deux valeurs de la flèche ? Puis additionne."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\left[{{x1}}\\,;{{x4}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{x1}}, {{x2}}, {{x3}}, {{x4}}\n\nvariation: f(x)\n  {{x1}}: {{y1}}, {{if:w>0|bottom|top}}\n  {{x2}}: {{k}}, {{if:w>0|top|bottom}}\n  {{x3}}: {{y3}}, {{if:w>0|bottom|top}}\n  {{x4}}: {{y4}}, {{if:w>0|top|bottom}}\n```\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-6..-4"
+				},
+				{
+					"name": "x2",
+					"expression": "-3..-1"
+				},
+				{
+					"name": "x3",
+					"expression": "0..2"
+				},
+				{
+					"name": "x4",
+					"expression": "3..6"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "k",
+					"expression": "-4..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..5"
+				},
+				{
+					"name": "q",
+					"expression": "3..7"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "y1",
+					"expression": "eval:k-w*p"
+				},
+				{
+					"name": "y3",
+					"expression": "eval:k-w*q"
+				},
+				{
+					"name": "y4",
+					"expression": "eval:y3+w*r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Extremum compté deux fois",
+							"message": "$f$ vaut ${{k}}$ exactement au changement de sens, en $x={{x2}}$ : cette solution ne compte qu'une fois."
+						},
+						{
+							"answer": "3",
+							"label": "Nombre de flèches",
+							"message": "C'est le nombre de flèches : pour chacune, vérifie que ${{k}}$ est entre ses deux valeurs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{x2}})={{k}}$ : ${{x2}}$ est une solution, commune aux deux premières flèches.",
+					"Sur $\\left[{{x3}}\\,;{{x4}}\\right]$, $f$ va de ${{y3}}$ à ${{y4}}$ : elle n'atteint pas ${{k}}$.",
+					"En tout : $1$."
+				]
+			},
+			"hint": "Traite chaque flèche séparément : ${{k}}$ est-il entre les deux valeurs de la flèche ? Puis additionne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"d": "1",
+				"w": "1",
+				"g": "0",
+				"y": "3",
+				"h": "4",
+				"z": "-1",
+				"k": "3",
+				"q": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum compté deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"d": "1",
+				"w": "1",
+				"g": "0",
+				"y": "3",
+				"h": "4",
+				"z": "-1",
+				"k": "3",
+				"q": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ vaut $3$ exactement au changement de sens, en $x = -2$ : cette solution ne compte qu'une fois."
+			}
+		},
+		{
+			"description": "Autre flèche oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-2",
+				"d": "1",
+				"w": "1",
+				"g": "0",
+				"y": "3",
+				"h": "4",
+				"z": "-1",
+				"k": "3",
+				"q": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une autre flèche passe aussi par la valeur $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-2",
+				"w": "-1",
+				"k": "5",
+				"h": "2",
+				"L": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum compté deux fois",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-2",
+				"w": "-1",
+				"k": "5",
+				"h": "2",
+				"L": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ vaut $5$ exactement au changement de sens, en $x = -2$ : cette solution ne compte qu'une fois."
+			}
+		},
+		{
+			"description": "Valeur extrême",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-2",
+				"w": "-1",
+				"k": "5",
+				"h": "2",
+				"L": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur $5$ est atteinte, en $x = -2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-6",
+				"x2": "-1",
+				"x3": "2",
+				"x4": "6",
+				"w": "-1",
+				"k": "3",
+				"p": "2",
+				"q": "7",
+				"r": "1",
+				"y1": "5",
+				"y3": "10",
+				"y4": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum compté deux fois",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-6",
+				"x2": "-1",
+				"x3": "2",
+				"x4": "6",
+				"w": "-1",
+				"k": "3",
+				"p": "2",
+				"q": "7",
+				"r": "1",
+				"y1": "5",
+				"y3": "10",
+				"y4": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ vaut $3$ exactement au changement de sens, en $x = -1$ : cette solution ne compte qu'une fois."
+			}
+		},
+		{
+			"description": "Nombre de flèches",
+			"variationIndex": 2,
+			"variables": {
+				"x1": "-6",
+				"x2": "-1",
+				"x3": "2",
+				"x4": "6",
+				"w": "-1",
+				"k": "3",
+				"p": "2",
+				"q": "7",
+				"r": "1",
+				"y1": "5",
+				"y3": "10",
+				"y4": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de flèches : pour chacune, vérifie que $3$ est entre ses deux valeurs."
+			}
+		}
+	]
+}

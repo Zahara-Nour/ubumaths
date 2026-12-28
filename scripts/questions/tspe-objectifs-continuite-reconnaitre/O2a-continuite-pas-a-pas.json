@@ -1,0 +1,725 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Étudier la continuité en un nombre, pas à pas",
+	"description": "Les deux limites, l'image, puis la conclusion.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}x^2{{q;+}} & \\text{si } x<{{a}}\\\\{{p}}x{{r;+}} & \\text{si } x\\geqslant {{a}}\\end{cases}$$\n\nÀ gauche de ${{a}}$ (pour $x<{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\nÀ droite de ${{a}}$ (pour $x>{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\n$f({{a}})=?$\n\nConclusion :\n\n```choix\nmelanger: non\n- $f$ est continue en ${{a}}$\n- $f$ n'est pas continue en ${{a}}$ : ses limites à gauche et à droite sont différentes\n- $f$ n'est pas continue en ${{a}}$ : ses limites à gauche et à droite sont égales, mais différentes de $f({{a}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..3;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "j",
+					"expression": "0|1"
+				},
+				{
+					"name": "k",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "g",
+					"expression": "eval:a^2+q"
+				},
+				{
+					"name": "d",
+					"expression": "eval:g+j*k"
+				},
+				{
+					"name": "r",
+					"expression": "eval:d-p*a"
+				},
+				{
+					"name": "v",
+					"expression": "eval:d"
+				}
+			],
+			"conditions": ["r != 0", "q != d", "r != g"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Autre expression",
+							"message": "Pour $x<{{a}}$, c'est la première expression qui sert."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "x remplacé par 0",
+							"message": "Remplace $x$ par ${{a}}$, pas par $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{g}}",
+							"label": "Autre expression",
+							"message": "Pour $x>{{a}}$, c'est la deuxième expression qui sert."
+						},
+						{
+							"answer": "{{r}}",
+							"label": "x remplacé par 0",
+							"message": "Remplace $x$ par ${{a}}$, pas par $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{g}}",
+							"label": "Mauvaise ligne",
+							"message": "Cherche la ligne qui contient $x={{a}}$ : son inégalité est large."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:j==0|1|0}}",
+							"label": "Mauvaise conclusion",
+							"message": "À gauche, la limite est ${{g}}$ ; à droite, elle est ${{d}}$ ; et $f({{a}})={{v}}$. Compare ces trois nombres."
+						},
+						{
+							"answer": "{{if:j==2|1|2}}",
+							"label": "Mauvaise raison",
+							"message": "Compare d'abord les deux limites, ${{g}}$ et ${{d}}$, puis $f({{a}})={{v}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche de ${{a}}$, $f(x)=x^2{{q;+}}$ : la limite est ${{a;()}}^2{{q;+}}={{g}}$.",
+					"À droite de ${{a}}$, $f(x)={{p}}x{{r;+}}$ : la limite est ${{p}}\\times {{a;()}}{{r;+}}={{d}}$.",
+					"$x={{a}}$ est dans la deuxième ligne : $f({{a}})={{d}}$.",
+					"{{if:j==0|Les deux limites sont égales à $f({{a}})$ : $f$ est continue en ${{a}}$.|{{if:j==1|Les deux limites sont différentes : $f$ n'est pas continue en ${{a}}$.|Les deux limites sont égales, mais différentes de $f({{a}})$ : $f$ n'est pas continue en ${{a}}$.}}}}"
+				]
+			},
+			"hint": "De chaque côté, choisis l'expression valable, puis remplace $x$ par ${{a}}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}\\mathrm{e}^x{{q;+}} & \\text{si } x\\leqslant 0\\\\{{p}}x{{d;+}} & \\text{si } x>0\\end{cases}$$\n\nÀ gauche de $0$ (pour $x<0$) : $\\displaystyle\\lim_{x\\to 0}f(x)=?$\n\nÀ droite de $0$ (pour $x>0$) : $\\displaystyle\\lim_{x\\to 0}f(x)=?$\n\n$f(0)=?$\n\nConclusion :\n\n```choix\nmelanger: non\n- $f$ est continue en $0$\n- $f$ n'est pas continue en $0$ : ses limites à gauche et à droite sont différentes\n- $f$ n'est pas continue en $0$ : ses limites à gauche et à droite sont égales, mais différentes de $f(0)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "j",
+					"expression": "0|1"
+				},
+				{
+					"name": "k",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "g",
+					"expression": "eval:1+q"
+				},
+				{
+					"name": "d",
+					"expression": "eval:g+j*k"
+				},
+				{
+					"name": "v",
+					"expression": "eval:g"
+				}
+			],
+			"conditions": ["g != 0", "d != 0", "q != d", "p+d != g"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Exponentielle de 0",
+							"message": "$\\mathrm{e}^0=1$, pas $0$."
+						},
+						{
+							"answer": "{{d}}",
+							"label": "Autre expression",
+							"message": "Pour $x<0$, c'est la première expression qui sert."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{g}}",
+							"label": "Autre expression",
+							"message": "Pour $x>0$, c'est la deuxième expression qui sert."
+						},
+						{
+							"answer": "{{eval:p+d}}",
+							"label": "x remplacé par 1",
+							"message": "Remplace $x$ par $0$, pas par $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Mauvaise ligne",
+							"message": "Cherche la ligne qui contient $x=0$ : son inégalité est large."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:j==0|1|0}}",
+							"label": "Mauvaise conclusion",
+							"message": "À gauche, la limite est ${{g}}$ ; à droite, elle est ${{d}}$ ; et $f(0)={{v}}$. Compare ces trois nombres."
+						},
+						{
+							"answer": "{{if:j==2|1|2}}",
+							"label": "Mauvaise raison",
+							"message": "Compare d'abord les deux limites, ${{g}}$ et ${{d}}$, puis $f(0)={{v}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche de $0$, $f(x)=\\mathrm{e}^x{{q;+}}$ : la limite est $\\mathrm{e}^0{{q;+}}={{g}}$.",
+					"À droite de $0$, $f(x)={{p}}x{{d;+}}$ : la limite est ${{d}}$.",
+					"$x=0$ est dans la première ligne : $f(0)={{g}}$.",
+					"{{if:j==0|Les deux limites sont égales à $f(0)$ : $f$ est continue en $0$.|{{if:j==1|Les deux limites sont différentes : $f$ n'est pas continue en $0$.|Les deux limites sont égales, mais différentes de $f(0)$ : $f$ n'est pas continue en $0$.}}}}"
+				]
+			},
+			"hint": "De chaque côté, choisis l'expression valable, puis remplace $x$ par $0$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}x^2{{p;+}}x & \\text{si } x\\neq {{a}}\\\\{{v}} & \\text{si } x={{a}}\\end{cases}$$\n\nÀ gauche de ${{a}}$ (pour $x<{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\nÀ droite de ${{a}}$ (pour $x>{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\n$f({{a}})=?$\n\nConclusion :\n\n```choix\nmelanger: non\n- $f$ est continue en ${{a}}$\n- $f$ n'est pas continue en ${{a}}$ : ses limites à gauche et à droite sont différentes\n- $f$ n'est pas continue en ${{a}}$ : ses limites à gauche et à droite sont égales, mais différentes de $f({{a}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "j",
+					"expression": "0|2"
+				},
+				{
+					"name": "k",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "g",
+					"expression": "eval:a^2+p*a"
+				},
+				{
+					"name": "d",
+					"expression": "eval:g"
+				},
+				{
+					"name": "v",
+					"expression": "eval:g+j*k/2"
+				}
+			],
+			"conditions": ["a+p != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{g}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Image au lieu de la limite",
+							"message": "C'est $f({{a}})$ : pour la limite, sers-toi de l'expression valable quand $x$ est différent de ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Image au lieu de la limite",
+							"message": "C'est $f({{a}})$ : pour la limite, sers-toi de l'expression valable quand $x$ est différent de ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{g}}",
+							"label": "Limite au lieu de l'image",
+							"message": "L'image de ${{a}}$ est donnée par la deuxième ligne."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:j==0|1|0}}",
+							"label": "Mauvaise conclusion",
+							"message": "À gauche, la limite est ${{g}}$ ; à droite, elle est ${{d}}$ ; et $f({{a}})={{v}}$. Compare ces trois nombres."
+						},
+						{
+							"answer": "{{if:j==2|1|2}}",
+							"label": "Mauvaise raison",
+							"message": "Compare d'abord les deux limites, ${{g}}$ et ${{d}}$, puis $f({{a}})={{v}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Des deux côtés de ${{a}}$, $f(x)=x^2{{p;+}}x$ : les deux limites sont ${{a;()}}^2{{p;+}}\\times {{a;()}}={{g}}$.",
+					"La deuxième ligne donne $f({{a}})={{v}}$.",
+					"{{if:j==0|Les deux limites sont égales à $f({{a}})$ : $f$ est continue en ${{a}}$.|{{if:j==1|Les deux limites sont différentes : $f$ n'est pas continue en ${{a}}$.|Les deux limites sont égales, mais différentes de $f({{a}})$ : $f$ n'est pas continue en ${{a}}$.}}}}"
+				]
+			},
+			"hint": "Pour les limites, $x$ se rapproche de ${{a}}$ sans l'atteindre ; pour l'image, lis la ligne où $x={{a}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "2",
+				"g": "4",
+				"d": "6",
+				"r": "8",
+				"v": "6"
+			},
+			"answers": ["4", "6", "6", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre expression (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "2",
+				"g": "4",
+				"d": "6",
+				"r": "8",
+				"v": "6"
+			},
+			"answers": ["6", "6", "6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x<-1$, c'est la première expression qui sert."
+			}
+		},
+		{
+			"description": "x remplacé par 0 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "2",
+				"g": "4",
+				"d": "6",
+				"r": "8",
+				"v": "6"
+			},
+			"answers": ["3", "6", "6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $-1$, pas par $0$."
+			}
+		},
+		{
+			"description": "Autre expression (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "2",
+				"g": "4",
+				"d": "6",
+				"r": "8",
+				"v": "6"
+			},
+			"answers": ["4", "4", "6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x > -1$, c'est la deuxième expression qui sert."
+			}
+		},
+		{
+			"description": "x remplacé par 0 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "2",
+				"g": "4",
+				"d": "6",
+				"r": "8",
+				"v": "6"
+			},
+			"answers": ["4", "8", "6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $-1$, pas par $0$."
+			}
+		},
+		{
+			"description": "Mauvaise ligne (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "2",
+				"g": "4",
+				"d": "6",
+				"r": "8",
+				"v": "6"
+			},
+			"answers": ["4", "6", "4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la ligne qui contient $x = -1$ : son inégalité est large."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "2",
+				"g": "4",
+				"d": "6",
+				"r": "8",
+				"v": "6"
+			},
+			"answers": ["4", "6", "6", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, la limite est $4$ ; à droite, elle est $6$ ; et $f\\left( -1 \\right) = 6$. Compare ces trois nombres."
+			}
+		},
+		{
+			"description": "Mauvaise raison (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "2",
+				"g": "4",
+				"d": "6",
+				"r": "8",
+				"v": "6"
+			},
+			"answers": ["4", "6", "6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare d'abord les deux limites, $4$ et $6$, puis $f\\left( -1 \\right) = 6$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"j": "1",
+				"k": "2",
+				"g": "3",
+				"d": "5",
+				"v": "3"
+			},
+			"answers": ["3", "5", "3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle de 0 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"j": "1",
+				"k": "2",
+				"g": "3",
+				"d": "5",
+				"v": "3"
+			},
+			"answers": ["2", "5", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^0=1$, pas $0$."
+			}
+		},
+		{
+			"description": "Autre expression (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"j": "1",
+				"k": "2",
+				"g": "3",
+				"d": "5",
+				"v": "3"
+			},
+			"answers": ["5", "5", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x < 0$, c'est la première expression qui sert."
+			}
+		},
+		{
+			"description": "Autre expression (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"j": "1",
+				"k": "2",
+				"g": "3",
+				"d": "5",
+				"v": "3"
+			},
+			"answers": ["3", "3", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x > 0$, c'est la deuxième expression qui sert."
+			}
+		},
+		{
+			"description": "x remplacé par 1 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"j": "1",
+				"k": "2",
+				"g": "3",
+				"d": "5",
+				"v": "3"
+			},
+			"answers": ["3", "8", "3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $0$, pas par $1$."
+			}
+		},
+		{
+			"description": "Mauvaise ligne (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"j": "1",
+				"k": "2",
+				"g": "3",
+				"d": "5",
+				"v": "3"
+			},
+			"answers": ["3", "5", "5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la ligne qui contient $x = 0$ : son inégalité est large."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"j": "1",
+				"k": "2",
+				"g": "3",
+				"d": "5",
+				"v": "3"
+			},
+			"answers": ["3", "5", "3", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, la limite est $3$ ; à droite, elle est $5$ ; et $f\\left( 0 \\right) = 3$. Compare ces trois nombres."
+			}
+		},
+		{
+			"description": "Mauvaise raison (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"q": "2",
+				"j": "1",
+				"k": "2",
+				"g": "3",
+				"d": "5",
+				"v": "3"
+			},
+			"answers": ["3", "5", "3", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare d'abord les deux limites, $3$ et $5$, puis $f\\left( 0 \\right) = 3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"p": "-3",
+				"j": "2",
+				"k": "2",
+				"g": "-2",
+				"d": "-2",
+				"v": "0"
+			},
+			"answers": ["-2", "-2", "0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Image au lieu de la limite (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"p": "-3",
+				"j": "2",
+				"k": "2",
+				"g": "-2",
+				"d": "-2",
+				"v": "0"
+			},
+			"answers": ["0", "-2", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 2 \\right)$ : pour la limite, sers-toi de l'expression valable quand $x$ est différent de $2$."
+			}
+		},
+		{
+			"description": "Image au lieu de la limite (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"p": "-3",
+				"j": "2",
+				"k": "2",
+				"g": "-2",
+				"d": "-2",
+				"v": "0"
+			},
+			"answers": ["-2", "0", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 2 \\right)$ : pour la limite, sers-toi de l'expression valable quand $x$ est différent de $2$."
+			}
+		},
+		{
+			"description": "Limite au lieu de l'image (case 3)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"p": "-3",
+				"j": "2",
+				"k": "2",
+				"g": "-2",
+				"d": "-2",
+				"v": "0"
+			},
+			"answers": ["-2", "-2", "-2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'image de $2$ est donnée par la deuxième ligne."
+			}
+		},
+		{
+			"description": "Mauvaise conclusion (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"p": "-3",
+				"j": "2",
+				"k": "2",
+				"g": "-2",
+				"d": "-2",
+				"v": "0"
+			},
+			"answers": ["-2", "-2", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, la limite est $-2$ ; à droite, elle est $-2$ ; et $f\\left( 2 \\right) = 0$. Compare ces trois nombres."
+			}
+		},
+		{
+			"description": "Mauvaise raison (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"p": "-3",
+				"j": "2",
+				"k": "2",
+				"g": "-2",
+				"d": "-2",
+				"v": "0"
+			},
+			"answers": ["-2", "-2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare d'abord les deux limites, $-2$ et $-2$, puis $f\\left( 2 \\right) = 0$."
+			}
+		}
+	]
+}

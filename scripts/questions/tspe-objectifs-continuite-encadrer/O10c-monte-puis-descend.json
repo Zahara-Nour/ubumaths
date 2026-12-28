@@ -1,0 +1,310 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-431"
+	},
+	"title": "Encadrer une solution avec un tableau de valeurs : cas 3",
+	"description": "Fonction qui monte puis descend, solution d'un intervalle donné.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true,
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est continue sur $\\left[0\\,;6\\right]$, strictement croissante sur $\\left[0\\,;4\\right]$ et strictement décroissante sur $\\left[4\\,;6\\right]$. Voici quelques valeurs.\n\n| $x$ | $f(x)$ |\n|---|---|\n| $0$ | ${{eval:0*p+q}}$ |\n| $1$ | ${{eval:5*p+q}}$ |\n| $2$ | ${{eval:16*p+q}}$ |\n| $3$ | ${{eval:27*p+q}}$ |\n| $4$ | ${{eval:32*p+q}}$ |\n| $5$ | ${{eval:25*p+q}}$ |\n| $6$ | ${{eval:0*p+q}}$ |\n\nL'équation $f(x)={{k}}$ a une unique solution $\\alpha$ dans $\\left[0\\,;4\\right]$. L'encadrement de $\\alpha$ le plus précis donné par ce tableau est :\n\n$?<\\alpha<?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9"
+				},
+				{
+					"name": "g",
+					"expression": "2|3|8|10|12|19|22|24|28|30"
+				},
+				{
+					"name": "k",
+					"expression": "eval:p*g+q"
+				},
+				{
+					"name": "j",
+					"expression": "eval:(1+sign(g-5))/2+(1+sign(g-16))/2+(1+sign(g-27))/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(4+(1+sign(25-g))/2)}}",
+							"label": "Autre solution",
+							"message": "C'est l'autre solution de l'équation : ici, $\\alpha$ est dans $\\left[0\\,;4\\right]$."
+						},
+						{
+							"answer": "{{eval:j+1}}",
+							"label": "Encadrement décalé",
+							"message": "C'est la borne de droite : l'encadrement commence une ligne plus haut."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:j+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(4+(1+sign(25-g))/2)+1}}",
+							"label": "Autre solution",
+							"message": "C'est l'autre solution de l'équation : ici, $\\alpha$ est dans $\\left[0\\,;4\\right]$."
+						},
+						{
+							"answer": "{{j}}",
+							"label": "Encadrement décalé",
+							"message": "C'est la borne de gauche : l'encadrement finit une ligne plus bas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $\\left[0\\,;4\\right]$, on ne regarde que les lignes de $x=0$ à $x=4$.",
+					"${{k}}$ y est compris entre deux valeurs qui se suivent, pour $x={{j}}$ et $x={{eval:j+1}}$ : ${{j}}<\\alpha<{{eval:j+1}}$."
+				]
+			},
+			"hint": "Deux solutions en tout : ne garde que les lignes du tableau qui correspondent à l'intervalle donné."
+		},
+		{
+			"statement": "La fonction $f$ est continue sur $\\left[0\\,;6\\right]$, strictement croissante sur $\\left[0\\,;4\\right]$ et strictement décroissante sur $\\left[4\\,;6\\right]$. Voici quelques valeurs.\n\n| $x$ | $f(x)$ |\n|---|---|\n| $0$ | ${{eval:0*p+q}}$ |\n| $1$ | ${{eval:5*p+q}}$ |\n| $2$ | ${{eval:16*p+q}}$ |\n| $3$ | ${{eval:27*p+q}}$ |\n| $4$ | ${{eval:32*p+q}}$ |\n| $5$ | ${{eval:25*p+q}}$ |\n| $6$ | ${{eval:0*p+q}}$ |\n\nL'équation $f(x)={{k}}$ a une unique solution $\\alpha$ dans $\\left[4\\,;6\\right]$. L'encadrement de $\\alpha$ le plus précis donné par ce tableau est :\n\n$?<\\alpha<?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "q",
+					"expression": "-9..9"
+				},
+				{
+					"name": "g",
+					"expression": "2|3|8|10|12|19|22|24|28|30"
+				},
+				{
+					"name": "k",
+					"expression": "eval:p*g+q"
+				},
+				{
+					"name": "j",
+					"expression": "eval:4+(1+sign(25-g))/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((1+sign(g-5))/2+(1+sign(g-16))/2+(1+sign(g-27))/2)}}",
+							"label": "Autre solution",
+							"message": "C'est l'autre solution de l'équation : ici, $\\alpha$ est dans $\\left[4\\,;6\\right]$."
+						},
+						{
+							"answer": "{{eval:j+1}}",
+							"label": "Encadrement décalé",
+							"message": "C'est la borne de droite : l'encadrement commence une ligne plus haut."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:j+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((1+sign(g-5))/2+(1+sign(g-16))/2+(1+sign(g-27))/2)+1}}",
+							"label": "Autre solution",
+							"message": "C'est l'autre solution de l'équation : ici, $\\alpha$ est dans $\\left[4\\,;6\\right]$."
+						},
+						{
+							"answer": "{{j}}",
+							"label": "Encadrement décalé",
+							"message": "C'est la borne de gauche : l'encadrement finit une ligne plus bas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $\\left[4\\,;6\\right]$, on ne regarde que les lignes de $x=4$ à $x=6$.",
+					"${{k}}$ y est compris entre deux valeurs qui se suivent, pour $x={{j}}$ et $x={{eval:j+1}}$ : ${{j}}<\\alpha<{{eval:j+1}}$."
+				]
+			},
+			"hint": "Deux solutions en tout : ne garde que les lignes du tableau qui correspondent à l'intervalle donné."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "1"
+			},
+			"answers": ["1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre solution (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "1"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre solution de l'équation : ici, $\\alpha$ est dans $\\left[0\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Encadrement décalé (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "1"
+			},
+			"answers": ["2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne de droite : l'encadrement commence une ligne plus haut."
+			}
+		},
+		{
+			"description": "Autre solution (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "1"
+			},
+			"answers": ["1", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre solution de l'équation : ici, $\\alpha$ est dans $\\left[0\\,;4\\right]$."
+			}
+		},
+		{
+			"description": "Encadrement décalé (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "1"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne de gauche : l'encadrement finit une ligne plus bas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "5"
+			},
+			"answers": ["5", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre solution (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "5"
+			},
+			"answers": ["1", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre solution de l'équation : ici, $\\alpha$ est dans $\\left[4\\,;6\\right]$."
+			}
+		},
+		{
+			"description": "Encadrement décalé (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "5"
+			},
+			"answers": ["6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne de droite : l'encadrement commence une ligne plus haut."
+			}
+		},
+		{
+			"description": "Autre solution (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "5"
+			},
+			"answers": ["5", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre solution de l'équation : ici, $\\alpha$ est dans $\\left[4\\,;6\\right]$."
+			}
+		},
+		{
+			"description": "Encadrement décalé (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"q": "3",
+				"g": "12",
+				"k": "15",
+				"j": "5"
+			},
+			"answers": ["5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la borne de gauche : l'encadrement finit une ligne plus bas."
+			}
+		}
+	]
+}

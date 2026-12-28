@@ -1,0 +1,317 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > point fixe",
+		"point": "TSPE-427"
+	},
+	"title": "Trouver la limite de f(uₙ) : cas 1",
+	"description": "Exponentielle ou racine carrée d'un quotient.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n=\\dfrac{ {{eval:c*m}}n{{b;+}} }{ {{c}}n+1}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}\\mathrm{e}^{u_n}=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["m != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{m}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Limite de uₙ",
+							"message": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Infini",
+							"message": "$u_n$ a une limite finie : $\\mathrm{e}^{u_n}$ aussi."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{b}} }",
+							"label": "Premier terme",
+							"message": "C'est $\\mathrm{e}^{u_0}$ : on cherche la limite quand $n$ tend vers $+\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac{ {{eval:c*m}} }{ {{c}} }={{m}}$.",
+					"La fonction exponentielle est continue en ${{m}}$ : $\\displaystyle\\lim_{n\\to+\\infty}\\mathrm{e}^{u_n}=\\mathrm{e}^{ {{m}} }$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de $u_n$, puis applique la fonction, qui est continue."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n=\\dfrac{ {{eval:c*m^2}}n{{b;+}} }{ {{c}}n+1}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}\\sqrt{u_n}=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..4"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["b != m^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:m^2}}",
+							"label": "Limite de uₙ",
+							"message": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Infini",
+							"message": "$u_n$ a une limite finie : $\\sqrt{u_n}$ aussi."
+						},
+						{
+							"answer": "\\sqrt{ {{b}} }",
+							"label": "Premier terme",
+							"message": "C'est $\\sqrt{u_0}$ : on cherche la limite quand $n$ tend vers $+\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac{ {{eval:c*m^2}} }{ {{c}} }={{eval:m^2}}$.",
+					"La fonction racine carrée est continue en ${{eval:m^2}}$ : $\\displaystyle\\lim_{n\\to+\\infty}\\sqrt{u_n}=\\sqrt{ {{eval:m^2}} }={{m}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de $u_n$, puis applique la fonction, qui est continue."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n=\\dfrac{ {{a}}n{{b;+}} }{n^2+1}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}\\mathrm{e}^{u_n}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite de uₙ",
+							"message": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Infini",
+							"message": "$u_n$ a une limite finie : $\\mathrm{e}^{u_n}$ aussi."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{b}} }",
+							"label": "Premier terme",
+							"message": "C'est $\\mathrm{e}^{u_0}$ : on cherche la limite quand $n$ tend vers $+\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur a le plus grand degré : $\\displaystyle\\lim_{n\\to+\\infty}u_n=0$.",
+					"La fonction exponentielle est continue en $0$ : $\\displaystyle\\lim_{n\\to+\\infty}\\mathrm{e}^{u_n}=\\mathrm{e}^0=1$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de $u_n$, puis applique la fonction, qui est continue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "-3",
+				"b": "5"
+			},
+			"answers": ["\\mathrm{e}^{ -3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de uₙ",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "-3",
+				"b": "5"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+			}
+		},
+		{
+			"description": "Infini",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "-3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u_n$ a une limite finie : $\\mathrm{e}^{u_n}$ aussi."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2",
+				"m": "-3",
+				"b": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\mathrm{e}^{u_0}$ : on cherche la limite quand $n$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"m": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de uₙ",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"m": "3",
+				"b": "5"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+			}
+		},
+		{
+			"description": "Infini",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"m": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u_n$ a une limite finie : $\\sqrt{u_n}$ aussi."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"m": "3",
+				"b": "5"
+			},
+			"answers": ["\\sqrt{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\sqrt{u_0}$ : on cherche la limite quand $n$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de uₙ",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+			}
+		},
+		{
+			"description": "Infini",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u_n$ a une limite finie : $\\mathrm{e}^{u_n}$ aussi."
+			}
+		},
+		{
+			"description": "Premier terme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\mathrm{e}^{u_0}$ : on cherche la limite quand $n$ tend vers $+\\infty$."
+			}
+		}
+	]
+}
