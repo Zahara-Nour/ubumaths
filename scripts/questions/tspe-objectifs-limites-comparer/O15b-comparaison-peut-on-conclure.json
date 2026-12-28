@@ -1,0 +1,347 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > comparaison et encadrement",
+		"point": "TSPE-582"
+	},
+	"title": "Trouver une limite infinie par comparaison : cas 2",
+	"description": "L'inégalité permet-elle de conclure ?",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\geqslant {{a}}x^{ {{n}} }+{{b}}$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "$f(x)$ est au-dessus d'une expression qui tend vers $+\\infty$."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de conclusion",
+							"message": "$f(x)$ est au-dessus d'une expression qui tend vers $+\\infty$ : elle est poussée vers le haut."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est au-dessus d'une expression qui tend vers $+\\infty$ : $f(x)$ tend aussi vers $+\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de l'autre membre. $f(x)$ est-il au-dessus ou au-dessous ?"
+		},
+		{
+			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\leqslant {{b}}-{{a}}x^{ {{n}} }$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "$f(x)$ est au-dessous d'une expression qui tend vers $-\\infty$."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de conclusion",
+							"message": "$f(x)$ est au-dessous d'une expression qui tend vers $-\\infty$ : elle est poussée vers le bas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est au-dessous d'une expression qui tend vers $-\\infty$ : $f(x)$ tend aussi vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de l'autre membre. $f(x)$ est-il au-dessus ou au-dessous ?"
+		},
+		{
+			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\leqslant {{a}}x^{ {{n}} }+{{b}}$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "$f(x)$ est au-dessous d'une expression qui tend vers $+\\infty$ : rien ne l'oblige à la suivre."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "L'autre membre tend vers $+\\infty$, pas vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est au-dessous d'une expression qui tend vers $+\\infty$ : rien ne l'oblige à la suivre. On ne peut pas conclure."
+				]
+			},
+			"hint": "Cherche la limite de l'autre membre. $f(x)$ est-il au-dessus ou au-dessous ?"
+		},
+		{
+			"statement": "Une fonction $f$ vérifie, pour tout réel $x>0$ :\n\n$$f(x)\\geqslant {{b}}-{{a}}x^{ {{n}} }$$\n\nQuand $x$ tend vers $+\\infty$ :\n\n```choix\nmelanger: non\n- $f(x)$ tend vers $+\\infty$\n- $f(x)$ tend vers $-\\infty$\n- on ne peut pas conclure\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2|3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Vers +∞",
+							"message": "L'autre membre tend vers $-\\infty$, pas vers $+\\infty$."
+						},
+						{
+							"answer": "1",
+							"label": "Vers −∞",
+							"message": "$f(x)$ est au-dessus d'une expression qui tend vers $-\\infty$ : rien ne l'oblige à la suivre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est au-dessus d'une expression qui tend vers $-\\infty$ : rien ne l'oblige à la suivre. On ne peut pas conclure."
+				]
+			},
+			"hint": "Cherche la limite de l'autre membre. $f(x)$ est-il au-dessus ou au-dessous ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est au-dessus d'une expression qui tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Pas de conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est au-dessus d'une expression qui tend vers $+\\infty$ : elle est poussée vers le haut."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est au-dessous d'une expression qui tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Pas de conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est au-dessous d'une expression qui tend vers $-\\infty$ : elle est poussée vers le bas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est au-dessous d'une expression qui tend vers $+\\infty$ : rien ne l'oblige à la suivre."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'autre membre tend vers $+\\infty$, pas vers $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vers +∞",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'autre membre tend vers $-\\infty$, pas vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Vers −∞",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( x \\right)$ est au-dessus d'une expression qui tend vers $-\\infty$ : rien ne l'oblige à la suivre."
+			}
+		}
+	]
+}

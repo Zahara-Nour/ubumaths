@@ -1,0 +1,346 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > opérations",
+		"point": "TSPE-401"
+	},
+	"title": "Trouver la limite d'une fonction par opérations : cas 3",
+	"description": "Quotient.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}} }{x^2+{{b}}}$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Limite du dénominateur",
+							"message": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+						},
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "x remplacé par 0",
+							"message": "C'est $f(0)$ : ici, $x$ devient très grand en valeur absolue."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur tend vers $+\\infty$ et le numérateur est constant.",
+					"Par quotient, $f(x)$ tend vers $0$."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis celle du dénominateur."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie pour $x$ assez grand en valeur absolue par $f(x)=\\dfrac{ {{a}}+\\frac{1}{x} }{ {{b}}-\\frac{1}{x^2} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Dénominateur oublié",
+							"message": "Le dénominateur a aussi une limite."
+						},
+						{
+							"answer": "0",
+							"label": "Constantes oubliées",
+							"message": "Seuls les termes divisés par $x$ ou $x^2$ tendent vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur tend vers ${{a}}$ et le dénominateur vers ${{b}}$.",
+					"Par quotient, $f(x)$ tend vers ${{eval:a/b}}$."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis celle du dénominateur."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{k}}x^{ {{n}} } }{\\mathrm{e}^{x}}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k*(-1)^n>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissances comparées",
+							"message": "En $-\\infty$, $\\mathrm{e}^x$ se rapproche de $0$ : on divise par un nombre très petit."
+						},
+						{
+							"answer": "{{if:k*(-1)^n>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Cherche le signe du numérateur quand $x$ est négatif ; le dénominateur est positif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, le numérateur tend vers ${{if:k*(-1)^n>0|+\\infty|-\\infty}}$ et $\\mathrm{e}^x$ tend vers $0$ en restant positif.",
+					"Par quotient, $f(x)$ tend vers ${{if:k*(-1)^n>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis celle du dénominateur."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie pour $x$ assez grand en valeur absolue par $f(x)=\\dfrac{ {{b}}-x }{ {{a}}+\\frac{1}{x} }$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-u*a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-u*a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Cherche la limite de ${{b}}-x$, puis regarde le signe de ${{a}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient inversé",
+							"message": "C'est le numérateur qui a une limite infinie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur tend vers ${{if:u>0|-\\infty|+\\infty}}$ et le dénominateur vers ${{a}}$, qui est {{if:a>0|positif|négatif}}.",
+					"Par quotient, $f(x)$ tend vers ${{if:-u*a>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis celle du dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite du dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+			}
+		},
+		{
+			"description": "x remplacé par 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"u": "1"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$ : ici, $x$ devient très grand en valeur absolue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"u": "1"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dénominateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"u": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur a aussi une limite."
+			}
+		},
+		{
+			"description": "Constantes oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seuls les termes divisés par $x$ ou $x^2$ tendent vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, $\\mathrm{e}^x$ se rapproche de $0$ : on divise par un nombre très petit."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe du numérateur quand $x$ est négatif ; le dénominateur est positif."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"b": "5",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"b": "5",
+				"u": "1"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la limite de $5 - x$, puis regarde le signe de $-3$."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"b": "5",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le numérateur qui a une limite infinie."
+			}
+		}
+	]
+}

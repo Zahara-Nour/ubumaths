@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > croissances comparées",
+		"point": "TSPE-580"
+	},
+	"title": "Trouver une limite avec exponentielle et puissance : cas 2",
+	"description": "Quotient.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{k}}\\mathrm{e}^{x} }{x^{ {{n}} }}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "L'exponentielle l'emporte : regarde le signe de ${{k}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle l'emporte sur les puissances de $x$, et elle est au numérateur."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Simplification abusive",
+							"message": "L'exponentielle et la puissance ne se simplifient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La forme est $\\dfrac{\\infty}{\\infty}$. Par croissances comparées, $\\dfrac{\\mathrm{e}^x}{x^{ {{n}} }}$ tend vers $+\\infty$.",
+					"On multiplie par ${{k}}$ : la limite est ${{if:k>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Y a-t-il une forme indéterminée ? Si oui, l'exponentielle l'emporte sur les puissances de $x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{k}}x^{ {{n}} } }{\\mathrm{e}^{x}}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|+\\infty|-\\infty}}",
+							"label": "Puissance qui gagne",
+							"message": "L'exponentielle l'emporte sur les puissances de $x$, et elle est au dénominateur."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Simplification abusive",
+							"message": "L'exponentielle et la puissance ne se simplifient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La forme est $\\dfrac{\\infty}{\\infty}$. L'exponentielle l'emporte sur $x^{ {{n}} }$.",
+					"Elle est au dénominateur : la limite est $0$."
+				]
+			},
+			"hint": "Y a-t-il une forme indéterminée ? Si oui, l'exponentielle l'emporte sur les puissances de $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte : regarde le signe de $-3$."
+			}
+		},
+		{
+			"description": "Puissance qui gagne",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte sur les puissances de $x$, et elle est au numérateur."
+			}
+		},
+		{
+			"description": "Simplification abusive",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle et la puissance ne se simplifient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance qui gagne",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle l'emporte sur les puissances de $x$, et elle est au dénominateur."
+			}
+		},
+		{
+			"description": "Simplification abusive",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle et la puissance ne se simplifient pas."
+			}
+		}
+	]
+}

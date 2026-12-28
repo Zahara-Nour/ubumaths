@@ -1,0 +1,568 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > formes indéterminées",
+		"point": "TSPE-583"
+	},
+	"title": "Trouver la limite d'un polynôme en l'infini",
+	"description": "Limites en −∞ et en +∞.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^3{{b;+}}x^2{{c;+}}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:s*m"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-s*n"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*(-1)^3>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a*(-1)^3>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Le terme de plus haut degré décide : cherche son signe quand $x$ est négatif."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Le terme de plus haut degré devient très grand en valeur absolue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Le terme de plus haut degré décide : regarde son coefficient."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Le terme de plus haut degré devient très grand en valeur absolue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme de plus haut degré est ${{a}}x^3$. On factorise par $x^3$ : la parenthèse tend vers ${{a}}$.",
+					"$x^3$ tend vers $-\\infty$ en $-\\infty$ et vers $+\\infty$ en $+\\infty$ ; on multiplie par ${{a}}$, qui est {{if:a>0|positif|négatif}}."
+				]
+			},
+			"hint": "En l'infini, c'est le terme de plus haut degré qui l'emporte : factorise par lui."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{b}}x^2{{a;+}}x^3{{c;+}}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:s*m"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-s*n"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*(-1)^3>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a*(-1)^3>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Le terme de plus haut degré décide : cherche son signe quand $x$ est négatif."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Le terme de plus haut degré devient très grand en valeur absolue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Le terme de plus haut degré décide : regarde son coefficient."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Le terme de plus haut degré devient très grand en valeur absolue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme de plus haut degré est ${{a}}x^3$. On factorise par $x^3$ : la parenthèse tend vers ${{a}}$.",
+					"$x^3$ tend vers $-\\infty$ en $-\\infty$ et vers $+\\infty$ en $+\\infty$ ; on multiplie par ${{a}}$, qui est {{if:a>0|positif|négatif}}."
+				]
+			},
+			"hint": "En l'infini, c'est le terme de plus haut degré qui l'emporte : factorise par lui."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{b}}x{{a;+}}x^2$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*(-1)^2>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a*(-1)^2>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Le terme de plus haut degré décide : cherche son signe quand $x$ est négatif."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Le terme de plus haut degré devient très grand en valeur absolue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Le terme de plus haut degré décide : regarde son coefficient."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Le terme de plus haut degré devient très grand en valeur absolue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme de plus haut degré est ${{a}}x^2$. On factorise par $x^2$ : la parenthèse tend vers ${{a}}$.",
+					"$x^2$ tend vers $+\\infty$ en $-\\infty$ et vers $+\\infty$ en $+\\infty$ ; on multiplie par ${{a}}$, qui est {{if:a>0|positif|négatif}}."
+				]
+			},
+			"hint": "En l'infini, c'est le terme de plus haut degré qui l'emporte : factorise par lui."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}{{b;+}}x^3{{a;+}}x^4$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a*(-1)^4>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a*(-1)^4>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Le terme de plus haut degré décide : cherche son signe quand $x$ est négatif."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Le terme de plus haut degré devient très grand en valeur absolue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Le terme de plus haut degré décide : regarde son coefficient."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Le terme de plus haut degré devient très grand en valeur absolue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme de plus haut degré est ${{a}}x^4$. On factorise par $x^4$ : la parenthèse tend vers ${{a}}$.",
+					"$x^4$ tend vers $+\\infty$ en $-\\infty$ et vers $+\\infty$ en $+\\infty$ ; on multiplie par ${{a}}$, qui est {{if:a>0|positif|négatif}}."
+				]
+			},
+			"hint": "En l'infini, c'est le terme de plus haut degré qui l'emporte : factorise par lui."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré décide : cherche son signe quand $x$ est négatif."
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré devient très grand en valeur absolue."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré décide : regarde son coefficient."
+			}
+		},
+		{
+			"description": "Limite nulle (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré devient très grand en valeur absolue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré décide : cherche son signe quand $x$ est négatif."
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré devient très grand en valeur absolue."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré décide : regarde son coefficient."
+			}
+		},
+		{
+			"description": "Limite nulle (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "5",
+				"c": "1",
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré devient très grand en valeur absolue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré décide : cherche son signe quand $x$ est négatif."
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré devient très grand en valeur absolue."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré décide : regarde son coefficient."
+			}
+		},
+		{
+			"description": "Limite nulle (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-3",
+				"b": "5"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré devient très grand en valeur absolue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré décide : cherche son signe quand $x$ est négatif."
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré devient très grand en valeur absolue."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré décide : regarde son coefficient."
+			}
+		},
+		{
+			"description": "Limite nulle (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-3",
+				"b": "5",
+				"c": "2"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme de plus haut degré devient très grand en valeur absolue."
+			}
+		}
+	]
+}

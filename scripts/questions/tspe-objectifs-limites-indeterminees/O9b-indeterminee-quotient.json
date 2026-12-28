@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > opérations",
+		"point": "TSPE-401"
+	},
+	"title": "Reconnaître une forme indéterminée (fonctions) : cas 2",
+	"description": "Quotients.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Chaque expression définit une fonction $f$. Coche celles dont la limite en $+\\infty$ est une forme indéterminée.\n\n```choix\nplusieurs: oui\n- $\\dfrac{x^2+{{a}}}{ {{b}}x+1}$\n- $\\dfrac{\\mathrm{e}^x}{x^2}$\n- $\\dfrac{ {{a}} }{x^2+{{b}}}$\n- $\\dfrac{\\mathrm{e}^{-x} }{x+{{b}}}$\n- $\\dfrac{x+{{a}}}{\\mathrm{e}^{-x}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre sur l'infini",
+							"message": "Un nombre divisé par l'infini tend vers $0$ : on sait conclure."
+						},
+						{
+							"answer": "3",
+							"label": "Zéro sur l'infini",
+							"message": "Zéro divisé par l'infini tend vers $0$ : on sait conclure."
+						},
+						{
+							"answer": "4",
+							"label": "Infini sur zéro",
+							"message": "Un infini divisé par un nombre proche de $0$ reste infini : on sait conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{x^2+{{a}}}{ {{b}}x+1}$ et $\\dfrac{\\mathrm{e}^x}{x^2}$ sont de la forme $\\dfrac{\\infty}{\\infty}$.",
+					"Les autres se calculent par opérations."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau. Quatre cas sont indéterminés : $\\infty-\\infty$, $0\\times\\infty$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac{0}{0}$."
+		},
+		{
+			"statement": "Chaque expression définit une fonction $f$. Coche celles dont la limite en ${{a}}$ est une forme indéterminée.\n\n```choix\nplusieurs: oui\n- $\\dfrac{x^2-{{eval:a^2}}}{x-{{a}}}$\n- $\\dfrac{x-{{a}}}{x^2-{{a}}x}$\n- $\\dfrac{x+{{b}}}{\\left(x-{{a}}\\right)^2}$\n- $\\dfrac{x-{{a}}}{x+{{b}}}$\n- $\\dfrac{x+{{a}}}{x+{{b}}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombre sur zéro",
+							"message": "Un nombre non nul divisé par un nombre proche de $0$ donne une limite infinie : on sait conclure."
+						},
+						{
+							"answer": "3",
+							"label": "Zéro sur un nombre",
+							"message": "Zéro divisé par un nombre non nul donne $0$ : on sait conclure."
+						},
+						{
+							"answer": "4",
+							"label": "Aucune limite nulle",
+							"message": "Ni le numérateur ni le dénominateur ne tend vers $0$ : on sait conclure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers ${{a}}$, $\\dfrac{x^2-{{eval:a^2}}}{x-{{a}}}$ et $\\dfrac{x-{{a}}}{x^2-{{a}}x}$, sont de la forme $\\dfrac{0}{0}$.",
+					"Les autres se calculent par opérations."
+				]
+			},
+			"hint": "Remplace $x$ par ${{a}}$ au numérateur, puis au dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre sur l'infini",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre divisé par l'infini tend vers $0$ : on sait conclure."
+			}
+		},
+		{
+			"description": "Zéro sur l'infini",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Zéro divisé par l'infini tend vers $0$ : on sait conclure."
+			}
+		},
+		{
+			"description": "Infini sur zéro",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un infini divisé par un nombre proche de $0$ reste infini : on sait conclure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre sur zéro",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre non nul divisé par un nombre proche de $0$ donne une limite infinie : on sait conclure."
+			}
+		},
+		{
+			"description": "Zéro sur un nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Zéro divisé par un nombre non nul donne $0$ : on sait conclure."
+			}
+		},
+		{
+			"description": "Aucune limite nulle",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ni le numérateur ni le dénominateur ne tend vers $0$ : on sait conclure."
+			}
+		}
+	]
+}
