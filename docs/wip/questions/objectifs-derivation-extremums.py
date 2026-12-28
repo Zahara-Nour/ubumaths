@@ -205,7 +205,7 @@ modele('O29a-position-relative-second-degre', 'Étudier la position relative de 
                                      err(dehors('{{eval:-s}}', '{{eval:-r}}'), 'Signes', M_SIR)]))],
           [DIF, "Il est {{if:a>0|positif|négatif}} à l'extérieur de ses racines : $\\mathcal{C}_f$ est strictement {{if:a>0|au-dessus|au-dessous}} de $\\mathcal{C}_g$ sur $]-\\infty\\,;{{r}}[\\cup]{{s}}\\,;+\\infty[$."], H29,
           {'a': 2, 'r': 1, 'd': 2, 's': 3, 'l': 1, 'c': 2}, [']-\\infty;1[\\cup]3;+\\infty['],
-          {0: [']1;3[', ']-\\infty;1]\\cup[3;+\\infty[', ']-\\infty;-3[\\cup]-1;+\\infty[']}, CD)], level=2, delay=150)
+          {0: [']1;3[', ']-\\infty;1]\\cup[3;+\\infty[', ']-\\infty;-3[\\cup]-1;+\\infty[']}, CD)], noeud=POS, level=2, delay=150)
 AUD, AUS = ']{{r}};0[\\cup]{{s}};+\\infty[', ']-\\infty;{{r}}[\\cup]0;{{s}}['
 CV = [X, var('r', '-4..-1'), var('s', '1..4'), var('l', '1..4;±')]
 FC = COURBES % ('{{eval:x^3+(l+r*s)*x}}', '{{eval:(r+s)*x^2+l*x}}')
@@ -221,4 +221,4 @@ modele('O29b-position-relative-degre-trois', 'Étudier la position relative de d
         V(FC + OU % 'au-dessous', CV,
           [inter(case(AUS, [err(AUD, 'Position contraire', M_CONT), err(']-\\infty;{{r}}]\\cup[0;{{s}}]', 'Bornes incluses', M_STR), err(']{{r}};{{s}}[', 'Zéro oublié', M_ZERO)]))],
           [FACT, TABL, '$\\mathcal{C}_f$ est strictement au-dessous de $\\mathcal{C}_g$ sur $]-\\infty\\,;{{r}}[\\cup]0\\,;{{s}}[$.'], 'Étudie le signe de $f(x)-g(x)$ : mets $x$ en facteur.',
-          {'r': -1, 's': 2, 'l': 3}, [']-\\infty;-1[\\cup]0;2['], {0: [']-1;0[\\cup]2;+\\infty[', ']-\\infty;-1]\\cup[0;2]', ']-1;2[']}, CC)], level=3, delay=210)
+          {'r': -1, 's': 2, 'l': 3}, [']-\\infty;-1[\\cup]0;2['], {0: [']-1;0[\\cup]2;+\\infty[', ']-\\infty;-1]\\cup[0;2]', ']-1;2[']}, CC)], noeud=POS, level=3, delay=210)
