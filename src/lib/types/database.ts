@@ -19251,6 +19251,7 @@ export type Database = {
 				Returns: boolean;
 			};
 			hidden_assessment_worksheets: { Args: { p_ids: string[] }; Returns: string[] };
+			i_have_full_access: { Args: Record<PropertyKey, never>; Returns: boolean };
 			increment_rate_limit: { Args: { p_expires_at: string; p_key: string }; Returns: number };
 			initialize_default_categories: { Args: { p_class_id: string }; Returns: undefined };
 			insert_tutor_messages: {

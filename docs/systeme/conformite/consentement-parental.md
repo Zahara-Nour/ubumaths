@@ -351,6 +351,9 @@ Migration `20261014110000_lecture_seule_garde_base` :
   Démineur (migrations `20261227095315`, `20261227102045` et `20261227105214`, test
   `tests/integration/classements-ecole-consentement.test.ts`). **Les deux doivent rester
   identiques** ; changer l'une, c'est changer l'autre.
+- `i_have_full_access()` — la même règle pour le compte connecté lui-même, utilisable dans une policy.
+  Elle ferme les parties d'un tournoi de démineur, donc son classement (migration `20261228060220`, test
+  `tests/integration/classement-tournois-consentement.test.ts`).
 - Trigger `guard_read_only_author_trg` (BEFORE INSERT, fonction `guard_read_only_author`) sur 11
   tables. Il regarde l'**auteur** de la ligne et lève `42501` « Consentement parental requis » :
   `messages`, `private_messages`, `marketplace_chat_messages` (`sender_id`) ;

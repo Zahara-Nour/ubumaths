@@ -1428,7 +1428,8 @@ remplace et retire (`20261225075851`, règles de la prod).
 
 Le solde vit dans `profiles.gidouilles` / `vip_cards`. L'élève lit ses propres traces, le professeur
 celles de tous les élèves ; les classements passent par `game_leaderboard`, borné à l'école
-et fermé, comme `minesweeper_scoped_leaderboard`, à un élève sans consentement parental valide (`20261227105214`)
+et fermé, comme `minesweeper_scoped_leaderboard`, à un élève sans consentement parental valide (`20261227105214`) ; tournois : vue
+`minesweeper_tournament_standings`, même règle, nom réservé au prof et à l'admin (`20261228060220`)
 (énigmes : `riddle_school_leaderboard` : rang, identifiant, prénom, gidouilles et nombre d'énigmes réussies, des
 seuls élèves de l'école qui ont tenté une énigme, migration `20261015090800` ; Comptes du jour :
 `comptes_school_leaderboard` : rang, prénom, nombre de Comptes du jour réussis dans le mois de

@@ -343,19 +343,27 @@
 					></span>
 				{/if}
 			</h2>
-			<Badge variant="outline" class="px-3 py-1">
-				{standings.length} participant{standings.length !== 1 ? 's' : ''}
-			</Badge>
+			{#if !data.consentRequired}
+				<Badge variant="outline" class="px-3 py-1">
+					{standings.length} participant{standings.length !== 1 ? 's' : ''}
+				</Badge>
+			{/if}
 		</div>
 
-		<div class={cn(isRefreshingStandings && 'opacity-50 transition-opacity')}>
-			<TournamentLeaderboard
-				{standings}
-				currentUserId={data.currentUserId}
-				maxRows={20}
-				isCompleted={isTournamentEnded}
-				podiumRewards={tournament.podium_rewards}
-			/>
-		</div>
+		{#if data.consentRequired}
+			<p class="text-muted-foreground">
+				Consentement parental requis pour voir le classement. Voir avec l’enseignant.
+			</p>
+		{:else}
+			<div class={cn(isRefreshingStandings && 'opacity-50 transition-opacity')}>
+				<TournamentLeaderboard
+					{standings}
+					currentUserId={data.currentUserId}
+					maxRows={20}
+					isCompleted={isTournamentEnded}
+					podiumRewards={tournament.podium_rewards}
+				/>
+			</div>
+		{/if}
 	</div>
 </div>

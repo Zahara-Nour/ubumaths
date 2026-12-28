@@ -289,7 +289,7 @@ export interface TournamentStanding {
 	tournament_id: string | null;
 	student_id: string | null;
 	firstname: string | null;
-	lastname: string | null;
+	lastname: string | null; // null pour un élève : réservé au prof et à l'admin
 	games_won: number | null;
 	average_score: number | null; // Average score from top X games
 	average_3bvs?: number | null; // Average 3BV/s efficiency
