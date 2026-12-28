@@ -9,9 +9,9 @@ status: étape 2, les deux paquets de chaque objectif, groupe par groupe
 ## Reprendre ici
 
 - **État** : liste de 23 objectifs validée par David le 2026-12-28. Étape 2 : paquets de « Composer et dériver » validés le
-  même jour (13 modèles à créer) ; « Étudier une fonction » en cours d'inventaire.
-- **En attente de David** : rien tant que les paquets de « Étudier une fonction » ne lui sont pas proposés.
-- **Prochaine action** : proposer les paquets de « Étudier une fonction » (objectifs 7 à 10).
+  même jour (13 modèles à créer) ; paquets de « Étudier une fonction » proposés (9 à créer).
+- **En attente de David** : la validation des paquets de « Étudier une fonction ».
+- **Prochaine action** : après son accord, l'inventaire et les paquets de « Étudier la convexité par le calcul ».
 - **Pièges** : le logarithme, sinus et cosinus arrivent plus tard dans l'année ; beaucoup de modèles servent aussi à la
   Terminale complémentaire, ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-convexite`, branche `feat/objectifs-tspe-convexite`.
@@ -121,3 +121,23 @@ v9), `f52b93c4` (v3, v4), `9eec2c3e` (v4).
 Niveaux : `48a87e2f`, `fda3dc0b` et `1da5e8f9` n'ont que le niveau Tle complémentaires (`48a87e2f` est déjà dans deux séries
 du chapitre) ; `2f0add65` n'a que la 1re spé (déjà dans une « Préparation » de Tle spé). `8b599a53` sert aussi à des séries de
 Tle complémentaires. Tous repris tels quels.
+
+**Étudier une fonction : proposé, pas encore validé.** 9 modèles à créer, 22 en tout. `74d73d4e` écarté : sa v1 demande ln a.
+
+7. Signe de la dérivée d'une fonction composée
+   - M'entraîner : `04493ccf`, `9a04eb9f`.
+   - Me tester, à créer, f donnée, tableau de signes de f′(x) à compléter : le signe ne dépend que de u′(x) (exponentielle,
+     racine carrée) ; il dépend aussi de u(x) (puissance paire d'une fonction qui s'annule).
+8. Tableau de variations d'une fonction composée
+   - M'entraîner : `1a82084b`, `f61ddbbb`.
+   - Me tester : `1a82084b` tel quel, sans indice ; à créer : produit (ax + b)e^(kx).
+9. Tableau complet, limites comprises
+   - M'entraîner : `ba9f0b21`.
+   - Me tester, à créer : exponentielle d'un trinôme ; produit avec e^(−kx), dont une limite par croissances comparées ;
+     fonction monotone de limites finies, comme a / (1 + b e^(−x)).
+10. Signe d'une dérivée à l'aide d'une fonction auxiliaire
+    - M'entraîner, à créer : étudier g pas à pas, puis en déduire le signe de f′ ; et les deux modèles neufs de « Me tester ».
+    - Me tester, à créer, tableau de variations de g donné : g garde le même signe ; g s'annule une fois, en un nombre donné
+      (le théorème des valeurs intermédiaires vient au chapitre suivant).
+
+Niveaux : `ba9f0b21` n'a que le niveau Tle complémentaires ; `9a04eb9f` et `f61ddbbb` n'ont que la 1re spé. Repris tels quels.
