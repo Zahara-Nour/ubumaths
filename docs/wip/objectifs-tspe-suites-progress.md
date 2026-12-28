@@ -8,9 +8,9 @@ status: étape 1 validée ; étape 2, les paquets, en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours, aucun paquet validé.
-- **Prochaine action** : proposer les deux paquets du groupe « Raisonner par récurrence », puis les quatre autres groupes.
-- **En attente de David** : rien.
+- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets du 1er groupe proposés.
+- **Prochaine action** : après la validation du 1er groupe, proposer « Calculer une limite », puis les trois autres.
+- **En attente de David** : la validation des paquets « Raisonner par récurrence ».
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -89,3 +89,37 @@ adjacentes, récurrence d'ordre 2, Newton, Héron). Les séries « Algorithmes �
 
 Laissés à un autre chapitre : `ℓ = f(ℓ)` et l'image d'une suite convergente (427, 432, « continuité ») ; croissances
 comparées (576, « limites de fonctions »).
+
+## Étape 2 : les deux paquets
+
+(vN = variation N)
+
+**Raisonner par récurrence : proposé le 2026-12-28, à valider.** 22 modèles à créer. Les modèles repris ne servent
+qu'en Tle spé, dans ce chapitre.
+
+1. Initialiser au bon rang
+   - M'entraîner : `9f7a0091`.
+   - Me tester, à créer : rang annoncé par l'énoncé (n ≥ 1, n ≥ 2…), avec le calcul à ce rang ; premier rang à trouver,
+     pour une inégalité fausse aux premiers rangs ; hérédité vraie mais initialisation fausse, que conclure.
+2. Écrire la propriété au rang k + 1
+   - M'entraîner : `618d795c`, `c9a2bbec`, et le modèle neuf « formule ».
+   - Me tester, à créer : formule de uₙ ; somme (dernier terme et résultat) ; inégalité.
+3. Hérédité, formule d'une suite
+   - M'entraîner : `535f9f8e`.
+   - Me tester, à créer : uₙ₊₁ = a uₙ + b ; uₙ₊₁ = uₙ + une expression de n ; relation avec un quotient.
+4. Hérédité, formule d'une somme
+   - M'entraîner : `c9a2bbec`, et un modèle neuf guidé, du terme ajouté à la forme factorisée.
+   - Me tester, à créer : somme d'entiers ou de carrés ; somme de puissances ; somme de fractions.
+5. Hérédité, encadrement ou sens de variation
+   - M'entraîner : `d1aee0b9`, `ff120ec5`.
+   - Me tester, à créer : encadrement avec une fonction croissante ; uₙ₊₁ = a uₙ + b avec a > 0 ; avec a < 0 (l'ordre
+     change) ; sens de variation (de uₖ ≤ uₖ₊₁ à uₖ₊₁ ≤ uₖ₊₂).
+6. Hérédité, divisibilité
+   - M'entraîner : `2e08ee45`.
+   - Me tester, à créer : aⁿ − 1 ; différence de deux puissances ; expression du type n³ − n.
+7. Démonstration à remettre dans l'ordre
+   - M'entraîner : `15be2464`.
+   - Me tester, à créer, hérédité découpée en plusieurs étapes : inégalité ; divisibilité.
+
+`495d24d5` (récurrence ou calcul direct ?) et `11afe257` (vrai ou faux) ne sont dans aucun paquet : ils restent dans les
+séries Méthodes et Cours.
