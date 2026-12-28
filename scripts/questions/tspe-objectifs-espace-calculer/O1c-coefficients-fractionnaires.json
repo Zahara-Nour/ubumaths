@@ -1,0 +1,253 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > vecteurs de l'espace",
+		"point": "TSPE-334"
+	},
+	"title": "Représenter une combinaison linéaire de vecteurs sur un solide : cas 3",
+	"description": "Coefficients fractionnaires.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$, $J$ est le milieu de $[CD]$, $K$ est le milieu de $[EF]$ et $L$ est le milieu de $[GH]$. Représente le vecteur $\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AB}$ en partant de $A$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF, L milieu GH\ntracer: vecteur AD + 1/2 AB depuis A\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de $A$ et on met les vecteurs bout à bout : $\\overrightarrow{AD}$, puis $\\dfrac{1}{2}\\overrightarrow{AB}=\\overrightarrow{DJ}$.",
+					"On arrive en $J$ : la flèche va de $A$ à $J$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AJ} }$."
+				]
+			},
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$, $J$ est le milieu de $[CD]$, $K$ est le milieu de $[EF]$ et $L$ est le milieu de $[GH]$. Représente le vecteur $\\overrightarrow{AE}-\\dfrac{1}{2}\\overrightarrow{AB}$ en partant de $B$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF, L milieu GH\ntracer: vecteur AE - 1/2 AB depuis B\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de $B$ et on met les vecteurs bout à bout : $\\overrightarrow{AE}=\\overrightarrow{BF}$, puis $-\\dfrac{1}{2}\\overrightarrow{AB}=\\overrightarrow{FK}$.",
+					"On arrive en $K$ : la flèche va de $B$ à $K$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BK} }$."
+				]
+			},
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$, $J$ est le milieu de $[CD]$, $K$ est le milieu de $[EF]$ et $L$ est le milieu de $[GH]$. Représente le vecteur $-\\dfrac{1}{2}\\overrightarrow{HG}+\\overrightarrow{AE}$ en partant de $C$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu AB, J milieu CD, K milieu EF, L milieu GH\ntracer: vecteur -1/2 HG + AE depuis C\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de $C$ et on met les vecteurs bout à bout : $-\\dfrac{1}{2}\\overrightarrow{HG}=\\overrightarrow{CJ}$, puis $\\overrightarrow{AE}=\\overrightarrow{JL}$.",
+					"On arrive en $L$ : la flèche va de $C$ à $L$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{CL} }$."
+				]
+			},
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le point tel que $\\overrightarrow{EI}=\\dfrac{1}{3}\\overrightarrow{EF}$, $J$ est le point tel que $\\overrightarrow{EJ}=\\dfrac{2}{3}\\overrightarrow{EF}$, $K$ est le point tel que $\\overrightarrow{DK}=\\dfrac{1}{3}\\overrightarrow{DC}$ et $L$ est le point tel que $\\overrightarrow{DL}=\\dfrac{2}{3}\\overrightarrow{DC}$. Représente le vecteur $\\overrightarrow{AE}+\\dfrac{1}{3}\\overrightarrow{AB}$ en partant de $A$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I tel que EI = 1/3 EF, J tel que EJ = 2/3 EF, K tel que DK = 1/3 DC, L tel que DL = 2/3 DC\ntracer: vecteur AE + 1/3 AB depuis A\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de $A$ et on met les vecteurs bout à bout : $\\overrightarrow{AE}$, puis $\\dfrac{1}{3}\\overrightarrow{AB}=\\overrightarrow{EI}$.",
+					"On arrive en $I$ : la flèche va de $A$ à $I$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{AI} }$."
+				]
+			},
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le point tel que $\\overrightarrow{EI}=\\dfrac{1}{3}\\overrightarrow{EF}$, $J$ est le point tel que $\\overrightarrow{EJ}=\\dfrac{2}{3}\\overrightarrow{EF}$, $K$ est le point tel que $\\overrightarrow{DK}=\\dfrac{1}{3}\\overrightarrow{DC}$ et $L$ est le point tel que $\\overrightarrow{DL}=\\dfrac{2}{3}\\overrightarrow{DC}$. Représente le vecteur $\\overrightarrow{AD}-\\dfrac{1}{3}\\overrightarrow{AB}$ en partant de $B$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I tel que EI = 1/3 EF, J tel que EJ = 2/3 EF, K tel que DK = 1/3 DC, L tel que DL = 2/3 DC\ntracer: vecteur AD - 1/3 AB depuis B\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de $B$ et on met les vecteurs bout à bout : $\\overrightarrow{AD}=\\overrightarrow{BC}$, puis $-\\dfrac{1}{3}\\overrightarrow{AB}=\\overrightarrow{CL}$.",
+					"On arrive en $L$ : la flèche va de $B$ à $L$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BL} }$."
+				]
+			},
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit. $I$ est le point tel que $\\overrightarrow{EI}=\\dfrac{1}{3}\\overrightarrow{EF}$, $J$ est le point tel que $\\overrightarrow{EJ}=\\dfrac{2}{3}\\overrightarrow{EF}$, $K$ est le point tel que $\\overrightarrow{DK}=\\dfrac{1}{3}\\overrightarrow{DC}$ et $L$ est le point tel que $\\overrightarrow{DL}=\\dfrac{2}{3}\\overrightarrow{DC}$. Représente le vecteur $\\overrightarrow{AE}-\\dfrac{2}{3}\\overrightarrow{AB}$ en partant de $B$.\n\nTouche l'extrémité de la flèche : son origine est déjà posée.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\npoints: I tel que EI = 1/3 EF, J tel que EJ = 2/3 EF, K tel que DK = 1/3 DC, L tel que DL = 2/3 DC\ntracer: vecteur AE - 2/3 AB depuis B\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part de $B$ et on met les vecteurs bout à bout : $\\overrightarrow{AE}=\\overrightarrow{BF}$, puis $-\\dfrac{2}{3}\\overrightarrow{AB}=\\overrightarrow{FI}$.",
+					"On arrive en $I$ : la flèche va de $B$ à $I$, c'est $\\textcolor{{{color:primary.0}}}{ \\overrightarrow{BI} }$."
+				]
+			},
+			"hint": "Pars de l'origine et mets les vecteurs bout à bout : remplace chacun par un vecteur égal qui part du point où tu es."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne flèche",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["A/J"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["J/A"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Dernier vecteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["A/D"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne flèche",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["B/K"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["K/B"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Dernier vecteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["B/F"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne flèche",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["C/L"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["L/C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Dernier vecteur oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["C/J"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne flèche",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["A/I"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["I/A"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Dernier vecteur oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["A/E"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne flèche",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["B/L"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["L/B"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Dernier vecteur oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["B/C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne flèche",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["B/I"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["I/B"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Dernier vecteur oublié",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["B/F"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

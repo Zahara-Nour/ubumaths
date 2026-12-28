@@ -1,0 +1,464 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > vecteurs de l'espace",
+		"point": "TSPE-327"
+	},
+	"title": "Trouver le point défini par une égalité de vecteurs : cas 1",
+	"description": "L'égalité part d'un point connu.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $I$\n- $J$\n- $K$\n- $L$\n- $P$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $A$ et on met les vecteurs bout à bout.",
+					"On passe par $B$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ I }$."
+				]
+			},
+			"hint": "Pars du point connu et mets les vecteurs bout à bout."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $L$\n- $K$\n- $J$\n- $P$\n- $N$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $A$ et on met les vecteurs bout à bout.",
+					"On passe par $D$, puis $H$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ L }$."
+				]
+			},
+			"hint": "Pars du point connu et mets les vecteurs bout à bout."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{DM}=\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AE}$. C'est le point :\n\n```choix\n- $J$\n- $I$\n- $L$\n- $K$\n- $N$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{DM}=\\overrightarrow{AB}-\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{DM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{DM}=\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{DM}=\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $D$ et on met les vecteurs bout à bout.",
+					"On passe par $C$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ J }$."
+				]
+			},
+			"hint": "Pars du point connu et mets les vecteurs bout à bout."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{BM}=\\dfrac{1}{2}\\overrightarrow{AD}-\\dfrac{1}{2}\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $N$\n- $I$\n- $J$\n- $P$\n- $K$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{BM}=\\dfrac{1}{2}\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{BM}=\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{BM}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{BM}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AE}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $B$ et on met les vecteurs bout à bout.",
+					"On passe par $F$, puis $K$, puis $P$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ N }$."
+				]
+			},
+			"hint": "Pars du point connu et mets les vecteurs bout à bout."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube. $I$ est le milieu de $[BF]$, $J$ est le milieu de $[CG]$, $K$ est le milieu de $[EF]$, $L$ est le milieu de $[GH]$, $N$ est le centre de la face $ABCD$ et $P$ est le centre de la face $EFGH$.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\npoints: I milieu BF, J milieu CG, K milieu EF, L milieu GH, N centre ABCD, P centre EFGH\n```\n\nLe point $M$ vérifie $\\overrightarrow{CM}=\\overrightarrow{AE}-\\dfrac{1}{2}\\overrightarrow{AB}$. C'est le point :\n\n```choix\n- $L$\n- $J$\n- $P$\n- $K$\n- $N$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{CM}=\\dfrac{1}{2}\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{CM}=-\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{CM}=-\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre égalité",
+							"message": "Avec ce point, on aurait $\\overrightarrow{CM}=-\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de $C$ et on met les vecteurs bout à bout.",
+					"On passe par $G$.",
+					"On arrive en $\\textcolor{{{color:primary.0}}}{ L }$."
+				]
+			},
+			"hint": "Pars du point connu et mets les vecteurs bout à bout."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{AM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{DM}=\\overrightarrow{AB}-\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{DM}=\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{DM}=\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{DM}=\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{BM}=\\dfrac{1}{2}\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{BM}=\\overrightarrow{AD}+\\dfrac{1}{2}\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{BM}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{BM}=-\\dfrac{1}{2}\\overrightarrow{AB}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{CM}=\\dfrac{1}{2}\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{CM}=-\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{CM}=-\\dfrac{1}{2}\\overrightarrow{AB}-\\overrightarrow{AD}+\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre égalité",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce point, on aurait $\\overrightarrow{CM}=-\\dfrac{1}{2}\\overrightarrow{AB}-\\dfrac{1}{2}\\overrightarrow{AD}$."
+			}
+		}
+	]
+}

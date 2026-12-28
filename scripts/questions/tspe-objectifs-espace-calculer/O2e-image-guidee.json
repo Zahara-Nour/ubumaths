@@ -1,0 +1,511 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > vecteurs de l'espace",
+		"point": "TSPE-549"
+	},
+	"title": "Trouver l'image d'un point par une translation : pas à pas",
+	"description": "Guidé : l'égalité de vecteurs, puis l'image.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AE\n```\n\n$M$ est l'image de $C$ par la translation de vecteur $\\overrightarrow{AE}$. Donc :\n\n```choix\n- $\\overrightarrow{CM}=\\overrightarrow{AE}$\n- $\\overrightarrow{MC}=\\overrightarrow{AE}$\n- $\\overrightarrow{CM}=\\overrightarrow{EA}$\n```\n\nLe point $M$ est :\n\n```choix\n- $G$\n- $E$\n- $A$\n- $B$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine et image échangées",
+							"message": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+						},
+						{
+							"answer": "2",
+							"label": "Sens du vecteur",
+							"message": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$E$ est l'image de $A$, pas celle de $C$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{CA}$ n'est pas égal à $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{CB}$ n'est pas égal à $\\overrightarrow{AE}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{CD}$ n'est pas égal à $\\overrightarrow{AE}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est l'image de $C$ : $\\overrightarrow{CM}=\\overrightarrow{AE}$.",
+					"$\\overrightarrow{CG}=\\overrightarrow{AE}$ : l'image de $C$ est $\\textcolor{{{color:primary.0}}}{ G }$."
+				]
+			},
+			"hint": "Une translation déplace tous les points de la même façon : fais partir de $C$ une flèche égale à $\\overrightarrow{AE}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un pavé droit.\n\n```solide\nforme: pave 5 3 2\nsommets: A B C D E F G H\nvecteurs: EG\n```\n\n$M$ est l'image de $A$ par la translation de vecteur $\\overrightarrow{EG}$. Donc :\n\n```choix\n- $\\overrightarrow{AM}=\\overrightarrow{EG}$\n- $\\overrightarrow{MA}=\\overrightarrow{EG}$\n- $\\overrightarrow{AM}=\\overrightarrow{GE}$\n```\n\nLe point $M$ est :\n\n```choix\n- $C$\n- $G$\n- $B$\n- $D$\n- $E$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine et image échangées",
+							"message": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+						},
+						{
+							"answer": "2",
+							"label": "Sens du vecteur",
+							"message": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$G$ est l'image de $E$, pas celle de $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{AB}$ n'est pas égal à $\\overrightarrow{EG}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{AD}$ n'est pas égal à $\\overrightarrow{EG}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{AE}$ n'est pas égal à $\\overrightarrow{EG}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est l'image de $A$ : $\\overrightarrow{AM}=\\overrightarrow{EG}$.",
+					"$\\overrightarrow{AC}=\\overrightarrow{EG}$ : l'image de $A$ est $\\textcolor{{{color:primary.0}}}{ C }$."
+				]
+			},
+			"hint": "Une translation déplace tous les points de la même façon : fais partir de $A$ une flèche égale à $\\overrightarrow{EG}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: AH\n```\n\n$M$ est l'image de $B$ par la translation de vecteur $\\overrightarrow{AH}$. Donc :\n\n```choix\n- $\\overrightarrow{BM}=\\overrightarrow{AH}$\n- $\\overrightarrow{MB}=\\overrightarrow{AH}$\n- $\\overrightarrow{BM}=\\overrightarrow{HA}$\n```\n\nLe point $M$ est :\n\n```choix\n- $G$\n- $H$\n- $A$\n- $C$\n- $D$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine et image échangées",
+							"message": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+						},
+						{
+							"answer": "2",
+							"label": "Sens du vecteur",
+							"message": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$H$ est l'image de $A$, pas celle de $B$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BA}$ n'est pas égal à $\\overrightarrow{AH}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BC}$ n'est pas égal à $\\overrightarrow{AH}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{BD}$ n'est pas égal à $\\overrightarrow{AH}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est l'image de $B$ : $\\overrightarrow{BM}=\\overrightarrow{AH}$.",
+					"$\\overrightarrow{BG}=\\overrightarrow{AH}$ : l'image de $B$ est $\\textcolor{{{color:primary.0}}}{ G }$."
+				]
+			},
+			"hint": "Une translation déplace tous les points de la même façon : fais partir de $B$ une flèche égale à $\\overrightarrow{AH}$."
+		},
+		{
+			"statement": "$ABCDEFGH$ est un cube.\n\n```solide\nforme: cube 4\nsommets: A B C D E F G H\nvecteurs: GD\n```\n\n$M$ est l'image de $F$ par la translation de vecteur $\\overrightarrow{GD}$. Donc :\n\n```choix\n- $\\overrightarrow{FM}=\\overrightarrow{GD}$\n- $\\overrightarrow{MF}=\\overrightarrow{GD}$\n- $\\overrightarrow{FM}=\\overrightarrow{DG}$\n```\n\nLe point $M$ est :\n\n```choix\n- $A$\n- $D$\n- $B$\n- $C$\n- $E$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Origine et image échangées",
+							"message": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+						},
+						{
+							"answer": "2",
+							"label": "Sens du vecteur",
+							"message": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Extrémité du vecteur",
+							"message": "$D$ est l'image de $G$, pas celle de $F$."
+						},
+						{
+							"answer": "2",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{FB}$ n'est pas égal à $\\overrightarrow{GD}$."
+						},
+						{
+							"answer": "3",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{FC}$ n'est pas égal à $\\overrightarrow{GD}$."
+						},
+						{
+							"answer": "4",
+							"label": "Autre sommet",
+							"message": "$\\overrightarrow{FE}$ n'est pas égal à $\\overrightarrow{GD}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est l'image de $F$ : $\\overrightarrow{FM}=\\overrightarrow{GD}$.",
+					"$\\overrightarrow{FA}=\\overrightarrow{GD}$ : l'image de $F$ est $\\textcolor{{{color:primary.0}}}{ A }$."
+				]
+			},
+			"hint": "Une translation déplace tous les points de la même façon : fais partir de $F$ une flèche égale à $\\overrightarrow{GD}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine et image échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$E$ est l'image de $A$, pas celle de $C$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CA}$ n'est pas égal à $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CB}$ n'est pas égal à $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{CD}$ n'est pas égal à $\\overrightarrow{AE}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine et image échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$G$ est l'image de $E$, pas celle de $A$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AB}$ n'est pas égal à $\\overrightarrow{EG}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AD}$ n'est pas égal à $\\overrightarrow{EG}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{AE}$ n'est pas égal à $\\overrightarrow{EG}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine et image échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$H$ est l'image de $A$, pas celle de $B$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BA}$ n'est pas égal à $\\overrightarrow{AH}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BC}$ n'est pas égal à $\\overrightarrow{AH}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{BD}$ n'est pas égal à $\\overrightarrow{AH}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Origine et image échangées",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+			}
+		},
+		{
+			"description": "Sens du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La flèche va du point de départ vers son image, dans le sens du vecteur."
+			}
+		},
+		{
+			"description": "Extrémité du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$D$ est l'image de $G$, pas celle de $F$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{FB}$ n'est pas égal à $\\overrightarrow{GD}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{FC}$ n'est pas égal à $\\overrightarrow{GD}$."
+			}
+		},
+		{
+			"description": "Autre sommet",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\overrightarrow{FE}$ n'est pas égal à $\\overrightarrow{GD}$."
+			}
+		}
+	]
+}
