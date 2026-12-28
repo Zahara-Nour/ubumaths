@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $\\dfrac{1}{1\\times2}+\\dfrac{1}{2\\times3}+\\cdots+\\dfrac{1}{n(n+1)}=\\dfrac{n}{n+1}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{k}{k+1}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{k}{k+1}+\\dfrac{1}{(k+1)(k+2)}=\\dfrac{?}{(k+1)(k+2)}$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $\\dfrac{1}{1\\times2}+\\dfrac{1}{2\\times3}+\\cdots+\\dfrac{1}{n(n+1)}=\\dfrac{n}{n+1}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{k}{k+1}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{k}{k+1}+\\dfrac{1}{(k+1)(k+2)}$ est égal à :\n\n$\\dfrac{?}{(k+1)(k+2)}$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -44,14 +44,14 @@
 			],
 			"correction": {
 				"steps": [
-					"$\\dfrac{k(k+2)+1}{(k+1)(k+2)}=\\dfrac{k^2+2k+1}{(k+1)(k+2)}=\\dfrac{(k+1)^2}{(k+1)(k+2)}$.",
+					"Au même dénominateur, le numérateur est $k(k+2)+1=k^2+2k+1=(k+1)^2$.",
 					"On simplifie par $k + 1$ : $\\dfrac{k+1}{k+2}$, la formule au rang $k + 1$."
 				]
 			},
 			"hint": "Mets la première fraction au dénominateur $(k+1)(k+2)$."
 		},
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $\\dfrac{1}{1\\times3}+\\dfrac{1}{3\\times5}+\\cdots+\\dfrac{1}{(2n-1)(2n+1)}=\\dfrac{n}{2n+1}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{k}{2k+1}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{k}{2k+1}+\\dfrac{1}{(2k+1)(2k+3)}=\\dfrac{?}{(2k+1)(2k+3)}$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $\\dfrac{1}{1\\times3}+\\dfrac{1}{3\\times5}+\\cdots+\\dfrac{1}{(2n-1)(2n+1)}$ est égal à $\\dfrac{n}{2n+1}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{k}{2k+1}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{k}{2k+1}+\\dfrac{1}{(2k+1)(2k+3)}$ est égal à :\n\n$\\dfrac{?}{(2k+1)(2k+3)}$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -76,7 +76,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$k(2k+3)+1=2k^2+3k+1=(2k+1)(k+1)$.",
+					"Au même dénominateur, le numérateur est $k(2k+3)+1=2k^2+3k+1$.",
+					"$(2k+1)(k+1)=2k^2+3k+1$.",
 					"On simplifie par $2k + 1$ : $\\dfrac{k+1}{2k+3}$, la formule au rang $k + 1$."
 				]
 			},

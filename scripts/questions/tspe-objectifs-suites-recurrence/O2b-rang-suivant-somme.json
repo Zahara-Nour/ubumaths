@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Pour tout entier $n\\geqslant 1$, on note $P(n)$ : « $1\\times2+2\\times3+\\cdots+n(n+1)=\\dfrac{n(n+1)(n+2)}{3}$ ».\n\nAu rang $k + 1$, le dernier terme de la somme est $?$ et le membre de droite est $?$.",
+			"statement": "Pour tout entier $n\\geqslant 1$, on note $P(n)$ : « $1\\times2+2\\times3+\\cdots+n(n+1)$ est égal à $\\dfrac{n(n+1)(n+2)}{3}$ ».\n\nAu rang $k + 1$, le dernier terme de la somme est $?$ et le membre de droite est $?$.",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

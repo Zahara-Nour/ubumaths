@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, ${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{ {{a}}k(k+1)}{2}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{ {{a}}k(k+1)}{2}+{{a}}(k+1)=\\dfrac{ {{a}}(k+1)\\left(?\\right)}{2}$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, ${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{ {{a}}k(k+1)}{2}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{ {{a}}k(k+1)}{2}+{{a}}(k+1)$ est égal à :\n\n$\\dfrac{ {{a}}(k+1)\\left(?\\right)}{2}$",
 			"variables": [
 				{
 					"name": "a",
@@ -61,7 +61,7 @@
 			"hint": "Mets les deux termes au même dénominateur, puis factorise par $k + 1$."
 		},
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $1^2+2^2+\\cdots+n^2=\\dfrac{n(n+1)(2n+1)}{6}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{k(k+1)(2k+1)}{6}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{k(k+1)(2k+1)}{6}+(k+1)^2=\\dfrac{(k+1)\\left(?\\right)}{6}$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $1^2+2^2+\\cdots+n^2=\\dfrac{n(n+1)(2n+1)}{6}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $\\dfrac{k(k+1)(2k+1)}{6}$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{k(k+1)(2k+1)}{6}+(k+1)^2$ est égal à :\n\n$\\dfrac{(k+1)\\left(?\\right)}{6}$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -86,7 +86,8 @@
 			],
 			"correction": {
 				"steps": [
-					"On factorise par $k + 1$ : $\\dfrac{(k+1)\\big(k(2k+1)+6(k+1)\\big)}{6}=\\dfrac{(k+1)(2k^2+7k+6)}{6}$.",
+					"On factorise par $k + 1$ : $\\dfrac{(k+1)\\big(k(2k+1)+6(k+1)\\big)}{6}$.",
+					"La parenthèse vaut $2k^2+k+6k+6=2k^2+7k+6$.",
 					"$(k+2)(2k+3)=2k^2+7k+6$ : c'est la formule au rang $k + 1$."
 				]
 			},

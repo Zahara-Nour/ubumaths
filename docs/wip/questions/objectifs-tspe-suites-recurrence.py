@@ -91,7 +91,7 @@ modele('O2a-rang-suivant-formule', 'Écrire la propriété au rang k + 1 : cas 1
 Q2B = '\n\nAu rang $k + 1$, le dernier terme de la somme est $?$ et le membre de droite est $?$.'
 DERNIER = 'C\'est le dernier terme au rang $k$ : il en faut un de plus.'
 modele('O2b-rang-suivant-somme', 'Écrire la propriété au rang k + 1 : cas 2', 'Somme : dernier terme et résultat.', 'TSPE-304',
-       [variation('Pour tout entier $n' + SUP + '1$, on note ' + P % '1\\times2+2\\times3+\\cdots+n(n+1)=\\dfrac{n(n+1)(n+2)}{3}' + Q2B, [],
+       [variation('Pour tout entier $n' + SUP + '1$, on note ' + '$P(n)$ : « $1\\times2+2\\times3+\\cdots+n(n+1)$ est égal à $\\dfrac{n(n+1)(n+2)}{3}$ ».' + Q2B, [],
                   [litt('(k+1)(k+2)', [err('k(k+1)', 'Dernier terme au rang k', DERNIER), err('k(k+2)', 'Un seul n remplacé', PARTOUT)]),
                    litt('\\frac{(k+1)(k+2)(k+3)}{3}', [err('\\frac{k(k+1)(k+2)}{3}', 'Rang k', RANGK), err('\\frac{(k+1)(k+1)(k+2)}{3}', 'Un seul n remplacé', PARTOUT)])],
                   ['Dernier terme : $(k+1)\\big((k+1)+1\\big)=(k+1)(k+2)$.', 'Membre de droite : $\\dfrac{(k+1)(k+2)(k+3)}{3}$.'], H2),
@@ -119,22 +119,22 @@ modele('O2c-rang-suivant-inegalite', 'Écrire la propriété au rang k + 1 : cas
 HYP = '\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k=%s$. Complète :\n\n'
 H3 = 'Remplace $u_k$ par la formule supposée vraie, puis développe.'
 modele('O3a-heredite-relation-affine', 'Démontrer la formule d\'une suite par récurrence : cas 1', 'Relation uₙ₊₁ = a uₙ + b.', 'TSPE-386',
-       [variation(rec('{{eval:l+c}}', '{{b}}u_n{{eval:l*(1-b);+}}') + ' ' + PREUVE + NAT + '$u_n={{c}}\\times{{b}}^n{{l;+}}$.' + HYP % '{{c}}\\times{{b}}^k{{l;+}}' + '$u_{k+1}={{b}}u_k{{eval:l*(1-b);+}}=?\\times{{b}}^k+?$',
+       [variation(rec('{{eval:l+c}}', '{{b}}u_n{{eval:l*(1-b);+}}') + ' ' + PREUVE + NAT + '$u_n={{c}}\\times{{b}}^n{{l;+}}$.' + HYP % '{{c}}\\times{{b}}^k{{l;+}}' + '$u_{k+1}={{b}}u_k{{eval:l*(1-b);+}}$, donc :\n\n$u_{k+1}=?\\times{{b}}^k+?$',
                   [var('b', '2..6'), var('l', '1..9;±'), var('c', '2..9')],
                   [case('{{eval:b*c}}', [err('{{c}}', 'Coefficient oublié', 'Tout $u_k$ est multiplié par ${{b}}$.'), err('{{eval:b+c}}', 'Somme au lieu d\'un produit', 'On multiplie par ${{b}}$, on ne l\'ajoute pas.')]),
                    case('{{l}}', [err('{{eval:b*l}}', 'Nombre ajouté oublié', 'N\'oublie pas le nombre ajouté à la fin de la relation.'), err('{{eval:l+l*(1-b)}}', 'Développement incomplet', 'La constante aussi est multipliée par ${{b}}$.')])],
-                  ['$u_{k+1}={{b}}\\left({{c}}\\times{{b}}^k{{l;+}}\\right){{eval:l*(1-b);+}}={{eval:b*c}}\\times{{b}}^k{{eval:b*l;+}}{{eval:l*(1-b);+}}={{eval:b*c}}\\times{{b}}^k{{l;+}}$.',
+                  ['$u_{k+1}={{b}}\\left({{c}}\\times{{b}}^k{{l;+}}\\right){{eval:l*(1-b);+}}$.', 'On développe : $u_{k+1}={{eval:b*c}}\\times{{b}}^k{{eval:b*l;+}}{{eval:l*(1-b);+}}$, soit ${{eval:b*c}}\\times{{b}}^k{{l;+}}$.',
                    '${{eval:b*c}}\\times{{b}}^k={{c}}\\times{{b}}^{k+1}$ : on retrouve la formule au rang $k + 1$.'], H3, ['b != c'] + distinctes('l', 'b*l', 'l+l*(1-b)') + distinctes('b*c', 'b+c'))],
        [{'b': 3, 'l': -4, 'c': 5}], delay=90)
 modele('O3b-heredite-ajout-variable', 'Démontrer la formule d\'une suite par récurrence : cas 2', 'Relation uₙ₊₁ = uₙ + une expression de n.', 'TSPE-386',
-       [variation(rec('{{a}}', 'u_n+2n+{{b}}') + ' ' + PREUVE + NAT + '$u_n=n^2+{{eval:b-1}}n+{{a}}$.' + HYP % 'k^2+{{eval:b-1}}k+{{a}}' + '$u_{k+1}=u_k+2k+{{b}}=k^2+?\\times k+?$',
+       [variation(rec('{{a}}', 'u_n+2n+{{b}}') + ' ' + PREUVE + NAT + '$u_n=n^2+{{eval:b-1}}n+{{a}}$.' + HYP % 'k^2+{{eval:b-1}}k+{{a}}' + '$u_{k+1}=u_k+2k+{{b}}$, donc :\n\n$u_{k+1}=k^2+?\\times k+?$',
                   [var('a', '1..9'), var('b', '3..9')],
                   [case('{{eval:b+1}}', [err('{{eval:b-1}}', 'Ajout oublié', 'On ajoute aussi $2k$ : regroupe les termes en $k$.'), err('{{eval:2*(b-1)}}', 'Produit au lieu d\'une somme', 'Les termes en $k$ s\'ajoutent.')]),
                    case('{{eval:a+b}}', [err('{{a}}', 'Ajout oublié', 'On ajoute aussi ${{b}}$.'), err('{{eval:a*b}}', 'Produit au lieu d\'une somme', 'Les deux constantes s\'ajoutent.')])],
                   ['$u_{k+1}=k^2+{{eval:b-1}}k+{{a}}+2k+{{b}}=k^2+{{eval:b+1}}k+{{eval:a+b}}$.', 'La formule au rang $k + 1$ donne $(k+1)^2+{{eval:b-1}}(k+1)+{{a}}=k^2+{{eval:b+1}}k+{{eval:a+b}}$ : c\'est bien la même expression.'], H3,
                   distinctes('b+1', '2*(b-1)') + distinctes('a+b', 'a*b')),
         variation(rec('{{a}}', 'u_n+{{c}}\\times{{b}}^n') + ' ' + PREUVE + NAT + '$u_n={{eval:c/(b-1)}}\\times{{b}}^n{{eval:a-c/(b-1);+}}$.' + HYP % '{{eval:c/(b-1)}}\\times{{b}}^k{{eval:a-c/(b-1);+}}'
-                  + '$u_{k+1}=u_k+{{c}}\\times{{b}}^k=?\\times{{b}}^k+?$',
+                  + '$u_{k+1}=u_k+{{c}}\\times{{b}}^k$, donc :\n\n$u_{k+1}=?\\times{{b}}^k+?$',
                   [var('b', '3..5'), var('m', '2..5'), var('c', 'eval:m*(b-1)'), var('a', '1..12')],
                   [case('{{eval:m*b}}', [err('{{m}}', 'Ajout oublié', 'On ajoute aussi ${{c}}\\times{{b}}^k$ : regroupe les puissances.'), err('{{eval:m*c}}', 'Produit au lieu d\'une somme', 'Les coefficients s\'ajoutent.')]),
                    case('{{eval:a-m}}', [err('{{eval:a-m+c}}', 'Constante changée', 'On n\'ajoute rien à la constante.')])],
@@ -151,7 +151,7 @@ modele('O3c-heredite-quotient', 'Démontrer la formule d\'une suite par récurre
                   + '${{eval:2*c}}-u_k=\\dfrac{?}{k+1}$, donc $u_{k+1}=\\dfrac{?}{k+2}$', [var('c', '2..9')],
                   [litt('{{c}}k+{{eval:2*c}}', [err('{{eval:2*c}}-{{c}}k', 'Mise au même dénominateur oubliée', 'Écris ${{eval:2*c}}$ avec le dénominateur $k + 1$.'), err('{{eval:3*c}}k+{{eval:2*c}}', 'Signe', 'On retranche $u_k$, on ne l\'ajoute pas.')]),
                    litt('{{c}}(k+1)', [err('{{c}}k', 'Rang k', 'C\'est le numérateur de $u_k$, pas de $u_{k+1}$.'), err('{{eval:c^2}}(k+1)', 'Simplification oubliée', 'Simplifie par ${{c}}$ : le dénominateur est ${{c}}(k+2)$.')])],
-                  ['${{eval:2*c}}-\\dfrac{ {{c}}k}{k+1}=\\dfrac{ {{eval:2*c}}(k+1)-{{c}}k}{k+1}=\\dfrac{ {{c}}k+{{eval:2*c}}}{k+1}=\\dfrac{ {{c}}(k+2)}{k+1}$.', '$u_{k+1}={{eval:c^2}}\\times\\dfrac{k+1}{ {{c}}(k+2)}=\\dfrac{ {{c}}(k+1)}{k+2}$ : c\'est la formule au rang $k + 1$.'],
+                  ['${{eval:2*c}}-\\dfrac{ {{c}}k}{k+1}=\\dfrac{ {{eval:2*c}}(k+1)-{{c}}k}{k+1}$.', 'Le numérateur vaut ${{c}}k+{{eval:2*c}}={{c}}(k+2)$.', '$u_{k+1}={{eval:c^2}}\\times\\dfrac{k+1}{ {{c}}(k+2)}=\\dfrac{ {{c}}(k+1)}{k+2}$ : c\'est la formule au rang $k + 1$.'],
                   'Remplace $u_k$ par la formule, puis mets ${{eval:2*c}}$ au même dénominateur.')],
        [{'a': 3, 'c': 5}, {'c': 3}], delay=120, level=2)
 
@@ -161,32 +161,32 @@ S1 = PREUVE + 'pour tout entier $n' + SUP + '1$, '
 MEME = 'Mets le terme ajouté au même dénominateur avant de factoriser.'
 H4 = 'Mets les deux termes au même dénominateur, puis factorise par $k + 1$.'
 modele('O4a-heredite-somme-entiers', 'Démontrer la formule d\'une somme par récurrence : cas 1', 'Somme d\'entiers, somme de carrés.', 'TSPE-304',
-       [variation(S1 + '${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$.' + HS % '\\dfrac{ {{a}}k(k+1)}{2}' + '$\\dfrac{ {{a}}k(k+1)}{2}+{{a}}(k+1)=\\dfrac{ {{a}}(k+1)\\left(?\\right)}{2}$', [var('a', '3..12')],
+       [variation(S1 + '${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$.' + HS % '\\dfrac{ {{a}}k(k+1)}{2}' + '$\\dfrac{ {{a}}k(k+1)}{2}+{{a}}(k+1)$ est égal à :\n\n$\\dfrac{ {{a}}(k+1)\\left(?\\right)}{2}$', [var('a', '3..12')],
                   [litt('k+2', [err('k+1', 'Même dénominateur oublié', MEME), err('2k', 'Produit au lieu d\'une somme', 'Les deux termes s\'ajoutent.'), err('3k', 'Somme mal réduite', '$k$ et $2$ ne se regroupent pas.')])],
                   ['${{a}}(k+1)=\\dfrac{2\\times{{a}}(k+1)}{2}$.', 'On factorise par ${{a}}(k+1)$ : $\\dfrac{ {{a}}(k+1)(k+2)}{2}$. C\'est la formule au rang $k + 1$.'], H4),
-        variation(S1 + '$1^2+2^2+\\cdots+n^2=\\dfrac{n(n+1)(2n+1)}{6}$.' + HS % '\\dfrac{k(k+1)(2k+1)}{6}' + '$\\dfrac{k(k+1)(2k+1)}{6}+(k+1)^2=\\dfrac{(k+1)\\left(?\\right)}{6}$', [],
+        variation(S1 + '$1^2+2^2+\\cdots+n^2=\\dfrac{n(n+1)(2n+1)}{6}$.' + HS % '\\dfrac{k(k+1)(2k+1)}{6}' + '$\\dfrac{k(k+1)(2k+1)}{6}+(k+1)^2$ est égal à :\n\n$\\dfrac{(k+1)\\left(?\\right)}{6}$', [],
                   [litt('2k^2+7k+6', [err('2k^2+k+6', 'Facteur k + 1 oublié', '$(k+1)^2$ contient deux facteurs $k + 1$ : il en reste un.'), err('2k^2+2k+1', 'Même dénominateur oublié', MEME)])],
-                  ['On factorise par $k + 1$ : $\\dfrac{(k+1)\\big(k(2k+1)+6(k+1)\\big)}{6}=\\dfrac{(k+1)(2k^2+7k+6)}{6}$.', '$(k+2)(2k+3)=2k^2+7k+6$ : c\'est la formule au rang $k + 1$.'], H4)],
+                  ['On factorise par $k + 1$ : $\\dfrac{(k+1)\\big(k(2k+1)+6(k+1)\\big)}{6}$.', 'La parenthèse vaut $2k^2+k+6k+6=2k^2+7k+6$.', '$(k+2)(2k+3)=2k^2+7k+6$ : c\'est la formule au rang $k + 1$.'], H4)],
        [{'a': 5}, {}], delay=120, level=2)
 modele('O4b-heredite-somme-puissances', 'Démontrer la formule d\'une somme par récurrence : cas 2', 'Somme de puissances.', 'TSPE-304',
        [variation(PREUVE + NAT + '$1+{{b}}+{{b}}^2+\\cdots+{{b}}^n=\\dfrac{ {{b}}^{n+1}-1}{ {{eval:b-1}} }$.' + (HS % '\\dfrac{ {{b}}^{k+1}-1}{ {{eval:b-1}} }').replace('entier $k' + SUP + '1$', 'entier naturel $k$')
-                  + '$\\dfrac{ {{b}}^{k+1}-1}{ {{eval:b-1}} }+{{b}}^{k+1}=\\dfrac{?\\times{{b}}^{k+1}-1}{ {{eval:b-1}} }$', [var('b', '4..9')],
+                  + '$\\dfrac{ {{b}}^{k+1}-1}{ {{eval:b-1}} }+{{b}}^{k+1}$ est égal à :\n\n$\\dfrac{?\\times{{b}}^{k+1}-1}{ {{eval:b-1}} }$', [var('b', '4..9')],
                   [case('{{b}}', [err('2', 'Même dénominateur oublié', MEME), err('{{eval:b-1}}', 'Premier terme oublié', 'Il y a déjà ${{b}}^{k+1}$ dans la première fraction.')])],
                   ['${{b}}^{k+1}=\\dfrac{ {{eval:b-1}}\\times{{b}}^{k+1}}{ {{eval:b-1}} }$, donc le numérateur est ${{b}}^{k+1}-1+{{eval:b-1}}\\times{{b}}^{k+1}={{b}}\\times{{b}}^{k+1}-1$.', '${{b}}\\times{{b}}^{k+1}={{b}}^{k+2}$ : c\'est la formule au rang $k + 1$.'],
                   'Écris ${{b}}^{k+1}$ avec le dénominateur ${{eval:b-1}}$, puis compte les ${{b}}^{k+1}$.'),
         variation(S1 + '$\\dfrac{ {{eval:b-1}} }{ {{b}} }+\\dfrac{ {{eval:b-1}} }{ {{b}}^2}+\\cdots+\\dfrac{ {{eval:b-1}} }{ {{b}}^n}=1-\\dfrac{1}{ {{b}}^n}$.' + HS % '1-\\dfrac{1}{ {{b}}^k}'
-                  + '$1-\\dfrac{1}{ {{b}}^k}+\\dfrac{ {{eval:b-1}} }{ {{b}}^{k+1}}=1-\\dfrac{?}{ {{b}}^{k+1}}$', [var('b', '3..9')],
+                  + '$1-\\dfrac{1}{ {{b}}^k}+\\dfrac{ {{eval:b-1}} }{ {{b}}^{k+1}}$ est égal à :\n\n$1-\\dfrac{?}{ {{b}}^{k+1}}$', [var('b', '3..9')],
                   [case('1', [err('{{b}}', 'Terme ajouté oublié', 'Tu as mis au même dénominateur, il reste à ajouter le nouveau terme.'), err('{{eval:2*b-1}}', 'Signe', 'Le nouveau terme s\'ajoute : il ne se retranche pas.'), err('{{eval:2-b}}', 'Même dénominateur oublié', 'Écris $\\dfrac{1}{ {{b}}^k}$ avec le dénominateur ${{b}}^{k+1}$.')])],
                   ['$\\dfrac{1}{ {{b}}^k}=\\dfrac{ {{b}} }{ {{b}}^{k+1}}$.', '$1-\\dfrac{ {{b}} }{ {{b}}^{k+1}}+\\dfrac{ {{eval:b-1}} }{ {{b}}^{k+1}}=1-\\dfrac{1}{ {{b}}^{k+1}}$ : c\'est la formule au rang $k + 1$.'],
                   'Écris $\\dfrac{1}{ {{b}}^k}$ avec le dénominateur ${{b}}^{k+1}$.')],
        [{'b': 5}, {'b': 4}], delay=120, level=2)
 modele('O4c-heredite-somme-fractions', 'Démontrer la formule d\'une somme par récurrence : cas 3', 'Somme de fractions.', 'TSPE-304',
-       [variation(S1 + '$\\dfrac{1}{1\\times2}+\\dfrac{1}{2\\times3}+\\cdots+\\dfrac{1}{n(n+1)}=\\dfrac{n}{n+1}$.' + HS % '\\dfrac{k}{k+1}' + '$\\dfrac{k}{k+1}+\\dfrac{1}{(k+1)(k+2)}=\\dfrac{?}{(k+1)(k+2)}$', [],
+       [variation(S1 + '$\\dfrac{1}{1\\times2}+\\dfrac{1}{2\\times3}+\\cdots+\\dfrac{1}{n(n+1)}=\\dfrac{n}{n+1}$.' + HS % '\\dfrac{k}{k+1}' + '$\\dfrac{k}{k+1}+\\dfrac{1}{(k+1)(k+2)}$ est égal à :\n\n$\\dfrac{?}{(k+1)(k+2)}$', [],
                   [litt('(k+1)^2', [err('k+1', 'Même dénominateur oublié', 'Multiplie $k$ par $k + 2$ avant d\'ajouter.'), err('k^2+3', 'Développement incomplet', 'Dans $k(k+2)$, $k$ multiplie aussi le $2$.')])],
-                  ['$\\dfrac{k(k+2)+1}{(k+1)(k+2)}=\\dfrac{k^2+2k+1}{(k+1)(k+2)}=\\dfrac{(k+1)^2}{(k+1)(k+2)}$.', 'On simplifie par $k + 1$ : $\\dfrac{k+1}{k+2}$, la formule au rang $k + 1$.'], 'Mets la première fraction au dénominateur $(k+1)(k+2)$.'),
-        variation(S1 + '$\\dfrac{1}{1\\times3}+\\dfrac{1}{3\\times5}+\\cdots+\\dfrac{1}{(2n-1)(2n+1)}=\\dfrac{n}{2n+1}$.' + HS % '\\dfrac{k}{2k+1}' + '$\\dfrac{k}{2k+1}+\\dfrac{1}{(2k+1)(2k+3)}=\\dfrac{?}{(2k+1)(2k+3)}$', [],
+                  ['Au même dénominateur, le numérateur est $k(k+2)+1=k^2+2k+1=(k+1)^2$.', 'On simplifie par $k + 1$ : $\\dfrac{k+1}{k+2}$, la formule au rang $k + 1$.'], 'Mets la première fraction au dénominateur $(k+1)(k+2)$.'),
+        variation(S1 + '$\\dfrac{1}{1\\times3}+\\dfrac{1}{3\\times5}+\\cdots+\\dfrac{1}{(2n-1)(2n+1)}$ est égal à $\\dfrac{n}{2n+1}$.' + HS % '\\dfrac{k}{2k+1}' + '$\\dfrac{k}{2k+1}+\\dfrac{1}{(2k+1)(2k+3)}$ est égal à :\n\n$\\dfrac{?}{(2k+1)(2k+3)}$', [],
                   [litt('2k^2+3k+1', [err('k+1', 'Même dénominateur oublié', 'Multiplie $k$ par $2k + 3$ avant d\'ajouter.'), err('2k^2+4', 'Développement incomplet', 'Dans $k(2k+3)$, $k$ multiplie aussi le $3$.')])],
-                  ['$k(2k+3)+1=2k^2+3k+1=(2k+1)(k+1)$.', 'On simplifie par $2k + 1$ : $\\dfrac{k+1}{2k+3}$, la formule au rang $k + 1$.'], 'Mets la première fraction au dénominateur $(2k+1)(2k+3)$.')],
+                  ['Au même dénominateur, le numérateur est $k(2k+3)+1=2k^2+3k+1$.', '$(2k+1)(k+1)=2k^2+3k+1$.', 'On simplifie par $2k + 1$ : $\\dfrac{k+1}{2k+3}$, la formule au rang $k + 1$.'], 'Mets la première fraction au dénominateur $(2k+1)(2k+3)$.')],
        [{}, {}], delay=120, level=2)
 modele('O4d-heredite-somme-guidee', 'Démontrer la formule d\'une somme par récurrence, pas à pas', 'Entraînement guidé : du terme ajouté à la forme factorisée.', 'TSPE-304',
        [variation(S1 + '${{a}}+{{eval:2*a}}+\\cdots+{{a}}n=\\dfrac{ {{a}}n(n+1)}{2}$. On suppose la formule vraie pour un entier $k' + SUP + '1$.\n\nLe terme à ajouter pour passer au rang $k + 1$ est $?$.\n\n'
@@ -266,26 +266,26 @@ modele('O6a-heredite-puissance-moins-un', 'Démontrer une divisibilité par réc
                   ['${{a}}^{k+1}-1={{a}}\\left({{d}}q+1\\right)-1={{a}}\\times{{d}}q+{{eval:a-1}}$.', '${{eval:a-1}}={{d}}\\times{{m}}$, donc ${{a}}^{k+1}-1={{d}}\\left({{a}}q+{{m}}\\right)$ : c\'est un multiple de ${{d}}$.'], H6, ['a < 30'])],
        [{'d': 3, 'm': 2}], delay=90)
 modele('O6b-heredite-deux-puissances', 'Démontrer une divisibilité par récurrence : cas 2', 'Différence de deux puissances.', 'TSPE-304',
-       [variation(PREUVE + NAT + '${{a}}^n-{{b}}^n$ est un multiple de ${{eval:a-b}}$.\n\nHérédité : on suppose que ${{a}}^k-{{b}}^k$ est un multiple de ${{eval:a-b}}$. Complète :\n\n${{a}}^{k+1}-{{b}}^{k+1}={{a}}\\left({{a}}^k-{{b}}^k\\right)+?\\times{{b}}^k$',
+       [variation(PREUVE + NAT + '${{a}}^n-{{b}}^n$ est un multiple de ${{eval:a-b}}$.\n\nHérédité : on suppose que ${{a}}^k-{{b}}^k$ est un multiple de ${{eval:a-b}}$. Complète :\n\n${{a}}^{k+1}-{{b}}^{k+1}$ est égal à :\n\n${{a}}\\left({{a}}^k-{{b}}^k\\right)+?\\times{{b}}^k$',
                   [var('b', '2..6'), var('d', '3..9'), var('a', 'eval:b+d')],
                   [case('{{d}}', [err('{{a}}', 'Terme de départ oublié', 'Il faut aussi retrancher ${{b}}^{k+1}={{b}}\\times{{b}}^k$.'), err('{{eval:b-a}}', 'Signe', 'Développe le membre de droite pour vérifier le signe.'), err('{{eval:a+b}}', 'Somme', 'Développe le membre de droite pour vérifier.')])],
                   ['${{a}}\\left({{a}}^k-{{b}}^k\\right)={{a}}^{k+1}-{{a}}\\times{{b}}^k$ : il faut ajouter ${{a}}\\times{{b}}^k-{{b}}\\times{{b}}^k={{d}}\\times{{b}}^k$.', 'Les deux termes sont des multiples de ${{d}}$, donc ${{a}}^{k+1}-{{b}}^{k+1}$ aussi.'],
                   'Développe ${{a}}\\left({{a}}^k-{{b}}^k\\right)$ et compare avec ${{a}}^{k+1}-{{b}}^{k+1}$.'),
-        variation(PREUVE + NAT + '${{p}}^{2n}-{{b}}^n$ est un multiple de ${{eval:p^2-b}}$.\n\nHérédité : on suppose que ${{p}}^{2k}-{{b}}^k$ est un multiple de ${{eval:p^2-b}}$. Complète :\n\n${{p}}^{2(k+1)}-{{b}}^{k+1}={{eval:p^2}}\\left({{p}}^{2k}-{{b}}^k\\right)+?\\times{{b}}^k$',
+        variation(PREUVE + NAT + '${{p}}^{2n}-{{b}}^n$ est un multiple de ${{eval:p^2-b}}$.\n\nHérédité : on suppose que ${{p}}^{2k}-{{b}}^k$ est un multiple de ${{eval:p^2-b}}$. Complète :\n\n${{p}}^{2(k+1)}-{{b}}^{k+1}$ est égal à :\n\n${{eval:p^2}}\\left({{p}}^{2k}-{{b}}^k\\right)+?\\times{{b}}^k$',
                   [var('p', '3..5'), var('b', '2..7')],
                   [case('{{eval:p^2-b}}', [err('{{eval:p^2}}', 'Terme de départ oublié', 'Il faut aussi retrancher ${{b}}^{k+1}={{b}}\\times{{b}}^k$.'), err('{{eval:b-p^2}}', 'Signe', 'Développe le membre de droite pour vérifier le signe.'), err('{{eval:p-b}}', 'Carré oublié', 'Le facteur devant la parenthèse est ${{eval:p^2}}$, pas ${{p}}$.')])],
                   ['${{p}}^{2(k+1)}={{p}}^2\\times{{p}}^{2k}={{eval:p^2}}\\times{{p}}^{2k}$.', 'Il faut ajouter ${{eval:p^2}}\\times{{b}}^k-{{b}}\\times{{b}}^k={{eval:p^2-b}}\\times{{b}}^k$. Les deux termes sont des multiples de ${{eval:p^2-b}}$.'],
                   'Développe ${{eval:p^2}}\\left({{p}}^{2k}-{{b}}^k\\right)$ et compare avec le membre de gauche.', ['p != b', 'p^2+p != 2*b'])],
        [{'b': 3, 'd': 4}, {'p': 3, 'b': 2}], delay=90, level=2)
-T6 = '\n\nHérédité : on suppose que $%s$ est un multiple de $3$. Complète :\n\n$%s=\\left(%s\\right)+3\\left(?\\right)$'
+T6 = '\n\nHérédité : on suppose que $%s$ est un multiple de $3$. Complète :\n\n$%s$ est égal à :\n\n$\\left(%s\\right)+3\\left(?\\right)$'
 H6C = 'Développe $(k+1)^3=k^3+3k^2+3k+1$, puis retire l\'expression supposée multiple de $3$.'
 modele('O6c-heredite-cube', 'Démontrer une divisibilité par récurrence : cas 3', 'Expression du type n³ − n.', 'TSPE-304',
        [variation(PREUVE + NAT + '$n^3-{{s}}n$ est un multiple de $3$.' + T6 % ('k^3-{{s}}k', '(k+1)^3-{{s}}(k+1)', 'k^3-{{s}}k'), [var('m', '1..3'), var('s', 'eval:3*m+1')],
                   [litt('k^2+k-{{m}}', [err('k^2+k', 'Constante oubliée', 'N\'oublie pas les constantes : $1$ et $-{{s}}$.'), err('k^2+k+{{m}}', 'Signe', 'Vérifie le signe des constantes.'), err('3k^2+3k-{{eval:3*m}}', 'Facteur 3 oublié', 'Le $3$ est déjà en facteur.')])],
-                  ['$(k+1)^3-{{s}}(k+1)=k^3+3k^2+3k+1-{{s}}k-{{s}}=\\left(k^3-{{s}}k\\right)+3k^2+3k-{{eval:3*m}}$.', '$3k^2+3k-{{eval:3*m}}=3\\left(k^2+k-{{m}}\\right)$ : la somme de deux multiples de $3$ est un multiple de $3$.'], H6C),
+                  ['On développe : $k^3+3k^2+3k+1-{{s}}k-{{s}}$.', 'On regroupe : $\\left(k^3-{{s}}k\\right)+3k^2+3k-{{eval:3*m}}$.', '$3k^2+3k-{{eval:3*m}}=3\\left(k^2+k-{{m}}\\right)$ : la somme de deux multiples de $3$ est un multiple de $3$.'], H6C),
         variation(PREUVE + NAT + '$n^3+{{s}}n$ est un multiple de $3$.' + T6 % ('k^3+{{s}}k', '(k+1)^3+{{s}}(k+1)', 'k^3+{{s}}k'), [var('m', '1..4'), var('s', 'eval:3*m-1')],
                   [litt('k^2+k+{{m}}', [err('k^2+k', 'Constante oubliée', 'N\'oublie pas les constantes : $1$ et ${{s}}$.'), err('k^2+k+{{eval:3*m}}', 'Facteur mal sorti', 'Mets $3$ en facteur dans tous les termes.'), err('3k^2+3k+{{eval:3*m}}', 'Facteur 3 oublié', 'Le $3$ est déjà en facteur.')])],
-                  ['$(k+1)^3+{{s}}(k+1)=k^3+3k^2+3k+1+{{s}}k+{{s}}=\\left(k^3+{{s}}k\\right)+3k^2+3k+{{eval:3*m}}$.', '$3k^2+3k+{{eval:3*m}}=3\\left(k^2+k+{{m}}\\right)$ : la somme de deux multiples de $3$ est un multiple de $3$.'], H6C)],
+                  ['On développe : $k^3+3k^2+3k+1+{{s}}k+{{s}}$.', 'On regroupe : $\\left(k^3+{{s}}k\\right)+3k^2+3k+{{eval:3*m}}$.', '$3k^2+3k+{{eval:3*m}}=3\\left(k^2+k+{{m}}\\right)$ : la somme de deux multiples de $3$ est un multiple de $3$.'], H6C)],
        [{'m': 2}, {'m': 2}], delay=120, level=2)
 
 # --- Objectif 7 : remettre dans l'ordre ---------------------------------------------------------------------------------------

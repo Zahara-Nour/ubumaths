@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+2n+{{b}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n=n^2+{{eval:b-1}}n+{{a}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k=k^2+{{eval:b-1}}k+{{a}}$. Complète :\n\n$u_{k+1}=u_k+2k+{{b}}=k^2+?\\times k+?$",
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+2n+{{b}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n=n^2+{{eval:b-1}}n+{{a}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k=k^2+{{eval:b-1}}k+{{a}}$. Complète :\n\n$u_{k+1}=u_k+2k+{{b}}$, donc :\n\n$u_{k+1}=k^2+?\\times k+?$",
 			"variables": [
 				{
 					"name": "a",
@@ -67,7 +67,7 @@
 			"hint": "Remplace $u_k$ par la formule supposée vraie, puis développe."
 		},
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+{{c}}\\times{{b}}^n$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n={{eval:c/(b-1)}}\\times{{b}}^n{{eval:a-c/(b-1);+}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k={{eval:c/(b-1)}}\\times{{b}}^k{{eval:a-c/(b-1);+}}$. Complète :\n\n$u_{k+1}=u_k+{{c}}\\times{{b}}^k=?\\times{{b}}^k+?$",
+			"statement": "La suite $(u_n)$ est définie par $u_0={{a}}$ et, pour tout entier naturel $n$, $u_{n+1}=u_n+{{c}}\\times{{b}}^n$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n={{eval:c/(b-1)}}\\times{{b}}^n{{eval:a-c/(b-1);+}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k={{eval:c/(b-1)}}\\times{{b}}^k{{eval:a-c/(b-1);+}}$. Complète :\n\n$u_{k+1}=u_k+{{c}}\\times{{b}}^k$, donc :\n\n$u_{k+1}=?\\times{{b}}^k+?$",
 			"variables": [
 				{
 					"name": "b",

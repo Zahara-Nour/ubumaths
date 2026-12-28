@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-{{b}}^n$ est un multiple de ${{eval:a-b}}$.\n\nHérédité : on suppose que ${{a}}^k-{{b}}^k$ est un multiple de ${{eval:a-b}}$. Complète :\n\n${{a}}^{k+1}-{{b}}^{k+1}={{a}}\\left({{a}}^k-{{b}}^k\\right)+?\\times{{b}}^k$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{a}}^n-{{b}}^n$ est un multiple de ${{eval:a-b}}$.\n\nHérédité : on suppose que ${{a}}^k-{{b}}^k$ est un multiple de ${{eval:a-b}}$. Complète :\n\n${{a}}^{k+1}-{{b}}^{k+1}$ est égal à :\n\n${{a}}\\left({{a}}^k-{{b}}^k\\right)+?\\times{{b}}^k$",
 			"variables": [
 				{
 					"name": "b",
@@ -61,7 +61,7 @@
 			"hint": "Développe ${{a}}\\left({{a}}^k-{{b}}^k\\right)$ et compare avec ${{a}}^{k+1}-{{b}}^{k+1}$."
 		},
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{p}}^{2n}-{{b}}^n$ est un multiple de ${{eval:p^2-b}}$.\n\nHérédité : on suppose que ${{p}}^{2k}-{{b}}^k$ est un multiple de ${{eval:p^2-b}}$. Complète :\n\n${{p}}^{2(k+1)}-{{b}}^{k+1}={{eval:p^2}}\\left({{p}}^{2k}-{{b}}^k\\right)+?\\times{{b}}^k$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, ${{p}}^{2n}-{{b}}^n$ est un multiple de ${{eval:p^2-b}}$.\n\nHérédité : on suppose que ${{p}}^{2k}-{{b}}^k$ est un multiple de ${{eval:p^2-b}}$. Complète :\n\n${{p}}^{2(k+1)}-{{b}}^{k+1}$ est égal à :\n\n${{eval:p^2}}\\left({{p}}^{2k}-{{b}}^k\\right)+?\\times{{b}}^k$",
 			"variables": [
 				{
 					"name": "p",

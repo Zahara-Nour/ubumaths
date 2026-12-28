@@ -65,7 +65,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$v_{n+1}=u_{n+1}-{{eval:10*m}}={{eval:k/10;d}}u_n-{{eval:k*m}}={{eval:k/10;d}}(u_n-{{eval:10*m}})={{eval:k/10;d}}v_n$.",
+					"$v_{n+1}=u_{n+1}-{{eval:10*m}}={{eval:k/10;d}}u_n-{{eval:k*m}}$.",
+					"On met ${{eval:k/10;d}}$ en facteur : $v_{n+1}={{eval:k/10;d}}(u_n-{{eval:10*m}})={{eval:k/10;d}}v_n$.",
 					"$v_0=u_0-{{eval:10*m}}={{d}}$."
 				]
 			},
@@ -122,7 +123,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$v_{n+1}=u_{n+1}-{{eval:b*(j+1)}}=\\dfrac{ {{j}} }{ {{eval:j+1}} }u_n-{{eval:b*j}}=\\dfrac{ {{j}} }{ {{eval:j+1}} }(u_n-{{eval:b*(j+1)}})$.",
+					"$v_{n+1}=u_{n+1}-{{eval:b*(j+1)}}=\\dfrac{ {{j}} }{ {{eval:j+1}} }u_n-{{eval:b*j}}$.",
+					"On factorise : $v_{n+1}=\\dfrac{ {{j}} }{ {{eval:j+1}} }(u_n-{{eval:b*(j+1)}})=\\dfrac{ {{j}} }{ {{eval:j+1}} }v_n$.",
 					"$v_0=u_0-{{eval:b*(j+1)}}=-{{d}}$."
 				]
 			},

@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:l+c}}$ et, pour tout entier naturel $n$, $u_{n+1}={{b}}u_n{{eval:l*(1-b);+}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n={{c}}\\times{{b}}^n{{l;+}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k={{c}}\\times{{b}}^k{{l;+}}$. Complète :\n\n$u_{k+1}={{b}}u_k{{eval:l*(1-b);+}}=?\\times{{b}}^k+?$",
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:l+c}}$ et, pour tout entier naturel $n$, $u_{n+1}={{b}}u_n{{eval:l*(1-b);+}}$. On veut démontrer par récurrence que, pour tout entier naturel $n$, $u_n={{c}}\\times{{b}}^n{{l;+}}$.\n\nHérédité : on suppose que, pour un entier naturel $k$, $u_k={{c}}\\times{{b}}^k{{l;+}}$. Complète :\n\n$u_{k+1}={{b}}u_k{{eval:l*(1-b);+}}$, donc :\n\n$u_{k+1}=?\\times{{b}}^k+?$",
 			"variables": [
 				{
 					"name": "b",
@@ -70,7 +70,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$u_{k+1}={{b}}\\left({{c}}\\times{{b}}^k{{l;+}}\\right){{eval:l*(1-b);+}}={{eval:b*c}}\\times{{b}}^k{{eval:b*l;+}}{{eval:l*(1-b);+}}={{eval:b*c}}\\times{{b}}^k{{l;+}}$.",
+					"$u_{k+1}={{b}}\\left({{c}}\\times{{b}}^k{{l;+}}\\right){{eval:l*(1-b);+}}$.",
+					"On développe : $u_{k+1}={{eval:b*c}}\\times{{b}}^k{{eval:b*l;+}}{{eval:l*(1-b);+}}$, soit ${{eval:b*c}}\\times{{b}}^k{{l;+}}$.",
 					"${{eval:b*c}}\\times{{b}}^k={{c}}\\times{{b}}^{k+1}$ : on retrouve la formule au rang $k + 1$."
 				]
 			},

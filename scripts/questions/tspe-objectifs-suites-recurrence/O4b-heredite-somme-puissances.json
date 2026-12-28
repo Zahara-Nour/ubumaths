@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, $1+{{b}}+{{b}}^2+\\cdots+{{b}}^n=\\dfrac{ {{b}}^{n+1}-1}{ {{eval:b-1}} }$.\n\nHérédité : on suppose que, pour un entier naturel $k$, la somme jusqu'au rang $k$ vaut $\\dfrac{ {{b}}^{k+1}-1}{ {{eval:b-1}} }$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{ {{b}}^{k+1}-1}{ {{eval:b-1}} }+{{b}}^{k+1}=\\dfrac{?\\times{{b}}^{k+1}-1}{ {{eval:b-1}} }$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier naturel $n$, $1+{{b}}+{{b}}^2+\\cdots+{{b}}^n=\\dfrac{ {{b}}^{n+1}-1}{ {{eval:b-1}} }$.\n\nHérédité : on suppose que, pour un entier naturel $k$, la somme jusqu'au rang $k$ vaut $\\dfrac{ {{b}}^{k+1}-1}{ {{eval:b-1}} }$. On ajoute le terme suivant. Complète :\n\n$\\dfrac{ {{b}}^{k+1}-1}{ {{eval:b-1}} }+{{b}}^{k+1}$ est égal à :\n\n$\\dfrac{?\\times{{b}}^{k+1}-1}{ {{eval:b-1}} }$",
 			"variables": [
 				{
 					"name": "b",
@@ -48,7 +48,7 @@
 			"hint": "Écris ${{b}}^{k+1}$ avec le dénominateur ${{eval:b-1}}$, puis compte les ${{b}}^{k+1}$."
 		},
 		{
-			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $\\dfrac{ {{eval:b-1}} }{ {{b}} }+\\dfrac{ {{eval:b-1}} }{ {{b}}^2}+\\cdots+\\dfrac{ {{eval:b-1}} }{ {{b}}^n}=1-\\dfrac{1}{ {{b}}^n}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $1-\\dfrac{1}{ {{b}}^k}$. On ajoute le terme suivant. Complète :\n\n$1-\\dfrac{1}{ {{b}}^k}+\\dfrac{ {{eval:b-1}} }{ {{b}}^{k+1}}=1-\\dfrac{?}{ {{b}}^{k+1}}$",
+			"statement": "On veut démontrer par récurrence que, pour tout entier $n\\geqslant 1$, $\\dfrac{ {{eval:b-1}} }{ {{b}} }+\\dfrac{ {{eval:b-1}} }{ {{b}}^2}+\\cdots+\\dfrac{ {{eval:b-1}} }{ {{b}}^n}=1-\\dfrac{1}{ {{b}}^n}$.\n\nHérédité : on suppose que, pour un entier $k\\geqslant 1$, la somme jusqu'au rang $k$ vaut $1-\\dfrac{1}{ {{b}}^k}$. On ajoute le terme suivant. Complète :\n\n$1-\\dfrac{1}{ {{b}}^k}+\\dfrac{ {{eval:b-1}} }{ {{b}}^{k+1}}$ est égal à :\n\n$1-\\dfrac{?}{ {{b}}^{k+1}}$",
 			"variables": [
 				{
 					"name": "b",

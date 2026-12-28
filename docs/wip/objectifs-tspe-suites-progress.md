@@ -1,16 +1,18 @@
 ---
 title: Objectifs de « Prouver pas à pas, prédire à l'infini » (Tle spé)
 date: 2026-12-28
-status: étapes 1 et 2 validées ; étape 3, les 92 modèles neufs, en cours
+status: étape 3, 92 modèles écrits, brouillons à créer en prod par David
 ---
 
 # Objectifs du chapitre « Prouver pas à pas, prédire à l'infini : récurrence et limites de suites » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 validée le même jour (cinq groupes).
-- **Prochaine action** : étape 3 : écrire les 92 modèles neufs, un dossier par groupe.
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 92 modèles neufs sont écrits (cinq dossiers
+  `scripts/questions/tspe-objectifs-suites-…`), simulés et vus à l'écran en local.
+- **Prochaine action** : David crée les brouillons en prod (cinq commandes `create-questions … --publier`, chemin absolu
+  du worktree) ; puis commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
+- **En attente de David** : ces cinq commandes.
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -226,3 +228,13 @@ complémentaires, et n'a que ce niveau : repris tel quel, il est déjà dans une
       à une valeur donnée (« dépassera-t-on un jour 500 ? »).
 
 **Total : 92 modèles à créer** (22, 20, 16, 17, 17).
+
+## Étape 3 : les modèles neufs
+
+- Générateurs : `docs/wip/questions/objectifs-tspe-suites-{recurrence,limites,comparaison,monotones,evolution}.py`. Ne
+  jamais corriger un JSON à la main ; relancé, un script garde l'`id` du fichier.
+- Rangement : objectif 10 → TSPE-579 ; objectif 17 → TSPE-570 ; objectif 21, cas 2 → TSPE-569.
+- Négation (objectif 15) : « … à deux quantificateurs : cas N », pour ne pas porter le titre des modèles de 1re spé.
+- Vus au format iPhone, en local : les 216 variations photographiées (énoncé et correction) ; débordements cherchés par un
+  script sur plusieurs tirages, tous corrigés. Pièges trouvés à la lecture, specs vertes : `\\leqslant` collé à une lettre,
+  égalité à trou plus large que l'écran.

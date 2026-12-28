@@ -82,10 +82,10 @@ ONE = 'La raison est le nombre qui multiplie $u_n$ dans la relation.'
 modele('O26b-raison-et-premier-terme', T26 % 2, 'Raison et premier terme de vₙ = uₙ − c.', PT,
        [variation(rec('{{eval:10*m+d}}', AFF) + Q26 % '-{{eval:10*m}}', [K, M, D],
                   [case('{{eval:k/10;d}}', [err('{{eval:1-k/10;d}}', 'Complément à 1', ONE), err('{{eval:m*(10-k)}}', 'Nombre ajouté', ONE)], acceptDecimal=True), case('{{d}}', [err('{{eval:10*m+d}}', 'Premier terme de u', 'C\'est $u_0$, pas $v_0$.'), err('{{eval:20*m+d}}', 'Signe', 'On soustrait, on n\'ajoute pas.')])],
-                  ['$v_{n+1}=u_{n+1}-{{eval:10*m}}={{eval:k/10;d}}u_n-{{eval:k*m}}={{eval:k/10;d}}(u_n-{{eval:10*m}})={{eval:k/10;d}}v_n$.', '$v_0=u_0-{{eval:10*m}}={{d}}$.'], H26B, ['k != 5']),
+                  ['$v_{n+1}=u_{n+1}-{{eval:10*m}}={{eval:k/10;d}}u_n-{{eval:k*m}}$.', 'On met ${{eval:k/10;d}}$ en facteur : $v_{n+1}={{eval:k/10;d}}(u_n-{{eval:10*m}})={{eval:k/10;d}}v_n$.', '$v_0=u_0-{{eval:10*m}}={{d}}$.'], H26B, ['k != 5']),
         variation(rec('{{eval:b*(j+1)-d}}', FRA) + Q26 % '-{{eval:b*(j+1)}}', [J, B, D],
                   [case('\\frac{ {{j}} }{ {{eval:j+1}} }', [err('{{b}}', 'Nombre ajouté', ONE), err('\\frac{ {{eval:j+1}} }{ {{j}} }', 'Fraction inversée', ONE)]), case('-{{d}}', [err('{{d}}', 'Signe', 'Calcule $u_0-{{eval:b*(j+1)}}$, dans cet ordre.'), err('{{eval:b*(j+1)-d}}', 'Premier terme de u', 'C\'est $u_0$, pas $v_0$.')])],
-                  ['$v_{n+1}=u_{n+1}-{{eval:b*(j+1)}}=\\dfrac{ {{j}} }{ {{eval:j+1}} }u_n-{{eval:b*j}}=\\dfrac{ {{j}} }{ {{eval:j+1}} }(u_n-{{eval:b*(j+1)}})$.', '$v_0=u_0-{{eval:b*(j+1)}}=-{{d}}$.'], H26B, distinctes('b*(j+1)-d', 'd', '-d'))],
+                  ['$v_{n+1}=u_{n+1}-{{eval:b*(j+1)}}=\\dfrac{ {{j}} }{ {{eval:j+1}} }u_n-{{eval:b*j}}$.', 'On factorise : $v_{n+1}=\\dfrac{ {{j}} }{ {{eval:j+1}} }(u_n-{{eval:b*(j+1)}})=\\dfrac{ {{j}} }{ {{eval:j+1}} }v_n$.', '$v_0=u_0-{{eval:b*(j+1)}}=-{{d}}$.'], H26B, distinctes('b*(j+1)-d', 'd', '-d'))],
        [{'k': 7, 'm': 2, 'd': 4}, {'j': 3, 'b': 5, 'd': 4}], delay=75)
 modele('O26c-constante-negative', T26 % 3, 'Constante négative : vₙ = uₙ + c.', PT,
        [variation(rec('{{d}}', '{{eval:k/10;d}}u_n-{{eval:m*(10-k)}}') + '\n\nLa suite définie par $v_n=u_n+c$ est géométrique quand $c=?$.\n\nSa raison est alors $?$ et son premier terme est $v_0=?$.', [K, M, D],
