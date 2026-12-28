@@ -1,21 +1,22 @@
 ---
 title: Objectifs de « Prouver pas à pas, prédire à l'infini » (Tle spé)
 date: 2026-12-28
-status: étape 3, 92 modèles écrits, brouillons à créer en prod par David
+status: étape 4, fichier des objectifs prêt, à écrire en prod par David
 ---
 
 # Objectifs du chapitre « Prouver pas à pas, prédire à l'infini : récurrence et limites de suites » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28. Étape 3 : les 92 modèles neufs (#4763) sont en prod en
-  brouillon, rangés et tagués (#4764, migration `20261228095807` appliquée le 2026-12-28 ; vérifié : 92, un point chacun).
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger, simuler puis lui donner les
-  commandes `publier-lot.ts --publier` (cinq dossiers) ; ensuite étape 4, le fichier des objectifs.
-- **En attente de David** : sa relecture dans `/dev/modeles`, adresses au § « Étape 3 ».
+- **État** : étapes 1 à 3 finies. Les 92 modèles neufs (#4763, #4764), validés en bloc par David le 2026-12-28, sont
+  publiés le même jour. Étape 4 : `scripts/objectifs/chapitres/T_SPE-suites.json`, 30 objectifs, simulation à 0 refus.
+- **Prochaine action** : une fois les objectifs écrits, vérifier en base (30, cinq groupes, section « Les exercices »),
+  relancer le script sans `--publier` (« conformes »), puis étape 5.
+- **En attente de David** : (1) écrire les objectifs, `creer-objectifs-chapitre.ts --publier`, après le merge ;
+  (2) son accord pour retirer les sept séries en double, § « Étape 5 ».
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
-- **Worktree** : aucun (retiré au merge de #4764) ; en ouvrir un neuf, `../ubumaths-wt-objectifs-tspe-suites`, sur `origin/main`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites-fichier`, retiré au merge.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -243,3 +244,17 @@ complémentaires, et n'a que ce niveau : repris tel quel, il est déjà dans une
   - Limites de suites, 47 : `3355b3a5-d66a-4409-b02b-21db0e0ddb31`
   - Modèles d'évolution, 17 : `2e8fffa8-99c2-4048-a96a-a3311925645f`
   - Quantificateurs et négation, 3 : `5a6cdff9-5986-4651-935d-394122caacf3`
+
+## Étape 5 : séries à retirer (proposition, pas encore validée)
+
+Tous leurs modèles sont dans au moins un objectif. `seriesRemplacees` reste vide tant que David n'a pas tranché.
+
+- Récurrence et suites · Applications : `968316e4`
+- Définition d'une limite · Applications : `47753081`
+- Opérations · Applications : `54cf0585`
+- Suites géométriques · Applications : `12e376e4`
+- Comparaison et encadrement · Applications : `2dc015b3`
+- Convergence monotone · Applications : `b52e5625`
+- Phénomènes d'évolution · Problèmes : `cb34c9a0`
+
+Restent : Cours, Méthodes, Démonstrations, Algorithmes, Bilans, Pour aller plus loin, Préparation.
