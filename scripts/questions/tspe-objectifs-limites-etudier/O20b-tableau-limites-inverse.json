@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limite en un point",
+		"point": "TSPE-573"
+	},
+	"title": "Compléter un tableau de variations avec les limites : cas 2",
+	"description": "Sur ]0 ; +∞[.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{a}}x{{if:a>0|+|-}}\\dfrac{ {{eval:abs(a)*r^2}} }{x}$. Voici son tableau de variations, sans ses limites. Complète-le.\n\n```variation\nvariable: x\ndomain: 0, {{r}}, +inf\n\nvariation: f(x)\n  0: ||, right, ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  {{r}}: {{eval:2*a*r}}, {{if:a>0|bottom|top}}\n  +inf: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Quand $x$ est proche de $0$ et positif, c'est le quotient qui l'emporte : regarde son signe."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient en 0",
+							"message": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "En $+\\infty$, le quotient tend vers $0$ : regarde le signe de ${{a}}x$."
+						},
+						{
+							"answer": "0",
+							"label": "Quotient seul",
+							"message": "Le quotient tend vers $0$, mais pas ${{a}}x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers $0$ avec $x>0$, le quotient tend vers ${{if:a>0|+\\infty|-\\infty}}$ et ${{a}}x$ vers $0$.",
+					"En $+\\infty$, le quotient tend vers $0$ et ${{a}}x$ vers ${{if:a>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: 0, {{r}}, +inf\n\nvariation: f(x)\n  0: ||, right, {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n  {{r}}: {{eval:2*a*r}}, {{if:a>0|bottom|top}}\n  +inf: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Cherche la limite de chaque terme, d'abord en $0$, puis en $+\\infty$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=x^2+\\dfrac{ {{eval:2*k^3}} }{x}{{b;+}}$. Voici son tableau de variations, sans ses limites. Complète-le.\n\n```variation\nvariable: x\ndomain: 0, {{k}}, +inf\n\nvariation: f(x)\n  0: ||, right, ?+inf, top\n  {{k}}: {{eval:3*k^2+b}}, bottom\n  +inf: ?+inf, top\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Signe",
+							"message": "Pour $x>0$, le quotient est positif."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Quotient en 0",
+							"message": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Signe",
+							"message": "$x^2$ tend vers $+\\infty$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Quotient seul",
+							"message": "Le quotient tend vers $0$, mais pas $x^2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers $0$ avec $x>0$, le quotient tend vers $+\\infty$ et les autres termes ont une limite finie.",
+					"En $+\\infty$, le quotient tend vers $0$ et $x^2$ vers $+\\infty$.",
+					"```variation\nvariable: x\ndomain: 0, {{k}}, +inf\n\nvariation: f(x)\n  0: ||, right, +inf, top\n  {{k}}: {{eval:3*k^2+b}}, bottom\n  +inf: +inf, top\n```"
+				]
+			},
+			"hint": "Cherche la limite de chaque terme, d'abord en $0$, puis en $+\\infty$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ est proche de $0$ et positif, c'est le quotient qui l'emporte : regarde son signe."
+			}
+		},
+		{
+			"description": "Quotient en 0 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $+\\infty$, le quotient tend vers $0$ : regarde le signe de $-2 x$."
+			}
+		},
+		{
+			"description": "Quotient seul (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient tend vers $0$, mais pas $-2 x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x > 0$, le quotient est positif."
+			}
+		},
+		{
+			"description": "Quotient en 0 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["-3", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Quotient seul (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["+\\infty", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le quotient tend vers $0$, mais pas $x^2$."
+			}
+		}
+	]
+}

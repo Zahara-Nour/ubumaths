@@ -1,0 +1,610 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-581"
+	},
+	"title": "Interpréter une limite : cas 2",
+	"description": "Un quotient.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On ajoute $x$ litres d'eau à ${{b}}~\\unit{L}$ de jus qui contiennent ${{a}}~\\unit{g}$ de sucre. La concentration en sucre du mélange, en grammes par litre, est $C(x)=\\dfrac{ {{a}} }{x+{{b}}}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}C(x)=?$\n\nCela signifie que :\n\n```choix\n- plus on ajoute d'eau, plus la concentration se rapproche de $0$\n- la concentration augmente sans limite\n- la concentration ne change pas\n- le sucre finit par disparaître du mélange\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "100|120|150|180|200"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "Valeur au départ",
+							"message": "C'est la concentration avant d'ajouter de l'eau."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Numérateur",
+							"message": "La masse de sucre ne change pas, mais on la divise par un volume très grand."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "La limite est $0$, pas $+\\infty$."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "La limite n'est pas la concentration de départ."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "La masse de sucre reste ${{a}}$ grammes : c'est la concentration qui se rapproche de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur tend vers $+\\infty$ et le numérateur est constant : $C(x)$ tend vers $0$.",
+					"Le sucre est toujours là, mais de plus en plus dilué."
+				]
+			},
+			"hint": "Que devient le dénominateur quand $x$ devient très grand ?"
+		},
+		{
+			"statement": "Une classe organise une sortie en car. Pour $x$ participants, le prix par personne, en euros, est $P(x)=\\dfrac{ {{a}}x+{{b}} }{x}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}P(x)=?$\n\nCela signifie que :\n\n```choix\n- avec beaucoup de participants, le prix par personne se rapproche de ${{a}}$ euros\n- avec beaucoup de participants, la sortie devient gratuite\n- le prix par personne augmente sans limite\n- le prix par personne ne dépend pas du nombre de participants\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..20"
+				},
+				{
+					"name": "b",
+					"expression": "300|400|500|600"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Seule la part de ${{b}}$ euros par personne tend vers $0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Un seul étage",
+							"message": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise par $x$."
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "Un seul participant",
+							"message": "C'est $P(1)$ : ici, $x$ devient très grand."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "La limite n'est pas $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "La limite est un nombre : le prix n'augmente pas sans fin."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "Le prix par personne change avec $x$ : il se rapproche de sa limite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(x)$ est la somme de ${{a}}$ et de $\\dfrac{ {{b}} }{x}$, qui tend vers $0$ : la limite est ${{a}}$.",
+					"Le prix du car se partage entre de plus en plus de personnes."
+				]
+			},
+			"hint": "C'est un quotient de polynômes : compare les degrés."
+		},
+		{
+			"statement": "On injecte un médicament à un patient. Au bout de $t$ heures, sa concentration dans le sang, en milligrammes par litre, est $C(t)=\\dfrac{ {{a}}t }{t^2+{{b}}}$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}C(t)=?$\n\nCela signifie que :\n\n```choix\n- au bout d'un long moment, il ne reste presque plus de médicament dans le sang\n- la concentration augmente sans limite\n- la concentration se stabilise à ${{a}}~\\unit{mg/L}$\n- la concentration ne change pas\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..20"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Coefficient",
+							"message": "Le degré du dénominateur est le plus grand."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Un seul étage",
+							"message": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "La limite est $0$, pas $+\\infty$."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "La limite est $0$, pas ${{a}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "La concentration change avec $t$ : elle se rapproche de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le degré du dénominateur est le plus grand : $C(t)$ tend vers $0$.",
+					"Le médicament est peu à peu éliminé."
+				]
+			},
+			"hint": "C'est un quotient de polynômes : compare les degrés."
+		},
+		{
+			"statement": "Un étang est peuplé de carpes. Leur nombre au bout de $t$ années est $N(t)=\\dfrac{ {{eval:a*c}}t+{{b}} }{ {{c}}t+1 }$.\n\n$\\displaystyle\\lim_{t\\to+\\infty}N(t)=?$\n\nCela signifie que :\n\n```choix\n- à long terme, il y aura environ ${{a}}$ carpes dans l'étang\n- le nombre de carpes augmente sans limite\n- les carpes finissent par disparaître\n- le nombre de carpes reste égal à ${{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "300|400|500|600"
+				},
+				{
+					"name": "b",
+					"expression": "50|80|100"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Valeur au départ",
+							"message": "C'est la valeur pour $t=0$ : ici, $t$ devient très grand."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Le numérateur et le dénominateur ont le même degré : simplifie par $t$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Un seul étage",
+							"message": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Lecture 1",
+							"message": "La limite est un nombre : la grandeur ne grandit pas sans fin."
+						},
+						{
+							"answer": "2",
+							"label": "Lecture 2",
+							"message": "La limite n'est pas $0$."
+						},
+						{
+							"answer": "3",
+							"label": "Lecture 3",
+							"message": "C'est la valeur de départ, pas la limite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On factorise par $t$ en haut et en bas, puis on simplifie : $N(t)$ tend vers ${{a}}$, quotient de ${{eval:a*c}}$ par ${{c}}$.",
+					"La population se stabilise vers ${{a}}$ carpes."
+				]
+			},
+			"hint": "C'est un quotient de polynômes : compare les degrés."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "150"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur au départ (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "150"
+			},
+			"answers": ["75", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la concentration avant d'ajouter de l'eau."
+			}
+		},
+		{
+			"description": "Numérateur (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "150"
+			},
+			"answers": ["150", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La masse de sucre ne change pas, mais on la divise par un volume très grand."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "150"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est $0$, pas $+\\infty$."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "150"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas la concentration de départ."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"b": "2",
+				"a": "150"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La masse de sucre reste $150$ grammes : c'est la concentration qui se rapproche de $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "400"
+			},
+			"answers": ["12", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "400"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule la part de $400$ euros par personne tend vers $0$."
+			}
+		},
+		{
+			"description": "Un seul étage (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "400"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise par $x$."
+			}
+		},
+		{
+			"description": "Un seul participant (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "400"
+			},
+			"answers": ["412", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $P \\left( 1 \\right)$ : ici, $x$ devient très grand."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "400"
+			},
+			"answers": ["12", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas $0$."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "400"
+			},
+			"answers": ["12", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est un nombre : le prix n'augmente pas sans fin."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "400"
+			},
+			"answers": ["12", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le prix par personne change avec $x$ : il se rapproche de sa limite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["12", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le degré du dénominateur est le plus grand."
+			}
+		},
+		{
+			"description": "Un seul étage (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est $0$, pas $+\\infty$."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est $0$, pas $12$."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La concentration change avec $t$ : elle se rapproche de $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "400",
+				"b": "50",
+				"c": "2"
+			},
+			"answers": ["400", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur au départ (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "400",
+				"b": "50",
+				"c": "2"
+			},
+			"answers": ["50", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur pour $t = 0$ : ici, $t$ devient très grand."
+			}
+		},
+		{
+			"description": "Limite nulle (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "400",
+				"b": "50",
+				"c": "2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur ont le même degré : simplifie par $t$."
+			}
+		},
+		{
+			"description": "Un seul étage (case 1)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "400",
+				"b": "50",
+				"c": "2"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur tendent tous les deux vers l'infini : factorise par $t$."
+			}
+		},
+		{
+			"description": "Lecture 1 (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "400",
+				"b": "50",
+				"c": "2"
+			},
+			"answers": ["400", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite est un nombre : la grandeur ne grandit pas sans fin."
+			}
+		},
+		{
+			"description": "Lecture 2 (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "400",
+				"b": "50",
+				"c": "2"
+			},
+			"answers": ["400", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La limite n'est pas $0$."
+			}
+		},
+		{
+			"description": "Lecture 3 (case 2)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "400",
+				"b": "50",
+				"c": "2"
+			},
+			"answers": ["400", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ, pas la limite."
+			}
+		}
+	]
+}

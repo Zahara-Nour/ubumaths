@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TSPE-404"
+	},
+	"title": "Trouver l'équation d'une asymptote : cas 2",
+	"description": "Limite infinie en un nombre.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ définie sur $\\left]{{a}}\\,;+\\infty\\right[$ vérifie $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{s}}\\infty$.\n\nOn en déduit que la courbe de $f$ a pour asymptote la droite d'équation $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "+|-"
+				},
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x={{a}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{a}}",
+							"label": "Axes échangés",
+							"message": "C'est $x$ qui se rapproche de ${{a}}$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ se rapproche de ${{a}}$, $f(x)$ tend vers l'infini : la courbe se rapproche de la droite verticale d'équation $x={{a}}$."
+				]
+			},
+			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\left]-\\infty\\,;{{a}}\\right[$ vérifie $\\displaystyle\\lim_{x\\to-\\infty}f(x)={{t}}\\infty$ et $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{s}}\\infty$.\n\nOn en déduit que la courbe de $f$ a pour asymptote la droite d'équation $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "+|-"
+				},
+				{
+					"name": "t",
+					"expression": "+|-"
+				},
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x={{a}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{a}}",
+							"label": "Axes échangés",
+							"message": "C'est $x$ qui se rapproche de ${{a}}$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite infinie en ${{a}}$ donne une asymptote verticale, d'équation $x={{a}}$.",
+					"La limite infinie en $-\\infty$ ne donne pas d'asymptote parallèle à un axe."
+				]
+			},
+			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "+",
+				"a": "3"
+			},
+			"answers": ["x=3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Axes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"s": "+",
+				"a": "3"
+			},
+			"answers": ["y=3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $x$ qui se rapproche de $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "+",
+				"t": "-",
+				"a": "-2"
+			},
+			"answers": ["x=-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Axes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"s": "+",
+				"t": "-",
+				"a": "-2"
+			},
+			"answers": ["y=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $x$ qui se rapproche de $-2$."
+			}
+		}
+	]
+}

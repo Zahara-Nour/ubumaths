@@ -1,0 +1,379 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-581"
+	},
+	"title": "Choisir la méthode pour calculer une limite : cas 1",
+	"description": "Réponse : opérations directes.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)={{a}}x^2+\\dfrac{ {{b}} }{x}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+						},
+						{
+							"answer": "3",
+							"label": "Comparer ou encadrer",
+							"message": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^2$ tend vers $+\\infty$ et $\\dfrac{ {{b}} }{x}$ vers $0$ : la somme se calcule directement."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)={{a}}x^2\\mathrm{e}^{x}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+						},
+						{
+							"answer": "3",
+							"label": "Comparer ou encadrer",
+							"message": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les deux facteurs tendent vers $+\\infty$ : le produit se calcule directement."]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)={{a}}x^3+{{b}}x$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+						},
+						{
+							"answer": "3",
+							"label": "Comparer ou encadrer",
+							"message": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["Les deux termes tendent vers $+\\infty$ : la somme se calcule directement."]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		},
+		{
+			"statement": "On cherche la limite en $+\\infty$ de $f(x)=\\dfrac{ {{a}}+\\mathrm{e}^{-x} }{x^2+{{b}}}$.\n\nLa méthode adaptée est :\n\n```choix\nmelanger: non\n- les opérations sur les limites, directement\n- factoriser par le terme qui l'emporte\n- les croissances comparées\n- comparer ou encadrer\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Factoriser",
+							"message": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+						},
+						{
+							"answer": "2",
+							"label": "Croissances comparées",
+							"message": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+						},
+						{
+							"answer": "3",
+							"label": "Comparer ou encadrer",
+							"message": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le numérateur tend vers ${{a}}$ et le dénominateur vers $+\\infty$ : le quotient se calcule directement."
+				]
+			},
+			"hint": "Cherche la limite de chaque morceau : y a-t-il une forme indéterminée ? un terme sans limite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+			}
+		},
+		{
+			"description": "Comparer ou encadrer",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+			}
+		},
+		{
+			"description": "Comparer ou encadrer",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+			}
+		},
+		{
+			"description": "Comparer ou encadrer",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Factoriser",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+			}
+		},
+		{
+			"description": "Croissances comparées",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de forme indéterminée : inutile de transformer l'expression."
+			}
+		},
+		{
+			"description": "Comparer ou encadrer",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Comparer ou encadrer sert quand un terme n'a pas de limite, comme un cosinus ou un sinus."
+			}
+		}
+	]
+}

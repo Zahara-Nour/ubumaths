@@ -1,0 +1,389 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limite en un point",
+		"point": "TSPE-573"
+	},
+	"title": "Lire les limites dans un tableau de variations : cas 2",
+	"description": "Avec une valeur interdite.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ définie sur $\\mathbb{R}\\setminus\\left\\{ {{a}} \\right\\}$.\n\n```variation\nvariable: x\ndomain: -inf, {{a}}, +inf\n\nvariation: f(x)\n  -inf: {{b}}, {{if:w>0|top|bottom}}\n  {{a}}: ||, {{if:-w>0|+inf|-inf}}, {{if:w>0|bottom|top}}, {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n  +inf: {{c}}, {{if:w>0|bottom|top}}\n```\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\nÀ gauche de ${{a}}$ (pour $x<{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\nÀ droite de ${{a}}$ (pour $x>{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["b != c", "a != b", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $+\\infty$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:-w>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(-w)>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "Lis la valeur écrite de ce côté de la double barre."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de x",
+							"message": "${{a}}$ est le nombre dont $x$ se rapproche, pas la limite."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:w>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(w)>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "Lis la valeur écrite de ce côté de la double barre."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de x",
+							"message": "${{a}}$ est le nombre dont $x$ se rapproche, pas la limite."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les limites en $-\\infty$ et en $+\\infty$ se lisent aux extrémités : ${{b}}$ et ${{c}}$.",
+					"La limite à gauche de ${{a}}$ se lit à gauche de la double barre, la limite à droite se lit à droite."
+				]
+			},
+			"hint": "La double barre marque la valeur interdite : chaque côté a sa limite."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ définie sur $\\mathbb{R}\\setminus\\left\\{ {{a}} \\right\\}$.\n\n```variation\nvariable: x\ndomain: -inf, {{a}}, +inf\n\nvariation: f(x)\n  -inf: {{b}}, {{if:w>0|bottom|top}}\n  {{a}}: ||, {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}, {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n  +inf: {{c}}, {{if:w>0|bottom|top}}\n```\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\nÀ gauche de ${{a}}$ (pour $x<{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\nÀ droite de ${{a}}$ (pour $x>{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				}
+			],
+			"conditions": ["b != c", "a != b", "a != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $+\\infty$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:w>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(w)>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "Lis la valeur écrite de ce côté de la double barre."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de x",
+							"message": "${{a}}$ est le nombre dont $x$ se rapproche, pas la limite."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:w>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:-(w)>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "Lis la valeur écrite de ce côté de la double barre."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Valeur de x",
+							"message": "${{a}}$ est le nombre dont $x$ se rapproche, pas la limite."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les limites en $-\\infty$ et en $+\\infty$ se lisent aux extrémités : ${{b}}$ et ${{c}}$.",
+					"La limite à gauche de ${{a}}$ se lit à gauche de la double barre, la limite à droite se lit à droite."
+				]
+			},
+			"hint": "La double barre marque la valeur interdite : chaque côté a sa limite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "-\\infty", "+\\infty", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["-1", "-\\infty", "+\\infty", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $+\\infty$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "+\\infty", "+\\infty", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis la valeur écrite de ce côté de la double barre."
+			}
+		},
+		{
+			"description": "Valeur de x (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "2", "+\\infty", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est le nombre dont $x$ se rapproche, pas la limite."
+			}
+		},
+		{
+			"description": "Signe (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "-\\infty", "-\\infty", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis la valeur écrite de ce côté de la double barre."
+			}
+		},
+		{
+			"description": "Valeur de x (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "-\\infty", "2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est le nombre dont $x$ se rapproche, pas la limite."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "-\\infty", "+\\infty", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "+\\infty", "+\\infty", "-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["-1", "+\\infty", "+\\infty", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $+\\infty$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "-\\infty", "+\\infty", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis la valeur écrite de ce côté de la double barre."
+			}
+		},
+		{
+			"description": "Valeur de x (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "2", "+\\infty", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est le nombre dont $x$ se rapproche, pas la limite."
+			}
+		},
+		{
+			"description": "Signe (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "+\\infty", "-\\infty", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Lis la valeur écrite de ce côté de la double barre."
+			}
+		},
+		{
+			"description": "Valeur de x (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "+\\infty", "2", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est le nombre dont $x$ se rapproche, pas la limite."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"a": "2",
+				"b": "3",
+				"c": "-1"
+			},
+			"answers": ["3", "+\\infty", "+\\infty", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $-\\infty$."
+			}
+		}
+	]
+}

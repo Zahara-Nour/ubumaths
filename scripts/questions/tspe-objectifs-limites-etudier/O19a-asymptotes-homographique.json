@@ -1,0 +1,430 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TSPE-404"
+	},
+	"title": "Trouver les asymptotes d'une courbe : cas 1",
+	"description": "Une horizontale, une verticale.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\left\\{ {{r}} \\right\\}$ par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{ {{c}}x{{eval:-c*r;+}} }$.\n\nLa courbe de $f$ a deux asymptotes parallèles aux axes. Donne leurs équations.\n\nAsymptote horizontale : $?$\n\nAsymptote verticale : $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "N",
+					"expression": "eval:a*r+b"
+				}
+			],
+			"conditions": ["N != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{eval:a/c}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:-b/(c*r)}}",
+							"label": "Termes constants",
+							"message": "En l'infini, ce sont les termes en $x$ qui comptent."
+						},
+						{
+							"answer": "x={{eval:a/c}}",
+							"label": "Axes échangés",
+							"message": "Une asymptote horizontale a une équation de la forme $y=k$."
+						}
+					],
+					"answerKind": "equation"
+				},
+				{
+					"expectedAnswer": "x={{r}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{eval:-r}}",
+							"label": "Signe",
+							"message": "Cherche la valeur de $x$ qui annule le dénominateur, avec son signe."
+						},
+						{
+							"answer": "y={{r}}",
+							"label": "Axes échangés",
+							"message": "Une asymptote verticale a une équation de la forme $x=k$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En l'infini, on factorise par $x$ : $f(x)$ tend vers ${{eval:a/c}}$. L'asymptote horizontale a pour équation $y={{eval:a/c}}$.",
+					"Le dénominateur s'annule en ${{r}}$, où le numérateur vaut ${{N}}$ : la limite est infinie. L'asymptote verticale a pour équation $x={{r}}$."
+				]
+			},
+			"hint": "Limite finie en l'infini : asymptote horizontale. Limite infinie en un nombre : asymptote verticale."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\left\\{ {{r}} \\right\\}$ par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{ x{{eval:-r;+}} }$.\n\nLa courbe de $f$ a deux asymptotes parallèles aux axes. Donne leurs équations.\n\nAsymptote horizontale : $?$\n\nAsymptote verticale : $?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "N",
+					"expression": "eval:a*r+b"
+				}
+			],
+			"conditions": ["N != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "y={{a}}",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:-b/r}}",
+							"label": "Termes constants",
+							"message": "En l'infini, ce sont les termes en $x$ qui comptent."
+						},
+						{
+							"answer": "x={{a}}",
+							"label": "Axes échangés",
+							"message": "Une asymptote horizontale a une équation de la forme $y=k$."
+						}
+					],
+					"answerKind": "equation"
+				},
+				{
+					"expectedAnswer": "x={{r}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{eval:-r}}",
+							"label": "Signe",
+							"message": "Cherche la valeur de $x$ qui annule le dénominateur, avec son signe."
+						},
+						{
+							"answer": "y={{r}}",
+							"label": "Axes échangés",
+							"message": "Une asymptote verticale a une équation de la forme $x=k$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En l'infini, on factorise par $x$ : $f(x)$ tend vers ${{a}}$. L'asymptote horizontale a pour équation $y={{a}}$.",
+					"Le dénominateur s'annule en ${{r}}$, où le numérateur vaut ${{N}}$ : la limite est infinie. L'asymptote verticale a pour équation $x={{r}}$."
+				]
+			},
+			"hint": "Limite finie en l'infini : asymptote horizontale. Limite infinie en un nombre : asymptote verticale."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\left\\{ {{r}} \\right\\}$ par $f(x)=\\dfrac{ {{b}} }{ {{c}}x{{eval:-c*r;+}} }$.\n\nLa courbe de $f$ a deux asymptotes parallèles aux axes. Donne leurs équations.\n\nAsymptote horizontale : $?$\n\nAsymptote verticale : $?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "y=0",
+					"expectedErrors": [
+						{
+							"answer": "y={{eval:b/c}}",
+							"label": "Coefficients divisés",
+							"message": "Le numérateur est constant et le dénominateur tend vers l'infini."
+						},
+						{
+							"answer": "x=0",
+							"label": "Axes échangés",
+							"message": "Une asymptote horizontale a une équation de la forme $y=k$."
+						}
+					],
+					"answerKind": "equation"
+				},
+				{
+					"expectedAnswer": "x={{r}}",
+					"expectedErrors": [
+						{
+							"answer": "x={{eval:-r}}",
+							"label": "Signe",
+							"message": "Cherche la valeur de $x$ qui annule le dénominateur, avec son signe."
+						},
+						{
+							"answer": "y={{r}}",
+							"label": "Axes échangés",
+							"message": "Une asymptote verticale a une équation de la forme $x=k$."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En l'infini, le dénominateur tend vers l'infini : $f(x)$ tend vers $0$. L'asymptote horizontale a pour équation $y=0$.",
+					"Le dénominateur s'annule en ${{r}}$ : la limite est infinie. L'asymptote verticale a pour équation $x={{r}}$."
+				]
+			},
+			"hint": "Limite finie en l'infini : asymptote horizontale. Limite infinie en un nombre : asymptote verticale."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"c": "2",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["y=-\\frac{3}{2}", "x=2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes constants (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"c": "2",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["y=-\\frac{1}{4}", "x=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En l'infini, ce sont les termes en $x$ qui comptent."
+			}
+		},
+		{
+			"description": "Axes échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"c": "2",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["x=-\\frac{3}{2}", "x=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale a une équation de la forme $y = k$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"c": "2",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["y=-\\frac{3}{2}", "x=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la valeur de $x$ qui annule le dénominateur, avec son signe."
+			}
+		},
+		{
+			"description": "Axes échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"c": "2",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["y=-\\frac{3}{2}", "y=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote verticale a une équation de la forme $x = k$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["y=-3", "x=2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Termes constants (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["y=-\\frac{1}{2}", "x=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En l'infini, ce sont les termes en $x$ qui comptent."
+			}
+		},
+		{
+			"description": "Axes échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["x=-3", "x=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale a une équation de la forme $y = k$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["y=-3", "x=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la valeur de $x$ qui annule le dénominateur, avec son signe."
+			}
+		},
+		{
+			"description": "Axes échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3",
+				"b": "1",
+				"r": "2",
+				"N": "-5"
+			},
+			"answers": ["y=-3", "y=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote verticale a une équation de la forme $x = k$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"c": "2",
+				"r": "2"
+			},
+			"answers": ["y=0", "x=2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients divisés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"c": "2",
+				"r": "2"
+			},
+			"answers": ["y=\\frac{3}{2}", "x=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est constant et le dénominateur tend vers l'infini."
+			}
+		},
+		{
+			"description": "Axes échangés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"c": "2",
+				"r": "2"
+			},
+			"answers": ["x=0", "x=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale a une équation de la forme $y = k$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"c": "2",
+				"r": "2"
+			},
+			"answers": ["y=0", "x=-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche la valeur de $x$ qui annule le dénominateur, avec son signe."
+			}
+		},
+		{
+			"description": "Axes échangés (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "3",
+				"c": "2",
+				"r": "2"
+			},
+			"answers": ["y=0", "y=2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote verticale a une équation de la forme $x = k$."
+			}
+		}
+	]
+}

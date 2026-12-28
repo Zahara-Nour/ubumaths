@@ -1,0 +1,319 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > asymptotes",
+		"point": "TSPE-404"
+	},
+	"title": "Trouver l'équation d'une asymptote : cas 3",
+	"description": "Dire quelle asymptote donne une limite, ou aucune.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{s}}\\infty}f(x)={{b}}$. La courbe de $f$ a donc :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "+|-"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Verticale",
+							"message": "Une asymptote verticale correspond à une limite infinie en un nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune",
+							"message": "Regarde si la limite est finie ou infinie, et où elle est prise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite est finie, en l'infini : la droite d'équation $y={{b}}$ est une asymptote horizontale."
+				]
+			},
+			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
+		},
+		{
+			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{s}}\\infty$. La courbe de $f$ a donc :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "+|-"
+				},
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Horizontale",
+							"message": "Une asymptote horizontale correspond à une limite finie en l'infini."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune",
+							"message": "Regarde si la limite est finie ou infinie, et où elle est prise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite est infinie, en un nombre : la droite d'équation $x={{a}}$ est une asymptote verticale."
+				]
+			},
+			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
+		},
+		{
+			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{s}}\\infty}f(x)={{t}}\\infty$. La courbe de $f$ a donc :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "+|-"
+				},
+				{
+					"name": "t",
+					"expression": "+|-"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Horizontale",
+							"message": "Une asymptote horizontale correspond à une limite finie en l'infini."
+						},
+						{
+							"answer": "1",
+							"label": "Verticale",
+							"message": "Une asymptote verticale correspond à une limite infinie en un nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite est infinie, en l'infini : elle ne donne pas d'asymptote parallèle à un axe."
+				]
+			},
+			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
+		},
+		{
+			"statement": "On sait que $\\displaystyle\\lim_{x\\to {{a}}}f(x)={{b}}$. La courbe de $f$ a donc :\n\n```choix\nmelanger: non\n- une asymptote horizontale\n- une asymptote verticale\n- aucune asymptote parallèle à un axe\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Horizontale",
+							"message": "Une asymptote horizontale correspond à une limite finie en l'infini."
+						},
+						{
+							"answer": "1",
+							"label": "Verticale",
+							"message": "Une asymptote verticale correspond à une limite infinie en un nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La limite est finie, en un nombre : elle ne donne pas d'asymptote parallèle à un axe."
+				]
+			},
+			"hint": "La limite est-elle prise en un nombre ou en l'infini ? L'asymptote est-elle horizontale ou verticale ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "+",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Verticale",
+			"variationIndex": 0,
+			"variables": {
+				"s": "+",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote verticale correspond à une limite infinie en un nombre."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 0,
+			"variables": {
+				"s": "+",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la limite est finie ou infinie, et où elle est prise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "+",
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Horizontale",
+			"variationIndex": 1,
+			"variables": {
+				"s": "+",
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale correspond à une limite finie en l'infini."
+			}
+		},
+		{
+			"description": "Aucune",
+			"variationIndex": 1,
+			"variables": {
+				"s": "+",
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la limite est finie ou infinie, et où elle est prise."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "+",
+				"t": "-"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Horizontale",
+			"variationIndex": 2,
+			"variables": {
+				"s": "+",
+				"t": "-"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale correspond à une limite finie en l'infini."
+			}
+		},
+		{
+			"description": "Verticale",
+			"variationIndex": 2,
+			"variables": {
+				"s": "+",
+				"t": "-"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote verticale correspond à une limite infinie en un nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Horizontale",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote horizontale correspond à une limite finie en l'infini."
+			}
+		},
+		{
+			"description": "Verticale",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une asymptote verticale correspond à une limite infinie en un nombre."
+			}
+		}
+	]
+}

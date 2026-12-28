@@ -1,0 +1,280 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+		"point": "TSPE-403"
+	},
+	"title": "Trouver la limite d'une fonction de référence : cas 2",
+	"description": "Inverse d'une puissance de x.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\dfrac{ {{k}} }{x}$.\n\nPour $x{{if:c>0|>|<}}0$ : $\\displaystyle\\lim_{x\\to0}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k*c>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k*c>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Cherche le signe de $f(x)$ quand $x$ est proche de $0$ et {{if:c>0|positif|négatif}}."
+						},
+						{
+							"answer": "0",
+							"label": "Limite en l'infini",
+							"message": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Limite en 0",
+							"message": "Quand $x$ devient très grand, on divise ${{k}}$ par un nombre très grand."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Numérateur",
+							"message": "Le dénominateur tend vers l'infini : le quotient ne reste pas égal à ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers $0$ avec $x{{if:c>0|>|<}}0$, le dénominateur tend vers $0$ et le quotient est {{if:k*c>0|positif|négatif}} : la limite est ${{if:k*c>0|+\\infty|-\\infty}}$.",
+					"En ${{if:u>0|+|-}}\\infty$, le dénominateur tend vers l'infini : la limite est $0$."
+				]
+			},
+			"hint": "Diviser par un nombre très petit ou par un nombre très grand, ce n'est pas la même chose."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\dfrac{ {{k}} }{x^{ {{n}} }}$.\n\nPour $x{{if:c>0|>|<}}0$ : $\\displaystyle\\lim_{x\\to0}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "1|-1"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k*c^n>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k*c^n>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Cherche le signe de $f(x)$ quand $x$ est proche de $0$ et {{if:c>0|positif|négatif}}."
+						},
+						{
+							"answer": "0",
+							"label": "Limite en l'infini",
+							"message": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Limite en 0",
+							"message": "Quand $x$ devient très grand, on divise ${{k}}$ par un nombre très grand."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Numérateur",
+							"message": "Le dénominateur tend vers l'infini : le quotient ne reste pas égal à ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Quand $x$ tend vers $0$ avec $x{{if:c>0|>|<}}0$, le dénominateur tend vers $0$ et le quotient est {{if:k*c^n>0|positif|négatif}} : la limite est ${{if:k*c^n>0|+\\infty|-\\infty}}$.",
+					"En ${{if:u>0|+|-}}\\infty$, le dénominateur tend vers l'infini : la limite est $0$."
+				]
+			},
+			"hint": "Diviser par un nombre très petit ou par un nombre très grand, ce n'est pas la même chose."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe de $f\\left( x \\right)$ quand $x$ est proche de $0$ et négatif."
+			}
+		},
+		{
+			"description": "Limite en l'infini (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+			}
+		},
+		{
+			"description": "Limite en 0 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ devient très grand, on divise $3$ par un nombre très grand."
+			}
+		},
+		{
+			"description": "Numérateur (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["-\\infty", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur tend vers l'infini : le quotient ne reste pas égal à $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "2",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "2",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe de $f\\left( x \\right)$ quand $x$ est proche de $0$ et négatif."
+			}
+		},
+		{
+			"description": "Limite en l'infini (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "2",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+			}
+		},
+		{
+			"description": "Limite en 0 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "2",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["+\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ devient très grand, on divise $3$ par un nombre très grand."
+			}
+		},
+		{
+			"description": "Numérateur (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"n": "2",
+				"c": "-1",
+				"u": "1"
+			},
+			"answers": ["+\\infty", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur tend vers l'infini : le quotient ne reste pas égal à $3$."
+			}
+		}
+	]
+}

@@ -1,0 +1,369 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > opérations",
+		"point": "TSPE-401"
+	},
+	"title": "Trouver la limite d'une fonction par opérations : cas 1",
+	"description": "Somme.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)={{a}}{{if:b>0|+|-}}\\dfrac{ {{eval:abs(b)}} }{x^{2}}$.\n\n$\\displaystyle\\lim_{x\\to{{if:u>0|+|-}}\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "Seul le terme divisé par $x^2$ tend vers $0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Terme en inverse",
+							"message": "Le terme divisé par $x^2$ tend vers $0$, pas vers l'infini."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le terme divisé par $x^2$ tend vers $0$.",
+					"Par somme, $f(x)$ tend vers ${{a}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque terme."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\mathrm{e}^{x}{{b;+}}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "$\\mathrm{e}^x$ tend vers $0$, mais ${{b}}$ reste."
+						},
+						{
+							"answer": "-\\infty",
+							"label": "Exponentielle en −∞",
+							"message": "En $-\\infty$, $\\mathrm{e}^x$ se rapproche de $0$."
+						},
+						{
+							"answer": "{{eval:a+b}}",
+							"label": "x remplacé par 0",
+							"message": "C'est $f(0)$ : ici, $x$ tend vers $-\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$, donc ${{a}}\\mathrm{e}^{x}$ aussi.",
+					"Par somme, $f(x)$ tend vers ${{b}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque terme."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;+\\infty\\right[$ par $f(x)={{a}}x^3{{b;+}}\\sqrt{x}$.\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:s*m"
+				},
+				{
+					"name": "b",
+					"expression": "eval:s*n"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Les deux termes ont la même limite : regarde les signes de ${{a}}$ et de ${{b}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Limite nulle",
+							"message": "Les deux termes deviennent très grands en valeur absolue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}x^3$ et ${{b}}\\sqrt{x}$ tendent tous les deux vers ${{if:s>0|+\\infty|-\\infty}}$.",
+					"Par somme, $f(x)$ tend vers ${{if:s>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque terme."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}x^{ {{n}} }+\\mathrm{e}^{x}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "n",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k*(-1)^n>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k*(-1)^n>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Cherche le signe de $x^{ {{n}} }$ quand $x$ est négatif, puis celui de ${{k}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Exponentielle seule",
+							"message": "$\\mathrm{e}^x$ tend vers $0$, mais l'autre terme non."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $\\mathrm{e}^x$ tend vers $0$ et ${{k}}x^{ {{n}} }$ tend vers ${{if:k*(-1)^n>0|+\\infty|-\\infty}}$.",
+					"Par somme, $f(x)$ tend vers ${{if:k*(-1)^n>0|+\\infty|-\\infty}}$."
+				]
+			},
+			"hint": "Cherche la limite de chaque terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"u": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"u": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul le terme divisé par $x^2$ tend vers $0$."
+			}
+		},
+		{
+			"description": "Terme en inverse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"u": "1"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme divisé par $x^2$ tend vers $0$, pas vers l'infini."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^x$ tend vers $0$, mais $-5$ reste."
+			}
+		},
+		{
+			"description": "Exponentielle en −∞",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, $\\mathrm{e}^x$ se rapproche de $0$."
+			}
+		},
+		{
+			"description": "x remplacé par 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$ : ici, $x$ tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "3",
+				"a": "-2",
+				"b": "-3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "3",
+				"a": "-2",
+				"b": "-3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes ont la même limite : regarde les signes de $-2$ et de $-3$."
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 2,
+			"variables": {
+				"s": "-1",
+				"m": "2",
+				"n": "3",
+				"a": "-2",
+				"b": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux termes deviennent très grands en valeur absolue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe de $x^3$ quand $x$ est négatif, puis celui de $3$."
+			}
+		},
+		{
+			"description": "Exponentielle seule",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^x$ tend vers $0$, mais l'autre terme non."
+			}
+		}
+	]
+}

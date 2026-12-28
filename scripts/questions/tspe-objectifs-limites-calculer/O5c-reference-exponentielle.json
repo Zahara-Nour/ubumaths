@@ -1,0 +1,144 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limites usuelles",
+		"point": "TSPE-403"
+	},
+	"title": "Trouver la limite d'une fonction de référence : cas 3",
+	"description": "Exponentielle.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}\\mathrm{e}^{x}$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}f(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Exponentielle négative",
+							"message": "$\\mathrm{e}^x$ est toujours positif : en $-\\infty$, il se rapproche de $0$."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Limites échangées",
+							"message": "C'est en $+\\infty$ que $\\mathrm{e}^x$ devient très grand."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Coefficient",
+							"message": "$\\mathrm{e}^x$ tend vers $0$, pas vers $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "$\\mathrm{e}^x$ tend vers $+\\infty$ : multiplie par ${{k}}$ en regardant son signe."
+						},
+						{
+							"answer": "0",
+							"label": "Limites échangées",
+							"message": "C'est en $-\\infty$ que $\\mathrm{e}^x$ se rapproche de $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^x$ tend vers $0$ en $-\\infty$ et vers $+\\infty$ en $+\\infty$.",
+					"On multiplie par ${{k}}$ : la limite est $0$ en $-\\infty$ et ${{if:k>0|+\\infty|-\\infty}}$ en $+\\infty$."
+				]
+			},
+			"hint": "Pense à la courbe de la fonction exponentielle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle négative (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^x$ est toujours positif : en $-\\infty$, il se rapproche de $0$."
+			}
+		},
+		{
+			"description": "Limites échangées (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est en $+\\infty$ que $\\mathrm{e}^x$ devient très grand."
+			}
+		},
+		{
+			"description": "Coefficient (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["-3", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^x$ tend vers $0$, pas vers $1$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^x$ tend vers $+\\infty$ : multiplie par $-3$ en regardant son signe."
+			}
+		},
+		{
+			"description": "Limites échangées (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est en $-\\infty$ que $\\mathrm{e}^x$ se rapproche de $0$."
+			}
+		}
+	]
+}

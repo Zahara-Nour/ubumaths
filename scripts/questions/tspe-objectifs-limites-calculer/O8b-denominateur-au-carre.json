@@ -1,0 +1,262 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions > limite en un point",
+		"point": "TSPE-573"
+	},
+	"title": "Trouver une limite où le dénominateur s'annule : cas 2",
+	"description": "Dénominateur au carré.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\left\\{ {{a}} \\right\\}$ par $f(x)=\\dfrac{ {{k}} }{\\left(x{{eval:-a;+}}\\right)^2}$.\n\nÀ gauche de ${{a}}$ (pour $x<{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\nÀ droite de ${{a}}$ (pour $x>{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Cherche le signe du dénominateur quand $x<{{a}}$, puis celui du numérateur."
+						},
+						{
+							"answer": "0",
+							"label": "Dénominateur nul",
+							"message": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Cherche le signe du dénominateur quand $x>{{a}}$, puis celui du numérateur."
+						},
+						{
+							"answer": "0",
+							"label": "Dénominateur nul",
+							"message": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur est un carré : il tend vers $0$ en restant positif des deux côtés.",
+					"$f(x)$ tend donc vers ${{if:k>0|+\\infty|-\\infty}}$ des deux côtés."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis le signe du dénominateur de chaque côté de ${{a}}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}\\setminus\\left\\{ {{a}} \\right\\}$ par $f(x)={{b}}{{if:k>0|+|-}}\\dfrac{ {{eval:abs(k)}} }{\\left(x{{eval:-a;+}}\\right)^2}$.\n\nÀ gauche de ${{a}}$ (pour $x<{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$\n\nÀ droite de ${{a}}$ (pour $x>{{a}}$) : $\\displaystyle\\lim_{x\\to {{a}}}f(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Cherche le signe du dénominateur quand $x<{{a}}$, puis celui du numérateur."
+						},
+						{
+							"answer": "0",
+							"label": "Dénominateur nul",
+							"message": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:k>0|+\\infty|-\\infty}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "Cherche le signe du dénominateur quand $x>{{a}}$, puis celui du numérateur."
+						},
+						{
+							"answer": "0",
+							"label": "Dénominateur nul",
+							"message": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le dénominateur est un carré : il tend vers $0$ en restant positif des deux côtés.",
+					"Ajouter ${{b}}$ ne change pas une limite infinie. $f(x)$ tend donc vers ${{if:k>0|+\\infty|-\\infty}}$ des deux côtés."
+				]
+			},
+			"hint": "Cherche la limite du numérateur, puis le signe du dénominateur de chaque côté de ${{a}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"a": "2"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"a": "2"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe du dénominateur quand $x < 2$, puis celui du numérateur."
+			}
+		},
+		{
+			"description": "Dénominateur nul (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"a": "2"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"a": "2"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe du dénominateur quand $x > 2$, puis celui du numérateur."
+			}
+		},
+		{
+			"description": "Dénominateur nul (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3",
+				"a": "2"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["-\\infty", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe du dénominateur quand $x < 2$, puis celui du numérateur."
+			}
+		},
+		{
+			"description": "Dénominateur nul (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["-\\infty", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cherche le signe du dénominateur quand $x > 2$, puis celui du numérateur."
+			}
+		},
+		{
+			"description": "Dénominateur nul (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-3",
+				"a": "2",
+				"b": "4"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser par un nombre très proche de $0$ donne un très grand résultat."
+			}
+		}
+	]
+}

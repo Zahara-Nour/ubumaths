@@ -1,0 +1,271 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-397"
+	},
+	"title": "Compléter un tableau de variations avec les limites : cas 1",
+	"description": "Avec une exponentielle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{x}$. Voici son tableau de variations, sans ses limites. Complète-le.\n\n```variation\nvariable: x\ndomain: -inf, {{z}}, +inf\n\nvariation: f(x)\n  -inf: ?0, {{if:a>0|top|bottom}}\n  {{z}}: {{eval:-a}}\\mathrm{e}^{ {{z}} }, {{if:a>0|bottom|top}}\n  +inf: ?{{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "m",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*m"
+				},
+				{
+					"name": "z",
+					"expression": "eval:-m-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Puissance qui gagne",
+							"message": "En $-\\infty$, c'est une forme $\\infty\\times0$ : l'exponentielle l'emporte."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Constante",
+							"message": "${{b}}$ est multiplié par $\\mathrm{e}^x$, qui tend vers $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Signe",
+							"message": "En $+\\infty$, regarde le signe de ${{a}}x$."
+						},
+						{
+							"answer": "0",
+							"label": "Limites échangées",
+							"message": "C'est en $-\\infty$ que l'exponentielle tend vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, par croissances comparées, $f(x)$ tend vers $0$.",
+					"En $+\\infty$, les deux facteurs tendent vers l'infini : $f(x)$ tend vers ${{if:a>0|+\\infty|-\\infty}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{z}}, +inf\n\nvariation: f(x)\n  -inf: 0, {{if:a>0|top|bottom}}\n  {{z}}: {{eval:-a}}\\mathrm{e}^{ {{z}} }, {{if:a>0|bottom|top}}\n  +inf: {{if:a>0|+inf|-inf}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Y a-t-il une forme indéterminée ? Si oui, l'exponentielle l'emporte."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{-x}$. Voici son tableau de variations, sans ses limites. Complète-le.\n\n```variation\nvariable: x\ndomain: -inf, {{v}}, +inf\n\nvariation: f(x)\n  -inf: ?{{if:-a>0|+inf|-inf}}, {{if:a>0|bottom|top}}\n  {{v}}: {{a}}\\mathrm{e}^{ {{eval:m-1}} }, {{if:a>0|top|bottom}}\n  +inf: ?0, {{if:a>0|bottom|top}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "m",
+					"expression": "3..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*m"
+				},
+				{
+					"name": "v",
+					"expression": "eval:1-m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|+\\infty|-\\infty}}",
+							"label": "Signe",
+							"message": "En $-\\infty$, $\\mathrm{e}^{-x}$ tend vers $+\\infty$ : regarde le signe de ${{a}}x$."
+						},
+						{
+							"answer": "0",
+							"label": "Limites échangées",
+							"message": "C'est en $+\\infty$ que $\\mathrm{e}^{-x}$ tend vers $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|+\\infty|-\\infty}}",
+							"label": "Puissance qui gagne",
+							"message": "En $+\\infty$, c'est une forme $\\infty\\times0$ : l'exponentielle l'emporte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$, $\\mathrm{e}^{-x}$ tend vers $+\\infty$ : par produit, $f(x)$ tend vers ${{if:a>0|-\\infty|+\\infty}}$.",
+					"En $+\\infty$, par croissances comparées, $f(x)$ tend vers $0$.",
+					"```variation\nvariable: x\ndomain: -inf, {{v}}, +inf\n\nvariation: f(x)\n  -inf: {{if:-a>0|+inf|-inf}}, {{if:a>0|bottom|top}}\n  {{v}}: {{a}}\\mathrm{e}^{ {{eval:m-1}} }, {{if:a>0|top|bottom}}\n  +inf: 0, {{if:a>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "Y a-t-il une forme indéterminée ? Si oui, l'exponentielle l'emporte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"b": "-6",
+				"z": "-4"
+			},
+			"answers": ["0", "-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Puissance qui gagne (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"b": "-6",
+				"z": "-4"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, c'est une forme $\\infty\\times0$ : l'exponentielle l'emporte."
+			}
+		},
+		{
+			"description": "Constante (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"b": "-6",
+				"z": "-4"
+			},
+			"answers": ["-6", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-6$ est multiplié par $\\mathrm{e}^x$, qui tend vers $0$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"b": "-6",
+				"z": "-4"
+			},
+			"answers": ["0", "+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $+\\infty$, regarde le signe de $-2 x$."
+			}
+		},
+		{
+			"description": "Limites échangées (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"b": "-6",
+				"z": "-4"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est en $-\\infty$ que l'exponentielle tend vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"b": "-6",
+				"v": "-2"
+			},
+			"answers": ["+\\infty", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"b": "-6",
+				"v": "-2"
+			},
+			"answers": ["-\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\infty$, $\\mathrm{e}^{-x}$ tend vers $+\\infty$ : regarde le signe de $-2 x$."
+			}
+		},
+		{
+			"description": "Limites échangées (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"b": "-6",
+				"v": "-2"
+			},
+			"answers": ["0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est en $+\\infty$ que $\\mathrm{e}^{-x}$ tend vers $0$."
+			}
+		},
+		{
+			"description": "Puissance qui gagne (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"m": "3",
+				"b": "-6",
+				"v": "-2"
+			},
+			"answers": ["+\\infty", "-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $+\\infty$, c'est une forme $\\infty\\times0$ : l'exponentielle l'emporte."
+			}
+		}
+	]
+}
