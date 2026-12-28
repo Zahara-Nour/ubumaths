@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets de chaque objectif)
 ## Reprendre ici
 
 - **État** : liste des 25 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : groupe 1 validé, proposer les paquets du groupe 2 (n° 6 à 9).
-- **En attente de David** : rien.
+- **Prochaine action** : après validation du groupe 2, proposer les paquets du groupe 3 (n° 10 à 15).
+- **En attente de David** : valider les paquets du groupe 2 (n° 6 à 9).
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -122,3 +122,25 @@ s'en servent.
    - M'entraîner : `e82450c7`, `b535b8fd` (1re spé), `d5780995` (1re).
    - Me tester : « exactement un » avec trois probabilités différentes, piège d'un seul chemin (tiré de v3 de `e82450c7`) ;
      « au moins un » (tiré de v2).
+
+**Deux ou trois épreuves quelconques : proposé le 2026-12-28, à valider.** 9 modèles neufs. Presque tous les modèles
+existants sont ceux de 1re ou de 2de, déjà dans les séries du chapitre : pris tels quels, pour l'entraînement seulement.
+
+6. Représenter par un arbre des épreuves dont les probabilités changent
+   - M'entraîner : `1317fe6f`, `6dd2f133`, `883c9922`.
+   - Me tester, compléter l'arbre : trois parties, la probabilité dépend de la partie précédente (tiré de v2 de `883c9922`) ;
+     tirages sans remise, piège du dénominateur qui ne change pas (**à créer**).
+7. Probabilité d'une issue, épreuves non indépendantes
+   - M'entraîner : `8513366b`, `ea48f760`, `5925e666`.
+   - Me tester, sans arbre donné : trois tirages sans remise (tiré de v1 de `5925e666`) ; trois parties, la probabilité dépend
+     de la partie précédente (**à créer**).
+8. Évènement au bout de plusieurs branches
+   - M'entraîner : `3dd0575e`, `ca014a7e`, `57847ca4`, `5ba712bc`, `ecf4d46b`.
+   - Me tester, sans arbre donné : trois machines (tiré de v1 de `ecf4d46b`) ; gagner la troisième partie, quatre chemins (tiré
+     de v2) ; deux tirages sans remise, même couleur ou couleurs différentes (tiré de v2 de `5925e666`).
+9. A sachant B quand l'arbre donne B sachant A
+   - M'entraîner : `69a05f98`, `2c116f4d`, `a9c71276`.
+   - Me tester, sans demander d'abord P(B) : trois machines (**à créer**) ; test de dépistage, une donnée porte sur le contraire
+     (tiré de `a9c71276`).
+
+Dans aucun paquet : `12b902e5` et `9d7c4d98` (retrouver une probabilité manquante, objectif de 1re) ; ils restent dans le Bilan.
