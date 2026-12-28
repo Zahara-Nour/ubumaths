@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 1, liste proposée à David
+status: étape 2, liste validée ; paquets du groupe « Principes » en cours
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 20 objectifs proposée le 2026-12-28, **pas encore validée**.
-- **Prochaine action** : après la validation de la liste, proposer les paquets du groupe « Principes de dénombrement ».
-- **En attente de David** : valider la liste ci-dessous.
+- **État** : liste de 20 objectifs **validée par David le 2026-12-28**.
+- **Prochaine action** : paquets (étape 2), groupe « Principes de dénombrement ».
+- **En attente de David** : valider les paquets du groupe « Principes » (et le nouveau titre de l’objectif 1).
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-denombrement`, branche `feat/objectifs-tspe-denombrement`.
@@ -21,7 +21,7 @@ status: étape 1, liste proposée à David
   21 séries (dont 2 de Préparation), 31 points du programme.
 - `71a12f45` (couples, n-uplets) a pour seul niveau `T_COMP`, mais sert déjà dans deux séries du chapitre.
 
-## Les objectifs (proposés le 2026-12-28, à valider)
+## Les objectifs (validés par David le 2026-12-28)
 
 **Principes de dénombrement**
 
@@ -81,3 +81,34 @@ Sans objectif :
 - Démonstrations exigibles TSPE-320, 321, 548 : un raisonnement rédigé ne se corrige pas par une réponse ; leur série reste.
   L'objectif 15 fait seulement utiliser le résultat de TSPE-320.
 - Approfondissements TSPE-322 à 325 (combinaisons avec répétitions, algorithmes en Python) : leurs séries restent.
+
+## Les deux paquets de chaque objectif (étape 2)
+
+vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l'original reste, les Bilans s'en servent.
+
+**Principes de dénombrement : proposé le 2026-12-28, à valider.** 13 modèles neufs.
+
+1. Produit cartésien. Titre proposé : « Reconnaître les éléments d'un produit cartésien » au lieu de « Écrire » (le parseur ne
+   lit pas un ensemble de couples tapé ; la réponse se coche).
+   - M'entraîner : `71a12f45` (niveau `T_COMP` seul, déjà dans deux séries du chapitre), `db8b5dc8` (2de, 1re spé, `T_COMP` ;
+     déjà dans la Préparation du chapitre), `21822e75`.
+   - Me tester, couples à cocher : éléments de A × B, pièges de l'ordre et de l'ensemble à deux éléments (tiré de v2 de
+     `db8b5dc8`) ; éléments de A², dont (a ; a) (**à créer**).
+2. Choisir une représentation
+   - M'entraîner : `ded7cf3a`.
+   - Me tester, **3 à créer**, mêmes quatre choix partout, plusieurs situations chacun : arbre ; tableau ; diagramme.
+3. Réunion
+   - M'entraîner : `e2467b24`, `89d49fae`, `0a1ff14f` (2de, déjà dans la Préparation du chapitre).
+   - Me tester : ensembles disjoints, piège de la multiplication (tiré de v1 de `89d49fae`) ; ensembles qui se chevauchent,
+     partie commune à trouver soi-même (tiré de v3 et v4, situations tirées au sort).
+4. Choix successifs
+   - M'entraîner : `ed01a843`, `a26e6e50`.
+   - Me tester : trois choix successifs (tiré de v2 de `ed01a843`) ; « soit… soit… », produits puis somme (tiré de v4).
+5. Listes avec répétition
+   - M'entraîner : `67b349ab`, `c0b45c61`.
+   - Me tester : nᵏ, piège kⁿ (tiré de v1, v2, v4 de `67b349ab`) ; une place imposée ou limitée, par exemple un premier chiffre
+     différent de 0 (**à créer**).
+6. Parties d'un ensemble
+   - M'entraîner : `3ebbca97`, `8ea76767`, `dfb727cd`, `6a9a3d5b`.
+   - Me tester : toutes les parties, 2ⁿ, l'énoncé ne rappelant pas l'ensemble vide (tiré de v1, v2 de `dfb727cd`) ; au moins un
+     élément, 2ⁿ − 1 (tiré de v3).
