@@ -9,8 +9,8 @@ status: étape 2, paquets à valider groupe par groupe
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 24 objectifs validée le 2026-12-28, rien d'écrit en prod.
-- **En attente de David** : la validation des paquets du groupe « Bases et repères » (§ « Étape 2 »).
-- **Prochaine action** : après sa validation, les paquets du groupe « Positions relatives », le dernier.
+- **En attente de David** : la validation des paquets du groupe « Positions relatives », le dernier (§ « Étape 2 »).
+- **Prochaine action** : après sa validation, l'étape 3, écrire les 62 modèles neufs, groupe par groupe.
 - **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
   (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, branche `feat/objectifs-tspe-vecteurs-de-l-espace`.
@@ -153,7 +153,7 @@ l'espace · Problèmes ».
 `a45a315b` mêle « quatre points coplanaires ? » et « droite parallèle à un plan ? » : dans aucun paquet. Il n'est que dans
 deux séries Applications et deux Bilans : y penser à l'étape 5.
 
-**Bases et repères : proposé le 2026-12-28, NON validé.** 14 modèles à créer.
+**Bases et repères : validé par David le 2026-12-28.** 14 modèles à créer.
 
 14. Deux vecteurs, base d'un plan ou non
     - M'entraîner : `4c19f2cb`.
@@ -180,3 +180,27 @@ deux séries Applications et deux Bilans : y penser à l'étape 5.
 
 `d6938108` a deux variations sur six qui relèvent de l'objectif 18 (coordonnées d'un vecteur, d'une combinaison) : ce sont
 des étapes de l'objectif 19, il est pris là seulement.
+
+**Positions relatives : proposé le 2026-12-28, NON validé.** 11 modèles à créer.
+
+20. Deux droites
+    - M'entraîner : `d6d9d5f7`.
+    - Me tester, à créer, même question et mêmes quatre choix : droites qui se croisent sur le dessin, sécantes ou non
+      coplanaires ; droites qui ne se croisent pas sur le dessin (parallèles, sécantes hors du solide, non coplanaires).
+21. Une droite et un plan
+    - M'entraîner : `f61cd451`, `24341535`.
+    - Me tester, à créer, même question et mêmes trois choix : droites et plans passant par des sommets ; droite passant
+      par des milieux.
+22. Deux plans
+    - M'entraîner : `14a02a32`.
+    - Me tester, à créer : position relative ; droite d'intersection de deux plans sécants.
+23. Choisir la méthode
+    - M'entraîner : `e3212625`, `bca34573`.
+    - Me tester, à créer, mêmes quatre choix partout (deux vecteurs colinéaires ; un vecteur combinaison de deux autres ;
+      deux vecteurs combinaisons de deux autres ; trois vecteurs qui forment une base) : alignement ou droites
+      parallèles ; point d'un plan ou droite parallèle à un plan ; deux plans parallèles.
+24. Démonstration à remettre dans l'ordre
+    - M'entraîner : `2ef75a32`.
+    - Me tester, à créer, sur une figure, sans coordonnées : alignement ; droite parallèle à un plan.
+
+**Total : 62 modèles à créer** (16, 11, 10, 14, 11).
