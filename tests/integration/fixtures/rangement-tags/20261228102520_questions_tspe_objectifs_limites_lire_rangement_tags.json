@@ -1,0 +1,493 @@
+{
+	"migration": "supabase/migrations/20261228102520_questions_tspe_objectifs_limites_lire_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "f3f82227-1332-403b-8b56-1d7a83e81967",
+			"title": "Lire les limites sur une courbe : cas 1",
+			"fichier": "tspe-objectifs-limites-lire/O1a-limites-en-l-infini-sur-la-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-397"]
+		},
+		{
+			"id": "f3bd4b2d-21e5-4546-9158-d92b374b4199",
+			"title": "Lire les limites sur une courbe : cas 2",
+			"fichier": "tspe-objectifs-limites-lire/O1b-limites-en-un-nombre-sur-la-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "39c505d4-9676-4560-a974-0ba31ae6f311",
+			"title": "Lire les limites dans un tableau de variations : cas 1",
+			"fichier": "tspe-objectifs-limites-lire/O2a-limites-dans-un-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-397"]
+		},
+		{
+			"id": "cedc3fd2-b31f-46e5-8039-4c0a7f7bf772",
+			"title": "Lire les limites dans un tableau de variations : cas 2",
+			"fichier": "tspe-objectifs-limites-lire/O2b-limites-dans-un-tableau-valeur-interdite.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "8fef86f8-d3a1-4aff-9936-197e76c3340b",
+			"title": "Trouver l'équation d'une asymptote : cas 1",
+			"fichier": "tspe-objectifs-limites-lire/O3a-equation-asymptote-limite-finie.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TSPE-404"]
+		},
+		{
+			"id": "202787b4-4e33-4a9c-870a-c4e6c376fd8e",
+			"title": "Trouver l'équation d'une asymptote : cas 2",
+			"fichier": "tspe-objectifs-limites-lire/O3b-equation-asymptote-limite-infinie.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TSPE-404"]
+		},
+		{
+			"id": "76f3beac-b63f-4062-ab11-878d4a4686d6",
+			"title": "Trouver l'équation d'une asymptote : cas 3",
+			"fichier": "tspe-objectifs-limites-lire/O3c-une-limite-une-asymptote.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TSPE-404"]
+		},
+		{
+			"id": "37ac6ee2-0921-40bb-bdfb-08d6ea2cf370",
+			"title": "Reconnaître une courbe à ses limites : cas 1",
+			"fichier": "tspe-objectifs-limites-lire/O4a-reconnaitre-la-courbe-infini.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-397"]
+		},
+		{
+			"id": "216adb41-b459-42fb-98cf-f10e0a83142f",
+			"title": "Reconnaître une courbe à ses limites : cas 2",
+			"fichier": "tspe-objectifs-limites-lire/O4b-reconnaitre-la-courbe-valeur-interdite.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "2b2a1562-f0f6-43ca-a9c2-0b2908cb411c",
+			"title": "Trouver la limite d'une fonction de référence : cas 1",
+			"fichier": "tspe-objectifs-limites-calculer/O5a-reference-puissance.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limites usuelles",
+			"points": ["TSPE-403"]
+		},
+		{
+			"id": "2ba902c5-dfb7-4b0f-8a3e-688e9ed172a7",
+			"title": "Trouver la limite d'une fonction de référence : cas 2",
+			"fichier": "tspe-objectifs-limites-calculer/O5b-reference-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limites usuelles",
+			"points": ["TSPE-403"]
+		},
+		{
+			"id": "051f9763-0ca2-4413-895c-be49db75ea5c",
+			"title": "Trouver la limite d'une fonction de référence : cas 3",
+			"fichier": "tspe-objectifs-limites-calculer/O5c-reference-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limites usuelles",
+			"points": ["TSPE-403"]
+		},
+		{
+			"id": "60c5e35d-9ef6-486c-b55b-b16b43f7070e",
+			"title": "Trouver la limite d'une fonction par opérations : cas 1",
+			"fichier": "tspe-objectifs-limites-calculer/O6a-operations-somme.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "opérations",
+			"points": ["TSPE-401"]
+		},
+		{
+			"id": "e4ee0a9e-4af9-4008-b8c1-ff923f1a0135",
+			"title": "Trouver la limite d'une fonction par opérations : cas 2",
+			"fichier": "tspe-objectifs-limites-calculer/O6b-operations-produit.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "opérations",
+			"points": ["TSPE-401"]
+		},
+		{
+			"id": "bb086b59-260f-4b4c-991d-84285921d7e9",
+			"title": "Trouver la limite d'une fonction par opérations : cas 3",
+			"fichier": "tspe-objectifs-limites-calculer/O6c-operations-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "opérations",
+			"points": ["TSPE-401"]
+		},
+		{
+			"id": "586a45c1-07ce-4923-a5b9-d4d6806a80b0",
+			"title": "Trouver la limite d'une fonction composée : cas 1",
+			"fichier": "tspe-objectifs-limites-calculer/O7a-composee-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "opérations",
+			"points": ["TSPE-401"]
+		},
+		{
+			"id": "bc9faeca-b0f1-46d0-b9de-9bf09fe797f2",
+			"title": "Trouver la limite d'une fonction composée : cas 2",
+			"fichier": "tspe-objectifs-limites-calculer/O7b-composee-racine-puissance.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "opérations",
+			"points": ["TSPE-401"]
+		},
+		{
+			"id": "0e088654-2012-4d42-a3cc-26ff49851902",
+			"title": "Trouver la limite d'une fonction composée : cas 3",
+			"fichier": "tspe-objectifs-limites-calculer/O7c-composee-limite-finie.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "opérations",
+			"points": ["TSPE-401"]
+		},
+		{
+			"id": "a3f90815-32f0-4eae-a6b6-f6669a9f2125",
+			"title": "Trouver une limite où le dénominateur s'annule : cas 1",
+			"fichier": "tspe-objectifs-limites-calculer/O8a-denominateur-affine.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "42f28e5c-a8be-4f60-9268-427865eae800",
+			"title": "Trouver une limite où le dénominateur s'annule : cas 2",
+			"fichier": "tspe-objectifs-limites-calculer/O8b-denominateur-au-carre.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "8117206f-05d7-4ed9-a39b-376f95b96680",
+			"title": "Trouver une limite où le dénominateur s'annule : cas 3",
+			"fichier": "tspe-objectifs-limites-calculer/O8c-numerateur-variable.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "869d0060-e438-425e-ac24-8c44b79b01c8",
+			"title": "Trouver la limite d'un polynôme en l'infini",
+			"fichier": "tspe-objectifs-limites-indeterminees/O10a-polynome.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-583"]
+		},
+		{
+			"id": "34f38b48-9c43-4a9e-8469-8ee55a45deea",
+			"title": "Trouver la limite d'un quotient de polynômes : cas 1",
+			"fichier": "tspe-objectifs-limites-indeterminees/O11a-quotient-memes-degres.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-583"]
+		},
+		{
+			"id": "c043e7dd-aaf9-4830-a2f1-12d12ea05862",
+			"title": "Trouver la limite d'un quotient de polynômes : cas 2",
+			"fichier": "tspe-objectifs-limites-indeterminees/O11b-quotient-degre-du-bas-plus-grand.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-583"]
+		},
+		{
+			"id": "ef964c3f-1d4d-46f5-a49f-680c36a97b5c",
+			"title": "Trouver la limite d'un quotient de polynômes : cas 3",
+			"fichier": "tspe-objectifs-limites-indeterminees/O11c-quotient-degre-du-haut-plus-grand.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-583"]
+		},
+		{
+			"id": "c2be94d6-f263-4966-88f7-d3d9b692fb7c",
+			"title": "Trouver une limite avec exponentielle et puissance : cas 1",
+			"fichier": "tspe-objectifs-limites-indeterminees/O12a-exponentielle-produit.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-580"]
+		},
+		{
+			"id": "7b0199b0-c0e0-4215-be60-a34e697ef4ce",
+			"title": "Trouver une limite avec exponentielle et puissance : cas 2",
+			"fichier": "tspe-objectifs-limites-indeterminees/O12b-exponentielle-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-580"]
+		},
+		{
+			"id": "926628e9-599d-43c5-b4ef-c9d2fce54025",
+			"title": "Trouver une limite avec exponentielle et puissance : cas 3",
+			"fichier": "tspe-objectifs-limites-indeterminees/O12c-exponentielle-somme.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-580"]
+		},
+		{
+			"id": "07bff187-eecd-41d0-ac7e-32a5b96d258c",
+			"title": "Trouver la limite d'un quotient d'exponentielles : cas 1",
+			"fichier": "tspe-objectifs-limites-indeterminees/O13a-quotient-meme-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-583"]
+		},
+		{
+			"id": "17c414e2-60b0-4601-8c2c-1c214aecfd72",
+			"title": "Trouver la limite d'un quotient d'exponentielles : cas 2",
+			"fichier": "tspe-objectifs-limites-indeterminees/O13b-quotient-exponentielles-differentes.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-583"]
+		},
+		{
+			"id": "4e7453c0-fd6f-4d0b-a02f-d6009032470a",
+			"title": "Trouver la limite d'une suite avec exponentielle : cas 1",
+			"fichier": "tspe-objectifs-limites-indeterminees/O14a-suite-exponentielle-quotient-produit.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-576"]
+		},
+		{
+			"id": "4503588c-11f1-4b7d-8da1-bc27133deb61",
+			"title": "Trouver la limite d'une suite avec exponentielle : cas 2",
+			"fichier": "tspe-objectifs-limites-indeterminees/O14b-suite-exponentielle-difference.json",
+			"branche": "Suites",
+			"notion": "Limites de suites",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-576"]
+		},
+		{
+			"id": "2aebb97a-eea8-4621-876f-a0f13750281a",
+			"title": "Reconnaître une forme indéterminée (fonctions) : cas 1",
+			"fichier": "tspe-objectifs-limites-indeterminees/O9a-indeterminee-somme-produit.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "opérations",
+			"points": ["TSPE-401"]
+		},
+		{
+			"id": "a524e809-5b67-46a3-9411-f73082cf29b5",
+			"title": "Reconnaître une forme indéterminée (fonctions) : cas 2",
+			"fichier": "tspe-objectifs-limites-indeterminees/O9b-indeterminee-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "opérations",
+			"points": ["TSPE-401"]
+		},
+		{
+			"id": "a6aa8481-44b9-45ea-b1da-c0f50d61cdbb",
+			"title": "Trouver une limite infinie par comparaison : cas 1",
+			"fichier": "tspe-objectifs-limites-comparer/O15a-comparaison-trouver-la-limite.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-582"]
+		},
+		{
+			"id": "8f352745-6bbe-42cd-8a5b-fb89f4ae3578",
+			"title": "Trouver une limite infinie par comparaison : cas 2",
+			"fichier": "tspe-objectifs-limites-comparer/O15b-comparaison-peut-on-conclure.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-582"]
+		},
+		{
+			"id": "b9c9cf21-203e-47a1-a17d-9a6b46037aee",
+			"title": "Trouver la limite d'une fonction encadrée : cas 1",
+			"fichier": "tspe-objectifs-limites-comparer/O16a-encadrement-meme-limite.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-582"]
+		},
+		{
+			"id": "74ec377f-e45a-4496-ba73-aecb9505f4c9",
+			"title": "Trouver la limite d'une fonction encadrée : cas 2",
+			"fichier": "tspe-objectifs-limites-comparer/O16b-encadrement-peut-on-conclure.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-582"]
+		},
+		{
+			"id": "f6c077e9-e63c-41f7-8c1e-0db7c7e7d912",
+			"title": "Trouver une limite avec un cosinus ou un sinus : cas 1",
+			"fichier": "tspe-objectifs-limites-comparer/O17a-trigonometrie-limite-infinie.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-582"]
+		},
+		{
+			"id": "a3f769de-9223-4f54-b780-5a2ec276fe11",
+			"title": "Trouver une limite avec un cosinus ou un sinus : cas 2",
+			"fichier": "tspe-objectifs-limites-comparer/O17b-trigonometrie-limite-finie.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-582"]
+		},
+		{
+			"id": "6a6450d0-a97b-4e1b-a81a-0dbf53e15795",
+			"title": "Choisir la méthode pour calculer une limite : cas 1",
+			"fichier": "tspe-objectifs-limites-comparer/O18a-methode-operations.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-581"]
+		},
+		{
+			"id": "3010fe7e-cae7-4136-bf82-10e5e25bc903",
+			"title": "Choisir la méthode pour calculer une limite : cas 2",
+			"fichier": "tspe-objectifs-limites-comparer/O18b-methode-factoriser.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "formes indéterminées",
+			"points": ["TSPE-583"]
+		},
+		{
+			"id": "bbb8b10a-c49b-46c7-a618-ca9889d88056",
+			"title": "Choisir la méthode pour calculer une limite : cas 3",
+			"fichier": "tspe-objectifs-limites-comparer/O18c-methode-croissances-comparees.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "croissances comparées",
+			"points": ["TSPE-580"]
+		},
+		{
+			"id": "e5606b25-104f-41be-ab0d-50082a0846d4",
+			"title": "Choisir la méthode pour calculer une limite : cas 4",
+			"fichier": "tspe-objectifs-limites-comparer/O18d-methode-comparer.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "comparaison et encadrement",
+			"points": ["TSPE-582"]
+		},
+		{
+			"id": "39a6ed84-bb01-42d3-814f-679c5a987255",
+			"title": "Trouver les asymptotes d'une courbe : cas 1",
+			"fichier": "tspe-objectifs-limites-etudier/O19a-asymptotes-homographique.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TSPE-404"]
+		},
+		{
+			"id": "fb8e85c6-cb98-44ae-aa45-b509161529f2",
+			"title": "Trouver les asymptotes d'une courbe : cas 2",
+			"fichier": "tspe-objectifs-limites-etudier/O19b-asymptotes-deux-verticales.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TSPE-404"]
+		},
+		{
+			"id": "d195dbfb-126a-4081-a7b5-77ca44c70328",
+			"title": "Trouver les asymptotes d'une courbe : cas 3",
+			"fichier": "tspe-objectifs-limites-etudier/O19c-asymptotes-deux-horizontales.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "asymptotes",
+			"points": ["TSPE-404"]
+		},
+		{
+			"id": "8c45cfbe-40a5-4482-aded-7599d71686de",
+			"title": "Compléter un tableau de variations avec les limites : cas 1",
+			"fichier": "tspe-objectifs-limites-etudier/O20a-tableau-limites-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-397"]
+		},
+		{
+			"id": "25d74d48-397d-458b-9d65-cec0a72b0b1e",
+			"title": "Compléter un tableau de variations avec les limites : cas 2",
+			"fichier": "tspe-objectifs-limites-etudier/O20b-tableau-limites-inverse.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "69167da1-8efb-4cf9-859f-e06b72829201",
+			"title": "Dresser un tableau de variations avec les limites : cas 1",
+			"fichier": "tspe-objectifs-limites-etudier/O21a-tableau-complet-degre-trois.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-581"]
+		},
+		{
+			"id": "efe56aa3-b840-42d4-b76a-db6a595b7f6b",
+			"title": "Dresser un tableau de variations avec les limites : cas 2",
+			"fichier": "tspe-objectifs-limites-etudier/O21b-tableau-complet-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": "limite en un point",
+			"points": ["TSPE-573"]
+		},
+		{
+			"id": "5ed0aeb0-90ae-42dd-a7ea-0528c3aaf429",
+			"title": "Dresser un tableau de variations avec les limites : cas 3",
+			"fichier": "tspe-objectifs-limites-etudier/O21c-tableau-complet-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-581"]
+		},
+		{
+			"id": "8c483ac4-7680-4283-9152-e43b4b7dea91",
+			"title": "Interpréter une limite : cas 1",
+			"fichier": "tspe-objectifs-limites-etudier/O22a-interpreter-stabilisation.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-581"]
+		},
+		{
+			"id": "36f62529-9e26-4324-ae47-5f3d17c48552",
+			"title": "Interpréter une limite : cas 2",
+			"fichier": "tspe-objectifs-limites-etudier/O22b-interpreter-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-581"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
