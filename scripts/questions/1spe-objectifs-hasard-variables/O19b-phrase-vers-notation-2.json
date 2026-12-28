@@ -1,0 +1,192 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-429"
+	},
+	"title": "De la phrase à la notation : cas 2",
+	"description": "« Plus de », « moins de ».",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une boulangerie note $X$ le nombre de clients entrés en une heure. L'évènement « plus de ${{a}}$ clients sont entrés » s'écrit :\n\n```choix\n- $\\{X\\geqslant {{a}}\\}$\n- $\\{X> {{a}}\\}$\n- $\\{X\\leqslant {{a}}\\}$\n- $\\{X< {{a}}\\}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe ≥",
+							"message": "Ce signe compte aussi le nombre de la phrase : ici, il n'est pas compris."
+						},
+						{
+							"answer": "2",
+							"label": "Signe ≤",
+							"message": "Relis la phrase : ce signe désigne les valeurs plus petites."
+						},
+						{
+							"answer": "3",
+							"label": "Signe <",
+							"message": "Relis la phrase : ce signe désigne les valeurs plus petites."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Plus de ${{a}}$ » : strictement plus de ${{a}}$. L'évènement s'écrit $\\{X> {{a}}\\}$."
+				]
+			},
+			"hint": "Le nombre de la phrase est-il compris ou non ?"
+		},
+		{
+			"statement": "On note $X$ le nombre de messages reçus par une classe en une journée. L'évènement « moins de ${{a}}$ messages ont été reçus » s'écrit :\n\n```choix\n- $\\{X\\geqslant {{a}}\\}$\n- $\\{X> {{a}}\\}$\n- $\\{X\\leqslant {{a}}\\}$\n- $\\{X< {{a}}\\}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe ≥",
+							"message": "Relis la phrase : ce signe désigne les valeurs plus grandes."
+						},
+						{
+							"answer": "1",
+							"label": "Signe >",
+							"message": "Relis la phrase : ce signe désigne les valeurs plus grandes."
+						},
+						{
+							"answer": "2",
+							"label": "Signe ≤",
+							"message": "Ce signe compte aussi le nombre de la phrase : ici, il n'est pas compris."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Moins de ${{a}}$ » : strictement moins de ${{a}}$. L'évènement s'écrit $\\{X< {{a}}\\}$."
+				]
+			},
+			"hint": "Le nombre de la phrase est-il compris ou non ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe ≥",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce signe compte aussi le nombre de la phrase : ici, il n'est pas compris."
+			}
+		},
+		{
+			"description": "Signe ≤",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : ce signe désigne les valeurs plus petites."
+			}
+		},
+		{
+			"description": "Signe <",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : ce signe désigne les valeurs plus petites."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe ≥",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : ce signe désigne les valeurs plus grandes."
+			}
+		},
+		{
+			"description": "Signe >",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis la phrase : ce signe désigne les valeurs plus grandes."
+			}
+		},
+		{
+			"description": "Signe ≤",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce signe compte aussi le nombre de la phrase : ici, il n'est pas compris."
+			}
+		}
+	]
+}

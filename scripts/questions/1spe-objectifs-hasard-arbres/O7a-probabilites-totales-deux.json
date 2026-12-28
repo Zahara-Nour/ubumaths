@@ -1,0 +1,160 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-340"
+	},
+	"title": "Probabilité d'un évènement au bout de plusieurs branches : arbre 1",
+	"description": "Deux branches au départ.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  B:0.{{c}}\n  \\overline{B}:0.{{eval:10-c}}\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b != c", "a != 5", "a*b != (10-a)*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*b+(10-a)*c)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/100}}",
+							"label": "Un seul chemin (par A)",
+							"message": "Tu n'as gardé qu'un seul chemin : additionne les probabilités de tous les chemins qui mènent à cet évènement."
+						},
+						{
+							"answer": "{{eval:(10-a)*c/100}}",
+							"label": "Un seul chemin (par le contraire de A)",
+							"message": "Tu n'as gardé qu'un seul chemin : additionne les probabilités de tous les chemins qui mènent à cet évènement."
+						},
+						{
+							"answer": "{{eval:(b+c)/10}}",
+							"label": "Conditionnelles additionnées",
+							"message": "Tu as additionné des probabilités conditionnelles : multiplie d'abord chacune par la probabilité de la première branche."
+						},
+						{
+							"answer": "{{eval:(b+c)/20}}",
+							"label": "Moyenne des conditionnelles",
+							"message": "Une moyenne simple ne tient pas compte des probabilités des premières branches."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux chemins mènent à $B$ : $P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$.",
+					"$P(B)=0.{{a}}\\times0.{{b}}+0.{{eval:10-a}}\\times0.{{c}}={{eval:a*b/100;d}}+{{eval:(10-a)*c/100;d}}={{eval:(a*b+(10-a)*c)/100;d}}$."
+				]
+			},
+			"hint": "Repère tous les chemins qui se terminent par l'évènement demandé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{27}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["0{,}54"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin (par A)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé qu'un seul chemin : additionne les probabilités de tous les chemins qui mènent à cet évènement."
+			}
+		},
+		{
+			"description": "Un seul chemin (par le contraire de A)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{21}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé qu'un seul chemin : additionne les probabilités de tous les chemins qui mènent à cet évènement."
+			}
+		},
+		{
+			"description": "Conditionnelles additionnées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné des probabilités conditionnelles : multiplie d'abord chacune par la probabilité de la première branche."
+			}
+		},
+		{
+			"description": "Moyenne des conditionnelles",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une moyenne simple ne tient pas compte des probabilités des premières branches."
+			}
+		}
+	]
+}

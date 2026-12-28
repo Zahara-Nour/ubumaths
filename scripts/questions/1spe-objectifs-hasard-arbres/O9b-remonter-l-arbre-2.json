@@ -1,0 +1,148 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-340"
+	},
+	"title": "Remonter un arbre : cas 2",
+	"description": "La condition est le contraire de B.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  B:0.{{c}}\n  \\overline{B}:0.{{eval:10-c}}\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_{\\overline{B}}(A)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(10-b)/(a*(10-b)+(10-a)*(10-c))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-b)/10}}",
+							"label": "Conditionnelle recopiée",
+							"message": "C'est une probabilité lue sur l'arbre : sa condition est au premier niveau, on demande l'inverse."
+						},
+						{
+							"answer": "{{eval:a*(10-b)/100}}",
+							"label": "Division oubliée",
+							"message": "C'est la probabilité d'un chemin : il reste à la diviser par la probabilité de la condition."
+						},
+						{
+							"answer": "{{eval:(a*(10-b)+(10-a)*(10-c))/100}}",
+							"label": "Probabilité de la condition",
+							"message": "C'est la probabilité de la condition : elle va au dénominateur."
+						},
+						{
+							"answer": "{{eval:a*b/(a*b+(10-a)*c)}}",
+							"label": "Mauvaise condition",
+							"message": "Tu as pris B comme condition : ici, c'est le contraire de B."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $P_{\\overline{B}}(A)=\\dfrac{P(A\\cap \\overline{B})}{P(\\overline{B})}$.",
+					"$P(A\\cap \\overline{B})=0.{{a}}\\times{{eval:(10-b)/10;d}}={{eval:a*(10-b)/100;d}}$ et, par les probabilités totales, $P(\\overline{B})={{eval:a*(10-b)/100;d}}+0.{{eval:10-a}}\\times{{eval:(10-c)/10;d}}={{eval:(a*(10-b)+(10-a)*(10-c))/100;d}}$.",
+					"$P_{\\overline{B}}(A)=\\dfrac{ {{eval:a*(10-b)/100;d}} }{ {{eval:(a*(10-b)+(10-a)*(10-c))/100;d}} }={{eval:a*(10-b)/(a*(10-b)+(10-a)*(10-c))}}$."
+				]
+			},
+			"hint": "Quel évènement sert de condition ? Calcule d'abord sa probabilité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{9}{23}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conditionnelle recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une probabilité lue sur l'arbre : sa condition est au premier niveau, on demande l'inverse."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un chemin : il reste à la diviser par la probabilité de la condition."
+			}
+		},
+		{
+			"description": "Probabilité de la condition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{23}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de la condition : elle va au dénominateur."
+			}
+		},
+		{
+			"description": "Mauvaise condition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{2}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris B comme condition : ici, c'est le contraire de B."
+			}
+		}
+	]
+}

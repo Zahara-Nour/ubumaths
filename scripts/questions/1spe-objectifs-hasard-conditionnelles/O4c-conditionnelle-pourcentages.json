@@ -1,0 +1,132 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Probabilité conditionnelle : énoncé en pourcentages",
+	"description": "Pourcentages de A et de « A et B », on demande « parmi ».",
+	"grades": ["2", "1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "${{x}}\\,\\%$ des clients d'une boulangerie achètent du pain et ${{y}}\\,\\%$ des clients achètent à la fois du pain et une pâtisserie.\n\nOn choisit un client au hasard parmi ceux qui achètent du pain. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il achète une pâtisserie est $?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "40..90"
+				},
+				{
+					"name": "y",
+					"expression": "10..60"
+				}
+			],
+			"conditions": ["y < x", "gcd(x,y) > 4"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y/x}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y/100}}",
+							"label": "P(A et B) recopiée",
+							"message": "Ce pourcentage est pris parmi tous les clients, pas parmi ceux qui achètent du pain."
+						},
+						{
+							"answer": "{{eval:x*y/10000}}",
+							"label": "Produit au lieu du quotient",
+							"message": "Tu as multiplié : pour une probabilité conditionnelle, on divise par la probabilité de la condition."
+						},
+						{
+							"answer": "{{eval:x/y}}",
+							"label": "Quotient à l'envers",
+							"message": "Ton quotient est à l'envers : la probabilité du « et » va au numérateur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $A$ « il achète du pain » et $B$ « il achète une pâtisserie ». L'énoncé donne $P(A)={{eval:x/100;d}}$ et $P(A\\cap B)={{eval:y/100;d}}$.",
+					"$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}=\\dfrac{ {{eval:y/100;d}} }{ {{eval:x/100;d}} }={{eval:y/x}}$."
+				]
+			},
+			"hint": "Les deux pourcentages sont-ils pris dans le groupe où l'on choisit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "24"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "24"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "P(A et B) recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "24"
+			},
+			"answers": ["\\frac{6}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce pourcentage est pris parmi tous les clients, pas parmi ceux qui achètent du pain."
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "24"
+			},
+			"answers": ["\\frac{18}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : pour une probabilité conditionnelle, on divise par la probabilité de la condition."
+			}
+		},
+		{
+			"description": "Quotient à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "24"
+			},
+			"answers": ["\\frac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est à l'envers : la probabilité du « et » va au numérateur."
+			}
+		}
+	]
+}

@@ -1,0 +1,44 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > simulation",
+		"point": "1SPE-363"
+	},
+	"title": "Écrire en Python la moyenne d'un échantillon",
+	"description": "`X()` est donnée, écrire `moyenne(n)`.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"options": {
+		"intent": "algorithm"
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction `X()` ci-dessous simule une variable aléatoire $X$.\n\nÉcris la fonction `moyenne(n)`, qui simule un échantillon de taille $n$ de $X$ et renvoie sa moyenne. Utilise une boucle `for`. Garde telles quelles les lignes qui tirent au hasard : ton programme est essayé avec les mêmes tirages que la solution.\n\n```python-a-ecrire\nfonction: moyenne\ndepart: |\n  from random import random\n\n  def X():\n      u = random()\n      if u < 0.{{p}}:\n          return {{a}}\n      return -{{b}}\n\n  def moyenne(n):\n      ...\nsolution: |\n  from random import random\n\n  def X():\n      u = random()\n      if u < 0.{{p}}:\n          return {{a}}\n      return -{{b}}\n\n  def moyenne(n):\n      S = 0\n      for k in range(n):\n          S = S + X()\n      return S / n\nessais: moyenne(1) ; moyenne(4) ; moyenne(30) ; moyenne(1000)\nexiger: boucle\ntolérance: 1e-9\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "2|3|4|6|7|8"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On additionne $n$ valeurs simulées : `S = 0`, puis `for k in range(n):` et `S = S + X()`.",
+					"Après la boucle, on divise par la taille : `return S / n`."
+				]
+			},
+			"hint": "Additionne les valeurs une à une, puis divise par leur nombre."
+		}
+	],
+	"testSpecs": []
+}

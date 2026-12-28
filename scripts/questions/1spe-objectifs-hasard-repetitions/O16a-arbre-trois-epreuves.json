@@ -1,0 +1,273 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1SPE-343"
+	},
+	"title": "Arbre d'une épreuve répétée trois fois",
+	"description": "Compléter les pondérations.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une roue équilibrée a ${{n}}$ secteurs de même taille, dont ${{k}}$ gagnants. On la fait tourner trois fois, de façon indépendante. On note $S$ « le secteur est gagnant ».\n\n```probtree\nS:p\n  S:?\n    S:?\n    \\overline{S}:?\n  \\overline{S}:q\n    S:r\n    \\overline{S}:?\n\\overline{S}:?\n  S:?\n    S:?\n    \\overline{S}:?\n  \\overline{S}:?\n    S:?\n    \\overline{S}:s\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$p=?$\n\n$q=?$\n\n$r=?$\n\n$s=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["k < n", "2*k != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n-k)/n}}",
+							"label": "Succès et échec échangés",
+							"message": "Tu as échangé succès et échec."
+						},
+						{
+							"answer": "{{eval:k/(n-k)}}",
+							"label": "Gagnants sur perdants",
+							"message": "Divise par le nombre total de secteurs, pas par le nombre de perdants."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(n-k)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/n}}",
+							"label": "Succès et échec échangés",
+							"message": "Tu as échangé succès et échec."
+						},
+						{
+							"answer": "{{eval:k*(n-k)/(n*n)}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:k/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n-k)/n}}",
+							"label": "Succès et échec échangés",
+							"message": "Tu as échangé succès et échec."
+						},
+						{
+							"answer": "{{eval:k*(n-k)*k/(n*n*n)}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(n-k)/n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k/n}}",
+							"label": "Succès et échec échangés",
+							"message": "Tu as échangé succès et échec."
+						},
+						{
+							"answer": "{{eval:(n-k)*(n-k)*(n-k)/(n*n*n)}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois épreuves sont identiques et indépendantes : les pondérations sont les mêmes à chaque niveau.",
+					"Branches $S$ : $p=r={{eval:k/n}}$ (${{k}}$ secteurs gagnants sur ${{n}}$). Branches $\\overline{S}$ : $q=s=1-{{eval:k/n}}={{eval:(n-k)/n}}$."
+				]
+			},
+			"hint": "La roue change-t-elle d'un essai à l'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{8}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["0{,}375", "\\frac{5}{8}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{5}{8}", "\\frac{5}{8}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé succès et échec."
+			}
+		},
+		{
+			"description": "Gagnants sur perdants",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{5}{8}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par le nombre total de secteurs, pas par le nombre de perdants."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "0{,}625", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{3}{8}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé succès et échec."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{15}{64}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{8}", "0{,}375", "\\frac{5}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{8}", "\\frac{5}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé succès et échec."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{8}", "\\frac{45}{512}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{8}", "\\frac{3}{8}", "0{,}625"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{8}", "\\frac{3}{8}", "\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé succès et échec."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"n": "8",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{5}{8}", "\\frac{3}{8}", "\\frac{125}{512}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'une seule épreuve, pas celle du chemin."
+			}
+		}
+	]
+}

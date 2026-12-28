@@ -1,0 +1,273 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-393"
+	},
+	"title": "Compléter un arbre pondéré : cas 1",
+	"description": "Les trois données se posent directement.",
+	"grades": ["2", "1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un lycée, ${{x}}\\,\\%$ des élèves mangent à la cantine. Parmi eux, ${{y}}\\,\\%$ viennent en bus. Parmi ceux qui ne mangent pas à la cantine, ${{z}}\\,\\%$ viennent en bus.\n\nOn choisit un élève au hasard. On note $C$ l'évènement « il mange à la cantine » et $B$ l'évènement « il vient en bus ».\n\n```probtree\nC:p\n  B:q\n  \\overline{B}:?\n\\overline{C}:?\n  B:r\n  \\overline{B}:s\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$p=?$\n\n$q=?$\n\n$r=?$\n\n$s=?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "15..85"
+				},
+				{
+					"name": "y",
+					"expression": "10..90"
+				},
+				{
+					"name": "z",
+					"expression": "10..90"
+				}
+			],
+			"conditions": ["x != 50", "y != 50", "z != 50", "y != z", "y+z != 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:x/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100-x)/100}}",
+							"label": "Contraire",
+							"message": "Relis bien : ce pourcentage est celui de l'évènement contraire."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:y/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:x*y/10000}}",
+							"label": "Intersection au lieu de la conditionnelle",
+							"message": "Sur cette branche, on écrit une probabilité conditionnelle, pas la probabilité du chemin entier."
+						},
+						{
+							"answer": "{{eval:(100-y)/100}}",
+							"label": "Contraire",
+							"message": "Relis bien : ce pourcentage est celui de l'évènement contraire."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:z/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100-x)*z/10000}}",
+							"label": "Intersection au lieu de la conditionnelle",
+							"message": "Sur cette branche, on écrit une probabilité conditionnelle, pas la probabilité du chemin entier."
+						},
+						{
+							"answer": "{{eval:(100-z)/100}}",
+							"label": "Contraire",
+							"message": "Relis bien : ce pourcentage est celui de l'évènement contraire."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(100-z)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:z/100}}",
+							"label": "Contraire",
+							"message": "Relis bien : ce pourcentage est celui de l'évènement contraire."
+						},
+						{
+							"answer": "{{eval:(100-y)/100}}",
+							"label": "Autre groupe",
+							"message": "Cette branche part du contraire de C : utilise les élèves qui ne mangent pas à la cantine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier niveau : $p=P(C)={{eval:x/100;d}}$.",
+					"« Parmi ceux qui mangent à la cantine » : $q=P_C(B)={{eval:y/100;d}}$.",
+					"« Parmi ceux qui ne mangent pas à la cantine » : $r=P_{\\overline{C}}(B)={{eval:z/100;d}}$.",
+					"Deux branches qui partent du même point ont pour somme $1$ : $s=1-{{eval:z/100;d}}={{eval:(100-z)/100;d}}$."
+				]
+			},
+			"hint": "Pour chaque pourcentage, demande-toi dans quel groupe il est pris."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{7}{20}", "\\frac{1}{5}", "\\frac{4}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["0{,}6", "\\frac{7}{20}", "\\frac{1}{5}", "\\frac{4}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{2}{5}", "\\frac{7}{20}", "\\frac{1}{5}", "\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis bien : ce pourcentage est celui de l'évènement contraire."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "0{,}35", "\\frac{1}{5}", "\\frac{4}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intersection au lieu de la conditionnelle",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{21}{100}", "\\frac{1}{5}", "\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette branche, on écrit une probabilité conditionnelle, pas la probabilité du chemin entier."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{13}{20}", "\\frac{1}{5}", "\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis bien : ce pourcentage est celui de l'évènement contraire."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{7}{20}", "0{,}2", "\\frac{4}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intersection au lieu de la conditionnelle",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{7}{20}", "\\frac{2}{25}", "\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette branche, on écrit une probabilité conditionnelle, pas la probabilité du chemin entier."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{7}{20}", "\\frac{4}{5}", "\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis bien : ce pourcentage est celui de l'évènement contraire."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{7}{20}", "\\frac{1}{5}", "0{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{7}{20}", "\\frac{1}{5}", "\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis bien : ce pourcentage est celui de l'évènement contraire."
+			}
+		},
+		{
+			"description": "Autre groupe",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "35",
+				"z": "20"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{7}{20}", "\\frac{1}{5}", "\\frac{13}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette branche part du contraire de C : utilise les élèves qui ne mangent pas à la cantine."
+			}
+		}
+	]
+}

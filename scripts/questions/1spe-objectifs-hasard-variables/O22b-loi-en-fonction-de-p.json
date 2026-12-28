@@ -1,0 +1,222 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-348"
+	},
+	"title": "Compléter une loi : cas 2",
+	"description": "Plusieurs probabilités s'écrivent avec p.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La loi d'une variable aléatoire $X$ est donnée dans le tableau, où $p$ est un nombre à trouver.\n\n| $x$ | ${{u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ |\n|---|---|---|---|---|\n| $P(X=x)$ | $p$ | ${{b}}p$ | ${{eval:k/10;d}}$ | ${{c}}p$ |\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$p=?$\n\n$P(X={{eval:u+s+t+w}})=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "-4..1"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10-k)/(10*(1+b+c))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/(1+b+c)}}",
+							"label": "Probabilité connue oubliée",
+							"message": "Tu as oublié la probabilité déjà connue dans la somme."
+						},
+						{
+							"answer": "{{eval:(10-k)/(10*(b+c))}}",
+							"label": "p oublié",
+							"message": "Compte aussi la première probabilité, qui vaut p."
+						},
+						{
+							"answer": "{{eval:(10-k)/10}}",
+							"label": "Division oubliée",
+							"message": "Il reste à diviser par le nombre de p."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:c*(10-k)/(10*(1+b+c))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-k)/(10*(1+b+c))}}",
+							"label": "p au lieu de la probabilité",
+							"message": "C'est la valeur de p : lis dans le tableau combien de fois p il faut."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme des probabilités vaut $1$ : $p+{{b}}p+{{eval:k/10;d}}+{{c}}p=1$, soit ${{eval:1+b+c}}p={{eval:(10-k)/10;d}}$.",
+					"Donc $p={{eval:(10-k)/(10*(1+b+c))}}$ et $P(X={{eval:u+s+t+w}})={{c}}p={{eval:c*(10-k)/(10*(1+b+c))}}$."
+				]
+			},
+			"hint": "Combien vaut la somme de toutes les probabilités d'une loi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"b": "2",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{10}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"b": "2",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["0{,}1", "\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Probabilité connue oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"b": "2",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{8}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la probabilité déjà connue dans la somme."
+			}
+		},
+		{
+			"description": "p oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"b": "2",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{4}{35}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte aussi la première probabilité, qui vaut p."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"b": "2",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{4}{5}", "\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à diviser par le nombre de p."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"b": "2",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{10}", "0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "p au lieu de la probabilité",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"b": "2",
+				"c": "5",
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{10}", "\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de p : lis dans le tableau combien de fois p il faut."
+			}
+		}
+	]
+}

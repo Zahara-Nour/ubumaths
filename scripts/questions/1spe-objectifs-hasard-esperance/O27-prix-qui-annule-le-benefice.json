@@ -1,0 +1,244 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-358"
+	},
+	"title": "Trouver le prix qui annule le bénéfice moyen",
+	"description": "Assurance : un sinistre, puis deux.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une assurance pour téléphone coûte $p$ euros au client. Le téléphone se casse avec la probabilité ${{eval:q/100;d}}$ ; l'assureur paie alors une réparation de ${{c}}~\\unit{€}$ (une casse au plus). On note $B$ le bénéfice de l'assureur, en euros, sur un contrat. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(B)=0$ quand $p=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4..19"
+				},
+				{
+					"name": "c",
+					"expression": "120|150|180|200|250|300"
+				}
+			],
+			"conditions": ["q != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q*c/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Coût non pondéré",
+							"message": "Tu as pris le coût entier : il faut le multiplier par sa probabilité."
+						},
+						{
+							"answer": "{{eval:q*c/(100-q)}}",
+							"label": "Contrat non payé en cas de casse",
+							"message": "Le client paie le contrat même quand son téléphone se casse."
+						},
+						{
+							"answer": "{{eval:(100-q)*c/100}}",
+							"label": "Mauvaise probabilité",
+							"message": "Tu as pris la probabilité qu'il ne se casse pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans casse, $B=p$ ; avec une casse, $B=p-{{c}}$.",
+					"$E(B)=p\\times{{eval:(100-q)/100;d}}+(p-{{c}})\\times{{eval:q/100;d}}=p-{{eval:q*c/100;d}}$, nul pour $p={{eval:q*c/100;d}}$."
+				]
+			},
+			"hint": "Écris les deux valeurs possibles de $B$ en fonction de $p$, puis son espérance."
+		},
+		{
+			"statement": "Une assurance pour vélo coûte $p$ euros au client. Le vélo est volé avec la probabilité ${{eval:q/100;d}}$ (l'assureur paie ${{c}}~\\unit{€}$) ou abîmé avec la probabilité ${{eval:r/100;d}}$ (il paie ${{w}}~\\unit{€}$), un sinistre au plus. On note $B$ le bénéfice de l'assureur, en euros, sur un contrat. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(B)=0$ quand $p=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "r",
+					"expression": "7..15"
+				},
+				{
+					"name": "c",
+					"expression": "400|500|600|800"
+				},
+				{
+					"name": "w",
+					"expression": "60|80|90|120"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(q*c+r*w)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c+w}}",
+							"label": "Coûts non pondérés",
+							"message": "Tu as pris le coût entier : il faut le multiplier par sa probabilité."
+						},
+						{
+							"answer": "{{eval:q*c/100}}",
+							"label": "Un sinistre oublié",
+							"message": "Tu as oublié les vélos abîmés."
+						},
+						{
+							"answer": "{{eval:(c+w)/2}}",
+							"label": "Moyenne simple",
+							"message": "Les deux sinistres n'ont pas la même probabilité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B$ vaut $p$, $p-{{c}}$ ou $p-{{w}}$.",
+					"$E(B)=p-{{c}}\\times{{eval:q/100;d}}-{{w}}\\times{{eval:r/100;d}}=p-{{eval:(q*c+r*w)/100;d}}$, nul pour $p={{eval:(q*c+r*w)/100;d}}$."
+				]
+			},
+			"hint": "Combien l'assureur paie-t-il en moyenne par contrat ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "8",
+				"c": "150"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coût non pondéré",
+			"variationIndex": 0,
+			"variables": {
+				"q": "8",
+				"c": "150"
+			},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le coût entier : il faut le multiplier par sa probabilité."
+			}
+		},
+		{
+			"description": "Contrat non payé en cas de casse",
+			"variationIndex": 0,
+			"variables": {
+				"q": "8",
+				"c": "150"
+			},
+			"answers": ["\\frac{300}{23}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le client paie le contrat même quand son téléphone se casse."
+			}
+		},
+		{
+			"description": "Mauvaise probabilité",
+			"variationIndex": 0,
+			"variables": {
+				"q": "8",
+				"c": "150"
+			},
+			"answers": ["138"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la probabilité qu'il ne se casse pas."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"r": "9",
+				"c": "500",
+				"w": "80"
+			},
+			"answers": ["\\frac{111}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"r": "9",
+				"c": "500",
+				"w": "80"
+			},
+			"answers": ["22{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coûts non pondérés",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"r": "9",
+				"c": "500",
+				"w": "80"
+			},
+			"answers": ["580"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le coût entier : il faut le multiplier par sa probabilité."
+			}
+		},
+		{
+			"description": "Un sinistre oublié",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"r": "9",
+				"c": "500",
+				"w": "80"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié les vélos abîmés."
+			}
+		},
+		{
+			"description": "Moyenne simple",
+			"variationIndex": 1,
+			"variables": {
+				"q": "3",
+				"r": "9",
+				"c": "500",
+				"w": "80"
+			},
+			"answers": ["290"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux sinistres n'ont pas la même probabilité."
+			}
+		}
+	]
+}

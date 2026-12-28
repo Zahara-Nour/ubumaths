@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1SPE-426"
+	},
+	"title": "Probabilité d'une épreuve répétée : cas 2",
+	"description": "Exactement k succès.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un archer touche la cible à chaque tir avec la probabilité ${{eval:a/10;d}}$. Il fait trois tirs indépendants. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il touche la cible exactement ${{k}}$ fois est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..2"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3*a^k*(10-a)^(3-k)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^k*(10-a)^(3-k)/1000}}",
+							"label": "Un seul chemin",
+							"message": "C'est la probabilité d'un seul chemin : plusieurs ordres conviennent."
+						},
+						{
+							"answer": "{{eval:3*a^k/10^k}}",
+							"label": "Échecs oubliés",
+							"message": "Les tirs ratés comptent aussi dans la probabilité du chemin."
+						},
+						{
+							"answer": "{{eval:a^k/10^k}}",
+							"label": "Seulement les succès",
+							"message": "Il manque les tirs ratés et le nombre de chemins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$3$ chemins conviennent, chacun de probabilité ${{eval:a/10;d}}^{ {{k}} }\\times{{eval:(10-a)/10;d}}^{ {{eval:3-k}} }={{eval:a^k*(10-a)^(3-k)/1000;d}}$.",
+					"$3\\times{{eval:a^k*(10-a)^(3-k)/1000;d}}={{eval:3*a^k*(10-a)^(3-k)/1000;d}}$."
+				]
+			},
+			"hint": "Dessine l'arbre : quels chemins conviennent, et quelle est la probabilité de chacun ?"
+		},
+		{
+			"statement": "Un archer touche la cible à chaque tir avec la probabilité ${{eval:a/10;d}}$. Il fait quatre tirs indépendants. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il touche la cible exactement ${{k}}$ fois est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(2*k*(4-k)-2)*a^k*(10-a)^(4-k)/10000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^k*(10-a)^(4-k)/10000}}",
+							"label": "Un seul chemin",
+							"message": "C'est la probabilité d'un seul chemin : plusieurs ordres conviennent."
+						},
+						{
+							"answer": "{{eval:(2*k*(4-k)-2)*a^k/10^k}}",
+							"label": "Échecs oubliés",
+							"message": "Les tirs ratés comptent aussi dans la probabilité du chemin."
+						},
+						{
+							"answer": "{{eval:a^k/10^k}}",
+							"label": "Seulement les succès",
+							"message": "Il manque les tirs ratés et le nombre de chemins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(2*k*(4-k)-2)}}$ chemins conviennent, chacun de probabilité ${{eval:a/10;d}}^{ {{k}} }\\times{{eval:(10-a)/10;d}}^{ {{eval:4-k}} }={{eval:a^k*(10-a)^(4-k)/10000;d}}$.",
+					"${{eval:(2*k*(4-k)-2)}}\\times{{eval:a^k*(10-a)^(4-k)/10000;d}}={{eval:(2*k*(4-k)-2)*a^k*(10-a)^(4-k)/10000;d}}$."
+				]
+			},
+			"hint": "Dessine l'arbre : quels chemins conviennent, et quelle est la probabilité de chacun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{189}{1000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["0{,}189"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{63}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul chemin : plusieurs ordres conviennent."
+			}
+		},
+		{
+			"description": "Échecs oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{27}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les tirs ratés comptent aussi dans la probabilité du chemin."
+			}
+		},
+		{
+			"description": "Seulement les succès",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les tirs ratés et le nombre de chemins."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{1323}{5000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["0{,}2646"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{441}{10000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'un seul chemin : plusieurs ordres conviennent."
+			}
+		},
+		{
+			"description": "Échecs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{27}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les tirs ratés comptent aussi dans la probabilité du chemin."
+			}
+		},
+		{
+			"description": "Seulement les succès",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les tirs ratés et le nombre de chemins."
+			}
+		}
+	]
+}

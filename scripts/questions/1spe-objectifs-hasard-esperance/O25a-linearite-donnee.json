@@ -1,0 +1,141 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-351"
+	},
+	"title": "Espérance de aX + b : cas 1",
+	"description": "Y = aX + b est donnée.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ a pour espérance $E(X)={{eval:m/10;d}}$. On pose $Y={{a}}X{{b;+}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(Y)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "11..69"
+				},
+				{
+					"name": "a",
+					"expression": "-5..6"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				}
+			],
+			"conditions": ["mod(m,10) != 0", "a != 0", "a != 1", "a != -1", "b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*m/10+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(m/10+b)}}",
+							"label": "Constante multipliée",
+							"message": "Seule l'espérance de X est multipliée : le nombre ajouté ne l'est pas."
+						},
+						{
+							"answer": "{{eval:a*m/10}}",
+							"label": "Constante oubliée",
+							"message": "Tu as oublié le nombre ajouté."
+						},
+						{
+							"answer": "{{eval:m/10+b}}",
+							"label": "Coefficient oublié",
+							"message": "Tu as oublié de multiplier l'espérance de X."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(aX+b)=aE(X)+b$.",
+					"$E(Y)={{a}}\\times{{eval:m/10;d}}{{b;+}}={{eval:a*m/10+b;d}}$."
+				]
+			},
+			"hint": "Comment l'espérance change-t-elle quand on multiplie $X$, puis quand on ajoute un nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "24",
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["\\frac{11}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "24",
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["2{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante multipliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "24",
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["-\\frac{39}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule l'espérance de X est multipliée : le nombre ajouté ne l'est pas."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "24",
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["\\frac{36}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre ajouté."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "24",
+				"a": "3",
+				"b": "-5"
+			},
+			"answers": ["-\\frac{13}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de multiplier l'espérance de X."
+			}
+		}
+	]
+}

@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > indépendance",
+		"point": "1SPE-341"
+	},
+	"title": "Utiliser l'indépendance avec un évènement contraire",
+	"description": "Intersection où figure un évènement contraire.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$A$ et $B$ sont deux évènements **indépendants** tels que $P(A)={{eval:a/10;d}}$ et $P(B)={{eval:b/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap\\overline{B})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["a != b", "a != 5", "b != 5", "a+b != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*(10-b)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/100}}",
+							"label": "Contraire oublié",
+							"message": "Tu n'as pas pris l'évènement contraire : relis ce qui est demandé."
+						},
+						{
+							"answer": "{{eval:(10-a)*b/100}}",
+							"label": "Mauvais contraire",
+							"message": "Tu as pris le contraire de A : c'est celui de B."
+						},
+						{
+							"answer": "{{eval:(100-a*b)/100}}",
+							"label": "Contraire de « A et B »",
+							"message": "C'est la probabilité du contraire de « A et B » : seul B est remplacé par son contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'indépendance reste vraie avec les évènements contraires.",
+					"$P(A\\cap\\overline{B})=P(A)\\times P(\\overline{B})={{eval:a/10;d}}\\times{{eval:(10-b)/10;d}}={{eval:a*(10-b)/100;d}}$."
+				]
+			},
+			"hint": "Si deux évènements sont indépendants, leurs contraires le sont aussi."
+		},
+		{
+			"statement": "$A$ et $B$ sont deux évènements **indépendants** tels que $P(A)={{eval:a/10;d}}$ et $P(B)={{eval:b/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(\\overline{A}\\cap\\overline{B})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["a != b", "a != 5", "b != 5", "a+b != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10-a)*(10-b)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*b/100}}",
+							"label": "Contraire oublié",
+							"message": "Tu n'as pas pris l'évènement contraire : relis ce qui est demandé."
+						},
+						{
+							"answer": "{{eval:a*(10-b)/100}}",
+							"label": "Un seul contraire",
+							"message": "Il faut prendre le contraire des deux évènements."
+						},
+						{
+							"answer": "{{eval:(100-a*b)/100}}",
+							"label": "Contraire de « A et B »",
+							"message": "C'est la probabilité du contraire de « A et B », qui comprend d'autres issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'indépendance reste vraie avec les évènements contraires.",
+					"$P(\\overline{A}\\cap\\overline{B})=P(\\overline{A})\\times P(\\overline{B})={{eval:(10-a)/10;d}}\\times{{eval:(10-b)/10;d}}={{eval:(10-a)*(10-b)/100;d}}$."
+				]
+			},
+			"hint": "Si deux évènements sont indépendants, leurs contraires le sont aussi."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0{,}18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas pris l'évènement contraire : relis ce qui est demandé."
+			}
+		},
+		{
+			"description": "Mauvais contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{7}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris le contraire de A : c'est celui de B."
+			}
+		},
+		{
+			"description": "Contraire de « A et B »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{22}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire de « A et B » : seul B est remplacé par son contraire."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{21}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0{,}42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas pris l'évènement contraire : relis ce qui est demandé."
+			}
+		},
+		{
+			"description": "Un seul contraire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut prendre le contraire des deux évènements."
+			}
+		},
+		{
+			"description": "Contraire de « A et B »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{22}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire de « A et B », qui comprend d'autres issues."
+			}
+		}
+	]
+}

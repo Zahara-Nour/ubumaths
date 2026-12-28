@@ -1,0 +1,356 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-428"
+	},
+	"title": "Calculer une probabilité à partir d'une loi : cas 3",
+	"description": "Encadrement.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La loi d'une variable aléatoire $X$ est donnée dans le tableau.\n\n| $x$ | ${{eval:u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ | ${{eval:u+s+t+w+z}}$ |\n|---|---|---|---|---|---|\n| $P(X=x)$ | ${{eval:a/20;d}}$ | ${{eval:b/20;d}}$ | ${{eval:c/20;d}}$ | ${{eval:d/20;d}}$ | ${{eval:f/20;d}}$ |\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P({{eval:u+s}}\\leqslant X\\leqslant {{eval:u+s+t+w}})=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "-4..1"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..6"
+				},
+				{
+					"name": "f",
+					"expression": "eval:20-a-b-c-d"
+				}
+			],
+			"conditions": ["f >= 1", "f <= 7"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b+c+d)/20}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(c)/20}}",
+							"label": "Bornes oubliées",
+							"message": "Les deux bornes sont comprises : ajoute leurs probabilités."
+						},
+						{
+							"answer": "{{eval:(b+d)/20}}",
+							"label": "Milieu oublié",
+							"message": "Une valeur comprise entre les deux bornes convient aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs qui conviennent sont ${{eval:u+s}}$ ; ${{eval:u+s+t}}$ ; ${{eval:u+s+t+w}}$.",
+					"$P({{eval:u+s}}\\leqslant X\\leqslant {{eval:u+s+t+w}})={{eval:b/20;d}}+{{eval:c/20;d}}+{{eval:d/20;d}}={{eval:(b+c+d)/20;d}}$."
+				]
+			},
+			"hint": "Quelles valeurs du tableau conviennent ? La borne est-elle comprise ?"
+		},
+		{
+			"statement": "La loi d'une variable aléatoire $X$ est donnée dans le tableau.\n\n| $x$ | ${{eval:u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ | ${{eval:u+s+t+w+z}}$ |\n|---|---|---|---|---|---|\n| $P(X=x)$ | ${{eval:a/20;d}}$ | ${{eval:b/20;d}}$ | ${{eval:c/20;d}}$ | ${{eval:d/20;d}}$ | ${{eval:f/20;d}}$ |\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P({{eval:u+s}}<X\\leqslant {{eval:u+s+t+w}})=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "-4..1"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..6"
+				},
+				{
+					"name": "f",
+					"expression": "eval:20-a-b-c-d"
+				}
+			],
+			"conditions": ["f >= 1", "f <= 7"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c+d)/20}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b+c+d)/20}}",
+							"label": "Borne de gauche comptée",
+							"message": "La borne de gauche n'est pas comprise."
+						},
+						{
+							"answer": "{{eval:(c)/20}}",
+							"label": "Borne de droite oubliée",
+							"message": "La borne de droite est comprise."
+						},
+						{
+							"answer": "{{eval:(b+c)/20}}",
+							"label": "Bornes échangées",
+							"message": "Relis les deux signes : une seule des bornes est comprise, et pas celle-là."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs qui conviennent sont ${{eval:u+s+t}}$ ; ${{eval:u+s+t+w}}$.",
+					"$P({{eval:u+s}}<X\\leqslant {{eval:u+s+t+w}})={{eval:c/20;d}}+{{eval:d/20;d}}={{eval:(c+d)/20;d}}$."
+				]
+			},
+			"hint": "Quelles valeurs du tableau conviennent ? La borne est-elle comprise ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["0{,}75"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux bornes sont comprises : ajoute leurs probabilités."
+			}
+		},
+		{
+			"description": "Milieu oublié",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{11}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une valeur comprise entre les deux bornes convient aussi."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne de gauche comptée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche n'est pas comprise."
+			}
+		},
+		{
+			"description": "Borne de droite oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de droite est comprise."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis les deux signes : une seule des bornes est comprise, et pas celle-là."
+			}
+		}
+	]
+}

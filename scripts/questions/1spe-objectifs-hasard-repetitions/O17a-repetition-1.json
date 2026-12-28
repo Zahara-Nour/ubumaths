@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1SPE-426"
+	},
+	"title": "Probabilité d'une épreuve répétée : cas 1",
+	"description": "Succès et échecs dans un ordre donné.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un archer touche la cible à chaque tir avec la probabilité ${{eval:a/10;d}}$. Il fait trois tirs indépendants. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il touche la cible, la rate, puis la touche est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*a*(10-a)/1000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a*a*(10-a)/1000}}",
+							"label": "Tous les ordres",
+							"message": "L'ordre des tirs est donné : un seul chemin convient."
+						},
+						{
+							"answer": "{{eval:a*a*a/1000}}",
+							"label": "Échec oublié",
+							"message": "Au deuxième tir, il rate : prends la probabilité de rater."
+						},
+						{
+							"answer": "{{eval:(10+a)/10}}",
+							"label": "Somme",
+							"message": "Tu as additionné : le long d'un chemin, on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un seul chemin convient, on multiplie ses branches : ${{eval:a/10;d}}\\times{{eval:(10-a)/10;d}}\\times{{eval:a/10;d}}={{eval:a*a*(10-a)/1000;d}}$."
+				]
+			},
+			"hint": "Dessine l'arbre : quels chemins conviennent, et quelle est la probabilité de chacun ?"
+		},
+		{
+			"statement": "Un archer touche la cible à chaque tir avec la probabilité ${{eval:a/10;d}}$. Il fait quatre tirs indépendants. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il rate les deux premiers tirs et réussisse les deux derniers est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*a*(10-a)*(10-a)/10000}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6*a*a*(10-a)*(10-a)/10000}}",
+							"label": "Tous les ordres",
+							"message": "L'ordre des tirs est donné : un seul chemin convient."
+						},
+						{
+							"answer": "{{eval:a*(10-a)/100}}",
+							"label": "Deux tirs oubliés",
+							"message": "Il y a quatre tirs : le chemin a quatre branches."
+						},
+						{
+							"answer": "2",
+							"label": "Somme",
+							"message": "Tu as additionné : le long d'un chemin, on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un seul chemin convient, on multiplie ses quatre branches : ${{eval:(10-a)/10;d}}\\times{{eval:(10-a)/10;d}}\\times{{eval:a/10;d}}\\times{{eval:a/10;d}}={{eval:a*a*(10-a)*(10-a)/10000;d}}$."
+				]
+			},
+			"hint": "Dessine l'arbre : quels chemins conviennent, et quelle est la probabilité de chacun ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{63}{1000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0{,}063"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les ordres",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{189}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre des tirs est donné : un seul chemin convient."
+			}
+		},
+		{
+			"description": "Échec oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{27}{1000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au deuxième tir, il rate : prends la probabilité de rater."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{13}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le long d'un chemin, on multiplie."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{441}{10000}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0{,}0441"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les ordres",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{1323}{5000}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre des tirs est donné : un seul chemin convient."
+			}
+		},
+		{
+			"description": "Deux tirs oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{21}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a quatre tirs : le chemin a quatre branches."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le long d'un chemin, on multiplie."
+			}
+		}
+	]
+}
