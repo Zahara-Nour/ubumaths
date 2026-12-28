@@ -11,7 +11,7 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 - **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
 - **Prochaine action** : proposer les paquets du groupe « Tangente » (le premier groupe est validé)
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : rien.
+- **En attente de David** : les paquets du groupe « Tangente » (en bas) et sa place après « Calculer une dérivée ».
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-derivation`, branche `feat/objectifs-1spe-derivation`.
 
@@ -107,3 +107,27 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
    - M'entraîner : `80e1e017`, `b359cd25`.
    - Me tester, **2 à créer** : sur une courbe, donner le nombre où f n'est pas dérivable ; pour f(x) = k|x − a| + b,
      taux à gauche, taux à droite, conclusion.
+
+**Tangente : proposé le 2026-12-28, à valider.** 10 modèles neufs. Les objectifs 9, 10 et 11 demandent de dériver :
+proposer de placer ce groupe **après** « Calculer une dérivée » (numéros inchangés dans ce journal).
+
+7. Tracer une tangente
+   - M'entraîner : `6b218346`, `dc5d7cb6` (aussi 1re générale : pris tel quel), `edb094bd`.
+   - Me tester : pente entière, ni 1 ni −1 ni 0 ; pente en fraction (tirés de v1, v2 de `edb094bd`).
+8. Lire l'équation d'une tangente
+   - M'entraîner : `ed8444bb`, `f5585668` (aussi 2de : pris tel quel).
+   - Me tester, « y = ? » en entier au lieu de m puis p : pente entière ; pente en fraction (tirés de v1, v2 de
+     `ed8444bb`).
+9. Équation par le calcul
+   - M'entraîner : `aeac93b8`, `38eb8fa0`, `f52395d1`, `05387201`, `d1cf9d7c`, `be57bd36`, `382171b6` (niveau
+     1re techno seulement, mais déjà dans deux séries du chapitre).
+   - Me tester, « y = ? » seul, sans demander f(a) et f′(a) : polynôme (tiré de `05387201`) ; k/x (tiré de v1 de
+     `d1cf9d7c`). Le quotient reste dans l'entraînement.
+10. Points où la tangente a une pente donnée
+    - M'entraîner : `4a51449b` et les deux modèles neufs ci-dessous.
+    - Me tester : trinôme, tangente parallèle à une droite donnée (**à créer**) ; degré 3, tangente horizontale, deux
+      abscisses (tiré de v3 de `47843e39`).
+11. Valeur approchée
+    - M'entraîner : `5be4ac71`, `2067f7a4`.
+    - Me tester : f(a) et f′(a) donnés (tiré de v1 de `2067f7a4`) ; fonction et point à trouver soi-même : racine,
+      inverse ou carré (tiré de v2 à v4).
