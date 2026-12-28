@@ -1,0 +1,272 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Trouver la suite géométrique cachée : cas 2",
+	"description": "Raison et premier terme de vₙ = uₙ − c.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:10*m+d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{eval:k/10;d}}u_n+{{eval:m*(10-k)}}$.\n\nOn pose $v_n=u_n-{{eval:10*m}}$. La suite $(v_n)$ est géométrique.\n\nSa raison est $?$ et son premier terme est $v_0=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["k != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-k/10;d}}",
+							"label": "Complément à 1",
+							"message": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+						},
+						{
+							"answer": "{{eval:m*(10-k)}}",
+							"label": "Nombre ajouté",
+							"message": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*m+d}}",
+							"label": "Premier terme de u",
+							"message": "C'est $u_0$, pas $v_0$."
+						},
+						{
+							"answer": "{{eval:20*m+d}}",
+							"label": "Signe",
+							"message": "On soustrait, on n'ajoute pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$v_{n+1}=u_{n+1}-{{eval:10*m}}={{eval:k/10;d}}u_n-{{eval:k*m}}={{eval:k/10;d}}(u_n-{{eval:10*m}})={{eval:k/10;d}}v_n$.",
+					"$v_0=u_0-{{eval:10*m}}={{d}}$."
+				]
+			},
+			"hint": "Calcule $v_0$ avec $u_0$. Pour la raison, écris $v_{n+1}$ avec $u_{n+1}$, puis mets en facteur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:b*(j+1)-d}}$ et, pour tout entier naturel $n$, $u_{n+1}=\\dfrac{ {{j}} }{ {{eval:j+1}} }u_n+{{b}}$.\n\nOn pose $v_n=u_n-{{eval:b*(j+1)}}$. La suite $(v_n)$ est géométrique.\n\nSa raison est $?$ et son premier terme est $v_0=?$.",
+			"variables": [
+				{
+					"name": "j",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["(b*(j+1)-d) - (d) != 0", "(b*(j+1)-d) - (-d) != 0", "(d) - (-d) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{j}} }{ {{eval:j+1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}",
+							"label": "Nombre ajouté",
+							"message": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+						},
+						{
+							"answer": "\\frac{ {{eval:j+1}} }{ {{j}} }",
+							"label": "Fraction inversée",
+							"message": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-{{d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}",
+							"label": "Signe",
+							"message": "Calcule $u_0-{{eval:b*(j+1)}}$, dans cet ordre."
+						},
+						{
+							"answer": "{{eval:b*(j+1)-d}}",
+							"label": "Premier terme de u",
+							"message": "C'est $u_0$, pas $v_0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$v_{n+1}=u_{n+1}-{{eval:b*(j+1)}}=\\dfrac{ {{j}} }{ {{eval:j+1}} }u_n-{{eval:b*j}}=\\dfrac{ {{j}} }{ {{eval:j+1}} }(u_n-{{eval:b*(j+1)}})$.",
+					"$v_0=u_0-{{eval:b*(j+1)}}=-{{d}}$."
+				]
+			},
+			"hint": "Calcule $v_0$ avec $u_0$. Pour la raison, écris $v_{n+1}$ avec $u_{n+1}$, puis mets en facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["0.7", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Complément à 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["0.3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["6", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["0.7", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$, pas $v_0$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "7",
+				"m": "2",
+				"d": "4"
+			},
+			"answers": ["0.7", "44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait, on n'ajoute pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5",
+				"d": "4"
+			},
+			"answers": ["\\frac{ 3 }{ 4 }", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5",
+				"d": "4"
+			},
+			"answers": ["5", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+			}
+		},
+		{
+			"description": "Fraction inversée",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5",
+				"d": "4"
+			},
+			"answers": ["\\frac{ 4 }{ 3 }", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est le nombre qui multiplie $u_n$ dans la relation."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5",
+				"d": "4"
+			},
+			"answers": ["\\frac{ 3 }{ 4 }", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule $u_0 - 20$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Premier terme de u",
+			"variationIndex": 1,
+			"variables": {
+				"j": "3",
+				"b": "5",
+				"d": "4"
+			},
+			"answers": ["\\frac{ 3 }{ 4 }", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_0$, pas $v_0$."
+			}
+		}
+	]
+}

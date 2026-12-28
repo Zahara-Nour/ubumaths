@@ -1,0 +1,273 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Traduire une évolution par une relation de récurrence : cas 3",
+	"description": "Échanges entre deux groupes dont le total est constant.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Deux salles de sport, A et B, ont ${{eval:100*t}}$ abonnés en tout. Chaque année, ${{p}}~\\%$ des abonnés de A partent chez B et ${{q}}~\\%$ de ceux de B partent chez A. On note $u_n$ le nombre d'abonnés de A au bout de $n$ années.\n\nComplète, en développant : $u_{n+1}=?\\times u_n+?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "5|10|15|20|25"
+				},
+				{
+					"name": "q",
+					"expression": "5|10|15|20|25"
+				},
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["p != q", "p+q != 50", "(q*t) - (100*t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(p+q)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p/100;d}}",
+							"label": "Second échange oublié",
+							"message": "Le second groupe compte ${{eval:100*t}}-u_n$ : ce $u_n$ compte aussi."
+						},
+						{
+							"answer": "{{eval:1-p/100+q/100;d}}",
+							"label": "Signe",
+							"message": "Le second groupe compte ${{eval:100*t}}-u_n$ : attention au signe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:q*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*t}}",
+							"label": "Pourcentages échangés",
+							"message": "Regarde quel pourcentage rejoint le premier groupe."
+						},
+						{
+							"answer": "{{eval:100*t}}",
+							"label": "Total",
+							"message": "Prends seulement la part qui change de groupe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le second groupe compte ${{eval:100*t}}-u_n$ personnes.",
+					"$u_{n+1}={{eval:1-p/100;d}}u_n+{{eval:q/100;d}}({{eval:100*t}}-u_n)={{eval:1-(p+q)/100;d}}u_n+{{eval:q*t}}$."
+				]
+			},
+			"hint": "Écris d'abord le nombre de personnes du second groupe avec $u_n$ : le total ne change pas."
+		},
+		{
+			"statement": "Une entreprise a ${{eval:100*t}}$ salariés, qui viennent en train ou en voiture. Chaque mois, ${{p}}~\\%$ de ceux qui prenaient le train passent à la voiture, et ${{q}}~\\%$ de ceux qui prenaient la voiture passent au train. On note $u_n$ le nombre de salariés qui viennent en train au bout de $n$ mois.\n\nComplète, en développant : $u_{n+1}=?\\times u_n+?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "5|10|15|20|25"
+				},
+				{
+					"name": "q",
+					"expression": "5|10|15|20|25"
+				},
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["p != q", "p+q != 50", "(q*t) - (100*t) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(p+q)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p/100;d}}",
+							"label": "Second échange oublié",
+							"message": "Le second groupe compte ${{eval:100*t}}-u_n$ : ce $u_n$ compte aussi."
+						},
+						{
+							"answer": "{{eval:1-p/100+q/100;d}}",
+							"label": "Signe",
+							"message": "Le second groupe compte ${{eval:100*t}}-u_n$ : attention au signe."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:q*t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*t}}",
+							"label": "Pourcentages échangés",
+							"message": "Regarde quel pourcentage rejoint le premier groupe."
+						},
+						{
+							"answer": "{{eval:100*t}}",
+							"label": "Total",
+							"message": "Prends seulement la part qui change de groupe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le second groupe compte ${{eval:100*t}}-u_n$ personnes.",
+					"$u_{n+1}={{eval:1-p/100;d}}u_n+{{eval:q/100;d}}({{eval:100*t}}-u_n)={{eval:1-(p+q)/100;d}}u_n+{{eval:q*t}}$."
+				]
+			},
+			"hint": "Écris d'abord le nombre de personnes du second groupe avec $u_n$ : le total ne change pas."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.7", "60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Second échange oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.8", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second groupe compte $600 - u_n$ : ce $u_n$ compte aussi."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.9", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second groupe compte $600 - u_n$ : attention au signe."
+			}
+		},
+		{
+			"description": "Pourcentages échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.7", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde quel pourcentage rejoint le premier groupe."
+			}
+		},
+		{
+			"description": "Total",
+			"variationIndex": 0,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.7", "600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prends seulement la part qui change de groupe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.7", "60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Second échange oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.8", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second groupe compte $600 - u_n$ : ce $u_n$ compte aussi."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.9", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second groupe compte $600 - u_n$ : attention au signe."
+			}
+		},
+		{
+			"description": "Pourcentages échangés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.7", "120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde quel pourcentage rejoint le premier groupe."
+			}
+		},
+		{
+			"description": "Total",
+			"variationIndex": 1,
+			"variables": {
+				"p": "20",
+				"q": "10",
+				"t": "6"
+			},
+			"answers": ["0.7", "600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prends seulement la part qui change de groupe."
+			}
+		}
+	]
+}

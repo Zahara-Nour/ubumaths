@@ -1,0 +1,187 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Trouver la limite d'une suite uₙ₊₁ = a uₙ + b : cas 3",
+	"description": "a > 1 : le signe dépend de u₀.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:m+d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{a}}u_n-{{eval:m*(a-1)}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Nombre qui ne change pas",
+							"message": "La raison est plus grande que $1$ : la suite s'éloigne de ce nombre."
+						},
+						{
+							"answer": "-\\infty",
+							"label": "Signe",
+							"message": "Compare $u_0$ au nombre qui ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$c={{a}}c-{{eval:m*(a-1)}}$ donne $c={{m}}$ : la suite $(u_n-{{m}})$ est géométrique de raison ${{a}}$ et de premier terme ${{d}}$.",
+					"$u_n={{d}}\\times{{a}}^n+{{m}}$ tend vers $+\\infty$."
+				]
+			},
+			"hint": "Cherche le nombre $c$ pour lequel $c=a\\times c+b$. La suite $(u_n-c)$ est géométrique : que devient-elle ? Regarde aussi son premier terme."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{eval:m-d}}$ et, pour tout entier naturel $n$, $u_{n+1}={{a}}u_n-{{eval:m*(a-1)}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Nombre qui ne change pas",
+							"message": "La raison est plus grande que $1$ : la suite s'éloigne de ce nombre."
+						},
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "Compare $u_0$ au nombre qui ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$c={{a}}c-{{eval:m*(a-1)}}$ donne $c={{m}}$ : la suite $(u_n-{{m}})$ est géométrique de raison ${{a}}$ et de premier terme $-{{d}}$.",
+					"$u_n=-{{d}}\\times{{a}}^n+{{m}}$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche le nombre $c$ pour lequel $c=a\\times c+b$. La suite $(u_n-c)$ est géométrique : que devient-elle ? Regarde aussi son premier terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui ne change pas",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : la suite s'éloigne de ce nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_0$ au nombre qui ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre qui ne change pas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : la suite s'éloigne de ce nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "4",
+				"d": "2"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $u_0$ au nombre qui ne change pas."
+			}
+		}
+	]
+}

@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "TSPE-387"
+	},
+	"title": "Interpréter une limite dans une situation concrète : cas 1",
+	"description": "Limite finie non nulle : la grandeur se stabilise.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La température d'une boisson, en degrés, au bout de $n$ minutes est $u_n={{l}}+{{c}}\\times{{eval:k/10;d}}^n$.\n\nÀ long terme, cette température :\n\n```choix\n- se stabilise autour de ${{l}}$ degrés\n- se rapproche de $0$ degré\n- augmente sans limite\n- se stabilise autour de ${{eval:l+c}}$ degrés\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "20|30|40|50|60"
+				},
+				{
+					"name": "c",
+					"expression": "5..15"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite nulle",
+							"message": "C'est la puissance qui tend vers $0$ : il reste un nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Limite infinie",
+							"message": "La raison de la puissance est plus petite que $1$."
+						},
+						{
+							"answer": "3",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur de départ : la puissance diminue ensuite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison ${{eval:k/10;d}}$ est entre $0$ et $1$ : la puissance tend vers $0$.",
+					"La suite tend vers ${{l}}$ : la quantité se stabilise autour de ${{l}}$."
+				]
+			},
+			"hint": "Cherche la limite de la suite, puis dis avec des mots ce que devient la quantité."
+		},
+		{
+			"statement": "Le nombre d'oiseaux d'une réserve au bout de $n$ années est environ $u_n={{l}}-{{c}}\\times{{eval:k/10;d}}^n$.\n\nÀ long terme, le nombre d'oiseaux :\n\n```choix\n- se stabilise autour de ${{l}}$\n- se rapproche de $0$\n- augmente sans limite\n- se stabilise autour de ${{eval:l-c}}$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "20|30|40|50|60"
+				},
+				{
+					"name": "c",
+					"expression": "5..15"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limite nulle",
+							"message": "C'est la puissance qui tend vers $0$ : il reste un nombre."
+						},
+						{
+							"answer": "2",
+							"label": "Limite infinie",
+							"message": "La raison de la puissance est plus petite que $1$."
+						},
+						{
+							"answer": "3",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur de départ : elle change ensuite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison ${{eval:k/10;d}}$ est entre $0$ et $1$ : la puissance tend vers $0$.",
+					"La suite tend vers ${{l}}$ : la quantité se stabilise autour de ${{l}}$."
+				]
+			},
+			"hint": "Cherche la limite de la suite, puis dis avec des mots ce que devient la quantité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"l": "30",
+				"c": "10",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 0,
+			"variables": {
+				"l": "30",
+				"c": "10",
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la puissance qui tend vers $0$ : il reste un nombre."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 0,
+			"variables": {
+				"l": "30",
+				"c": "10",
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison de la puissance est plus petite que $1$."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"l": "30",
+				"c": "10",
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ : la puissance diminue ensuite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"l": "30",
+				"c": "10",
+				"k": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite nulle",
+			"variationIndex": 1,
+			"variables": {
+				"l": "30",
+				"c": "10",
+				"k": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la puissance qui tend vers $0$ : il reste un nombre."
+			}
+		},
+		{
+			"description": "Limite infinie",
+			"variationIndex": 1,
+			"variables": {
+				"l": "30",
+				"c": "10",
+				"k": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison de la puissance est plus petite que $1$."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"l": "30",
+				"c": "10",
+				"k": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de départ : elle change ensuite."
+			}
+		}
+	]
+}
