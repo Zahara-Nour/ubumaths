@@ -1,0 +1,493 @@
+{
+	"migration": "supabase/migrations/20261228141420_questions_tspe_objectifs_convexite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "ebfcf21a-8e15-4f07-906f-23cd089a97e5",
+			"title": "Calculer l'image d'un nombre par une fonction composée",
+			"fichier": "tspe-objectifs-convexite-composer/O1a-image-par-une-composee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-407"]
+		},
+		{
+			"id": "0a447bb5-9d37-4d5d-a914-1b96948e644d",
+			"title": "Calculer l'expression d'une fonction composée",
+			"fichier": "tspe-objectifs-convexite-composer/O1b-expression-des-deux-composees.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-407"]
+		},
+		{
+			"id": "35e1c3af-acb3-4991-86c7-63d12b3c17b0",
+			"title": "Écrire une fonction comme une composée",
+			"fichier": "tspe-objectifs-convexite-composer/O2a-ecrire-comme-une-composee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-407"]
+		},
+		{
+			"id": "d6f12662-a642-4f88-885a-f197f7428f67",
+			"title": "Dériver une fonction composée : cas 1",
+			"fichier": "tspe-objectifs-convexite-composer/O3a-deriver-une-puissance.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "fd7a0b0f-974f-47bf-a672-b7d55cedacc3",
+			"title": "Dériver une fonction composée : cas 2",
+			"fichier": "tspe-objectifs-convexite-composer/O3b-deriver-une-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "7dd11c4a-d7b1-4be4-8d0c-ba5168e5891f",
+			"title": "Dériver une fonction composée : cas 3",
+			"fichier": "tspe-objectifs-convexite-composer/O3c-deriver-une-racine-carree.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "6712f5a5-a3b6-4218-9be4-61c89a97d836",
+			"title": "Dériver un produit ou un quotient avec une composée : cas 1",
+			"fichier": "tspe-objectifs-convexite-composer/O4a-produit-avec-une-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "0bd46999-95aa-4c55-9bbe-5187db85b6ab",
+			"title": "Dériver un produit ou un quotient avec une composée : cas 2",
+			"fichier": "tspe-objectifs-convexite-composer/O4b-produit-avec-une-puissance.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "14b9595c-a4d9-4334-a099-ee15cdafd9f9",
+			"title": "Dériver un produit ou un quotient avec une composée : cas 3",
+			"fichier": "tspe-objectifs-convexite-composer/O4c-quotient-avec-une-composee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "33236272-e1ca-4511-90f6-0bb20483308c",
+			"title": "Choisir la formule pour dériver avec une composée : cas 1",
+			"fichier": "tspe-objectifs-convexite-composer/O5a-formule-somme.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "b0fbb17e-8adc-4a0d-8db4-6adefbe439c3",
+			"title": "Choisir la formule pour dériver avec une composée : cas 2",
+			"fichier": "tspe-objectifs-convexite-composer/O5b-formule-produit.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "398f8c0c-efa8-4d4b-bf36-6f11ff9874cb",
+			"title": "Choisir la formule pour dériver avec une composée : cas 3",
+			"fichier": "tspe-objectifs-convexite-composer/O5c-formule-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "3322fee7-184a-4ce4-92e7-d89179c09250",
+			"title": "Choisir la formule pour dériver avec une composée : cas 4",
+			"fichier": "tspe-objectifs-convexite-composer/O5d-formule-composee.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "fonctions composées",
+			"points": ["TSPE-413"]
+		},
+		{
+			"id": "2c94f312-2fb7-44a0-ad1a-c34f41c83192",
+			"title": "Étudier une fonction auxiliaire pour trouver le signe d'une dérivée",
+			"fichier": "tspe-objectifs-convexite-etudier/O10a-etudier-la-fonction-auxiliaire.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "4d5f8e8e-f9e6-4df1-b736-2879015b02d8",
+			"title": "Trouver le signe d'une dérivée avec une fonction auxiliaire : cas 1",
+			"fichier": "tspe-objectifs-convexite-etudier/O10b-auxiliaire-de-signe-constant.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "875a94f1-f6e0-4488-a655-274ef6f5e325",
+			"title": "Trouver le signe d'une dérivée avec une fonction auxiliaire : cas 2",
+			"fichier": "tspe-objectifs-convexite-etudier/O10c-auxiliaire-qui-s-annule.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "aa458e18-d919-4136-b135-f051100dc639",
+			"title": "Étudier le signe de la dérivée d'une fonction composée : cas 1",
+			"fichier": "tspe-objectifs-convexite-etudier/O7a-signe-derivee-selon-u-prime.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "364df526-363b-44de-8f41-f52c8d84ec7e",
+			"title": "Étudier le signe de la dérivée d'une fonction composée : cas 2",
+			"fichier": "tspe-objectifs-convexite-etudier/O7b-signe-derivee-selon-u-aussi.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "216889c0-a430-4384-a2ba-9cb007434931",
+			"title": "Dresser le tableau de variations d'une fonction composée",
+			"fichier": "tspe-objectifs-convexite-etudier/O8a-variations-produit-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Dérivation",
+			"sousNotion": "variations et extremums",
+			"points": ["TSPE-416"]
+		},
+		{
+			"id": "c45fa77c-6cac-4435-8b6a-60d703c61062",
+			"title": "Dresser un tableau de variations complet d'une fonction composée : cas 1",
+			"fichier": "tspe-objectifs-convexite-etudier/O9a-tableau-complet-exponentielle-trinome.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-415"]
+		},
+		{
+			"id": "498800dc-dd26-4c32-8f89-91b8b032b4bb",
+			"title": "Dresser un tableau de variations complet d'une fonction composée : cas 2",
+			"fichier": "tspe-objectifs-convexite-etudier/O9b-tableau-complet-produit.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-415"]
+		},
+		{
+			"id": "b7f9767f-f247-41d2-a451-35bd85fdce85",
+			"title": "Dresser un tableau de variations complet d'une fonction composée : cas 3",
+			"fichier": "tspe-objectifs-convexite-etudier/O9c-tableau-complet-monotone.json",
+			"branche": "Fonctions",
+			"notion": "Limites de fonctions",
+			"sousNotion": null,
+			"points": ["TSPE-415"]
+		},
+		{
+			"id": "9c1f9dfb-1121-44e6-bea0-a5b371e422eb",
+			"title": "Calculer une dérivée seconde avec une exponentielle simple",
+			"fichier": "tspe-objectifs-convexite-calcul/O11a-derivee-seconde-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "dérivée seconde",
+			"points": ["TSPE-409"]
+		},
+		{
+			"id": "60a450e8-54aa-4078-8183-cce15b77f787",
+			"title": "Calculer une dérivée seconde : cas 1",
+			"fichier": "tspe-objectifs-convexite-calcul/O11b-derivee-seconde-polynome.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "dérivée seconde",
+			"points": ["TSPE-409"]
+		},
+		{
+			"id": "c2660625-262c-49ef-949c-94fa02b19744",
+			"title": "Calculer une dérivée seconde : cas 2",
+			"fichier": "tspe-objectifs-convexite-calcul/O11c-derivee-seconde-produit.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "dérivée seconde",
+			"points": ["TSPE-409"]
+		},
+		{
+			"id": "9aed0954-54dc-4948-b34f-306db22f3e7f",
+			"title": "Calculer une dérivée seconde : cas 3",
+			"fichier": "tspe-objectifs-convexite-calcul/O11d-derivee-seconde-exponentielle-trinome.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "dérivée seconde",
+			"points": ["TSPE-409"]
+		},
+		{
+			"id": "d523f6da-25d5-416a-b963-bf43b7e4a144",
+			"title": "Trouver où une fonction est convexe ou concave : cas 1",
+			"fichier": "tspe-objectifs-convexite-calcul/O12a-convexite-variations-de-f-prime.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-585"]
+		},
+		{
+			"id": "0ad69c95-8237-48e6-b279-3c21246c20d6",
+			"title": "Trouver où une fonction est convexe ou concave : cas 2",
+			"fichier": "tspe-objectifs-convexite-calcul/O12b-convexite-signe-de-f-seconde.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-586"]
+		},
+		{
+			"id": "d9f597dc-b721-46ae-ab0c-6b0ed57841ce",
+			"title": "Étudier la convexité d'une fonction : cas 1",
+			"fichier": "tspe-objectifs-convexite-calcul/O13a-convexite-degre-trois.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-586"]
+		},
+		{
+			"id": "cad038fd-84bb-47cd-b494-7011b6e0961a",
+			"title": "Étudier la convexité d'une fonction : cas 2",
+			"fichier": "tspe-objectifs-convexite-calcul/O13b-convexite-degre-quatre.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-586"]
+		},
+		{
+			"id": "eb6084f6-cd2e-4e2c-a757-092e5ff45009",
+			"title": "Étudier la convexité d'une fonction : cas 3",
+			"fichier": "tspe-objectifs-convexite-calcul/O13c-convexite-produit-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-586"]
+		},
+		{
+			"id": "1eeac545-6155-418b-98a0-105b1f5d588d",
+			"title": "Trouver un point d'inflexion par le calcul : cas 1",
+			"fichier": "tspe-objectifs-convexite-calcul/O14a-point-d-inflexion-degre-trois.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "point d'inflexion",
+			"points": ["TSPE-412"]
+		},
+		{
+			"id": "411dfa4c-f595-4949-aa71-7e9fd6c011f6",
+			"title": "Trouver un point d'inflexion par le calcul : cas 2",
+			"fichier": "tspe-objectifs-convexite-calcul/O14b-f-seconde-sans-changement-de-signe.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "point d'inflexion",
+			"points": ["TSPE-412"]
+		},
+		{
+			"id": "78a5543a-1d0b-4e05-bad7-d03081c6e052",
+			"title": "Trouver un point d'inflexion par le calcul : cas 3",
+			"fichier": "tspe-objectifs-convexite-calcul/O14c-point-d-inflexion-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "point d'inflexion",
+			"points": ["TSPE-412"]
+		},
+		{
+			"id": "d6455135-757d-40f8-8338-d8a1c6316375",
+			"title": "Lire la convexité sur la courbe de f : cas 1",
+			"fichier": "tspe-objectifs-convexite-graphique/O15a-courbe-de-f-un-point-d-inflexion.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-419"]
+		},
+		{
+			"id": "4b10bd45-584c-4ed1-ad57-68fab47f4f09",
+			"title": "Lire la convexité sur la courbe de f : cas 2",
+			"fichier": "tspe-objectifs-convexite-graphique/O15b-courbe-de-f-deux-points-d-inflexion.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "point d'inflexion",
+			"points": ["TSPE-587"]
+		},
+		{
+			"id": "199b8cd7-1072-43b3-8215-6210107abc29",
+			"title": "Lire la convexité sur la courbe de f′ : cas 1",
+			"fichier": "tspe-objectifs-convexite-graphique/O16a-courbe-de-f-prime-un-sommet.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-588"]
+		},
+		{
+			"id": "b4b84999-29bb-4b4c-8f86-3b3118b8a4ea",
+			"title": "Lire la convexité sur la courbe de f′ : cas 2",
+			"fichier": "tspe-objectifs-convexite-graphique/O16b-courbe-de-f-prime-deux-sommets.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "point d'inflexion",
+			"points": ["TSPE-589"]
+		},
+		{
+			"id": "bd914893-083c-4864-8816-8692cf6dccaf",
+			"title": "Lire la convexité sur la courbe de f″ : cas 1",
+			"fichier": "tspe-objectifs-convexite-graphique/O17a-courbe-de-f-seconde-coupe-l-axe.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-590"]
+		},
+		{
+			"id": "536f3960-07f5-42b5-8ea7-e5fc6f64db76",
+			"title": "Lire la convexité sur la courbe de f″ : cas 2",
+			"fichier": "tspe-objectifs-convexite-graphique/O17b-courbe-de-f-seconde-touche-l-axe.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "point d'inflexion",
+			"points": ["TSPE-591"]
+		},
+		{
+			"id": "0f5241e8-00f0-43d0-9900-ab9467981389",
+			"title": "Lire les signes de f′(a) et de f″(a) sur la courbe de f",
+			"fichier": "tspe-objectifs-convexite-graphique/O18a-signes-de-f-prime-et-f-seconde.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-419"]
+		},
+		{
+			"id": "e97611e1-c119-41ec-a81d-d65759e1718f",
+			"title": "Reconnaître l'allure d'une courbe à partir d'un tableau : cas 1",
+			"fichier": "tspe-objectifs-convexite-graphique/O19a-allure-avec-le-tableau-de-f.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-418"]
+		},
+		{
+			"id": "e4f1c843-4bde-4f90-a8b7-d1be50ef14e1",
+			"title": "Reconnaître l'allure d'une courbe à partir d'un tableau : cas 2",
+			"fichier": "tspe-objectifs-convexite-graphique/O19b-allure-avec-le-tableau-de-f-prime.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-418"]
+		},
+		{
+			"id": "3e012314-8bc3-446b-9470-e64407c8485e",
+			"title": "Reconnaître l'allure d'une courbe à partir d'un tableau : cas 3",
+			"fichier": "tspe-objectifs-convexite-graphique/O19c-allure-avec-le-tableau-de-f-seconde.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-418"]
+		},
+		{
+			"id": "221ebc11-ebab-43f4-9ef6-b93d0662bb4f",
+			"title": "Situer une courbe par rapport à ses tangentes et à ses sécantes : cas 1",
+			"fichier": "tspe-objectifs-convexite-inegalites/O20a-position-tangente-et-secante.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-410"]
+		},
+		{
+			"id": "c79ce0b9-d56c-48ec-aa52-d4120ee4b32c",
+			"title": "Situer une courbe par rapport à ses tangentes et à ses sécantes : cas 2",
+			"fichier": "tspe-objectifs-convexite-inegalites/O20b-position-pres-d-un-point.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "caractérisations",
+			"points": ["TSPE-411"]
+		},
+		{
+			"id": "1589e890-e402-439d-8886-69cb57d7264d",
+			"title": "Trouver l'inégalité donnée par une tangente",
+			"fichier": "tspe-objectifs-convexite-inegalites/O21a-inegalite-avec-tangente-donnee.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "inégalités de convexité",
+			"points": ["TSPE-417"]
+		},
+		{
+			"id": "c64e54b3-85bc-4a4f-a632-dde8852ba9f1",
+			"title": "Établir une inégalité à l'aide d'une tangente : cas 1",
+			"fichier": "tspe-objectifs-convexite-inegalites/O21b-inegalite-tangente-exponentielle.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "inégalités de convexité",
+			"points": ["TSPE-417"]
+		},
+		{
+			"id": "05085868-38eb-4f3b-b50c-aac276c736c8",
+			"title": "Établir une inégalité à l'aide d'une tangente : cas 2",
+			"fichier": "tspe-objectifs-convexite-inegalites/O21c-inegalite-tangente-polynome-racine.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "inégalités de convexité",
+			"points": ["TSPE-417"]
+		},
+		{
+			"id": "4e0cb642-dda5-4759-aca4-de92354bb9ad",
+			"title": "Trouver l'inégalité donnée par une sécante",
+			"fichier": "tspe-objectifs-convexite-inegalites/O22a-inegalite-avec-secante-donnee.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "inégalités de convexité",
+			"points": ["TSPE-417"]
+		},
+		{
+			"id": "42217b3d-83e9-4b93-81e9-28539f015d6e",
+			"title": "Établir une inégalité à l'aide d'une sécante : cas 1",
+			"fichier": "tspe-objectifs-convexite-inegalites/O22b-inegalite-secante-a-calculer.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "inégalités de convexité",
+			"points": ["TSPE-417"]
+		},
+		{
+			"id": "dd07a2e5-2f2c-4332-99fb-b657b064f429",
+			"title": "Établir une inégalité à l'aide d'une sécante : cas 2",
+			"fichier": "tspe-objectifs-convexite-inegalites/O22c-inegalite-au-milieu.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": "inégalités de convexité",
+			"points": ["TSPE-417"]
+		},
+		{
+			"id": "de3f41f9-263a-4ebc-97b2-1600ab7b681d",
+			"title": "Interpréter la convexité dans une situation concrète : cas 1",
+			"fichier": "tspe-objectifs-convexite-inegalites/O23a-traduire-un-rythme.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-420"]
+		},
+		{
+			"id": "dd6d2b44-84cb-45d6-aeb8-d3d867d908d2",
+			"title": "Interpréter la convexité dans une situation concrète : cas 2",
+			"fichier": "tspe-objectifs-convexite-inegalites/O23b-point-d-inflexion-en-situation.json",
+			"branche": "Fonctions",
+			"notion": "Convexité",
+			"sousNotion": null,
+			"points": ["TSPE-420"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
