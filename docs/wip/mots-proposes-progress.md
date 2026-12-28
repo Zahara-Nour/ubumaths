@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-28, ouverture._
 
-- **État** : phase 0 commencée, rien de codé.
-- **Prochaine action** : réponse de David à Q6, puis récapitulatif à valider.
-- **En attente de David** : Q6 (modèles à équiper).
+- **État** : phase 0, six questions tranchées, rien de codé.
+- **Prochaine action** : validation du récapitulatif, puis tests rouges.
+- **En attente de David** : validation du récapitulatif.
 - **Pièges en cours** : `pool` n'est lu par aucun composant ; la recopie dans l'instance ne résout pas les `{{…}}`.
 - **Worktree / branche** : `../ubumaths-wt-mots-proposes`, `feat/mots-proposes`.
 
@@ -42,7 +42,35 @@ _Mis à jour le 2026-12-28, ouverture._
   toujours ajoutée aux mots proposés. »
 - **Q5**, combien de mots au minimum ? **Tranché par David le 2026-12-28 : 3 mots différents, bonne réponse
   comprise** ; en dessous, enregistrement refusé avec la raison. Le champ conseille 5 mots ou plus.
-- **Éditeur** (proposé avec Q6, à confirmer au récapitulatif) : champ « Mots proposés » sous « Autres réponses justes »,
-  mots séparés par « ; », `{{…}}` permis, seulement sur une case de texte tapée.
-- **Q6** : quels modèles équiper dans ce chantier ? _Posée._
-- À faire ensuite : récapitulatif des comportements (nominal, limite, erreur), validation de David, puis tests.
+- **Q6**, quels modèles équiper ? **Tranché par David le 2026-12-28 : un seul**, `b80d1619` « Nommer un solide, prisme
+  droit compris » (CM1, CM2). Vocabulaire (médiatrice, médiane…) : chantier suivant éventuel.
+- **Vérifié en prod (lecture seule, 2026-12-28)** : 17 modèles publiés ont une case `[_]`, 0 brouillon, 0 `pool` ;
+  `b80d1619` est le seul à attendre un mot, et dans sa **5e variation seulement** (« Qui suis-je ? ») ; les quatre autres
+  sont des choix à cocher, inchangées.
+
+## Récapitulatif des comportements (à valider par David)
+
+**Nominal**
+
+1. Dès 2 lettres tapées, petite liste sous la case : les mots proposés dont un des mots commence par ces lettres (« dr »
+   montre « prisme droit »), accents et casse ignorés, par ordre alphabétique (la bonne réponse ne se repère pas).
+2. Toucher un mot, ou flèches puis Entrée : la case est remplie, la liste se ferme, rien n'est validé.
+3. L'élève peut répondre un mot hors liste : jugé comme aujourd'hui.
+4. Éditeur : champ « Mots proposés » sous « Autres réponses justes », séparés par « ; », `{{…}}` permis, case de texte
+   tapée seulement ; deux aides : bonne réponse toujours ajoutée, 5 mots ou plus conseillés.
+
+**Limite**
+
+5. Moins de 2 lettres, ou aucun mot ne correspond : pas de liste, pas de message.
+6. Mot déjà écrit en entier et seul restant : la liste se ferme.
+7. Case jugée ou désactivée : jamais de liste. Sans mots proposés : la case ne change en rien.
+8. Mot en double (accents et casse ignorés), ou bonne réponse déjà écrite par le prof : montré une fois.
+
+**Erreur**
+
+9. Moins de 3 mots différents, bonne réponse comprise : enregistrement refusé, avec la raison.
+10. Mots proposés sur une case qui n'est pas une case de texte tapée : refusé, bouton « Retirer » dans l'éditeur (comme
+    `alsoAccepted`).
+
+**Contenu** : 5e variation de `b80d1619`, mots : boule, cône, cube, cylindre, pavé droit, prisme droit, pyramide, sphère.
+Publication par David, une fois l'outil en prod.
