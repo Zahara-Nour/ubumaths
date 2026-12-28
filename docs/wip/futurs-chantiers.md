@@ -195,6 +195,14 @@
 
 ## Royaume, social
 
+- **Avatar : image personnelle payée en gidouilles, validée par le prof** (David, 2026-12-28 ; son idée de
+  départ : acheter le droit de montrer son avatar Google ou celui d'un autre service). Piste proposée :
+  l'élève envoie une image depuis son appareil ; le prof l'accepte ou la refuse **avant** que quiconque la
+  voie, un refus rend les gidouilles ; Chiphre garde sa copie. Pas de lien vers un service extérieur :
+  l'image y change sans contrôle après validation (vu avec les photos Google, retirées de l'affichage par
+  #4774). À trancher en phase 0 : « pas de photo de soi », consentement parental, qui voit l'image,
+  effacement, prix. Avant, plus simple : le catalogue de la boutique d'avatars est **vide** en prod (0
+  avatar au 2026-12-28), il manque les images et les prix ([boutique-avatars](boutique-avatars-progress.md)).
 - **Le code de l'Ordre** (2026-11-17) : calcul du grade et des galons, affichage, cérémonie. Règle :
   `docs/Chiphres/lore-pataphysique.md` § VII. À trancher : qui voit le grade, galons au plus, points
   de l'année d'avant. Journal : [ordre-grande-passoire](../archive/wip/ordre-grande-passoire-progress.md).
