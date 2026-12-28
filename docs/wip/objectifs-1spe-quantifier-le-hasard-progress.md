@@ -2,10 +2,12 @@
 
 ## Reprendre ici
 
-- **État** : étape 1 finie, liste de 33 objectifs validée par David le 2026-12-28. Rien d'écrit en prod.
-- **Prochaine action** : étape 2 : les cinq premiers groupes (n° 1 à 29) sont validés, le dernier est proposé. Ensuite,
-  étape 3 : écrire les 61 modèles à créer (11 + 11 + 15 + 13 + 4 + 7), un dossier par groupe.
-- **En attente de David** : valider les paquets du groupe « Simulations avec Python » (n° 30 à 33).
+- **État** : étapes 1 et 2 finies, liste des 33 objectifs et leurs paquets validés par David le 2026-12-28. Rien d'écrit
+  en prod.
+- **Prochaine action** : étape 3, écrire les 61 modèles à créer (11 + 11 + 15 + 13 + 4 + 7), un dossier par groupe
+  `scripts/questions/1spe-objectifs-hasard-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json`, en commençant par
+  « Probabilités conditionnelles » (n° 1 à 4).
+- **En attente de David** : rien.
 - **Pièges** : le modèle de chapitre est publié et suivi par 2 classes, les objectifs y arriveront **non publiés**
   (David les publie). Des modèles du chapitre n'ont pas le niveau 1re spé dans leurs `grades` (voir plus bas).
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-quantifier-le-hasard`, branche
@@ -210,7 +212,7 @@ type de question, sans indice écrit : ils servent tels quels dans « Me tester 
 29. Écart type
     - M'entraîner et me tester : `bad86bec` (valeur exacte), `35ad8891` (valeur arrondie). Rien à créer.
 
-**Simulations avec Python : proposé le 2026-12-28, à valider.** 7 à créer. L'élève écrit du vrai code (`python-a-ecrire`),
+**Simulations avec Python : validé par David le 2026-12-28.** 7 à créer. L'élève écrit du vrai code (`python-a-ecrire`),
 essayé avec les mêmes tirages que la solution : le départ doit fixer `u = random()` et l'énoncé dire quel intervalle donne
 quelle valeur, sinon une réponse juste écrite autrement serait refusée.
 
