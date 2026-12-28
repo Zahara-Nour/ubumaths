@@ -1,0 +1,646 @@
+{
+	"migration": "supabase/migrations/20261228212620_questions_tspe_objectifs_produit_scalaire_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "cbc008c8-750e-4873-8621-4ed6cbca2630",
+			"title": "Calculer un produit scalaire avec des longueurs et un angle : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O1a-angle-donne.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "806afe94-90f8-46e2-9571-606f04775a30",
+			"title": "Calculer un produit scalaire avec des longueurs et un angle : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O1b-colineaires.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "bdfbd4eb-5669-41b3-ba49-43afdddf9471",
+			"title": "Calculer un produit scalaire avec des longueurs et un angle : cas 3",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O1c-origines-differentes.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "4ba5da19-5cb6-49f3-8166-8a2e90dc6f20",
+			"title": "Calculer un produit scalaire avec des longueurs et un angle : pas à pas",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O1e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "2222562a-2bc6-4781-be25-065ebcf35754",
+			"title": "Calculer un produit scalaire sur une figure : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O2a-cube.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "bdd81f22-24f8-41c2-88d3-f9d8a0625003",
+			"title": "Calculer un produit scalaire sur une figure : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O2b-pave-et-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "62b5fee5-0394-4d05-8f25-510eaa0cd951",
+			"title": "Calculer un produit scalaire sur une figure : cas 3",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O2c-tetraedre-regulier.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "eb3dd270-778f-46ec-a0ff-d001e7779663",
+			"title": "Calculer un produit scalaire sur une figure : pas à pas",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O2e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "3bf65434-ccbe-4315-840a-056f36c04b1c",
+			"title": "Calculer un produit scalaire avec les règles de calcul : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O3a-combinaison.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-555"]
+		},
+		{
+			"id": "d32d1624-54c1-4067-955c-fc2634578f21",
+			"title": "Calculer un produit scalaire avec les règles de calcul : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O3b-double-produit.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-555"]
+		},
+		{
+			"id": "0745510e-9e45-4dc3-b6f1-d7f361770ddd",
+			"title": "Calculer la norme d'une somme ou d'une différence de vecteurs : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O4a-somme-ou-difference.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-347"]
+		},
+		{
+			"id": "56db64cb-aa87-4277-982a-e44e79a8455c",
+			"title": "Calculer la norme d'une somme ou d'une différence de vecteurs : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O4b-avec-coefficients.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-347"]
+		},
+		{
+			"id": "e44c9940-5251-4c02-90d2-60ba6a7788f3",
+			"title": "Calculer un produit scalaire à partir de normes : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O5a-norme-de-la-somme.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-558"]
+		},
+		{
+			"id": "179857e9-d5f1-4fea-a63a-35d9be97e56f",
+			"title": "Calculer un produit scalaire à partir de normes : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O5b-norme-de-la-difference.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-558"]
+		},
+		{
+			"id": "0a3ee643-0a23-464d-ab54-124674855221",
+			"title": "Calculer un produit scalaire à partir de normes : cas 3",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O5c-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-558"]
+		},
+		{
+			"id": "17504a80-05b0-4a69-86d9-ff2af98530cb",
+			"title": "Choisir l'expression du produit scalaire adaptée aux données : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O6a-sans-figure.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "8f00a455-2656-4e2d-ad24-1b26b73d53bd",
+			"title": "Choisir l'expression du produit scalaire adaptée aux données : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-calculer/O6b-dans-un-solide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-342"]
+		},
+		{
+			"id": "0b3c2e71-8a70-4793-bb77-131fa2da5474",
+			"title": "Calculer la distance entre deux points de l'espace : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O10a-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-346"]
+		},
+		{
+			"id": "3d21e44d-3ff4-4bf3-8866-957efa7f51d9",
+			"title": "Calculer la distance entre deux points de l'espace : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O10b-nature-d-un-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-346"]
+		},
+		{
+			"id": "de5b043d-2771-4db2-bbcc-1085bb83d8b2",
+			"title": "Calculer la distance entre deux points de l'espace : cas 3",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O10c-coordonnee-inconnue.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-346"]
+		},
+		{
+			"id": "0a790258-974e-4b8b-91a1-3ddf5e670a57",
+			"title": "Calculer la distance entre deux points de l'espace : pas à pas",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O10e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-346"]
+		},
+		{
+			"id": "ea1beb1d-b470-4232-8473-e853f6165691",
+			"title": "Dire si une base ou un repère de l'espace est orthonormé : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O7a-figure.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-344"]
+		},
+		{
+			"id": "18ef1365-f6a5-4642-9993-42a6c8cb8404",
+			"title": "Dire si une base ou un repère de l'espace est orthonormé : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O7b-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-344"]
+		},
+		{
+			"id": "0f270a5a-d352-4c99-adfb-4f0396882516",
+			"title": "Calculer un produit scalaire avec des coordonnées : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O8a-deux-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-345"]
+		},
+		{
+			"id": "c8c1ac5a-a8f8-418c-bbbf-ab3fc492a9c0",
+			"title": "Calculer un produit scalaire avec des coordonnées : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O8b-entre-des-points.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-345"]
+		},
+		{
+			"id": "66d7cca1-8b97-453e-970e-42993014c19a",
+			"title": "Calculer un produit scalaire avec des coordonnées : cas 3",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O8c-combinaison.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-345"]
+		},
+		{
+			"id": "0c9710f5-6637-4dd4-aba0-81a28311d8ca",
+			"title": "Calculer la norme d'un vecteur de l'espace : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O9a-vecteur-donne.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-557"]
+		},
+		{
+			"id": "86d4b7ee-6fb8-46c8-88a6-cdf58bafc877",
+			"title": "Calculer la norme d'un vecteur de l'espace : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-repere/O9b-combinaison.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-557"]
+		},
+		{
+			"id": "8ddd985c-3624-4320-8770-a394666c163c",
+			"title": "Dire si deux vecteurs de l'espace sont orthogonaux : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O11a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-343"]
+		},
+		{
+			"id": "6a46d22e-904b-4113-9c44-e7ebc3ff5eb7",
+			"title": "Dire si deux vecteurs de l'espace sont orthogonaux : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O11b-figure.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-343"]
+		},
+		{
+			"id": "0aae846f-9d8c-4192-b52c-3c9b6ea26c77",
+			"title": "Dire si deux vecteurs de l'espace sont orthogonaux : pas à pas",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O11e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "produit scalaire dans l'espace",
+			"points": ["TSPE-343"]
+		},
+		{
+			"id": "a867cd34-6687-42bf-b626-bafcb251b863",
+			"title": "Trouver une coordonnée inconnue pour obtenir une orthogonalité : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O12a-inconnue-deux-fois.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-352"]
+		},
+		{
+			"id": "f103dc32-0ae0-42b8-8666-5f86a3c3e60f",
+			"title": "Trouver une coordonnée inconnue pour obtenir une orthogonalité : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O12b-triangle-rectangle.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-352"]
+		},
+		{
+			"id": "104eeafc-c44d-4154-a915-8c5d3f48e2c8",
+			"title": "Dire si deux droites de l'espace sont orthogonales : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O13a-figure.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-357"]
+		},
+		{
+			"id": "df7548e0-41f7-4a9b-a802-cd188a7aeb76",
+			"title": "Dire si deux droites de l'espace sont orthogonales : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O13b-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-357"]
+		},
+		{
+			"id": "6fe7693c-f771-492a-8657-6d2bbe7cf3cd",
+			"title": "Dire si deux droites de l'espace sont orthogonales : pas à pas",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O13e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-357"]
+		},
+		{
+			"id": "f372ad79-2c3e-40be-9b07-d7f455cc3fe5",
+			"title": "Dire si une droite est orthogonale à un plan : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O14a-figure.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-563"]
+		},
+		{
+			"id": "046fa238-f42e-446c-9635-2c18765d7371",
+			"title": "Dire si une droite est orthogonale à un plan : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O14b-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-563"]
+		},
+		{
+			"id": "11f865ba-ecda-415a-a843-ca4ae82b950e",
+			"title": "Choisir la démarche pour démontrer une orthogonalité : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O15a-deux-droites.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-352"]
+		},
+		{
+			"id": "0ec53361-ac17-4f8a-8413-982507d829a6",
+			"title": "Choisir la démarche pour démontrer une orthogonalité : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O15b-droite-et-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-352"]
+		},
+		{
+			"id": "72c9622e-fce6-4aca-9190-30c223848688",
+			"title": "Remettre dans l'ordre la démonstration d'une orthogonalité : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O16a-droite-et-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-563"]
+		},
+		{
+			"id": "70f7c748-1e0c-4be0-a4f1-32bee9ee0140",
+			"title": "Remettre dans l'ordre la démonstration d'une orthogonalité : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O16b-deux-droites.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-357"]
+		},
+		{
+			"id": "ec238174-75d7-471c-8fc0-ab2e7525f050",
+			"title": "Remettre dans l'ordre la démonstration d'une orthogonalité : avec un coup de pouce",
+			"fichier": "tspe-objectifs-produit-scalaire-orthogonalite/O16e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-563"]
+		},
+		{
+			"id": "06de0304-ca4e-4bae-af97-b3ab32f3e542",
+			"title": "Dire si un vecteur est normal à un plan : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O17a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-349"]
+		},
+		{
+			"id": "e62f85d4-650c-47da-b4fa-b6d687dbe754",
+			"title": "Dire si un vecteur est normal à un plan : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O17b-figure.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-349"]
+		},
+		{
+			"id": "f2b884ff-e0b2-4edf-bcff-b456cb24ada6",
+			"title": "Dire si un point appartient à un plan donné par un vecteur normal : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O18a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-560"]
+		},
+		{
+			"id": "c8273eb6-b818-4592-9b69-f1dfedee1d6a",
+			"title": "Dire si un point appartient à un plan donné par un vecteur normal : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O18b-figure.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-560"]
+		},
+		{
+			"id": "4c49dbcf-dfe4-496c-aaa3-f59ea944af9f",
+			"title": "Dire si deux plans sont perpendiculaires : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O19a-vecteurs-normaux.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-351"]
+		},
+		{
+			"id": "ea9819a9-84c4-4c8c-b490-d0b0dd77b0ff",
+			"title": "Dire si deux plans sont perpendiculaires : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O19b-figure.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-353"]
+		},
+		{
+			"id": "69ef1285-184f-4ffc-9706-12a4c504377a",
+			"title": "Dire si deux plans sont perpendiculaires : pas à pas",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O19e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-353"]
+		},
+		{
+			"id": "2cbdc387-231f-4796-96b9-348482a84546",
+			"title": "Reconnaître un ensemble de points de l'espace : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O20a-distances.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-358"]
+		},
+		{
+			"id": "0cd828b0-8ddc-4e27-9e5a-c41f41333017",
+			"title": "Reconnaître un ensemble de points de l'espace : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O20b-produit-scalaire.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-358"]
+		},
+		{
+			"id": "46e4857e-aaa9-42d2-be26-ecfa69d4c3b0",
+			"title": "Reconnaître un ensemble de points de l'espace : pas à pas",
+			"fichier": "tspe-objectifs-produit-scalaire-normal/O20e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-358"]
+		},
+		{
+			"id": "f37ac41d-84fd-4b9b-90e8-9eaaa8ef8a42",
+			"title": "Trouver un projeté orthogonal dans un solide : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-distances/O21a-sur-un-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-561"]
+		},
+		{
+			"id": "7a63c537-f9c6-484b-8a65-cda6875c0ce4",
+			"title": "Trouver un projeté orthogonal dans un solide : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-distances/O21b-sur-une-droite.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-350"]
+		},
+		{
+			"id": "6c040c8b-aa5d-421c-bcff-72412dd02b78",
+			"title": "Calculer la distance d'un point à une droite : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-distances/O22a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-356"]
+		},
+		{
+			"id": "6b6efc06-a142-42da-ac51-5f074b3fc83d",
+			"title": "Calculer la distance d'un point à une droite : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-distances/O22b-solide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-356"]
+		},
+		{
+			"id": "ff980703-e969-456b-a7fd-1202132702a5",
+			"title": "Calculer la distance d'un point à une droite : pas à pas",
+			"fichier": "tspe-objectifs-produit-scalaire-distances/O22e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-356"]
+		},
+		{
+			"id": "0b111e06-8813-4f1c-ac2b-55b341b4f9df",
+			"title": "Calculer la distance d'un point à un plan : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-distances/O23a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-562"]
+		},
+		{
+			"id": "e416f427-6d38-4a2b-8412-73723f5288b2",
+			"title": "Calculer la distance d'un point à un plan : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-distances/O23b-solide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-562"]
+		},
+		{
+			"id": "b9d624d6-991c-492c-9338-a74911330d4e",
+			"title": "Remettre dans l'ordre le calcul d'une distance : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-distances/O24a-droite.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-356"]
+		},
+		{
+			"id": "d897e438-2193-4c2b-80c7-66aecda40ec7",
+			"title": "Remettre dans l'ordre le calcul d'une distance : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-distances/O24b-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-562"]
+		},
+		{
+			"id": "a709b530-599b-4e0e-892f-69f16a8a761c",
+			"title": "Calculer un angle dans l'espace : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-grandeurs/O25a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "angles",
+			"points": ["TSPE-354"]
+		},
+		{
+			"id": "244bf8dc-ebd0-48dd-b119-2597ef790ea5",
+			"title": "Calculer un angle dans l'espace : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-grandeurs/O25b-solide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "angles",
+			"points": ["TSPE-354"]
+		},
+		{
+			"id": "7d8c8db4-d181-4693-b1d2-55a2bedbc474",
+			"title": "Calculer une longueur dans un solide : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-grandeurs/O26a-pave-et-milieu.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "angles",
+			"points": ["TSPE-355"]
+		},
+		{
+			"id": "d231664e-7c26-4f63-9e4c-22f0c83de0dd",
+			"title": "Calculer une longueur dans un solide : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-grandeurs/O26b-tetraedre.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "angles",
+			"points": ["TSPE-355"]
+		},
+		{
+			"id": "cb0fbd81-836c-4123-ade1-ae66128c9830",
+			"title": "Calculer une aire ou un volume dans l'espace : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-grandeurs/O27a-triangle-rectangle.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": null,
+			"points": ["TSPE-625"]
+		},
+		{
+			"id": "631cb34a-c4b8-4631-b434-bc8f86c26a99",
+			"title": "Calculer une aire ou un volume dans l'espace : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-grandeurs/O27b-triangle-quelconque.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": null,
+			"points": ["TSPE-625"]
+		},
+		{
+			"id": "1e5bc5a1-af36-4147-ba41-5112ea3020bc",
+			"title": "Calculer une aire ou un volume dans l'espace : cas 3",
+			"fichier": "tspe-objectifs-produit-scalaire-grandeurs/O27c-volume.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": null,
+			"points": ["TSPE-625"]
+		},
+		{
+			"id": "d9388f3c-74fa-4282-8574-3c0a0714ed8a",
+			"title": "Choisir la démarche pour un angle, une longueur, une distance ou une aire : cas 1",
+			"fichier": "tspe-objectifs-produit-scalaire-grandeurs/O28a-angle-ou-longueur.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "angles",
+			"points": ["TSPE-354"]
+		},
+		{
+			"id": "e25a8f94-54c1-4985-b465-010937ccfab8",
+			"title": "Choisir la démarche pour un angle, une longueur, une distance ou une aire : cas 2",
+			"fichier": "tspe-objectifs-produit-scalaire-grandeurs/O28b-distance-ou-aire.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "angles",
+			"points": ["TSPE-354"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

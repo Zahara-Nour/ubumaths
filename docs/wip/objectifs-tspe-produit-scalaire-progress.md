@@ -8,14 +8,14 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-28 (28 objectifs, 71 modèles neufs). Étape 3 : les 71 modèles
-  sont écrits et contrôlés (specs, sonde des solides, photos, essai réel en base locale), pas encore en prod.
-- **Prochaine action** : après le merge des fichiers, commandes `create-questions … --publier` données à David (chemin
-  absolu du worktree de la suite), puis ids commités, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant le merge.
+- **État** : étape 3, les 71 modèles sont en prod en brouillon (ids dans les fichiers) ; migration de rangement
+  `20261228212620` écrite, test d'intégration vert.
+- **Prochaine action** : PR mergée → `pnpm exec supabase migration list --linked` (rien d'une autre session en attente),
+  `pnpm db:migrate`, vérifier en base 71 modèles rangés et tagués, donner les adresses de `/dev/modeles`. Ensuite étape 4.
+- **En attente de David** : rien avant le rangement ; puis la relecture des 71 modèles, puis leur publication.
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [vecteurs de l'espace](../archive/wip/objectifs-tspe-vecteurs-de-l-espace-progress.md).

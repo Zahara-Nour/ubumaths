@@ -1,6 +1,7 @@
 {
+	"id": "8ddd985c-3624-4320-8770-a394666c163c",
 	"rangement": {
-		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > orthogonalité de droites et plans",
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > produit scalaire dans l'espace",
 		"point": "TSPE-343"
 	},
 	"title": "Dire si deux vecteurs de l'espace sont orthogonaux : cas 1",

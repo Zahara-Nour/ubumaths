@@ -7,9 +7,10 @@ Usage : python3 docs/wip/questions/objectifs-tspe-prodscal-orthogonalite.py scri
 import sys
 
 from objectifs_espace_commun import det, moins as moins_
-from objectifs_prodscal_commun import (COLORE, COULEUR, F, Metrique, ORTHO, REPERE, U, V, au_choix, case, col, dot, e, err, fr, groupe, moins, produits, pt, ranger, reponse, somme, triplet, var, variation, ve, vec, vides)
+from objectifs_prodscal_commun import (COLORE, COULEUR, F, Metrique, ORTHO, PS, REPERE, U, V, au_choix, case, col, dot, e, err, fr, groupe, moins, produits, pt, ranger, reponse, somme, triplet, var, variation, ve, vec, vides)
 
 modele = groupe(sys.argv[1], ORTHO, ('T_SPE',))
+modele_ps = groupe(sys.argv[1], PS, ('T_SPE',))  # O11 : le point TSPE-343 est sur « produit scalaire »
 UV = f'{U}\\cdot{V}'
 
 
@@ -50,7 +51,7 @@ def coord11(u, v):
 
 
 V11A = [coord11(*x) for x in [((2, -1, 3), (4, 5, -1)), ((1, 2, -2), (-3, 1, 1)), ((3, -6, 2), (-6, 12, -4)), ((0, 4, -3), (5, 3, 4)), ((2, 1, -1), (1, 2, 3)), ((-1, 3, 2), (5, 1, 1)), ((4, -2, 1), (1, 3, 1))]]
-modele('O11a-coordonnees', T11 % 'cas 1', 'Avec des coordonnées.', 'TSPE-343', V11A, vides(V11A), delay=60)
+modele_ps('O11a-coordonnees', T11 % 'cas 1', 'Avec des coordonnées.', 'TSPE-343', V11A, vides(V11A), delay=60)
 
 
 def figure11(fig, a, b):
@@ -68,7 +69,7 @@ def figure11(fig, a, b):
 
 
 V11B = [figure11(C, 'BD', 'CG'), figure11(C, 'BH', 'AC'), figure11(C, 'BG', 'HA'), figure11(C, 'EB', 'BD'), figure11(cube(4, ('I', 'milieu', 'AB'), ('J', 'milieu', 'BC')), 'DI', 'AJ'), figure11(Metrique((5, 3, 2)), 'AC', 'BD')]
-modele('O11b-figure', T11 % 'cas 2', 'Sur une figure.', 'TSPE-343', V11B, vides(V11B), level=2, delay=90)
+modele_ps('O11b-figure', T11 % 'cas 2', 'Sur une figure.', 'TSPE-343', V11B, vides(V11B), level=2, delay=90)
 
 
 def guide11(u, v):
@@ -83,7 +84,7 @@ def guide11(u, v):
 
 
 V11E = [guide11((3, 1, -2), (2, 4, 5)), guide11((1, -4, 2), (2, 3, 1)), guide11((-2, 5, 3), (4, 1, 1)), guide11((4, 0, -3), (3, 7, 4))]
-modele('O11e-guide', T11 % 'pas à pas', 'Guidé : les trois produits, la somme, la conclusion.', 'TSPE-343', V11E, vides(V11E), delay=75)
+modele_ps('O11e-guide', T11 % 'pas à pas', 'Guidé : les trois produits, la somme, la conclusion.', 'TSPE-343', V11E, vides(V11E), delay=75)
 
 # --- Objectif 12 : coordonnée inconnue ------------------------------------------------------------------------------------
 T12 = 'Trouver une coordonnée inconnue pour obtenir une orthogonalité : cas %d'
