@@ -260,7 +260,7 @@ Accès :
 - **Création de profil** : par le serveur seulement (policy passée `TO service_role`, `20261001200000`).
 
 **Avatar** (migration `20261106164739`, boutique d'avatars) : `profiles.avatar_url` est l'image
-affichée partout ; `google_avatar_url` garde la photo Google (recopiée par le trigger
+affichée partout, sauf une photo Google (écartée à l'affichage depuis le 2026-12-28) ; `google_avatar_url` garde la photo Google (recopiée par le trigger
 `keep_google_avatar_url_trg` quand une photo `https://lh3.googleusercontent.com/…` arrive dans
 `avatar_url` sans avatar porté, et par `handle_new_user`, qui n'accepte que ces adresses) ;
 `worn_avatar` est la clé de l'avatar de la boutique porté (clé composée vers `student_avatars` du

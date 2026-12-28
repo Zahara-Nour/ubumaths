@@ -726,7 +726,7 @@ _Vérifié le 2026-12-19._
   acheté » au journal, sous verrou ; l'achat n'équipe pas). Consentement exigé comme pour la
   boutique VIP. Porter ou retirer (`POST /api/student/avatars/wear`, `avatar: null` pour
   retirer) est gratuit, sans consentement, et passe par `set_worn_avatar`, qui recopie l'image
-  dans `profiles.avatar_url` (la photo Google revient au retrait). Les deux routes prennent
+  dans `profiles.avatar_url` (au retrait, l'adresse de la photo Google revient en base, mais l'écran montre l'avatar du Galopin). Les deux routes prennent
   l'élève de la **session** (les fonctions font confiance à `p_student_id`) et partagent la
   limite `avatar_shop:<id>` (30 par minute). Le catalogue vu par l'élève
   (`GET /api/student/avatars`, `readAvatarShop`) montre les avatars **en vente** (actifs, dans

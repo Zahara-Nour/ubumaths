@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { lore } from '#lib/config/lore.ts';
-	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import UserAvatar from '#lib/components/UserAvatar.svelte';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { Card } from '#lib/components/ui/card/index.ts';
 	import type { MinesweeperLeaderboardRow } from '#lib/types/database-helpers.ts';
@@ -18,10 +18,6 @@
 
 	function fmt(n: number | null): string {
 		return (n ?? 0).toLocaleString('fr-FR');
-	}
-
-	function initial(name: string): string {
-		return (name?.trim()?.[0] ?? '?').toUpperCase();
 	}
 </script>
 
@@ -52,12 +48,12 @@
 						</td>
 						<td class="px-3 py-2">
 							<div class="flex items-center gap-2">
-								<Avatar.Root class="h-8 w-8 flex-shrink-0">
-									<Avatar.Image src={row.avatar_url ?? ''} alt={row.firstname} />
-									<Avatar.Fallback class="bg-muted text-xs"
-										>{initial(row.firstname)}</Avatar.Fallback
-									>
-								</Avatar.Root>
+								<UserAvatar
+									avatar_url={row.avatar_url}
+									role={row.is_teacher ? 'teacher' : 'student'}
+									firstname={row.firstname}
+									class="h-8 w-8"
+								/>
 								<span class="text-foreground">{row.firstname}</span>
 								{#if row.is_teacher}
 									<Badge variant="secondary">{lore.entities.teacher}</Badge>
@@ -102,12 +98,12 @@
 						>
 							<td class="px-3 py-2">
 								<div class="flex items-center gap-2">
-									<Avatar.Root class="h-7 w-7 flex-shrink-0">
-										<Avatar.Image src={row.avatar_url ?? ''} alt={row.firstname} />
-										<Avatar.Fallback class="bg-muted text-xs"
-											>{initial(row.firstname)}</Avatar.Fallback
-										>
-									</Avatar.Root>
+									<UserAvatar
+										avatar_url={row.avatar_url}
+										role={row.is_teacher ? 'teacher' : 'student'}
+										firstname={row.firstname}
+										class="h-7 w-7"
+									/>
 									<span class="text-foreground">{row.firstname}</span>
 									{#if row.is_me}
 										<Badge variant="secondary">Vous</Badge>
