@@ -8,9 +8,9 @@ status: étape 1 validée ; étape 2, les paquets, en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets des groupes 1 à 3 validés, ceux du 4e proposés.
-- **Prochaine action** : après la validation du 4e groupe, proposer « Étudier une évolution », puis étape 3.
-- **En attente de David** : la validation des paquets « Suites monotones et bornées ».
+- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets des groupes 1 à 4 validés, ceux du 5e et dernier proposés.
+- **Prochaine action** : après la validation du 5e groupe, étape 3 : écrire les 92 modèles neufs, un dossier par groupe.
+- **En attente de David** : la validation des paquets « Étudier une évolution ».
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -173,7 +173,7 @@ en Tle complémentaires : repris tel quel.
     - Me tester, à créer, mêmes six choix partout : opérations ; factorisation ; gendarmes ; comparaison ; limite de qⁿ ;
       suite monotone et bornée.
 
-**Suites monotones et bornées : proposé le 2026-12-28, à valider.** 17 modèles à créer. `f8b8ca36` sert aussi en Tle
+**Suites monotones et bornées : validé par David le 2026-12-28.** 17 modèles à créer. `f8b8ca36` sert aussi en Tle
 complémentaires, et n'a que ce niveau : repris tel quel, il est déjà dans une série Cours de ce chapitre.
 
 19. Majorée, minorée ou bornée
@@ -198,3 +198,31 @@ complémentaires, et n'a que ce niveau : repris tel quel, il est déjà dans une
     - M'entraîner : `b408ace2`.
     - Me tester, à créer, « choisis la suite qui montre que l'affirmation est fausse » : sur « bornée » et « converge » ;
       sur « croissante » et « tend vers +∞ » ; sur une inégalité entre deux suites.
+
+**Étudier une évolution : proposé le 2026-12-28, à valider.** 17 modèles à créer. `651907b3`, `9f14d672`, `81ff485d`,
+`2be2fa38` et `71cf9063` servent aussi en Tle complémentaires : repris tels quels. `78ca54d5` n'a que le niveau 1re spé
+(modèle « Me tester » du chapitre `1spe-suites`).
+
+25. Traduire une évolution par une relation de récurrence
+    - M'entraîner : `651907b3`, `78ca54d5`.
+    - Me tester, à créer : baisse en pourcentage puis ajout ; hausse en pourcentage puis retrait ; échanges entre deux
+      groupes dont le total est constant.
+26. Suite géométrique cachée
+    - M'entraîner : `81ff485d`.
+    - Me tester, à créer : trouver le nombre à soustraire ; trouver la raison et le premier terme de vₙ = uₙ − c ; même
+      travail avec une constante négative (vₙ = uₙ + c).
+27. Exprimer uₙ en fonction de n
+    - M'entraîner : `9f14d672`.
+    - Me tester, à créer : a entre 0 et 1 ; a > 1 ; a négatif (parenthèses).
+28. Limite d'une suite uₙ₊₁ = a uₙ + b
+    - M'entraîner : `81ff485d`.
+    - Me tester, à créer : a entre 0 et 1 ; a entre −1 et 0 ; a > 1 (le signe dépend de u₀).
+29. Limite d'un total en situation
+    - M'entraîner : `71cf9063`.
+    - Me tester, à créer : total dont la somme n'est pas écrite ; total de deux sommes (descentes et montées d'une balle).
+30. Interpréter une limite
+    - M'entraîner : `2be2fa38`, `651907b3`.
+    - Me tester, à créer : limite finie non nulle, la grandeur se stabilise ; limite nulle ou infinie ; comparer la limite
+      à une valeur donnée (« dépassera-t-on un jour 500 ? »).
+
+**Total : 92 modèles à créer** (22, 20, 16, 17, 17).
