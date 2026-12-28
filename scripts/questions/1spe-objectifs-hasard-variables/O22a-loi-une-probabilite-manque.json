@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-348"
+	},
+	"title": "Compléter une loi : cas 1",
+	"description": "Une seule probabilité manque.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La loi d'une variable aléatoire $X$ est donnée dans le tableau, où $p$ est un nombre à trouver.\n\n| $x$ | ${{u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ |\n|---|---|---|---|---|\n| $P(X=x)$ | ${{eval:a/100;d}}$ | $p$ | ${{eval:b/100;d}}$ | ${{eval:c/100;d}}$ |\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$p=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "-4..1"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "11..34"
+				},
+				{
+					"name": "b",
+					"expression": "11..34"
+				},
+				{
+					"name": "c",
+					"expression": "11..29"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100-a-b-c)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b+c)/100}}",
+							"label": "Somme des autres",
+							"message": "C'est la somme des autres probabilités : p est ce qui manque pour arriver à 1."
+						},
+						{
+							"answer": "{{eval:1/4}}",
+							"label": "Valeurs équiprobables",
+							"message": "Les valeurs n'ont pas toutes la même probabilité."
+						},
+						{
+							"answer": "{{eval:(a+b+c)/300}}",
+							"label": "Moyenne",
+							"message": "Ce n'est pas la moyenne des autres probabilités."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme des probabilités vaut $1$.",
+					"$p=1-({{eval:a/100;d}}+{{eval:b/100;d}}+{{eval:c/100;d}})=1-{{eval:(a+b+c)/100;d}}={{eval:(100-a-b-c)/100;d}}$."
+				]
+			},
+			"hint": "Combien vaut la somme de toutes les probabilités d'une loi ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"a": "12",
+				"b": "31",
+				"c": "24"
+			},
+			"answers": ["\\frac{33}{100}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"a": "12",
+				"b": "31",
+				"c": "24"
+			},
+			"answers": ["0{,}33"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Somme des autres",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"a": "12",
+				"b": "31",
+				"c": "24"
+			},
+			"answers": ["\\frac{67}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la somme des autres probabilités : p est ce qui manque pour arriver à 1."
+			}
+		},
+		{
+			"description": "Valeurs équiprobables",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"a": "12",
+				"b": "31",
+				"c": "24"
+			},
+			"answers": ["\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs n'ont pas toutes la même probabilité."
+			}
+		},
+		{
+			"description": "Moyenne",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"a": "12",
+				"b": "31",
+				"c": "24"
+			},
+			"answers": ["\\frac{67}{300}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas la moyenne des autres probabilités."
+			}
+		}
+	]
+}

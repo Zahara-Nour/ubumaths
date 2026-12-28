@@ -1,0 +1,382 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-428"
+	},
+	"title": "Calculer une probabilité à partir d'une loi : cas 1",
+	"description": "Inégalité large.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La loi d'une variable aléatoire $X$ est donnée dans le tableau.\n\n| $x$ | ${{eval:u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ | ${{eval:u+s+t+w+z}}$ |\n|---|---|---|---|---|---|\n| $P(X=x)$ | ${{eval:a/20;d}}$ | ${{eval:b/20;d}}$ | ${{eval:c/20;d}}$ | ${{eval:d/20;d}}$ | ${{eval:f/20;d}}$ |\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(X\\geqslant {{eval:u+s+t}})=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "-4..1"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..6"
+				},
+				{
+					"name": "f",
+					"expression": "eval:20-a-b-c-d"
+				}
+			],
+			"conditions": ["f >= 1", "f <= 7"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c+d+f)/20}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(d+f)/20}}",
+							"label": "Borne oubliée",
+							"message": "La borne est comprise dans cet évènement : ajoute sa probabilité."
+						},
+						{
+							"answer": "{{eval:(a+b+c)/20}}",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les valeurs de l'autre côté : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "{{eval:(c)/20}}",
+							"label": "Borne seule",
+							"message": "Tu n'as lu que la probabilité de la borne : d'autres valeurs conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs qui conviennent sont ${{eval:u+s+t}}$ ; ${{eval:u+s+t+w}}$ ; ${{eval:u+s+t+w+z}}$.",
+					"$P(X\\geqslant {{eval:u+s+t}})={{eval:c/20;d}}+{{eval:d/20;d}}+{{eval:f/20;d}}={{eval:(c+d+f)/20;d}}$."
+				]
+			},
+			"hint": "Quelles valeurs du tableau conviennent ? La borne est-elle comprise ?"
+		},
+		{
+			"statement": "La loi d'une variable aléatoire $X$ est donnée dans le tableau.\n\n| $x$ | ${{eval:u}}$ | ${{eval:u+s}}$ | ${{eval:u+s+t}}$ | ${{eval:u+s+t+w}}$ | ${{eval:u+s+t+w+z}}$ |\n|---|---|---|---|---|---|\n| $P(X=x)$ | ${{eval:a/20;d}}$ | ${{eval:b/20;d}}$ | ${{eval:c/20;d}}$ | ${{eval:d/20;d}}$ | ${{eval:f/20;d}}$ |\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(X\\leqslant {{eval:u+s+t}})=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "-4..1"
+				},
+				{
+					"name": "s",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "1..3"
+				},
+				{
+					"name": "z",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..6"
+				},
+				{
+					"name": "f",
+					"expression": "eval:20-a-b-c-d"
+				}
+			],
+			"conditions": ["f >= 1", "f <= 7"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a+b+c)/20}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/20}}",
+							"label": "Borne oubliée",
+							"message": "La borne est comprise dans cet évènement : ajoute sa probabilité."
+						},
+						{
+							"answer": "{{eval:(c+d+f)/20}}",
+							"label": "Mauvais côté",
+							"message": "Tu as pris les valeurs de l'autre côté : relis le sens de l'inégalité."
+						},
+						{
+							"answer": "{{eval:(c)/20}}",
+							"label": "Borne seule",
+							"message": "Tu n'as lu que la probabilité de la borne : d'autres valeurs conviennent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les valeurs qui conviennent sont ${{eval:u}}$ ; ${{eval:u+s}}$ ; ${{eval:u+s+t}}$.",
+					"$P(X\\leqslant {{eval:u+s+t}})={{eval:a/20;d}}+{{eval:b/20;d}}+{{eval:c/20;d}}={{eval:(a+b+c)/20;d}}$."
+				]
+			},
+			"hint": "Quelles valeurs du tableau conviennent ? La borne est-elle comprise ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{13}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["0{,}65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{9}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est comprise dans cet évènement : ajoute sa probabilité."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{11}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les valeurs de l'autre côté : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Borne seule",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as lu que la probabilité de la borne : d'autres valeurs conviennent."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{11}{20}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["0{,}55"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{7}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne est comprise dans cet évènement : ajoute sa probabilité."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{13}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les valeurs de l'autre côté : relis le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Borne seule",
+			"variationIndex": 1,
+			"variables": {
+				"u": "-2",
+				"s": "1",
+				"t": "2",
+				"w": "1",
+				"z": "3",
+				"a": "2",
+				"b": "5",
+				"c": "4",
+				"d": "6",
+				"f": "3"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as lu que la probabilité de la borne : d'autres valeurs conviennent."
+			}
+		}
+	]
+}

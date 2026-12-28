@@ -1,0 +1,136 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+		"point": "2-396"
+	},
+	"title": "Tableau croisé : probabilité de B sachant A",
+	"description": "Tableau avec totaux, on conditionne par la ligne.",
+	"grades": ["2", "1_SPE"],
+	"level": 3,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans une entreprise, on note $A$ l'évènement « le salarié vient au travail en transports en commun » et $B$ l'évènement « le salarié habite en ville ». Le tableau donne les effectifs.\n\n|  | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $A$ | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| $\\overline{A}$ | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\nOn choisit un salarié au hasard. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_A(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4..60"
+				},
+				{
+					"name": "b",
+					"expression": "4..60"
+				},
+				{
+					"name": "c",
+					"expression": "4..60"
+				},
+				{
+					"name": "d",
+					"expression": "4..60"
+				}
+			],
+			"conditions": ["gcd(a,a+b) > 1", "b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(a+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(a+c)}}",
+							"label": "A sachant B",
+							"message": "Tu as divisé par le total de la colonne de B : sachant A, on ne garde que la ligne de A."
+						},
+						{
+							"answer": "{{eval:a/(a+b+c+d)}}",
+							"label": "Division par l'effectif total",
+							"message": "Tu as divisé par l'effectif total : sachant A, on ne garde que la ligne de A."
+						},
+						{
+							"answer": "{{eval:(a+c)/(a+b+c+d)}}",
+							"label": "P(B) sans condition",
+							"message": "Tu as calculé la probabilité de B sur tout l'effectif : sachant A, on ne garde que la ligne de A."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sachant $A$, on ne regarde que la ligne $A$ : ${{eval:a+b}}$ salariés viennent en transports en commun, dont ${{a}}$ habitent en ville.",
+					"$P_A(B)=\\dfrac{ {{a}} }{ {{eval:a+b}} }={{eval:a/(a+b)}}$."
+				]
+			},
+			"hint": "Sachant $A$, quelle partie du tableau regardes-tu ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "24",
+				"c": "18",
+				"d": "46"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "A sachant B",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "24",
+				"c": "18",
+				"d": "46"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par le total de la colonne de B : sachant A, on ne garde que la ligne de A."
+			}
+		},
+		{
+			"description": "Division par l'effectif total",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "24",
+				"c": "18",
+				"d": "46"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par l'effectif total : sachant A, on ne garde que la ligne de A."
+			}
+		},
+		{
+			"description": "P(B) sans condition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "24",
+				"c": "18",
+				"d": "46"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité de B sur tout l'effectif : sachant A, on ne garde que la ligne de A."
+			}
+		}
+	]
+}

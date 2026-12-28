@@ -1,0 +1,229 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1SPE-338"
+	},
+	"title": "Deux épreuves indépendantes : exactement une réussite",
+	"description": "Sans arbre donné.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "À un jeu d'adresse, un joueur réussit chaque essai avec la probabilité ${{eval:a/10;d}}$. Il fait deux essais indépendants. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il réussisse exactement un essai est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a*(10-a)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(10-a)/100}}",
+							"label": "Un seul ordre",
+							"message": "Tu n'as compté qu'un seul ordre : la réussite peut arriver en premier ou en second."
+						},
+						{
+							"answer": "{{eval:(100-(10-a)*(10-a))/100}}",
+							"label": "Au moins une réussite",
+							"message": "C'est la probabilité de réussir au moins une fois : on ne veut pas deux réussites."
+						},
+						{
+							"answer": "{{eval:a*a/100}}",
+							"label": "Deux réussites",
+							"message": "C'est la probabilité de réussir les deux essais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux chemins conviennent : réussir puis rater, ou rater puis réussir.",
+					"$2\\times{{eval:a/10;d}}\\times{{eval:(10-a)/10;d}}={{eval:2*a*(10-a)/100;d}}$."
+				]
+			},
+			"hint": "Dessine l'arbre : combien de chemins contiennent une seule réussite ?"
+		},
+		{
+			"statement": "Un athlète fait un saut puis un lancer, indépendants. Il réussit le saut avec la probabilité ${{eval:a/10;d}}$ et le lancer avec la probabilité ${{eval:b/10;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\nLa probabilité qu'il réussisse exactement une des deux épreuves est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["a != b", "a != 5", "b != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*(10-b)+(10-a)*b)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(10-b)/100}}",
+							"label": "Un seul chemin",
+							"message": "Il peut aussi rater le saut et réussir le lancer."
+						},
+						{
+							"answer": "{{eval:(100-(10-a)*(10-b))/100}}",
+							"label": "Au moins une réussite",
+							"message": "C'est la probabilité de réussir au moins une fois : on ne veut pas deux réussites."
+						},
+						{
+							"answer": "{{eval:a*b/100}}",
+							"label": "Deux réussites",
+							"message": "C'est la probabilité de réussir les deux épreuves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux chemins conviennent : saut réussi et lancer raté, ou saut raté et lancer réussi.",
+					"${{eval:a/10;d}}\\times{{eval:(10-b)/10;d}}+{{eval:(10-a)/10;d}}\\times{{eval:b/10;d}}={{eval:(a*(10-b)+(10-a)*b)/100;d}}$."
+				]
+			},
+			"hint": "Dessine l'arbre : combien de chemins contiennent une seule réussite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{21}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0{,}42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{21}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'un seul ordre : la réussite peut arriver en premier ou en second."
+			}
+		},
+		{
+			"description": "Au moins une réussite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{51}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de réussir au moins une fois : on ne veut pas deux réussites."
+			}
+		},
+		{
+			"description": "Deux réussites",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\frac{9}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de réussir les deux essais."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{23}{50}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0{,}46"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul chemin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il peut aussi rater le saut et réussir le lancer."
+			}
+		},
+		{
+			"description": "Au moins une réussite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{29}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de réussir au moins une fois : on ne veut pas deux réussites."
+			}
+		},
+		{
+			"description": "Deux réussites",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de réussir les deux épreuves."
+			}
+		}
+	]
+}

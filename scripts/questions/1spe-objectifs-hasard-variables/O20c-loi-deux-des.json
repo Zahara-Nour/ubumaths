@@ -1,0 +1,379 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-355"
+	},
+	"title": "Donner la loi d'une variable aléatoire : cas 3",
+	"description": "Plusieurs issues donnent la même valeur.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance deux dés équilibrés à quatre faces, numérotées de $1$ à $4$. On note $X$ le plus grand des deux numéros obtenus (ou leur valeur commune).\n\nComplète la loi de $X$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n| $x$ | $1$ | $2$ | $3$ | $4$ |\n|---|---|---|---|---|\n| $P(X=x)$ | $?$ | $?$ | $?$ | $?$ |",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1/16}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/4}}",
+							"label": "Valeurs équiprobables",
+							"message": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+						},
+						{
+							"answer": "{{eval:2/5}}",
+							"label": "Couples comptés une seule fois",
+							"message": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:3/16}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/4}}",
+							"label": "Valeurs équiprobables",
+							"message": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+						},
+						{
+							"answer": "{{eval:2/16}}",
+							"label": "Couples comptés une seule fois",
+							"message": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:5/16}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/4}}",
+							"label": "Valeurs équiprobables",
+							"message": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+						},
+						{
+							"answer": "{{eval:3/16}}",
+							"label": "Couples comptés une seule fois",
+							"message": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:7/16}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4/16}}",
+							"label": "Couples comptés une seule fois",
+							"message": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les $16$ cases du tableau sont équiprobables.\n\n| | $1$ | $2$ | $3$ | $4$ |\n|---|---|---|---|---|\n| $1$ | $1$ | $2$ | $3$ | $4$ |\n| $2$ | $2$ | $2$ | $3$ | $4$ |\n| $3$ | $3$ | $3$ | $3$ | $4$ |\n| $4$ | $4$ | $4$ | $4$ | $4$ |",
+					"On compte les cases : $1$ fois la valeur $1$ ; $3$ fois la valeur $2$ ; $5$ fois la valeur $3$ ; $7$ fois la valeur $4$."
+				]
+			},
+			"hint": "Fais un tableau à double entrée et compte les cases où chaque valeur apparaît."
+		},
+		{
+			"statement": "On lance deux dés équilibrés à quatre faces, numérotées de $1$ à $4$. On note $X$ l'écart entre les deux numéros obtenus (le plus grand moins le plus petit).\n\nComplète la loi de $X$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n| $x$ | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|\n| $P(X=x)$ | $?$ | $?$ | $?$ | $?$ |",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4/16}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2/5}}",
+							"label": "Couples comptés une seule fois",
+							"message": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:6/16}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/4}}",
+							"label": "Valeurs équiprobables",
+							"message": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+						},
+						{
+							"answer": "{{eval:3/16}}",
+							"label": "Couples comptés une seule fois",
+							"message": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:4/16}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2/16}}",
+							"label": "Couples comptés une seule fois",
+							"message": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:2/16}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1/4}}",
+							"label": "Valeurs équiprobables",
+							"message": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+						},
+						{
+							"answer": "{{eval:1/16}}",
+							"label": "Couples comptés une seule fois",
+							"message": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les $16$ cases du tableau sont équiprobables.\n\n| | $1$ | $2$ | $3$ | $4$ |\n|---|---|---|---|---|\n| $1$ | $0$ | $1$ | $2$ | $3$ |\n| $2$ | $1$ | $0$ | $1$ | $2$ |\n| $3$ | $2$ | $1$ | $0$ | $1$ |\n| $4$ | $3$ | $2$ | $1$ | $0$ |",
+					"On compte les cases : $4$ fois la valeur $0$ ; $6$ fois la valeur $1$ ; $4$ fois la valeur $2$ ; $2$ fois la valeur $3$."
+				]
+			},
+			"hint": "Fais un tableau à double entrée et compte les cases où chaque valeur apparaît."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{16}", "\\frac{3}{16}", "\\frac{5}{16}", "\\frac{7}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0{,}0625", "\\frac{3}{16}", "\\frac{5}{16}", "\\frac{7}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs équiprobables",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "\\frac{3}{16}", "\\frac{5}{16}", "\\frac{7}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+			}
+		},
+		{
+			"description": "Couples comptés une seule fois",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{2}{5}", "\\frac{3}{16}", "\\frac{5}{16}", "\\frac{7}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{16}", "0{,}1875", "\\frac{5}{16}", "\\frac{7}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs équiprobables",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{16}", "\\frac{1}{4}", "\\frac{5}{16}", "\\frac{7}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+			}
+		},
+		{
+			"description": "Couples comptés une seule fois",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{16}", "\\frac{1}{8}", "\\frac{5}{16}", "\\frac{7}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{16}", "\\frac{3}{16}", "0{,}3125", "\\frac{7}{16}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs équiprobables",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{16}", "\\frac{3}{16}", "\\frac{1}{4}", "\\frac{7}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+			}
+		},
+		{
+			"description": "Couples comptés une seule fois",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{16}", "\\frac{3}{16}", "\\frac{3}{16}", "\\frac{7}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{16}", "\\frac{3}{16}", "\\frac{5}{16}", "0{,}4375"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Couples comptés une seule fois",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{1}{16}", "\\frac{3}{16}", "\\frac{5}{16}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "\\frac{3}{8}", "\\frac{1}{4}", "\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0{,}25", "\\frac{3}{8}", "\\frac{1}{4}", "\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Couples comptés une seule fois",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{2}{5}", "\\frac{3}{8}", "\\frac{1}{4}", "\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "0{,}375", "\\frac{1}{4}", "\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs équiprobables",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "\\frac{1}{4}", "\\frac{1}{4}", "\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+			}
+		},
+		{
+			"description": "Couples comptés une seule fois",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "\\frac{3}{16}", "\\frac{1}{4}", "\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "\\frac{3}{8}", "0{,}25", "\\frac{1}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Couples comptés une seule fois",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "\\frac{3}{8}", "\\frac{1}{8}", "\\frac{1}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "\\frac{3}{8}", "\\frac{1}{4}", "0{,}125"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeurs équiprobables",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "\\frac{3}{8}", "\\frac{1}{4}", "\\frac{1}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de X n'ont pas toutes la même probabilité : compte les cases du tableau."
+			}
+		},
+		{
+			"description": "Couples comptés une seule fois",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{1}{4}", "\\frac{3}{8}", "\\frac{1}{4}", "\\frac{1}{16}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte les couples de résultats : les deux dés sont distincts, un couple retourné est une autre issue."
+			}
+		}
+	]
+}

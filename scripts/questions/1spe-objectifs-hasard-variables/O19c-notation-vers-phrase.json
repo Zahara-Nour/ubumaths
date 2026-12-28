@@ -1,0 +1,188 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-430"
+	},
+	"title": "De la notation à la phrase",
+	"description": "{X ≤ a}, P(X > a) à dire en mots.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une boulangerie note $X$ le nombre de clients entrés en une heure. L'évènement $\\{X\\leqslant {{a}}\\}$ veut dire qu'il est entré :\n\n```choix\n- au moins ${{a}}$ clients\n- plus de ${{a}}$ clients\n- au plus ${{a}}$ clients\n- moins de ${{a}}$ clients\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Au moins",
+							"message": "Relis le signe : il désigne des valeurs plus petites."
+						},
+						{
+							"answer": "1",
+							"label": "Plus de",
+							"message": "Relis le signe : il désigne des valeurs plus petites."
+						},
+						{
+							"answer": "3",
+							"label": "Moins de",
+							"message": "Avec ce signe, le nombre lui-même est compris."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$X\\leqslant {{a}}$ veut dire « au plus ${{a}}$ clients »."]
+			},
+			"hint": "La valeur ${{a}}$ est-elle comprise ?"
+		},
+		{
+			"statement": "On note $X$ le nombre de messages reçus par une classe en une journée. $P(X>{{a}})$ est la probabilité que la classe ait reçu :\n\n```choix\n- au moins ${{a}}$ messages\n- plus de ${{a}}$ messages\n- au plus ${{a}}$ messages\n- moins de ${{a}}$ messages\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "5..30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Au moins",
+							"message": "Avec ce signe, le nombre lui-même n'est pas compris."
+						},
+						{
+							"answer": "2",
+							"label": "Au plus",
+							"message": "Relis le signe : il désigne des valeurs plus grandes."
+						},
+						{
+							"answer": "3",
+							"label": "Moins de",
+							"message": "Relis le signe : il désigne des valeurs plus grandes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$X> {{a}}$ veut dire « plus de ${{a}}$ messages »."]
+			},
+			"hint": "La valeur ${{a}}$ est-elle comprise ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Au moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le signe : il désigne des valeurs plus petites."
+			}
+		},
+		{
+			"description": "Plus de",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le signe : il désigne des valeurs plus petites."
+			}
+		},
+		{
+			"description": "Moins de",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce signe, le nombre lui-même est compris."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Au moins",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce signe, le nombre lui-même n'est pas compris."
+			}
+		},
+		{
+			"description": "Au plus",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le signe : il désigne des valeurs plus grandes."
+			}
+		},
+		{
+			"description": "Moins de",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le signe : il désigne des valeurs plus grandes."
+			}
+		}
+	]
+}

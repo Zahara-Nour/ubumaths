@@ -1,0 +1,243 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-351"
+	},
+	"title": "Espérance de aX + b : cas 2",
+	"description": "Situation où il faut trouver a et b.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un vendeur gagne ${{b}}~\\unit{€}$ par jour, plus ${{a}}~\\unit{€}$ par abonnement vendu. Le nombre $X$ d'abonnements vendus en un jour a pour espérance ${{eval:m/10;d}}$. On note $S$ son salaire d'un jour, en euros. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(S)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "21..79"
+				},
+				{
+					"name": "a",
+					"expression": "5..15"
+				},
+				{
+					"name": "b",
+					"expression": "30..60"
+				}
+			],
+			"conditions": ["mod(m,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*m/10+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(m/10+b)}}",
+							"label": "Partie fixe multipliée",
+							"message": "Seule l'espérance de X est multipliée : le nombre ajouté ne l'est pas."
+						},
+						{
+							"answer": "{{eval:a*m/10}}",
+							"label": "Partie fixe oubliée",
+							"message": "Tu as oublié la partie fixe."
+						},
+						{
+							"answer": "{{eval:b*m/10+a}}",
+							"label": "Rôles échangés",
+							"message": "Relis : quelle somme est gagnée pour chaque abonnement ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S={{a}}X+{{b}}$, donc $E(S)={{a}}E(X)+{{b}}$.",
+					"$E(S)={{a}}\\times{{eval:m/10;d}}+{{b}}={{eval:a*m/10+b;d}}$."
+				]
+			},
+			"hint": "Écris d'abord $S$ en fonction de $X$."
+		},
+		{
+			"statement": "Une association vend des gâteaux ${{a}}~\\unit{€}$ pièce sur un marché. L'emplacement lui coûte ${{b}}~\\unit{€}$. Le nombre $X$ de gâteaux vendus a pour espérance ${{m}}$. On note $B$ son bénéfice en euros (ventes moins emplacement). Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(B)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "31..69"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "15..45"
+				}
+			],
+			"conditions": ["b != m"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*m-b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(m-b)}}",
+							"label": "Partie fixe multipliée",
+							"message": "Seule l'espérance de X est multipliée : le nombre ajouté ne l'est pas."
+						},
+						{
+							"answer": "{{eval:a*m}}",
+							"label": "Partie fixe oubliée",
+							"message": "Tu as oublié la partie fixe."
+						},
+						{
+							"answer": "{{eval:a*m+b}}",
+							"label": "Coût ajouté",
+							"message": "L'emplacement est un coût : il se retire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$B={{a}}X-{{b}}$, donc $E(B)={{a}}E(X)-{{b}}$.",
+					"$E(B)={{a}}\\times{{m}}-{{b}}={{eval:a*m-b}}$."
+				]
+			},
+			"hint": "Écris d'abord $B$ en fonction de $X$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "32",
+				"a": "7",
+				"b": "40"
+			},
+			"answers": ["\\frac{312}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"m": "32",
+				"a": "7",
+				"b": "40"
+			},
+			"answers": ["62{,}4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "32",
+				"a": "7",
+				"b": "40"
+			},
+			"answers": ["\\frac{1512}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule l'espérance de X est multipliée : le nombre ajouté ne l'est pas."
+			}
+		},
+		{
+			"description": "Partie fixe oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "32",
+				"a": "7",
+				"b": "40"
+			},
+			"answers": ["\\frac{112}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe."
+			}
+		},
+		{
+			"description": "Rôles échangés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "32",
+				"a": "7",
+				"b": "40"
+			},
+			"answers": ["135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis : quelle somme est gagnée pour chaque abonnement ?"
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "40",
+				"a": "3",
+				"b": "25"
+			},
+			"answers": ["95"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie fixe multipliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "40",
+				"a": "3",
+				"b": "25"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule l'espérance de X est multipliée : le nombre ajouté ne l'est pas."
+			}
+		},
+		{
+			"description": "Partie fixe oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "40",
+				"a": "3",
+				"b": "25"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la partie fixe."
+			}
+		},
+		{
+			"description": "Coût ajouté",
+			"variationIndex": 1,
+			"variables": {
+				"m": "40",
+				"a": "3",
+				"b": "25"
+			},
+			"answers": ["145"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'emplacement est un coût : il se retire."
+			}
+		}
+	]
+}

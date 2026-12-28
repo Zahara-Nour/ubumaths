@@ -1,0 +1,163 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-337"
+	},
+	"title": "Reconnaître une partition de l'univers : cas 3",
+	"description": "Une issue n'est dans aucun évènement.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un sac contient ${{n}}$ jetons numérotés de $1$ à ${{n}}$. On tire un jeton au hasard et on considère les évènements :\n\n- $A$ : « le numéro est inférieur ou égal à ${{a}}$ » ;\n- $B$ : « le numéro est compris entre ${{eval:a+2}}$ et ${{b}}$, bornes comprises » ;\n- $C$ : « le numéro est supérieur ou égal à ${{eval:b+1}}$ ».\n\nLes évènements $A$, $B$ et $C$ :\n\n```choix\nmelanger: non\n- forment une partition de l'univers\n- ne forment pas une partition : deux d'entre eux ont une issue en commun\n- ne forment pas une partition : une issue n'est dans aucun d'eux\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..20"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "6..15"
+				}
+			],
+			"conditions": ["b >= a+3", "n >= b+3"],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Partition",
+							"message": "Vérifie que chaque issue est dans un évènement, et dans un seul."
+						},
+						{
+							"answer": "1",
+							"label": "Issue en commun",
+							"message": "Compare les évènements deux à deux : aucune issue n'est dans deux d'entre eux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A$ va de $1$ à ${{a}}$, $B$ de ${{eval:a+2}}$ à ${{b}}$ et $C$ de ${{eval:b+1}}$ à ${{n}}$.",
+					"L'issue ${{eval:a+1}}$ n'est dans aucun des trois évènements : ce n'est pas une partition."
+				]
+			},
+			"hint": "Prends les issues une par une : dans combien d'évènements chacune se trouve-t-elle ?"
+		},
+		{
+			"statement": "On lance un dé à six faces et on considère les évènements :\n\n- $A$ : « le résultat est pair » ;\n- $B$ : « le résultat est $1$ » ;\n- $C$ : « le résultat est $5$ ».\n\nLes évènements $A$, $B$ et $C$ :\n\n```choix\nmelanger: non\n- forment une partition de l'univers\n- ne forment pas une partition : deux d'entre eux ont une issue en commun\n- ne forment pas une partition : une issue n'est dans aucun d'eux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Partition",
+							"message": "Vérifie que chaque issue est dans un évènement, et dans un seul."
+						},
+						{
+							"answer": "1",
+							"label": "Issue en commun",
+							"message": "Compare les évènements deux à deux : aucune issue n'est dans deux d'entre eux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A=\\{2\\,;4\\,;6\\}$, $B=\\{1\\}$ et $C=\\{5\\}$.",
+					"L'issue $3$ n'est dans aucun des trois évènements : ce n'est pas une partition."
+				]
+			},
+			"hint": "Prends les issues une par une : dans combien d'évènements chacune se trouve-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "15",
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partition",
+			"variationIndex": 0,
+			"variables": {
+				"n": "15",
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que chaque issue est dans un évènement, et dans un seul."
+			}
+		},
+		{
+			"description": "Issue en commun",
+			"variationIndex": 0,
+			"variables": {
+				"n": "15",
+				"a": "4",
+				"b": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les évènements deux à deux : aucune issue n'est dans deux d'entre eux."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partition",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que chaque issue est dans un évènement, et dans un seul."
+			}
+		},
+		{
+			"description": "Issue en commun",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les évènements deux à deux : aucune issue n'est dans deux d'entre eux."
+			}
+		}
+	]
+}

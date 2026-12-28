@@ -1,0 +1,148 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-340"
+	},
+	"title": "Probabilité manquante dans un arbre : cas 2",
+	"description": "Une probabilité du second niveau est inconnue.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  B:x\n  \\overline{B}:1-x\n```\n\nOn sait de plus que $P(B)={{eval:(a*b+(10-a)*k)/100;d}}$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"a != 5",
+				"k != 5",
+				"b != k",
+				"(10-a)*k != 10*(10-k)",
+				"(10-a)*(10-a)*k != 10*(a*b+(10-a)*k)",
+				"a*b+(10-a)*k != (10-k)*(10-a)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-a)*k/100}}",
+							"label": "Division oubliée",
+							"message": "C'est la probabilité du chemin entier : il reste à diviser par celle de la première branche."
+						},
+						{
+							"answer": "{{eval:(10-k)/10}}",
+							"label": "Contraire",
+							"message": "C'est la probabilité de l'autre branche, celle du contraire de B."
+						},
+						{
+							"answer": "{{eval:(a*b+(10-a)*k)/(10*(10-a))}}",
+							"label": "Un chemin oublié",
+							"message": "Une partie de la probabilité de B vient du chemin qui passe par A."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après la formule des probabilités totales, ${{eval:(a*b+(10-a)*k)/100;d}}=0.{{a}}\\times0.{{b}}+0.{{eval:10-a}}\\,x={{eval:a*b/100;d}}+0.{{eval:10-a}}\\,x$.",
+					"Donc $x=\\dfrac{ {{eval:(a*b+(10-a)*k)/100;d}}-{{eval:a*b/100;d}} }{ 0.{{eval:10-a}} }={{eval:k/10;d}}$."
+				]
+			},
+			"hint": "Écris la formule des probabilités totales : tu obtiens une équation d'inconnue $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du chemin entier : il reste à diviser par celle de la première branche."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de l'autre branche, celle du contraire de B."
+			}
+		},
+		{
+			"description": "Un chemin oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "7",
+				"k": "2"
+			},
+			"answers": ["\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une partie de la probabilité de B vient du chemin qui passe par A."
+			}
+		}
+	]
+}

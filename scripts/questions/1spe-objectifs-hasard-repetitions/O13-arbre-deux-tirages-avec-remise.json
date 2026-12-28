@@ -1,0 +1,273 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > épreuves indépendantes successives",
+		"point": "1SPE-342"
+	},
+	"title": "Compléter l'arbre de deux tirages avec remise",
+	"description": "Mêmes pondérations aux deux niveaux.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{a}}$ boules rouges et ${{b}}$ boules noires. On tire une boule au hasard, on la remet dans l'urne, puis on tire une seconde boule. On note $R$ « la boule est rouge » et $N$ « la boule est noire ».\n\n```probtree\nR:p\n  R:q\n  N:?\nN:?\n  R:r\n  N:s\n```\n\nRéponds par une fraction irréductible ou par un nombre décimal exact.\n\n$p=?$\n\n$q=?$\n\n$r=?$\n\n$s=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(a+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/b}}",
+							"label": "Rouges sur noires",
+							"message": "Divise par le nombre total de boules, pas par le nombre de noires."
+						},
+						{
+							"answer": "{{eval:b/(a+b)}}",
+							"label": "Mauvaise couleur",
+							"message": "C'est la probabilité de tirer une boule noire."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a/(a+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a-1)/(a+b-1)}}",
+							"label": "Tirage sans remise",
+							"message": "La boule est remise : le second tirage se fait dans la même urne, avec le même nombre de boules."
+						},
+						{
+							"answer": "{{eval:a*a/((a+b)*(a+b))}}",
+							"label": "Probabilité du chemin",
+							"message": "Une branche porte la probabilité d'un seul tirage, pas celle du chemin."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:a/(a+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(a+b-1)}}",
+							"label": "Tirage sans remise",
+							"message": "La boule est remise : le second tirage se fait dans la même urne, avec le même nombre de boules."
+						},
+						{
+							"answer": "{{eval:b/(a+b)}}",
+							"label": "Mauvaise couleur",
+							"message": "C'est la probabilité de tirer une boule noire."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:b/(a+b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b-1)/(a+b-1)}}",
+							"label": "Tirage sans remise",
+							"message": "La boule est remise : le second tirage se fait dans la même urne, avec le même nombre de boules."
+						},
+						{
+							"answer": "{{eval:a/(a+b)}}",
+							"label": "Mauvaise couleur",
+							"message": "C'est la probabilité de tirer une boule rouge."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque tirage, l'urne contient ${{a}}$ boules rouges parmi ${{eval:a+b}}$ : $p=q=r={{eval:a/(a+b)}}$.",
+					"Et ${{b}}$ boules noires : $s={{eval:b/(a+b)}}$."
+				]
+			},
+			"hint": "La première boule est remise : que contient l'urne au second tirage ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{3}{8}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0{,}375", "\\frac{3}{8}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rouges sur noires",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{5}", "\\frac{3}{8}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise par le nombre total de boules, pas par le nombre de noires."
+			}
+		},
+		{
+			"description": "Mauvaise couleur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{8}", "\\frac{3}{8}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule noire."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "0{,}375", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tirage sans remise",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{2}{7}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est remise : le second tirage se fait dans la même urne, avec le même nombre de boules."
+			}
+		},
+		{
+			"description": "Probabilité du chemin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{9}{64}", "\\frac{3}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une branche porte la probabilité d'un seul tirage, pas celle du chemin."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{3}{8}", "0{,}375", "\\frac{5}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tirage sans remise",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{3}{8}", "\\frac{3}{7}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est remise : le second tirage se fait dans la même urne, avec le même nombre de boules."
+			}
+		},
+		{
+			"description": "Mauvaise couleur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{3}{8}", "\\frac{5}{8}", "\\frac{5}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule noire."
+			}
+		},
+		{
+			"description": "en écriture décimale",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{3}{8}", "\\frac{3}{8}", "0{,}625"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tirage sans remise",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{3}{8}", "\\frac{3}{8}", "\\frac{4}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La boule est remise : le second tirage se fait dans la même urne, avec le même nombre de boules."
+			}
+		},
+		{
+			"description": "Mauvaise couleur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{8}", "\\frac{3}{8}", "\\frac{3}{8}", "\\frac{3}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de tirer une boule rouge."
+			}
+		}
+	]
+}
