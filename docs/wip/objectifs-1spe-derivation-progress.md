@@ -11,7 +11,7 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
 - **État** : étape 1 finie, 29 objectifs validés par David le 2026-12-28. Étape 2 (les paquets) en cours.
 - **Prochaine action** : proposer les paquets du groupe « Taux de variation et nombre dérivé »
   (étape 2 du skill `/objectifs-chapitre`).
-- **En attente de David** : rien.
+- **En attente de David** : les paquets du premier groupe (en bas), proposés le 2026-12-28.
 - **Pièges** : `0113c53d` et `1acb6d47` servent aussi au chapitre du second degré : ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-derivation`, branche `feat/objectifs-1spe-derivation`.
 
@@ -76,3 +76,34 @@ status: 29 objectifs validés ; paquets à préparer, groupe par groupe
   second degré : un cas des objectifs 21 et 25.
 - Fonction constante quand la dérivée est nulle : à placer dans l'entraînement de l'objectif 20.
 - Tracer une droite, pente par deux points (automatismes) : dans l'entraînement des objectifs 2 et 7.
+
+## Les deux paquets de chaque objectif (étape 2)
+
+vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l'original reste, les Bilans s'en servent.
+
+**Taux de variation et nombre dérivé : proposé le 2026-12-28, à valider.** 13 modèles neufs.
+
+1. Taux de variation
+   - M'entraîner : `286a68a8`, `de73e71d`.
+   - Me tester, sans écrire le quotient dans l'énoncé : second degré, inverse, racine carrée (tirés de v1, v2, v3 de
+     `286a68a8`).
+2. Pente d'une sécante
+   - M'entraîner : `9f072622`, `8a384698`, `7d6cf480` (partagé avec la 2de : pris tel quel).
+   - Me tester : par le calcul (tiré de v1 de `9f072622`) ; sur un graphique, sécante non tracée, pente en fraction
+     (tiré de v2 de `8a384698`, dont les pentes 1 et 2 cachent un quotient renversé).
+3. Nombre dérivé à partir du taux
+   - M'entraîner : `4b37bb0c`, `46913a48`, `904fb546`.
+   - Me tester : second degré (tiré de v3 de `46913a48`) ; k/x (tiré de v2 de `904fb546`).
+4. Lire un nombre dérivé
+   - M'entraîner : `3d6820c8`, `d58208eb`.
+   - Me tester : donner f(a) **et** f′(a), pente entière ; pente en fraction ; tangente horizontale (tirés de v1, v3 ;
+     v2, v5 ; v4 de `d58208eb`).
+5. Interpréter
+   - M'entraîner : `3adc9a3f`, `4d09d748`, `1ed32749`.
+   - Me tester : que signifie f′(a) = k, contextes tirés au sort, dont une grandeur qui baisse (tiré de v3 de `e9fe1a28`
+     et de `4d09d748`) ; `1ed32749` tel quel.
+   - v1 et v2 de `e9fe1a28` demandent de dériver : à placer dans l'objectif 18.
+6. Dérivable en un nombre
+   - M'entraîner : `80e1e017`, `b359cd25`.
+   - Me tester, **2 à créer** : sur une courbe, donner le nombre où f n'est pas dérivable ; pour f(x) = k|x − a| + b,
+     taux à gauche, taux à droite, conclusion.
