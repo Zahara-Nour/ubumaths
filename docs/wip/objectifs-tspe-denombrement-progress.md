@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 3, écriture des 44 modèles neufs
+status: étape 3, 44 modèles neufs écrits, essai à l'écran
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
@@ -9,7 +9,9 @@ status: étape 3, écriture des 44 modèles neufs
 ## Reprendre ici
 
 - **État** : 20 objectifs et leurs paquets (44 modèles neufs) **validés par David le 2026-12-28**.
-- **Prochaine action** : écrire les modèles neufs (étape 3), dans l’ordre des groupes.
+- **Fait** : les 44 modèles sont écrits (4 dossiers `scripts/questions/tspe-objectifs-denombrement-*`, générés par
+  `docs/wip/questions/objectifs-denombrement-*.py`), simulation, specs, comptes par énumération et formules verts.
+- **Prochaine action** : essai en base locale et vue à l'écran, puis PR ; ensuite David crée les brouillons en prod.
 - **En attente de David** : rien.
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.

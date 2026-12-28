@@ -1,0 +1,194 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Résoudre un problème de dénombrement : génétique",
+	"description": "Première et dernière bases imposées.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un brin d'ADN est une suite de bases, chacune choisie parmi A, C, G et T.\n\nLe nombre de brins de ${{k}}$ bases qui commencent par A et finissent par T est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:4^(k-2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4^k}}",
+							"label": "Contraintes oubliées",
+							"message": "Des places sont imposées : elles n'ont pas toutes les possibilités."
+						},
+						{
+							"answer": "{{eval:4^(k-1)}}",
+							"label": "Une seule contrainte",
+							"message": "Il y a deux places imposées : tu n'as tenu compte que d'une."
+						},
+						{
+							"answer": "{{eval:2^(k-2)}}",
+							"label": "A et T interdites au milieu",
+							"message": "Les bases du milieu peuvent aussi être égales à celles des extrémités."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première et la dernière bases sont imposées. Chacune des ${{eval:k-2}}$ autres a $4$ possibilités.",
+					"$4^{ {{eval:k-2}} }={{eval:4^(k-2)}}$"
+				]
+			},
+			"hint": "Commence par les deux places imposées, puis compte les possibilités des autres."
+		},
+		{
+			"statement": "Un brin d'ADN est une suite de bases, chacune choisie parmi A, C, G et T.\n\nLe nombre de brins de ${{k}}$ bases qui commencent par A ou G et finissent par C est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*4^(k-2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4^k}}",
+							"label": "Contraintes oubliées",
+							"message": "Des places sont imposées : elles n'ont pas toutes les possibilités."
+						},
+						{
+							"answer": "{{eval:4^(k-2)}}",
+							"label": "Un seul départ",
+							"message": "La première base a deux possibilités."
+						},
+						{
+							"answer": "{{eval:2*4^(k-1)}}",
+							"label": "Une seule contrainte",
+							"message": "Il y a deux places imposées : tu n'as tenu compte que d'une."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La première base a $2$ possibilités, la dernière $1$, et chacune des ${{eval:k-2}}$ autres en a $4$.",
+					"$2\\times4^{ {{eval:k-2}} }={{eval:2*4^(k-2)}}$"
+				]
+			},
+			"hint": "Commence par les deux places imposées, puis compte les possibilités des autres."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraintes oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["1024"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des places sont imposées : elles n'ont pas toutes les possibilités."
+			}
+		},
+		{
+			"description": "Une seule contrainte",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux places imposées : tu n'as tenu compte que d'une."
+			}
+		},
+		{
+			"description": "A et T interdites au milieu",
+			"variationIndex": 0,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bases du milieu peuvent aussi être égales à celles des extrémités."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraintes oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Des places sont imposées : elles n'ont pas toutes les possibilités."
+			}
+		},
+		{
+			"description": "Un seul départ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première base a deux possibilités."
+			}
+		},
+		{
+			"description": "Une seule contrainte",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["128"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux places imposées : tu n'as tenu compte que d'une."
+			}
+		}
+	]
+}

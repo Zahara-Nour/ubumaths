@@ -1,0 +1,331 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Compter les cas où il y a « au moins un » : cas 2",
+	"description": "Listes avec répétition.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un code est formé de ${{k}}$ chiffres de $0$ à $9$, qui peuvent se répéter.\n\nLe nombre de codes qui contiennent **au moins un** $7$ est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10^k-9^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10^k}}",
+							"label": "Tous les cas",
+							"message": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:9^k}}",
+							"label": "Aucun",
+							"message": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+						},
+						{
+							"answer": "{{eval:k*1*10^(k-1)}}",
+							"label": "Un placé puis les autres",
+							"message": "En plaçant d'abord ce signe, tu comptes plusieurs fois les cas où il apparait plusieurs fois."
+						},
+						{
+							"answer": "{{eval:k*1*9^(k-1)}}",
+							"label": "Exactement un",
+							"message": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au total : $10^{ {{k}} }={{eval:10^k}}$ possibilités. Sans aucun $7$ : $9^{ {{k}} }={{eval:9^k}}$.",
+					"On retire : ${{eval:10^k}}-{{eval:9^k}}={{eval:10^k-9^k}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		},
+		{
+			"statement": "On lance ${{k}}$ fois un dé à six faces et on note les résultats dans l'ordre.\n\nLe nombre de résultats qui contiennent **au moins un** six est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6^k-5^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6^k}}",
+							"label": "Tous les cas",
+							"message": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:5^k}}",
+							"label": "Aucun",
+							"message": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+						},
+						{
+							"answer": "{{eval:k*1*6^(k-1)}}",
+							"label": "Un placé puis les autres",
+							"message": "En plaçant d'abord ce signe, tu comptes plusieurs fois les cas où il apparait plusieurs fois."
+						},
+						{
+							"answer": "{{eval:k*1*5^(k-1)}}",
+							"label": "Exactement un",
+							"message": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au total : $6^{ {{k}} }={{eval:6^k}}$ possibilités. Sans aucun six : $5^{ {{k}} }={{eval:5^k}}$.",
+					"On retire : ${{eval:6^k}}-{{eval:5^k}}={{eval:6^k-5^k}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		},
+		{
+			"statement": "Un « mot » est formé de ${{k}}$ lettres de l'alphabet, qui peuvent se répéter.\n\nLe nombre de mots qui contiennent **au moins une** voyelle (a, e, i, o, u, y) est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:26^k-20^k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:26^k}}",
+							"label": "Tous les cas",
+							"message": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+						},
+						{
+							"answer": "{{eval:20^k}}",
+							"label": "Aucun",
+							"message": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+						},
+						{
+							"answer": "{{eval:k*6*26^(k-1)}}",
+							"label": "Un placé puis les autres",
+							"message": "En plaçant d'abord ce signe, tu comptes plusieurs fois les cas où il apparait plusieurs fois."
+						},
+						{
+							"answer": "{{eval:k*6*20^(k-1)}}",
+							"label": "Exactement un",
+							"message": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au total : $26^{ {{k}} }={{eval:26^k}}$ possibilités. Sans aucune voyelle : $20^{ {{k}} }={{eval:20^k}}$.",
+					"On retire : ${{eval:26^k}}-{{eval:20^k}}={{eval:26^k-20^k}}$."
+				]
+			},
+			"hint": "Quel est le contraire de « au moins un » ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["271"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les cas",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["729"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+			}
+		},
+		{
+			"description": "Un placé puis les autres",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En plaçant d'abord ce signe, tu comptes plusieurs fois les cas où il apparait plusieurs fois."
+			}
+		},
+		{
+			"description": "Exactement un",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["243"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["91"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les cas",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["216"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["125"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+			}
+		},
+		{
+			"description": "Un placé puis les autres",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En plaçant d'abord ce signe, tu comptes plusieurs fois les cas où il apparait plusieurs fois."
+			}
+		},
+		{
+			"description": "Exactement un",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["276"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Tous les cas",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["676"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté tous les cas : retire ceux qui ne conviennent pas."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["400"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il n'y en a aucun : ce sont ceux qu'il faut retirer."
+			}
+		},
+		{
+			"description": "Un placé puis les autres",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["312"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En plaçant d'abord ce signe, tu comptes plusieurs fois les cas où il apparait plusieurs fois."
+			}
+		},
+		{
+			"description": "Exactement un",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["240"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les cas où il y en a exactement un : il peut y en avoir plus."
+			}
+		}
+	]
+}

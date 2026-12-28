@@ -1,0 +1,308 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-318"
+	},
+	"title": "Reconnaître ce qu'on compte : cas 2",
+	"description": "Ordre, sans répétition.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une course de ${{n}}$ voiliers, on s'intéresse aux trois premiers, dans l'ordre d'arrivée. On veut compter les arrivées possibles.\n\nCe que l'on compte, ce sont :\n\n```choix\n- des listes sans répétition\n- des listes où une répétition est possible\n- des combinaisons\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "8..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Des listes où une répétition est possible",
+							"message": "Le même élément ne peut pas servir deux fois ici."
+						},
+						{
+							"answer": "2",
+							"label": "Des combinaisons",
+							"message": "L'ordre compte : échanger deux éléments donne un autre résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordre d'arrivée compte et un voilier n'a qu'une place : ce sont des listes sans répétition."
+				]
+			},
+			"hint": "Pose-toi deux questions : l'ordre compte-t-il ? Le même élément peut-il servir deux fois ?"
+		},
+		{
+			"statement": "Un groupe de musique a ${{n}}$ chansons. Il en choisit ${{k}}$ pour un concert et décide dans quel ordre les jouer, sans rejouer la même. On veut compter les programmes possibles.\n\nCe que l'on compte, ce sont :\n\n```choix\n- des listes sans répétition\n- des listes où une répétition est possible\n- des combinaisons\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12..20"
+				},
+				{
+					"name": "k",
+					"expression": "5..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Des listes où une répétition est possible",
+							"message": "Le même élément ne peut pas servir deux fois ici."
+						},
+						{
+							"answer": "2",
+							"label": "Des combinaisons",
+							"message": "L'ordre compte : échanger deux éléments donne un autre résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'ordre des chansons compte et aucune n'est rejouée : ce sont des listes sans répétition."
+				]
+			},
+			"hint": "Pose-toi deux questions : l'ordre compte-t-il ? Le même élément peut-il servir deux fois ?"
+		},
+		{
+			"statement": "Dans un club de ${{n}}$ personnes, on désigne un capitaine, un gardien et un arbitre, trois personnes différentes. On veut compter les choix possibles.\n\nCe que l'on compte, ce sont :\n\n```choix\n- des listes sans répétition\n- des listes où une répétition est possible\n- des combinaisons\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "11..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Des listes où une répétition est possible",
+							"message": "Le même élément ne peut pas servir deux fois ici."
+						},
+						{
+							"answer": "2",
+							"label": "Des combinaisons",
+							"message": "L'ordre compte : échanger deux éléments donne un autre résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les trois rôles sont différents et personne n'en a deux : ce sont des listes sans répétition."
+				]
+			},
+			"hint": "Pose-toi deux questions : l'ordre compte-t-il ? Le même élément peut-il servir deux fois ?"
+		},
+		{
+			"statement": "Une touriste veut visiter ${{k}}$ musées parmi ${{n}}$, un par jour, sans retourner dans le même. On veut compter ses programmes possibles.\n\nCe que l'on compte, ce sont :\n\n```choix\n- des listes sans répétition\n- des listes où une répétition est possible\n- des combinaisons\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "7..12"
+				},
+				{
+					"name": "k",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Des listes où une répétition est possible",
+							"message": "Le même élément ne peut pas servir deux fois ici."
+						},
+						{
+							"answer": "2",
+							"label": "Des combinaisons",
+							"message": "L'ordre compte : échanger deux éléments donne un autre résultat."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le jour de chaque visite compte et aucun musée ne revient : ce sont des listes sans répétition."
+				]
+			},
+			"hint": "Pose-toi deux questions : l'ordre compte-t-il ? Le même élément peut-il servir deux fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Des listes où une répétition est possible",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le même élément ne peut pas servir deux fois ici."
+			}
+		},
+		{
+			"description": "Des combinaisons",
+			"variationIndex": 0,
+			"variables": {
+				"n": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : échanger deux éléments donne un autre résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"k": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Des listes où une répétition est possible",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"k": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le même élément ne peut pas servir deux fois ici."
+			}
+		},
+		{
+			"description": "Des combinaisons",
+			"variationIndex": 1,
+			"variables": {
+				"n": "12",
+				"k": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : échanger deux éléments donne un autre résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Des listes où une répétition est possible",
+			"variationIndex": 2,
+			"variables": {
+				"n": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le même élément ne peut pas servir deux fois ici."
+			}
+		},
+		{
+			"description": "Des combinaisons",
+			"variationIndex": 2,
+			"variables": {
+				"n": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : échanger deux éléments donne un autre résultat."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "7",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Des listes où une répétition est possible",
+			"variationIndex": 3,
+			"variables": {
+				"n": "7",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le même élément ne peut pas servir deux fois ici."
+			}
+		},
+		{
+			"description": "Des combinaisons",
+			"variationIndex": 3,
+			"variables": {
+				"n": "7",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre compte : échanger deux éléments donne un autre résultat."
+			}
+		}
+	]
+}

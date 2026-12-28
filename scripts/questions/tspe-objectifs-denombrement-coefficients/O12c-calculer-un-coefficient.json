@@ -1,0 +1,250 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Combinaisons > coefficients binomiaux",
+		"point": "TSPE-314"
+	},
+	"title": "Calculer un coefficient binomial : cas 3",
+	"description": "Résultat écrit en fonction de n.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $n$ un entier supérieur ou égal à $2$. En fonction de $n$, $\\dbinom{n}{2}$ est égal à $?$ (sans factorielle).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{n(n-1)}{2}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "n(n-1)",
+							"label": "Division oubliée",
+							"message": "Il manque la division par deux : chaque paire est comptée deux fois."
+						},
+						{
+							"answer": "\\frac{n}{2}",
+							"label": "Un facteur oublié",
+							"message": "Un facteur manque au numérateur : il y en a deux, qui diminuent de un."
+						},
+						{
+							"answer": "\\frac{n(n+1)}{2}",
+							"label": "Mauvais facteur",
+							"message": "Le second facteur est plus petit que le premier, pas plus grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$\\dbinom{n}{2}=\\dfrac{n!}{2!\\,(n-2)!}=\\dfrac{n(n-1)}{2}$"]
+			},
+			"hint": "Écris au numérateur un produit de facteurs qui diminuent de $1$, et au dénominateur une factorielle."
+		},
+		{
+			"statement": "Soit $n$ un entier supérieur ou égal à $2$. En fonction de $n$, $\\dbinom{n}{n-2}$ est égal à $?$ (sans factorielle).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{n(n-1)}{2}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "n(n-1)",
+							"label": "Division oubliée",
+							"message": "Il manque la division par deux : chaque paire est comptée deux fois."
+						},
+						{
+							"answer": "\\frac{n}{2}",
+							"label": "Un facteur oublié",
+							"message": "Un facteur manque au numérateur : il y en a deux, qui diminuent de un."
+						},
+						{
+							"answer": "\\frac{n(n+1)}{2}",
+							"label": "Mauvais facteur",
+							"message": "Le second facteur est plus petit que le premier, pas plus grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par symétrie, $\\dbinom{n}{n-2}=\\dbinom{n}{2}$.",
+					"$\\dbinom{n}{2}=\\dfrac{n(n-1)}{2}$"
+				]
+			},
+			"hint": "Prendre tous les éléments sauf deux, c'est choisir quoi ?"
+		},
+		{
+			"statement": "Soit $n$ un entier supérieur ou égal à $2$. En fonction de $n$, $\\dbinom{n}{1}+\\dbinom{n}{2}$ est égal à $?$ (sans factorielle).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{n(n+1)}{2}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{n(n-1)}{2}",
+							"label": "Premier terme oublié",
+							"message": "Il reste à ajouter le premier coefficient."
+						},
+						{
+							"answer": "n+n(n-1)",
+							"label": "Division oubliée",
+							"message": "Il manque la division par deux : chaque paire est comptée deux fois."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dbinom{n}{1}=n$ et $\\dbinom{n}{2}=\\dfrac{n(n-1)}{2}$.",
+					"La somme est $\\dfrac{2n+n(n-1)}{2}=\\dfrac{n(n+1)}{2}$."
+				]
+			},
+			"hint": "Calcule chaque coefficient en fonction de $n$, puis mets au même dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{n(n-1)}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["n(n-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la division par deux : chaque paire est comptée deux fois."
+			}
+		},
+		{
+			"description": "Un facteur oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{n}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un facteur manque au numérateur : il y en a deux, qui diminuent de un."
+			}
+		},
+		{
+			"description": "Mauvais facteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{n(n+1)}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second facteur est plus petit que le premier, pas plus grand."
+			}
+		},
+		{
+			"description": "développée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\frac{n^2-n}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{n(n-1)}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["n(n-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la division par deux : chaque paire est comptée deux fois."
+			}
+		},
+		{
+			"description": "Un facteur oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{n}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un facteur manque au numérateur : il y en a deux, qui diminuent de un."
+			}
+		},
+		{
+			"description": "Mauvais facteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\frac{n(n+1)}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second facteur est plus petit que le premier, pas plus grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{n(n+1)}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Premier terme oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\frac{n(n-1)}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il reste à ajouter le premier coefficient."
+			}
+		},
+		{
+			"description": "Division oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["n+n(n-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la division par deux : chaque paire est comptée deux fois."
+			}
+		},
+		{
+			"description": "non réduite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["n+\\frac{n(n-1)}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

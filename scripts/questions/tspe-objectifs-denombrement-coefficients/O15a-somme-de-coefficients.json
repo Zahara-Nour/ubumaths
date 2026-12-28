@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Principes de dénombrement > parties d'un ensemble",
+		"point": "TSPE-308"
+	},
+	"title": "Calculer une somme de coefficients binomiaux : cas 1",
+	"description": "Somme complète.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "$$\\sum_{k=0}^{ {{n}} }\\dbinom{ {{n}} }{k}=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Carré",
+							"message": "Le nombre du haut est l'exposant : à chaque élément, on a deux possibilités, dedans ou dehors."
+						},
+						{
+							"answer": "{{eval:2^n-1}}",
+							"label": "Terme retiré",
+							"message": "Regarde le premier et le dernier terme : aucun ne manque dans cette somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme compte les parties à $0$, $1$, …, ${{n}}$ éléments d'un ensemble à ${{n}}$ éléments : toutes ses parties.",
+					"Elle vaut $2^{ {{n}} }={{eval:2^n}}$."
+				]
+			},
+			"hint": "Que compte cette somme, pour un ensemble à ${{n}}$ éléments ?"
+		},
+		{
+			"statement": "$$\\dbinom{ {{n}} }{0}+\\dbinom{ {{n}} }{1}+\\dbinom{ {{n}} }{2}+\\cdots+\\dbinom{ {{n}} }{ {{n}} }=?$$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "6..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2^n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2}}",
+							"label": "Carré",
+							"message": "Le nombre du haut est l'exposant : à chaque élément, on a deux possibilités, dedans ou dehors."
+						},
+						{
+							"answer": "{{eval:2^n-1}}",
+							"label": "Terme retiré",
+							"message": "Regarde le premier et le dernier terme : aucun ne manque dans cette somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme compte les parties à $0$, $1$, …, ${{n}}$ éléments d'un ensemble à ${{n}}$ éléments : toutes ses parties.",
+					"Elle vaut $2^{ {{n}} }={{eval:2^n}}$."
+				]
+			},
+			"hint": "Que compte cette somme, pour un ensemble à ${{n}}$ éléments ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du haut est l'exposant : à chaque élément, on a deux possibilités, dedans ou dehors."
+			}
+		},
+		{
+			"description": "Terme retiré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le premier et le dernier terme : aucun ne manque dans cette somme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["256"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre du haut est l'exposant : à chaque élément, on a deux possibilités, dedans ou dehors."
+			}
+		},
+		{
+			"description": "Terme retiré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["255"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le premier et le dernier terme : aucun ne manque dans cette somme."
+			}
+		}
+	]
+}

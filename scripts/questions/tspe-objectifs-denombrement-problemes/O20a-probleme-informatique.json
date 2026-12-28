@@ -1,0 +1,196 @@
+{
+	"rangement": {
+		"noeud": "Dénombrement > Problèmes de dénombrement",
+		"point": "TSPE-319"
+	},
+	"title": "Résoudre un problème de dénombrement : informatique",
+	"description": "Mots de passe de deux longueurs possibles.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un mot de passe est formé de ${{k}}$ ou ${{eval:k+1}}$ caractères. Chacun est une lettre minuscule ($26$ lettres) ou un chiffre de $0$ à $9$, et peut se répéter.\n\nLe nombre de mots de passe possibles est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:36^k+36^(k+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:36^k*36^(k+1)}}",
+							"label": "Produit des deux",
+							"message": "Un mot de passe a une longueur ou l'autre, jamais les deux : on additionne."
+						},
+						{
+							"answer": "{{eval:36^(k+1)}}",
+							"label": "Une seule longueur",
+							"message": "Tu n'as compté qu'une des deux longueurs."
+						},
+						{
+							"answer": "{{eval:36*k+36*(k+1)}}",
+							"label": "Produits au lieu de puissances",
+							"message": "Les choix des différents caractères se multiplient entre eux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Chaque caractère a $26+10=36$ possibilités. À ${{k}}$ caractères : $36^{ {{k}} }={{eval:36^k}}$.",
+					"À ${{eval:k+1}}$ caractères : $36^{ {{eval:k+1}} }={{eval:36^(k+1)}}$.",
+					"On additionne : ${{eval:36^k}}+{{eval:36^(k+1)}}={{eval:36^k+36^(k+1)}}$."
+				]
+			},
+			"hint": "Compte séparément les mots de passe de chaque longueur."
+		},
+		{
+			"statement": "Un mot de passe est formé **soit** de ${{k}}$ lettres minuscules ($26$ lettres), **soit** de ${{eval:k+1}}$ chiffres de $0$ à $9$. Lettres et chiffres peuvent se répéter.\n\nLe nombre de mots de passe possibles est $?$ (écris le résultat calculé).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:26^k+10^(k+1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:26^k*10^(k+1)}}",
+							"label": "Produit des deux",
+							"message": "Un mot de passe a une longueur ou l'autre, jamais les deux : on additionne."
+						},
+						{
+							"answer": "{{eval:10^(k+1)}}",
+							"label": "Une seule longueur",
+							"message": "Tu n'as compté qu'une des deux longueurs."
+						},
+						{
+							"answer": "{{eval:26*k+10*(k+1)}}",
+							"label": "Produits au lieu de puissances",
+							"message": "Les choix des différents caractères se multiplient entre eux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec ${{k}}$ lettres : $26^{ {{k}} }={{eval:26^k}}$.",
+					"Avec ${{eval:k+1}}$ chiffres : $10^{ {{eval:k+1}} }={{eval:10^(k+1)}}$.",
+					"On additionne : ${{eval:26^k}}+{{eval:10^(k+1)}}={{eval:26^k+10^(k+1)}}$."
+				]
+			},
+			"hint": "Compte séparément les mots de passe de chaque longueur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["47952"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des deux",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["60466176"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mot de passe a une longueur ou l'autre, jamais les deux : on additionne."
+			}
+		},
+		{
+			"description": "Une seule longueur",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["46656"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'une des deux longueurs."
+			}
+		},
+		{
+			"description": "Produits au lieu de puissances",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["180"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix des différents caractères se multiplient entre eux."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["27576"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des deux",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["175760000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un mot de passe a une longueur ou l'autre, jamais les deux : on additionne."
+			}
+		},
+		{
+			"description": "Une seule longueur",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["10000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté qu'une des deux longueurs."
+			}
+		},
+		{
+			"description": "Produits au lieu de puissances",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["118"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les choix des différents caractères se multiplient entre eux."
+			}
+		}
+	]
+}
