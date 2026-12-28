@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-28._
 
 - **État** : relevé en prod fait, liste de 18 objectifs validée par David le 2026-12-28.
 - **Prochaine action** : proposer les paquets, groupe par groupe (étape 2).
-- **En attente de David** : rien pour l'instant.
+- **En attente de David** : la validation des paquets du groupe « Reconnaître une fonction continue ».
 - **Pièges** : le logarithme vient au chapitre suivant (`3603141b` v3 et `2491dd75` v4 s'en servent) ; la dérivée d'une
   composée vient au chapitre « convexité » ; plusieurs modèles servent aussi en Tle complémentaires.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-continuite`, `feat/objectifs-tspe-continuite`.
@@ -75,3 +75,28 @@ Tous les attendus sont couverts. Approfondissements, donc jamais objectifs : 433
 
 Voisins, sans doublon : dans « suites », l'objectif 5 fait compléter l'hérédité d'un encadrement ; ici, 16 fait trouver
 l'intervalle à partir des variations de f.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N)
+
+**Reconnaître une fonction continue : proposé le 2026-12-28, à valider.** 10 modèles à créer. `10393ff9` sert aussi en Tle
+complémentaires : repris tel quel. `147970b5` n'a que le niveau 1re spé.
+
+1. Repérer où une fonction n'est pas continue
+   - M'entraîner : `10393ff9`, `382698b8`, et les deux modèles neufs.
+   - Me tester, à créer : un saut et un point anguleux sur la même courbe ; un point isolé, les deux côtés se rejoignent
+     mais f(a) est ailleurs.
+2. Fonction définie par morceaux
+   - M'entraîner : `3aa3d33d`, `5923b589`, et un modèle neuf guidé (les deux limites, f(a), la conclusion ; tiré de v1 de
+     `a94acfec`).
+   - Me tester, à créer, mêmes trois choix (continue ; pas continue, limites différentes ; pas continue, limites égales mais
+     différentes de f(a)) : deux expressions ; f(a) donnée à part.
+3. Paramètre
+   - M'entraîner : `6e884659`, `c14ffe55`, `a94acfec` (v1 sans paramètre).
+   - Me tester, à créer : constante à ajouter (tiré de v2 de `a94acfec`) ; coefficient devant x (tiré de v1, v2 de
+     `c14ffe55`) ; avec une exponentielle (tiré de v3 des deux).
+4. Continue mais pas dérivable
+   - M'entraîner : `382698b8`, `147970b5`, et les deux modèles neufs.
+   - Me tester, à créer : un saut, un point anguleux et une tangente horizontale sur la même courbe ; une tangente
+     verticale.
