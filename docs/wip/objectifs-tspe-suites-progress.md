@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Prouver pas à pas, prédire à l'infini » (Tle spé)
 date: 2026-12-28
-status: étape 1 validée ; étape 2, les paquets, en cours
+status: étapes 1 et 2 validées ; étape 3, les 92 modèles neufs, en cours
 ---
 
 # Objectifs du chapitre « Prouver pas à pas, prédire à l'infini : récurrence et limites de suites » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours : paquets des groupes 1 à 4 validés, ceux du 5e et dernier proposés.
-- **Prochaine action** : après la validation du 5e groupe, étape 3 : écrire les 92 modèles neufs, un dossier par groupe.
-- **En attente de David** : la validation des paquets « Étudier une évolution ».
+- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 validée le même jour (cinq groupes).
+- **Prochaine action** : étape 3 : écrire les 92 modèles neufs, un dossier par groupe.
+- **En attente de David** : rien.
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -199,7 +199,7 @@ complémentaires, et n'a que ce niveau : repris tel quel, il est déjà dans une
     - Me tester, à créer, « choisis la suite qui montre que l'affirmation est fausse » : sur « bornée » et « converge » ;
       sur « croissante » et « tend vers +∞ » ; sur une inégalité entre deux suites.
 
-**Étudier une évolution : proposé le 2026-12-28, à valider.** 17 modèles à créer. `651907b3`, `9f14d672`, `81ff485d`,
+**Étudier une évolution : validé par David le 2026-12-28.** 17 modèles à créer. `651907b3`, `9f14d672`, `81ff485d`,
 `2be2fa38` et `71cf9063` servent aussi en Tle complémentaires : repris tels quels. `78ca54d5` n'a que le niveau 1re spé
 (modèle « Me tester » du chapitre `1spe-suites`).
 
