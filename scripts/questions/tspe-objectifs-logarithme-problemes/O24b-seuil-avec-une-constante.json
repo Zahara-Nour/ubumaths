@@ -1,0 +1,339 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes",
+		"point": "TSPE-447"
+	},
+	"title": "Trouver une durée dans une évolution exponentielle : cas 2",
+	"description": "Seuil, avec une constante ajoutée.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un plat sort du four. Sa température, en degrés Celsius, est $T(t)={{A}}+{{eval:u*m}}\\mathrm{e}^{ -{{eval:1/d;d}}t }$, où $t$ est le temps en minutes.\n\nSa température passe en dessous de ${{eval:A+u}}$ degrés après $?$ minutes (valeur exacte).",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "18|20|22"
+				},
+				{
+					"name": "u",
+					"expression": "10|12|15|20"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "d",
+					"expression": "10|20|25|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\ln {{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}\\ln\\left(\\dfrac{ {{eval:u*m}} }{ {{eval:A+u}} }\\right)",
+							"label": "Constante oubliée",
+							"message": "La constante n'est pas multipliée par l'exponentielle : soustrais-la d'abord."
+						},
+						{
+							"answer": "\\dfrac{\\ln {{m}}}{ {{d}} }",
+							"label": "Multiplié au lieu de divisé",
+							"message": "On divise par ${{eval:1/d;d}}$, ce qui revient à multiplier par ${{d}}$."
+						},
+						{
+							"answer": "{{eval:d*m}}",
+							"label": "ln oublié",
+							"message": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{A}}+{{eval:u*m}}\\mathrm{e}^{ -{{eval:1/d;d}}t }<{{eval:A+u}}$ donne $\\mathrm{e}^{ -{{eval:1/d;d}}t }<\\dfrac{1}{ {{m}} }$.",
+					"$-{{eval:1/d;d}}t<-\\ln {{m}}$, donc $t>{{d}}\\ln {{m}}$."
+				]
+			},
+			"hint": "Isole l'exponentielle : commence par la constante qui est ajoutée."
+		},
+		{
+			"statement": "Une boisson sort du réfrigérateur. Sa température, en degrés Celsius, est $T(t)={{A}}-{{eval:u*m}}\\mathrm{e}^{ -{{eval:1/d;d}}t }$, où $t$ est le temps en minutes.\n\nSa température dépasse ${{eval:A-u}}$ degrés après $?$ minutes (valeur exacte).",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "24|25|26"
+				},
+				{
+					"name": "u",
+					"expression": "4|5|6"
+				},
+				{
+					"name": "m",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "10|20|25|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\ln {{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}\\ln\\left(\\dfrac{ {{eval:u*m}} }{ {{eval:A-u}} }\\right)",
+							"label": "Constante oubliée",
+							"message": "La constante n'est pas multipliée par l'exponentielle : soustrais-la d'abord."
+						},
+						{
+							"answer": "\\dfrac{\\ln {{m}}}{ {{d}} }",
+							"label": "Multiplié au lieu de divisé",
+							"message": "On divise par ${{eval:1/d;d}}$, ce qui revient à multiplier par ${{d}}$."
+						},
+						{
+							"answer": "{{eval:d*m}}",
+							"label": "ln oublié",
+							"message": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{A}}-{{eval:u*m}}\\mathrm{e}^{ -{{eval:1/d;d}}t }>{{eval:A-u}}$ donne $\\mathrm{e}^{ -{{eval:1/d;d}}t }<\\dfrac{1}{ {{m}} }$.",
+					"$-{{eval:1/d;d}}t<-\\ln {{m}}$, donc $t>{{d}}\\ln {{m}}$."
+				]
+			},
+			"hint": "Isole l'exponentielle : commence par la constante qui est ajoutée."
+		},
+		{
+			"statement": "La charge d'une batterie, en pourcentage, est $C(t)=100-100\\mathrm{e}^{ -{{eval:1/d;d}}t }$, où $t$ est le temps en minutes.\n\nLa charge dépasse ${{eval:100-100/m}}$ % après $?$ minutes (valeur exacte).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4|5|10"
+				},
+				{
+					"name": "d",
+					"expression": "10|20|25|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{d}}\\ln {{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{d}}\\ln\\left(\\dfrac{ 100 }{ {{eval:100-100/m}} }\\right)",
+							"label": "Constante oubliée",
+							"message": "La constante n'est pas multipliée par l'exponentielle : soustrais-la d'abord."
+						},
+						{
+							"answer": "\\dfrac{\\ln {{m}}}{ {{d}} }",
+							"label": "Multiplié au lieu de divisé",
+							"message": "On divise par ${{eval:1/d;d}}$, ce qui revient à multiplier par ${{d}}$."
+						},
+						{
+							"answer": "{{eval:d*m}}",
+							"label": "ln oublié",
+							"message": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$100-100\\mathrm{e}^{ -{{eval:1/d;d}}t }>{{eval:100-100/m}}$ donne $\\mathrm{e}^{ -{{eval:1/d;d}}t }<\\dfrac{1}{ {{m}} }$.",
+					"$-{{eval:1/d;d}}t<-\\ln {{m}}$, donc $t>{{d}}\\ln {{m}}$."
+				]
+			},
+			"hint": "Isole l'exponentielle : commence par la constante qui est ajoutée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"u": "15",
+				"m": "4",
+				"d": "10"
+			},
+			"answers": ["10\\ln 4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"u": "15",
+				"m": "4",
+				"d": "10"
+			},
+			"answers": ["10\\ln\\left(\\dfrac{ 60 }{ 35 }\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas multipliée par l'exponentielle : soustrais-la d'abord."
+			}
+		},
+		{
+			"description": "Multiplié au lieu de divisé",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"u": "15",
+				"m": "4",
+				"d": "10"
+			},
+			"answers": ["\\dfrac{\\ln 4}{ 10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $0.1$, ce qui revient à multiplier par $10$."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 0,
+			"variables": {
+				"A": "20",
+				"u": "15",
+				"m": "4",
+				"d": "10"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"A": "25",
+				"u": "5",
+				"m": "4",
+				"d": "20"
+			},
+			"answers": ["20\\ln 4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"A": "25",
+				"u": "5",
+				"m": "4",
+				"d": "20"
+			},
+			"answers": ["20\\ln\\left(\\dfrac{ 20 }{ 20 }\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas multipliée par l'exponentielle : soustrais-la d'abord."
+			}
+		},
+		{
+			"description": "Multiplié au lieu de divisé",
+			"variationIndex": 1,
+			"variables": {
+				"A": "25",
+				"u": "5",
+				"m": "4",
+				"d": "20"
+			},
+			"answers": ["\\dfrac{\\ln 4}{ 20 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $0.05$, ce qui revient à multiplier par $20$."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 1,
+			"variables": {
+				"A": "25",
+				"u": "5",
+				"m": "4",
+				"d": "20"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"d": "20"
+			},
+			"answers": ["20\\ln 5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"d": "20"
+			},
+			"answers": ["20\\ln\\left(\\dfrac{ 100 }{ 80 }\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas multipliée par l'exponentielle : soustrais-la d'abord."
+			}
+		},
+		{
+			"description": "Multiplié au lieu de divisé",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"d": "20"
+			},
+			"answers": ["\\dfrac{\\ln 5}{ 20 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $0.05$, ce qui revient à multiplier par $20$."
+			}
+		},
+		{
+			"description": "ln oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5",
+				"d": "20"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

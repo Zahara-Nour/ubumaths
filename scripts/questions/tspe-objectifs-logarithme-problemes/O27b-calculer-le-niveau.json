@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes",
+		"point": "TSPE-447"
+	},
+	"title": "Calculer avec une échelle logarithmique : cas 1",
+	"description": "Calculer le niveau.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le niveau sonore, en décibels, d'un son d'intensité $I$ (en W/m²) est $L=\\dfrac{10}{\\ln 10}\\ln\\left(\\dfrac{I}{I_0}\\right)$, avec $I_0=10^{-12}$ W/m².\n\nUn son d'intensité $10^{ -{{m}} }$ W/m² a un niveau de $?$ décibels.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "n",
+					"expression": "eval:12-m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:10*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Facteur 10 oublié",
+							"message": "C'est l'exposant de $10$ : il reste à multiplier par $10$."
+						},
+						{
+							"answer": "{{eval:-10*m}}",
+							"label": "Référence oubliée",
+							"message": "Divise d'abord $I$ par $I_0=10^{-12}$."
+						},
+						{
+							"answer": "{{eval:-10*(12+m)}}",
+							"label": "Exposants ajoutés",
+							"message": "Dans un quotient, les exposants se soustraient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{I}{I_0}=10^{ {{n}} }$, donc $\\ln\\left(\\dfrac{I}{I_0}\\right)={{n}}\\ln 10$.",
+					"$L=10\\times{{n}}={{eval:10*n}}$."
+				]
+			},
+			"hint": "$\\ln\\left(10^{n}\\right)=n\\ln 10$ : les facteurs $\\ln 10$ se simplifient."
+		},
+		{
+			"statement": "La magnitude d'un séisme d'amplitude $A$ est $M=\\dfrac{1}{\\ln 10}\\ln\\left(\\dfrac{A}{A_0}\\right)$, où $A_0$ est une amplitude de référence.\n\nUn séisme d'amplitude $10^{ {{n}} }\\,A_0$ a une magnitude de $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*n}}",
+							"label": "Facteur 10 de trop",
+							"message": "Ici, on multiplie par $\\dfrac{1}{\\ln 10}$."
+						},
+						{
+							"answer": "10^{ {{n}} }",
+							"label": "Rapport des amplitudes",
+							"message": "C'est $\\dfrac{A}{A_0}$ : il reste à appliquer la formule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{A}{A_0}=10^{ {{n}} }$, donc $\\ln\\left(\\dfrac{A}{A_0}\\right)={{n}}\\ln 10$.",
+					"$M={{n}}$."
+				]
+			},
+			"hint": "$\\ln\\left(10^{n}\\right)=n\\ln 10$ : les facteurs $\\ln 10$ se simplifient."
+		},
+		{
+			"statement": "Le pH d'une solution de concentration $C$ en ions oxonium (en mol/L) est $\\mathrm{pH}=-\\dfrac{1}{\\ln 10}\\ln C$.\n\nUne solution de concentration $10^{ -{{n}} }$ mol/L a un pH de $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{n}}",
+							"label": "Signe oublié",
+							"message": "Il y a un signe moins devant la formule."
+						},
+						{
+							"answer": "10^{ -{{n}} }",
+							"label": "Concentration recopiée",
+							"message": "C'est la concentration : il reste à appliquer la formule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\ln\\left(10^{ -{{n}} }\\right)=-{{n}}\\ln 10$.",
+					"$\\mathrm{pH}=-\\dfrac{1}{\\ln 10}\\times(-{{n}}\\ln 10)={{n}}$."
+				]
+			},
+			"hint": "$\\ln\\left(10^{n}\\right)=n\\ln 10$ : les facteurs $\\ln 10$ se simplifient."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"n": "7"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 10 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"n": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de $10$ : il reste à multiplier par $10$."
+			}
+		},
+		{
+			"description": "Référence oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"n": "7"
+			},
+			"answers": ["-50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise d'abord $I$ par $I_0 = 10^{-12}$."
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"n": "7"
+			},
+			"answers": ["-170"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un quotient, les exposants se soustraient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 10 de trop",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on multiplie par $\\dfrac{1}{\\ln 10}$."
+			}
+		},
+		{
+			"description": "Rapport des amplitudes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["10^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $\\dfrac{A}{A_0}$ : il reste à appliquer la formule."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a un signe moins devant la formule."
+			}
+		},
+		{
+			"description": "Concentration recopiée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["10^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la concentration : il reste à appliquer la formule."
+			}
+		}
+	]
+}

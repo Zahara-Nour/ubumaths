@@ -38,6 +38,7 @@ def res(t,d):
             if isinstance(r,F) or isinstance(r,int):
                 q=r; r=tex(r)
                 if f=='+' and q>=0: r='+'+r
+                if f=='d': r=('%.10f'%float(q)).rstrip('0').rstrip('.')
         t=t[:i]+r+t[j:]
     raise Exception(t)
 def B(ans,*errs,**kw):

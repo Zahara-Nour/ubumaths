@@ -1,0 +1,93 @@
+from lib import *
+D='tspe-objectifs-logarithme-problemes'
+N_='Logarithmes'; PT='TSPE-447'
+def P_(st,vs,bl,steps,h,d,cond=()): return V(st,vs,bl,steps,h,d,cond)
+kd='{{eval:1/d;d}}'
+# O24
+T24="Trouver une durée dans une évolution exponentielle : cas %d"
+H24="Écris l'équation, isole l'exponentielle, puis applique $\\ln$."
+def e24(m): return [('\\dfrac{\\ln '+m+'}{ {{d}} }','Multiplié au lieu de divisé',"On divise par "+'$'+kd+'$'+", ce qui revient à multiplier par ${{d}}$."),('{{eval:d*%s}}'%m.strip('{}'),'ln oublié',"L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres."),('-{{d}}\\ln '+m,'Signe',"Une durée est positive : $\\ln\\dfrac{1}{A}=-\\ln A$.")]
+def dv(m,f): return ["On résout $"+f+"$, soit $"+ex('-'+kd+'t')+"=\\dfrac{1}{"+m+"}$.","$-"+kd+"t=-\\ln "+m+"$, donc $t={{d}}\\ln "+m+"$."]
+M(D,'O24a-doublement-et-demi-vie',T24%1,"Valeur exacte, sans constante.",N_,PT,2,90,[
+ P_("La concentration d'un médicament dans le sang, en mg/L, est $C(t)={{c}}"+ex('-'+kd+'t')+"$, où $t$ est le temps en heures depuis l'injection.\n\nLa concentration est divisée par $2$ au bout de $?$ heures (valeur exacte).",{'d':'4|5|8|10|20','c':'2..12'},[B('{{d}}\\ln 2',*e24('2'))],dv('2',"{{c}}"+ex('-'+kd+'t')+"=\\dfrac{ {{c}} }{2}"),H24,{'d':5,'c':6}),
+ P_("Le nombre de vues d'une vidéo est $N(t)={{c}}"+ex(kd+'t')+"$, où $t$ est le temps en jours depuis sa mise en ligne.\n\nLe nombre de vues est multiplié par ${{m}}$ au bout de $?$ jours (valeur exacte).",{'d':'4|5|8|10|20','c':'100|200|500|800','m':'2|3|5|10'},[B('{{d}}\\ln {{m}}',*e24('{{m}}'))],["On résout ${{c}}"+ex(kd+'t')+"={{m}}\\times{{c}}$, soit $"+ex(kd+'t')+"={{m}}$.","$"+kd+"t=\\ln {{m}}$, donc $t={{d}}\\ln {{m}}$."],H24,{'d':5,'c':200,'m':3}),
+ P_("La pression de l'air, en hectopascals, à $h$ kilomètres d'altitude est environ $P(h)=1013"+ex('-0.125h')+"$.\n\nLa pression est divisée par ${{m}}$ à $?$ kilomètres d'altitude (valeur exacte).",{'m':'2|3|4|5|10','d':'8|8'},[B('{{d}}\\ln {{m}}',*e24('{{m}}'))],["On résout $1013"+ex('-0.125h')+"=\\dfrac{1013}{ {{m}} }$, soit $"+ex('-0.125h')+"=\\dfrac{1}{ {{m}} }$.","$-0.125h=-\\ln {{m}}$, donc $h=8\\ln {{m}}$."],H24,{'m':4,'d':8})])
+H24b="Isole l'exponentielle : commence par la constante qui est ajoutée."
+CT="La constante n'est pas multipliée par l'exponentielle : soustrais-la d'abord."
+def e24b(c): return [('{{d}}\\ln\\left('+c+'\\right)','Constante oubliée',CT),('\\dfrac{\\ln {{m}}}{ {{d}} }','Multiplié au lieu de divisé',"On divise par $"+kd+"$, ce qui revient à multiplier par ${{d}}$."),('{{eval:d*m}}','ln oublié',"L'exponentielle ne disparaît pas toute seule : applique $\\ln$ aux deux membres.")]
+def s24(a): return ["$"+a+"$ donne $"+ex('-'+kd+'t')+"<\\dfrac{1}{ {{m}} }$.","$-"+kd+"t<-\\ln {{m}}$, donc $t>{{d}}\\ln {{m}}$."]
+VX="après $?$ minutes (valeur exacte)."
+M(D,'O24b-seuil-avec-une-constante',T24%2,"Seuil, avec une constante ajoutée.",N_,PT,3,120,[
+ P_("Un plat sort du four. Sa température, en degrés Celsius, est $T(t)={{A}}+{{eval:u*m}}"+ex('-'+kd+'t')+"$, où $t$ est le temps en minutes.\n\nSa température passe en dessous de ${{eval:A+u}}$ degrés "+VX,{'A':'18|20|22','u':'10|12|15|20','m':'2..6','d':'10|20|25|50'},[B('{{d}}\\ln {{m}}',*e24b('\\dfrac{ {{eval:u*m}} }{ {{eval:A+u}} }'))],s24("{{A}}+{{eval:u*m}}"+ex('-'+kd+'t')+"<{{eval:A+u}}"),H24b,{'A':20,'u':15,'m':4,'d':10}),
+ P_("Une boisson sort du réfrigérateur. Sa température, en degrés Celsius, est $T(t)={{A}}-{{eval:u*m}}"+ex('-'+kd+'t')+"$, où $t$ est le temps en minutes.\n\nSa température dépasse ${{eval:A-u}}$ degrés "+VX,{'A':'24|25|26','u':'4|5|6','m':'2..4','d':'10|20|25|50'},[B('{{d}}\\ln {{m}}',*e24b('\\dfrac{ {{eval:u*m}} }{ {{eval:A-u}} }'))],s24("{{A}}-{{eval:u*m}}"+ex('-'+kd+'t')+">{{eval:A-u}}"),H24b,{'A':25,'u':5,'m':4,'d':20}),
+ P_("La charge d'une batterie, en pourcentage, est $C(t)=100-100"+ex('-'+kd+'t')+"$, où $t$ est le temps en minutes.\n\nLa charge dépasse ${{eval:100-100/m}}$ % "+VX,{'m':'4|5|10','d':'10|20|25|50'},[B('{{d}}\\ln {{m}}',*e24b('\\dfrac{ 100 }{ {{eval:100-100/m}} }'))],s24("100-100"+ex('-'+kd+'t')+">{{eval:100-100/m}}"),H24b,{'m':5,'d':20})],LIBRE)
+# O25
+T25="Trouver au bout de combien d'années un seuil est franchi : cas %d"
+H25="Écris la valeur au bout de $n$ années sous la forme $u_0\\times q^{n}$, puis résous l'inéquation avec $\\ln$."
+def an(ctx,fin,baisse,vs,d,un):
+    q='1-t/100' if baisse else '1+t/100'; Q='{{eval:%s;d}}'%q; x='ln(s/p)/ln(%s)'%q
+    lin='abs(p-s)/(p*t/100)'; n='{{eval:floor(%s)+1}}'%x; c='<' if baisse else '>'
+    return P_(ctx+"\n\n"+fin,vs,[B(n,('{{eval:floor(%s)}}'%x,'Arrondi du mauvais côté',"Cette valeur est juste avant le seuil : prends l'entier suivant."),('{{eval:floor(%s)+1}}'%lin,'Évolution constante',"Le pourcentage s'applique chaque année à la nouvelle valeur : on multiplie chaque année par $"+Q+"$."))],
+     ["Au bout de $n$ années : ${{p}}\\times"+Q+"^{n}$"+un+". On cherche $n$ tel que ${{p}}\\times"+Q+"^{n}"+c+"{{s}}$.",("$n\\ln "+Q+c+"\\ln\\dfrac{ {{s}} }{ {{p}} }$, avec $\\ln "+Q+(("<0$ : le sens change.") if baisse else (">0$."))),"$n>\\dfrac{ \\ln({{s}}/{{p}}) }{\\ln "+Q+"}\\approx{{eval:round(100*%s)/100;d}}$, donc $n="%x+n+"$."],H25,d,['abs(%s-round(%s)) > 0.02'%(x,x),'floor(%s) != floor(%s)'%(x,lin),'floor(%s) != floor(%s)+1'%(x,lin)])
+M(D,'O25a-baisse-a-taux-fixe',T25%1,"Baisse à taux fixe.",N_,PT,2,120,[
+ an("Une voiture est achetée ${{p}}$ euros. Sa valeur baisse de ${{t}}$ % par an.","Sa valeur passe en dessous de ${{s}}$ euros au bout de $?$ années.",1,{'p':'15000|18000|20000|24000','t':'8|10|12|15|20','s':'3000|4000|5000|6000'},{'p':20000,'t':15,'s':5000}," euros"),
+ an("Une réserve naturelle compte ${{p}}$ oiseaux d'une espèce menacée. Leur nombre baisse de ${{t}}$ % par an.","Il passe en dessous de ${{s}}$ au bout de $?$ années.",1,{'p':'800|1200|1500|2000','t':'4|5|6|8|10','s':'300|400|500'},{'p':1200,'t':5,'s':500}," oiseaux")])
+M(D,'O25b-hausse-a-taux-fixe',T25%2,"Hausse à taux fixe.",N_,PT,2,120,[
+ an("Un capital de ${{p}}$ euros est placé à ${{t}}$ % par an. Les intérêts s'ajoutent au capital chaque année.","Le capital dépasse ${{s}}$ euros au bout de $?$ années.",0,{'p':'1000|1500|2000|2500','t':'2|3|4|5','s':'4000|5000|6000'},{'p':2000,'t':3,'s':4000}," euros"),
+ an("Une ville compte ${{p}}$ habitants. Sa population augmente de ${{t}}$ % par an.","Elle dépasse ${{s}}$ habitants au bout de $?$ années.",0,{'p':'8000|10000|12000|15000','t':'2|3|4|5','s':'25000|30000|40000'},{'p':12000,'t':4,'s':30000}," habitants")])
+# O26
+T26="Trouver le maximum ou le minimum d'une grandeur avec ln : cas %d"
+H26="Dérive la fonction, cherche où la dérivée s'annule en changeant de signe, puis calcule l'image."
+XR=('{{eval:a*r}}','Division oubliée',"Résous l'équation $f'(x)=0$ jusqu'au bout : divise par ${{a}}$.")
+M(D,'O26a-extremum-affine-et-ln',T26%1,"Expression affine et logarithme.",N_,PT,3,180,[
+ P_("Une entreprise vend entre $1$ et $20$ centaines d'objets. Pour $x$ centaines d'objets, son bénéfice, en milliers d'euros, est $f(x)={{b}}-{{a}}x+{{eval:a*r}}\\ln x$.\n\nLe bénéfice est maximal pour $x=?$ et vaut alors $?$ milliers d'euros (valeur exacte).",{'a':'2..5','r':'3..8','b':'5..15'},[B('{{r}}',XR),B('{{eval:b-a*r}}+{{eval:a*r}}\\ln {{r}}',('{{eval:b-a*r}}','ln oublié',"$\\ln {{r}}$ n'est pas nul."),('0','Image par la dérivée',"Calcule $f({{r}})$, pas $f'({{r}})$."))],
+  ["$f'(x)=-{{a}}+\\dfrac{ {{eval:a*r}} }{x}=\\dfrac{ {{eval:a*r}}-{{a}}x }{x}$.","$f'(x)$ est positif avant ${{r}}$, négatif après : le maximum est atteint pour $x={{r}}$.","$f({{r}})={{eval:b-a*r}}+{{eval:a*r}}\\ln {{r}}$."],H26,{'a':2,'r':5,'b':7},['b != a*r']),
+ P_("Un atelier fabrique entre $1$ et $20$ tonnes de peinture par jour. Pour $x$ tonnes, le coût moyen, en centaines d'euros, est $f(x)={{a}}x+{{b}}-{{eval:a*r}}\\ln x$.\n\nLe coût moyen est minimal pour $x=?$ et vaut alors $?$ centaines d'euros (valeur exacte).",{'a':'2..5','r':'3..8','b':'30..40'},[B('{{r}}',XR),B('{{eval:a*r+b}}-{{eval:a*r}}\\ln {{r}}',('{{eval:a*r+b}}','ln oublié',"$\\ln {{r}}$ n'est pas nul."),('0','Image par la dérivée',"Calcule $f({{r}})$, pas $f'({{r}})$."))],
+  ["$f'(x)={{a}}-\\dfrac{ {{eval:a*r}} }{x}=\\dfrac{ {{a}}x-{{eval:a*r}} }{x}$.","$f'(x)$ est négatif avant ${{r}}$, positif après : le minimum est atteint pour $x={{r}}$.","$f({{r}})={{eval:a*r+b}}-{{eval:a*r}}\\ln {{r}}$."],H26,{'a':2,'r':5,'b':31})])
+xk='{{if:k==2|'+e+'|'+ex('{{eval:k-1}}')+'}}'
+EO=lambda v,x:(v,'Exponentielle oubliée',"$\\ln x="+v+"$ donne $x="+x+"$.")
+M(D,'O26b-extremum-produit-ou-quotient',T26%2,"Produit ou quotient avec ln x.",N_,PT,3,180,[
+ P_("La concentration d'un produit dans le sang, en mg/L, est $f(x)="+fr('{{a}}\\ln x','x')+"$, où $x$ est le temps en heures, entre $1$ et $24$.\n\nLa concentration est maximale pour $x=?$ et vaut alors $?$ mg/L (valeurs exactes).",{'a':'2..20'},[B(e,('1','ln x = 0',"$1-\\ln x=0$ donne $\\ln x=1$, donc $x="+e+"$.")),B(fr('{{a}}',e),('{{a}}','Dénominateur oublié',"$f("+e+")=\\dfrac{ {{a}}\\ln "+e+" }{"+e+"}$ : divise par $"+e+"$."),('0','Image par la dérivée',"Calcule l'image par $f$, pas par $f'$."))],
+  ["$f'(x)=\\dfrac{ {{a}}(1-\\ln x) }{x^2}$.","$f'(x)$ est positif avant $"+e+"$, négatif après : le maximum est atteint pour $x="+e+"$.","$f("+e+")=\\dfrac{ {{a}} }{"+e+"}$."],H26,{'a':6}),
+ P_("Une usine produit entre $1$ et $15$ tonnes d'engrais. Pour $x$ tonnes, la recette, en milliers d'euros, est $f(x)={{a}}x\\left({{k}}-\\ln x\\right)$.\n\nLa recette est maximale pour $x=?$ et vaut alors $?$ milliers d'euros (valeurs exactes).",{'a':'2..9','k':'2..3'},[B(xk,EO('{{eval:k-1}}',xk),(ex('{{k}}'),'Zéro de f',"C'est la valeur qui annule $f(x)$ : cherche celle qui annule $f'(x)$.")),B('{{a}}'+xk,('0','Image par la dérivée',"Calcule l'image par $f$, pas par $f'$."),('{{a}}','Facteur x oublié',"Multiplie aussi par $x="+xk+"$."))],
+  ["$f'(x)={{a}}\\left({{k}}-\\ln x\\right)-{{a}}={{a}}\\left({{eval:k-1}}-\\ln x\\right)$.","$f'(x)$ est positif avant $"+xk+"$, négatif après : le maximum est atteint pour $x="+xk+"$.","La parenthèse vaut alors $1$ : la recette est ${{a}}"+xk+"$."],H26,{'a':4,'k':3}),
+ P_("Pour $x$ tonnes de déchets traités, avec $x$ entre $0.1$ et $2$, le coût d'une station, en milliers d'euros, est $f(x)={{b}}+{{a}}x\\ln x$.\n\nLe coût est minimal pour $x=?$ et vaut alors $?$ milliers d'euros (valeurs exactes).",{'a':'2..5','b':'6..15'},[B(ex('-1'),EO('-1',ex('-1')),('1','Terme oublié',"$f'(x)={{a}}\\ln x+{{a}}$ : résous $\\ln x=-1$.")),B('{{b}}-'+fr('{{a}}',e),('{{eval:b-a}}','Facteur x oublié',"Multiplie aussi par $x="+ex('-1')+"$."),('0','Image par la dérivée',"Calcule l'image par $f$, pas par $f'$."))],
+  ["$f'(x)={{a}}\\ln x+{{a}}$, nul pour $\\ln x=-1$.","$f'(x)$ est négatif avant $"+ex('-1')+"$, positif après : le minimum est atteint pour $x="+ex('-1')+"$.","$f\\left("+ex('-1')+"\\right)={{b}}-{{a}}"+ex('-1')+"={{b}}-\\dfrac{ {{a}} }{"+e+"}$."],H26,{'a':2,'b':9})],LIBRE)
+# O27
+T27="Calculer avec une échelle logarithmique : %s"
+SON="Le niveau sonore, en décibels, d'un son d'intensité $I$ (en W/m²) est $L=\\dfrac{10}{\\ln 10}\\ln\\left(\\dfrac{I}{I_0}\\right)$, avec $I_0=10^{-12}$ W/m²."
+MAG="La magnitude d'un séisme d'amplitude $A$ est $M=\\dfrac{1}{\\ln 10}\\ln\\left(\\dfrac{A}{A_0}\\right)$, où $A_0$ est une amplitude de référence."
+PH="Le pH d'une solution de concentration $C$ en ions oxonium (en mol/L) est $\\mathrm{pH}=-\\dfrac{1}{\\ln 10}\\ln C$."
+H27="$\\ln\\left(10^{n}\\right)=n\\ln 10$ : les facteurs $\\ln 10$ se simplifient."
+XO="C'est l'exposant de $10$ : il reste à multiplier par $10$."
+def dix(x): return '10^{ '+x+' }'
+M(D,'O27a-pas-a-pas',T27%"pas à pas","Calcul guidé.",N_,PT,2,120,[
+ P_(SON+"\n\nUne conversation a une intensité $I="+dix('-{{m}}')+"$ W/m².\n\n$\\dfrac{I}{I_0}=?$\n\n$\\ln\\left(\\dfrac{I}{I_0}\\right)=?\\ln 10$\n\n$L=?$ décibels",{'m':'4..8','n':'eval:12-m'},[B(dix('{{n}}'),(dix('-{{eval:12+m}}'),'Exposants ajoutés',"Dans un quotient, les exposants se soustraient : $-{{m}}+12$.")),B('{{n}}',(dix('{{n}}'),'Puissance au lieu de l\'exposant',"C'est l'exposant qui passe devant $\\ln 10$.")),B('{{eval:10*n}}',('{{n}}','Facteur 10 oublié',XO))],
+  ["$\\dfrac{I}{I_0}=\\dfrac{"+dix('-{{m}}')+"}{10^{-12}}="+dix('{{n}}')+"$.","$\\ln\\left("+dix('{{n}}')+"\\right)={{n}}\\ln 10$.","$L=\\dfrac{10}{\\ln 10}\\times{{n}}\\ln 10={{eval:10*n}}$."],H27,{'m':6}),
+ P_(MAG+"\n\nUn séisme a une amplitude $A="+dix('{{n}}')+"\\,A_0$.\n\n$\\dfrac{A}{A_0}=?$\n\n$\\ln\\left(\\dfrac{A}{A_0}\\right)=?\\ln 10$\n\n$M=?$",{'n':'3..8'},[B(dix('{{n}}'),('{{n}}','Exposant seul',"Divise $A$ par $A_0$ : il reste toute la puissance de $10$.")),B('{{n}}',(dix('{{n}}'),'Puissance au lieu de l\'exposant',"C'est l'exposant qui passe devant $\\ln 10$.")),B('{{n}}',('{{eval:10*n}}','Facteur 10 de trop',"Ici, on multiplie par $\\dfrac{1}{\\ln 10}$, pas par $\\dfrac{10}{\\ln 10}$."))],
+  ["$\\dfrac{A}{A_0}="+dix('{{n}}')+"$.","$\\ln\\left("+dix('{{n}}')+"\\right)={{n}}\\ln 10$.","$M=\\dfrac{1}{\\ln 10}\\times{{n}}\\ln 10={{n}}$."],H27,{'n':5})])
+M(D,'O27b-calculer-le-niveau',T27%"cas 1","Calculer le niveau.",N_,PT,2,75,[
+ P_(SON+"\n\nUn son d'intensité $"+dix('-{{m}}')+"$ W/m² a un niveau de $?$ décibels.",{'m':'1..9','n':'eval:12-m'},[B('{{eval:10*n}}',('{{n}}','Facteur 10 oublié',XO),('{{eval:-10*m}}','Référence oubliée',"Divise d'abord $I$ par $I_0=10^{-12}$."),('{{eval:-10*(12+m)}}','Exposants ajoutés',"Dans un quotient, les exposants se soustraient."))],
+  ["$\\dfrac{I}{I_0}="+dix('{{n}}')+"$, donc $\\ln\\left(\\dfrac{I}{I_0}\\right)={{n}}\\ln 10$.","$L=10\\times{{n}}={{eval:10*n}}$."],H27,{'m':5}),
+ P_(MAG+"\n\nUn séisme d'amplitude $"+dix('{{n}}')+"\\,A_0$ a une magnitude de $?$.",{'n':'3..8'},[B('{{n}}',('{{eval:10*n}}','Facteur 10 de trop',"Ici, on multiplie par $\\dfrac{1}{\\ln 10}$."),(dix('{{n}}'),'Rapport des amplitudes',"C'est $\\dfrac{A}{A_0}$ : il reste à appliquer la formule."))],
+  ["$\\dfrac{A}{A_0}="+dix('{{n}}')+"$, donc $\\ln\\left(\\dfrac{A}{A_0}\\right)={{n}}\\ln 10$.","$M={{n}}$."],H27,{'n':5}),
+ P_(PH+"\n\nUne solution de concentration $"+dix('-{{n}}')+"$ mol/L a un pH de $?$.",{'n':'2..12'},[B('{{n}}',('-{{n}}','Signe oublié',"Il y a un signe moins devant la formule."),(dix('-{{n}}'),'Concentration recopiée',"C'est la concentration : il reste à appliquer la formule."))],
+  ["$\\ln\\left("+dix('-{{n}}')+"\\right)=-{{n}}\\ln 10$.","$\\mathrm{pH}=-\\dfrac{1}{\\ln 10}\\times(-{{n}}\\ln 10)={{n}}$."],H27,{'n':3})])
+M(D,'O27c-retrouver-la-grandeur',T27%"cas 2","Retrouver la grandeur à partir du niveau.",N_,PT,3,90,[
+ P_(SON+"\n\nUn son de ${{eval:10*n}}$ décibels a une intensité de $?$ W/m².",{'m':'1..9','n':'eval:12-m'},[B(dix('-{{m}}'),(dix('{{n}}'),'Référence oubliée',"C'est $\\dfrac{I}{I_0}$ : il reste à multiplier par $I_0=10^{-12}$."),(dix('-{{eval:12+n}}'),'Division au lieu de produit',"$I="+dix('{{n}}')+"\\times10^{-12}$ : les exposants s'ajoutent."))],
+  ["$\\ln\\left(\\dfrac{I}{I_0}\\right)=\\dfrac{ {{eval:10*n}} }{10}\\ln 10={{n}}\\ln 10$, donc $\\dfrac{I}{I_0}="+dix('{{n}}')+"$.","$I="+dix('{{n}}')+"\\times10^{-12}="+dix('-{{m}}')+"$."],"Isole d'abord $\\ln\\left(\\dfrac{I}{I_0}\\right)$, puis reviens à $I$.",{'m':5}),
+ P_(MAG+"\n\nL'amplitude d'un séisme de magnitude ${{n}}$ est $A=?\\times A_0$.",{'n':'3..8'},[B(dix('{{n}}'),('{{n}}','Magnitude recopiée',"$\\ln\\left(\\dfrac{A}{A_0}\\right)={{n}}\\ln 10$ : il reste à revenir à $\\dfrac{A}{A_0}$."),('{{eval:10*n}}','Produit au lieu de puissance',"${{n}}\\ln 10=\\ln\\left("+dix('{{n}}')+"\\right)$ : c'est une puissance de $10$."),(ex('{{n}}'),'ln 10 oublié',"$\\ln\\left(\\dfrac{A}{A_0}\\right)={{n}}\\ln 10$, pas ${{n}}$."))],
+  ["$\\ln\\left(\\dfrac{A}{A_0}\\right)={{n}}\\ln 10=\\ln\\left("+dix('{{n}}')+"\\right)$.","$A="+dix('{{n}}')+"\\,A_0$."],"Isole d'abord $\\ln\\left(\\dfrac{A}{A_0}\\right)$, puis reviens à $A$.",{'n':5}),
+ P_(PH+"\n\nUne solution de pH ${{n}}$ a une concentration de $?$ mol/L.",{'n':'2..12'},[B(dix('-{{n}}'),(dix('{{n}}'),'Signe oublié',"Il y a un signe moins dans la formule : $\\ln C=-{{n}}\\ln 10$."),(ex('-{{n}}'),'ln 10 oublié',"$\\ln C=-{{n}}\\ln 10$, pas $-{{n}}$."))],
+  ["$\\ln C=-{{n}}\\ln 10=\\ln\\left("+dix('-{{n}}')+"\\right)$.","$C="+dix('-{{n}}')+"$."],"Isole d'abord $\\ln C$, puis reviens à $C$.",{'n':3})],LIBRE)
+H27d="$\\ln(kA)=\\ln k+\\ln A$ : multiplier la grandeur ajoute un nombre au niveau."
+PR="Multiplier la grandeur ne multiplie pas le niveau : cela lui ajoute un nombre."
+M(D,'O27d-effet-d-une-multiplication',T27%"cas 3","Effet sur le niveau d'une grandeur multipliée.",N_,PT,3,90,[
+ P_(SON+"\n\nQuand l'intensité est multipliée par ${{eval:10^n}}$, le niveau sonore augmente de $?$ décibels.",{'n':'2..4'},[B('{{eval:10*n}}',('{{n}}','Facteur 10 oublié',XO),('{{eval:10^n}}','Même multiplication',PR))],
+  ["$\\ln\\left("+dix('{{n}}')+"\\times\\dfrac{I}{I_0}\\right)={{n}}\\ln 10+\\ln\\left(\\dfrac{I}{I_0}\\right)$.","Le niveau augmente de $\\dfrac{10}{\\ln 10}\\times{{n}}\\ln 10={{eval:10*n}}$."],H27d,{'n':2}),
+ P_(SON+"\n\nQuand l'intensité est multipliée par ${{m}}$, le niveau sonore augmente de $?$ décibels (valeur exacte).",{'m':'2..9'},[B(fr('10\\ln {{m}}','\\ln 10'),('\\ln {{m}}','Coefficient oublié',"Multiplie par le coefficient $\\dfrac{10}{\\ln 10}$ de la formule."),('{{eval:10*m}}','ln oublié',"Le niveau augmente de $\\dfrac{10}{\\ln 10}\\times\\ln {{m}}$."),('{{m}}','Même multiplication',PR))],
+  ["$\\ln\\left({{m}}\\times\\dfrac{I}{I_0}\\right)=\\ln {{m}}+\\ln\\left(\\dfrac{I}{I_0}\\right)$.","Le niveau augmente de $\\dfrac{10\\ln {{m}} }{\\ln 10}$."],H27d,{'m':3}),
+ P_(PH+"\n\nQuand la concentration est multipliée par ${{eval:10^n}}$, le pH diminue de $?$.",{'n':'2..4'},[B('{{n}}',('-{{n}}','Signe compté deux fois',"« Diminue de » dit déjà le signe : la réponse est positive."),('{{eval:10^n}}','Même multiplication',PR),('{{eval:10*n}}','Facteur 10 de trop',"Ici, on multiplie par $\\dfrac{1}{\\ln 10}$."))],
+  ["$\\ln\\left("+dix('{{n}}')+"\\,C\\right)={{n}}\\ln 10+\\ln C$.","Le pH change de $-\\dfrac{1}{\\ln 10}\\times{{n}}\\ln 10=-{{n}}$ : il diminue de ${{n}}$."],H27d,{'n':2}),
+ P_(MAG+"\n\nQuand la magnitude augmente de ${{n}}$, l'amplitude est multipliée par $?$.",{'n':'2..4'},[B('{{eval:10^n}}',('{{n}}','Même nombre',"Ajouter ${{n}}$ à la magnitude multiplie l'amplitude par une puissance de $10$."),('{{eval:10*n}}','Produit au lieu de puissance',"${{n}}\\ln 10=\\ln\\left("+dix('{{n}}')+"\\right)$ : c'est une puissance de $10$."))],
+  ["$\\ln\\left(\\dfrac{A}{A_0}\\right)$ augmente de ${{n}}\\ln 10=\\ln\\left("+dix('{{n}}')+"\\right)$.","L'amplitude est multipliée par $"+dix('{{n}}')+"={{eval:10^n}}$."],H27d,{'n':3})],LIBRE)

@@ -1,0 +1,221 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Logarithmes",
+		"point": "TSPE-447"
+	},
+	"title": "Calculer avec une échelle logarithmique : pas à pas",
+	"description": "Calcul guidé.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le niveau sonore, en décibels, d'un son d'intensité $I$ (en W/m²) est $L=\\dfrac{10}{\\ln 10}\\ln\\left(\\dfrac{I}{I_0}\\right)$, avec $I_0=10^{-12}$ W/m².\n\nUne conversation a une intensité $I=10^{ -{{m}} }$ W/m².\n\n$\\dfrac{I}{I_0}=?$\n\n$\\ln\\left(\\dfrac{I}{I_0}\\right)=?\\ln 10$\n\n$L=?$ décibels",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..8"
+				},
+				{
+					"name": "n",
+					"expression": "eval:12-m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10^{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "10^{ -{{eval:12+m}} }",
+							"label": "Exposants ajoutés",
+							"message": "Dans un quotient, les exposants se soustraient : $-{{m}}+12$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "10^{ {{n}} }",
+							"label": "Puissance au lieu de l'exposant",
+							"message": "C'est l'exposant qui passe devant $\\ln 10$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:10*n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Facteur 10 oublié",
+							"message": "C'est l'exposant de $10$ : il reste à multiplier par $10$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{I}{I_0}=\\dfrac{10^{ -{{m}} }}{10^{-12}}=10^{ {{n}} }$.",
+					"$\\ln\\left(10^{ {{n}} }\\right)={{n}}\\ln 10$.",
+					"$L=\\dfrac{10}{\\ln 10}\\times{{n}}\\ln 10={{eval:10*n}}$."
+				]
+			},
+			"hint": "$\\ln\\left(10^{n}\\right)=n\\ln 10$ : les facteurs $\\ln 10$ se simplifient."
+		},
+		{
+			"statement": "La magnitude d'un séisme d'amplitude $A$ est $M=\\dfrac{1}{\\ln 10}\\ln\\left(\\dfrac{A}{A_0}\\right)$, où $A_0$ est une amplitude de référence.\n\nUn séisme a une amplitude $A=10^{ {{n}} }\\,A_0$.\n\n$\\dfrac{A}{A_0}=?$\n\n$\\ln\\left(\\dfrac{A}{A_0}\\right)=?\\ln 10$\n\n$M=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10^{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Exposant seul",
+							"message": "Divise $A$ par $A_0$ : il reste toute la puissance de $10$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "10^{ {{n}} }",
+							"label": "Puissance au lieu de l'exposant",
+							"message": "C'est l'exposant qui passe devant $\\ln 10$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*n}}",
+							"label": "Facteur 10 de trop",
+							"message": "Ici, on multiplie par $\\dfrac{1}{\\ln 10}$, pas par $\\dfrac{10}{\\ln 10}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{A}{A_0}=10^{ {{n}} }$.",
+					"$\\ln\\left(10^{ {{n}} }\\right)={{n}}\\ln 10$.",
+					"$M=\\dfrac{1}{\\ln 10}\\times{{n}}\\ln 10={{n}}$."
+				]
+			},
+			"hint": "$\\ln\\left(10^{n}\\right)=n\\ln 10$ : les facteurs $\\ln 10$ se simplifient."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "6"
+			},
+			"answers": ["10^{ 6 }", "6", "60"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "6"
+			},
+			"answers": ["10^{ -18 }", "6", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans un quotient, les exposants se soustraient : $-6 + 12$."
+			}
+		},
+		{
+			"description": "Puissance au lieu de l'exposant (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "6"
+			},
+			"answers": ["10^{ 6 }", "10^{ 6 }", "60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant qui passe devant $\\ln 10$."
+			}
+		},
+		{
+			"description": "Facteur 10 oublié (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "6",
+				"n": "6"
+			},
+			"answers": ["10^{ 6 }", "6", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant de $10$ : il reste à multiplier par $10$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["10^{ 5 }", "5", "5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant seul (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["5", "5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise $A$ par $A_0$ : il reste toute la puissance de $10$."
+			}
+		},
+		{
+			"description": "Puissance au lieu de l'exposant (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["10^{ 5 }", "10^{ 5 }", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'exposant qui passe devant $\\ln 10$."
+			}
+		},
+		{
+			"description": "Facteur 10 de trop (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5"
+			},
+			"answers": ["10^{ 5 }", "5", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on multiplie par $\\dfrac{1}{\\ln 10}$, pas par $\\dfrac{10}{\\ln 10}$."
+			}
+		}
+	]
+}

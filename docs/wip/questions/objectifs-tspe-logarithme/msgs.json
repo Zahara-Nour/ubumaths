@@ -72,5 +72,10 @@
 	"$f$ n'est définie que pour $x>0$.": "$f$ n'est définie que pour $x > 0$.",
 	"C'est $f'(x)$ : il reste à dériver encore une fois.": "C'est $f'\\left( x \\right)$ : il reste à dériver encore une fois.",
 	"$f'(x)$ est un quotient : utilise $\\dfrac{u'v-uv'}{v^2}$.": "$f'\\left( x \\right)$ est un quotient : utilise $\\dfrac{u'v-uv'}{v^2}$.",
-	"Résous $x^2=9$.": "Résous $x^2 = 9$."
+	"Résous $x^2=9$.": "Résous $x^2 = 9$.",
+	"Résous l'équation $f'(x)=0$ jusqu'au bout : divise par $2$.": "Résous l'équation $f'\\left( x \\right) = 0$ jusqu'au bout : divise par $2$.",
+	"Calcule $f(5)$, pas $f'(5)$.": "Calcule $f\\left( 5 \\right)$, pas $f'\\left( 5 \\right)$.",
+	"Divise d'abord $I$ par $I_0=10^{-12}$.": "Divise d'abord $I$ par $I_0 = 10^{-12}$.",
+	"C'est $\\dfrac{I}{I_0}$ : il reste à multiplier par $I_0=10^{-12}$.": "C'est $\\dfrac{I}{I_0}$ : il reste à multiplier par $I_0 = 10^{-12}$.",
+	"Dans un quotient, les exposants se soustraient : $-6+12$.": "Dans un quotient, les exposants se soustraient : $-6 + 12$."
 }
