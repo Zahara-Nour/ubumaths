@@ -1,24 +1,23 @@
 ---
 title: Objectifs de « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 date: 2026-12-28
-status: étape 4, les 24 objectifs à écrire en prod par David
+status: étapes 4 et 5 mergées, à écrire en prod par David
 ---
 
 # Objectifs du chapitre « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 62 modèles neufs sont **publiés** en prod (David, 2026-12-28). Le fichier des 24 objectifs
-  (`scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`, 82 modèles) est écrit, simulation verte.
-- **En attente de David** : une fois la PR du fichier mergée, depuis le dépôt principal à jour :
-  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json --publier`
-- **Prochaine action** : vérifier les objectifs en base, puis étape 5 : retirer (accord de David, 2026-12-28) les 6 séries
-  « Applications » (Combinaisons linéaires, Droites et colinéarité, Plans et coplanarité, Bases et décomposition,
-  Repères et coordonnées, Positions relatives). Fichiers prêts dans
-  la PR `data/objectifs-tspe-vecteurs-de-l-espace-retrait` ; après son merge, David lance `retirer-series-remplacees.ts --publier`.
-- **Pièges** : `a45a315b` n'est dans aucun paquet ; après le retrait il reste dans les deux Bilans. Le chapitre
-  « équations » a deux modèles aux mêmes titres que les nôtres, mais d'ids différents.
-- **Worktree** : `ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, retiré après le merge.
+- **État** : 62 modèles neufs publiés ; fichier des 24 objectifs (#4788) et retrait des 6 séries « Applications » (#4790)
+  mergés le 2026-12-28. Rien de cela n'est encore écrit en prod.
+- **En attente de David**, depuis le dépôt principal à jour, dans cet ordre (`F` = `scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`) :
+  1. `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier F --publier` ;
+  2. après ma vérification : `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier F --publier`
+     (accord donné le 2026-12-28 ; ces séries ne servent nulle part ailleurs, vérifié en base).
+- **Prochaine action** : relancer les deux scripts sans `--publier` pour savoir où on en est ; quand tout est écrit, § 6 de la
+  skill (aperçu, `objectifs-lots.md`, journal archivé).
+- **Pièges** : `a45a315b` n'est dans aucun paquet ; après le retrait il reste dans les deux Bilans.
+- **Worktree** : aucun.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
