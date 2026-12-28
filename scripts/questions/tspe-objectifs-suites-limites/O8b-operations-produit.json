@@ -1,0 +1,268 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > opérations",
+		"point": "TSPE-382"
+	},
+	"title": "Trouver la limite d'une suite par opérations : cas 2",
+	"description": "Produit : règle des signes.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=({{a}}-n)(n^2+{{b}})$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Règle des signes",
+							"message": "Applique la règle des signes aux deux facteurs."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Termes en n oubliés",
+							"message": "Aucun des deux facteurs n'a une limite finie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}-n$ tend vers $-\\infty$ et $n^2+{{b}}$ vers $+\\infty$.",
+					"Par produit, $u_n$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de chaque facteur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=({{a}}-\\sqrt{n})({{b}}-n^2)$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"label": "Règle des signes",
+							"message": "Applique la règle des signes aux deux facteurs."
+						},
+						{
+							"answer": "{{eval:a*b}}",
+							"label": "Termes en n oubliés",
+							"message": "Aucun des deux facteurs n'a une limite finie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}-\\sqrt{n}$ et ${{b}}-n^2$ tendent tous les deux vers $-\\infty$.",
+					"Par produit, $u_n$ tend vers $+\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de chaque facteur."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier $n\\geqslant1$, par $u_n=\\left(\\dfrac{ {{a}} }{n}-{{b}}\\right)\\sqrt{n}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Règle des signes",
+							"message": "Applique la règle des signes aux deux facteurs."
+						},
+						{
+							"answer": "0",
+							"label": "Limite du premier facteur",
+							"message": "Le premier facteur ne tend pas vers $0$ : regarde le nombre retranché."
+						},
+						{
+							"answer": "-{{b}}",
+							"label": "Second facteur oublié",
+							"message": "Le second facteur, $\\sqrt{n}$, a une limite infinie."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{n}-{{b}}$ tend vers $-{{b}}$, qui est négatif, et $\\sqrt{n}$ tend vers $+\\infty$.",
+					"Par produit, $u_n$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche la limite de chaque facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Règle des signes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Applique la règle des signes aux deux facteurs."
+			}
+		},
+		{
+			"description": "Termes en n oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun des deux facteurs n'a une limite finie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Règle des signes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Applique la règle des signes aux deux facteurs."
+			}
+		},
+		{
+			"description": "Termes en n oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun des deux facteurs n'a une limite finie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Règle des signes",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Applique la règle des signes aux deux facteurs."
+			}
+		},
+		{
+			"description": "Limite du premier facteur",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier facteur ne tend pas vers $0$ : regarde le nombre retranché."
+			}
+		},
+		{
+			"description": "Second facteur oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second facteur, $\\sqrt{n}$, a une limite infinie."
+			}
+		}
+	]
+}

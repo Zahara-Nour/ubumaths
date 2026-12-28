@@ -120,7 +120,7 @@ def _message(texte):
 
 def _espacer(formule):
     """Les espaces que le juge met dans une formule : `2k+3` → `2 k + 3`, `k(k+1)` → `k \\left( k + 1 \\right)`."""
-    if '\\times' in formule:
+    if '\\times' in formule or '\\sqrt' in formule:
         return formule
     if '\\left' not in formule:
         formule = re.sub(r'(?<=[\da-zP}])\((?=[^)]*\))', r' \\left( ', formule)

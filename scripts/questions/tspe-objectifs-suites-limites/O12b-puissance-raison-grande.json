@@ -1,0 +1,187 @@
+{
+	"rangement": {
+		"noeud": "Suites > Limites de suites > suites géométriques",
+		"point": "TSPE-383"
+	},
+	"title": "Trouver la limite d'une suite qui contient des puissances : cas 2",
+	"description": "a × qⁿ + b, raison plus grande que 1 et a négatif.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n={{b}}-{{a}}\\times{{q}}^n$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "10..99"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "La puissance est multipliée par un nombre négatif."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Raison mal comparée",
+							"message": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est plus grande que $1$ : la puissance tend vers $+\\infty$.",
+					"Elle est multipliée par $-{{a}}$, qui est négatif : $u_n$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de la puissance, d'après sa raison."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=-{{a}}\\times{{eval:1+t/100;d}}^n+{{b}}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}u_n=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "10..99"
+				},
+				{
+					"name": "t",
+					"expression": "1..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "+\\infty",
+							"label": "Signe",
+							"message": "La puissance est multipliée par un nombre négatif."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Raison mal comparée",
+							"message": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est plus grande que $1$ : la puissance tend vers $+\\infty$.",
+					"Elle est multipliée par $-{{a}}$, qui est négatif : $u_n$ tend vers $-\\infty$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de la puissance, d'après sa raison."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "50",
+				"q": "3"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "50",
+				"q": "3"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est multipliée par un nombre négatif."
+			}
+		},
+		{
+			"description": "Raison mal comparée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"b": "50",
+				"q": "3"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "50",
+				"t": "5"
+			},
+			"answers": ["-\\infty"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "50",
+				"t": "5"
+			},
+			"answers": ["+\\infty"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La puissance est multipliée par un nombre négatif."
+			}
+		},
+		{
+			"description": "Raison mal comparée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "50",
+				"t": "5"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est plus grande que $1$ : la puissance ne tend pas vers $0$."
+			}
+		}
+	]
+}
