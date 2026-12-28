@@ -1,21 +1,19 @@
 ---
 title: Objectifs du chapitre « Dénombrement » (Tle spé)
 date: 2026-12-28
-status: étape 5, retrait des séries en double, à valider par David
+status: terminé le 2026-12-28
 ---
 
 # Objectifs du chapitre « Dénombrement » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 44 modèles neufs sont publiés et les **20 objectifs écrits en prod le 2026-12-28**, vérifiés en base :
-  quatre groupes, section « Les exercices », 0 modèle non publié, « conformes » au fichier (#4773).
-- **En attente de David** : son accord pour retirer les sept séries en double, § « Étape 5 ».
-- **Prochaine action** : après son accord, remplir `seriesRemplacees`, ôter les sept séries de
-  `scripts/series/chapitres/T_SPE-denombrement.json`, simuler `retirer-series-remplacees.ts`, PR ; puis David lance `--publier`.
+- **État** : terminé le 2026-12-28. En prod : 44 modèles neufs publiés, 20 objectifs en quatre groupes dans « Les exercices »,
+  sept séries en double détachées du modèle de chapitre, 14 restent (vérifié en base). PR #4766, #4771, #4773, #4776.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
 - **Pièges** : `07ebdcbe`, `4dcbae71`, `ef3c495c`, `970dab52`, `cbe5b289`, `9b11c40f`, `21822e75`, `71a12f45` servent
   aussi à la Terminale complémentaire ou à la loi binomiale : ne pas les modifier sur place.
-- **Worktree** : aucun (retiré après #4773) ; en rouvrir un pour l'étape 5.
+- **Worktree** : aucun.
 
 ## Relecture des 44 brouillons
 
@@ -190,10 +188,9 @@ vN = variation N du modèle publié. « Tiré de » = modèle neuf à côté ; l
       d'ADN, première et dernière bases imposées (tiré de v2 de `be10397e`) ; tournoi, aller simple ou aller-retour (tiré de v1
       et v2 de `d3d0a901`).
 
-## Étape 5 : séries à retirer (proposition, pas encore validée)
+## Étape 5 : séries à retirer (validé par David le 2026-12-28)
 
 Tous leurs modèles sont dans au moins un objectif ; rattachées à ce seul chapitre, dans aucune classe (relevé du 2026-12-28).
-`seriesRemplacees` reste vide tant que David n'a pas tranché.
 
 - Principes additif et multiplicatif · Applications : `a0cd1985`
 - k-uplets et parties d'un ensemble · Applications : `b6103d4a`

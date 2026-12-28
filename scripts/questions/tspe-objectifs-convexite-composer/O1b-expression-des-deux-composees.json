@@ -1,0 +1,376 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-407"
+	},
+	"title": "Calculer l'expression d'une fonction composée",
+	"description": "v∘u et u∘v, avec une fonction affine.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère les fonctions $u$ et $v$ définies sur $\\mathbb{R}$ par $u(x)={{a}}x{{b;+}}$ et $v(x)=x^2$.\n\n$(v\\circ u)(x)=?$\n\n$(u\\circ v)(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{a}}x{{b;+}}\\right)^2",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}x^2{{b;+}}",
+							"label": "Ordre inversé",
+							"message": "C'est $(u\\circ v)(x)$ : ici, on applique d'abord $u$."
+						},
+						{
+							"answer": "x^2\\left({{a}}x{{b;+}}\\right)",
+							"label": "Produit",
+							"message": "$v\\circ u$ n'est pas un produit : on applique $v$ au résultat de $u$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}x^2{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "\\left({{a}}x{{b;+}}\\right)^2",
+							"label": "Ordre inversé",
+							"message": "C'est $(v\\circ u)(x)$ : ici, on applique d'abord $v$."
+						},
+						{
+							"answer": "x^2\\left({{a}}x{{b;+}}\\right)",
+							"label": "Produit",
+							"message": "$u\\circ v$ n'est pas un produit : on applique $u$ au résultat de $v$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(v\\circ u)(x)=v\\left({{a}}x{{b;+}}\\right)=\\left({{a}}x{{b;+}}\\right)^2$ : on applique d'abord $u$, puis $v$.",
+					"$(u\\circ v)(x)=u\\left(x^2\\right)={{a}}x^2{{b;+}}$ : on applique d'abord $v$, puis $u$."
+				]
+			},
+			"hint": "Dans $(v\\circ u)(x)$, remplace $x$ par $u(x)$ dans l'expression de $v$."
+		},
+		{
+			"statement": "On considère les fonctions $u$ et $v$ définies sur $\\mathbb{R}$ par $u(x)={{a}}x{{b;+}}$ et $v(x)=x^3$.\n\n$(v\\circ u)(x)=?$\n\n$(u\\circ v)(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{a}}x{{b;+}}\\right)^3",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}x^3{{b;+}}",
+							"label": "Ordre inversé",
+							"message": "C'est $(u\\circ v)(x)$ : ici, on applique d'abord $u$."
+						},
+						{
+							"answer": "x^3\\left({{a}}x{{b;+}}\\right)",
+							"label": "Produit",
+							"message": "$v\\circ u$ n'est pas un produit : on applique $v$ au résultat de $u$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}x^3{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "\\left({{a}}x{{b;+}}\\right)^3",
+							"label": "Ordre inversé",
+							"message": "C'est $(v\\circ u)(x)$ : ici, on applique d'abord $v$."
+						},
+						{
+							"answer": "x^3\\left({{a}}x{{b;+}}\\right)",
+							"label": "Produit",
+							"message": "$u\\circ v$ n'est pas un produit : on applique $u$ au résultat de $v$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(v\\circ u)(x)=v\\left({{a}}x{{b;+}}\\right)=\\left({{a}}x{{b;+}}\\right)^3$ : on applique d'abord $u$, puis $v$.",
+					"$(u\\circ v)(x)=u\\left(x^3\\right)={{a}}x^3{{b;+}}$ : on applique d'abord $v$, puis $u$."
+				]
+			},
+			"hint": "Dans $(v\\circ u)(x)$, remplace $x$ par $u(x)$ dans l'expression de $v$."
+		},
+		{
+			"statement": "On considère les fonctions $u$ et $v$ définies sur $\\mathbb{R}$ par $u(x)={{a}}x{{b;+}}$ et $v(x)=\\mathrm{e}^x$.\n\n$(v\\circ u)(x)=?$\n\n$(u\\circ v)(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{a}}x{{b;+}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\mathrm{e}^{x}{{b;+}}",
+							"label": "Ordre inversé",
+							"message": "C'est $(u\\circ v)(x)$ : ici, on applique d'abord $u$."
+						},
+						{
+							"answer": "\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{x}",
+							"label": "Produit",
+							"message": "$v\\circ u$ n'est pas un produit : on applique $v$ au résultat de $u$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{a}}\\mathrm{e}^{x}{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{a}}x{{b;+}} }",
+							"label": "Ordre inversé",
+							"message": "C'est $(v\\circ u)(x)$ : ici, on applique d'abord $v$."
+						},
+						{
+							"answer": "\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{x}",
+							"label": "Produit",
+							"message": "$u\\circ v$ n'est pas un produit : on applique $u$ au résultat de $v$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$(v\\circ u)(x)=v\\left({{a}}x{{b;+}}\\right)=\\mathrm{e}^{ {{a}}x{{b;+}} }$ : on applique d'abord $u$, puis $v$.",
+					"$(u\\circ v)(x)=u\\left(\\mathrm{e}^x\\right)={{a}}\\mathrm{e}^{x}{{b;+}}$ : on applique d'abord $v$, puis $u$."
+				]
+			},
+			"hint": "Dans $(v\\circ u)(x)$, remplace $x$ par $u(x)$ dans l'expression de $v$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\left(2x-3\\right)^2", "2x^2-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["2x^2-3", "2x^2-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $(u\\circ v)(x)$ : ici, on applique d'abord $u$."
+			}
+		},
+		{
+			"description": "Produit (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["x^2\\left(2x-3\\right)", "2x^2-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$v\\circ u$ n'est pas un produit : on applique $v$ au résultat de $u$."
+			}
+		},
+		{
+			"description": "Ordre inversé (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\left(2x-3\\right)^2", "\\left(2x-3\\right)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $(v\\circ u)(x)$ : ici, on applique d'abord $v$."
+			}
+		},
+		{
+			"description": "Produit (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\left(2x-3\\right)^2", "x^2\\left(2x-3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u\\circ v$ n'est pas un produit : on applique $u$ au résultat de $v$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\left(2x-3\\right)^3", "2x^3-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["2x^3-3", "2x^3-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $(u\\circ v)(x)$ : ici, on applique d'abord $u$."
+			}
+		},
+		{
+			"description": "Produit (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["x^3\\left(2x-3\\right)", "2x^3-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$v\\circ u$ n'est pas un produit : on applique $v$ au résultat de $u$."
+			}
+		},
+		{
+			"description": "Ordre inversé (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\left(2x-3\\right)^3", "\\left(2x-3\\right)^3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $(v\\circ u)(x)$ : ici, on applique d'abord $v$."
+			}
+		},
+		{
+			"description": "Produit (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\left(2x-3\\right)^3", "x^3\\left(2x-3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u\\circ v$ n'est pas un produit : on applique $u$ au résultat de $v$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\mathrm{e}^{ 2x-3 }", "2\\mathrm{e}^{x}-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["2\\mathrm{e}^{x}-3", "2\\mathrm{e}^{x}-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $(u\\circ v)(x)$ : ici, on applique d'abord $u$."
+			}
+		},
+		{
+			"description": "Produit (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\left(2x-3\\right)\\mathrm{e}^{x}", "2\\mathrm{e}^{x}-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$v\\circ u$ n'est pas un produit : on applique $v$ au résultat de $u$."
+			}
+		},
+		{
+			"description": "Ordre inversé (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\mathrm{e}^{ 2x-3 }", "\\mathrm{e}^{ 2x-3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $(v\\circ u)(x)$ : ici, on applique d'abord $v$."
+			}
+		},
+		{
+			"description": "Produit (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\mathrm{e}^{ 2x-3 }", "\\left(2x-3\\right)\\mathrm{e}^{x}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u\\circ v$ n'est pas un produit : on applique $u$ au résultat de $v$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

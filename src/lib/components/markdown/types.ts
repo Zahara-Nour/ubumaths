@@ -266,6 +266,9 @@ export interface BlankInputProps {
 	 */
 	isCorrect?: boolean | null;
 
+	/** Mots proposés pendant la frappe (`questions/word-pool.ts`) */
+	suggestions?: readonly string[];
+
 	/**
 	 * Callback when value changes
 	 * @param value - The new input value

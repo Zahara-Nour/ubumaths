@@ -1,0 +1,238 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "TSPE-416"
+	},
+	"title": "Étudier le signe de la dérivée d'une fonction composée : cas 2",
+	"description": "Le signe de u compte aussi.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{eval:x^2-(p+q)*x+p*q}}\\right)^2$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{p}}, ?{{m}}, ?{{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: ?-\n  {{p}}: z\n  {{p}},{{m}}: ?+\n  {{m}}: z\n  {{m}},{{q}}: ?-\n  {{q}}: z\n  {{q}},+inf: ?+\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "d",
+					"expression": "1..3"
+				},
+				{
+					"name": "m",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "eval:m-d"
+				},
+				{
+					"name": "q",
+					"expression": "eval:m+d"
+				}
+			],
+			"conditions": ["m != 0", "p != 0", "q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p+q}}",
+							"label": "Milieu",
+							"message": "Le facteur $u'(x)$ s'annule au milieu de ${{p}}$ et ${{q}}$ : divise la somme par $2$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Ordre",
+							"message": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^2$ avec $u(x)={{eval:x^2-(p+q)*x+p*q}}$, donc $f'(x)=2\\left({{eval:2*x-(p+q)}}\\right)\\left({{eval:x^2-(p+q)*x+p*q}}\\right)$.",
+					"${{eval:2*x-(p+q)}}$ s'annule en ${{m}}$ ; ${{eval:x^2-(p+q)*x+p*q}}$ s'annule en ${{p}}$ et en ${{q}}$, et il est négatif entre les deux.",
+					"On termine par la règle des signes.",
+					"```variation\nvariable: x\ndomain: -inf, {{p}}, {{m}}, {{q}}, +inf\n\nsign: f'(x)\n  -inf,{{p}}: -\n  {{p}}: z\n  {{p}},{{m}}: +\n  {{m}}: z\n  {{m}},{{q}}: -\n  {{q}}: z\n  {{q}},+inf: +\n```"
+				]
+			},
+			"hint": "Dans $2\\,u'(x)\\,u(x)$, aucun des deux facteurs n'est de signe constant : étudie-les tous les deux."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{eval:a*x-a*r}}\\right)^4$.\n\nComplète le tableau de signes de $f'(x)$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: ?{{if:-(1)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: ?{{if:1>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-r}}",
+							"label": "Signe",
+							"message": "Résous l'équation $f'(x)=0$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f=u^4$ avec $u(x)={{eval:a*x-a*r}}$, donc $f'(x)=4\\times{{a;()}}\\times\\left({{eval:a*x-a*r}}\\right)^3$, soit $f'(x)={{eval:4*a}}\\left({{eval:a*x-a*r}}\\right)^3$.",
+					"$\\left({{eval:a*x-a*r}}\\right)^3$ a le signe de ${{eval:a*x-a*r}}$, {{if:a>0|négatif avant ${{r}}$, positif après|positif avant ${{r}}$, négatif après}}. On multiplie par ${{eval:4*a}}$, qui est {{if:a>0|positif|négatif}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f'(x)\n  -inf,{{r}}: {{if:-(1)>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:1>0|+|-}}\n```"
+				]
+			},
+			"hint": "Un cube a le même signe que le nombre élevé au cube. N'oublie pas le facteur $u'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"d": "2",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["-1", "1", "3", "-", "+", "-", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"d": "2",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["3", "1", "3", "-", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "Milieu (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"d": "2",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["-1", "2", "3", "-", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $u'\\left( x \\right)$ s'annule au milieu de $-1$ et $3$ : divise la somme par $2$."
+			}
+		},
+		{
+			"description": "Ordre (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"d": "2",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["-1", "1", "-1", "-", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les valeurs de $x$ se rangent dans l'ordre croissant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"r": "3"
+			},
+			"answers": ["3", "-", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"r": "3"
+			},
+			"answers": ["-3", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous l'équation $f'\\left( x \\right) = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "signes inversés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"r": "3"
+			},
+			"answers": ["3", "+", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

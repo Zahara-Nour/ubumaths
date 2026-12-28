@@ -1,0 +1,298 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-413"
+	},
+	"title": "Choisir la formule pour dériver avec une composée : cas 1",
+	"description": "Réponse : somme.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 40,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut dériver la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^2+\\mathrm{e}^{ {{b}}x }$.\n\nLa première formule à utiliser est :\n\n```choix\nmelanger: non\n- la dérivée d'une somme\n- la dérivée d'un produit\n- la dérivée d'un quotient\n- la dérivée d'une fonction composée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Produit",
+							"message": "La dernière opération n'est pas une multiplication."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient",
+							"message": "La dernière opération n'est pas une division."
+						},
+						{
+							"answer": "3",
+							"label": "Composée",
+							"message": "Il y a bien une composée dans l'expression, mais ce n'est pas la dernière opération."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute ${{a}}x^2$ et $\\mathrm{e}^{ {{b}}x }$ : c'est une somme. L'exponentielle se dérive ensuite comme une composée."
+				]
+			},
+			"hint": "Imagine que tu calcules $f(2)$ : quelle est la dernière opération ?"
+		},
+		{
+			"statement": "On veut dériver la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(x^2+{{a}}\\right)^3-{{b}}x$.\n\nLa première formule à utiliser est :\n\n```choix\nmelanger: non\n- la dérivée d'une somme\n- la dérivée d'un produit\n- la dérivée d'un quotient\n- la dérivée d'une fonction composée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Produit",
+							"message": "La dernière opération n'est pas une multiplication."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient",
+							"message": "La dernière opération n'est pas une division."
+						},
+						{
+							"answer": "3",
+							"label": "Composée",
+							"message": "Il y a bien une composée dans l'expression, mais ce n'est pas la dernière opération."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait ${{b}}x$ en dernier : c'est une somme. La puissance se dérive ensuite comme une composée."
+				]
+			},
+			"hint": "Imagine que tu calcules $f(2)$ : quelle est la dernière opération ?"
+		},
+		{
+			"statement": "On veut dériver la fonction définie sur $\\mathbb{R}$ par $f(x)=\\sqrt{x^2+{{a}}}+{{b}}x$.\n\nLa première formule à utiliser est :\n\n```choix\nmelanger: non\n- la dérivée d'une somme\n- la dérivée d'un produit\n- la dérivée d'un quotient\n- la dérivée d'une fonction composée\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Produit",
+							"message": "La dernière opération n'est pas une multiplication."
+						},
+						{
+							"answer": "2",
+							"label": "Quotient",
+							"message": "La dernière opération n'est pas une division."
+						},
+						{
+							"answer": "3",
+							"label": "Composée",
+							"message": "Il y a bien une composée dans l'expression, mais ce n'est pas la dernière opération."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute ${{b}}x$ en dernier : c'est une somme. La racine carrée se dérive ensuite comme une composée."
+				]
+			},
+			"hint": "Imagine que tu calcules $f(2)$ : quelle est la dernière opération ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération n'est pas une multiplication."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération n'est pas une division."
+			}
+		},
+		{
+			"description": "Composée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a bien une composée dans l'expression, mais ce n'est pas la dernière opération."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération n'est pas une multiplication."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération n'est pas une division."
+			}
+		},
+		{
+			"description": "Composée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a bien une composée dans l'expression, mais ce n'est pas la dernière opération."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération n'est pas une multiplication."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dernière opération n'est pas une division."
+			}
+		},
+		{
+			"description": "Composée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a bien une composée dans l'expression, mais ce n'est pas la dernière opération."
+			}
+		}
+	]
+}

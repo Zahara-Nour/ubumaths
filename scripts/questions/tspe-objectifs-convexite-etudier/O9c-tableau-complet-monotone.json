@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Limites de fonctions",
+		"point": "TSPE-415"
+	},
+	"title": "Dresser un tableau de variations complet d'une fonction composée : cas 3",
+	"description": "Fonction monotone à limites finies.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}} }{ 1+{{b}}\\mathrm{e}^{ -x } }$.\n\nComplète son tableau de variations, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  -inf: ?0, {{if:a>0|bottom|top}}\n  +inf: ?{{a}}, {{if:a>0|top|bottom}}\n  -inf,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $+\\infty$ : en $-\\infty$, $\\mathrm{e}^{ -x }$ tend vers $+\\infty$."
+						},
+						{
+							"answer": "{{if:a>0|-\\infty|+\\infty}}",
+							"label": "Quotient",
+							"message": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $-\\infty$ : en $+\\infty$, $\\mathrm{e}^{ -x }$ tend vers $0$."
+						},
+						{
+							"answer": "{{eval:a/(1+b)}}",
+							"label": "Valeur en 0",
+							"message": "C'est $f(0)$ : en $+\\infty$, $\\mathrm{e}^{ -x }$ tend vers $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{eval:a*b}}\\mathrm{e}^{ -x } }{ \\left(1+{{b}}\\mathrm{e}^{ -x }\\right)^2 }$, toujours {{if:a>0|positif|négatif}}.",
+					"En $-\\infty$, $\\mathrm{e}^{ -x }$ tend vers $+\\infty$, donc $f(x)$ tend vers $0$. En $+\\infty$, $\\mathrm{e}^{ -x }$ tend vers $0$, donc $f(x)$ tend vers ${{a}}$.",
+					"```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: {{if:a>0|+|-}}\n\nvariation: f(x)\n  -inf: 0, {{if:a>0|bottom|top}}\n  +inf: {{a}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive $f$, étudie le signe de $f'(x)$, puis cherche les limites."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}} }{ \\mathrm{e}^{x}+{{d}} }$.\n\nComplète son tableau de variations, limites comprises.\n\n```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: ?{{if:-a>0|+|-}}\n\nvariation: f(x)\n  -inf: ?{{m}}, {{if:-a>0|bottom|top}}\n  +inf: ?0, {{if:-a>0|top|bottom}}\n  -inf,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:m*d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $+\\infty$ : en $-\\infty$, $\\mathrm{e}^{x}$ tend vers $0$."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Dénominateur oublié",
+							"message": "Le dénominateur tend vers ${{d}}$ : il faut diviser."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Côtés échangés",
+							"message": "C'est la limite en $-\\infty$ : en $+\\infty$, $\\mathrm{e}^{x}$ tend vers $+\\infty$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{ {{eval:-a}}\\mathrm{e}^{x} }{ \\left(\\mathrm{e}^{x}+{{d}}\\right)^2 }$, toujours {{if:a>0|négatif|positif}}.",
+					"En $-\\infty$, $\\mathrm{e}^{x}$ tend vers $0$, donc $f(x)$ tend vers ${{m}}$, quotient de ${{a}}$ par ${{d}}$. En $+\\infty$, $\\mathrm{e}^{x}$ tend vers $+\\infty$, donc $f(x)$ tend vers $0$.",
+					"```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: {{if:-a>0|+|-}}\n\nvariation: f(x)\n  -inf: {{m}}, {{if:-a>0|bottom|top}}\n  +inf: 0, {{if:-a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive $f$, étudie le signe de $f'(x)$, puis cherche les limites."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["+", "0", "↗", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["+", "6", "↗", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $+\\infty$ : en $-\\infty$, $\\mathrm{e}^{ -x }$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Quotient (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["+", "-\\infty", "↗", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur qui a une limite infinie, pas le quotient."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["+", "0", "↗", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $-\\infty$ : en $+\\infty$, $\\mathrm{e}^{ -x }$ tend vers $0$."
+			}
+		},
+		{
+			"description": "Valeur en 0 (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2"
+			},
+			"answers": ["+", "0", "↗", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f\\left( 0 \\right)$ : en $+\\infty$, $\\mathrm{e}^{ -x }$ tend vers $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"d": "2",
+				"a": "6"
+			},
+			"answers": ["-", "3", "↘", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Côtés échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"d": "2",
+				"a": "6"
+			},
+			"answers": ["-", "0", "↘", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $+\\infty$ : en $-\\infty$, $\\mathrm{e}^{x}$ tend vers $0$."
+			}
+		},
+		{
+			"description": "Dénominateur oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"d": "2",
+				"a": "6"
+			},
+			"answers": ["-", "6", "↘", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur tend vers $2$ : il faut diviser."
+			}
+		},
+		{
+			"description": "Côtés échangés (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"d": "2",
+				"a": "6"
+			},
+			"answers": ["-", "3", "↘", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite en $-\\infty$ : en $+\\infty$, $\\mathrm{e}^{x}$ tend vers $+\\infty$."
+			}
+		}
+	]
+}

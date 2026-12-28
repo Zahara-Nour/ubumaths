@@ -1,0 +1,200 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > fonctions composées",
+		"point": "TSPE-413"
+	},
+	"title": "Dériver un produit ou un quotient avec une composée : cas 2",
+	"description": "Produit avec une puissance.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=x\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{a}}x{{b;+}}\\right)^{ {{n}} }{{eval:n*a;+}}x\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\left({{a}}x{{b;+}}\\right)^{ {{n}} }+{{n}}x\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "Composée mal dérivée",
+							"message": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=x$ et $u'(x)=1$ ; $v(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$ et $v'(x)={{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
+					"$f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }{{eval:n*a;+}}x\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
+					"On peut factoriser : $f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }\\left({{eval:(n+1)*a}}x{{b;+}}\\right)$."
+				]
+			},
+			"hint": "C'est un produit : applique $(uv)'=u'v+uv'$, sans oublier que l'un des facteurs est une composée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left(x{{c;+}}\\right)\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": ["b != a*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{a}}x{{b;+}}\\right)^{ {{n}} }{{eval:n*a;+}}\\left(x{{c;+}}\\right)\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\left({{a}}x{{b;+}}\\right)^{ {{n}} }+{{n}}\\left(x{{c;+}}\\right)\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }",
+							"label": "Composée mal dérivée",
+							"message": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=x{{c;+}}$ et $u'(x)=1$ ; $v(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }$ et $v'(x)={{eval:n*a}}\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
+					"$f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{n}} }{{eval:n*a;+}}\\left(x{{c;+}}\\right)\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }$.",
+					"On peut factoriser : $f'(x)=\\left({{a}}x{{b;+}}\\right)^{ {{eval:n-1}} }\\left({{eval:(n+1)*a}}x{{eval:b+n*a*c;+}}\\right)$."
+				]
+			},
+			"hint": "C'est un produit : applique $(uv)'=u'v+uv'$, sans oublier que l'un des facteurs est une composée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"n": "4"
+			},
+			"answers": ["\\left(2x-3\\right)^{ 4 }+8x\\left(2x-3\\right)^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"n": "4"
+			},
+			"answers": ["8\\left(2x-3\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Composée mal dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"n": "4"
+			},
+			"answers": ["\\left(2x-3\\right)^{ 4 }+4x\\left(2x-3\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "4"
+			},
+			"answers": ["\\left(2x-3\\right)^{ 4 }+8\\left(x+1\\right)\\left(2x-3\\right)^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "4"
+			},
+			"answers": ["8\\left(2x-3\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Composée mal dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "1",
+				"n": "4"
+			},
+			"answers": ["\\left(2x-3\\right)^{ 4 }+4\\left(x+1\\right)\\left(2x-3\\right)^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur composé est mal dérivé : multiplie par la dérivée de ce qu'il contient."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

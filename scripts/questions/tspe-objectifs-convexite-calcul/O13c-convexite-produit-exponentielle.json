@@ -1,0 +1,208 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-586"
+	},
+	"title": "Étudier la convexité d'une fonction : cas 3",
+	"description": "Produit avec une exponentielle.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 210,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{eval:k*c*x-c*(k*z+2)}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "k",
+					"expression": "-3|-2|2|3"
+				},
+				{
+					"name": "c",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "z",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "n",
+					"expression": "eval:k*c"
+				}
+			],
+			"conditions": ["k*z+2 != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:n>0|[{{z}};+\\infty[|]-\\infty;{{z}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n>0|]-\\infty;{{z}}]|[{{z}};+\\infty[}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						},
+						{
+							"answer": "{{if:n>0|[{{eval:z+1/k}};+\\infty[|]-\\infty;{{eval:z+1/k}}]}}",
+							"label": "Zéro de f′",
+							"message": "C'est la valeur qui annule $f'(x)$ : la convexité se lit sur $f''(x)$."
+						},
+						{
+							"answer": "{{if:n>0|[{{eval:-z}};+\\infty[|]-\\infty;{{eval:-z}}]}}",
+							"label": "Signe de la racine",
+							"message": "$f''(x)$ s'annule en ${{z}}$ : attention au signe."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:n>0|]-\\infty;{{z}}]|[{{z}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n>0|[{{z}};+\\infty[|]-\\infty;{{z}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						},
+						{
+							"answer": "{{if:n>0|]-\\infty;{{eval:z+1/k}}]|[{{eval:z+1/k}};+\\infty[}}",
+							"label": "Zéro de f′",
+							"message": "C'est la valeur qui annule $f'(x)$ : la convexité se lit sur $f''(x)$."
+						},
+						{
+							"answer": "{{if:n>0|]-\\infty;{{eval:-z}}]|[{{eval:-z}};+\\infty[}}",
+							"label": "Signe de la racine",
+							"message": "$f''(x)$ s'annule en ${{z}}$ : attention au signe."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\left({{eval:k^2*c*x-k*c*(k*z+1)}}\\right)\\mathrm{e}^{ {{k}}x }$ et $f''(x)=\\left({{eval:k^3*c*x-k^3*c*z}}\\right)\\mathrm{e}^{ {{k}}x }$.",
+					"L'exponentielle est strictement positive : $f''(x)$ est du signe de ${{eval:k^3*c*x-k^3*c*z}}$, qui s'annule en ${{z}}$.",
+					"$f$ est convexe sur ${{if:n>0|[{{z}};+\\infty[|]-\\infty;{{z}}]}}$ et concave sur ${{if:n>0|]-\\infty;{{z}}]|[{{z}};+\\infty[}}$."
+				]
+			},
+			"hint": "Dérive deux fois, avec l'exponentielle en facteur, puis étudie le signe de l'autre facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"c": "3",
+				"z": "2",
+				"n": "-6"
+			},
+			"answers": ["]-\\infty;2]", "[2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"c": "3",
+				"z": "2",
+				"n": "-6"
+			},
+			"answers": ["[2;+\\infty[", "[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Zéro de f′ (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"c": "3",
+				"z": "2",
+				"n": "-6"
+			},
+			"answers": ["]-\\infty;\\frac{3}{2}]", "[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur qui annule $f'\\left( x \\right)$ : la convexité se lit sur $f''\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe de la racine (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"c": "3",
+				"z": "2",
+				"n": "-6"
+			},
+			"answers": ["]-\\infty;-2]", "[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ s'annule en $2$ : attention au signe."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"c": "3",
+				"z": "2",
+				"n": "-6"
+			},
+			"answers": ["]-\\infty;2]", "]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Zéro de f′ (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"c": "3",
+				"z": "2",
+				"n": "-6"
+			},
+			"answers": ["]-\\infty;2]", "[\\frac{3}{2};+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur qui annule $f'\\left( x \\right)$ : la convexité se lit sur $f''\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe de la racine (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2",
+				"c": "3",
+				"z": "2",
+				"n": "-6"
+			},
+			"answers": ["]-\\infty;2]", "[-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ s'annule en $2$ : attention au signe."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

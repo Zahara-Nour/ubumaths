@@ -1,0 +1,172 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-431"
+	},
+	"title": "Compléter le tableau de signes d'une fonction qui s'annule en α",
+	"description": "À partir des variations et de la solution de f(x) = 0.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true,
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est continue et strictement croissante sur $\\mathbb{R}$. L'équation $f(x)=0$ a une unique solution $\\alpha$ dans $\\mathbb{R}$.\n\nComplète le tableau de signes de $f(x)$.\n\n```variation\nvariable: x\ndomain: -inf, \\alpha, +inf\n\nsign: f(x)\n  -inf,\\alpha: ?-\n  \\alpha: ?z\n  \\alpha,+inf: ?+\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est croissante : pour $x<\\alpha$, $f(x)<f(\\alpha)$, donc $f(x)<0$.",
+					"Pour $x>\\alpha$, $f(x)>f(\\alpha)$, donc $f(x)>0$."
+				]
+			},
+			"hint": "$f(\\alpha)=0$ : que peut-on dire de $f(x)$ quand $x$ est plus petit que $\\alpha$ ?"
+		},
+		{
+			"statement": "La fonction $f$ est continue et strictement décroissante sur $\\mathbb{R}$. L'équation $f(x)=0$ a une unique solution $\\alpha$ dans $\\mathbb{R}$.\n\nComplète le tableau de signes de $f(x)$.\n\n```variation\nvariable: x\ndomain: -inf, \\alpha, +inf\n\nsign: f(x)\n  -inf,\\alpha: ?+\n  \\alpha: ?z\n  \\alpha,+inf: ?-\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est décroissante : pour $x<\\alpha$, $f(x)>f(\\alpha)$, donc $f(x)>0$.",
+					"Pour $x>\\alpha$, $f(x)<f(\\alpha)$, donc $f(x)<0$."
+				]
+			},
+			"hint": "$f(\\alpha)=0$ : que peut-on dire de $f(x)$ quand $x$ est plus petit que $\\alpha$ ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, 1, +inf\n\nvariation: f(x)\n  -inf: -1, top\n  1: -4, bottom\n  +inf: +inf, top\n```\n\nL'équation $f(x)=0$ a une unique solution $\\alpha$ dans $\\mathbb{R}$.\n\nComplète le tableau de signes de $f(x)$.\n\n```variation\nvariable: x\ndomain: -inf, \\alpha, +inf\n\nsign: f(x)\n  -inf,\\alpha: ?-\n  \\alpha: ?z\n  \\alpha,+inf: ?+\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left]-\\infty\\,;1\\right]$, $f(x)$ reste plus petit que $-1$ : $f(x)<0$, et $\\alpha>1$.",
+					"Après $1$, $f$ est croissante et s'annule en $\\alpha$ : $f(x)<0$ avant $\\alpha$, $f(x)>0$ après."
+				]
+			},
+			"hint": "Sur la première flèche, $f(x)$ peut-il être positif ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Même signe des deux côtés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["+", "z", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Même signe des deux côtés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["+", "z", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-", "z", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["+", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Même signe des deux côtés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-", "z", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

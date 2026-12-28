@@ -1,0 +1,112 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Remettre une démonstration dans l'ordre : cas 1",
+	"description": "Sur un intervalle [a ; b].",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer que l'équation $x^3+2x=5$ a une unique solution dans $\\left[1\\,;2\\right]$. On note $f(x)=x^3+2x$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $f$ est dérivable, donc continue, sur $\\left[1\\,;2\\right]$.\n- On peut donc dériver : pour tout $x$ de $\\left[1\\,;2\\right]$, $f'(x)=3x^2+2>0$, donc $f$ est strictement croissante sur $\\left[1\\,;2\\right]$.\n- Comme $f$ est strictement croissante, elle va de $f(1)=3$ à $f(2)=12$ : le nombre $5$ est compris entre ces deux valeurs.\n- D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=5$ a une unique solution dans $\\left[1\\,;2\\right]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Dériver demande d'abord que la fonction soit dérivable ; elle est alors continue.",
+					"Le signe de la dérivée donne la stricte monotonie.",
+					"On situe ensuite la valeur cherchée, puis on conclut avec les trois hypothèses."
+				]
+			},
+			"hint": "Pour lire les valeurs prises par la fonction, il faut connaître ses variations ; pour connaître ses variations, il faut dériver."
+		},
+		{
+			"statement": "On veut démontrer que l'équation $\\dfrac{4}{x}-x=1$ a une unique solution dans $\\left[1\\,;4\\right]$. On note $f(x)=\\dfrac{4}{x}-x$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $f$ est dérivable, donc continue, sur $\\left[1\\,;4\\right]$.\n- On peut donc dériver : pour tout $x$ de $\\left[1\\,;4\\right]$, $f'(x)=-\\dfrac{4}{x^2}-1<0$, donc $f$ est strictement décroissante sur $\\left[1\\,;4\\right]$.\n- Comme $f$ est strictement décroissante, elle va de $f(1)=3$ à $f(4)=-3$ : le nombre $1$ est compris entre ces deux valeurs.\n- D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=1$ a une unique solution dans $\\left[1\\,;4\\right]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Dériver demande d'abord que la fonction soit dérivable ; elle est alors continue.",
+					"Le signe de la dérivée donne la stricte monotonie.",
+					"On situe ensuite la valeur cherchée, puis on conclut avec les trois hypothèses."
+				]
+			},
+			"hint": "Pour lire les valeurs prises par la fonction, il faut connaître ses variations ; pour connaître ses variations, il faut dériver."
+		},
+		{
+			"statement": "On veut démontrer que l'équation $\\mathrm{e}^x+3x=2$ a une unique solution dans $\\left[0\\,;1\\right]$. On note $f(x)=\\mathrm{e}^x+3x$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- $f$ est dérivable, donc continue, sur $\\left[0\\,;1\\right]$.\n- On peut donc dériver : pour tout $x$ de $\\left[0\\,;1\\right]$, $f'(x)=\\mathrm{e}^x+3>0$, donc $f$ est strictement croissante sur $\\left[0\\,;1\\right]$.\n- Comme $f$ est strictement croissante, elle va de $f(0)=1$ à $f(1)=\\mathrm{e}+3$ : le nombre $2$ est compris entre ces deux valeurs.\n- D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=2$ a une unique solution dans $\\left[0\\,;1\\right]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Dériver demande d'abord que la fonction soit dérivable ; elle est alors continue.",
+					"Le signe de la dérivée donne la stricte monotonie.",
+					"On situe ensuite la valeur cherchée, puis on conclut avec les trois hypothèses."
+				]
+			},
+			"hint": "Pour lire les valeurs prises par la fonction, il faut connaître ses variations ; pour connaître ses variations, il faut dériver."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Deux étapes échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

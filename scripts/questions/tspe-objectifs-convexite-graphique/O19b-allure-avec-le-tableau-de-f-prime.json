@@ -1,0 +1,220 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-418"
+	},
+	"title": "Reconnaître l'allure d'une courbe à partir d'un tableau : cas 2",
+	"description": "Tableau de variations de f′.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations de la **dérivée $f'$** d'une fonction $f$ définie sur $\\left[{{eval:h-3}}\\,;{{eval:h+3}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{eval:h-3}}, {{h}}, {{eval:h+3}}\n\nvariation: f'(x)\n  {{eval:h-3}}: {{eval:4*s}}, {{if:s>0|top|bottom}}\n  {{h}}: {{s}}, {{if:s>0|bottom|top}}\n  {{eval:h+3}}: {{eval:4*s}}, {{if:s>0|top|bottom}}\n```\n\nLa courbe qui peut représenter $f$ est :\n\n````choix\n- ```courbe\n  x: {{eval:h-4}} ; {{eval:h+4}}\n  y: -7 ; 7\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^3/9+(x-({{h}}))) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu\n  taille: petite\n  description: Courbe qui {{if:s>0|monte|descend}}, {{if:s>0|tournée vers le bas puis vers le haut|tournée vers le haut puis vers le bas}}.\n  ```\n- ```courbe\n  x: {{eval:h-4}} ; {{eval:h+4}}\n  y: -7 ; 7\n  grille: 1 ; 1\n  f(x) = {{eval:-s}}*((x-({{h}}))^3/9+(x-({{h}}))) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu\n  taille: petite\n  description: Courbe qui {{if:s>0|descend|monte}}, {{if:-s>0|tournée vers le bas puis vers le haut|tournée vers le haut puis vers le bas}}.\n  ```\n- ```courbe\n  x: {{eval:h-4}} ; {{eval:h+4}}\n  y: -7 ; 7\n  grille: 1 ; 1\n  f(x) = {{s}}*(3*(x-({{h}}))-(x-({{h}}))^3/10) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu\n  taille: petite\n  description: Courbe qui {{if:s>0|monte|descend}}, {{if:-s>0|tournée vers le bas puis vers le haut|tournée vers le haut puis vers le bas}}.\n  ```\n- ```courbe\n  x: {{eval:h-4}} ; {{eval:h+4}}\n  y: -7 ; 7\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^3/3-2*(x-({{h}}))) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu\n  taille: petite\n  description: Courbe à deux sommets, {{if:s>0|tournée vers le bas puis vers le haut|tournée vers le haut puis vers le bas}}.\n  ```\n````",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de f′",
+							"message": "$f'(x)$ est toujours {{if:s>0|positif : $f$ est croissante|négatif : $f$ est décroissante}}."
+						},
+						{
+							"answer": "2",
+							"label": "Convexité inversée",
+							"message": "$f'$ est {{if:s>0|décroissante puis croissante|croissante puis décroissante}} : $f$ est {{if:s>0|concave puis convexe|convexe puis concave}}."
+						},
+						{
+							"answer": "3",
+							"label": "Sommets en trop",
+							"message": "$f'(x)$ ne s'annule jamais : la courbe de $f$ n'a pas de sommet."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)$ est toujours {{if:s>0|positif : $f$ est croissante|négatif : $f$ est décroissante}}.",
+					"$f'$ est {{if:s>0|décroissante puis croissante : $f$ est concave puis convexe|croissante puis décroissante : $f$ est convexe puis concave}}."
+				]
+			},
+			"hint": "Le signe de $f'(x)$ donne les variations de $f$ ; les variations de $f'$ donnent sa convexité."
+		},
+		{
+			"statement": "Voici le tableau de variations de la **dérivée $f'$** d'une fonction $f$ définie sur $\\left[{{eval:h-3}}\\,;{{eval:h+3}}\\right]$.\n\n```variation\nvariable: x\ndomain: {{eval:h-3}}, {{h}}, {{eval:h+3}}\n\nvariation: f'(x)\n  {{eval:h-3}}: {{eval:-3*s}}, {{if:s>0|bottom|top}}\n  {{h}}: 0, center\n  {{eval:h+3}}: {{eval:3*s}}, {{if:s>0|top|bottom}}\n```\n\nLa courbe qui peut représenter $f$ est :\n\n````choix\n- ```courbe\n  x: {{eval:h-4}} ; {{eval:h+4}}\n  y: -7 ; 7\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^2/2-2) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu\n  taille: petite\n  description: Courbe tournée vers le {{if:s>0|haut|bas}}, de sommet d'abscisse {{h}}.\n  ```\n- ```courbe\n  x: {{eval:h-4}} ; {{eval:h+4}}\n  y: -7 ; 7\n  grille: 1 ; 1\n  f(x) = {{eval:-s}}*((x-({{h}}))^2/2-2) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu\n  taille: petite\n  description: Courbe tournée vers le {{if:s>0|bas|haut}}, de sommet d'abscisse {{h}}.\n  ```\n- ```courbe\n  x: {{eval:h-4}} ; {{eval:h+4}}\n  y: -7 ; 7\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{eval:h+t}}))^2/2-2) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu\n  taille: petite\n  description: Courbe tournée vers le {{if:s>0|haut|bas}}, de sommet d'abscisse {{eval:h+t}}.\n  ```\n- ```courbe\n  x: {{eval:h-4}} ; {{eval:h+4}}\n  y: -7 ; 7\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^3/9+(x-({{h}}))) sur [{{eval:h-3}} ; {{eval:h+3}}]   bleu\n  taille: petite\n  description: Courbe qui {{if:s>0|monte|descend}} sans sommet.\n  ```\n````",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de f′",
+							"message": "$f'(x)$ est {{if:s>0|négatif puis positif : $f$ est décroissante puis croissante|positif puis négatif : $f$ est croissante puis décroissante}}."
+						},
+						{
+							"answer": "2",
+							"label": "Abscisse du sommet",
+							"message": "$f'(x)$ s'annule en ${{h}}$ : c'est l'abscisse du sommet."
+						},
+						{
+							"answer": "3",
+							"label": "Variations de f′ prises pour celles de f",
+							"message": "C'est $f'$ qui est {{if:s>0|croissante|décroissante}}, pas $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)$ est {{if:s>0|négatif avant ${{h}}$, positif après : $f$ est décroissante puis croissante|positif avant ${{h}}$, négatif après : $f$ est croissante puis décroissante}}.",
+					"$f'$ est {{if:s>0|croissante : $f$ est convexe|décroissante : $f$ est concave}}."
+				]
+			},
+			"hint": "Le signe de $f'(x)$ donne les variations de $f$ ; les variations de $f'$ donnent sa convexité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de f′",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ est toujours positif : $f$ est croissante."
+			}
+		},
+		{
+			"description": "Convexité inversée",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'$ est décroissante puis croissante : $f$ est concave puis convexe."
+			}
+		},
+		{
+			"description": "Sommets en trop",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ ne s'annule jamais : la courbe de $f$ n'a pas de sommet."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de f′",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ est négatif puis positif : $f$ est décroissante puis croissante."
+			}
+		},
+		{
+			"description": "Abscisse du sommet",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( x \\right)$ s'annule en $1$ : c'est l'abscisse du sommet."
+			}
+		},
+		{
+			"description": "Variations de f′ prises pour celles de f",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'$ qui est croissante, pas $f$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

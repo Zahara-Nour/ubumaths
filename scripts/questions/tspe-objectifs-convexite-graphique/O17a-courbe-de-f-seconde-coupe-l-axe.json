@@ -1,0 +1,366 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-590"
+	},
+	"title": "Lire la convexité sur la courbe de f″ : cas 1",
+	"description": "f″ change deux fois de signe.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe de la **dérivée seconde $f''$** d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:p-2}} ; {{eval:q+2}}\ny: -5 ; 5\ngrille: 1 ; 1\ng(x) = {{s}}*(x-({{p}}))*(x-({{q}}))/2   violet   nom=C_{f''}\ntaille: moyenne\ndescription: Parabole tournée vers le {{if:s>0|haut|bas}}, qui coupe l'axe des abscisses en deux points.\n```\n\nLe plus grand intervalle borné sur lequel $f$ est {{if:s>0|concave|convexe}} est $?$\n\nLa courbe de $f$ a deux points d'inflexion. Leurs abscisses, de gauche à droite, sont $x=?$ et $x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-4..1"
+				},
+				{
+					"name": "d",
+					"expression": "3..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{q}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}]",
+							"label": "Partie gauche",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+						},
+						{
+							"answer": "[{{q}};+\\infty[",
+							"label": "Partie droite",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{q}}",
+							"label": "Ordre",
+							"message": "Range les abscisses de gauche à droite."
+						},
+						{
+							"answer": "{{eval:(p+q)/2}}",
+							"label": "Sommet de f″",
+							"message": "C'est l'abscisse du sommet : un point d'inflexion correspond à un changement de signe de $f''(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}",
+							"label": "Ordre",
+							"message": "Range les abscisses de gauche à droite."
+						},
+						{
+							"answer": "{{eval:(p+q)/2}}",
+							"label": "Sommet de f″",
+							"message": "C'est l'abscisse du sommet : un point d'inflexion correspond à un changement de signe de $f''(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre les deux zéros, $f''(x)$ est {{if:s>0|négatif|positif}} ; à l'extérieur, c'est le contraire.",
+					"$f$ est {{if:s>0|concave|convexe}} sur $[{{p}};{{q}}]$. La convexité change en ${{p}}$ et en ${{q}}$ : ce sont les abscisses des points d'inflexion."
+				]
+			},
+			"hint": "La convexité de $f$ se lit sur le signe de $f''(x)$ : regarde la position de la courbe par rapport à l'axe des abscisses."
+		},
+		{
+			"statement": "Voici la courbe de la **dérivée seconde $f''$** d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: -5 ; 5\ngrille: 1 ; 1\ng(x) = {{s}}*((x-({{h}}))^4/8-2)   violet   nom=C_{f''}\ntaille: moyenne\ndescription: Courbe tournée vers le {{if:s>0|haut|bas}}, aplatie autour de son sommet, qui coupe l'axe des abscisses en deux points.\n```\n\nLe plus grand intervalle borné sur lequel $f$ est {{if:s>0|concave|convexe}} est $?$\n\nLa courbe de $f$ a deux points d'inflexion. Leurs abscisses, de gauche à droite, sont $x=?$ et $x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{eval:h-2}};{{eval:h+2}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{eval:h-2}}]",
+							"label": "Partie gauche",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+						},
+						{
+							"answer": "[{{eval:h+2}};+\\infty[",
+							"label": "Partie droite",
+							"message": "C'est l'autre intervalle : $f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{eval:h-2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h+2}}",
+							"label": "Ordre",
+							"message": "Range les abscisses de gauche à droite."
+						},
+						{
+							"answer": "{{h}}",
+							"label": "Sommet de f″",
+							"message": "C'est l'abscisse du sommet : un point d'inflexion correspond à un changement de signe de $f''(x)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:h+2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h-2}}",
+							"label": "Ordre",
+							"message": "Range les abscisses de gauche à droite."
+						},
+						{
+							"answer": "{{h}}",
+							"label": "Sommet de f″",
+							"message": "C'est l'abscisse du sommet : un point d'inflexion correspond à un changement de signe de $f''(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre les deux zéros, $f''(x)$ est {{if:s>0|négatif|positif}} ; à l'extérieur, c'est le contraire.",
+					"$f$ est {{if:s>0|concave|convexe}} sur $[{{eval:h-2}};{{eval:h+2}}]$. La convexité change en ${{eval:h-2}}$ et en ${{eval:h+2}}$ : ce sont les abscisses des points d'inflexion."
+				]
+			},
+			"hint": "La convexité de $f$ se lit sur le signe de $f''(x)$ : regarde la position de la courbe par rapport à l'axe des abscisses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"d": "4",
+				"q": "3"
+			},
+			"answers": ["[-1;3]", "-1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie gauche (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"d": "4",
+				"q": "3"
+			},
+			"answers": ["]-\\infty;-1]", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f''\\left( x \\right)$ est positif, concave quand $f''\\left( x \\right)$ est négatif."
+			}
+		},
+		{
+			"description": "Partie droite (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"d": "4",
+				"q": "3"
+			},
+			"answers": ["[3;+\\infty[", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f''\\left( x \\right)$ est positif, concave quand $f''\\left( x \\right)$ est négatif."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"d": "4",
+				"q": "3"
+			},
+			"answers": ["[-1;3]", "3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les abscisses de gauche à droite."
+			}
+		},
+		{
+			"description": "Sommet de f″ (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"d": "4",
+				"q": "3"
+			},
+			"answers": ["[-1;3]", "1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse du sommet : un point d'inflexion correspond à un changement de signe de $f''\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Ordre (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"d": "4",
+				"q": "3"
+			},
+			"answers": ["[-1;3]", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les abscisses de gauche à droite."
+			}
+		},
+		{
+			"description": "Sommet de f″ (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "-1",
+				"d": "4",
+				"q": "3"
+			},
+			"answers": ["[-1;3]", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse du sommet : un point d'inflexion correspond à un changement de signe de $f''\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "-1", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie gauche (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["]-\\infty;-1]", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f''\\left( x \\right)$ est positif, concave quand $f''\\left( x \\right)$ est négatif."
+			}
+		},
+		{
+			"description": "Partie droite (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[3;+\\infty[", "-1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : $f$ est convexe quand $f''\\left( x \\right)$ est positif, concave quand $f''\\left( x \\right)$ est négatif."
+			}
+		},
+		{
+			"description": "Ordre (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les abscisses de gauche à droite."
+			}
+		},
+		{
+			"description": "Sommet de f″ (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "1", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse du sommet : un point d'inflexion correspond à un changement de signe de $f''\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Ordre (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "-1", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range les abscisses de gauche à droite."
+			}
+		},
+		{
+			"description": "Sommet de f″ (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[-1;3]", "-1", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse du sommet : un point d'inflexion correspond à un changement de signe de $f''\\left( x \\right)$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

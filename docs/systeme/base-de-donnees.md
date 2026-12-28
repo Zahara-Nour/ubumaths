@@ -260,7 +260,7 @@ Accès :
 - **Création de profil** : par le serveur seulement (policy passée `TO service_role`, `20261001200000`).
 
 **Avatar** (migration `20261106164739`, boutique d'avatars) : `profiles.avatar_url` est l'image
-affichée partout, sauf une photo Google (écartée à l'affichage depuis le 2026-12-28) ; `google_avatar_url` garde la photo Google (recopiée par le trigger
+affichée partout, sauf une photo Google (écartée à l'affichage depuis le 2026-12-28 ; liens des élèves effacés par `20261228130154`) ; `google_avatar_url` garde la photo Google (recopiée par le trigger
 `keep_google_avatar_url_trg` quand une photo `https://lh3.googleusercontent.com/…` arrive dans
 `avatar_url` sans avatar porté, et par `handle_new_user`, qui n'accepte que ces adresses) ;
 `worn_avatar` est la clé de l'avatar de la boutique porté (clé composée vers `student_avatars` du
@@ -283,6 +283,13 @@ de [CONTEXT.md](../../CONTEXT.md#les-personnes-et-les-frontières). Toute mesure
 de là (`where student_id in (select student_id from public.active_student_ids())`), jamais de
 `profiles` entier : il mêle les comptes des années passées (adhésions archivées au passage
 d'année), les élèves hors-classe et les élèves de test. `security invoker`, exécution réservée à `service_role` (scripts serveur) et à `supabase_read_only_user` (l'outil Supabase en lecture seule, qui lit déjà toutes les tables ; migration `20261112154105`) — 42501 pour `anon` et `authenticated`. Test : `tests/integration/eleves-actifs.test.ts`.
+
+**Notes de cours** (migration `20261228112949`, ADR 0061) : `class_note_folders` (une classe ↔ un
+dossier Google Drive, unique dans les deux sens) et `class_note_hidden_files` (notes masquées,
+effacées avec l'association). Lues et écrites par le prof et l'admin seulement ; l'élève passe par le
+serveur, qui vérifie son inscription active. Les PDF ne sont pas en base. Test :
+`tests/integration/notes-de-cours-dossiers.test.ts`. Voir
+[cours-et-chapitres.md § Notes de cours](cours-et-chapitres.md#notes-de-cours-google-drive).
 
 **Cours particuliers** (migration `20261124224822`, chantier `invitation-cours-particulier`) :
 `schools.is_private_lessons` marque l'école des cours particuliers (Akadada), une seule au plus

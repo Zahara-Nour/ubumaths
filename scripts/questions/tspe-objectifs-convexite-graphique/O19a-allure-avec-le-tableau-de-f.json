@@ -1,0 +1,251 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-418"
+	},
+	"title": "Reconnaître l'allure d'une courbe à partir d'un tableau : cas 1",
+	"description": "Tableau de variations de f.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ dérivable sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nvariation: f(x)\n  -inf: {{if:-s>0|+inf|-inf}}, {{if:s>0|bottom|top}}\n  {{p}}: {{eval:2*s}}, {{if:s>0|top|bottom}}\n  {{q}}: {{eval:-2*s}}, {{if:s>0|bottom|top}}\n  +inf: {{if:s>0|+inf|-inf}}, {{if:s>0|top|bottom}}\n```\n\nLa courbe qui peut représenter $f$ est :\n\n````choix\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^3-12*(x-({{h}})))/8   bleu\n  taille: petite\n  description: Sommets d'abscisses {{p}} et {{q}} ; la courbe {{if:s>0|monte, descend, puis monte|descend, monte, puis descend}}.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{eval:-s}}*((x-({{h}}))^3-12*(x-({{h}})))/8   bleu\n  taille: petite\n  description: Sommets d'abscisses {{p}} et {{q}} ; la courbe {{if:s>0|descend, monte, puis descend|monte, descend, puis monte}}.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{eval:h+2*t}}))^3-12*(x-({{eval:h+2*t}})))/8   bleu\n  taille: petite\n  description: Sommets d'abscisses {{eval:p+2*t}} et {{eval:q+2*t}} ; la courbe {{if:s>0|monte, descend, puis monte|descend, monte, puis descend}}.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^3-12*(x-({{h}})))/8+({{eval:2*t}})   bleu\n  taille: petite\n  description: Sommets d'abscisses {{p}} et {{q}}, d'ordonnées {{eval:2*s+2*t}} et {{eval:-2*s+2*t}}.\n  ```\n````",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:h-2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:h+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens de variation",
+							"message": "Regarde le sens des flèches du tableau, de gauche à droite."
+						},
+						{
+							"answer": "2",
+							"label": "Abscisses des sommets",
+							"message": "Les sommets doivent avoir pour abscisses ${{p}}$ et ${{q}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Ordonnées des sommets",
+							"message": "Les sommets doivent avoir pour ordonnées ${{eval:2*s}}$ et ${{eval:-2*s}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe a deux sommets, de coordonnées $({{p}}\\,;{{eval:2*s}})$ et $({{q}}\\,;{{eval:-2*s}})$, et elle {{if:s>0|monte, descend, puis monte|descend, monte, puis descend}}."
+				]
+			},
+			"hint": "Place les sommets : leur abscisse est sur la ligne de $x$, leur ordonnée sur la ligne de $f(x)$."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ dérivable sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{h}}, +inf\n\nvariation: f(x)\n  -inf: {{k}}, {{if:s>0|bottom|top}}\n  {{h}}: {{eval:k+4*s}}, {{if:s>0|top|bottom}}\n  +inf: {{k}}, {{if:s>0|bottom|top}}\n```\n\nLa courbe qui peut représenter $f$ est :\n\n````choix\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{k}}+{{eval:4*s}}*exp(-(x-({{h}}))^2/2)   bleu\n  taille: petite\n  description: Courbe en cloche{{if:s>0|| renversée}} de sommet d'abscisse {{h}}, qui se rapproche d'une droite horizontale sur les bords.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{eval:k+4*s}}+({{eval:-s}})*(x-({{h}}))^2/2   bleu\n  taille: petite\n  description: Parabole de sommet d'abscisse {{h}}.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{k}}+{{eval:4*s}}*exp(-(x-({{eval:h+2*t}}))^2/2)   bleu\n  taille: petite\n  description: Courbe en cloche{{if:s>0|| renversée}} de sommet d'abscisse {{eval:h+2*t}}.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{k}}+{{eval:-4*s}}*exp(-(x-({{h}}))^2/2)   bleu\n  taille: petite\n  description: Courbe en cloche{{if:s>0| renversée|}} de sommet d'abscisse {{h}}.\n  ```\n````",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				},
+				{
+					"name": "k",
+					"expression": "-1|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Limites",
+							"message": "En l'infini, $f(x)$ tend vers ${{k}}$ : la courbe doit se rapprocher d'une droite horizontale."
+						},
+						{
+							"answer": "2",
+							"label": "Abscisse du sommet",
+							"message": "Le sommet doit avoir pour abscisse ${{h}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Sens de variation",
+							"message": "Regarde le sens des flèches du tableau, de gauche à droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le sommet a pour coordonnées $({{h}}\\,;{{eval:k+4*s}})$ : c'est un {{if:s>0|maximum|minimum}}.",
+					"En l'infini, la courbe se rapproche de la droite d'équation $y={{k}}$."
+				]
+			},
+			"hint": "Regarde le sommet, puis ce que devient la courbe sur les bords."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des flèches du tableau, de gauche à droite."
+			}
+		},
+		{
+			"description": "Abscisses des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommets doivent avoir pour abscisses $-1$ et $3$."
+			}
+		},
+		{
+			"description": "Ordonnées des sommets",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommets doivent avoir pour ordonnées $2$ et $-2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1",
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limites",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1",
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En l'infini, $f\\left( x \\right)$ tend vers $1$ : la courbe doit se rapprocher d'une droite horizontale."
+			}
+		},
+		{
+			"description": "Abscisse du sommet",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1",
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sommet doit avoir pour abscisse $1$."
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1",
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens des flèches du tableau, de gauche à droite."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

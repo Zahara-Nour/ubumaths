@@ -1,0 +1,127 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > dérivée seconde",
+		"point": "TSPE-409"
+	},
+	"title": "Calculer une dérivée seconde : cas 2",
+	"description": "Fonction de la forme (ax + b)e^(kx).",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{ {{k}}x }$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "-3|-2|2|3"
+				}
+			],
+			"conditions": ["a+b*k != 0", "2*a+b*k != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{eval:a*k^2}}x{{eval:2*a*k+b*k^2;+}}\\right)\\mathrm{e}^{ {{k}}x }",
+					"expectedErrors": [
+						{
+							"answer": "\\left({{eval:a*k}}x{{eval:a+b*k;+}}\\right)\\mathrm{e}^{ {{k}}x }",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{eval:a*k^2}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Produit des dérivées",
+							"message": "À chaque étape, c'est un produit : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\left({{eval:a*k^2}}x{{eval:a*k+b*k^2;+}}\\right)\\mathrm{e}^{ {{k}}x }",
+							"label": "Terme oublié",
+							"message": "Dans la seconde dérivation, dérive aussi ${{eval:a*k}}x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\mathrm{e}^{ {{k}}x }{{k;+}}\\left({{a}}x{{b;+}}\\right)\\mathrm{e}^{ {{k}}x }$, soit $f'(x)=\\left({{eval:a*k}}x{{eval:a+b*k;+}}\\right)\\mathrm{e}^{ {{k}}x }$.",
+					"On dérive encore ce produit : $f''(x)={{eval:a*k}}\\mathrm{e}^{ {{k}}x }{{k;+}}\\left({{eval:a*k}}x{{eval:a+b*k;+}}\\right)\\mathrm{e}^{ {{k}}x }$, soit $f''(x)=\\left({{eval:a*k^2}}x{{eval:2*a*k+b*k^2;+}}\\right)\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "À chaque étape, dérive un produit, puis mets l'exponentielle en facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-3"
+			},
+			"answers": ["\\left(18x-3\\right)\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-3"
+			},
+			"answers": ["\\left(-6x-1\\right)\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-3"
+			},
+			"answers": ["18\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À chaque étape, c'est un produit : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-3"
+			},
+			"answers": ["\\left(18x+3\\right)\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans la seconde dérivation, dérive aussi $-6 x$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

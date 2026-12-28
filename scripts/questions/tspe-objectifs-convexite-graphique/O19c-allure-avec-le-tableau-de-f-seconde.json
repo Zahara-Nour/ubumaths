@@ -1,0 +1,236 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-418"
+	},
+	"title": "Reconnaître l'allure d'une courbe à partir d'un tableau : cas 3",
+	"description": "Tableau de signes de f″.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de signes de la **dérivée seconde** $f''(x)$ d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{h}}, +inf\n\nsign: f''(x)\n  -inf,{{h}}: {{if:-s>0|+|-}}\n  {{h}}: z\n  {{h}},+inf: {{if:s>0|+|-}}\n```\n\nLa courbe qui peut représenter $f$ est :\n\n````choix\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^3-12*(x-({{h}})))/8   bleu\n  taille: petite\n  description: Courbe {{if:s>0|tournée vers le bas puis vers le haut|tournée vers le haut puis vers le bas}}, changement en {{h}}.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{eval:-s}}*((x-({{h}}))^3-12*(x-({{h}})))/8   bleu\n  taille: petite\n  description: Courbe {{if:-s>0|tournée vers le bas puis vers le haut|tournée vers le haut puis vers le bas}}, changement en {{h}}.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{eval:h+2*t}}))^3-12*(x-({{eval:h+2*t}})))/8   bleu\n  taille: petite\n  description: Courbe {{if:s>0|tournée vers le bas puis vers le haut|tournée vers le haut puis vers le bas}}, changement en {{eval:h+2*t}}.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^2/2-3)   bleu\n  taille: petite\n  description: Courbe tournée vers le {{if:s>0|haut|bas}}, de sommet d'abscisse {{h}}.\n  ```\n````",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "t",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Convexité inversée",
+							"message": "$f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Abscisse du point d'inflexion",
+							"message": "$f''(x)$ change de signe en ${{h}}$ : c'est l'abscisse du point d'inflexion."
+						},
+						{
+							"answer": "3",
+							"label": "Signe de f″ pris pour celui de f′",
+							"message": "C'est le signe de $f''(x)$, pas celui de $f'(x)$ : il donne la convexité, pas les variations."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)$ est {{if:s>0|négatif avant ${{h}}$, positif après : $f$ est concave puis convexe|positif avant ${{h}}$, négatif après : $f$ est convexe puis concave}}.",
+					"La courbe a un point d'inflexion d'abscisse ${{h}}$."
+				]
+			},
+			"hint": "$f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+		},
+		{
+			"statement": "Voici le tableau de signes de la **dérivée seconde** $f''(x)$ d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f''(x)\n  -inf,{{p}}: {{if:s>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:-s>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:s>0|+|-}}\n```\n\nLa courbe qui peut représenter $f$ est :\n\n````choix\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^4/24-(x-({{h}}))^2+3)   bleu\n  taille: petite\n  description: Courbe à trois sommets, tournée vers le {{if:s>0|bas|haut}} au milieu.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{eval:-s}}*((x-({{h}}))^4/24-(x-({{h}}))^2+3)   bleu\n  taille: petite\n  description: Courbe à trois sommets, tournée vers le {{if:s>0|haut|bas}} au milieu.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^3-12*(x-({{h}})))/8   bleu\n  taille: petite\n  description: Courbe à deux sommets, {{if:s>0|tournée vers le bas puis vers le haut|tournée vers le haut puis vers le bas}}.\n  ```\n- ```courbe\n  x: {{eval:h-5}} ; {{eval:h+5}}\n  y: -6 ; 6\n  grille: 1 ; 1\n  f(x) = {{s}}*((x-({{h}}))^2/2-3)   bleu\n  taille: petite\n  description: Courbe à un sommet, tournée vers le {{if:s>0|haut|bas}}.\n  ```\n````",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:h-2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:h+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Convexité inversée",
+							"message": "$f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Un seul point d'inflexion",
+							"message": "$f''(x)$ change deux fois de signe : la courbe doit avoir deux points d'inflexion."
+						},
+						{
+							"answer": "3",
+							"label": "Aucun point d'inflexion",
+							"message": "$f''(x)$ change deux fois de signe : la courbe doit avoir deux points d'inflexion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est {{if:s>0|convexe, puis concave entre ${{p}}$ et ${{q}}$, puis convexe|concave, puis convexe entre ${{p}}$ et ${{q}}$, puis concave}}.",
+					"La courbe a deux points d'inflexion, d'abscisses ${{p}}$ et ${{q}}$."
+				]
+			},
+			"hint": "$f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Convexité inversée",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est convexe quand $f''\\left( x \\right)$ est positif, concave quand $f''\\left( x \\right)$ est négatif."
+			}
+		},
+		{
+			"description": "Abscisse du point d'inflexion",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ change de signe en $1$ : c'est l'abscisse du point d'inflexion."
+			}
+		},
+		{
+			"description": "Signe de f″ pris pour celui de f′",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"t": "1",
+				"h": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le signe de $f''\\left( x \\right)$, pas celui de $f'\\left( x \\right)$ : il donne la convexité, pas les variations."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Convexité inversée",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est convexe quand $f''\\left( x \\right)$ est positif, concave quand $f''\\left( x \\right)$ est négatif."
+			}
+		},
+		{
+			"description": "Un seul point d'inflexion",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ change deux fois de signe : la courbe doit avoir deux points d'inflexion."
+			}
+		},
+		{
+			"description": "Aucun point d'inflexion",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1",
+				"p": "-1",
+				"q": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ change deux fois de signe : la courbe doit avoir deux points d'inflexion."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

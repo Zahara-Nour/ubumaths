@@ -1,0 +1,171 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > point fixe",
+		"point": "TSPE-427"
+	},
+	"title": "Trouver la limite de f(uₙ) : cas 2",
+	"description": "Cosinus ou sinus d'un quotient.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n=\\dfrac{\\pi n{{b;+}} }{ {{k}}n+1}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}\\cos(u_n)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|4|6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==2|0|{{if:k==3|\\frac{1}{2}|{{if:k==4|\\frac{\\sqrt{2}}{2}|\\frac{\\sqrt{3}}{2}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{ {{k}} }",
+							"label": "Limite de uₙ",
+							"message": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+						},
+						{
+							"answer": "{{if:k==2|1|{{if:k==3|\\frac{\\sqrt{3}}{2}|{{if:k==4|\\frac{\\sqrt{2}}{2}|\\frac{1}{2}}}}}}}",
+							"label": "Cosinus et sinus échangés",
+							"message": "C'est le sinus de $\\dfrac{\\pi}{ {{k}} }$ : on demande le cosinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac{\\pi}{ {{k}} }$.",
+					"La fonction cosinus est continue en $\\dfrac{\\pi}{ {{k}} }$ : $\\displaystyle\\lim_{n\\to+\\infty}\\cos(u_n)=\\cos\\left(\\dfrac{\\pi}{ {{k}} }\\right)={{if:k==2|0|{{if:k==3|\\frac{1}{2}|{{if:k==4|\\frac{\\sqrt{2}}{2}|\\frac{\\sqrt{3}}{2}}}}}}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de $u_n$, puis applique la fonction, qui est continue."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n=\\dfrac{\\pi n{{b;+}} }{ {{k}}n+1}$.\n\n$\\displaystyle\\lim_{n\\to+\\infty}\\sin(u_n)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|4|6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k==2|1|{{if:k==3|\\frac{\\sqrt{3}}{2}|{{if:k==4|\\frac{\\sqrt{2}}{2}|\\frac{1}{2}}}}}}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{ {{k}} }",
+							"label": "Limite de uₙ",
+							"message": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+						},
+						{
+							"answer": "{{if:k==2|0|{{if:k==3|\\frac{1}{2}|{{if:k==4|\\frac{\\sqrt{2}}{2}|\\frac{\\sqrt{3}}{2}}}}}}}",
+							"label": "Cosinus et sinus échangés",
+							"message": "C'est le cosinus de $\\dfrac{\\pi}{ {{k}} }$ : on demande le sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\lim_{n\\to+\\infty}u_n=\\dfrac{\\pi}{ {{k}} }$.",
+					"La fonction sinus est continue en $\\dfrac{\\pi}{ {{k}} }$ : $\\displaystyle\\lim_{n\\to+\\infty}\\sin(u_n)=\\sin\\left(\\dfrac{\\pi}{ {{k}} }\\right)={{if:k==2|1|{{if:k==3|\\frac{\\sqrt{3}}{2}|{{if:k==4|\\frac{\\sqrt{2}}{2}|\\frac{1}{2}}}}}}}$."
+				]
+			},
+			"hint": "Cherche d'abord la limite de $u_n$, puis applique la fonction, qui est continue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de uₙ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{\\pi}{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+			}
+		},
+		{
+			"description": "Cosinus et sinus échangés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{\\sqrt{3}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le sinus de $\\dfrac{\\pi}{ 3 }$ : on demande le cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{\\sqrt{3}}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite de uₙ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{\\pi}{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la limite de $u_n$ : il reste à appliquer la fonction."
+			}
+		},
+		{
+			"description": "Cosinus et sinus échangés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"b": "5"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus de $\\dfrac{\\pi}{ 3 }$ : on demande le sinus."
+			}
+		}
+	]
+}

@@ -30,7 +30,7 @@
 	import MySelect from '#lib/components/MySelect.svelte';
 	import MyCheckbox from '#lib/components/MyCheckbox.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
-	import { CourseShareLinkCard } from '#lib/components/cours/teacher/index.ts';
+	import { ClassNotesCard, CourseShareLinkCard } from '#lib/components/cours/teacher/index.ts';
 	import { CHAPTER_ICONS } from '#lib/types/chapters.ts';
 	import {
 		Plus,
@@ -145,6 +145,12 @@
 				toaster.success('Visibilité mise à jour');
 			} else if (form.action === 'shareCourseLink') {
 				toaster.success('Lien du cours prêt');
+			} else if (form.action === 'linkNotesFolder') {
+				toaster.success('Dossier associé');
+			} else if (form.action === 'unlinkNotesFolder') {
+				toaster.success('Dossier dissocié');
+			} else if (form.action === 'setNoteHidden') {
+				toaster.success('Note mise à jour');
 			} else if (form.action === 'revokeCourseLink') {
 				toaster.success('Lien du cours révoqué');
 			} else if (form.action === 'instantiateFromTemplate') {
@@ -282,6 +288,15 @@
 		expiresAt={data.courseShareToken?.expires_at ?? null}
 		accessCount={data.courseShareToken?.access_count ?? 0}
 	/>
+
+	{#key data.classData.id}
+		<ClassNotesCard
+			classId={data.classData.id}
+			studentCount={data.students.length}
+			folderName={data.noteFolderName}
+			notes={data.classNotes}
+		/>
+	{/key}
 
 	<!-- Loading state -->
 	{#if isNavigating}

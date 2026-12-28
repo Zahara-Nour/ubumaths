@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-586"
+	},
+	"title": "Étudier la convexité d'une fonction : cas 1",
+	"description": "Polynôme de degré 3.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:a*x^3-3*a*r*x^2+c*x+d}}$.\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						},
+						{
+							"answer": "{{if:a>0|[{{eval:-r}};+\\infty[|]-\\infty;{{eval:-r}}]}}",
+							"label": "Signe de la racine",
+							"message": "$f''(x)$ s'annule en ${{r}}$ : attention au signe."
+						},
+						{
+							"answer": "{{if:a>0|[{{eval:2*r}};+\\infty[|]-\\infty;{{eval:2*r}}]}}",
+							"label": "Terme en x²",
+							"message": "La dérivée de ${{eval:-3*a*r}}x^2$ est ${{eval:-6*a*r}}x$, puis ${{eval:-6*a*r}}$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:a>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:-r}}]|[{{eval:-r}};+\\infty[}}",
+							"label": "Signe de la racine",
+							"message": "$f''(x)$ s'annule en ${{r}}$ : attention au signe."
+						},
+						{
+							"answer": "{{if:a>0|]-\\infty;{{eval:2*r}}]|[{{eval:2*r}};+\\infty[}}",
+							"label": "Terme en x²",
+							"message": "La dérivée de ${{eval:-3*a*r}}x^2$ est ${{eval:-6*a*r}}x$, puis ${{eval:-6*a*r}}$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:3*a*x^2-6*a*r*x+c}}$ et $f''(x)={{eval:6*a*x-6*a*r}}$, qui s'annule en ${{r}}$.",
+					"$f''(x)$ est {{if:a>0|négatif avant ${{r}}$, positif après|positif avant ${{r}}$, négatif après}} : $f$ est convexe sur ${{if:a>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}$ et concave sur ${{if:a>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}$."
+				]
+			},
+			"hint": "Calcule $f''(x)$, puis étudie son signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["]-\\infty;3]", "[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["[3;+\\infty[", "[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Signe de la racine (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["]-\\infty;-3]", "[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ s'annule en $3$ : attention au signe."
+			}
+		},
+		{
+			"description": "Terme en x² (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["]-\\infty;6]", "[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $18 x^2$ est $36 x$, puis $36$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["]-\\infty;3]", "]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Signe de la racine (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["]-\\infty;3]", "[-3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ s'annule en $3$ : attention au signe."
+			}
+		},
+		{
+			"description": "Terme en x² (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"r": "3",
+				"c": "1",
+				"d": "5"
+			},
+			"answers": ["]-\\infty;3]", "[6;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $18 x^2$ est $36 x$, puis $36$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

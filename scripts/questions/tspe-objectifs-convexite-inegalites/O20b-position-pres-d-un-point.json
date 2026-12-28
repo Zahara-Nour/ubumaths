@@ -1,0 +1,279 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-411"
+	},
+	"title": "Situer une courbe par rapport à ses tangentes et à ses sécantes : cas 2",
+	"description": "Près d'un point, qui peut être un point d'inflexion.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$. Voici le tableau de signes de $f''(x)$.\n\n```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f''(x)\n  -inf,{{r}}: {{if:-w>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:w>0|+|-}}\n```\n\nPrès du point $A$ d'abscisse ${{a}}$, la courbe de $f$ est :\n\n```choix\n- {{if:w*t>0|au-dessus|en dessous}} de sa tangente en $A$\n- {{if:w*t>0|en dessous|au-dessus}} de sa tangente en $A$\n- d'un côté de sa tangente avant $A$, de l'autre côté après\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-3..3"
+				},
+				{
+					"name": "t",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "a",
+					"expression": "eval:r+t"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position inversée",
+							"message": "Convexe : au-dessus des tangentes. Concave : en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Point d'inflexion",
+							"message": "$f''(x)$ ne change pas de signe en ${{a}}$ : la courbe ne traverse pas sa tangente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Près de ${{a}}$, $f''(x)$ est {{if:w*t>0|positif : $f$ y est convexe, et la courbe est au-dessus de sa tangente|négatif : $f$ y est concave, et la courbe est en dessous de sa tangente}}."
+				]
+			},
+			"hint": "Regarde le signe de $f''(x)$ juste avant et juste après ${{a}}$."
+		},
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$. Voici le tableau de signes de $f''(x)$.\n\n```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f''(x)\n  -inf,{{r}}: {{if:-w>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:w>0|+|-}}\n```\n\nPrès du point $A$ d'abscisse ${{a}}$, la courbe de $f$ est :\n\n```choix\n- d'un côté de sa tangente avant $A$, de l'autre côté après\n- au-dessus de sa tangente en $A$, avant et après $A$\n- en dessous de sa tangente en $A$, avant et après $A$\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "-5..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:r"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Point d'inflexion",
+							"message": "$f''(x)$ change de signe en ${{a}}$ : la courbe traverse sa tangente."
+						},
+						{
+							"answer": "2",
+							"label": "Point d'inflexion",
+							"message": "$f''(x)$ change de signe en ${{a}}$ : la courbe traverse sa tangente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)$ change de signe en ${{a}}$ : $A$ est un point d'inflexion, et la courbe y traverse sa tangente."
+				]
+			},
+			"hint": "Regarde le signe de $f''(x)$ juste avant et juste après ${{a}}$."
+		},
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$. Voici le tableau de signes de $f''(x)$.\n\n```variation\nvariable: x\ndomain: -inf, {{a}}, {{q}}, +inf\n\nsign: f''(x)\n  -inf,{{a}}: {{if:w>0|+|-}}\n  {{a}}: z\n  {{a}},{{q}}: {{if:w>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:-w>0|+|-}}\n```\n\nPrès du point $A$ d'abscisse ${{a}}$, la courbe de $f$ est :\n\n```choix\n- {{if:w>0|au-dessus|en dessous}} de sa tangente en $A$\n- {{if:w>0|en dessous|au-dessus}} de sa tangente en $A$\n- d'un côté de sa tangente avant $A$, de l'autre côté après\n```",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "a",
+					"expression": "-5..1"
+				},
+				{
+					"name": "d",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "eval:a+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Position inversée",
+							"message": "Convexe : au-dessus des tangentes. Concave : en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Point d'inflexion",
+							"message": "$f''(x)$ ne change pas de signe en ${{a}}$ : la courbe ne traverse pas sa tangente."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{a}}$, $f''(x)$ s'annule sans changer de signe. Près de ${{a}}$, $f''(x)$ est {{if:w>0|positif : $f$ y est convexe, et la courbe est au-dessus de sa tangente|négatif : $f$ y est concave, et la courbe est en dessous de sa tangente}}."
+				]
+			},
+			"hint": "Regarde le signe de $f''(x)$ juste avant et juste après ${{a}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"t": "-2",
+				"a": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position inversée",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"t": "-2",
+				"a": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convexe : au-dessus des tangentes. Concave : en dessous."
+			}
+		},
+		{
+			"description": "Point d'inflexion",
+			"variationIndex": 0,
+			"variables": {
+				"w": "1",
+				"r": "1",
+				"t": "-2",
+				"a": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ ne change pas de signe en $-1$ : la courbe ne traverse pas sa tangente."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "2",
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point d'inflexion",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "2",
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ change de signe en $2$ : la courbe traverse sa tangente."
+			}
+		},
+		{
+			"description": "Point d'inflexion",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"r": "2",
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ change de signe en $2$ : la courbe traverse sa tangente."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"a": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Position inversée",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"a": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convexe : au-dessus des tangentes. Concave : en dessous."
+			}
+		},
+		{
+			"description": "Point d'inflexion",
+			"variationIndex": 2,
+			"variables": {
+				"w": "-1",
+				"a": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f''\\left( x \\right)$ ne change pas de signe en $-1$ : la courbe ne traverse pas sa tangente."
+			}
+		}
+	]
+}

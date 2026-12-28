@@ -1,0 +1,319 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-428"
+	},
+	"title": "Dire si une équation a forcément une solution : cas 3",
+	"description": "Fonction qui n'est pas continue.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ est définie sur $\\left[{{a}}\\,;{{b}}\\right]$, mais elle n'est pas continue. On sait que $f({{a}})={{y}}$ et $f({{b}})={{z}}$.\n\nL'équation $f(x)={{k}}$ :\n\n```choix\nmelanger: non\n- a exactement une solution dans $\\left[{{a}}\\,;{{b}}\\right]$\n- a au moins une solution dans $\\left[{{a}}\\,;{{b}}\\right]$, mais on ne peut pas dire combien\n- n'a aucune solution dans $\\left[{{a}}\\,;{{b}}\\right]$\n- peut avoir ou non une solution dans $\\left[{{a}}\\,;{{b}}\\right]$ : on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..0"
+				},
+				{
+					"name": "l",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+l"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y",
+					"expression": "eval:k-w*p"
+				},
+				{
+					"name": "z",
+					"expression": "eval:k+w*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Exactement une",
+							"message": "Sans la continuité, la courbe peut sauter par-dessus la valeur ${{k}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Au moins une",
+							"message": "Sans la continuité, la courbe peut sauter par-dessus la valeur ${{k}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune solution",
+							"message": "${{k}}$ est compris entre $f({{a}})$ et $f({{b}})$ : rien n'empêche $f$ de prendre cette valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ n'est pas continue : le théorème des valeurs intermédiaires ne s'applique pas.",
+					"Sans la continuité, la courbe peut sauter par-dessus la valeur ${{k}}$. Elle peut aussi y passer."
+				]
+			},
+			"hint": "Trois questions : $f$ est-elle continue ? le nombre cherché est-il entre les valeurs aux bornes ? $f$ est-elle strictement monotone ?"
+		},
+		{
+			"statement": "Une fonction $f$ est strictement {{if:w>0|croissante|décroissante}} sur $\\left[{{a}}\\,;{{b}}\\right]$, mais elle n'est pas continue. On sait que $f({{a}})={{y}}$ et $f({{b}})={{z}}$.\n\nL'équation $f(x)={{k}}$ :\n\n```choix\nmelanger: non\n- a exactement une solution dans $\\left[{{a}}\\,;{{b}}\\right]$\n- a au moins une solution dans $\\left[{{a}}\\,;{{b}}\\right]$, mais on ne peut pas dire combien\n- n'a aucune solution dans $\\left[{{a}}\\,;{{b}}\\right]$\n- peut avoir ou non une solution dans $\\left[{{a}}\\,;{{b}}\\right]$ : on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..0"
+				},
+				{
+					"name": "l",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+l"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				},
+				{
+					"name": "p",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y",
+					"expression": "eval:k-w*p"
+				},
+				{
+					"name": "z",
+					"expression": "eval:k+w*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Exactement une",
+							"message": "Sans la continuité, la courbe peut sauter par-dessus la valeur ${{k}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Au moins une",
+							"message": "Sans la continuité, la courbe peut sauter par-dessus la valeur ${{k}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Aucune solution",
+							"message": "${{k}}$ est compris entre $f({{a}})$ et $f({{b}})$ : rien n'empêche $f$ de prendre cette valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ n'est pas continue : le théorème des valeurs intermédiaires ne s'applique pas.",
+					"Sans la continuité, la courbe peut sauter par-dessus la valeur ${{k}}$. Comme $f$ est strictement monotone, il y a une solution ou aucune : on ne peut pas savoir."
+				]
+			},
+			"hint": "Trois questions : $f$ est-elle continue ? le nombre cherché est-il entre les valeurs aux bornes ? $f$ est-elle strictement monotone ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"l": "4",
+				"k": "-3",
+				"p": "4",
+				"q": "3",
+				"w": "-1",
+				"b": "3",
+				"y": "1",
+				"z": "-6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exactement une",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"l": "4",
+				"k": "-3",
+				"p": "4",
+				"q": "3",
+				"w": "-1",
+				"b": "3",
+				"y": "1",
+				"z": "-6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans la continuité, la courbe peut sauter par-dessus la valeur $-3$."
+			}
+		},
+		{
+			"description": "Au moins une",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"l": "4",
+				"k": "-3",
+				"p": "4",
+				"q": "3",
+				"w": "-1",
+				"b": "3",
+				"y": "1",
+				"z": "-6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans la continuité, la courbe peut sauter par-dessus la valeur $-3$."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"l": "4",
+				"k": "-3",
+				"p": "4",
+				"q": "3",
+				"w": "-1",
+				"b": "3",
+				"y": "1",
+				"z": "-6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-3$ est compris entre $f\\left( -1 \\right)$ et $f\\left( 3 \\right)$ : rien n'empêche $f$ de prendre cette valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"l": "4",
+				"k": "-1",
+				"p": "3",
+				"q": "3",
+				"w": "1",
+				"b": "2",
+				"y": "-4",
+				"z": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exactement une",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"l": "4",
+				"k": "-1",
+				"p": "3",
+				"q": "3",
+				"w": "1",
+				"b": "2",
+				"y": "-4",
+				"z": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans la continuité, la courbe peut sauter par-dessus la valeur $-1$."
+			}
+		},
+		{
+			"description": "Au moins une",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"l": "4",
+				"k": "-1",
+				"p": "3",
+				"q": "3",
+				"w": "1",
+				"b": "2",
+				"y": "-4",
+				"z": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans la continuité, la courbe peut sauter par-dessus la valeur $-1$."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"l": "4",
+				"k": "-1",
+				"p": "3",
+				"q": "3",
+				"w": "1",
+				"b": "2",
+				"y": "-4",
+				"z": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-1$ est compris entre $f\\left( -2 \\right)$ et $f\\left( 2 \\right)$ : rien n'empêche $f$ de prendre cette valeur."
+			}
+		}
+	]
+}

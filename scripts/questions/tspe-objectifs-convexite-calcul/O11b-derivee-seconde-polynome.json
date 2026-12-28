@@ -1,0 +1,198 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > dérivée seconde",
+		"point": "TSPE-409"
+	},
+	"title": "Calculer une dérivée seconde : cas 1",
+	"description": "Polynôme.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^3{{b;+}}x^2{{c;+}}x{{d;+}}$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:6*a}}x{{eval:2*b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3*a}}x^2{{eval:2*b;+}}x{{c;+}}",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{eval:6*a}}x{{b;+}}",
+							"label": "Terme en x²",
+							"message": "La dérivée de ${{b}}x^2$ est ${{eval:2*b}}x$, puis ${{eval:2*b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:3*a}}x^2{{eval:2*b;+}}x{{c;+}}$.",
+					"On dérive encore : $f''(x)={{eval:6*a}}x{{eval:2*b;+}}$."
+				]
+			},
+			"hint": "Calcule d'abord $f'(x)$, puis dérive encore une fois."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^4{{b;+}}x^3{{c;+}}x^2$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:12*a}}x^2{{eval:6*b;+}}x{{eval:2*c;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*a}}x^3{{eval:3*b;+}}x^2{{eval:2*c;+}}x",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{eval:12*a}}x^2{{eval:6*b;+}}x",
+							"label": "Terme en x² oublié",
+							"message": "La dérivée de ${{c}}x^2$ est ${{eval:2*c}}x$, puis ${{eval:2*c}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:4*a}}x^3{{eval:3*b;+}}x^2{{eval:2*c;+}}x$.",
+					"On dérive encore : $f''(x)={{eval:12*a}}x^2{{eval:6*b;+}}x{{eval:2*c;+}}$."
+				]
+			},
+			"hint": "Calcule d'abord $f'(x)$, puis dérive encore une fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5",
+				"d": "1"
+			},
+			"answers": ["12x-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5",
+				"d": "1"
+			},
+			"answers": ["6x^2-6x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Terme en x²",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5",
+				"d": "1"
+			},
+			"answers": ["12x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $-3 x^2$ est $-6 x$, puis $-6$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["24x^2-18x+10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["8x^3-9x^2+10x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Terme en x² oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "5"
+			},
+			"answers": ["24x^2-18x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $5 x^2$ est $10 x$, puis $10$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

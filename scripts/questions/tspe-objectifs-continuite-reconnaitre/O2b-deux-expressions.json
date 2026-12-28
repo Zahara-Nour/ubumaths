@@ -1,0 +1,383 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Dire si une fonction par morceaux est continue : cas 1",
+	"description": "Une expression de chaque côté.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}{{p}}x{{q;+}} & \\text{si } x\\leqslant {{a}}\\\\x^2{{r;+}} & \\text{si } x>{{a}}\\end{cases}$$\n\nQue peut-on dire de $f$ ?\n\n```choix\nmelanger: non\n- $f$ est continue en ${{a}}$\n- $f$ n'est pas continue en ${{a}}$ : ses limites à gauche et à droite sont différentes\n- $f$ n'est pas continue en ${{a}}$ : ses limites à gauche et à droite sont égales, mais différentes de $f({{a}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "j",
+					"expression": "0|1"
+				},
+				{
+					"name": "k",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "g",
+					"expression": "eval:p*a+q"
+				},
+				{
+					"name": "d",
+					"expression": "eval:g+j*k"
+				},
+				{
+					"name": "r",
+					"expression": "eval:d-a^2"
+				},
+				{
+					"name": "v",
+					"expression": "eval:g"
+				}
+			],
+			"conditions": ["r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:j==0|1|0}}",
+							"label": "Mauvaise conclusion",
+							"message": "À gauche, la limite est ${{g}}$ ; à droite, elle est ${{d}}$ ; et $f({{a}})={{v}}$. Compare ces trois nombres."
+						},
+						{
+							"answer": "{{if:j==2|1|2}}",
+							"label": "Mauvaise raison",
+							"message": "Compare d'abord les deux limites, ${{g}}$ et ${{d}}$, puis $f({{a}})={{v}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche de ${{a}}$, la limite est ${{p}}\\times {{a;()}}{{q;+}}={{g}}$, et c'est aussi $f({{a}})$.",
+					"À droite de ${{a}}$, la limite est ${{a;()}}^2{{r;+}}={{d}}$.",
+					"{{if:j==0|Les deux limites sont égales à $f({{a}})$ : $f$ est continue en ${{a}}$.|{{if:j==1|Les deux limites sont différentes : $f$ n'est pas continue en ${{a}}$.|Les deux limites sont égales, mais différentes de $f({{a}})$ : $f$ n'est pas continue en ${{a}}$.}}}}"
+				]
+			},
+			"hint": "Trois nombres à comparer : la limite à gauche, la limite à droite et l'image."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}x^2{{p;+}}x & \\text{si } x<{{a}}\\\\{{m}}x{{r;+}} & \\text{si } x\\geqslant {{a}}\\end{cases}$$\n\nQue peut-on dire de $f$ ?\n\n```choix\nmelanger: non\n- $f$ est continue en ${{a}}$\n- $f$ n'est pas continue en ${{a}}$ : ses limites à gauche et à droite sont différentes\n- $f$ n'est pas continue en ${{a}}$ : ses limites à gauche et à droite sont égales, mais différentes de $f({{a}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "j",
+					"expression": "0|1"
+				},
+				{
+					"name": "k",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "g",
+					"expression": "eval:a^2+p*a"
+				},
+				{
+					"name": "d",
+					"expression": "eval:g+j*k"
+				},
+				{
+					"name": "r",
+					"expression": "eval:d-m*a"
+				},
+				{
+					"name": "v",
+					"expression": "eval:d"
+				}
+			],
+			"conditions": ["r != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:j==0|1|0}}",
+							"label": "Mauvaise conclusion",
+							"message": "À gauche, la limite est ${{g}}$ ; à droite, elle est ${{d}}$ ; et $f({{a}})={{v}}$. Compare ces trois nombres."
+						},
+						{
+							"answer": "{{if:j==2|1|2}}",
+							"label": "Mauvaise raison",
+							"message": "Compare d'abord les deux limites, ${{g}}$ et ${{d}}$, puis $f({{a}})={{v}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche de ${{a}}$, la limite est ${{a;()}}^2{{p;+}}\\times {{a;()}}={{g}}$.",
+					"À droite de ${{a}}$, la limite est ${{m}}\\times {{a;()}}{{r;+}}={{d}}$, et c'est aussi $f({{a}})$.",
+					"{{if:j==0|Les deux limites sont égales à $f({{a}})$ : $f$ est continue en ${{a}}$.|{{if:j==1|Les deux limites sont différentes : $f$ n'est pas continue en ${{a}}$.|Les deux limites sont égales, mais différentes de $f({{a}})$ : $f$ n'est pas continue en ${{a}}$.}}}}"
+				]
+			},
+			"hint": "Trois nombres à comparer : la limite à gauche, la limite à droite et l'image."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}{{p}}\\mathrm{e}^x{{q;+}} & \\text{si } x<0\\\\x^2{{d;+}} & \\text{si } x\\geqslant 0\\end{cases}$$\n\nQue peut-on dire de $f$ ?\n\n```choix\nmelanger: non\n- $f$ est continue en $0$\n- $f$ n'est pas continue en $0$ : ses limites à gauche et à droite sont différentes\n- $f$ n'est pas continue en $0$ : ses limites à gauche et à droite sont égales, mais différentes de $f(0)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "q",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "j",
+					"expression": "0|1"
+				},
+				{
+					"name": "k",
+					"expression": "1|-1"
+				},
+				{
+					"name": "g",
+					"expression": "eval:p+q"
+				},
+				{
+					"name": "d",
+					"expression": "eval:g-j*p"
+				},
+				{
+					"name": "v",
+					"expression": "eval:d"
+				}
+			],
+			"conditions": ["d != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{j}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:j==0|1|0}}",
+							"label": "Mauvaise conclusion",
+							"message": "À gauche, la limite est ${{g}}$ ; à droite, elle est ${{d}}$ ; et $f(0)={{v}}$. Compare ces trois nombres."
+						},
+						{
+							"answer": "{{if:j==2|1|2}}",
+							"label": "Mauvaise raison",
+							"message": "Compare d'abord les deux limites, ${{g}}$ et ${{d}}$, puis $f(0)={{v}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche de $0$, la limite est ${{p}}\\times\\mathrm{e}^0{{q;+}}={{g}}$, car $\\mathrm{e}^0=1$.",
+					"À droite de $0$, la limite est $0^2{{d;+}}={{d}}$, et c'est aussi $f(0)$.",
+					"{{if:j==0|Les deux limites sont égales à $f(0)$ : $f$ est continue en $0$.|{{if:j==1|Les deux limites sont différentes : $f$ n'est pas continue en $0$.|Les deux limites sont égales, mais différentes de $f(0)$ : $f$ n'est pas continue en $0$.}}}}"
+				]
+			},
+			"hint": "Trois nombres à comparer : la limite à gauche, la limite à droite et l'image."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "-1",
+				"j": "1",
+				"k": "1",
+				"g": "5",
+				"d": "6",
+				"r": "2",
+				"v": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "-1",
+				"j": "1",
+				"k": "1",
+				"g": "5",
+				"d": "6",
+				"r": "2",
+				"v": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, la limite est $5$ ; à droite, elle est $6$ ; et $f\\left( 2 \\right) = 5$. Compare ces trois nombres."
+			}
+		},
+		{
+			"description": "Mauvaise raison",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "-1",
+				"j": "1",
+				"k": "1",
+				"g": "5",
+				"d": "6",
+				"r": "2",
+				"v": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare d'abord les deux limites, $5$ et $6$, puis $f\\left( 2 \\right) = 5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"p": "3",
+				"m": "3",
+				"j": "0",
+				"k": "1",
+				"g": "-2",
+				"d": "-2",
+				"r": "1",
+				"v": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"p": "3",
+				"m": "3",
+				"j": "0",
+				"k": "1",
+				"g": "-2",
+				"d": "-2",
+				"r": "1",
+				"v": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, la limite est $-2$ ; à droite, elle est $-2$ ; et $f\\left( -1 \\right) = -2$. Compare ces trois nombres."
+			}
+		},
+		{
+			"description": "Mauvaise raison",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-1",
+				"p": "3",
+				"m": "3",
+				"j": "0",
+				"k": "1",
+				"g": "-2",
+				"d": "-2",
+				"r": "1",
+				"v": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare d'abord les deux limites, $-2$ et $-2$, puis $f\\left( -1 \\right) = -2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "1",
+				"g": "5",
+				"d": "3",
+				"v": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise conclusion",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "1",
+				"g": "5",
+				"d": "3",
+				"v": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À gauche, la limite est $5$ ; à droite, elle est $3$ ; et $f\\left( 0 \\right) = 3$. Compare ces trois nombres."
+			}
+		},
+		{
+			"description": "Mauvaise raison",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "3",
+				"j": "1",
+				"k": "1",
+				"g": "5",
+				"d": "3",
+				"v": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare d'abord les deux limites, $5$ et $3$, puis $f\\left( 0 \\right) = 3$."
+			}
+		}
+	]
+}

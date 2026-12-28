@@ -1,0 +1,258 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité",
+		"point": "TSPE-419"
+	},
+	"title": "Lire la convexité sur la courbe de f : cas 1",
+	"description": "Un point d'inflexion.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-4}} ; {{eval:h+4}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{h}}))^3-12*(x-({{h}})))/8   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe avec deux sommets, l'un en haut, l'autre en bas.\n```\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$\n\nLa courbe de $f$ a un point d'inflexion d'abscisse $x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|[{{h}};+\\infty[|]-\\infty;{{h}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|]-\\infty;{{h}}]|[{{h}};+\\infty[}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:s>0|]-\\infty;{{h}}]|[{{h}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|[{{h}};+\\infty[|]-\\infty;{{h}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h-2}}",
+							"label": "Sommet de la courbe",
+							"message": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+						},
+						{
+							"answer": "{{eval:h+2}}",
+							"label": "Sommet de la courbe",
+							"message": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est tournée {{if:s>0|vers le bas puis vers le haut|vers le haut puis vers le bas}}.",
+					"$f$ est convexe sur ${{if:s>0|[{{h}};+\\infty[|]-\\infty;{{h}}]}}$ et concave sur ${{if:s>0|]-\\infty;{{h}}]|[{{h}};+\\infty[}}$. La convexité change en ${{h}}$ : c'est l'abscisse du point d'inflexion."
+				]
+			},
+			"hint": "Cherche où la courbe cesse d'être tournée vers le bas pour se tourner vers le haut, ou l'inverse."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ deux fois dérivable sur $\\mathbb{R}$. On admet qu'en dehors de la fenêtre, la courbe garde l'allure qu'elle a sur ses bords. Les nombres à lire sont entiers.\n\n```courbe\nx: {{eval:h-3}} ; {{eval:h+3}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*((x-({{h}}))^3/8+(x-({{h}}))/2)   bleu   nom=C_f\ntaille: moyenne\ndescription: Courbe sans sommet, qui {{if:s>0|monte|descend}} de gauche à droite.\n```\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$\n\nLa courbe de $f$ a un point d'inflexion d'abscisse $x=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-2..2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s>0|[{{h}};+\\infty[|]-\\infty;{{h}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|]-\\infty;{{h}}]|[{{h}};+\\infty[}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:s>0|]-\\infty;{{h}}]|[{{h}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s>0|[{{h}};+\\infty[|]-\\infty;{{h}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:h+3}}",
+							"label": "Bord de la fenêtre",
+							"message": "C'est le bord du dessin : cherche où la courbe change de courbure."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est tournée {{if:s>0|vers le bas puis vers le haut|vers le haut puis vers le bas}}.",
+					"$f$ est convexe sur ${{if:s>0|[{{h}};+\\infty[|]-\\infty;{{h}}]}}$ et concave sur ${{if:s>0|]-\\infty;{{h}}]|[{{h}};+\\infty[}}$. La convexité change en ${{h}}$ : c'est l'abscisse du point d'inflexion."
+				]
+			},
+			"hint": "Cherche où la courbe cesse d'être tournée vers le bas pour se tourner vers le haut, ou l'inverse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[1;+\\infty[", "]-\\infty;1]", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["]-\\infty;1]", "]-\\infty;1]", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[1;+\\infty[", "[1;+\\infty[", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+			}
+		},
+		{
+			"description": "Sommet de la courbe (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[1;+\\infty[", "]-\\infty;1]", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+			}
+		},
+		{
+			"description": "Sommet de la courbe (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[1;+\\infty[", "]-\\infty;1]", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'abscisse d'un sommet de la courbe, pas d'un point d'inflexion."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[1;+\\infty[", "]-\\infty;1]", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["]-\\infty;1]", "]-\\infty;1]", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[1;+\\infty[", "[1;+\\infty[", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre intervalle : une courbe convexe est tournée vers le haut, une courbe concave vers le bas."
+			}
+		},
+		{
+			"description": "Bord de la fenêtre (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"h": "1"
+			},
+			"answers": ["[1;+\\infty[", "]-\\infty;1]", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le bord du dessin : cherche où la courbe change de courbure."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

@@ -1,0 +1,267 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-429"
+	},
+	"title": "Trouver le nombre de solutions dans un tableau de variations : cas 2",
+	"description": "Avec une limite finie qui n'est pas atteinte.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{L}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  +inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n```\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-4..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "L",
+					"expression": "-4..4"
+				},
+				{
+					"name": "h",
+					"expression": "4..7"
+				},
+				{
+					"name": "t",
+					"expression": "-2|-1|0|0|1|2|3"
+				},
+				{
+					"name": "m",
+					"expression": "eval:L+w*h"
+				},
+				{
+					"name": "k",
+					"expression": "eval:L+w*t"
+				},
+				{
+					"name": "n",
+					"expression": "eval:1+min(max(t,0),1)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Limite comptée",
+							"message": "Entre ${{L}}$ et ${{m}}$, la valeur ${{L}}$ est une limite : $f$ ne l'atteint pas. Compare bien ${{k}}$ et ${{L}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "Traite les deux flèches, puis additionne les solutions."
+						},
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Sur l'une des flèches, $f$ prend toutes les valeurs {{if:w>0|inférieures|supérieures}} à ${{m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left]-\\infty\\,;{{c}}\\right]$, $f$ prend toutes les valeurs entre ${{L}}$ et ${{m}}$, sauf ${{L}}$, qui est seulement une limite : {{if:t>0|une solution|aucune solution}}.",
+					"Sur $\\left[{{c}}\\,;+\\infty\\right[$, $f$ prend toutes les valeurs {{if:w>0|inférieures|supérieures}} ou égales à ${{m}}$ : une solution.",
+					"En tout : ${{n}}$."
+				]
+			},
+			"hint": "Traite chaque flèche séparément : ${{k}}$ est-il entre les deux valeurs de la flèche ? Puis additionne. Une limite finie n'est pas une valeur atteinte."
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  +inf: {{L}}, {{if:w>0|bottom|top}}\n```\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-4..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "L",
+					"expression": "-4..4"
+				},
+				{
+					"name": "h",
+					"expression": "4..7"
+				},
+				{
+					"name": "t",
+					"expression": "-2|-1|0|0|1|2|3"
+				},
+				{
+					"name": "m",
+					"expression": "eval:L+w*h"
+				},
+				{
+					"name": "k",
+					"expression": "eval:L+w*t"
+				},
+				{
+					"name": "n",
+					"expression": "eval:1+min(max(t,0),1)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Limite comptée",
+							"message": "Entre ${{L}}$ et ${{m}}$, la valeur ${{L}}$ est une limite : $f$ ne l'atteint pas. Compare bien ${{k}}$ et ${{L}}$."
+						},
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "Traite les deux flèches, puis additionne les solutions."
+						},
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Sur l'une des flèches, $f$ prend toutes les valeurs {{if:w>0|inférieures|supérieures}} à ${{m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{c}}\\,;+\\infty\\right[$, $f$ prend toutes les valeurs entre ${{L}}$ et ${{m}}$, sauf ${{L}}$, qui est seulement une limite : {{if:t>0|une solution|aucune solution}}.",
+					"Sur $\\left]-\\infty\\,;{{c}}\\right]$, $f$ prend toutes les valeurs {{if:w>0|inférieures|supérieures}} ou égales à ${{m}}$ : une solution.",
+					"En tout : ${{n}}$."
+				]
+			},
+			"hint": "Traite chaque flèche séparément : ${{k}}$ est-il entre les deux valeurs de la flèche ? Puis additionne. Une limite finie n'est pas une valeur atteinte."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"w": "-1",
+				"L": "-3",
+				"h": "7",
+				"t": "-1",
+				"m": "-10",
+				"k": "-2",
+				"n": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite comptée",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"w": "-1",
+				"L": "-3",
+				"h": "7",
+				"t": "-1",
+				"m": "-10",
+				"k": "-2",
+				"n": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $-3$ et $-10$, la valeur $-3$ est une limite : $f$ ne l'atteint pas. Compare bien $-2$ et $-3$."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4",
+				"w": "-1",
+				"L": "-3",
+				"h": "7",
+				"t": "-1",
+				"m": "-10",
+				"k": "-2",
+				"n": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'une des flèches, $f$ prend toutes les valeurs supérieures à $-10$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"w": "1",
+				"L": "-4",
+				"h": "7",
+				"t": "1",
+				"m": "3",
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"w": "1",
+				"L": "-4",
+				"h": "7",
+				"t": "1",
+				"m": "3",
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Traite les deux flèches, puis additionne les solutions."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-1",
+				"w": "1",
+				"L": "-4",
+				"h": "7",
+				"t": "1",
+				"m": "3",
+				"k": "-3",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'une des flèches, $f$ prend toutes les valeurs inférieures à $3$."
+			}
+		}
+	]
+}

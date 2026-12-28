@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Trouver le nombre de solutions en étudiant une fonction : cas 3",
+	"description": "Avec une exponentielle, sur ℝ.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\mathrm{e}^x-{{a}}x{{c;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "r",
+					"expression": "-3..4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:a+c"
+				},
+				{
+					"name": "k",
+					"expression": "eval:m+r"
+				},
+				{
+					"name": "n",
+					"expression": "eval:1+sign(r)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "$f$ change de sens de variation en $0$ : compare ${{k}}$ à $f(0)={{m}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Minimum mal comparé",
+							"message": "Compare ${{k}}$ au minimum de $f$ : $f(0)={{m}}$."
+						},
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "Compare ${{k}}$ au minimum de $f$ : $f(0)={{m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\mathrm{e}^x-{{a}}={{a}}(\\mathrm{e}^x-1)$ est négatif avant $0$ et positif après : $f$ est décroissante, puis croissante.",
+					"Son minimum est $f(0)={{m}}$, et ses limites sont $+\\infty$ des deux côtés.",
+					"{{if:n==2|${{k}}$ est plus grand que ${{m}}$ : une solution de chaque côté de $0$, donc $2$.|{{if:n==1|${{k}}$ est égal au minimum : la seule solution est $0$.|${{k}}$ est plus petit que le minimum ${{m}}$ : aucune solution.}}}}"
+				]
+			},
+			"hint": "Étudie $f$ : dérivée, signe, tableau de variations. Puis compare ${{k}}$ aux valeurs du tableau."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=(x-{{a}})\\,\\mathrm{e}^x$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "d",
+					"expression": "eval:a-1"
+				},
+				{
+					"name": "k",
+					"expression": "-12..-1"
+				},
+				{
+					"name": "n",
+					"expression": "eval:1+sign(k+exp(a-1))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Une seule flèche",
+							"message": "$f$ change de sens de variation en ${{d}}$ : traite les deux intervalles."
+						},
+						{
+							"answer": "{{eval:2-n}}",
+							"label": "Minimum mal comparé",
+							"message": "Compare ${{k}}$ au minimum de $f$ : $f({{d}})=-\\mathrm{e}^{ {{d}} }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\mathrm{e}^x+(x-{{a}})\\mathrm{e}^x=(x-{{d}})\\mathrm{e}^x$ : $f$ est décroissante jusqu'à ${{d}}$, puis croissante.",
+					"Son minimum est $f({{d}})=-\\mathrm{e}^{ {{d}} }\\approx {{if:a==2|-2{,}7|{{if:a==3|-7{,}4|-20{,}1}}}}$. Ses limites sont $0$ en $-\\infty$ et $+\\infty$ en $+\\infty$.",
+					"{{if:n==2|${{k}}$ est compris entre le minimum et $0$ : une solution sur chaque intervalle, donc $2$.|${{k}}$ est plus petit que le minimum : aucune solution.}}"
+				]
+			},
+			"hint": "Étudie $f$ : dérivée, signe, tableau de variations. Puis compare ${{k}}$ aux valeurs du tableau."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=(x-{{a}})\\,\\mathrm{e}^x$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "eval:a-1"
+				},
+				{
+					"name": "k",
+					"expression": "0..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Limite comptée",
+							"message": "Quand $x$ tend vers $-\\infty$, $f(x)$ tend vers $0$ en restant négatif : $f$ ne prend pas la valeur ${{k}}$ de ce côté."
+						},
+						{
+							"answer": "0",
+							"label": "Aucune solution",
+							"message": "$f$ tend vers $+\\infty$ en $+\\infty$ : elle passe par la valeur ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\mathrm{e}^x+(x-{{a}})\\mathrm{e}^x=(x-{{d}})\\mathrm{e}^x$ : $f$ est décroissante jusqu'à ${{d}}$, puis croissante.",
+					"Avant ${{d}}$, $f$ descend de la limite $0$, jamais atteinte, vers un minimum négatif : aucune solution.",
+					"Après ${{d}}$, $f$ monte de ce minimum négatif vers $+\\infty$ : une seule solution."
+				]
+			},
+			"hint": "Étudie $f$ : dérivée, signe, tableau de variations. Puis compare ${{k}}$ aux valeurs du tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"r": "4",
+				"m": "8",
+				"k": "12",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"r": "4",
+				"m": "8",
+				"k": "12",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ change de sens de variation en $0$ : compare $12$ à $f\\left( 0 \\right) = 8$."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "3",
+				"r": "4",
+				"m": "8",
+				"k": "12",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $12$ au minimum de $f$ : $f\\left( 0 \\right) = 8$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2",
+				"d": "2",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule flèche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2",
+				"d": "2",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ change de sens de variation en $2$ : traite les deux intervalles."
+			}
+		},
+		{
+			"description": "Minimum mal comparé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "-2",
+				"d": "2",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare $-2$ au minimum de $f$ : $f(2)=-\\mathrm{e}^{ 2 }$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"d": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Limite comptée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"d": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $-\\infty$, $f\\left( x \\right)$ tend vers $0$ en restant négatif : $f$ ne prend pas la valeur $3$ de ce côté."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"d": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ tend vers $+\\infty$ en $+\\infty$ : elle passe par la valeur $3$."
+			}
+		}
+	]
+}

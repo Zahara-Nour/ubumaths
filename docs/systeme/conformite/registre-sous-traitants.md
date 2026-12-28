@@ -49,7 +49,9 @@ Les prestataires :
   cahiers partagés est remplacé par un mot neutre.
 - **Google** : la connexion avec Google, Google Classroom (classes, rubriques, devoirs, et l'export
   des supports de cours) et Google Drive (les tableaux blancs, seulement les fichiers créés par
-  l'appli). Les clés d'accès à Google sont gardées chiffrées. **Gmail ne sert plus à rien** depuis
+  l'appli). Depuis le 2026-12-28, aussi les **notes de cours** : des PDF du Drive du prof, lus par un
+  compte robot qui ne voit que les dossiers partagés avec lui ; Google ne reçoit rien sur l'élève qui
+  les ouvre. Les clés d'accès à Google sont gardées chiffrées. **Gmail ne sert plus à rien** depuis
   le 2026-12-18 : l'appli ne demande même plus l'autorisation d'envoyer des courriels.
 - **L'envoi des courriels** (Brevo, entreprise française, à Paris) : **tous** les courriels de
   l'appli : demande d'accord aux parents, bienvenue aux élèves (la réponse va au prof), inscription
@@ -287,12 +289,13 @@ Chargés côté navigateur par `src/routes/+layout.svelte` (`@vercel/analytics`,
 
 #### Services utilises
 
-| Service              | Usage                                     | Donnees                                     |
-| -------------------- | ----------------------------------------- | ------------------------------------------- |
-| Google OAuth         | Authentification (connexion par Google)   | Email, nom, photo profil                    |
-| Google Classroom API | Sync classes, export de supports de cours | Cours, rubriques, eleves, devoirs, supports |
-| Google Drive API     | Synchronisation des tableaux blancs       | Fichiers créés par l'application            |
-| Gmail API            | **Aucun appel** (scope retiré 2026-12-18) | —                                           |
+| Service              | Usage                                             | Donnees                                                   |
+| -------------------- | ------------------------------------------------- | --------------------------------------------------------- |
+| Google OAuth         | Authentification (connexion par Google)           | Email, nom, photo profil                                  |
+| Google Classroom API | Sync classes, export de supports de cours         | Cours, rubriques, eleves, devoirs, supports               |
+| Google Drive API     | Synchronisation des tableaux blancs               | Fichiers créés par l'application                          |
+| Google Drive API     | Notes de cours (compte de service, lecture seule) | PDF des dossiers que le prof partage avec le compte robot |
+| Gmail API            | **Aucun appel** (scope retiré 2026-12-18)         | —                                                         |
 
 #### Donnees traitees
 

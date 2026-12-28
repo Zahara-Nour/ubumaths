@@ -1,0 +1,365 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-429"
+	},
+	"title": "Trouver pour quelles valeurs de k une équation a un nombre donné de solutions : cas 3",
+	"description": "Une seule solution : une réunion d'ensembles.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, {{d}}, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n  {{c}}: {{if:w>0|{{M}}|{{m}}}}, {{if:w>0|top|bottom}}\n  {{d}}: {{if:w>0|{{m}}|{{M}}}}, {{if:w>0|bottom|top}}\n  +inf: {{if:w>0|+inf|-inf}}, {{if:w>0|top|bottom}}\n```\n\nL'équation $f(x)=k$ a exactement une solution pour $k\\in ?$. Écris une réunion d'ensembles, avec $\\cup$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "d",
+					"expression": "0..5"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "m",
+					"expression": "-6..1"
+				},
+				{
+					"name": "h",
+					"expression": "3..8"
+				},
+				{
+					"name": "M",
+					"expression": "eval:m+h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{m}}[\\cup]{{M}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{m}}]\\cup[{{M}};+\\infty[",
+							"label": "Extremums compris",
+							"message": "Pour $k={{M}}$, l'équation a deux solutions : regarde les bornes de ton intervalle."
+						},
+						{
+							"answer": "]{{m}};{{M}}[",
+							"label": "Trois solutions",
+							"message": "Pour ces valeurs de $k$, les trois flèches sont coupées."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre ${{m}}$ et ${{M}}$, les trois flèches sont coupées ; pour $k={{m}}$ ou $k={{M}}$, il y a deux solutions.",
+					"En dehors, une seule flèche est coupée.",
+					"Donc $k\\in\\left]-\\infty\\,;{{m}}\\right[\\cup\\left]{{M}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Imagine une droite horizontale à la hauteur $k$ : combien de fois coupe-t-elle la courbe quand tu la fais monter ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{L}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  +inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n```\n\nL'équation $f(x)=k$ a exactement une solution pour $k\\in ?$. Écris une réunion d'ensembles, avec $\\cup$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-4..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "L",
+					"expression": "-5..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "eval:L+w*h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|]-\\infty;{{L}}]\\cup\\{ {{m}} \\}|\\{ {{m}} \\}\\cup[{{L}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|]-\\infty;{{L}}]|[{{L}};+\\infty[}}",
+							"label": "Extremum oublié",
+							"message": "Que se passe-t-il pour $k={{m}}$, la valeur extrême de $f$ ?"
+						},
+						{
+							"answer": "{{if:w>0|]-\\infty;{{L}}[\\cup\\{ {{m}} \\}|\\{ {{m}} \\}\\cup]{{L}};+\\infty[}}",
+							"label": "Limite exclue à tort",
+							"message": "Pour $k={{L}}$, l'une des flèches n'atteint pas ${{L}}$, mais l'autre passe par cette valeur."
+						},
+						{
+							"answer": "{{if:w>0|]{{L}};{{m}}[|]{{m}};{{L}}[}}",
+							"label": "Deux solutions",
+							"message": "Pour ces valeurs de $k$, les deux flèches sont coupées."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $k={{m}}$, la seule solution est $x={{c}}$.",
+					"Une flèche prend toutes les valeurs {{if:w>0|inférieures|supérieures}} ou égales à ${{m}}$ ; l'autre reste entre ${{L}}$ et ${{m}}$ sans atteindre ${{L}}$. Une seule flèche donne donc une solution quand $k{{if:w>0|\\leqslant|\\geqslant}} {{L}}$.",
+					"Donc $k\\in {{if:w>0|\\left]-\\infty\\,;{{L}}\\right]\\cup\\left\\{ {{m}} \\right\\}|\\left\\{ {{m}} \\right\\}\\cup\\left[{{L}}\\,;+\\infty\\right[}}$."
+				]
+			},
+			"hint": "Imagine une droite horizontale à la hauteur $k$ : combien de fois coupe-t-elle la courbe quand tu la fais monter ?"
+		},
+		{
+			"statement": "Voici le tableau de variations d'une fonction $f$ continue sur $\\mathbb{R}$.\n\n```variation\nvariable: x\ndomain: -inf, {{c}}, +inf\n\nvariation: f(x)\n  -inf: {{if:w>0|-inf|+inf}}, {{if:w>0|bottom|top}}\n  {{c}}: {{m}}, {{if:w>0|top|bottom}}\n  +inf: {{L}}, {{if:w>0|bottom|top}}\n```\n\nL'équation $f(x)=k$ a exactement une solution pour $k\\in ?$. Écris une réunion d'ensembles, avec $\\cup$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "-4..4"
+				},
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "L",
+					"expression": "-5..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..7"
+				},
+				{
+					"name": "m",
+					"expression": "eval:L+w*h"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|]-\\infty;{{L}}]\\cup\\{ {{m}} \\}|\\{ {{m}} \\}\\cup[{{L}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|]-\\infty;{{L}}]|[{{L}};+\\infty[}}",
+							"label": "Extremum oublié",
+							"message": "Que se passe-t-il pour $k={{m}}$, la valeur extrême de $f$ ?"
+						},
+						{
+							"answer": "{{if:w>0|]-\\infty;{{L}}[\\cup\\{ {{m}} \\}|\\{ {{m}} \\}\\cup]{{L}};+\\infty[}}",
+							"label": "Limite exclue à tort",
+							"message": "Pour $k={{L}}$, l'une des flèches n'atteint pas ${{L}}$, mais l'autre passe par cette valeur."
+						},
+						{
+							"answer": "{{if:w>0|]{{L}};{{m}}[|]{{m}};{{L}}[}}",
+							"label": "Deux solutions",
+							"message": "Pour ces valeurs de $k$, les deux flèches sont coupées."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $k={{m}}$, la seule solution est $x={{c}}$.",
+					"Une flèche prend toutes les valeurs {{if:w>0|inférieures|supérieures}} ou égales à ${{m}}$ ; l'autre reste entre ${{L}}$ et ${{m}}$ sans atteindre ${{L}}$. Une seule flèche donne donc une solution quand $k{{if:w>0|\\leqslant|\\geqslant}} {{L}}$.",
+					"Donc $k\\in {{if:w>0|\\left]-\\infty\\,;{{L}}\\right]\\cup\\left\\{ {{m}} \\right\\}|\\left\\{ {{m}} \\right\\}\\cup\\left[{{L}}\\,;+\\infty\\right[}}$."
+				]
+			},
+			"hint": "Imagine une droite horizontale à la hauteur $k$ : combien de fois coupe-t-elle la courbe quand tu la fais monter ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"d": "3",
+				"w": "-1",
+				"m": "0",
+				"h": "3",
+				"M": "3"
+			},
+			"answers": ["]-\\infty;0[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremums compris",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"d": "3",
+				"w": "-1",
+				"m": "0",
+				"h": "3",
+				"M": "3"
+			},
+			"answers": ["]-\\infty;0]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $k = 3$, l'équation a deux solutions : regarde les bornes de ton intervalle."
+			}
+		},
+		{
+			"description": "Trois solutions",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"d": "3",
+				"w": "-1",
+				"m": "0",
+				"h": "3",
+				"M": "3"
+			},
+			"answers": ["]0;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ces valeurs de $k$, les trois flèches sont coupées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-4",
+				"w": "1",
+				"L": "-1",
+				"h": "3",
+				"m": "2"
+			},
+			"answers": ["]-\\infty;-1]\\cup\\{ 2 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-4",
+				"w": "1",
+				"L": "-1",
+				"h": "3",
+				"m": "2"
+			},
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Que se passe-t-il pour $k = 2$, la valeur extrême de $f$ ?"
+			}
+		},
+		{
+			"description": "Limite exclue à tort",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-4",
+				"w": "1",
+				"L": "-1",
+				"h": "3",
+				"m": "2"
+			},
+			"answers": ["]-\\infty;-1[\\cup\\{ 2 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $k = -1$, l'une des flèches n'atteint pas $-1$, mais l'autre passe par cette valeur."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 1,
+			"variables": {
+				"c": "-4",
+				"w": "1",
+				"L": "-1",
+				"h": "3",
+				"m": "2"
+			},
+			"answers": ["]-1;2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ces valeurs de $k$, les deux flèches sont coupées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"w": "1",
+				"L": "5",
+				"h": "2",
+				"m": "7"
+			},
+			"answers": ["]-\\infty;5]\\cup\\{ 7 \\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Extremum oublié",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"w": "1",
+				"L": "5",
+				"h": "2",
+				"m": "7"
+			},
+			"answers": ["]-\\infty;5]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Que se passe-t-il pour $k = 7$, la valeur extrême de $f$ ?"
+			}
+		},
+		{
+			"description": "Limite exclue à tort",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"w": "1",
+				"L": "5",
+				"h": "2",
+				"m": "7"
+			},
+			"answers": ["]-\\infty;5[\\cup\\{ 7 \\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $k = 5$, l'une des flèches n'atteint pas $5$, mais l'autre passe par cette valeur."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2",
+				"w": "1",
+				"L": "5",
+				"h": "2",
+				"m": "7"
+			},
+			"answers": ["]5;7["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ces valeurs de $k$, les deux flèches sont coupées."
+			}
+		}
+	]
+}

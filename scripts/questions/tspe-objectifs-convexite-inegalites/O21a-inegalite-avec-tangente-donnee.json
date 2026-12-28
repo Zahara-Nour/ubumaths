@@ -1,0 +1,295 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > inégalités de convexité",
+		"point": "TSPE-417"
+	},
+	"title": "Trouver l'inégalité donnée par une tangente",
+	"description": "L'équation de la tangente est donnée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{k}}x }$. Sa courbe a pour tangente, au point d'abscisse $0$, la droite d'équation $y={{k}}x+1$.\n\nOn peut affirmer que, pour tout $x$ de $\\mathbb{R}$ :\n\n```choix\n- $\\mathrm{e}^{ {{k}}x }\\geqslant {{k}}x+1$\n- $\\mathrm{e}^{ {{k}}x }\\leqslant {{k}}x+1$\n- $\\mathrm{e}^{ {{k}}x }={{k}}x+1$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité",
+							"message": "La courbe et sa tangente ne se touchent qu'au point d'abscisse $0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)={{eval:k^2}}\\mathrm{e}^{ {{k}}x }$, strictement positif : $f$ est convexe sur $\\mathbb{R}$.",
+					"La courbe est au-dessus de sa tangente."
+				]
+			},
+			"hint": "$f$ est-elle convexe ou concave ? Place la courbe par rapport à sa tangente."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\sqrt{x}$. Sa courbe a pour tangente, au point d'abscisse ${{eval:r^2}}$, la droite d'équation $y=\\dfrac{x}{ {{eval:2*r}} }+{{eval:r/2}}$.\n\nOn peut affirmer que, pour tout $x$ de $\\left]0\\,;+\\infty\\right[$ :\n\n```choix\n- $\\sqrt{x}\\leqslant \\dfrac{x}{ {{eval:2*r}} }+{{eval:r/2}}$\n- $\\sqrt{x}\\geqslant \\dfrac{x}{ {{eval:2*r}} }+{{eval:r/2}}$\n- $\\sqrt{x}=\\dfrac{x}{ {{eval:2*r}} }+{{eval:r/2}}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité",
+							"message": "La courbe et sa tangente ne se touchent qu'au point d'abscisse ${{eval:r^2}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\dfrac{1}{2\\sqrt{x}}$ est strictement décroissante : $f$ est concave sur cet intervalle.",
+					"La courbe est en dessous de sa tangente."
+				]
+			},
+			"hint": "$f$ est-elle convexe ou concave ? Place la courbe par rapport à sa tangente."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=-x^4$. Sa courbe a pour tangente, au point d'abscisse ${{r}}$, la droite d'équation $y={{eval:-4*r^3}}x{{eval:3*r^4;+}}$.\n\nOn peut affirmer que, pour tout $x$ de $\\mathbb{R}$ :\n\n```choix\n- $-x^4\\leqslant {{eval:-4*r^3}}x{{eval:3*r^4;+}}$\n- $-x^4\\geqslant {{eval:-4*r^3}}x{{eval:3*r^4;+}}$\n- $-x^4={{eval:-4*r^3}}x{{eval:3*r^4;+}}$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "1|-1|2|-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité",
+							"message": "La courbe et sa tangente ne se touchent qu'au point d'abscisse ${{r}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)=-12x^2$, négatif : $f$ est concave sur $\\mathbb{R}$.",
+					"La courbe est en dessous de sa tangente."
+				]
+			},
+			"hint": "$f$ est-elle convexe ou concave ? Place la courbe par rapport à sa tangente."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{1}{x}$. Sa courbe a pour tangente, au point d'abscisse ${{r}}$, la droite d'équation $y=-\\dfrac{x}{ {{eval:r^2}} }+\\dfrac{2}{ {{r}} }$.\n\nOn peut affirmer que, pour tout $x$ de $\\left]0\\,;+\\infty\\right[$ :\n\n```choix\n- $\\dfrac{1}{x}\\geqslant -\\dfrac{x}{ {{eval:r^2}} }+\\dfrac{2}{ {{r}} }$\n- $\\dfrac{1}{x}\\leqslant -\\dfrac{x}{ {{eval:r^2}} }+\\dfrac{2}{ {{r}} }$\n- $\\dfrac{1}{x}=-\\dfrac{x}{ {{eval:r^2}} }+\\dfrac{2}{ {{r}} }$\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens",
+							"message": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+						},
+						{
+							"answer": "2",
+							"label": "Égalité",
+							"message": "La courbe et sa tangente ne se touchent qu'au point d'abscisse ${{r}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)=\\dfrac{2}{x^3}$, strictement positif pour $x>0$ : $f$ est convexe sur cet intervalle.",
+					"La courbe est au-dessus de sa tangente."
+				]
+			},
+			"hint": "$f$ est-elle convexe ou concave ? Place la courbe par rapport à sa tangente."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+			}
+		},
+		{
+			"description": "Égalité",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe et sa tangente ne se touchent qu'au point d'abscisse $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+			}
+		},
+		{
+			"description": "Égalité",
+			"variationIndex": 1,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe et sa tangente ne se touchent qu'au point d'abscisse $9$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+			}
+		},
+		{
+			"description": "Égalité",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe et sa tangente ne se touchent qu'au point d'abscisse $2$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens",
+			"variationIndex": 3,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Convexe : la courbe est au-dessus de ses tangentes. Concave : elle est en dessous."
+			}
+		},
+		{
+			"description": "Égalité",
+			"variationIndex": 3,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe et sa tangente ne se touchent qu'au point d'abscisse $3$."
+			}
+		}
+	]
+}

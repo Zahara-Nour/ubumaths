@@ -1,0 +1,339 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Convexité > caractérisations",
+		"point": "TSPE-586"
+	},
+	"title": "Trouver où une fonction est convexe ou concave : cas 2",
+	"description": "Tableau de signes de f″.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$. Voici le tableau de signes de $f''(x)$.\n\n```variation\nvariable: x\ndomain: -inf, {{r}}, +inf\n\nsign: f''(x)\n  -inf,{{r}}: {{if:-w>0|+|-}}\n  {{r}}: z\n  {{r}},+inf: {{if:w>0|+|-}}\n```\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:w>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)$ est positif sur ${{if:w>0|[{{r}};+\\infty[|]-\\infty;{{r}}]}}$ : $f$ y est convexe.",
+					"$f''(x)$ est négatif sur ${{if:w>0|]-\\infty;{{r}}]|[{{r}};+\\infty[}}$ : $f$ y est concave."
+				]
+			},
+			"hint": "$f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+		},
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$. Voici le tableau de signes de $f''(x)$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f''(x)\n  -inf,{{p}}: {{if:w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:-w>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|+|-}}\n```\n\nLe plus grand intervalle sur lequel $f$ est {{if:w>0|concave|convexe}} est $?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-6..2"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{p}};{{q}}]",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{p}}]",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						},
+						{
+							"answer": "[{{q}};+\\infty[",
+							"label": "Autre côté, à droite",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f''(x)$ est {{if:w>0|négatif|positif}} sur $[{{p}};{{q}}]$ : $f$ y est {{if:w>0|concave|convexe}}."
+				]
+			},
+			"hint": "$f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+		},
+		{
+			"statement": "Soit $f$ une fonction deux fois dérivable sur $\\mathbb{R}$. Voici le tableau de signes de $f''(x)$.\n\n```variation\nvariable: x\ndomain: -inf, {{p}}, {{q}}, +inf\n\nsign: f''(x)\n  -inf,{{p}}: {{if:-w>0|+|-}}\n  {{p}}: z\n  {{p}},{{q}}: {{if:-w>0|+|-}}\n  {{q}}: z\n  {{q}},+inf: {{if:w>0|+|-}}\n```\n\n$f$ est convexe sur $?$\n\n$f$ est concave sur $?$",
+			"variables": [
+				{
+					"name": "w",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "-6..2"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:w>0|[{{q}};+\\infty[|]-\\infty;{{q}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|]-\\infty;{{q}}]|[{{q}};+\\infty[}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						},
+						{
+							"answer": "{{if:w>0|[{{p}};+\\infty[|]-\\infty;{{p}}]}}",
+							"label": "Zéro sans changement de signe",
+							"message": "En ${{p}}$, $f''(x)$ s'annule sans changer de signe : la convexité ne change pas."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				},
+				{
+					"expectedAnswer": "{{if:w>0|]-\\infty;{{q}}]|[{{q}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:w>0|[{{q}};+\\infty[|]-\\infty;{{q}}]}}",
+							"label": "Autre côté",
+							"message": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+						},
+						{
+							"answer": "{{if:w>0|]-\\infty;{{p}}]|[{{p}};+\\infty[}}",
+							"label": "Zéro sans changement de signe",
+							"message": "En ${{p}}$, $f''(x)$ s'annule sans changer de signe : la convexité ne change pas."
+						}
+					],
+					"answerKind": "intervalles",
+					"openableBounds": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{p}}$, $f''(x)$ s'annule sans changer de signe : seul ${{q}}$ compte.",
+					"$f$ est convexe sur ${{if:w>0|[{{q}};+\\infty[|]-\\infty;{{q}}]}}$ et concave sur ${{if:w>0|]-\\infty;{{q}}]|[{{q}};+\\infty[}}$."
+				]
+			},
+			"hint": "$f$ est convexe quand $f''(x)$ est positif, concave quand $f''(x)$ est négatif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-1",
+				"r": "3"
+			},
+			"answers": ["]-\\infty;3]", "[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-1",
+				"r": "3"
+			},
+			"answers": ["[3;+\\infty[", "[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"w": "-1",
+				"r": "3"
+			},
+			"answers": ["]-\\infty;3]", "]-\\infty;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["[-1;2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Autre côté, à droite",
+			"variationIndex": 1,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["[2;+\\infty[", "]-\\infty;2]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Autre côté (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["]-\\infty;2]", "]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Zéro sans changement de signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["[-1;+\\infty[", "]-\\infty;2]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-1$, $f''\\left( x \\right)$ s'annule sans changer de signe : la convexité ne change pas."
+			}
+		},
+		{
+			"description": "Autre côté (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["[2;+\\infty[", "[2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intervalle où $f''$ a l'autre signe : convexe quand $f''(x)\\geqslant0$, concave quand $f''(x)\\leqslant0$."
+			}
+		},
+		{
+			"description": "Zéro sans changement de signe (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"w": "1",
+				"p": "-1",
+				"d": "3",
+				"q": "2"
+			},
+			"answers": ["[2;+\\infty[", "]-\\infty;-1]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-1$, $f''\\left( x \\right)$ s'annule sans changer de signe : la convexité ne change pas."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

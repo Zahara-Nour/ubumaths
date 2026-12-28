@@ -1,0 +1,383 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Trouver le nombre de solutions en étudiant une fonction : cas 1",
+	"description": "Fonction strictement monotone sur un intervalle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[{{a}}\\,;{{b}}\\right]$ par $f(x)=x^3+{{p}}x{{q;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s) dans $\\left[{{a}}\\,;{{b}}\\right]$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-1..1"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a+2"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "0|1|1"
+				},
+				{
+					"name": "t",
+					"expression": "1..4"
+				},
+				{
+					"name": "y",
+					"expression": "eval:a^3+p*a+q"
+				},
+				{
+					"name": "z",
+					"expression": "eval:b^3+p*b+q"
+				},
+				{
+					"name": "k",
+					"expression": "eval:y+n*t+(1-n)*(z-y+t)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-n}}",
+							"label": "Comparaison des valeurs",
+							"message": "$f$ est strictement monotone : compare ${{k}}$ aux valeurs de $f$ aux deux bornes, ${{y}}$ et ${{z}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Degré",
+							"message": "Une équation de degré $3$ n'a pas toujours trois solutions : étudie les variations de $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=3x^2+{{p}}>0$ : $f$ est strictement croissante sur $\\left[{{a}}\\,;{{b}}\\right]$.",
+					"$f({{a}})={{y}}$ et $f({{b}})={{z}}$.",
+					"{{if:n==1|${{k}}$ est compris entre ces deux valeurs et $f$ est continue : une seule solution|${{k}}$ n'est pas compris entre ces deux valeurs : aucune solution}}."
+				]
+			},
+			"hint": "Étudie $f$ : dérivée, signe, tableau de variations. Puis compare ${{k}}$ aux valeurs du tableau."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[1\\,;4\\right]$ par $f(x)=\\dfrac{ {{c}} }{x}-{{d}}x$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s) dans $\\left[1\\,;4\\right]$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..4"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "eval:4*m"
+				},
+				{
+					"name": "n",
+					"expression": "0|1|1"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y",
+					"expression": "eval:c-d"
+				},
+				{
+					"name": "z",
+					"expression": "eval:m-4*d"
+				},
+				{
+					"name": "k",
+					"expression": "eval:n*(z+t)+(1-n)*((1+u)/2*(y+t)+(1-u)/2*(z-t))"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-n}}",
+							"label": "Comparaison des valeurs",
+							"message": "$f$ est strictement monotone : compare ${{k}}$ aux valeurs de $f$ aux deux bornes, ${{y}}$ et ${{z}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Une fonction strictement monotone ne prend pas deux fois la même valeur : étudie le signe de $f'(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-\\dfrac{ {{c}} }{x^2}-{{d}}<0$ : $f$ est strictement décroissante sur $\\left[1\\,;4\\right]$.",
+					"$f(1)={{y}}$ et $f(4)={{z}}$.",
+					"{{if:n==1|${{k}}$ est compris entre ces deux valeurs et $f$ est continue : une seule solution|${{k}}$ n'est pas compris entre ces deux valeurs : aucune solution}}."
+				]
+			},
+			"hint": "Étudie $f$ : dérivée, signe, tableau de variations. Puis compare ${{k}}$ aux valeurs du tableau."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;1\\right]$ par $f(x)=\\mathrm{e}^x+{{p}}x{{q;+}}$.\n\nL'équation $f(x)={{k}}$ admet exactement $?$ solution(s) dans $\\left[0\\,;1\\right]$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..6;±"
+				},
+				{
+					"name": "n",
+					"expression": "0|1|1"
+				},
+				{
+					"name": "t",
+					"expression": "1..3"
+				},
+				{
+					"name": "u",
+					"expression": "1|-1"
+				},
+				{
+					"name": "y",
+					"expression": "eval:1+q"
+				},
+				{
+					"name": "k",
+					"expression": "eval:n*(y+t)+(1-n)*((1+u)/2*(y+p+1+t)+(1-u)/2*(y-t))"
+				}
+			],
+			"conditions": ["p+q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-n}}",
+							"label": "Comparaison des valeurs",
+							"message": "$f$ est strictement croissante : compare ${{k}}$ à $f(0)$ et à $f(1)$. Rappel : $\\mathrm{e}\\approx 2{,}7$."
+						},
+						{
+							"answer": "2",
+							"label": "Deux solutions",
+							"message": "Une fonction strictement monotone ne prend pas deux fois la même valeur : étudie le signe de $f'(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=\\mathrm{e}^x+{{p}}>0$ : $f$ est strictement croissante sur $\\left[0\\,;1\\right]$.",
+					"$f(0)={{y}}$ et $f(1)=\\mathrm{e}{{eval:p+q;+}}$, avec $\\mathrm{e}\\approx 2{,}7$.",
+					"{{if:n==1|${{k}}$ est compris entre ces deux valeurs et $f$ est continue : une seule solution|${{k}}$ n'est pas compris entre ces deux valeurs : aucune solution}}."
+				]
+			},
+			"hint": "Étudie $f$ : dérivée, signe, tableau de variations. Puis compare ${{k}}$ aux valeurs du tableau."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"n": "1",
+				"t": "2",
+				"b": "1",
+				"y": "0",
+				"z": "6",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparaison des valeurs",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"n": "1",
+				"t": "2",
+				"b": "1",
+				"y": "0",
+				"z": "6",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : compare $2$ aux valeurs de $f$ aux deux bornes, $0$ et $6$."
+			}
+		},
+		{
+			"description": "Degré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"p": "2",
+				"q": "3",
+				"n": "1",
+				"t": "2",
+				"b": "1",
+				"y": "0",
+				"z": "6",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une équation de degré $3$ n'a pas toujours trois solutions : étudie les variations de $f$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"d": "2",
+				"n": "1",
+				"t": "3",
+				"u": "1",
+				"c": "8",
+				"y": "6",
+				"z": "-6",
+				"k": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparaison des valeurs",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"d": "2",
+				"n": "1",
+				"t": "3",
+				"u": "1",
+				"c": "8",
+				"y": "6",
+				"z": "-6",
+				"k": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement monotone : compare $-3$ aux valeurs de $f$ aux deux bornes, $6$ et $-6$."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"d": "2",
+				"n": "1",
+				"t": "3",
+				"u": "1",
+				"c": "8",
+				"y": "6",
+				"z": "-6",
+				"k": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction strictement monotone ne prend pas deux fois la même valeur : étudie le signe de $f'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-1",
+				"n": "1",
+				"t": "2",
+				"u": "1",
+				"y": "0",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comparaison des valeurs",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-1",
+				"n": "1",
+				"t": "2",
+				"u": "1",
+				"y": "0",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est strictement croissante : compare $2$ à $f\\left( 0 \\right)$ et à $f\\left( 1 \\right)$. Rappel : $\\mathrm{e}\\approx 2{,}7$."
+			}
+		},
+		{
+			"description": "Deux solutions",
+			"variationIndex": 2,
+			"variables": {
+				"p": "3",
+				"q": "-1",
+				"n": "1",
+				"t": "2",
+				"u": "1",
+				"y": "0",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une fonction strictement monotone ne prend pas deux fois la même valeur : étudie le signe de $f'\\left( x \\right)$."
+			}
+		}
+	]
+}

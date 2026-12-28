@@ -12,10 +12,11 @@ _Mis à jour le 2026-12-28, après la mise en ligne._
 
 - **État** : #4768 mergée, en ligne (v0.187.0) ; la route du bouton répond en prod. Aucune migration.
 - **Fait depuis** : l'élève déjà passé en cours particulier a son identifiant, connexion vérifiée par David.
-  Photos Google retirées de l'affichage (#4774, mergée, **pas encore en ligne**).
-- **Prochaine action** : mise en ligne si David dit oui, vérifier l'avatar, puis clore et archiver ce journal.
-- **En attente de David** : (1) la mise en ligne ; (2) effacer ou non de la base les liens des photos Google
-  (70 élèves, définitif, seulement après la mise en ligne) ; (3) une question de sécurité sur un cas plus
+  Photos Google plus affichées (#4774, en ligne, v0.188.0) ; leurs liens effacés en prod pour les 70 élèves
+  (#4779, migration `20261228130154` jouée le 2026-12-28).
+- **Prochaine action** : réponses de David ci-dessous, puis clore et archiver ce journal.
+- **En attente de David** : (1) effacer aussi les liens de 3 lignes d'`audit_logs` de comptes supprimés
+  (petite migration à part ; sinon purge à 730 jours) ; (2) une question de sécurité sur un cas plus
   ancien, à lui reposer seule, avec un exemple (détail hors du dépôt, public).
 - **Pièges en cours** : ne jamais dire l'identifiant au parent d'un compte sans adresse d'élève confirmée (voir plus bas).
 - **Worktree / branche** : retirés.

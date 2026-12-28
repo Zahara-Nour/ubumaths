@@ -10,6 +10,8 @@ import { fetchStaffDirectory, soleTeacher } from '#lib/server/staff-directory.ts
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { requireRole } from '#lib/server/middleware/auth.ts';
+import { studentNoteRubrics } from '#lib/server/class-notes/notes.ts';
+import type { ClassNotesResult } from '#lib/types/class-notes.ts';
 import type { ChapterSummary } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -20,6 +22,8 @@ interface ClassWithChapters {
 	className: string;
 	teacherName: string;
 	chapters: ChapterSummary[];
+	/** Notes de cours, `null` si aucun dossier n'est associé à la classe. */
+	notes: Promise<ClassNotesResult> | null;
 }
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -119,14 +123,21 @@ export const load: PageServerLoad = async ({ locals }) => {
 	}
 
 	// Build the final structure
+	const notesByClass = new Map(
+		(await studentNoteRubrics([...enrolledClassIds])).map(({ classId, notes }) => [classId, notes])
+	);
+
+	// Une classe compte dès qu'elle a des chapitres OU des notes de cours.
 	const classesWithChapters: ClassWithChapters[] = [];
-	for (const [classId, classChapters] of chaptersByClass) {
+	for (const classId of new Set([...chaptersByClass.keys(), ...notesByClass.keys()])) {
+		const classChapters = chaptersByClass.get(classId) ?? [];
 		const classInfo = classMap.get(classId);
 		classesWithChapters.push({
 			classId,
 			className: classInfo?.className || 'Classe inconnue',
 			teacherName: classInfo?.teacherName || 'Professeur',
-			chapters: classChapters.sort((a, b) => a.displayOrder - b.displayOrder)
+			chapters: classChapters.sort((a, b) => a.displayOrder - b.displayOrder),
+			notes: notesByClass.get(classId) ?? null
 		});
 	}
 
