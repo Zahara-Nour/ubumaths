@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TSPE-508"
+	},
+	"title": "Schéma de Bernoulli ou non : cas 3",
+	"description": "La probabilité du succès change d'une épreuve à l'autre.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé équilibré à $6$ faces, puis un dé équilibré à ${{f}}$ faces, puis un dé équilibré à ${{g}}$ faces. On appelle succès « obtenir un $1$ ».\n\nEst-ce un schéma de Bernoulli ?\n\n```choix\n- Oui.\n- Non : les épreuves ne sont pas indépendantes.\n- Non : la probabilité du succès n'est pas la même à chaque épreuve.\n- Non : une épreuve a plus de deux issues possibles.\n```",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "8|10"
+				},
+				{
+					"name": "g",
+					"expression": "12|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Schéma accepté à tort",
+							"message": "Vérifie : une même épreuve, répétée de façon indépendante, avec un succès et un échec ? Une de ces conditions manque."
+						},
+						{
+							"answer": "1",
+							"label": "Dépendance inexistante",
+							"message": "Un dé ignore le résultat des autres : les lancers sont indépendants."
+						},
+						{
+							"answer": "3",
+							"label": "Plus de deux issues",
+							"message": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les lancers sont indépendants, et chacun a deux issues : « obtenir un $1$ » ou non.",
+					"Mais la probabilité du succès vaut $\\dfrac{1}{6}$, puis $\\dfrac{1}{ {{f}} }$, puis $\\dfrac{1}{ {{g}} }$ : ce n'est pas un schéma de Bernoulli."
+				]
+			},
+			"hint": "Vérifie trois choses : deux issues, une même probabilité de succès, des épreuves indépendantes."
+		},
+		{
+			"statement": "Nora fait trois tirs, indépendants les uns des autres, en reculant d'un mètre à chaque fois. Elle réussit le premier avec la probabilité ${{eval:a/10;d}}$, le deuxième avec la probabilité ${{eval:a/10-0.2;d}}$ et le troisième avec la probabilité ${{eval:a/10-0.3;d}}$. On appelle succès « réussir le tir ».\n\nEst-ce un schéma de Bernoulli ?\n\n```choix\n- Oui.\n- Non : les épreuves ne sont pas indépendantes.\n- Non : la probabilité du succès n'est pas la même à chaque épreuve.\n- Non : une épreuve a plus de deux issues possibles.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "6..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Schéma accepté à tort",
+							"message": "Vérifie : une même épreuve, répétée de façon indépendante, avec un succès et un échec ? Une de ces conditions manque."
+						},
+						{
+							"answer": "1",
+							"label": "Dépendance inexistante",
+							"message": "L'énoncé dit que les tirs sont indépendants : c'est autre chose qui ne va pas."
+						},
+						{
+							"answer": "3",
+							"label": "Plus de deux issues",
+							"message": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les tirs sont indépendants, et chacun a deux issues.",
+					"Mais la probabilité du succès change à chaque tir : ce n'est pas un schéma de Bernoulli."
+				]
+			},
+			"hint": "Vérifie trois choses : deux issues, une même probabilité de succès, des épreuves indépendantes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"f": "10",
+				"g": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Schéma accepté à tort",
+			"variationIndex": 0,
+			"variables": {
+				"f": "10",
+				"g": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : une même épreuve, répétée de façon indépendante, avec un succès et un échec ? Une de ces conditions manque."
+			}
+		},
+		{
+			"description": "Dépendance inexistante",
+			"variationIndex": 0,
+			"variables": {
+				"f": "10",
+				"g": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un dé ignore le résultat des autres : les lancers sont indépendants."
+			}
+		},
+		{
+			"description": "Plus de deux issues",
+			"variationIndex": 0,
+			"variables": {
+				"f": "10",
+				"g": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Schéma accepté à tort",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : une même épreuve, répétée de façon indépendante, avec un succès et un échec ? Une de ces conditions manque."
+			}
+		},
+		{
+			"description": "Dépendance inexistante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'énoncé dit que les tirs sont indépendants : c'est autre chose qui ne va pas."
+			}
+		},
+		{
+			"description": "Plus de deux issues",
+			"variationIndex": 1,
+			"variables": {
+				"a": "7"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+			}
+		}
+	]
+}

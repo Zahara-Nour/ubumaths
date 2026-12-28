@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-509"
+	},
+	"title": "Comparer les chances dans deux situations : cas 1",
+	"description": "« Au moins un » pour chacun.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Ana et Bilal tirent au panier ; les tirs sont indépendants. Ana fait ${{n}}$ tirs et réussit chacun avec la probabilité ${{p}}$. Bilal fait ${{m}}$ tirs et réussit chacun avec la probabilité ${{q}}$. Chacun gagne s'il réussit **au moins un** tir. Donne les probabilités de gagner, arrondies au millième, puis compare.\n\nAna : $?$\n\nBilal : $?$\n\nQui a le plus de chances de gagner ?\n\n```choix\n- Ana.\n- Bilal.\n- Les deux ont autant de chances.\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..5"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|4|{{if:c==1|2|{{if:c==2|5|{{if:c==3|3|{{if:c==4|8|3}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.3|{{if:c==1|0.6|{{if:c==2|0.2|{{if:c==3|0.2|{{if:c==4|0.1|0.5}}}}}}}}}}"
+				},
+				{
+					"name": "m",
+					"expression": "{{if:c==0|3|{{if:c==1|4|{{if:c==2|2|{{if:c==3|6|{{if:c==4|4|5}}}}}}}}}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:c==0|0.4|{{if:c==1|0.3|{{if:c==2|0.5|{{if:c==3|0.1|{{if:c==4|0.2|0.3}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.760|{{if:c==1|0.840|{{if:c==2|0.672|{{if:c==3|0.488|{{if:c==4|0.570|0.875}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.784|{{if:c==1|0.760|{{if:c==2|0.750|{{if:c==3|0.469|{{if:c==4|0.590|0.832}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|1|{{if:c==1|0|{{if:c==2|1|{{if:c==3|0|{{if:c==4|1|0}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-p)^n))/1000}}",
+							"label": "Aucun",
+							"message": "C'est la probabilité de ne jamais réussir : « au moins une fois » est le contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*(n*p))/1000}}",
+							"label": "n fois p",
+							"message": "Les probabilités des essais ne s'ajoutent pas : passe par « jamais »."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{u}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(1000*((1-q)^m))/1000}}",
+							"label": "Aucun",
+							"message": "C'est la probabilité de ne jamais réussir : « au moins une fois » est le contraire."
+						},
+						{
+							"answer": "{{eval:round(1000*(m*q))/1000}}",
+							"label": "n fois p",
+							"message": "Les probabilités des essais ne s'ajoutent pas : passe par « jamais »."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-w}}",
+							"label": "Mauvaise comparaison",
+							"message": "Compare les deux probabilités que tu as calculées : la plus grande gagne."
+						},
+						{
+							"answer": "2",
+							"label": "Moyennes égales",
+							"message": "Le nombre moyen de succès est le même, mais les deux probabilités sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ana : $1-{{eval:1-p;d}}^{ {{n}} }\\approx{{r}}$.",
+					"Bilal : $1-{{eval:1-q;d}}^{ {{m}} }\\approx{{u}}$.",
+					"On compare ces deux nombres. Le nombre moyen de paniers est pourtant le même : ${{n}}\\times{{p}}={{m}}\\times{{q}}$."
+				]
+			},
+			"hint": "Pour chacun, dis combien il y a d'épreuves et ce qui fait gagner."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0{,}672", "0{,}750", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0{,}328", "0{,}750", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne jamais réussir : « au moins une fois » est le contraire."
+			}
+		},
+		{
+			"description": "n fois p",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1{,}000", "0{,}750", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités des essais ne s'ajoutent pas : passe par « jamais »."
+			}
+		},
+		{
+			"description": "Aucun",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0{,}672", "0{,}250", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de ne jamais réussir : « au moins une fois » est le contraire."
+			}
+		},
+		{
+			"description": "n fois p",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0{,}672", "1{,}000", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les probabilités des essais ne s'ajoutent pas : passe par « jamais »."
+			}
+		},
+		{
+			"description": "Mauvaise comparaison",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0{,}672", "0{,}750", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux probabilités que tu as calculées : la plus grande gagne."
+			}
+		},
+		{
+			"description": "Moyennes égales",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0{,}672", "0{,}750", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre moyen de succès est le même, mais les deux probabilités sont différentes."
+			}
+		}
+	]
+}

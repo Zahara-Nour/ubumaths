@@ -1,0 +1,166 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TSPE-511"
+	},
+	"title": "Trouver des valeurs qui encadrent X avec une probabilité donnée : cas 1",
+	"description": "Intervalle, au plus 0,025 de chaque côté, sans table.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$. On cherche un intervalle $[a\\,;b]$ qui contient $X$ avec une probabilité d'au moins $0{,}95$ : $a$ est le plus petit entier tel que $P(X\\leqslant a)>0{,}025$ et $b$ est le plus petit entier tel que $P(X\\leqslant b)\\geqslant0{,}975$.\n\n$a=?$ et $b=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..7"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|30|{{if:c==1|40|{{if:c==2|80|{{if:c==3|60|{{if:c==4|25|{{if:c==5|45|{{if:c==6|100|64}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.4|{{if:c==1|0.25|{{if:c==2|0.1|{{if:c==3|0.35|{{if:c==4|0.6|{{if:c==5|0.7|{{if:c==6|0.5|0.5}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "a",
+					"expression": "{{if:c==0|7|{{if:c==1|5|{{if:c==2|3|{{if:c==3|14|{{if:c==4|10|{{if:c==5|25|{{if:c==6|40|24}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "b",
+					"expression": "{{if:c==0|17|{{if:c==1|16|{{if:c==2|14|{{if:c==3|28|{{if:c==4|20|{{if:c==5|37|{{if:c==6|60|40}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.017|{{if:c==1|0.016|{{if:c==2|0.011|{{if:c==3|0.018|{{if:c==4|0.013|{{if:c==5|0.014|{{if:c==6|0.018|0.016}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.044|{{if:c==1|0.043|{{if:c==2|0.035|{{if:c==3|0.036|{{if:c==4|0.034|{{if:c==5|0.028|{{if:c==6|0.028|0.030}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.952|{{if:c==1|0.974|{{if:c==2|0.973|{{if:c==3|0.959|{{if:c==4|0.971|{{if:c==5|0.953|{{if:c==6|0.972|0.970}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.979|{{if:c==1|0.988|{{if:c==2|0.988|{{if:c==3|0.977|{{if:c==4|0.991|{{if:c==5|0.979|{{if:c==6|0.982|0.984}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-1}}",
+							"label": "Rang juste avant",
+							"message": "À ce rang, $P(X\\leqslant a)$ ne dépasse pas encore $0{,}025$."
+						},
+						{
+							"answer": "{{eval:a+1}}",
+							"label": "Un rang trop loin",
+							"message": "Ce rang convient, mais un entier plus petit convient déjà."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-1}}",
+							"label": "Rang juste avant",
+							"message": "À ce rang, $P(X\\leqslant b)$ n'atteint pas encore $0{,}975$."
+						},
+						{
+							"answer": "{{eval:b+1}}",
+							"label": "Un rang trop loin",
+							"message": "Ce rang convient, mais un entier plus petit convient déjà."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X\\leqslant{{eval:a-1}})\\approx{{r}}$ et $P(X\\leqslant{{a}})\\approx{{u}}$ : $a={{a}}$.",
+					"$P(X\\leqslant{{eval:b-1}})\\approx{{v}}$ et $P(X\\leqslant{{b}})\\approx{{w}}$ : $b={{b}}$."
+				]
+			},
+			"hint": "Affiche $P(X\\leqslant k)$ pour plusieurs valeurs de $k$, et cherche les deux passages."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["25", "37"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["24", "37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, $P(X\\leqslant a)$ ne dépasse pas encore $0{,}025$."
+			}
+		},
+		{
+			"description": "Un rang trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["26", "37"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rang convient, mais un entier plus petit convient déjà."
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["25", "36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, $P(X\\leqslant b)$ n'atteint pas encore $0{,}975$."
+			}
+		},
+		{
+			"description": "Un rang trop loin",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["25", "38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce rang convient, mais un entier plus petit convient déjà."
+			}
+		}
+	]
+}

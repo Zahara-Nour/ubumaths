@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-509"
+	},
+	"title": "Trouver le nombre d'épreuves : cas 1",
+	"description": "Plus petit n pour « au moins un succès ».",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un pêcheur attrape un poisson à chaque lancer avec la probabilité ${{p}}$, indépendamment des autres lancers.\n\nLe plus petit nombre de lancers pour que la probabilité d'attraper au moins un poisson soit supérieure ou égale à ${{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..4"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.1|{{if:c==1|0.2|{{if:c==2|0.05|{{if:c==3|0.15|0.08}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|0.95|{{if:c==1|0.99|{{if:c==2|0.9|{{if:c==3|0.95|0.9}}}}}}}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|29|{{if:c==1|21|{{if:c==2|45|{{if:c==3|19|28}}}}}}}}"
+				},
+				{
+					"name": "l",
+					"expression": "{{if:c==0|10|{{if:c==1|5|{{if:c==2|18|{{if:c==3|7|12}}}}}}}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|2|{{if:c==1|3|{{if:c==2|1|{{if:c==3|2|1}}}}}}}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:c==0|0.9|{{if:c==1|0.8|{{if:c==2|0.95|{{if:c==3|0.85|0.92}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.948|{{if:c==1|0.988|{{if:c==2|0.895|{{if:c==3|0.946|0.895}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.953|{{if:c==1|0.991|{{if:c==2|0.901|{{if:c==3|0.954|0.903}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Rang juste avant",
+							"message": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "n fois p",
+							"message": "La probabilité d'au moins un succès n'est pas $n\\times p$ : passe par « aucun succès »."
+						},
+						{
+							"answer": "{{t}}",
+							"label": "Succès et échec échangés",
+							"message": "Aucun succès : c'est la probabilité de l'échec qui se multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins un succès sur $n$ épreuves : $1-{{q}}^n$.",
+					"$1-{{q}}^{ {{eval:n-1}} }\\approx{{u}}$ et $1-{{q}}^{ {{n}} }\\approx{{v}}$ : il faut $n={{n}}$.",
+					"On peut aussi résoudre ${{q}}^n\\leqslant1-{{s}}$ avec le logarithme."
+				]
+			},
+			"hint": "Écris la probabilité de n'avoir aucun succès sur $n$ épreuves."
+		},
+		{
+			"statement": "Dans un jeu vidéo, un coffre contient un objet rare avec la probabilité ${{p}}$, indépendamment des autres coffres.\n\nLe plus petit nombre de coffres à ouvrir pour que la probabilité d'avoir au moins un objet rare soit supérieure ou égale à ${{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..4"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.1|{{if:c==1|0.2|{{if:c==2|0.05|{{if:c==3|0.15|0.08}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|0.95|{{if:c==1|0.99|{{if:c==2|0.9|{{if:c==3|0.95|0.9}}}}}}}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|29|{{if:c==1|21|{{if:c==2|45|{{if:c==3|19|28}}}}}}}}"
+				},
+				{
+					"name": "l",
+					"expression": "{{if:c==0|10|{{if:c==1|5|{{if:c==2|18|{{if:c==3|7|12}}}}}}}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|2|{{if:c==1|3|{{if:c==2|1|{{if:c==3|2|1}}}}}}}}"
+				},
+				{
+					"name": "q",
+					"expression": "{{if:c==0|0.9|{{if:c==1|0.8|{{if:c==2|0.95|{{if:c==3|0.85|0.92}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.948|{{if:c==1|0.988|{{if:c==2|0.895|{{if:c==3|0.946|0.895}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.953|{{if:c==1|0.991|{{if:c==2|0.901|{{if:c==3|0.954|0.903}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n-1}}",
+							"label": "Rang juste avant",
+							"message": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "n fois p",
+							"message": "La probabilité d'au moins un succès n'est pas $n\\times p$ : passe par « aucun succès »."
+						},
+						{
+							"answer": "{{t}}",
+							"label": "Succès et échec échangés",
+							"message": "Aucun succès : c'est la probabilité de l'échec qui se multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au moins un succès sur $n$ épreuves : $1-{{q}}^n$.",
+					"$1-{{q}}^{ {{eval:n-1}} }\\approx{{u}}$ et $1-{{q}}^{ {{n}} }\\approx{{v}}$ : il faut $n={{n}}$.",
+					"On peut aussi résoudre ${{q}}^n\\leqslant1-{{s}}$ avec le logarithme."
+				]
+			},
+			"hint": "Écris la probabilité de n'avoir aucun succès sur $n$ épreuves."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+			}
+		},
+		{
+			"description": "n fois p",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'au moins un succès n'est pas $n\\times p$ : passe par « aucun succès »."
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 0,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun succès : c'est la probabilité de l'échec qui se multiplie."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce rang, le seuil n'est pas encore atteint : il faut le rang suivant."
+			}
+		},
+		{
+			"description": "n fois p",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité d'au moins un succès n'est pas $n\\times p$ : passe par « aucun succès »."
+			}
+		},
+		{
+			"description": "Succès et échec échangés",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Aucun succès : c'est la probabilité de l'échec qui se multiplie."
+			}
+		}
+	]
+}

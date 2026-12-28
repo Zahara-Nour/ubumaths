@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > schéma de Bernoulli",
+		"point": "TSPE-508"
+	},
+	"title": "Schéma de Bernoulli ou non : cas 2",
+	"description": "Tirages sans remise.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{b}}$ boules noires. On tire ${{n}}$ boules, l'une après l'autre, **sans les remettre**. On appelle succès « la boule est rouge ».\n\nEst-ce un schéma de Bernoulli ?\n\n```choix\n- Oui.\n- Non : les épreuves ne sont pas indépendantes.\n- Non : la probabilité du succès n'est pas la même à chaque épreuve.\n- Non : une épreuve a plus de deux issues possibles.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4..7"
+				},
+				{
+					"name": "b",
+					"expression": "4..7"
+				},
+				{
+					"name": "n",
+					"expression": "3..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Schéma accepté à tort",
+							"message": "Vérifie : une même épreuve, répétée de façon indépendante, avec un succès et un échec ? Une de ces conditions manque."
+						},
+						{
+							"answer": "2",
+							"label": "Changement inexistant",
+							"message": "Sans information sur les tirages précédents, chaque tirage a la même probabilité de donner une rouge. Le défaut est ailleurs : un tirage influence le suivant."
+						},
+						{
+							"answer": "3",
+							"label": "Plus de deux issues",
+							"message": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans remise, ce qui reste dans l'urne dépend des boules déjà tirées : les tirages ne sont pas indépendants.",
+					"Ce n'est donc pas un schéma de Bernoulli."
+				]
+			},
+			"hint": "Vérifie trois choses : deux issues, une même probabilité de succès, des épreuves indépendantes."
+		},
+		{
+			"statement": "Dans une classe de ${{r}}$ filles et ${{b}}$ garçons, on tire au sort ${{n}}$ élèves différents, l'un après l'autre. On appelle succès « l'élève est une fille ».\n\nEst-ce un schéma de Bernoulli ?\n\n```choix\n- Oui.\n- Non : les épreuves ne sont pas indépendantes.\n- Non : la probabilité du succès n'est pas la même à chaque épreuve.\n- Non : une épreuve a plus de deux issues possibles.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "12..18"
+				},
+				{
+					"name": "b",
+					"expression": "10..17"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Schéma accepté à tort",
+							"message": "Vérifie : une même épreuve, répétée de façon indépendante, avec un succès et un échec ? Une de ces conditions manque."
+						},
+						{
+							"answer": "2",
+							"label": "Changement inexistant",
+							"message": "Sans information sur les tirages précédents, chaque tirage a la même probabilité de donner une fille. Le défaut est ailleurs : un tirage influence le suivant."
+						},
+						{
+							"answer": "3",
+							"label": "Plus de deux issues",
+							"message": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un élève tiré ne peut pas l'être une seconde fois : chaque tirage change le groupe qui reste.",
+					"Les tirages ne sont pas indépendants : ce n'est pas un schéma de Bernoulli."
+				]
+			},
+			"hint": "Vérifie trois choses : deux issues, une même probabilité de succès, des épreuves indépendantes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"b": "5",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Schéma accepté à tort",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"b": "5",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : une même épreuve, répétée de façon indépendante, avec un succès et un échec ? Une de ces conditions manque."
+			}
+		},
+		{
+			"description": "Changement inexistant",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"b": "5",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans information sur les tirages précédents, chaque tirage a la même probabilité de donner une rouge. Le défaut est ailleurs : un tirage influence le suivant."
+			}
+		},
+		{
+			"description": "Plus de deux issues",
+			"variationIndex": 0,
+			"variables": {
+				"r": "6",
+				"b": "5",
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "13",
+				"b": "15",
+				"n": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Schéma accepté à tort",
+			"variationIndex": 1,
+			"variables": {
+				"r": "13",
+				"b": "15",
+				"n": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : une même épreuve, répétée de façon indépendante, avec un succès et un échec ? Une de ces conditions manque."
+			}
+		},
+		{
+			"description": "Changement inexistant",
+			"variationIndex": 1,
+			"variables": {
+				"r": "13",
+				"b": "15",
+				"n": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sans information sur les tirages précédents, chaque tirage a la même probabilité de donner une fille. Le défaut est ailleurs : un tirage influence le suivant."
+			}
+		},
+		{
+			"description": "Plus de deux issues",
+			"variationIndex": 1,
+			"variables": {
+				"r": "13",
+				"b": "15",
+				"n": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On regarde seulement si le succès a lieu ou non : cela fait deux issues."
+			}
+		}
+	]
+}

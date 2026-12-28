@@ -1,0 +1,144 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > intervalle de fluctuation",
+		"point": "TSPE-511"
+	},
+	"title": "Trouver le plus petit entier qui atteint un seuil : cas 2",
+	"description": "P(X > k) au plus égale à un seuil, sans table.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.\n\nLe plus petit entier $k$ tel que $P(X>k)\\leqslant{{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..7"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|30|{{if:c==1|50|{{if:c==2|40|{{if:c==3|80|{{if:c==4|60|{{if:c==5|25|{{if:c==6|100|45}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.4|{{if:c==1|0.3|{{if:c==2|0.25|{{if:c==3|0.1|{{if:c==4|0.35|{{if:c==5|0.6|{{if:c==6|0.2|0.7}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "{{if:c==0|0.05|{{if:c==1|0.1|{{if:c==2|0.05|{{if:c==3|0.01|{{if:c==4|0.05|{{if:c==5|0.1|{{if:c==6|0.05|0.01}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "t",
+					"expression": "{{if:c==0|0.95|{{if:c==1|0.9|{{if:c==2|0.95|{{if:c==3|0.99|{{if:c==4|0.95|{{if:c==5|0.9|{{if:c==6|0.95|0.99}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|16|{{if:c==1|19|{{if:c==2|15|{{if:c==3|15|{{if:c==4|27|{{if:c==5|18|{{if:c==6|27|38}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "m",
+					"expression": "{{if:c==0|8|{{if:c==1|11|{{if:c==2|6|{{if:c==3|2|{{if:c==4|15|{{if:c==5|12|{{if:c==6|14|24}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.097|{{if:c==1|0.141|{{if:c==2|0.054|{{if:c==3|0.012|{{if:c==4|0.070|{{if:c==5|0.154|{{if:c==6|0.056|0.021}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.048|{{if:c==1|0.085|{{if:c==2|0.026|{{if:c==3|0.005|{{if:c==4|0.041|{{if:c==5|0.074|{{if:c==6|0.034|0.008}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+1}}",
+							"label": "Contraire mal écrit",
+							"message": "Le contraire de $X>k$ est $X\\leqslant k$, pas $X<k$."
+						},
+						{
+							"answer": "{{eval:k-1}}",
+							"label": "Rang juste avant",
+							"message": "Pour cette valeur, $P(X>k)$ dépasse encore le seuil."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Contraire oublié",
+							"message": "Tu as cherché avec $P(X\\leqslant k)$ et le même seuil : passe d'abord au contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(X>k)\\leqslant{{s}}$ équivaut à $P(X\\leqslant k)\\geqslant{{t}}$.",
+					"$P(X>{{eval:k-1}})\\approx{{u}}$ et $P(X>{{k}})\\approx{{v}}$ : le plus petit entier est ${{k}}$."
+				]
+			},
+			"hint": "Écris la condition avec $P(X\\leqslant k)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire mal écrit",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le contraire de $X > k$ est $X\\leqslant k$, pas $X < k$."
+			}
+		},
+		{
+			"description": "Rang juste avant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette valeur, $P \\left( X > k \\right)$ dépasse encore le seuil."
+			}
+		},
+		{
+			"description": "Contraire oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché avec $P(X\\leqslant k)$ et le même seuil : passe d'abord au contraire."
+			}
+		}
+	]
+}

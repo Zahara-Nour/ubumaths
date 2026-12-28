@@ -1,0 +1,264 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > expression de la loi",
+		"point": "TSPE-619"
+	},
+	"title": "Calculer P(X > k) ou P(X ⩾ k) à la calculatrice : cas 2",
+	"description": "« Au moins k », sans table.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un archer touche la cible avec la probabilité ${{p}}$ à chaque tir, indépendamment des autres tirs. Il tire ${{n}}$ flèches. Arrondis au millième.\n\nLa probabilité qu'**au moins** ${{k}}$ flèches touchent la cible est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..15"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|20|{{if:c==1|20|{{if:c==2|20|{{if:c==3|20|{{if:c==4|25|{{if:c==5|25|{{if:c==6|25|{{if:c==7|25|{{if:c==8|30|{{if:c==9|30|{{if:c==10|30|{{if:c==11|30|{{if:c==12|24|{{if:c==13|24|{{if:c==14|24|24}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.7|{{if:c==1|0.7|{{if:c==2|0.7|{{if:c==3|0.7|{{if:c==4|0.6|{{if:c==5|0.6|{{if:c==6|0.6|{{if:c==7|0.6|{{if:c==8|0.8|{{if:c==9|0.8|{{if:c==10|0.8|{{if:c==11|0.8|{{if:c==12|0.75|{{if:c==13|0.75|{{if:c==14|0.75|0.75}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|12|{{if:c==1|13|{{if:c==2|15|{{if:c==3|16|{{if:c==4|13|{{if:c==5|14|{{if:c==6|16|{{if:c==7|17|{{if:c==8|22|{{if:c==9|23|{{if:c==10|25|{{if:c==11|26|{{if:c==12|16|{{if:c==13|17|{{if:c==14|19|20}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.887|{{if:c==1|0.772|{{if:c==2|0.416|{{if:c==3|0.238|{{if:c==4|0.846|{{if:c==5|0.732|{{if:c==6|0.425|{{if:c==7|0.274|{{if:c==8|0.871|{{if:c==9|0.761|{{if:c==10|0.428|{{if:c==11|0.255|{{if:c==12|0.879|{{if:c==13|0.766|{{if:c==14|0.422|0.247}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.772|{{if:c==1|0.608|{{if:c==2|0.238|{{if:c==3|0.107|{{if:c==4|0.732|{{if:c==5|0.586|{{if:c==6|0.274|{{if:c==7|0.154|{{if:c==8|0.761|{{if:c==9|0.607|{{if:c==10|0.255|{{if:c==11|0.123|{{if:c==12|0.766|{{if:c==13|0.607|{{if:c==14|0.247|0.115}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.113|{{if:c==1|0.228|{{if:c==2|0.584|{{if:c==3|0.762|{{if:c==4|0.154|{{if:c==5|0.268|{{if:c==6|0.575|{{if:c==7|0.726|{{if:c==8|0.129|{{if:c==9|0.239|{{if:c==10|0.572|{{if:c==11|0.745|{{if:c==12|0.121|{{if:c==13|0.234|{{if:c==14|0.578|0.753}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.114|{{if:c==1|0.164|{{if:c==2|0.179|{{if:c==3|0.130|{{if:c==4|0.114|{{if:c==5|0.147|{{if:c==6|0.151|{{if:c==7|0.120|{{if:c==8|0.111|{{if:c==9|0.154|{{if:c==10|0.172|{{if:c==11|0.133|{{if:c==12|0.112|{{if:c==13|0.159|{{if:c==14|0.176|0.132}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Décalage d'un rang",
+							"message": "« Au moins » compte aussi la valeur elle-même : le contraire s'arrête juste avant."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "« 1 − » oublié",
+							"message": "C'est la probabilité du contraire : retire-la de 1."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité d'en avoir exactement ce nombre : additionne aussi les valeurs plus grandes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de succès suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"« Au moins ${{k}}$ » : $X\\geqslant{{k}}$, de contraire $X\\leqslant{{eval:k-1}}$.",
+					"$P(X\\geqslant{{k}})=1-P(X\\leqslant{{eval:k-1}})\\approx{{r}}$."
+				]
+			},
+			"hint": "Passe par l'évènement contraire, écrit avec $X\\leqslant$. La valeur ${{k}}$ en fait-elle partie ?"
+		},
+		{
+			"statement": "Chaque client d'un magasin fait un achat avec la probabilité ${{p}}$, indépendamment des autres. Il entre ${{n}}$ clients. Arrondis au millième.\n\nLa probabilité qu'**au moins** ${{k}}$ clients fassent un achat est $?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..15"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|40|{{if:c==1|40|{{if:c==2|40|{{if:c==3|40|{{if:c==4|50|{{if:c==5|50|{{if:c==6|50|{{if:c==7|50|{{if:c==8|30|{{if:c==9|30|{{if:c==10|30|{{if:c==11|30|{{if:c==12|60|{{if:c==13|60|{{if:c==14|60|60}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "p",
+					"expression": "{{if:c==0|0.3|{{if:c==1|0.3|{{if:c==2|0.3|{{if:c==3|0.3|{{if:c==4|0.2|{{if:c==5|0.2|{{if:c==6|0.2|{{if:c==7|0.2|{{if:c==8|0.4|{{if:c==9|0.4|{{if:c==10|0.4|{{if:c==11|0.4|{{if:c==12|0.25|{{if:c==13|0.25|{{if:c==14|0.25|0.25}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "k",
+					"expression": "{{if:c==0|9|{{if:c==1|11|{{if:c==2|13|{{if:c==3|15|{{if:c==4|7|{{if:c==5|9|{{if:c==6|11|{{if:c==7|13|{{if:c==8|9|{{if:c==9|11|{{if:c==10|13|{{if:c==11|15|{{if:c==12|12|{{if:c==13|14|{{if:c==14|17|18}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|0.889|{{if:c==1|0.691|{{if:c==2|0.423|{{if:c==3|0.193|{{if:c==4|0.897|{{if:c==5|0.693|{{if:c==6|0.416|{{if:c==7|0.186|{{if:c==8|0.906|{{if:c==9|0.709|{{if:c==10|0.422|{{if:c==11|0.175|{{if:c==12|0.852|{{if:c==13|0.665|{{if:c==14|0.320|0.225}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "u",
+					"expression": "{{if:c==0|0.804|{{if:c==1|0.559|{{if:c==2|0.297|{{if:c==3|0.115|{{if:c==4|0.810|{{if:c==5|0.556|{{if:c==6|0.289|{{if:c==7|0.111|{{if:c==8|0.824|{{if:c==9|0.569|{{if:c==10|0.285|{{if:c==11|0.097|{{if:c==12|0.768|{{if:c==13|0.549|{{if:c==14|0.225|0.149}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "v",
+					"expression": "{{if:c==0|0.111|{{if:c==1|0.309|{{if:c==2|0.577|{{if:c==3|0.807|{{if:c==4|0.103|{{if:c==5|0.307|{{if:c==6|0.584|{{if:c==7|0.814|{{if:c==8|0.094|{{if:c==9|0.291|{{if:c==10|0.578|{{if:c==11|0.825|{{if:c==12|0.148|{{if:c==13|0.335|{{if:c==14|0.680|0.775}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "w",
+					"expression": "{{if:c==0|0.085|{{if:c==1|0.132|{{if:c==2|0.126|{{if:c==3|0.077|{{if:c==4|0.087|{{if:c==5|0.136|{{if:c==6|0.127|{{if:c==7|0.075|{{if:c==8|0.082|{{if:c==9|0.140|{{if:c==10|0.136|{{if:c==11|0.078|{{if:c==12|0.084|{{if:c==13|0.116|{{if:c==14|0.096|0.076}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"precision": {
+						"type": "decimal",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{u}}",
+							"label": "Décalage d'un rang",
+							"message": "« Au moins » compte aussi la valeur elle-même : le contraire s'arrête juste avant."
+						},
+						{
+							"answer": "{{v}}",
+							"label": "« 1 − » oublié",
+							"message": "C'est la probabilité du contraire : retire-la de 1."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Exactement k",
+							"message": "C'est la probabilité d'en avoir exactement ce nombre : additionne aussi les valeurs plus grandes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $X$ de succès suit la loi $\\mathcal{B}({{n}}\\,;{{p}})$.",
+					"« Au moins ${{k}}$ » : $X\\geqslant{{k}}$, de contraire $X\\leqslant{{eval:k-1}}$.",
+					"$P(X\\geqslant{{k}})=1-P(X\\leqslant{{eval:k-1}})\\approx{{r}}$."
+				]
+			},
+			"hint": "Passe par l'évènement contraire, écrit avec $X\\leqslant$. La valeur ${{k}}$ en fait-elle partie ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}428"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}255"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au moins » compte aussi la valeur elle-même : le contraire s'arrête juste avant."
+			}
+		},
+		{
+			"description": "« 1 − » oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}572"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire : retire-la de 1."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 0,
+			"variables": {
+				"c": "10"
+			},
+			"answers": ["0{,}172"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir exactement ce nombre : additionne aussi les valeurs plus grandes."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}186"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décalage d'un rang",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}111"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "« Au moins » compte aussi la valeur elle-même : le contraire s'arrête juste avant."
+			}
+		},
+		{
+			"description": "« 1 − » oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}814"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité du contraire : retire-la de 1."
+			}
+		},
+		{
+			"description": "Exactement k",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0{,}075"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité d'en avoir exactement ce nombre : additionne aussi les valeurs plus grandes."
+			}
+		}
+	]
+}
