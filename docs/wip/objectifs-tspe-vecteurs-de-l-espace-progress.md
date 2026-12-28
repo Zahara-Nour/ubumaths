@@ -1,24 +1,23 @@
 ---
 title: Objectifs de « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 date: 2026-12-28
-status: étape 3, 62 brouillons en prod, en relecture
+status: étape 4, les 24 objectifs à écrire en prod par David
 ---
 
 # Objectifs du chapitre « Se repérer et se déplacer dans l'espace : les vecteurs » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : les 62 modèles neufs sont en prod, en **brouillon**, rangés et tagués (PR #4784, migration `20261228141343` appliquée
-  et vérifiée le 2026-12-28).
-- **En attente de David** : relire les 62 brouillons, `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd`
-  (verdicts dans `question_template_reviews`), puis les publier (`publier-lot.ts --publier`, après ma simulation).
-- **Prochaine action** : après publication, étape 4 : le fichier `scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`.
-- **Accès** : tranché par David le 2026-12-28 ; aucun élève ne voit ces brouillons.
-- **Pièges** : le chapitre « équations » (`T_SPE-equations-espace`) a deux modèles aux mêmes titres que les nôtres
-  (« trois vecteurs forment-ils une base ? », « coordonnées d'un vecteur dans une base »), mais d'ids différents.
-- **Outils du lot** (`docs/wip/questions/`) : les générateurs `objectifs-tspe-espace-*.py` (un JSON ne se corrige jamais à la main),
-  `controler-le-lot.sh <groupe> <photos> <port>`, `essai-du-lot.ts` (joue un lot créé en base locale, depuis des **copies** des JSON).
-- **Worktree** : retiré après le merge ; en rouvrir un du même nom pour l'étape 4 (ou une correction).
+- **État** : les 62 modèles neufs sont **publiés** en prod (David, 2026-12-28). Le fichier des 24 objectifs
+  (`scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json`, 82 modèles) est écrit, simulation verte.
+- **En attente de David** : une fois la PR du fichier mergée, depuis le dépôt principal à jour :
+  `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-vecteurs-de-l-espace.json --publier`
+- **Prochaine action** : vérifier les objectifs en base, puis étape 5 : demander l'accord pour retirer les 6 séries
+  « Applications » (Combinaisons linéaires, Droites et colinéarité, Plans et coplanarité, Bases et décomposition,
+  Repères et coordonnées, Positions relatives). Accord donné → `seriesRemplacees` et `scripts/series/chapitres/`, seconde PR.
+- **Pièges** : `a45a315b` n'est dans aucun paquet ; après le retrait il reste dans les deux Bilans. Le chapitre
+  « équations » a deux modèles aux mêmes titres que les nôtres, mais d'ids différents.
+- **Worktree** : `ubumaths-wt-objectifs-tspe-vecteurs-de-l-espace`, retiré après le merge.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 

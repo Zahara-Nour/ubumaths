@@ -1,0 +1,530 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Se repérer et se déplacer dans l'espace : les vecteurs",
+		"id": "504c0704-b722-4b20-a5e0-fe361f9a8fc1"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [],
+	"objectifs": [
+		{
+			"content": "Représenter une combinaison linéaire de vecteurs sur un solide",
+			"group_name": "Calculer avec des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "7ce9936b-7835-4b99-9e2b-f3644f2956af",
+					"modele": "Espace : tracer une combinaison linéaire de vecteurs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a47eed18-5f24-40d4-90cb-dfcf7d260109",
+					"modele": "Représenter une combinaison linéaire de vecteurs sur un solide : cas 1"
+				},
+				{
+					"templateId": "9cd3e573-55b7-46ef-af65-360a78e02c01",
+					"modele": "Représenter une combinaison linéaire de vecteurs sur un solide : cas 2"
+				},
+				{
+					"templateId": "ec7a3c8f-ef5a-4647-849c-77027e7ab63a",
+					"modele": "Représenter une combinaison linéaire de vecteurs sur un solide : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'image d'un point par une translation",
+			"group_name": "Calculer avec des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "2c19131a-8d06-4fcd-8292-636b2da0e289",
+					"modele": "Trouver l'image d'un point par une translation : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "afabe04f-c345-45cd-8674-14fb4d8f71ab",
+					"modele": "Trouver l'image d'un point par une translation : cas 1"
+				},
+				{
+					"templateId": "ac5e3f15-7fd5-4dd6-a333-cd6f15a6b8bd",
+					"modele": "Trouver l'image d'un point par une translation : cas 2"
+				},
+				{
+					"templateId": "ee91f179-93ac-4107-a252-19a027fd8623",
+					"modele": "Trouver l'image d'un point par une translation : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Exprimer un vecteur en fonction des arêtes d'un cube ou d'un pavé",
+			"group_name": "Calculer avec des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "d7a361ca-3a71-430a-82e4-720a1b14c0ad",
+					"modele": "Espace : exprimer un vecteur à l'aide des arêtes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "497a7a22-ca98-498b-bf13-962ac60394d8",
+					"modele": "Exprimer un vecteur en fonction des arêtes d'un cube ou d'un pavé : cas 1"
+				},
+				{
+					"templateId": "c1cabc7b-9e00-483d-8d13-9faa40550ec2",
+					"modele": "Exprimer un vecteur en fonction des arêtes d'un cube ou d'un pavé : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Exprimer un vecteur dans une figure avec des milieux ou des points placés sur les arêtes",
+			"group_name": "Calculer avec des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "be9c8820-4d6a-42c1-ba74-e02f19675b71",
+					"modele": "Exprimer un vecteur dans une figure avec des points sur les arêtes : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ee45b544-3e8a-4607-97c0-b6529e590b95",
+					"modele": "Exprimer un vecteur dans une figure avec des points sur les arêtes : cas 1"
+				},
+				{
+					"templateId": "4fbe2306-3260-4124-b3ef-8a51024f10db",
+					"modele": "Exprimer un vecteur dans une figure avec des points sur les arêtes : cas 2"
+				},
+				{
+					"templateId": "9298ba4d-3080-405e-bf97-7abbf0ee2c01",
+					"modele": "Exprimer un vecteur dans une figure avec des points sur les arêtes : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver le point défini par une égalité de vecteurs",
+			"group_name": "Calculer avec des vecteurs",
+			"entrainer": [
+				{
+					"templateId": "b3308b23-c75b-4034-b84b-fb263a82c772",
+					"modele": "Trouver le point défini par une égalité de vecteurs : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "237aa6b9-92c3-4619-968f-a47cc34b48e3",
+					"modele": "Trouver le point défini par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "f5ae3e09-b9c9-4200-890d-620310292879",
+					"modele": "Trouver le point défini par une égalité de vecteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître un vecteur directeur d'une droite",
+			"group_name": "Droites et alignement",
+			"entrainer": [
+				{
+					"templateId": "614d481b-fdf7-43e5-9bec-84aa18aaa493",
+					"modele": "Espace : lire un vecteur directeur d'une droite sur un cube"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f333444e-dd74-4ddf-a213-13a69119a531",
+					"modele": "Reconnaître un vecteur directeur d'une droite : cas 1"
+				},
+				{
+					"templateId": "4ecfacb6-eee6-44f0-b461-d4f1591abbd5",
+					"modele": "Reconnaître un vecteur directeur d'une droite : cas 2"
+				},
+				{
+					"templateId": "0cdeb3f9-759a-452d-b148-cab175bf3689",
+					"modele": "Reconnaître un vecteur directeur d'une droite : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux vecteurs de l'espace sont colinéaires",
+			"group_name": "Droites et alignement",
+			"entrainer": [
+				{
+					"templateId": "affceacd-5dab-474e-aa7e-75d2d542a935",
+					"modele": "Espace : vecteurs colinéaires, points alignés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "94c7e4ff-26fc-48b3-84a2-113cab5d869c",
+					"modele": "Dire si deux vecteurs de l'espace sont colinéaires : cas 1"
+				},
+				{
+					"templateId": "bc4bce65-0dfa-42dd-b617-bf25cadc98a4",
+					"modele": "Dire si deux vecteurs de l'espace sont colinéaires : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si trois points de l'espace sont alignés",
+			"group_name": "Droites et alignement",
+			"entrainer": [
+				{
+					"templateId": "40ddef82-52e9-4e2a-8073-e87c7b8918ed",
+					"modele": "Espace : trois points alignés ?"
+				},
+				{
+					"templateId": "d03249a3-d0e7-4fbe-8eb1-8422ac414f80",
+					"modele": "Dire si trois points de l'espace sont alignés : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2a9ef94a-dbf9-4153-86e7-5e5a6afbbdb8",
+					"modele": "Dire si trois points de l'espace sont alignés : cas 1"
+				},
+				{
+					"templateId": "92774c19-da53-410c-9d43-bc00b56a2e34",
+					"modele": "Dire si trois points de l'espace sont alignés : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point appartient à une droite donnée par un point et un vecteur directeur",
+			"group_name": "Droites et alignement",
+			"entrainer": [
+				{
+					"templateId": "8054fa75-b21d-41b2-a4be-3dac33b0be93",
+					"modele": "Dire si un point appartient à une droite donnée par un point et un vecteur : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2a6babf7-3341-4c8a-b880-7a3adc410bc5",
+					"modele": "Dire si un point appartient à une droite donnée par un point et un vecteur : cas 1"
+				},
+				{
+					"templateId": "2fde5eba-7342-47a5-9f87-2de5ed783d1a",
+					"modele": "Dire si un point appartient à une droite donnée par un point et un vecteur : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître deux vecteurs qui dirigent un plan",
+			"group_name": "Plans et coplanarité",
+			"entrainer": [
+				{
+					"templateId": "f5c651ef-7e72-422e-8b93-d60cb3f92b21",
+					"modele": "Reconnaître deux vecteurs qui dirigent un plan : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "adc0ff03-13c9-4391-bdf0-52e966513ba5",
+					"modele": "Reconnaître deux vecteurs qui dirigent un plan : cas 1"
+				},
+				{
+					"templateId": "58528112-7282-49b5-a219-a51aeb6e5a20",
+					"modele": "Reconnaître deux vecteurs qui dirigent un plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si trois vecteurs sont coplanaires",
+			"group_name": "Plans et coplanarité",
+			"entrainer": [
+				{
+					"templateId": "bd038c3e-e76a-44bb-8152-439a82512fd1",
+					"modele": "Espace : trois vecteurs du cube sont-ils coplanaires ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "78f60571-0b05-4e53-9aca-6acca57e0a21",
+					"modele": "Dire si trois vecteurs sont coplanaires : cas 1"
+				},
+				{
+					"templateId": "d76d0d87-3b03-46ff-ac4f-e689801eb088",
+					"modele": "Dire si trois vecteurs sont coplanaires : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si quatre points sont coplanaires",
+			"group_name": "Plans et coplanarité",
+			"entrainer": [
+				{
+					"templateId": "37cdfbb9-506e-425c-a563-a50a3a32aa84",
+					"modele": "Dire si quatre points sont coplanaires : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "992126f3-05e3-4007-93ee-806e0ff6df7b",
+					"modele": "Dire si quatre points sont coplanaires : cas 1"
+				},
+				{
+					"templateId": "8e49791c-8350-4fc2-9f35-2cd3308c8a03",
+					"modele": "Dire si quatre points sont coplanaires : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un point appartient à un plan donné par un point et deux vecteurs",
+			"group_name": "Plans et coplanarité",
+			"entrainer": [
+				{
+					"templateId": "ac94a453-5a3f-43f0-9984-d832e9117263",
+					"modele": "Espace : décomposer un vecteur, vecteurs coplanaires"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "78ff4d37-6562-47f2-b013-f9cdd46c411b",
+					"modele": "Dire si un point appartient à un plan donné par un point et deux vecteurs : cas 1"
+				},
+				{
+					"templateId": "a6d7bc7d-d7f5-4e2b-8598-29e33fa25801",
+					"modele": "Dire si un point appartient à un plan donné par un point et deux vecteurs : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux vecteurs forment une base d'un plan",
+			"group_name": "Bases et repères",
+			"entrainer": [
+				{
+					"templateId": "4c19f2cb-1c90-4b43-83ad-521ee4edb1f0",
+					"modele": "Espace : deux vecteurs forment-ils une base d'un plan ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3692f572-0048-4eef-93c4-18ed1510dd7b",
+					"modele": "Dire si deux vecteurs forment une base d'un plan : cas 1"
+				},
+				{
+					"templateId": "35ea82c6-f06a-49d4-8600-e6160d46ebc8",
+					"modele": "Dire si deux vecteurs forment une base d'un plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si trois vecteurs forment une base de l'espace",
+			"group_name": "Bases et repères",
+			"entrainer": [
+				{
+					"templateId": "f9df1cd9-9791-42a3-bb5f-c0c84ad84d9c",
+					"modele": "Espace : trois vecteurs forment-ils une base ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "434327b5-4bc7-4fca-8230-3ffc6dd58acb",
+					"modele": "Dire si trois vecteurs forment une base de l'espace : cas 1"
+				},
+				{
+					"templateId": "5a589601-e4c6-4dfb-971e-9429d73da91c",
+					"modele": "Dire si trois vecteurs forment une base de l'espace : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire sur une figure les coordonnées d'un vecteur dans une base",
+			"group_name": "Bases et repères",
+			"entrainer": [
+				{
+					"templateId": "63669e60-3140-4f55-8d5e-cc9d390adaf1",
+					"modele": "Espace : coordonnées d'un vecteur dans une base"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cb3db05f-5112-496e-bc4f-7bc7c1ff4678",
+					"modele": "Lire sur une figure les coordonnées d'un vecteur dans une base : cas 1"
+				},
+				{
+					"templateId": "4431832d-d125-442d-8fe2-1fb15a2e6459",
+					"modele": "Lire sur une figure les coordonnées d'un vecteur dans une base : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire sur une figure les coordonnées d'un point dans un repère",
+			"group_name": "Bases et repères",
+			"entrainer": [
+				{
+					"templateId": "d2ad4df0-bbb6-4fa3-9d16-f55794249e65",
+					"modele": "Espace : coordonnées d'un point dans un repère du cube"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "df2c3552-84e2-48a1-8056-63b60a8e37b4",
+					"modele": "Lire sur une figure les coordonnées d'un point dans un repère : cas 1"
+				},
+				{
+					"templateId": "42c26642-8d2b-4579-b59e-aeaea9b67cbf",
+					"modele": "Lire sur une figure les coordonnées d'un point dans un repère : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées d'un vecteur ou d'une combinaison linéaire de vecteurs",
+			"group_name": "Bases et repères",
+			"entrainer": [
+				{
+					"templateId": "83297790-d483-43c1-b528-0188775cc982",
+					"modele": "Calculer les coordonnées d'un vecteur ou d'une combinaison linéaire : pas à pas"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6fe51ccf-0fd4-470f-bdb8-b462146f865e",
+					"modele": "Calculer les coordonnées d'un vecteur ou d'une combinaison linéaire : cas 1"
+				},
+				{
+					"templateId": "891d0e20-5d2c-48fc-b48a-fe5ec8cd9bf4",
+					"modele": "Calculer les coordonnées d'un vecteur ou d'une combinaison linéaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer les coordonnées d'un point défini par une égalité de vecteurs",
+			"group_name": "Bases et repères",
+			"entrainer": [
+				{
+					"templateId": "d6938108-2f87-430c-bc69-c2b148356087",
+					"modele": "Espace : coordonnées de vecteurs et de points"
+				},
+				{
+					"templateId": "158e5e1a-c501-404e-b270-253c2b9e86a3",
+					"modele": "Espace : translations"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "55b4b8bc-0a35-4652-b91e-4da883b7c42f",
+					"modele": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 1"
+				},
+				{
+					"templateId": "ff9cec21-436b-48a1-8ad6-af9757cd21a8",
+					"modele": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 2"
+				},
+				{
+					"templateId": "5416d1a9-8a13-4009-9c0c-b02b0c7ac803",
+					"modele": "Calculer les coordonnées d'un point défini par une égalité de vecteurs : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Décrire la position relative de deux droites",
+			"group_name": "Positions relatives",
+			"entrainer": [
+				{
+					"templateId": "d6d9d5f7-8af1-45ba-aa9f-fb5f9e0fc82e",
+					"modele": "Espace : position relative de deux droites"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6f932764-7891-4b0e-89f4-4ee0595ccc2a",
+					"modele": "Décrire la position relative de deux droites : cas 1"
+				},
+				{
+					"templateId": "e11f6198-501d-481a-b3e4-5a1167f8c5b3",
+					"modele": "Décrire la position relative de deux droites : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Décrire la position relative d'une droite et d'un plan",
+			"group_name": "Positions relatives",
+			"entrainer": [
+				{
+					"templateId": "f61cd451-0435-4fa7-ba72-93b1f98f65b8",
+					"modele": "Espace : position relative d'une droite et d'un plan"
+				},
+				{
+					"templateId": "24341535-1e55-4e09-bd1c-0b1a320dc9f8",
+					"modele": "Espace : droite parallèle à un plan dans un tétraèdre"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d57a26b0-8fe3-41a2-b5ba-feb4f7e29e97",
+					"modele": "Décrire la position relative d'une droite et d'un plan : cas 1"
+				},
+				{
+					"templateId": "bb8a61fc-ba01-43b5-b10e-4063797278e7",
+					"modele": "Décrire la position relative d'une droite et d'un plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Décrire la position relative de deux plans",
+			"group_name": "Positions relatives",
+			"entrainer": [
+				{
+					"templateId": "14a02a32-092f-4c1c-83cc-44f912c66f43",
+					"modele": "Espace : position relative de deux plans"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0b82902-19b2-437a-90cd-93cdafee8bc5",
+					"modele": "Décrire la position relative de deux plans : cas 1"
+				},
+				{
+					"templateId": "ed82fa34-c76a-4b69-a3b7-2ecc2e134f25",
+					"modele": "Décrire la position relative de deux plans : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la méthode pour démontrer un alignement, un parallélisme ou une coplanarité",
+			"group_name": "Positions relatives",
+			"entrainer": [
+				{
+					"templateId": "e3212625-405c-488e-9d6a-493e381e08e1",
+					"modele": "Méthode : alignement, point d'un plan, parallélisme : quelle démarche"
+				},
+				{
+					"templateId": "bca34573-e58d-4c99-bf77-6f2f3730a301",
+					"modele": "Méthode : parallélisme et intersection dans l'espace : quelle démarche"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "33fda8b3-41f8-4994-a8d2-d56d216df18f",
+					"modele": "Choisir la méthode pour démontrer dans l'espace : cas 1"
+				},
+				{
+					"templateId": "bfce05a5-e196-4137-8f74-e1f77de3cc5b",
+					"modele": "Choisir la méthode pour démontrer dans l'espace : cas 2"
+				},
+				{
+					"templateId": "03e0d09d-aa75-47e9-bcbf-40cee0e6c1d7",
+					"modele": "Choisir la méthode pour démontrer dans l'espace : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Remettre dans l'ordre une démonstration de géométrie dans l'espace",
+			"group_name": "Positions relatives",
+			"entrainer": [
+				{
+					"templateId": "2ef75a32-cda6-4083-b2f9-1179aa7bf561",
+					"modele": "Méthode : les étapes d'une preuve de coplanarité par les coordonnées"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "30137043-21c1-4a90-acb7-ee63dc8f5fbd",
+					"modele": "Remettre dans l'ordre une démonstration de géométrie dans l'espace : cas 1"
+				},
+				{
+					"templateId": "090c16cb-1644-4445-97bd-cebf5732912e",
+					"modele": "Remettre dans l'ordre une démonstration de géométrie dans l'espace : cas 2"
+				}
+			]
+		}
+	]
+}
