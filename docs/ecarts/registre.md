@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V433 · L283 · M85 · C72 · D67 · T63 · E127
+Derniers numéros : V434 · L283 · M85 · C72 · D67 · T63 · E127
 
 ## Écarts
 
@@ -937,3 +937,4 @@ Derniers numéros : V433 · L283 · M85 · C72 · D67 · T63 · E127
 - L282 · bug latent · migrations de rangement · Le rollback généré par scripts/lib/migration-rangement.ts échoue en entier (trigger question_templates_guard_point_tags) si un tag d'un autre programme a été ajouté à la main sur un des brouillons du lot : aucune perte s'il est joué en une transaction ; trouvé par la revue de sécurité du lot objectifs-1spe-derivation, 2026-12-28 · preuve : à la main · à faire
 - V433 · bug visible · questions · « Méthode : dénombrer avec « au moins un » » (e2ccbd07, publié), variation 3 : la bonne réponse dit « compter tous les mains, puis retirer ceux qui n'ont aucun as » au lieu de « toutes les mains, puis retirer celles » · preuve : à la main · à faire
 - L283 · bug latent · tests · Test instable en CI (`src/routes/api/srs/review/submit/__tests__/coup-de-pouce.test.ts`, premier test du fichier) : dépassement des 5 s le 2026-12-28 (PR #4783, shard 1/4), vert à la relance et en 84 ms en local ; rouge non systématique, cause non cherchée · preuve : à la main · à faire
+- V434 · bug visible · cours · Page « Mon cours » d'une classe (prof), à 390 px de large : le titre des chapitres n'apparaît pas et le numéro est écrasé, la ligne n'a plus de place entre la poignée et les boutons (`src/routes/(protected)/dashboard/teacher/cours/[classId]/+page.svelte`). Vu à l'écran le 2026-12-28, base locale. · preuve : à la main · à faire
