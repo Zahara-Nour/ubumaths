@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 28 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (2 sur 6 validés).
-- **En attente de David** : validation des paquets de « Droites et plans orthogonaux ».
+- **Prochaine action** : étape 2, les deux paquets, groupe par groupe (3 sur 6 validés).
+- **En attente de David** : validation des paquets de « Vecteur normal et plans ».
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire`.
@@ -131,7 +131,7 @@ ne servent qu'en Tle spé, dans ce chapitre.
     - Me tester, à créer : distance entre deux points ; nature d'un triangle par ses trois longueurs ; coordonnée
       inconnue d'un point à une distance donnée, avec ses deux solutions.
 
-**Droites et plans orthogonaux : proposé le 2026-12-28, en attente de validation.** 15 modèles à créer.
+**Droites et plans orthogonaux : validé par David le 2026-12-28.** 15 modèles à créer.
 
 11. Deux vecteurs orthogonaux ou non
     - M'entraîner, à créer : un modèle guidé.
@@ -157,3 +157,24 @@ ne servent qu'en Tle spé, dans ce chapitre.
 
 `dcabc409` n'est dans aucun paquet : une de ses deux variations utilise des représentations paramétriques (chapitre
 « équations »). `23644a9c` (équation d'un plan) : de même. `f727b567` reste dans la série Cours.
+
+**Vecteur normal et plans : proposé le 2026-12-28, en attente de validation.** 10 modèles à créer.
+
+17. Vecteur normal à un plan ou non
+    - M'entraîner : `7d44b657`.
+    - Me tester, à créer : avec des coordonnées, plan donné par trois points ; sur une figure, « coche tous les vecteurs
+      normaux au plan ».
+18. Point d'un plan donné par un point et un vecteur normal
+    - M'entraîner : `6630dddb`.
+    - Me tester, à créer, même question et mêmes choix : avec des coordonnées ; sur une figure.
+19. Deux plans perpendiculaires ou non
+    - M'entraîner, à créer : un modèle guidé.
+    - Me tester, à créer, même question et mêmes trois choix (perpendiculaires ; parallèles ; sécants mais pas
+      perpendiculaires) : avec les vecteurs normaux ; sur une figure.
+20. Reconnaître un ensemble de points
+    - M'entraîner, à créer : un modèle guidé.
+    - Me tester, à créer, même question et mêmes choix (plan médiateur de [AB] ; plan passant par A et normal à AB ;
+      sphère de centre A ; sphère de diamètre [AB]) : condition sur des distances ; condition sur un produit scalaire.
+
+Dans aucun paquet : `536db399` et `8767110f` demandent des équations de plans (chapitre « équations ») ; `f81bbacb`
+commence par une question de cours, il reste dans les séries.
