@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Prouver pas à pas, prédire à l'infini » (Tle spé)
 date: 2026-12-28
-status: étape 1, liste proposée, à valider par David
+status: étape 1 validée ; étape 2, les paquets, en cours
 ---
 
 # Objectifs du chapitre « Prouver pas à pas, prédire à l'infini : récurrence et limites de suites » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étape 1. Relevé en prod fait, liste de 30 objectifs proposée, rien n'est encore validé.
-- **Prochaine action** : après la validation de la liste, étape 2 (les deux paquets, groupe par groupe).
-- **En attente de David** : la validation de la liste ci-dessous.
+- **État** : étape 1 validée par David le 2026-12-28 (30 objectifs). Étape 2 en cours, aucun paquet validé.
+- **Prochaine action** : proposer les deux paquets du groupe « Raisonner par récurrence », puis les quatre autres groupes.
+- **En attente de David** : rien.
 - **Pièges** : plusieurs modèles servent aussi en Tle complémentaires (`T_COMP-suites`) : ne pas les découper sur place.
   `ℓ = f(ℓ)` appartient au chapitre « continuité », plus tard dans l'année.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-suites`, branche `feat/objectifs-tspe-suites`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Point « attendu » absent des séries : la négation à deux quantificateurs hors limites (302) ; un modèle publié existe,
   `d3cf8005`.
 
-## Étape 1 : la liste (proposée le 2026-12-28, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-28, telle quelle)
 
 **Raisonner par récurrence**
 
