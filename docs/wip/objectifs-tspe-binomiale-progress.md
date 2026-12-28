@@ -9,8 +9,8 @@ status: en cours, étape 2 (paquets de chaque objectif)
 ## Reprendre ici
 
 - **État** : liste des 25 objectifs validée par David le 2026-12-28.
-- **Prochaine action** : proposer les deux paquets du groupe 1 (n° 1 à 5), puis un groupe à la fois.
-- **En attente de David** : rien.
+- **Prochaine action** : groupe 1 validé, proposer les paquets du groupe 2 (n° 6 à 9).
+- **En attente de David** : valider les paquets du groupe 1 (n° 1 à 5).
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale`.
@@ -95,3 +95,30 @@ Sans objectif :
 - Démonstration exigible TSPE-512 : un raisonnement rédigé ne se corrige pas par une réponse ; sa série reste.
 - Approfondissements TSPE-513 à 517 (planche de Galton, surréservation par un algorithme, simulation d'un échantillon,
   loi géométrique, loi de Poisson) : leurs séries restent. Le n° 25 parle de places d'avion, sans algorithme.
+
+## Étape 2 : les deux paquets de chaque objectif
+
+vN = variation N du modèle publié, comptée à partir de 1. « Tiré de » = modèle neuf à côté ; l'original reste, les Bilans
+s'en servent.
+
+**Successions d'épreuves indépendantes : proposé le 2026-12-28, à valider.** 10 modèles neufs.
+
+1. Reconnaître une succession d'épreuves indépendantes
+   - M'entraîner : `303aeac2`, `eb12ac14`, `d5491ef9`.
+   - Me tester : cocher, parmi quatre expériences, toutes celles qui conviennent, avec le piège des épreuves différentes mais
+     indépendantes (**à créer**) ; arbre pondéré de trois épreuves, indépendantes ou non (tiré de v2 de `eb12ac14`).
+2. Écrire une issue et compter les issues
+   - M'entraîner : `bd9b293f`, `21822e75`.
+   - Me tester : cocher les écritures qui sont une issue (tiré de v3 de `bd9b293f`) ; compter les issues de trois épreuves
+     différentes, piège de la somme (tiré de v1) ; compter les issues d'une épreuve répétée n fois, pièges n × k et nᵏ (tiré de v2).
+3. Compléter l'arbre
+   - M'entraîner : `4c79583b` (1re spé), `42bb2d66` (1re, `T_COMP`), et le modèle neuf ci-dessous.
+   - Me tester : trois épreuves différentes, probabilités à trouver dans l'énoncé (tiré de v1 de `883c9922`). L'original n'est pas
+     pris ici : sa v2 porte sur des épreuves qui ne sont pas indépendantes (n° 6).
+4. Probabilité d'une issue
+   - M'entraîner : `7e357962` (aussi `T_COMP`).
+   - Me tester : trois épreuves différentes (tiré de v1) ; une épreuve répétée 5 à 7 fois, succès et échecs mêlés (tiré de v2).
+5. Évènement formé de plusieurs issues
+   - M'entraîner : `e82450c7`, `b535b8fd` (1re spé), `d5780995` (1re).
+   - Me tester : « exactement un » avec trois probabilités différentes, piège d'un seul chemin (tiré de v3 de `e82450c7`) ;
+     « au moins un » (tiré de v2).
