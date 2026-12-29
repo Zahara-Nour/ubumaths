@@ -4,7 +4,7 @@
 		{
 			"doc": "systeme/base-de-donnees.md",
 			"verifie": "2026-12-10",
-			"count": 288
+			"count": 295
 		},
 		{
 			"doc": "systeme/questions.md",
@@ -29,7 +29,7 @@
 		{
 			"doc": "systeme/cours-et-chapitres.md",
 			"verifie": "2026-12-08",
-			"count": 179
+			"count": 185
 		},
 		{
 			"doc": "systeme/fiches-et-pdf.md",
