@@ -4,7 +4,32 @@
 		"id": "2410d7cc-4c64-4937-b38f-fce28f6cb667"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "f44cdadf-d14a-4e55-a73e-7ba08eb3361e",
+			"titre": "1ère G · Probabilité conditionnelle · Applications"
+		},
+		{
+			"id": "082d3e0c-c690-45ad-8e25-bdaa7543484b",
+			"titre": "1ère G · Arbres pondérés · Applications"
+		},
+		{
+			"id": "1b7e30dd-7eac-4142-9a59-e5d2962a29cc",
+			"titre": "1ère G · Arbres pondérés · Problèmes"
+		},
+		{
+			"id": "41a2c900-ec59-49f6-93d7-ec94d1d90408",
+			"titre": "1ère G · Indépendance · Applications"
+		},
+		{
+			"id": "795eb65d-e672-45bc-857e-79d745a50c05",
+			"titre": "1ère G · Répétition d'une épreuve de Bernoulli · Applications"
+		},
+		{
+			"id": "45160200-284f-4b2a-9532-ea88f068595a",
+			"titre": "1ère G · Répétition d'une épreuve de Bernoulli · Problèmes"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Dire quelle probabilité décrit une phrase ou un pourcentage : celle de A, de « A et B », de B sachant A ou de A sachant B",

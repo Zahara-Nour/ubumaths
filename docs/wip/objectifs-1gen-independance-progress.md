@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies (5 modèles neufs publiés par David le 2026-12-29). Étape 4 : le fichier
-  `scripts/objectifs/chapitres/1_GEN-independance.json` (14 objectifs, 67 modèles) est dans la PR de cette branche, simulation
-  sans refus.
-- **Prochaine action** : après le merge et l'écriture par David, vérifier en base (nombre, groupes, ordre, section), puis
-  étape 5 : proposer les séries à retirer.
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier` depuis le dépôt principal à jour.
+- **État** : étapes 1 à 3 finies (5 modèles neufs publiés le 2026-12-29). PR #4842 : fichier des 14 objectifs et retrait des
+  6 séries en double (accord de David le 2026-12-29).
+- **Prochaine action** : après l'écriture par David, vérifier en base (nombre, groupes, ordre, section), puis simuler
+  `retirer-series-remplacees.ts` ; après le retrait, étape 6 (aperçu, `objectifs-lots.md`, archivage).
+- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`,
+  depuis le dépôt principal à jour.
 - **Pièges** : les modèles « Me tester » écrits pour la 1re spé n'ont pas le niveau `1_GEN` ; ne pas les prendre sans le
   dire à David, ni les modifier sans regarder où ils servent.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance-fichier`.
@@ -132,3 +132,10 @@ Dans aucun paquet : `303aeac2` (univers noté avec un exposant) et `8f21362d` (a
 - Écrits par `docs/wip/questions/objectifs-1gen-independance.py`, avec les outils communs de la 1re spé.
 - Vu à l'écran (base locale, format iPhone) : les 11 variations, chacune avec une réponse juste (acceptée) et une erreur prévue
   (refusée, message affiché). Non vues à l'écran : les étapes détaillées des corrections (relues en texte) et les coups de pouce.
+
+## Étape 5 : séries retirées (accord de David, 2026-12-29)
+
+- Retirées du modèle : Probabilité conditionnelle · Applications ; Arbres pondérés · Applications et Problèmes ; Indépendance ·
+  Applications ; Répétition d'une épreuve de Bernoulli · Applications et Problèmes. Aucune ne sert ailleurs.
+- Gardée : « Deux épreuves indépendantes · Applications » (deux épreuves différentes, aucun objectif ne les couvre).
+- Ne sont plus ni dans un objectif ni dans une série du chapitre : `cf548ea1`, `d7507e78`, `82e6baff`.
