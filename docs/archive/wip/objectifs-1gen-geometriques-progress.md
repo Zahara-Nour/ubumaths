@@ -1,34 +1,27 @@
 ---
 title: Objectifs de « Évoluer au même taux : les suites géométriques » (1re générale)
 date: 2026-12-29
-status: en cours
+status: fini, 14 objectifs en base, 6 séries retirées (2026-12-29)
 ---
 
 # Objectifs du chapitre « Évoluer au même taux : les suites géométriques » (1re générale)
 
 ## Reprendre ici
 
-- **État** : étapes 4 et 5 ; les 28 modèles sont publiés. `scripts/objectifs/chapitres/1_GEN-geometriques.json` : 14 objectifs,
-  62 modèles, section « Les exercices », simulation à 0 refus. Retrait des 6 séries en double accepté par David
-  (2026-12-29) ; elles sont ôtées du fichier des séries.
-- **Prochaine action** : PR mergée → David lance `creer-objectifs-chapitre.ts --publier` puis
-  `retirer-series-remplacees.ts --publier` ; vérifier en base ; étape 6 (`objectifs-lots.md`, journal archivé).
-- **En attente de David** : ces deux commandes, une fois la PR mergée.
-- **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
-  négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
-  Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
-  et taux moyen : lot voisin `1gen-exponentielles`.
-- **Worktree** : `../ubumaths-wt-objectifs-1gen-geometriques`, branche `feat/objectifs-1gen-geometriques-fichier`.
+- **État** : fini. 14 objectifs (62 modèles, dont 28 neufs) et retrait des 6 séries en double écrits en prod par David le
+  2026-12-29, relus en base. PR #4840, #4846, #4849.
+- **Prochaine action** : aucune.
+- **Non vu à l'écran** : l'aperçu du chapitre en prod ; les gestes « placer » (O6) et « associer » (O8a) joués au doigt.
 
 Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches :
-[suites (1re spé)](../archive/wip/objectifs-1spe-suites-progress.md) et le lot `1gen-variation-lineaire`.
+[suites (1re spé)](objectifs-1spe-suites-progress.md) et le lot `1gen-variation-lineaire`.
 
 ## Relevé en prod (2026-12-29)
 
 - Un seul modèle de chapitre : `c26b9e6b-1987-47a0-bb5f-8656d2a41e23`, en brouillon, aucune classe liée, aucun objectif.
 - 12 points du programme, tous attendus, aucun approfondissement.
-- Séries : 17 dans [`1_GEN-geometriques.json`](../../scripts/series/chapitres/1_GEN-geometriques.json) et le
-  [journal des séries](../archive/wip/series-1gen-geometriques-progress.md).
+- Séries : 17 dans [`1_GEN-geometriques.json`](../../../scripts/series/chapitres/1_GEN-geometriques.json) et le
+  [journal des séries](series-1gen-geometriques-progress.md).
 
 ## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 

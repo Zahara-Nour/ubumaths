@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 25 faits
+status: 111 chapitres, 26 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -61,7 +61,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `1gen-variation-lineaire`           | 1_GEN  | Ajouter la même quantité : la variation linéaire                                                   | fait (#4841, 2026-12-29)                 | `1_GEN-variation-lineaire` · `33488b06`               |
 | `1gen-ajustement`                   | 1_GEN  | Prévoir à partir de données : l'ajustement affine                                                  | objectifs-1gen-ajustement (2026-12-29)   | `1_GEN-ajustement` · `d2bf309e`                       |
 | `1gen-second-degre`                 | 1_GEN  | Trouver un sommet : les fonctions du second degré                                                  | objectifs-1gen-second-degre (2026-12-29) | `1_GEN-second-degre` · `3c92b11e`                     |
-| `1gen-geometriques`                 | 1_GEN  | Évoluer au même taux : les suites géométriques                                                     | objectifs-1gen-geometriques (2026-12-29) | `1_GEN-geometriques` · `c26b9e6b`                     |
+| `1gen-geometriques`                 | 1_GEN  | Évoluer au même taux : les suites géométriques                                                     | fait (#4849, 2026-12-29)                 | `1_GEN-geometriques` · `c26b9e6b`                     |
 | `1gen-independance`                 | 1_GEN  | Répéter une expérience : l'indépendance                                                            | fait (#4842, 2026-12-29)                 | `1_GEN-independance` · `2410d7cc`                     |
 | `1gen-exponentielles`               | 1_GEN  | Évoluer en continu au même taux : les fonctions exponentielles                                     | fait (#4848, 2026-12-29)                 | `1_GEN-exponentielles` · `3962d3c0`                   |
 | `2de-nombres-reels`                 | 2      | Situer et encadrer un nombre : les nombres réels                                                   |                                          | `2-nombres-reels` · `ce0c5746`                        |

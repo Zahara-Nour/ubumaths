@@ -98,6 +98,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   [enonces-redaction.md](../../../docs/pratiques/enonces-redaction.md). `pool` n'est jamais montré à l'élève : un
   choix de mots s'écrit en bloc `choix`.
 - Pas de tableau dans une proposition de choix : il est coupé à droite sur téléphone. Le remplacer par une phrase.
+- Tableau de relevés dans un énoncé : l'écrire en hauteur ; en largeur, la 4e valeur est cachée sur téléphone.
 - `\substack` s'affiche en rouge, specs vertes : écrire « à gauche de a », « à droite de a ». Pas de `\frac` en exposant :
   illisible sur téléphone, écrire `/` ; `1/n` seul y redevient une fraction, écrire `1{/}n`.
 - α est refusé comme borne d'une réponse `answerKind: intervalles` : poser un choix d'intervalles. Dans un tableau de

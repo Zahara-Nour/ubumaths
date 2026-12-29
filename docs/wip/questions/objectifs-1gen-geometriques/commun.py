@@ -1,7 +1,7 @@
 """Briques communes aux scripts g1.py et g2.py (objectifs des suites géométriques, 1re générale).
 
 Notation u(n) partout, termes strictement positifs seulement (BO de 1re générale).
-Paquets : docs/wip/objectifs-1gen-geometriques-progress.md.
+Paquets : docs/archive/wip/objectifs-1gen-geometriques-progress.md.
 """
 import os
 import re
