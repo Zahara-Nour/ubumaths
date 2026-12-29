@@ -1,23 +1,21 @@
 ---
 title: Objectifs du chapitre « Loi binomiale » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 5 (objectifs écrits, séries à retirer)
+status: terminé le 2026-12-29
 ---
 
 # Objectifs du chapitre « Prévoir le nombre de succès sur plusieurs essais : la loi binomiale » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 52 modèles neufs publiés ; les 25 objectifs sont écrits en prod dans « Les exercices » (David, 2026-12-29,
-  fichier de la #4801).
-- **Prochaine action** : retrait des 9 séries (`retirer-series-remplacees.ts --fichier … --publier`, lancé par David),
-  puis étape 6 : aperçu, `objectifs-lots.md`, journal archivé.
-- **En attente de David** : son accord sur le retrait des 9 séries (liste ci-dessous).
+- **État** : terminé le 2026-12-29. En prod : 52 modèles neufs publiés, 25 objectifs en cinq groupes dans « Les exercices »,
+  neuf séries en double détachées du modèle de chapitre, 15 restent (vérifié en base). PR #4793, #4797, #4801.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : aucun.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-28, lecture seule)
 
@@ -251,9 +249,9 @@ Tous les modèles des séries « Applications » et « Problèmes » sont dans a
 ## Étape 4 : préparée
 
 Un essai du fichier des objectifs a été généré hors du dépôt : 25 objectifs, les 52 modèles neufs tous utilisés, seul
-refus « pas publié ». Le script est gardé dans `questions/objectifs-tspe-binomiale/gen-objectifs.mts`.
+refus « pas publié ». Le script est gardé dans `docs/wip/questions/objectifs-tspe-binomiale/gen-objectifs.mts`.
 
-## Étape 5 : séries candidates au retrait (à valider par David)
+## Étape 5 : séries retirées (validé par David le 2026-12-29)
 
 Rattachées à ce seul chapitre ; aucun cours, évaluation, devoir ni jeu ne les utilise. Tous leurs modèles sont dans au
 moins un objectif, sauf `9d7c4d98` (« Compléter une branche d'un arbre pondéré »), qui reste dans le Bilan.

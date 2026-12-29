@@ -106,6 +106,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Bloc `solide` : `centre` n'accepte qu'une face, pas un triangle (passer par un milieu et un rapport) ; ne pas nommer H
   un projeté dans un cube ABCDEFGH.
 - Point isolé d'une courbe : deux morceaux ouverts et `points: A(a ; y)` ; l'intervalle `[a ; a]` est refusé.
+- Réponse à arrondir : finir l'`eval` par `;a3` (3 décimales), sinon la bonne réponse montrée à l'élève est la fraction exacte.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
   Voir **moi-même** à l'écran le plus de modèles possible, et dire combien ne l'ont pas été.
 - David publie, lot par lot (`publier-lot.ts --publier`), après ma simulation de chacun.
