@@ -1,0 +1,499 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Évoluer au même taux : les suites géométriques",
+		"id": "c26b9e6b-1987-47a0-bb5f-8656d2a41e23"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "c2c73292-210a-4b82-b290-1b35ed5d54d9",
+			"titre": "1ère G · Géométriques · Définition et sens de variation · Applications"
+		},
+		{
+			"id": "1bd6b40d-0bcc-4b00-b0d3-4ca446865698",
+			"titre": "1ère G · Géométriques · Terme de rang n · Applications"
+		},
+		{
+			"id": "de2e5d1a-9d46-41f0-b7a3-50b680fdb073",
+			"titre": "1ère G · Géométriques · Représentation graphique des termes · Applications"
+		},
+		{
+			"id": "fd39ad02-3fc3-4314-995e-89821a1b32f2",
+			"titre": "1ère G · Croissance exponentielle · Reconnaître et modéliser · Problèmes"
+		},
+		{
+			"id": "8bf40aa4-e59e-4172-8bc7-321c80e77d27",
+			"titre": "1ère G · Croissance exponentielle · Seuil · Applications"
+		},
+		{
+			"id": "012d5cca-25a7-4046-a133-396445e2d4a2",
+			"titre": "1ère G · Croissance exponentielle · Seuil · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Reconnaître une suite géométrique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "dfa271c2-c587-4e6f-b694-0c2c10eece85",
+					"modele": "Reconnaître une suite géométrique à termes positifs"
+				},
+				{
+					"templateId": "d2067413-da43-42bb-a24c-642d2a3cc5e8",
+					"modele": "Reconnaître une suite arithmétique ou géométrique sur un nuage de points"
+				},
+				{
+					"templateId": "a43de156-28a4-4a65-90d9-97c5f2deee18",
+					"modele": "Cours : trouver l'erreur (suite géométrique)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5b0f9de5-f01e-483a-9d3f-f37a7a7c786f",
+					"modele": "Repérer les suites géométriques : cas 1"
+				},
+				{
+					"templateId": "a86cef5e-badb-4267-925d-fe23c51f59de",
+					"modele": "Repérer les suites géométriques : cas 2"
+				},
+				{
+					"templateId": "491254ff-76e8-4567-9ae0-fd38bedb92fc",
+					"modele": "Repérer les suites géométriques : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la raison d'une suite géométrique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "0b5c3db6-cb37-40fc-8247-12e3ace03a46",
+					"modele": "Déterminer la raison d'une suite géométrique à termes positifs"
+				},
+				{
+					"templateId": "e8ca3f03-0b0a-4a03-80e8-9620c32d966c",
+					"modele": "Méthode : trouver la raison d'une suite géométrique, quel calcul ?"
+				},
+				{
+					"templateId": "102cfbcb-1c1f-49dd-a05a-ecc9a22178d0",
+					"modele": "Calculer la raison d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "5f5c6105-18e7-4582-9dad-2a603b531a34",
+					"modele": "Calculer la raison d'une suite géométrique : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "102cfbcb-1c1f-49dd-a05a-ecc9a22178d0",
+					"modele": "Calculer la raison d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "5f5c6105-18e7-4582-9dad-2a603b531a34",
+					"modele": "Calculer la raison d'une suite géométrique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Exprimer le terme général d'une suite géométrique en fonction de n",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "c4887e49-2337-4ac7-a2c9-369434868b65",
+					"modele": "Terme général d'une suite géométrique à termes positifs"
+				},
+				{
+					"templateId": "5b8f12a1-96c4-4659-93db-d930b1a6ef1c",
+					"modele": "Exprimer une suite géométrique en fonction de n : cas 1"
+				},
+				{
+					"templateId": "4c6f276c-8d15-4e51-b3be-001f4285528d",
+					"modele": "Exprimer une suite géométrique en fonction de n : cas 2"
+				},
+				{
+					"templateId": "4297fc3a-0daa-4bdc-b500-3db91ebb6716",
+					"modele": "Exprimer une suite géométrique en fonction de n : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5b8f12a1-96c4-4659-93db-d930b1a6ef1c",
+					"modele": "Exprimer une suite géométrique en fonction de n : cas 1"
+				},
+				{
+					"templateId": "4c6f276c-8d15-4e51-b3be-001f4285528d",
+					"modele": "Exprimer une suite géométrique en fonction de n : cas 2"
+				},
+				{
+					"templateId": "4297fc3a-0daa-4bdc-b500-3db91ebb6716",
+					"modele": "Exprimer une suite géométrique en fonction de n : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer n'importe quel terme d'une suite géométrique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "e0f3ac2f-3f35-44e6-ac10-4058e12b1481",
+					"modele": "Calculer un terme d'une suite géométrique (récurrence)"
+				},
+				{
+					"templateId": "f15045ec-2ecd-41b5-8196-077bf3d7b3a1",
+					"modele": "Calculer un terme d'une suite géométrique (forme explicite)"
+				},
+				{
+					"templateId": "a516b799-48fe-4e66-a239-854cde36ea35",
+					"modele": "Méthode : quel calcul pour un terme de rang donné (suite géométrique) ?"
+				},
+				{
+					"templateId": "f77b3da2-0b47-4616-a108-996a3015b2d3",
+					"modele": "Calculer un terme d'une suite géométrique à termes positifs : cas 1"
+				},
+				{
+					"templateId": "dba1cb1f-c9dd-41d1-9050-8b4e7940bb85",
+					"modele": "Calculer un terme d'une suite géométrique à termes positifs : cas 2"
+				},
+				{
+					"templateId": "d25878d0-0916-4149-b4fa-8e4b89a935d4",
+					"modele": "Calculer un terme d'une suite géométrique à termes positifs : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f15045ec-2ecd-41b5-8196-077bf3d7b3a1",
+					"modele": "Calculer un terme d'une suite géométrique (forme explicite)"
+				},
+				{
+					"templateId": "f77b3da2-0b47-4616-a108-996a3015b2d3",
+					"modele": "Calculer un terme d'une suite géométrique à termes positifs : cas 1"
+				},
+				{
+					"templateId": "dba1cb1f-c9dd-41d1-9050-8b4e7940bb85",
+					"modele": "Calculer un terme d'une suite géométrique à termes positifs : cas 2"
+				},
+				{
+					"templateId": "d25878d0-0916-4149-b4fa-8e4b89a935d4",
+					"modele": "Calculer un terme d'une suite géométrique à termes positifs : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Donner le sens de variation d'une suite géométrique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "569e0140-d5da-440f-a4c3-07bae4e6b30b",
+					"modele": "Sens de variation d'une suite géométrique"
+				},
+				{
+					"templateId": "578a6a70-d490-475e-90d5-9f29c4500cbe",
+					"modele": "Trouver le sens de variation d'une suite géométrique à termes positifs"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "acdf2fc5-4f42-40cb-8168-9b145783c50c",
+					"modele": "Trouver le sens de variation d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "578a6a70-d490-475e-90d5-9f29c4500cbe",
+					"modele": "Trouver le sens de variation d'une suite géométrique à termes positifs"
+				}
+			]
+		},
+		{
+			"content": "Placer les premiers termes d'une suite géométrique sur un graphique",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "13388e8f-e662-4f28-97b6-934afaeead31",
+					"modele": "Placer les premiers termes d'une suite géométrique"
+				},
+				{
+					"templateId": "2efc2ccf-4cb5-4f62-b12f-e6a72e9fe174",
+					"modele": "Représenter quatre termes d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "8ecfb708-b68f-4420-9d28-586eda13456c",
+					"modele": "Représenter quatre termes d'une suite géométrique : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2efc2ccf-4cb5-4f62-b12f-e6a72e9fe174",
+					"modele": "Représenter quatre termes d'une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "8ecfb708-b68f-4420-9d28-586eda13456c",
+					"modele": "Représenter quatre termes d'une suite géométrique : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver une suite géométrique à partir de son nuage de points",
+			"group_name": "Suites géométriques",
+			"entrainer": [
+				{
+					"templateId": "e8f08a19-b417-4183-9cd3-fab7f3810211",
+					"modele": "Lire sur le nuage de points d'une suite géométrique"
+				},
+				{
+					"templateId": "3a33291c-ac4a-458f-a932-5d11c42bcde8",
+					"modele": "Trouver le premier terme et la raison d'un nuage de points"
+				},
+				{
+					"templateId": "ee9eaccd-dcf2-4df9-b2c6-7adf1f6e674a",
+					"modele": "Écrire la formule d'une suite géométrique à partir de son nuage de points"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3a33291c-ac4a-458f-a932-5d11c42bcde8",
+					"modele": "Trouver le premier terme et la raison d'un nuage de points"
+				},
+				{
+					"templateId": "ee9eaccd-dcf2-4df9-b2c6-7adf1f6e674a",
+					"modele": "Écrire la formule d'une suite géométrique à partir de son nuage de points"
+				}
+			]
+		},
+		{
+			"content": "Dire si une évolution est linéaire, exponentielle, ou ni l'une ni l'autre",
+			"group_name": "Modéliser une évolution exponentielle",
+			"entrainer": [
+				{
+					"templateId": "bb7ea1ae-e8dc-4ada-8305-384584d81e71",
+					"modele": "Cours : croissance linéaire ou exponentielle"
+				},
+				{
+					"templateId": "5dadd081-d6ba-4df6-be07-d42f4a27ade2",
+					"modele": "Cours : arithmétique ou géométrique ? (situation)"
+				},
+				{
+					"templateId": "c90fa022-9493-4812-adb7-c785babee9d4",
+					"modele": "Intérêts simples ou composés : nature de la suite"
+				},
+				{
+					"templateId": "70ace26c-f114-484c-96f2-9030d39cd923",
+					"modele": "Méthode : modéliser des relevés, différences ou quotients ?"
+				},
+				{
+					"templateId": "36ca5001-9c4b-44f5-bb52-8b603ea28449",
+					"modele": "Reconnaître le type de suite de quatre situations"
+				},
+				{
+					"templateId": "381b8f53-2524-4dee-b8a2-2252f0e5f19e",
+					"modele": "Reconnaître le type de suite d'un tableau de relevés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "db7387a4-7d4a-45c5-b19b-29d82820933f",
+					"modele": "Dire si une évolution est linéaire ou exponentielle : quatre situations"
+				},
+				{
+					"templateId": "0bb1b458-f777-4c79-9f76-933973f2d0ff",
+					"modele": "Dire si une évolution est linéaire ou exponentielle : relevés"
+				}
+			]
+		},
+		{
+			"content": "Passer d'un pourcentage d'évolution à la raison d'une suite géométrique, et inversement",
+			"group_name": "Modéliser une évolution exponentielle",
+			"entrainer": [
+				{
+					"templateId": "cd8ec0e7-d454-44ce-9139-9c4e0a7e9252",
+					"modele": "Cours : coefficient multiplicateur d'une évolution"
+				},
+				{
+					"templateId": "b6753dff-47c1-40c6-8001-aebdf1e436d0",
+					"modele": "Évolution à taux constant"
+				},
+				{
+					"templateId": "aeb1389d-0805-4421-9b25-1fcb4e4f4670",
+					"modele": "Évolution en pourcentage et suite géométrique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "01b03726-f037-4d30-8928-7fd8af659b6b",
+					"modele": "Passer d'un pourcentage à une raison : cas 1"
+				},
+				{
+					"templateId": "ed83b73a-18cb-4bc6-9964-fece0b7a9c84",
+					"modele": "Passer d'un pourcentage à une raison : cas 2"
+				},
+				{
+					"templateId": "84f9823c-b49b-49f6-bc13-bb1fb275a2fc",
+					"modele": "Passer d'une raison à un pourcentage"
+				}
+			]
+		},
+		{
+			"content": "Traduire une situation par une suite géométrique",
+			"group_name": "Modéliser une évolution exponentielle",
+			"entrainer": [
+				{
+					"templateId": "cb9595d5-eca1-43cd-98b3-51092bebefd4",
+					"modele": "Méthode : suite arithmétique ou suite géométrique, quelle raison ?"
+				},
+				{
+					"templateId": "6473806d-671a-4a3b-a226-dc5315c96340",
+					"modele": "Méthode : évolution à taux fixe, suite géométrique, étapes"
+				},
+				{
+					"templateId": "aeb1389d-0805-4421-9b25-1fcb4e4f4670",
+					"modele": "Évolution en pourcentage et suite géométrique"
+				},
+				{
+					"templateId": "ac98a145-f6c0-4dd7-929a-1354bb1ff236",
+					"modele": "Traduire une situation par une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "74fd2bce-c0c8-410e-b615-da03007b9bd3",
+					"modele": "Traduire une situation par une suite géométrique : cas 2"
+				},
+				{
+					"templateId": "54fe203f-3a30-4275-a092-5a3fbfbb569c",
+					"modele": "Traduire une situation par une suite géométrique : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ac98a145-f6c0-4dd7-929a-1354bb1ff236",
+					"modele": "Traduire une situation par une suite géométrique : cas 1"
+				},
+				{
+					"templateId": "74fd2bce-c0c8-410e-b615-da03007b9bd3",
+					"modele": "Traduire une situation par une suite géométrique : cas 2"
+				},
+				{
+					"templateId": "54fe203f-3a30-4275-a092-5a3fbfbb569c",
+					"modele": "Traduire une situation par une suite géométrique : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la formule d'un motif multiplié par le même nombre à chaque étape",
+			"group_name": "Modéliser une évolution exponentielle",
+			"entrainer": [
+				{
+					"templateId": "ed2a560d-323b-4ec6-ac88-0120b1e17d4b",
+					"modele": "Problème : motifs, rumeur et épidémie"
+				},
+				{
+					"templateId": "a346e0d4-f344-4b84-a602-4a1716906ce6",
+					"modele": "Trouver la formule d'un motif : nombre d'éléments"
+				},
+				{
+					"templateId": "666db6e3-0717-4625-a5d3-73fe95f202c9",
+					"modele": "Trouver la formule d'un motif : ce qui reste"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a346e0d4-f344-4b84-a602-4a1716906ce6",
+					"modele": "Trouver la formule d'un motif : nombre d'éléments"
+				},
+				{
+					"templateId": "666db6e3-0717-4625-a5d3-73fe95f202c9",
+					"modele": "Trouver la formule d'un motif : ce qui reste"
+				}
+			]
+		},
+		{
+			"content": "Calculer la valeur d'un placement à intérêts composés",
+			"group_name": "Modéliser une évolution exponentielle",
+			"entrainer": [
+				{
+					"templateId": "27d77564-e109-4681-8a64-13a3ee1729cd",
+					"modele": "Valeur d'un placement à intérêts composés"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "27d77564-e109-4681-8a64-13a3ee1729cd",
+					"modele": "Valeur d'un placement à intérêts composés"
+				}
+			]
+		},
+		{
+			"content": "Trouver à partir de quand une évolution exponentielle franchit un seuil",
+			"group_name": "Modéliser une évolution exponentielle",
+			"entrainer": [
+				{
+					"templateId": "8ece36da-2394-4717-bf3d-d1ca9126378e",
+					"modele": "Méthode : seuil d'une suite géométrique (étapes)"
+				},
+				{
+					"templateId": "d626833d-bf02-4da4-8480-b3b8b0da6924",
+					"modele": "Seuil d'une suite géométrique par les termes successifs"
+				},
+				{
+					"templateId": "7314d829-b61a-4bf8-8a6a-0df9770bb60c",
+					"modele": "Problème de seuil d'une évolution exponentielle, par le calcul"
+				},
+				{
+					"templateId": "944e777e-0576-4ddf-8ddc-3cba2061cd7d",
+					"modele": "Trouver quand une évolution exponentielle franchit un seuil : cas 1"
+				},
+				{
+					"templateId": "2e05b45d-331c-43f0-811f-81d6034095c5",
+					"modele": "Trouver quand une évolution exponentielle franchit un seuil : cas 2"
+				},
+				{
+					"templateId": "77a57774-f881-4b2f-ba50-aa6903e96890",
+					"modele": "Trouver quand une évolution exponentielle franchit un seuil : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0b686e01-725c-448d-9e10-b295cf9b4128",
+					"modele": "Seuil d'une suite géométrique avec un tableau de valeurs"
+				},
+				{
+					"templateId": "944e777e-0576-4ddf-8ddc-3cba2061cd7d",
+					"modele": "Trouver quand une évolution exponentielle franchit un seuil : cas 1"
+				},
+				{
+					"templateId": "2e05b45d-331c-43f0-811f-81d6034095c5",
+					"modele": "Trouver quand une évolution exponentielle franchit un seuil : cas 2"
+				},
+				{
+					"templateId": "77a57774-f881-4b2f-ba50-aa6903e96890",
+					"modele": "Trouver quand une évolution exponentielle franchit un seuil : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver à partir de quand une évolution exponentielle dépasse une évolution linéaire",
+			"group_name": "Modéliser une évolution exponentielle",
+			"entrainer": [
+				{
+					"templateId": "4057b985-53e1-4849-bca2-005881e0c74b",
+					"modele": "Comparer une évolution linéaire et une évolution exponentielle"
+				},
+				{
+					"templateId": "874d2db6-f083-4e2a-bea4-39d0c2ec362f",
+					"modele": "Trouver quand une évolution exponentielle dépasse une évolution linéaire : cas 1"
+				},
+				{
+					"templateId": "5864a39d-120a-4cde-aa0c-899af32cf172",
+					"modele": "Trouver quand une évolution exponentielle dépasse une évolution linéaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "874d2db6-f083-4e2a-bea4-39d0c2ec362f",
+					"modele": "Trouver quand une évolution exponentielle dépasse une évolution linéaire : cas 1"
+				},
+				{
+					"templateId": "5864a39d-120a-4cde-aa0c-899af32cf172",
+					"modele": "Trouver quand une évolution exponentielle dépasse une évolution linéaire : cas 2"
+				}
+			]
+		}
+	]
+}
