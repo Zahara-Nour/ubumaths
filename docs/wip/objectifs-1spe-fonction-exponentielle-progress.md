@@ -11,8 +11,8 @@ status: en cours, étape 2 (paquets)
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 25 objectifs **validée** le 2026-12-29 ; étape 2 (paquets) en cours.
-- **Prochaine action** : paquets du groupe « Calculer avec l’exponentielle », à proposer à David.
-- **En attente de David** : valider les paquets du groupe « Calculer avec l’exponentielle » (étape 2).
+- **Prochaine action** : après cette validation, paquets du groupe « Dériver ».
+- **En attente de David** : valider les paquets du groupe « Équations, inéquations et signe » (étape 2).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle`.
@@ -93,7 +93,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 
 vN = variation N, à partir de v0. « Tiré de » = modèle neuf à côté ; l'original reste, d'autres séries s'en servent.
 
-**Calculer avec l'exponentielle : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+**Calculer avec l'exponentielle : validé par David le 2026-12-29**, identité remarquable comprise. 13 modèles à créer.
 
 1. Une seule exponentielle
    - M'entraîner : `a2b4c1dc`, `e6b429b4`, `6137a555`, `bd45ed7f`, `05b7d9fe`, `a4272b10`.
@@ -112,3 +112,25 @@ vN = variation N, à partir de v0. « Tiré de » = modèle neuf à côté ; l'o
    - M'entraîner : `60bd15bb`, et un modèle à créer, avec coup de pouce : une seule égalité, vraie ou fausse, à juger.
    - Me tester, à créer, « Coche toutes les expressions égales à A » : A = e^(kx), pièges e^(x²) et eˣ + eˣ ; A = e^(−kx),
      pièges −e^(kx) et e^(1/x).
+
+**Équations, inéquations et signe : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+
+5. Comparer deux exponentielles
+   - M'entraîner : `d4c6df76`, et un modèle à créer, avec coup de pouce : comparer deux nombres.
+   - Me tester, à créer : ranger quatre nombres, comme e⁻², 1, 1/e³, (e²)³ ; comparer e^(−kx) et e^(−ky) quand x < y.
+6. Équation
+   - M'entraîner : `6fe11613`, `7179a3b5`, `e572933c`, `9a4592bf`, `a90f018e`, `37d08368`.
+   - Me tester, à créer, même consigne et réponse S partout : eᵘ = eᵛ (tiré de `7179a3b5`) ; second membre 1 ou 1/e, à écrire
+     e⁰ ou e⁻¹ (tiré de `e572933c`) ; second membre nul ou négatif, aucune solution (tiré de v2 de `9a4592bf`) ; produit
+     nul, dont un facteur peut ne jamais s'annuler (tiré de v0, v1 de `a90f018e`).
+7. Inéquation
+   - M'entraîner : `6a5e58da`, `d73d7929`, `b72f757b`, `038b23bb`.
+   - Me tester, à créer, même consigne et réponse S partout : eᵘ ≤ eᵛ, le sens change ou non (tiré de `d73d7929`) ; second
+     membre 1 ou 1/e (tiré de v4, v5 de `6a5e58da`) ; second membre nul ou négatif, solutions ℝ ou ∅ (tiré de v3, v4 de
+     `68166a11`).
+8. Signe d'une expression
+   - M'entraîner : `68166a11`, `6fc3554f`, `b72f757b`.
+   - Me tester, à créer : tableau de signes de (ax + b)e^(kx) ; tableau de signes de e^(ax + b) − 1 ou − e ; signe constant,
+     comme −2e^(−3x) (choix).
+
+Niveaux : `37d08368` et `038b23bb` (regrouper avant de résoudre) n'ont que le niveau Tle complémentaires.
