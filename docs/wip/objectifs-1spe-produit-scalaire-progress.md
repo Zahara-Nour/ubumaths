@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste des 27 objectifs validée (étape 1).
-- **Prochaine action** : après validation du groupe 6, étape 3 : écrire les modèles du groupe 1 (couvrir-un-niveau.md § 5 à 8).
-- **En attente de David** : valider les paquets du groupe 6, « Ensembles de points et problèmes » (étape 2).
+- **État** : liste des 27 objectifs (étape 1) et paquets des 6 groupes (étape 2) validés ; 61 modèles à créer, aucun écrit.
+- **Prochaine action** : étape 3 : écrire les modèles du groupe 1 (couvrir-un-niveau.md § 5 à 8).
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -188,7 +188,7 @@ série Préparation de Tle spé : ne pas le modifier.
     - Me tester, à créer, même question et mêmes quatre choix (Al-Kashi pour une longueur, Al-Kashi pour un angle, produit
       scalaire avec des coordonnées, triangle rectangle) : données sans figure ; données lues sur une figure.
 
-**Ensembles de points et problèmes : PROPOSÉ le 2026-12-29, en attente de validation.** 10 modèles à créer (61 en tout pour le
+**Ensembles de points et problèmes : validé par David le 2026-12-29.** 10 modèles à créer (61 en tout pour le
 chapitre). Les modèles repris ne servent que dans ce chapitre.
 
 23. Calculer MA·MB à l'aide du milieu de [AB]
