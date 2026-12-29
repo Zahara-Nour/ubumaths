@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie (35 objectifs, validés par David le 2026-12-29) ; étape 2 en cours.
-- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances, Racines carrées, Fractions et quotients, Développer et factoriser validés ; restent Formules et choix de l'écriture, puis Python.
+- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances, Racines carrées, Fractions et quotients, Développer et factoriser, Formules validés ; Python proposé, dernier groupe. Puis étape 3 (modèles à écrire).
 - **En attente de David** : la validation des paquets, un groupe par message.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs.
@@ -196,7 +196,7 @@ l'objet du chapitre « nombres réels »).
 Dans aucun paquet : `5aeb9eb4` (carte de cours), `f44a9209` et `f5cc8558` (approfondissements), `2aa118c4` (une variation
 sur (a + b + c)²).
 
-**Formules et choix de l'écriture : PROPOSÉ, à valider.** 17 modèles à créer.
+**Formules et choix de l'écriture : validé par David le 2026-12-29.** 17 modèles à créer.
 
 26. Valeur d'une expression
     - M'entraîner : `3c235b93`.
@@ -221,3 +221,22 @@ sur (a + b + c)²).
       le nombre essayé, mais pas toujours.
 
 Dans aucun paquet : `304f7238` (somme d'inverses, au-delà des « cas simples » du programme).
+
+**Variables en Python : PROPOSÉ, à valider.** 10 modèles à créer (96 en tout pour le chapitre).
+
+32. Type d'une variable
+    - M'entraîner : `b7785962`, `b3db9b3c`.
+    - Me tester, à créer, mêmes quatre choix (entier, flottant, chaîne, booléen) : après un calcul (`x = 6 / 2`) ; après
+      des guillemets ou une comparaison (`x = "12"`, `x = 3 < 5`) ; type à choisir pour une situation.
+33. Valeur après une suite d'instructions
+    - M'entraîner : `1bb39e2d`, `bfdb42c0`.
+    - Me tester, à créer : une variable modifiée à partir d'elle-même (`x = 2 * x + 1`) ; une valeur écrasée (échange de
+      deux variables, réussi ou raté) ; en langage naturel, avec la flèche.
+34. Formule en Python
+    - M'entraîner : `c84a1b13`, `3f4c0e5f`.
+    - Me tester, à créer, code écrit par l'élève : parenthèses et quotient ; puissance (`**`) et produits.
+35. Suite d'instructions en Python
+    - M'entraîner : `9d41aaa0`, `3f4c0e5f`.
+    - Me tester, à créer, code écrit par l'élève : traduire un programme de calcul ; traduire une situation.
+
+Dans aucun paquet : `bcc687bb` et `3cacefc5` (seuil, approfondissement).
