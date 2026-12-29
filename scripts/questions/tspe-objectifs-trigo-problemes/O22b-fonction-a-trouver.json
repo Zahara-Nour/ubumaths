@@ -1,0 +1,320 @@
+{
+	"id": "3bb12113-6bb8-4c7d-bc87-7cdec823ca67",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Trouver l'angle qui rend une grandeur maximale ou minimale : cas 2",
+	"description": "Fonction à trouver.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$PMNQ$ est un rectangle. $M$ et $N$ sont sur le demi-cercle de centre $O$ et de rayon ${{r}}$, et $\\widehat{POM}=\\theta$, avec $\\theta\\in\\left]0\\,;\\dfrac{\\pi}{2}\\right[$.\n\n```figure\nfenetre: -4.8 ; 4.8 ; -0.9 ; 4.6\ntaille: moyenne\ndescription: Demi-disque de centre O ; rectangle PMNQ, M et N sur le demi-cercle ; angle thêta entre OP et OM.\n---\nO = point(0, 0, etiquette=\"bas\")\nM = point(3.28, 2.29, etiquette=\"haut-droite\")\nN = point(-3.28, 2.29, etiquette=\"haut-gauche\")\nP = point(3.28, 0, etiquette=\"bas\")\nQ = point(-3.28, 0, etiquette=\"bas\")\nA = point(-4, 0, etiquette=\"bas-gauche\")\nB = point(4, 0, etiquette=\"bas-droite\")\nsegment(A, B)\narc(O, rayon=4, debut=0, fin=180, couleur=\"noir\", epaisseur=1)\npolygone(P, M, N, Q)\nsegment(O, M)\nangle(P, O, M)\ntexte(1.2, 0.38, \"θ\", ancre=\"centre\")\n```\n\nL'aire du rectangle est maximale pour $\\theta=?$ et vaut alors $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{4}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Angle",
+							"message": "$\\cos\\theta=\\sin\\theta$ donne $\\theta=\\dfrac{\\pi}{4}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:r^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:r==2|2}}{{if:r==3|\\frac{9}{2}}}{{if:r==4|8}}{{if:r==5|\\frac{25}{2}}}{{if:r==6|18}}{{if:r==7|\\frac{49}{2}}}{{if:r==8|32}}{{if:r==9|\\frac{81}{2}}}",
+							"label": "Moitié du rectangle",
+							"message": "Le rectangle a pour base $PQ=2OP$, pas $OP$."
+						},
+						{
+							"answer": "{{eval:2*r^2}}",
+							"label": "Produit mal calculé",
+							"message": "$\\cos\\dfrac{\\pi}{4}\\times\\sin\\dfrac{\\pi}{4}=\\dfrac{1}{2}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$PQ=2\\times{{r}}\\cos\\theta$ et $PM={{r}}\\sin\\theta$, donc l'aire est $\\mathcal{A}(\\theta)={{eval:2*r^2}}\\cos\\theta\\sin\\theta$.",
+					"$\\mathcal{A}'(\\theta)={{eval:2*r^2}}\\left(\\cos^2\\theta-\\sin^2\\theta\\right)$ est positive avant $\\dfrac{\\pi}{4}$, négative après.",
+					"$\\mathcal{A}\\left(\\dfrac{\\pi}{4}\\right)={{eval:2*r^2}}\\times\\dfrac{1}{2}={{eval:r^2}}$."
+				]
+			},
+			"hint": "Exprime d'abord la grandeur en fonction de $\\theta$, avec un triangle rectangle. Dérive ensuite cette fonction."
+		},
+		{
+			"statement": "Le triangle $ABC$ est rectangle en $B$, avec $AC={{L}}$ et $\\widehat{BAC}=\\theta$, où $\\theta\\in\\left]0\\,;\\dfrac{\\pi}{2}\\right[$.\n\n```figure\nfenetre: -0.8 ; 5.8 ; -0.8 ; 4\ntaille: moyenne\ndescription: Triangle ABC rectangle en B ; angle thêta en A.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5, 0, etiquette=\"bas-droite\")\nC = point(5, 3.2, etiquette=\"haut-droite\")\ntriangle(A, B, C)\nangle(A, B, C, marque=\"carre\", couleur=\"noir\")\nangle(B, A, C)\ntexte(1.5, 0.42, \"θ\", ancre=\"centre\")\ntexte(2.2, 2.0, \"{{L}}\", ancre=\"centre\")\n```\n\nLe périmètre du triangle est maximal pour $\\theta=?$ et vaut alors $?$.",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{4}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Angle",
+							"message": "$\\cos\\theta=\\sin\\theta$ donne $\\theta=\\dfrac{\\pi}{4}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{L}}+{{L}}\\sqrt{2}",
+					"expectedErrors": [
+						{
+							"answer": "{{L}}\\sqrt{2}",
+							"label": "Hypoténuse oubliée",
+							"message": "Le périmètre contient aussi $AC={{L}}$."
+						},
+						{
+							"answer": "{{eval:3*L}}",
+							"label": "Maximums ajoutés",
+							"message": "$\\cos\\theta$ et $\\sin\\theta$ ne valent pas $1$ en même temps."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$AB={{L}}\\cos\\theta$ et $BC={{L}}\\sin\\theta$ : le périmètre est $p(\\theta)={{L}}+{{L}}\\cos\\theta+{{L}}\\sin\\theta$.",
+					"$p'(\\theta)={{L}}\\left(\\cos\\theta-\\sin\\theta\\right)$ est positive avant $\\dfrac{\\pi}{4}$, négative après.",
+					"$p\\left(\\dfrac{\\pi}{4}\\right)={{L}}+2\\times{{L}}\\times\\dfrac{\\sqrt{2}}{2}={{L}}+{{L}}\\sqrt{2}$."
+				]
+			},
+			"hint": "Exprime d'abord la grandeur en fonction de $\\theta$, avec un triangle rectangle. Dérive ensuite cette fonction."
+		},
+		{
+			"statement": "Le triangle $ABC$ est isocèle en $A$. Le cercle de centre $O$ et de rayon ${{r}}$ passe par $A$, $B$ et $C$. $H$ est le milieu de $[BC]$ et $\\widehat{HOC}=\\theta$. On prend $\\theta\\in\\left]0\\,;\\dfrac{\\pi}{2}\\right[$.\n\n```figure\nfenetre: -3.9 ; 3.9 ; -3.7 ; 3.8\ntaille: moyenne\ndescription: Triangle ABC isocèle en A inscrit dans un cercle de centre O ; H milieu de BC ; angle thêta entre OH et OC.\n---\nO = point(0, 0, etiquette=\"gauche\")\nA = point(0, 3, etiquette=\"haut\")\nB = point(-2.3, -1.93, etiquette=\"bas-gauche\")\nC = point(2.3, -1.93, etiquette=\"bas-droite\")\nH = point(0, -1.93, etiquette=\"bas\")\ncercle(O, rayon=3, couleur=\"noir\")\ntriangle(A, B, C)\nsegment(A, H)\nsegment(O, C)\nangle(H, O, C)\ntexte(0.45, -0.95, \"θ\", ancre=\"centre\")\n```\n\nL'aire du triangle $ABC$ est maximale pour $\\theta=?$ et vaut alors $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"label": "Angle",
+							"message": "$\\cos\\theta=\\dfrac{1}{2}$ donne $\\theta=\\dfrac{\\pi}{3}$."
+						},
+						{
+							"answer": "\\frac{\\pi}{4}",
+							"label": "π/4",
+							"message": "La dérivée ne s'annule pas en $\\dfrac{\\pi}{4}$ : résous $\\cos\\theta=\\dfrac{1}{2}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:r==2|3\\sqrt{3}}}{{if:r==3|\\frac{27\\sqrt{3}}{4}}}{{if:r==4|12\\sqrt{3}}}{{if:r==5|\\frac{75\\sqrt{3}}{4}}}{{if:r==6|27\\sqrt{3}}}{{if:r==7|\\frac{147\\sqrt{3}}{4}}}{{if:r==8|48\\sqrt{3}}}{{if:r==9|\\frac{243\\sqrt{3}}{4}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Valeur en π/2",
+							"message": "C'est la valeur en $\\dfrac{\\pi}{2}$, qui est plus petite."
+						},
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Valeur de l'angle",
+							"message": "C'est la valeur de $\\theta$ : calcule la valeur de la fonction pour cet angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$HC={{r}}\\sin\\theta$ et $OH={{r}}\\cos\\theta$, donc $BC={{eval:2*r}}\\sin\\theta$ et $AH={{r}}+{{r}}\\cos\\theta$.",
+					"L'aire est $\\mathcal{A}(\\theta)=\\dfrac{BC\\times AH}{2}={{eval:r^2}}\\sin\\theta\\left(1+\\cos\\theta\\right)$.",
+					"$\\mathcal{A}'(\\theta)={{eval:r^2}}\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)$ est positive avant $\\dfrac{\\pi}{3}$, négative après.",
+					"$\\mathcal{A}\\left(\\dfrac{\\pi}{3}\\right)={{eval:r^2}}\\times\\dfrac{\\sqrt{3}}{2}\\times\\dfrac{3}{2}={{if:r==2|3\\sqrt{3}}}{{if:r==3|\\frac{27\\sqrt{3}}{4}}}{{if:r==4|12\\sqrt{3}}}{{if:r==5|\\frac{75\\sqrt{3}}{4}}}{{if:r==6|27\\sqrt{3}}}{{if:r==7|\\frac{147\\sqrt{3}}{4}}}{{if:r==8|48\\sqrt{3}}}{{if:r==9|\\frac{243\\sqrt{3}}{4}}}$."
+				]
+			},
+			"hint": "Exprime d'abord la grandeur en fonction de $\\theta$, avec un triangle rectangle. Dérive ensuite cette fonction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\frac{\\pi}{4}", "9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\frac{\\pi}{3}", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta=\\sin\\theta$ donne $\\theta=\\dfrac{\\pi}{4}$."
+			}
+		},
+		{
+			"description": "Moitié du rectangle (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\frac{\\pi}{4}", "\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le rectangle a pour base $PQ = 2 OP$, pas $OP$."
+			}
+		},
+		{
+			"description": "Produit mal calculé (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\frac{\\pi}{4}", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\dfrac{\\pi}{4}\\times\\sin\\dfrac{\\pi}{4}=\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["\\frac{\\pi}{4}", "5+5\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["\\frac{\\pi}{3}", "5+5\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta=\\sin\\theta$ donne $\\theta=\\dfrac{\\pi}{4}$."
+			}
+		},
+		{
+			"description": "Hypoténuse oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["\\frac{\\pi}{4}", "5\\sqrt{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le périmètre contient aussi $AC = 5$."
+			}
+		},
+		{
+			"description": "Maximums ajoutés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"L": "5"
+			},
+			"answers": ["\\frac{\\pi}{4}", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta$ et $\\sin\\theta$ ne valent pas $1$ en même temps."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["\\frac{\\pi}{3}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["\\frac{\\pi}{6}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta=\\dfrac{1}{2}$ donne $\\theta=\\dfrac{\\pi}{3}$."
+			}
+		},
+		{
+			"description": "π/4 (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["\\frac{\\pi}{4}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée ne s'annule pas en $\\dfrac{\\pi}{4}$ : résous $\\cos\\theta=\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Valeur en π/2 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["\\frac{\\pi}{3}", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur en $\\dfrac{\\pi}{2}$, qui est plus petite."
+			}
+		},
+		{
+			"description": "Valeur de l'angle (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"r": "2"
+			},
+			"answers": ["\\frac{\\pi}{3}", "\\frac{\\pi}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $\\theta$ : calcule la valeur de la fonction pour cet angle."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -1,0 +1,262 @@
+{
+	"id": "2b25a807-7ae7-4cb8-90a2-e1ca1a5a73bf",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-598"
+	},
+	"title": "Trouver d'autres valeurs avec la parité et la période : pas à pas",
+	"description": "Trois étapes guidées.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est paire et périodique, de période ${{T}}$. On sait que $f({{a}})={{v}}$.\n\nAvec la parité : $f(-{{a}})=?$\n\nEn ajoutant une fois la période à $-{{a}}$ : $f({{eval:T-a}})=?$\n\nEn ajoutant ${{k}}$ fois la période à $-{{a}}$ : $f({{eval:k*T-a}})=?$",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "5..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-v}}",
+							"label": "Parité",
+							"message": "$f$ est paire : $f(-x)=f(x)$, le signe ne change pas."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-v}}",
+							"label": "Signe",
+							"message": "Ajouter la période ne change pas la valeur : reprends celle de $f(-{{a}})$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-v}}",
+							"label": "Signe",
+							"message": "Ajouter la période ne change pas la valeur : reprends celle de $f(-{{a}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est paire : $f(-{{a}})=f({{a}})={{v}}$.",
+					"${{eval:T-a}}=-{{a}}+{{T}}$, donc $f({{eval:T-a}})=f(-{{a}})={{v}}$.",
+					"${{eval:k*T-a}}=-{{a}}+{{k}}\\times{{T}}$, donc $f({{eval:k*T-a}})=f(-{{a}})={{v}}$."
+				]
+			},
+			"hint": "Si $f$ est paire, $f(-x)=f(x)$ ; si $f$ est impaire, $f(-x)=-f(x)$. Ajouter la période ne change pas la valeur."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est impaire et périodique, de période ${{T}}$. On sait que $f({{a}})={{v}}$.\n\nAvec la parité : $f(-{{a}})=?$\n\nEn ajoutant une fois la période à $-{{a}}$ : $f({{eval:T-a}})=?$\n\nEn ajoutant ${{k}}$ fois la période à $-{{a}}$ : $f({{eval:k*T-a}})=?$",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "5..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Parité",
+							"message": "$f$ est impaire : $f(-x)=-f(x)$, le signe change."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Signe",
+							"message": "Ajouter la période ne change pas la valeur : reprends celle de $f(-{{a}})$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:-v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Signe",
+							"message": "Ajouter la période ne change pas la valeur : reprends celle de $f(-{{a}})$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est impaire : $f(-{{a}})=-f({{a}})={{eval:-v}}$.",
+					"${{eval:T-a}}=-{{a}}+{{T}}$, donc $f({{eval:T-a}})=f(-{{a}})={{eval:-v}}$.",
+					"${{eval:k*T-a}}=-{{a}}+{{k}}\\times{{T}}$, donc $f({{eval:k*T-a}})=f(-{{a}})={{eval:-v}}$."
+				]
+			},
+			"hint": "Si $f$ est paire, $f(-x)=f(x)$ ; si $f$ est impaire, $f(-x)=-f(x)$. Ajouter la période ne change pas la valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"T": "6",
+				"a": "1",
+				"k": "2",
+				"v": "4"
+			},
+			"answers": ["4", "4", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parité (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"T": "6",
+				"a": "1",
+				"k": "2",
+				"v": "4"
+			},
+			"answers": ["-4", "4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est paire : $f\\left( -x \\right) = f\\left( x \\right)$, le signe ne change pas."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"T": "6",
+				"a": "1",
+				"k": "2",
+				"v": "4"
+			},
+			"answers": ["4", "-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter la période ne change pas la valeur : reprends celle de $f\\left( -1 \\right)$."
+			}
+		},
+		{
+			"description": "Signe (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"T": "6",
+				"a": "1",
+				"k": "2",
+				"v": "4"
+			},
+			"answers": ["4", "4", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter la période ne change pas la valeur : reprends celle de $f\\left( -1 \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"T": "7",
+				"a": "2",
+				"k": "3",
+				"v": "5"
+			},
+			"answers": ["-5", "-5", "-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parité (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"T": "7",
+				"a": "2",
+				"k": "3",
+				"v": "5"
+			},
+			"answers": ["5", "-5", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est impaire : $f\\left( -x \\right) = -f\\left( x \\right)$, le signe change."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"T": "7",
+				"a": "2",
+				"k": "3",
+				"v": "5"
+			},
+			"answers": ["-5", "5", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter la période ne change pas la valeur : reprends celle de $f\\left( -2 \\right)$."
+			}
+		},
+		{
+			"description": "Signe (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"T": "7",
+				"a": "2",
+				"k": "3",
+				"v": "5"
+			},
+			"answers": ["-5", "-5", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter la période ne change pas la valeur : reprends celle de $f\\left( -2 \\right)$."
+			}
+		}
+	]
+}

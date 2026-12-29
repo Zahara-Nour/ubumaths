@@ -1,0 +1,438 @@
+{
+	"id": "2d8bcc26-5e8b-4b9c-8a95-73ff118bc20f",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-456"
+	},
+	"title": "Reconnaître la parité sur une courbe avec cos ou sin",
+	"description": "Courbe donnée, trois réponses possibles.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -5 ; 5\ngrille: pi/2 ; 1\nf(x) = {{a}}*x*sin(x)/2   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée pour x de −2π à 2π.\n```\n\nD'après la courbe, $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|-1|-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "La courbe n'est pas symétrique par rapport à l'origine : une fonction impaire définie en $0$ vérifie $f(0)=0$ et $f(-x)=-f(x)$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "Plie en pensée la figure le long de l'axe des ordonnées, puis fais-lui faire un demi-tour autour de l'origine : une des deux courbes obtenues est la même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La courbe est symétrique par rapport à l'axe des ordonnées : $f$ semble paire."]
+			},
+			"hint": "La courbe est-elle symétrique par rapport à l'axe des ordonnées ? par rapport à l'origine du repère ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -5 ; 5\ngrille: pi/2 ; 1\nf(x) = {{a}}*cos(2*x)+({{b}})   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée pour x de −2π à 2π.\n```\n\nD'après la courbe, $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|-2"
+				},
+				{
+					"name": "b",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "La courbe n'est pas symétrique par rapport à l'origine : une fonction impaire définie en $0$ vérifie $f(0)=0$ et $f(-x)=-f(x)$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "Plie en pensée la figure le long de l'axe des ordonnées, puis fais-lui faire un demi-tour autour de l'origine : une des deux courbes obtenues est la même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["La courbe est symétrique par rapport à l'axe des ordonnées : $f$ semble paire."]
+			},
+			"hint": "La courbe est-elle symétrique par rapport à l'axe des ordonnées ? par rapport à l'origine du repère ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -5 ; 5\ngrille: pi/2 ; 1\nf(x) = sin(3*x)+({{a}})*sin(x)   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée pour x de −2π à 2π.\n```\n\nD'après la courbe, $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "La courbe n'est pas symétrique par rapport à l'axe des ordonnées : compare les hauteurs en $1$ et en $-1$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "Plie en pensée la figure le long de l'axe des ordonnées, puis fais-lui faire un demi-tour autour de l'origine : une des deux courbes obtenues est la même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est symétrique par rapport à l'origine du repère : $f$ semble impaire."
+				]
+			},
+			"hint": "La courbe est-elle symétrique par rapport à l'axe des ordonnées ? par rapport à l'origine du repère ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -5 ; 5\ngrille: pi/2 ; 1\nf(x) = x/2+({{a}})*sin(x)   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée pour x de −2π à 2π.\n```\n\nD'après la courbe, $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|-1|-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "La courbe n'est pas symétrique par rapport à l'axe des ordonnées : compare les hauteurs en $1$ et en $-1$."
+						},
+						{
+							"answer": "2",
+							"label": "Ni paire ni impaire",
+							"message": "Plie en pensée la figure le long de l'axe des ordonnées, puis fais-lui faire un demi-tour autour de l'origine : une des deux courbes obtenues est la même."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est symétrique par rapport à l'origine du repère : $f$ semble impaire."
+				]
+			},
+			"hint": "La courbe est-elle symétrique par rapport à l'axe des ordonnées ? par rapport à l'origine du repère ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -5 ; 5\ngrille: pi/2 ; 1\nf(x) = {{a}}*sin(x)+({{b}})   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée pour x de −2π à 2π.\n```\n\nD'après la courbe, $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				},
+				{
+					"name": "b",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "La courbe n'est pas symétrique par rapport à l'axe des ordonnées : compare les hauteurs en $1$ et en $-1$."
+						},
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "La courbe n'est pas symétrique par rapport à l'origine : une fonction impaire définie en $0$ vérifie $f(0)=0$ et $f(-x)=-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe n'est symétrique ni par rapport à l'axe des ordonnées, ni par rapport à l'origine : $f$ ne semble ni paire ni impaire."
+				]
+			},
+			"hint": "La courbe est-elle symétrique par rapport à l'axe des ordonnées ? par rapport à l'origine du repère ?"
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ définie sur $\\mathbb{R}$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -5 ; 5\ngrille: pi/2 ; 1\nf(x) = {{a}}*cos(x-pi/4)   bleu\ntaille: moyenne\ndescription: Courbe d'une fonction f, tracée pour x de −2π à 2π.\n```\n\nD'après la courbe, $f$ semble :\n\n```choix\nmelanger: non\n- paire\n- impaire\n- ni paire ni impaire\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Paire",
+							"message": "La courbe n'est pas symétrique par rapport à l'axe des ordonnées : compare les hauteurs en $1$ et en $-1$."
+						},
+						{
+							"answer": "1",
+							"label": "Impaire",
+							"message": "La courbe n'est pas symétrique par rapport à l'origine : une fonction impaire définie en $0$ vérifie $f(0)=0$ et $f(-x)=-f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe n'est symétrique ni par rapport à l'axe des ordonnées, ni par rapport à l'origine : $f$ ne semble ni paire ni impaire."
+				]
+			},
+			"hint": "La courbe est-elle symétrique par rapport à l'axe des ordonnées ? par rapport à l'origine du repère ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Impaire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe n'est pas symétrique par rapport à l'origine : une fonction impaire définie en $0$ vérifie $f\\left( 0 \\right) = 0$ et $f\\left( -x \\right) = -f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plie en pensée la figure le long de l'axe des ordonnées, puis fais-lui faire un demi-tour autour de l'origine : une des deux courbes obtenues est la même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Impaire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe n'est pas symétrique par rapport à l'origine : une fonction impaire définie en $0$ vérifie $f\\left( 0 \\right) = 0$ et $f\\left( -x \\right) = -f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plie en pensée la figure le long de l'axe des ordonnées, puis fais-lui faire un demi-tour autour de l'origine : une des deux courbes obtenues est la même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe n'est pas symétrique par rapport à l'axe des ordonnées : compare les hauteurs en $1$ et en $-1$."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plie en pensée la figure le long de l'axe des ordonnées, puis fais-lui faire un demi-tour autour de l'origine : une des deux courbes obtenues est la même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paire",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe n'est pas symétrique par rapport à l'axe des ordonnées : compare les hauteurs en $1$ et en $-1$."
+			}
+		},
+		{
+			"description": "Ni paire ni impaire",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plie en pensée la figure le long de l'axe des ordonnées, puis fais-lui faire un demi-tour autour de l'origine : une des deux courbes obtenues est la même."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paire",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe n'est pas symétrique par rapport à l'axe des ordonnées : compare les hauteurs en $1$ et en $-1$."
+			}
+		},
+		{
+			"description": "Impaire",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe n'est pas symétrique par rapport à l'origine : une fonction impaire définie en $0$ vérifie $f\\left( 0 \\right) = 0$ et $f\\left( -x \\right) = -f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Paire",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe n'est pas symétrique par rapport à l'axe des ordonnées : compare les hauteurs en $1$ et en $-1$."
+			}
+		},
+		{
+			"description": "Impaire",
+			"variationIndex": 5,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe n'est pas symétrique par rapport à l'origine : une fonction impaire définie en $0$ vérifie $f\\left( 0 \\right) = 0$ et $f\\left( -x \\right) = -f\\left( x \\right)$."
+			}
+		}
+	]
+}

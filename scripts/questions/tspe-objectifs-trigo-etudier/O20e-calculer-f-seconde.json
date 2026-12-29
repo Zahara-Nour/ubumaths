@@ -1,0 +1,359 @@
+{
+	"id": "4e03102f-7b1c-4466-a575-b55fcedc0d0d",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-454"
+	},
+	"title": "Étudier la convexité d'une fonction avec cos ou sin : calculer f″",
+	"description": "Dérivée seconde.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\sin x{{b;+}}\\cos x$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a}}\\sin x{{eval:-b;+}}\\cos x",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\cos x{{eval:-b;+}}\\sin x",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{eval:-a}}\\sin x{{b;+}}\\cos x",
+							"label": "Signe",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\cos x{{eval:-b;+}}\\sin x$.",
+					"$f''(x)={{eval:-a}}\\sin x{{eval:-b;+}}\\cos x$."
+				]
+			},
+			"hint": "Dérive deux fois. La dérivée de $\\sin x$ est $\\cos x$, celle de $\\cos x$ est $-\\sin x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x^2{{b;+}}\\sin x$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}{{eval:-b;+}}\\sin x",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a}}x{{b;+}}\\cos x",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{eval:2*a}}{{b;+}}\\sin x",
+							"label": "Signe",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:2*a}}x{{b;+}}\\cos x$.",
+					"$f''(x)={{eval:2*a}}{{eval:-b;+}}\\sin x$."
+				]
+			},
+			"hint": "Dérive deux fois. La dérivée de $\\sin x$ est $\\cos x$, celle de $\\cos x$ est $-\\sin x$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\cos\\left({{k}}x\\right){{b;+}}x$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-k^2}}\\cos\\left({{k}}x\\right)",
+					"expectedErrors": [
+						{
+							"answer": "-{{k}}\\sin\\left({{k}}x\\right){{b;+}}",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "-\\cos\\left({{k}}x\\right)",
+							"label": "u' oublié",
+							"message": "Il manque le facteur $u'(x)$."
+						},
+						{
+							"answer": "{{eval:k^2}}\\cos\\left({{k}}x\\right)",
+							"label": "Signe",
+							"message": "$\\left(\\cos u\\right)'=-u'\\sin u$ : attention au signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)=-{{k}}\\sin\\left({{k}}x\\right){{b;+}}$.",
+					"$f''(x)=-{{k}}\\times{{k}}\\cos\\left({{k}}x\\right)={{eval:-k^2}}\\cos\\left({{k}}x\\right)$."
+				]
+			},
+			"hint": "Dérive deux fois. $\\left(\\cos u\\right)'=-u'\\sin u$ et $\\left(\\sin u\\right)'=u'\\cos u$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x\\sin x$.\n\n$f''(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a}}\\cos x-{{a}}x\\sin x",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\sin x+{{a}}x\\cos x",
+							"label": "Dérivée première",
+							"message": "C'est $f'(x)$ : dérive encore une fois."
+						},
+						{
+							"answer": "{{a}}\\cos x-{{a}}x\\sin x",
+							"label": "Terme oublié",
+							"message": "La dérivée de ${{a}}\\sin x$ donne aussi un terme ${{a}}\\cos x$."
+						},
+						{
+							"answer": "{{eval:2*a}}\\cos x+{{a}}x\\sin x",
+							"label": "Signe",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\sin x+{{a}}x\\cos x$.",
+					"$f''(x)={{a}}\\cos x+{{a}}\\cos x-{{a}}x\\sin x$",
+					"$f''(x)={{eval:2*a}}\\cos x-{{a}}x\\sin x$."
+				]
+			},
+			"hint": "Dérive deux fois, avec $(uv)'=u'v+uv'$ à chaque fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-3\\sin x-2\\cos x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3\\cos x-2\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-3\\sin x+2\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["4-3\\sin x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["4x+3\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["4+3\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["-9\\cos\\left(3x\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["-3\\sin\\left(3x\\right)+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["-\\cos\\left(3x\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"b": "2"
+			},
+			"answers": ["9\\cos\\left(3x\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left(\\cos u\\right)'=-u'\\sin u$ : attention au signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["4\\cos x-2x\\sin x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée première",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2\\sin x+2x\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $f'\\left( x \\right)$ : dérive encore une fois."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2\\cos x-2x\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $2\\sin x$ donne aussi un terme $2\\cos x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["4\\cos x+2x\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -1,0 +1,353 @@
+{
+	"id": "6ccd9d3e-6d49-4175-b584-1fdbe28f18fa",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-454"
+	},
+	"title": "Dériver une fonction de la forme cos(u(x)) ou sin(u(x)) : cas 2",
+	"description": "u non affine.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}\\cos\\left(x^2{{b;+}}\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-2*c}}x\\sin\\left(x^2{{b;+}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-c}}\\sin\\left(x^2{{b;+}}\\right)",
+							"label": "u' oublié",
+							"message": "Il manque le facteur $u'(x)$."
+						},
+						{
+							"answer": "{{eval:2*c}}x\\sin\\left(x^2{{b;+}}\\right)",
+							"label": "Signe",
+							"message": "$\\left(\\cos u\\right)'=-u'\\sin u$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:-c}}\\sin\\left(2x\\right)",
+							"label": "u changé",
+							"message": "On multiplie par $u'(x)=2x$ : on ne le met pas dans le sinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=x^2{{b;+}}$, donc $u'(x)=2x$.",
+					"$f'(x)={{c}}\\times\\left(-2x\\sin\\left(x^2{{b;+}}\\right)\\right)$",
+					"$f'(x)={{eval:-2*c}}x\\sin\\left(x^2{{b;+}}\\right)$."
+				]
+			},
+			"hint": "$\\left(\\cos u\\right)'=-u'\\sin u$ et $\\left(\\sin u\\right)'=u'\\cos u$ : commence par calculer $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}\\sin\\left(\\mathrm{e}^{x}\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\mathrm{e}^{x}\\cos\\left(\\mathrm{e}^{x}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\cos\\left(\\mathrm{e}^{x}\\right)",
+							"label": "u' oublié",
+							"message": "Il manque le facteur $u'(x)$."
+						},
+						{
+							"answer": "{{eval:-c}}\\mathrm{e}^{x}\\cos\\left(\\mathrm{e}^{x}\\right)",
+							"label": "Signe",
+							"message": "$\\left(\\sin u\\right)'=u'\\cos u$, sans signe moins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=\\mathrm{e}^{x}$, donc $u'(x)=\\mathrm{e}^{x}$.",
+					"$f'(x)={{c}}\\mathrm{e}^{x}\\cos\\left(\\mathrm{e}^{x}\\right)$."
+				]
+			},
+			"hint": "$\\left(\\cos u\\right)'=-u'\\sin u$ et $\\left(\\sin u\\right)'=u'\\cos u$ : commence par calculer $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\sin\\left({{a}}x^2{{b;+}}x\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left({{eval:2*a}}x{{b;+}}\\right)\\cos\\left({{a}}x^2{{b;+}}x\\right)",
+					"expectedErrors": [
+						{
+							"answer": "\\cos\\left({{a}}x^2{{b;+}}x\\right)",
+							"label": "u' oublié",
+							"message": "Il manque le facteur $u'(x)$."
+						},
+						{
+							"answer": "-\\left({{eval:2*a}}x{{b;+}}\\right)\\cos\\left({{a}}x^2{{b;+}}x\\right)",
+							"label": "Signe",
+							"message": "$\\left(\\sin u\\right)'=u'\\cos u$, sans signe moins."
+						},
+						{
+							"answer": "\\cos\\left({{eval:2*a}}x{{b;+}}\\right)",
+							"label": "u changé",
+							"message": "La parenthèse ne change pas : on garde $u(x)$ dans le sinus ou le cosinus."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x^2{{b;+}}x$, donc $u'(x)={{eval:2*a}}x{{b;+}}$.",
+					"$f'(x)=\\left({{eval:2*a}}x{{b;+}}\\right)\\cos\\left({{a}}x^2{{b;+}}x\\right)$."
+				]
+			},
+			"hint": "$\\left(\\cos u\\right)'=-u'\\sin u$ et $\\left(\\sin u\\right)'=u'\\cos u$ : commence par calculer $u'(x)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\cos\\left(\\dfrac{ {{a}} }{x}\\right)$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{a}} }{x^2}\\sin\\left(\\dfrac{ {{a}} }{x}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "-\\sin\\left(\\dfrac{ {{a}} }{x}\\right)",
+							"label": "u' oublié",
+							"message": "Il manque le facteur $u'(x)$."
+						},
+						{
+							"answer": "-\\dfrac{ {{a}} }{x^2}\\sin\\left(\\dfrac{ {{a}} }{x}\\right)",
+							"label": "Signe",
+							"message": "$u'(x)=-\\dfrac{ {{a}} }{x^2}$ : les deux signes moins se compensent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=\\dfrac{ {{a}} }{x}$, donc $u'(x)=-\\dfrac{ {{a}} }{x^2}$.",
+					"$f'(x)=-\\left(-\\dfrac{ {{a}} }{x^2}\\right)\\sin\\left(\\dfrac{ {{a}} }{x}\\right)=\\dfrac{ {{a}} }{x^2}\\sin\\left(\\dfrac{ {{a}} }{x}\\right)$."
+				]
+			},
+			"hint": "$\\left(\\cos u\\right)'=-u'\\sin u$ et $\\left(\\sin u\\right)'=u'\\cos u$ : commence par calculer $u'(x)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "1"
+			},
+			"answers": ["-6x\\sin\\left(x^2+1\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "1"
+			},
+			"answers": ["-3\\sin\\left(x^2+1\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "1"
+			},
+			"answers": ["6x\\sin\\left(x^2+1\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left(\\cos u\\right)'=-u'\\sin u$ : attention au signe."
+			}
+		},
+		{
+			"description": "u changé",
+			"variationIndex": 0,
+			"variables": {
+				"c": "3",
+				"b": "1"
+			},
+			"answers": ["-3\\sin\\left(2x\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par $u'\\left( x \\right) = 2 x$ : on ne le met pas dans le sinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2\\mathrm{e}^{x}\\cos\\left(\\mathrm{e}^{x}\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2\\cos\\left(\\mathrm{e}^{x}\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["-2\\mathrm{e}^{x}\\cos\\left(\\mathrm{e}^{x}\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left(\\sin u\\right)'=u'\\cos u$, sans signe moins."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\left(4x-3\\right)\\cos\\left(2x^2-3x\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\cos\\left(2x^2-3x\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["-\\left(4x-3\\right)\\cos\\left(2x^2-3x\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left(\\sin u\\right)'=u'\\cos u$, sans signe moins."
+			}
+		},
+		{
+			"description": "u changé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["\\cos\\left(4x-3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La parenthèse ne change pas : on garde $u\\left( x \\right)$ dans le sinus ou le cosinus."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\dfrac{ 3 }{x^2}\\sin\\left(\\dfrac{ 3 }{x}\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u' oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-\\sin\\left(\\dfrac{ 3 }{x}\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque le facteur $u'\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-\\dfrac{ 3 }{x^2}\\sin\\left(\\dfrac{ 3 }{x}\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u'(x)=-\\dfrac{ 3 }{x^2}$ : les deux signes moins se compensent."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -1,0 +1,620 @@
+{
+	"id": "fd9770ad-8ca0-4edd-aa0d-cb3928f23b5c",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > équations",
+		"point": "TSPE-457"
+	},
+	"title": "Résoudre cos x = a ou sin x = a sur un intervalle : cas 3",
+	"description": "Valeurs 0, 1, −1, ou aucune solution.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Résous dans $\\left[0\\,;2\\pi\\right[$ l'équation $\\cos x=0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\frac{\\pi}{2} ; \\frac{3\\pi}{2} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\frac{\\pi}{2} \\right\\}",
+							"label": "Une seule solution",
+							"message": "Il manque une solution : la droite tracée sur le cercle le coupe en deux points."
+						},
+						{
+							"answer": "\\left\\{ 0 ; \\pi \\right\\}",
+							"label": "Zéros du sinus",
+							"message": "C'est le sinus qui vaut $0$ en $0$ et en $\\pi$ : pour le cosinus, cherche les points d'abscisse $0$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points d'abscisse $0$ sont tout en haut et tout en bas du cercle.",
+					"```trig\npreset: custom\nangles: pi/2, 3*pi/2\nequation: cos(x) = 0\nmode: points\nmesures: 0-2pi\n```",
+					"$S=\\left\\{ \\frac{\\pi}{2} ; \\frac{3\\pi}{2} \\right\\}$."
+				]
+			},
+			"hint": "Place sur le cercle le point, ou les points, qui conviennent. Un cosinus et un sinus restent toujours entre $-1$ et $1$."
+		},
+		{
+			"statement": "Résous dans $\\left[0\\,;2\\pi\\right[$ l'équation $\\cos x=-1$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\pi \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\frac{3\\pi}{2} \\right\\}",
+							"label": "Point du bas",
+							"message": "Le point du bas a pour abscisse $0$, et pour ordonnée $-1$."
+						},
+						{
+							"answer": "\\left\\{ -\\pi ; \\pi \\right\\}",
+							"label": "−π en trop",
+							"message": "$-\\pi$ n'est pas dans l'intervalle demandé, et il correspond au même point que $\\pi$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse $-1$ est tout à gauche du cercle.",
+					"```trig\npreset: custom\nangles: pi\nequation: cos(x) = -1\nmode: points\nmesures: 0-2pi\n```",
+					"Un seul point du cercle convient. $S=\\left\\{ \\pi \\right\\}$."
+				]
+			},
+			"hint": "Place sur le cercle le point, ou les points, qui conviennent. Un cosinus et un sinus restent toujours entre $-1$ et $1$."
+		},
+		{
+			"statement": "Résous dans $\\left[0\\,;2\\pi\\right[$ l'équation $\\cos x=1$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ 0 \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ 0 ; 2\\pi \\right\\}",
+							"label": "2π en trop",
+							"message": "$2\\pi$ n'est pas dans $\\left[0\\,;2\\pi\\right[$, et il correspond au même point que $0$."
+						},
+						{
+							"answer": "\\left\\{ \\frac{\\pi}{2} \\right\\}",
+							"label": "Point du haut",
+							"message": "Le point du haut a pour abscisse $0$, et pour ordonnée $1$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse $1$ est tout à droite du cercle.",
+					"```trig\npreset: custom\nangles: 0\nequation: cos(x) = 1\nmode: points\nmesures: 0-2pi\n```",
+					"Un seul point du cercle convient. $S=\\left\\{ 0 \\right\\}$."
+				]
+			},
+			"hint": "Place sur le cercle le point, ou les points, qui conviennent. Un cosinus et un sinus restent toujours entre $-1$ et $1$."
+		},
+		{
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $\\sin x=0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ 0 ; \\pi \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ 0 \\right\\}",
+							"label": "Une seule solution",
+							"message": "Il manque une solution : la droite tracée sur le cercle le coupe en deux points."
+						},
+						{
+							"answer": "\\left\\{ -\\frac{\\pi}{2} ; \\frac{\\pi}{2} \\right\\}",
+							"label": "Zéros du cosinus",
+							"message": "C'est le cosinus qui vaut $0$ en ces réels : pour le sinus, cherche les points d'ordonnée $0$."
+						},
+						{
+							"answer": "\\left\\{ -\\pi ; 0 ; \\pi \\right\\}",
+							"label": "−π en trop",
+							"message": "$-\\pi$ n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : le crochet est ouvert en $-\\pi$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points d'ordonnée $0$ sont tout à droite et tout à gauche du cercle.",
+					"```trig\npreset: custom\nangles: 0, pi\nequation: sin(x) = 0\nmode: points\nmesures: principales\n```",
+					"$-\\pi$ est exclu de l'intervalle : $S=\\left\\{ 0 ; \\pi \\right\\}$."
+				]
+			},
+			"hint": "Place sur le cercle le point, ou les points, qui conviennent. Un cosinus et un sinus restent toujours entre $-1$ et $1$."
+		},
+		{
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $\\sin x=1$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ \\frac{\\pi}{2} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ 0 \\right\\}",
+							"label": "Point de droite",
+							"message": "Le point associé à $0$ a pour ordonnée $0$, et pour abscisse $1$."
+						},
+						{
+							"answer": "\\left\\{ -\\frac{\\pi}{2} ; \\frac{\\pi}{2} \\right\\}",
+							"label": "Signe",
+							"message": "En $-\\dfrac{\\pi}{2}$, le sinus vaut $-1$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'ordonnée $1$ est tout en haut du cercle.",
+					"```trig\npreset: custom\nangles: pi/2\nequation: sin(x) = 1\nmode: points\nmesures: principales\n```",
+					"Un seul point du cercle convient. $S=\\left\\{ \\frac{\\pi}{2} \\right\\}$."
+				]
+			},
+			"hint": "Place sur le cercle le point, ou les points, qui conviennent. Un cosinus et un sinus restent toujours entre $-1$ et $1$."
+		},
+		{
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $\\sin x=-1$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ -\\frac{\\pi}{2} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ \\frac{3\\pi}{2} \\right\\}",
+							"label": "Hors de l'intervalle",
+							"message": "Cette valeur n'est pas dans l'intervalle demandé : ajoute ou retire un tour, $2\\pi$."
+						},
+						{
+							"answer": "\\left\\{ \\pi \\right\\}",
+							"label": "Point de gauche",
+							"message": "Le point associé à $\\pi$ a pour ordonnée $0$, et pour abscisse $-1$."
+						},
+						{
+							"answer": "\\left\\{ \\frac{\\pi}{2} \\right\\}",
+							"label": "Signe",
+							"message": "En $\\dfrac{\\pi}{2}$, le sinus vaut $1$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'ordonnée $-1$ est tout en bas du cercle.",
+					"```trig\npreset: custom\nangles: -pi/2\nequation: sin(x) = -1\nmode: points\nmesures: principales\n```",
+					"Un seul point du cercle convient. $S=\\left\\{ -\\frac{\\pi}{2} \\right\\}$."
+				]
+			},
+			"hint": "Place sur le cercle le point, ou les points, qui conviennent. Un cosinus et un sinus restent toujours entre $-1$ et $1$."
+		},
+		{
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $2\\cos x{{b;+}}=0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "3|5|7|-3|-5|-7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ 0 \\right\\}",
+							"label": "{0} au lieu de ∅",
+							"message": "L'ensemble qui contient seulement $0$ n'est pas vide : l'ensemble vide s'écrit $\\varnothing$."
+						},
+						{
+							"answer": "]-\\pi;\\pi]",
+							"label": "Tout l'intervalle",
+							"message": "Pour tout $x$, $-1\\leqslant\\cos x\\leqslant1$ : aucun réel ne convient."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation s'écrit $\\cos x={{eval:-b/2}}$.",
+					"Pour tout $x$, $-1\\leqslant\\cos x\\leqslant1$ : l'équation n'a pas de solution."
+				]
+			},
+			"hint": "Place sur le cercle le point, ou les points, qui conviennent. Un cosinus et un sinus restent toujours entre $-1$ et $1$."
+		},
+		{
+			"statement": "Résous dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $\\sin x=\\sqrt{ {{k}} }$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|3|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ 0 \\right\\}",
+							"label": "{0} au lieu de ∅",
+							"message": "L'ensemble qui contient seulement $0$ n'est pas vide : l'ensemble vide s'écrit $\\varnothing$."
+						},
+						{
+							"answer": "]-\\pi;\\pi]",
+							"label": "Tout l'intervalle",
+							"message": "Pour tout $x$, $-1\\leqslant\\sin x\\leqslant1$ : aucun réel ne convient."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'équation s'écrit $\\sin x=\\sqrt{ {{k}} }$.",
+					"Pour tout $x$, $-1\\leqslant\\sin x\\leqslant1$ : l'équation n'a pas de solution."
+				]
+			},
+			"hint": "Place sur le cercle le point, ou les points, qui conviennent. Un cosinus et un sinus restent toujours entre $-1$ et $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ \\frac{\\pi}{2} ; \\frac{3\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ \\frac{\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : la droite tracée sur le cercle le coupe en deux points."
+			}
+		},
+		{
+			"description": "Zéros du sinus",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ 0 ; \\pi \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le sinus qui vaut $0$ en $0$ et en $\\pi$ : pour le cosinus, cherche les points d'abscisse $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ \\pi \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point du bas",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ \\frac{3\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point du bas a pour abscisse $0$, et pour ordonnée $-1$."
+			}
+		},
+		{
+			"description": "−π en trop",
+			"variationIndex": 1,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ -\\pi ; \\pi \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-\\pi$ n'est pas dans l'intervalle demandé, et il correspond au même point que $\\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ 0 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2π en trop",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ 0 ; 2\\pi \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2 \\pi$ n'est pas dans $\\left[0\\,;2\\pi\\right[$, et il correspond au même point que $0$."
+			}
+		},
+		{
+			"description": "Point du haut",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ \\frac{\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point du haut a pour abscisse $0$, et pour ordonnée $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ 0 ; \\pi \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque une solution : la droite tracée sur le cercle le coupe en deux points."
+			}
+		},
+		{
+			"description": "Zéros du cosinus",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ -\\frac{\\pi}{2} ; \\frac{\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le cosinus qui vaut $0$ en ces réels : pour le sinus, cherche les points d'ordonnée $0$."
+			}
+		},
+		{
+			"description": "−π en trop",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ -\\pi ; 0 ; \\pi \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-\\pi$ n'est pas dans $\\left]-\\pi\\,;\\pi\\right]$ : le crochet est ouvert en $-\\pi$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ \\frac{\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de droite",
+			"variationIndex": 4,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point associé à $0$ a pour ordonnée $0$, et pour abscisse $1$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ -\\frac{\\pi}{2} ; \\frac{\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $-\\dfrac{\\pi}{2}$, le sinus vaut $-1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ -\\frac{\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de l'intervalle",
+			"variationIndex": 5,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ \\frac{3\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur n'est pas dans l'intervalle demandé : ajoute ou retire un tour, $2 \\pi$."
+			}
+		},
+		{
+			"description": "Point de gauche",
+			"variationIndex": 5,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ \\pi \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point associé à $\\pi$ a pour ordonnée $0$, et pour abscisse $-1$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["\\left\\{ \\frac{\\pi}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $\\dfrac{\\pi}{2}$, le sinus vaut $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {
+				"b": "-3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "{0} au lieu de ∅",
+			"variationIndex": 6,
+			"variables": {
+				"b": "-3"
+			},
+			"answers": ["\\left\\{ 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ensemble qui contient seulement $0$ n'est pas vide : l'ensemble vide s'écrit $\\varnothing$."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 6,
+			"variables": {
+				"b": "-3"
+			},
+			"answers": ["]-\\pi;\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour tout $x$, $-1\\leqslant\\cos x\\leqslant1$ : aucun réel ne convient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "{0} au lieu de ∅",
+			"variationIndex": 7,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ensemble qui contient seulement $0$ n'est pas vide : l'ensemble vide s'écrit $\\varnothing$."
+			}
+		},
+		{
+			"description": "Tout l'intervalle",
+			"variationIndex": 7,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["]-\\pi;\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour tout $x$, $-1\\leqslant\\sin x\\leqslant1$ : aucun réel ne convient."
+			}
+		}
+	]
+}

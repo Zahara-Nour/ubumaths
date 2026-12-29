@@ -1,0 +1,292 @@
+{
+	"id": "c823c5fe-5e81-4df0-9477-70c6eec574ad",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-454"
+	},
+	"title": "Dériver une fonction qui contient cos x ou sin x : cas 3",
+	"description": "Quotient.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}}\\sin x }{ x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{a}}x\\cos x-{{a}}\\sin x }{ x^2 }",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\cos x",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}\\sin x-{{a}}x\\cos x }{ x^2 }",
+							"label": "Ordre des termes",
+							"message": "Le numérateur est $u'v-uv'$, dans cet ordre."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}x\\cos x-{{a}}\\sin x }{ x }",
+							"label": "Carré oublié",
+							"message": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}\\sin x$ et $v(x)=x$ : $u'(x)={{a}}\\cos x$ et $v'(x)=1$.",
+					"$f'(x)=\\dfrac{ {{a}}x\\cos x-{{a}}\\sin x }{x^2}$."
+				]
+			},
+			"hint": "C'est un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$. Écris d'abord $u$, $v$, $u'$ et $v'$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}}\\cos x }{ x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ -{{a}}x\\sin x-{{a}}\\cos x }{ x^2 }",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}\\sin x",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}x\\sin x-{{a}}\\cos x }{ x^2 }",
+							"label": "Dérivée de cos",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						},
+						{
+							"answer": "\\dfrac{ -{{a}}x\\sin x+{{a}}\\cos x }{ x^2 }",
+							"label": "Somme au numérateur",
+							"message": "Le numérateur est une différence : $u'v-uv'$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}\\cos x$ et $v(x)=x$ : $u'(x)=-{{a}}\\sin x$ et $v'(x)=1$.",
+					"$f'(x)=\\dfrac{ -{{a}}x\\sin x-{{a}}\\cos x }{x^2}$."
+				]
+			},
+			"hint": "C'est un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$. Écris d'abord $u$, $v$, $u'$ et $v'$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}} }{ {{k}}+\\cos x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{a}}\\sin x }{ \\left({{k}}+\\cos x\\right)^2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ -{{a}}\\sin x }{ \\left({{k}}+\\cos x\\right)^2 }",
+							"label": "Signe",
+							"message": "Deux signes moins se compensent : $u'v-uv'=-{{a}}\\times(-\\sin x)$."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}\\sin x }{ {{k}}+\\cos x }",
+							"label": "Carré oublié",
+							"message": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+						},
+						{
+							"answer": "\\dfrac{ -{{a}} }{ \\sin x }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}$ et $v(x)={{k}}+\\cos x$ : $u'(x)=0$ et $v'(x)=-\\sin x$.",
+					"$f'(x)=\\dfrac{ 0-{{a}}\\times(-\\sin x) }{\\left({{k}}+\\cos x\\right)^2}=\\dfrac{ {{a}}\\sin x }{\\left({{k}}+\\cos x\\right)^2}$."
+				]
+			},
+			"hint": "C'est un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$. Écris d'abord $u$, $v$, $u'$ et $v'$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\dfrac{ 3x\\cos x-3\\sin x }{ x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\dfrac{ 3\\sin x-3x\\cos x }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est $u' v - u v'$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\dfrac{ 3x\\cos x-3\\sin x }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\dfrac{ -2x\\sin x-2\\cos x }{ x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["-2\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "Dérivée de cos",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\dfrac{ 2x\\sin x-2\\cos x }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		},
+		{
+			"description": "Somme au numérateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["\\dfrac{ -2x\\sin x+2\\cos x }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est une différence : $u' v - u v'$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\dfrac{ 3\\sin x }{ \\left(2+\\cos x\\right)^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\dfrac{ -3\\sin x }{ \\left(2+\\cos x\\right)^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Deux signes moins se compensent : $u'v-uv'=-3\\times(-\\sin x)$."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\dfrac{ 3\\sin x }{ 2+\\cos x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\dfrac{ -3 }{ \\sin x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

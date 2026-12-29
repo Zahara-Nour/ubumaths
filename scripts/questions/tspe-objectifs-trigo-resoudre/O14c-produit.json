@@ -1,0 +1,269 @@
+{
+	"id": "ecb34b9d-ef9d-490d-a3c0-65f0962c2693",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > inéquations",
+		"point": "TSPE-458"
+	},
+	"title": "Trouver le signe d'une expression avec cos ou sin : cas 3",
+	"description": "Produit de deux facteurs.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur $\\left[0\\,;\\pi\\right]$, on étudie le signe de l'expression $A(x)=\\sin x\\left(2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}\\right)$.\n\n$A(x)>0$ pour $x\\in ?$\n\n$A(x)<0$ pour $x\\in ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi[",
+					"expectedErrors": [
+						{
+							"answer": "]0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sin x$ est positif sur $\\left[0\\,;\\pi\\right]$, et s'annule en $0$ et en $\\pi$.",
+					"$2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}$ s'annule en ${{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$ : ce facteur est positif avant, négatif après.",
+					"$A(x)$ a le signe de ce facteur, sauf en $0$ et en $\\pi$, où il est nul."
+				]
+			},
+			"hint": "Étudie le signe de chaque facteur sur l'intervalle, puis applique la règle des signes. Aux valeurs où un facteur s'annule, le produit est nul."
+		},
+		{
+			"statement": "Sur $\\left[-\\pi\\,;\\pi\\right]$, on étudie le signe de l'expression $A(x)=\\sin x\\left(2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}\\right)$.\n\n$A(x)>0$ pour $x\\in ?$\n\n$A(x)<0$ pour $x\\in ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\pi;-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[\\cup]0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};0[\\cup]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "]-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};0[\\cup]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\pi;-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[\\cup]0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sin x$ est négatif sur $\\left]-\\pi\\,;0\\right[$ et positif sur $\\left]0\\,;\\pi\\right[$.",
+					"$2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}$ est positif entre $-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$ et ${{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$, négatif ailleurs.",
+					"On applique la règle des signes sur chaque morceau."
+				]
+			},
+			"hint": "Étudie le signe de chaque facteur sur l'intervalle, puis applique la règle des signes. Aux valeurs où un facteur s'annule, le produit est nul."
+		},
+		{
+			"statement": "Sur $\\left[0\\,;\\pi\\right]$, on étudie le signe de l'expression $A(x)=\\cos x\\left(2\\sin x{{if:n==2|-1}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-\\sqrt{3}}}\\right)$.\n\n$A(x)>0$ pour $x\\in ?$\n\n$A(x)<0$ pour $x\\in ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};\\frac{\\pi}{2}[\\cup]{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}};\\pi]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}[\\cup]\\frac{\\pi}{2};{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}[\\cup]\\frac{\\pi}{2};{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}};\\frac{\\pi}{2}[\\cup]{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}};\\pi]",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\cos x$ est positif avant $\\dfrac{\\pi}{2}$, négatif après.",
+					"$2\\sin x{{if:n==2|-1}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-\\sqrt{3}}}$ est positif entre ${{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}$ et ${{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}$, négatif ailleurs.",
+					"On applique la règle des signes sur chaque morceau."
+				]
+			},
+			"hint": "Étudie le signe de chaque facteur sur l'intervalle, puis applique la règle des signes. Aux valeurs où un facteur s'annule, le produit est nul."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["]0;\\frac{\\pi}{3}[", "]\\frac{\\pi}{3};\\pi["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["]\\frac{\\pi}{3};\\pi[", "]\\frac{\\pi}{3};\\pi["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "Signes échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["]0;\\frac{\\pi}{3}[", "]0;\\frac{\\pi}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": [
+				"]-\\pi;-\\frac{\\pi}{4}[\\cup]0;\\frac{\\pi}{4}[",
+				"]-\\frac{\\pi}{4};0[\\cup]\\frac{\\pi}{4};\\pi["
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": [
+				"]-\\frac{\\pi}{4};0[\\cup]\\frac{\\pi}{4};\\pi[",
+				"]-\\frac{\\pi}{4};0[\\cup]\\frac{\\pi}{4};\\pi["
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "Signes échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3"
+			},
+			"answers": [
+				"]-\\pi;-\\frac{\\pi}{4}[\\cup]0;\\frac{\\pi}{4}[",
+				"]-\\pi;-\\frac{\\pi}{4}[\\cup]0;\\frac{\\pi}{4}["
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": [
+				"]\\frac{\\pi}{6};\\frac{\\pi}{2}[\\cup]\\frac{5\\pi}{6};\\pi]",
+				"[0;\\frac{\\pi}{6}[\\cup]\\frac{\\pi}{2};\\frac{5\\pi}{6}["
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": [
+				"[0;\\frac{\\pi}{6}[\\cup]\\frac{\\pi}{2};\\frac{5\\pi}{6}[",
+				"[0;\\frac{\\pi}{6}[\\cup]\\frac{\\pi}{2};\\frac{5\\pi}{6}["
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "Signes échangés (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "2"
+			},
+			"answers": [
+				"]\\frac{\\pi}{6};\\frac{\\pi}{2}[\\cup]\\frac{5\\pi}{6};\\pi]",
+				"]\\frac{\\pi}{6};\\frac{\\pi}{2}[\\cup]\\frac{5\\pi}{6};\\pi]"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		}
+	]
+}

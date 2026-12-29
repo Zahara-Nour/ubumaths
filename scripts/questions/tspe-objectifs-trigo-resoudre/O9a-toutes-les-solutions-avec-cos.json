@@ -1,0 +1,173 @@
+{
+	"id": "aefd35c3-6793-4dff-a18f-baeabea1d731",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > équations",
+		"point": "TSPE-457"
+	},
+	"title": "Résoudre cos x = a ou sin x = a dans ℝ : cas 1",
+	"description": "Équation avec cosinus, solutions à écrire.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les solutions de l'équation $\\cos x={{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==6|0}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$ sont les réels $x=?+2k\\pi$ et $x=?+2k\\pi$, où $k$ est un entier relatif. Dans la première case, écris la valeur qui est dans $\\left[0\\,;\\pi\\right]$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|6|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==6|\\frac{\\pi}{2}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}{{if:n==6|\\frac{\\pi}{2}}}{{if:n==8|\\frac{\\pi}{3}}}{{if:n==9|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{6}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde de quel côté du cercle se trouvent les points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==6|-\\frac{\\pi}{2}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}{{if:n==6|\\frac{\\pi}{2}}}{{if:n==8|\\frac{\\pi}{3}}}{{if:n==9|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{6}}}",
+							"label": "Formule du sinus",
+							"message": "$\\pi-x$ a le même sinus que $x$, pas le même cosinus. Pour le cosinus, le second point est celui de $-x$."
+						}
+					],
+					"angleModulo": "2pi"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans $\\left[0\\,;\\pi\\right]$, $\\cos x={{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==6|0}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$ pour $x={{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==6|\\frac{\\pi}{2}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$.",
+					"Le second point du cercle est associé à $-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==6|\\frac{\\pi}{2}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$.",
+					"Ajouter un nombre entier de tours redonne les mêmes points : $x={{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==6|\\frac{\\pi}{2}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}+2k\\pi$ et $x={{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==6|-\\frac{\\pi}{2}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}}+2k\\pi$, avec $k\\in\\mathbb{Z}$."
+				]
+			},
+			"hint": "Trace le cercle : $\\cos x$ est l'abscisse du point. Deux points du cercle ont la même abscisse, l'un au-dessus de l'axe, l'autre en dessous."
+		},
+		{
+			"statement": "Les solutions de l'équation $2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}=0$ sont les réels $x=?+2k\\pi$ et $x=?+2k\\pi$, où $k$ est un entier relatif. Dans la première case, écris la valeur qui est dans $\\left[0\\,;\\pi\\right]$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}{{if:n==8|\\frac{\\pi}{3}}}{{if:n==9|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{6}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : regarde de quel côté du cercle se trouvent les points."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:n==2|\\frac{5\\pi}{6}}}{{if:n==3|\\frac{3\\pi}{4}}}{{if:n==4|\\frac{2\\pi}{3}}}{{if:n==8|\\frac{\\pi}{3}}}{{if:n==9|\\frac{\\pi}{4}}}{{if:n==10|\\frac{\\pi}{6}}}",
+							"label": "Formule du sinus",
+							"message": "$\\pi-x$ a le même sinus que $x$, pas le même cosinus. Pour le cosinus, le second point est celui de $-x$."
+						}
+					],
+					"angleModulo": "2pi"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : $\\cos x={{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"Dans $\\left[0\\,;\\pi\\right]$, $\\cos x={{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$ pour $x={{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$.",
+					"Le second point du cercle est associé à $-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$.",
+					"Ajouter un nombre entier de tours redonne les mêmes points : $x={{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}+2k\\pi$ et $x={{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}}+2k\\pi$, avec $k\\in\\mathbb{Z}$."
+				]
+			},
+			"hint": "Trace le cercle : $\\cos x$ est l'abscisse du point. Deux points du cercle ont la même abscisse, l'un au-dessus de l'axe, l'autre en dessous."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "-\\frac{\\pi}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{2\\pi}{3}", "-\\frac{\\pi}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde de quel côté du cercle se trouvent les points."
+			}
+		},
+		{
+			"description": "Formule du sinus (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "\\frac{2\\pi}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi - x$ a le même sinus que $x$, pas le même cosinus. Pour le cosinus, le second point est celui de $-x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["\\frac{3\\pi}{4}", "-\\frac{3\\pi}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["\\frac{\\pi}{4}", "-\\frac{3\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : regarde de quel côté du cercle se trouvent les points."
+			}
+		},
+		{
+			"description": "Formule du sinus (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["\\frac{3\\pi}{4}", "\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi - x$ a le même sinus que $x$, pas le même cosinus. Pour le cosinus, le second point est celui de $-x$."
+			}
+		}
+	]
+}

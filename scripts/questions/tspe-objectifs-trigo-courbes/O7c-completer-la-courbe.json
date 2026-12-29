@@ -1,0 +1,192 @@
+{
+	"id": "4a7584ff-2110-4757-8e08-0d7ee847837e",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-456"
+	},
+	"title": "Trouver d'autres valeurs avec la parité et la période : cas 3",
+	"description": "Compléter la courbe.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est paire et périodique, de période $2\\pi$. Voici sa courbe sur $\\left[0\\,;\\pi\\right]$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -5 ; 5\ngrille: pi/2 ; 1\nf(x) = {{a}}*sin(x)+sin(2*x) sur [0 ; pi]   bleu\ntaille: moyenne\ndescription: Morceau de courbe tracé seulement entre 0 et π.\n```\n\nLa courbe complète de $f$ est :\n\n````choix\n- ```courbe\n  x: -2*pi ; 2*pi\n  y: -5 ; 5\n  grille: pi/2 ; 1\n  f(x) = abs(sin(x))*({{a}}+2*cos(x))   bleu\n  taille: petite\n  description: Courbe symétrique par rapport à l'axe des ordonnées.\n  ```\n- ```courbe\n  x: -2*pi ; 2*pi\n  y: -5 ; 5\n  grille: pi/2 ; 1\n  f(x) = {{a}}*sin(x)+sin(2*x)   bleu\n  taille: petite\n  description: Courbe symétrique par rapport à l'origine.\n  ```\n- ```courbe\n  x: -2*pi ; 2*pi\n  y: -5 ; 5\n  grille: pi/2 ; 1\n  f(x) = {{a}}*abs(sin(x))+sin(2*x)   bleu\n  taille: petite\n  description: Courbe dont le morceau tracé entre 0 et π se répète tous les π.\n  ```\n- ```courbe\n  x: -2*pi ; 2*pi\n  y: -5 ; 5\n  grille: pi/2 ; 1\n  f(x) = {{a}}*sin(x)+2*abs(sin(x))*cos(x)   bleu\n  taille: petite\n  description: Courbe dont le morceau tracé entre 0 et π est retourné entre −π et 0, puis se répète tous les 2π.\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise symétrie",
+							"message": "$f$ est paire : sa courbe est symétrique par rapport à l'axe des ordonnées, pas à l'origine du repère."
+						},
+						{
+							"answer": "2",
+							"label": "Période π",
+							"message": "$f$ a pour période $2\\pi$ : le morceau entre $0$ et $\\pi$ ne se répète pas tel quel entre $\\pi$ et $2\\pi$."
+						},
+						{
+							"answer": "3",
+							"label": "Translation retournée",
+							"message": "Entre $-\\pi$ et $0$, utilise la symétrie : ce qui est proche de $0$ à droite reste proche de $0$ à gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est paire : on complète entre $-\\pi$ et $0$ par symétrie par rapport à l'axe des ordonnées.",
+					"$f$ a pour période $2\\pi$ : le morceau entre $-\\pi$ et $\\pi$ se répète ensuite à droite et à gauche."
+				]
+			},
+			"hint": "Trace d'abord le morceau entre $-\\pi$ et $0$ avec la symétrie : axe des ordonnées si $f$ est paire, origine du repère si $f$ est impaire. Répète ensuite tous les $2\\pi$."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est impaire et périodique, de période $2\\pi$. Voici sa courbe sur $\\left[0\\,;\\pi\\right]$.\n\n```courbe\nx: -2*pi ; 2*pi\ny: -5 ; 5\ngrille: pi/2 ; 1\nf(x) = {{a}}*sin(x)+sin(2*x) sur [0 ; pi]   bleu\ntaille: moyenne\ndescription: Morceau de courbe tracé seulement entre 0 et π.\n```\n\nLa courbe complète de $f$ est :\n\n````choix\n- ```courbe\n  x: -2*pi ; 2*pi\n  y: -5 ; 5\n  grille: pi/2 ; 1\n  f(x) = {{a}}*sin(x)+sin(2*x)   bleu\n  taille: petite\n  description: Courbe symétrique par rapport à l'origine.\n  ```\n- ```courbe\n  x: -2*pi ; 2*pi\n  y: -5 ; 5\n  grille: pi/2 ; 1\n  f(x) = abs(sin(x))*({{a}}+2*cos(x))   bleu\n  taille: petite\n  description: Courbe symétrique par rapport à l'axe des ordonnées.\n  ```\n- ```courbe\n  x: -2*pi ; 2*pi\n  y: -5 ; 5\n  grille: pi/2 ; 1\n  f(x) = {{a}}*abs(sin(x))+sin(2*x)   bleu\n  taille: petite\n  description: Courbe dont le morceau tracé entre 0 et π se répète tous les π.\n  ```\n- ```courbe\n  x: -2*pi ; 2*pi\n  y: -5 ; 5\n  grille: pi/2 ; 1\n  f(x) = {{a}}*sin(x)+2*abs(sin(x))*cos(x)   bleu\n  taille: petite\n  description: Courbe dont le morceau tracé entre 0 et π est retourné entre −π et 0, puis se répète tous les 2π.\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise symétrie",
+							"message": "$f$ est impaire : sa courbe est symétrique par rapport à l'origine du repère, pas à l'axe des ordonnées."
+						},
+						{
+							"answer": "2",
+							"label": "Période π",
+							"message": "$f$ a pour période $2\\pi$ : le morceau entre $0$ et $\\pi$ ne se répète pas tel quel entre $\\pi$ et $2\\pi$."
+						},
+						{
+							"answer": "3",
+							"label": "Translation retournée",
+							"message": "Entre $-\\pi$ et $0$, utilise la symétrie : ce qui est proche de $0$ à droite reste proche de $0$ à gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est impaire : on complète entre $-\\pi$ et $0$ par symétrie par rapport à l'origine du repère.",
+					"$f$ a pour période $2\\pi$ : le morceau entre $-\\pi$ et $\\pi$ se répète ensuite à droite et à gauche."
+				]
+			},
+			"hint": "Trace d'abord le morceau entre $-\\pi$ et $0$ avec la symétrie : axe des ordonnées si $f$ est paire, origine du repère si $f$ est impaire. Répète ensuite tous les $2\\pi$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise symétrie",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est paire : sa courbe est symétrique par rapport à l'axe des ordonnées, pas à l'origine du repère."
+			}
+		},
+		{
+			"description": "Période π",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ a pour période $2 \\pi$ : le morceau entre $0$ et $\\pi$ ne se répète pas tel quel entre $\\pi$ et $2 \\pi$."
+			}
+		},
+		{
+			"description": "Translation retournée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $-\\pi$ et $0$, utilise la symétrie : ce qui est proche de $0$ à droite reste proche de $0$ à gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise symétrie",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est impaire : sa courbe est symétrique par rapport à l'origine du repère, pas à l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Période π",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ a pour période $2 \\pi$ : le morceau entre $0$ et $\\pi$ ne se répète pas tel quel entre $\\pi$ et $2 \\pi$."
+			}
+		},
+		{
+			"description": "Translation retournée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Entre $-\\pi$ et $0$, utilise la symétrie : ce qui est proche de $0$ à droite reste proche de $0$ à gauche."
+			}
+		}
+	]
+}

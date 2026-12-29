@@ -1,0 +1,294 @@
+{
+	"id": "b1df34fc-f638-47df-b9df-20e6bc4d0cd5",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Trouver à quels instants un phénomène périodique atteint ou dépasse une valeur : cas 1",
+	"description": "Valeur atteinte à deux instants.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un port, la hauteur d'eau, en mètres, $t$ heures après une marée haute est $h(t)={{a}}+{{b}}\\cos\\left(\\dfrac{\\pi t}{6}\\right)$, pour $t\\in\\left[0\\,;12\\right]$.\n\nElle vaut ${{eval:a+s*b/2}}~\\unit{m}$ à deux instants, $t_1$ puis $t_2$ : $t_1=?~\\unit{h}$ et $t_2=?~\\unit{h}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..20"
+				},
+				{
+					"name": "b",
+					"expression": "2|4|6|8"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|2|4}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|4|2}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le cosinus ou le sinus doit valoir ${{if:s==1||-}}\\dfrac{1}{2}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:s==1|10|8}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|8|10}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le cosinus ou le sinus doit valoir ${{if:s==1||-}}\\dfrac{1}{2}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}+{{b}}\\cos\\left(\\dfrac{\\pi t}{6}\\right)={{eval:a+s*b/2}}$ donne $\\cos\\left(\\dfrac{\\pi t}{6}\\right)={{if:s==1||-}}\\dfrac{1}{2}$.",
+					"Entre $0$ et $2\\pi$ : $\\dfrac{\\pi t}{6}={{if:s==1|\\dfrac{\\pi}{3}|\\dfrac{2\\pi}{3}}}$ ou $\\dfrac{\\pi t}{6}={{if:s==1|\\dfrac{5\\pi}{3}|\\dfrac{4\\pi}{3}}}$.",
+					"$t_1={{if:s==1|2|4}}$ et $t_2={{if:s==1|10|8}}$."
+				]
+			},
+			"hint": "Écris l'équation ou l'inéquation, isole le cosinus ou le sinus, puis cherche sur le cercle les angles entre $0$ et $2\\pi$."
+		},
+		{
+			"statement": "Dans une serre, la température, en degrés Celsius, $t$ heures après 9 h est $\\theta(t)={{a}}+{{b}}\\sin\\left(\\dfrac{\\pi t}{12}\\right)$, pour $t\\in\\left[0\\,;24\\right]$.\n\nElle vaut ${{eval:a+s*b/2}}~\\unit{\\degree C}$ à deux instants, $t_1$ puis $t_2$ : $t_1=?~\\unit{h}$ et $t_2=?~\\unit{h}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "15..25"
+				},
+				{
+					"name": "b",
+					"expression": "2|4|6|8"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|2|14}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|14|2}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le cosinus ou le sinus doit valoir ${{if:s==1||-}}\\dfrac{1}{2}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:s==1|10|22}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|22|10}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le cosinus ou le sinus doit valoir ${{if:s==1||-}}\\dfrac{1}{2}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}+{{b}}\\sin\\left(\\dfrac{\\pi t}{12}\\right)={{eval:a+s*b/2}}$ donne $\\sin\\left(\\dfrac{\\pi t}{12}\\right)={{if:s==1||-}}\\dfrac{1}{2}$.",
+					"Entre $0$ et $2\\pi$ : $\\dfrac{\\pi t}{12}={{if:s==1|\\dfrac{\\pi}{6}|\\dfrac{7\\pi}{6}}}$ ou $\\dfrac{\\pi t}{12}={{if:s==1|\\dfrac{5\\pi}{6}|\\dfrac{11\\pi}{6}}}$.",
+					"$t_1={{if:s==1|2|14}}$ et $t_2={{if:s==1|10|22}}$."
+				]
+			},
+			"hint": "Écris l'équation ou l'inéquation, isole le cosinus ou le sinus, puis cherche sur le cercle les angles entre $0$ et $2\\pi$."
+		},
+		{
+			"statement": "La hauteur, en mètres, d'une nacelle de grande roue $t$ minutes après le départ est $h(t)={{a}}-{{b}}\\cos\\left(\\dfrac{2\\pi t}{ {{p}} }\\right)$, pour $t\\in\\left[0\\,;{{p}}\\right]$.\n\nElle vaut ${{eval:a+s*b/2}}~\\unit{m}$ à deux instants, $t_1$ puis $t_2$ : $t_1=?~\\unit{min}$ et $t_2=?~\\unit{min}$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "30..40"
+				},
+				{
+					"name": "b",
+					"expression": "20|24|28"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "12|18|24|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:s==1|{{eval:p/3}}|{{eval:p/6}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|{{eval:p/6}}|{{eval:p/3}}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le cosinus ou le sinus doit valoir ${{if:s==1||-}}\\dfrac{1}{2}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:s==1|{{eval:2*p/3}}|{{eval:5*p/6}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:s==1|{{eval:5*p/6}}|{{eval:2*p/3}}}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : le cosinus ou le sinus doit valoir ${{if:s==1||-}}\\dfrac{1}{2}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}-{{b}}\\cos\\left(\\dfrac{2\\pi t}{ {{p}} }\\right)={{eval:a+s*b/2}}$ donne $\\cos\\left(\\dfrac{2\\pi t}{ {{p}} }\\right)={{if:s==1|-|}}\\dfrac{1}{2}$.",
+					"Entre $0$ et $2\\pi$ : $\\dfrac{2\\pi t}{ {{p}} }={{if:s==1|\\dfrac{2\\pi}{3}|\\dfrac{\\pi}{3}}}$ ou $\\dfrac{2\\pi t}{ {{p}} }={{if:s==1|\\dfrac{4\\pi}{3}|\\dfrac{5\\pi}{3}}}$.",
+					"$t_1={{if:s==1|{{eval:p/3}}|{{eval:p/6}}}}$ et $t_2={{if:s==1|{{eval:2*p/3}}|{{eval:5*p/6}}}}$."
+				]
+			},
+			"hint": "Écris l'équation ou l'inéquation, isole le cosinus ou le sinus, puis cherche sur le cercle les angles entre $0$ et $2\\pi$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "4",
+				"s": "1"
+			},
+			"answers": ["2", "10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "4",
+				"s": "1"
+			},
+			"answers": ["4", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le cosinus ou le sinus doit valoir $\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"b": "4",
+				"s": "1"
+			},
+			"answers": ["2", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le cosinus ou le sinus doit valoir $\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "6",
+				"s": "-1"
+			},
+			"answers": ["14", "22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "6",
+				"s": "-1"
+			},
+			"answers": ["2", "22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le cosinus ou le sinus doit valoir $-\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"b": "6",
+				"s": "-1"
+			},
+			"answers": ["14", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le cosinus ou le sinus doit valoir $-\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "32",
+				"b": "24",
+				"s": "1",
+				"p": "18"
+			},
+			"answers": ["6", "12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "32",
+				"b": "24",
+				"s": "1",
+				"p": "18"
+			},
+			"answers": ["3", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le cosinus ou le sinus doit valoir $\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "32",
+				"b": "24",
+				"s": "1",
+				"p": "18"
+			},
+			"answers": ["6", "15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le cosinus ou le sinus doit valoir $\\dfrac{1}{2}$."
+			}
+		}
+	]
+}

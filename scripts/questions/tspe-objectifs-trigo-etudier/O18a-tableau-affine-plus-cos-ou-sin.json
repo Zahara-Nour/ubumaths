@@ -1,0 +1,674 @@
+{
+	"id": "7c42d538-e7fd-45d9-aa37-2bd260e0af6e",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-600"
+	},
+	"title": "Dresser le tableau de variations d'une fonction avec cos ou sin : cas 1",
+	"description": "Fonction affine plus cosinus ou sinus.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{a}}x{{b;+}}{{eval:-2*a;+}}\\sin x$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: 0, ?\\frac{\\pi}{3}, \\pi\n\nsign: f'(x)\n  0,\\frac{\\pi}{3}: ?{{if:-(a)>0|+|-}}\n  \\frac{\\pi}{3}: z\n  \\frac{\\pi}{3},\\pi: ?{{if:a>0|+|-}}\n\nvariation: f(x)\n  0: ?{{b}}, {{if:a>0|top|bottom}}\n  \\frac{\\pi}{3}: ?{{if:a==2|\\frac{2\\pi}{3}}}{{if:a==3|\\pi}}{{if:a==4|\\frac{4\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{3}}}{{if:a==-2|-\\frac{2\\pi}{3}}}{{if:a==-3|-\\pi}}{{if:a==-4|-\\frac{4\\pi}{3}}}{{if:a==-5|-\\frac{5\\pi}{3}}}{{b;+}}{{eval:-a;+}}\\sqrt{3}, {{if:a>0|bottom|top}}\n  \\pi: ?{{if:a==2|2\\pi}}{{if:a==3|3\\pi}}{{if:a==4|4\\pi}}{{if:a==5|5\\pi}}{{if:a==-2|-2\\pi}}{{if:a==-3|-3\\pi}}{{if:a==-4|-4\\pi}}{{if:a==-5|-5\\pi}}{{b;+}}, {{if:a>0|top|bottom}}\n  0,\\frac{\\pi}{3}: ?flèche\n  \\frac{\\pi}{3},\\pi: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"label": "Angle",
+							"message": "Vérifie la valeur remarquable : place le point sur le cercle."
+						},
+						{
+							"answer": "\\frac{2\\pi}{3}",
+							"label": "Signe",
+							"message": "Résous $\\cos x=\\dfrac{1}{2}$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==2|\\frac{2\\pi}{3}}}{{if:a==3|\\pi}}{{if:a==4|\\frac{4\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{3}}}{{if:a==-2|-\\frac{2\\pi}{3}}}{{if:a==-3|-\\pi}}{{if:a==-4|-\\frac{4\\pi}{3}}}{{if:a==-5|-\\frac{5\\pi}{3}}}{{b;+}}{{eval:a;+}}\\sqrt{3}",
+							"label": "Signe",
+							"message": "$\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt{3}}{2}$ est positif : garde le signe de ${{eval:-2*a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==2|2\\pi}}{{if:a==3|3\\pi}}{{if:a==4|4\\pi}}{{if:a==5|5\\pi}}{{if:a==-2|-2\\pi}}{{if:a==-3|-3\\pi}}{{if:a==-4|-4\\pi}}{{if:a==-5|-5\\pi}}",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}{{eval:-2*a;+}}\\cos x$, qui s'annule quand $\\cos x=\\dfrac{1}{2}$, donc en $x=\\dfrac{\\pi}{3}$ sur $\\left[0\\,;\\pi\\right]$.",
+					"Avant $\\dfrac{\\pi}{3}$, $\\cos x>\\dfrac{1}{2}$ : $f'(x)$ est {{if:a>0|négatif|positif}}. Après, c'est le contraire.",
+					"```variation\nvariable: x\ndomain: 0, \\frac{\\pi}{3}, \\pi\n\nsign: f'(x)\n  0,\\frac{\\pi}{3}: {{if:-(a)>0|+|-}}\n  \\frac{\\pi}{3}: z\n  \\frac{\\pi}{3},\\pi: {{if:a>0|+|-}}\n\nvariation: f(x)\n  0: {{b}}, {{if:a>0|top|bottom}}\n  \\frac{\\pi}{3}: {{if:a==2|\\frac{2\\pi}{3}}}{{if:a==3|\\pi}}{{if:a==4|\\frac{4\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{3}}}{{if:a==-2|-\\frac{2\\pi}{3}}}{{if:a==-3|-\\pi}}{{if:a==-4|-\\frac{4\\pi}{3}}}{{if:a==-5|-\\frac{5\\pi}{3}}}{{b;+}}{{eval:-a;+}}\\sqrt{3}, {{if:a>0|bottom|top}}\n  \\pi: {{if:a==2|2\\pi}}{{if:a==3|3\\pi}}{{if:a==4|4\\pi}}{{if:a==5|5\\pi}}{{if:a==-2|-2\\pi}}{{if:a==-3|-3\\pi}}{{if:a==-4|-4\\pi}}{{if:a==-5|-5\\pi}}{{b;+}}, {{if:a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Calcule $f'(x)$ et résous $f'(x)=0$ sur l'intervalle. Le signe de $f'(x)$ se lit ensuite sur le cercle."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[0\\,;\\pi\\right]$ par $f(x)={{a}}x{{b;+}}{{eval:2*a;+}}\\sin x$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: 0, ?\\frac{2\\pi}{3}, \\pi\n\nsign: f'(x)\n  0,\\frac{2\\pi}{3}: ?{{if:-(-a)>0|+|-}}\n  \\frac{2\\pi}{3}: z\n  \\frac{2\\pi}{3},\\pi: ?{{if:-a>0|+|-}}\n\nvariation: f(x)\n  0: ?{{b}}, {{if:-a>0|top|bottom}}\n  \\frac{2\\pi}{3}: ?{{if:a==2|\\frac{4\\pi}{3}}}{{if:a==3|2\\pi}}{{if:a==4|\\frac{8\\pi}{3}}}{{if:a==5|\\frac{10\\pi}{3}}}{{if:a==-2|-\\frac{4\\pi}{3}}}{{if:a==-3|-2\\pi}}{{if:a==-4|-\\frac{8\\pi}{3}}}{{if:a==-5|-\\frac{10\\pi}{3}}}{{b;+}}{{eval:a;+}}\\sqrt{3}, {{if:-a>0|bottom|top}}\n  \\pi: ?{{if:a==2|2\\pi}}{{if:a==3|3\\pi}}{{if:a==4|4\\pi}}{{if:a==5|5\\pi}}{{if:a==-2|-2\\pi}}{{if:a==-3|-3\\pi}}{{if:a==-4|-4\\pi}}{{if:a==-5|-5\\pi}}{{b;+}}, {{if:-a>0|top|bottom}}\n  0,\\frac{2\\pi}{3}: ?flèche\n  \\frac{2\\pi}{3},\\pi: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Signe",
+							"message": "Résous $\\cos x=-\\dfrac{1}{2}$ : attention au signe."
+						},
+						{
+							"answer": "\\frac{5\\pi}{6}",
+							"label": "Angle",
+							"message": "Vérifie la valeur remarquable : place le point sur le cercle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==2|\\frac{4\\pi}{3}}}{{if:a==3|2\\pi}}{{if:a==4|\\frac{8\\pi}{3}}}{{if:a==5|\\frac{10\\pi}{3}}}{{if:a==-2|-\\frac{4\\pi}{3}}}{{if:a==-3|-2\\pi}}{{if:a==-4|-\\frac{8\\pi}{3}}}{{if:a==-5|-\\frac{10\\pi}{3}}}{{b;+}}{{eval:-a;+}}\\sqrt{3}",
+							"label": "Signe",
+							"message": "$\\sin\\dfrac{2\\pi}{3}=\\dfrac{\\sqrt{3}}{2}$ : ce sinus est positif."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==2|2\\pi}}{{if:a==3|3\\pi}}{{if:a==4|4\\pi}}{{if:a==5|5\\pi}}{{if:a==-2|-2\\pi}}{{if:a==-3|-3\\pi}}{{if:a==-4|-4\\pi}}{{if:a==-5|-5\\pi}}",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}{{eval:2*a;+}}\\cos x$, qui s'annule quand $\\cos x=-\\dfrac{1}{2}$, donc en $x=\\dfrac{2\\pi}{3}$ sur $\\left[0\\,;\\pi\\right]$.",
+					"Avant $\\dfrac{2\\pi}{3}$, $\\cos x>-\\dfrac{1}{2}$ : $f'(x)$ est {{if:a>0|positif|négatif}}. Après, c'est le contraire.",
+					"```variation\nvariable: x\ndomain: 0, \\frac{2\\pi}{3}, \\pi\n\nsign: f'(x)\n  0,\\frac{2\\pi}{3}: {{if:-(-a)>0|+|-}}\n  \\frac{2\\pi}{3}: z\n  \\frac{2\\pi}{3},\\pi: {{if:-a>0|+|-}}\n\nvariation: f(x)\n  0: {{b}}, {{if:-a>0|top|bottom}}\n  \\frac{2\\pi}{3}: {{if:a==2|\\frac{4\\pi}{3}}}{{if:a==3|2\\pi}}{{if:a==4|\\frac{8\\pi}{3}}}{{if:a==5|\\frac{10\\pi}{3}}}{{if:a==-2|-\\frac{4\\pi}{3}}}{{if:a==-3|-2\\pi}}{{if:a==-4|-\\frac{8\\pi}{3}}}{{if:a==-5|-\\frac{10\\pi}{3}}}{{b;+}}{{eval:a;+}}\\sqrt{3}, {{if:-a>0|bottom|top}}\n  \\pi: {{if:a==2|2\\pi}}{{if:a==3|3\\pi}}{{if:a==4|4\\pi}}{{if:a==5|5\\pi}}{{if:a==-2|-2\\pi}}{{if:a==-3|-3\\pi}}{{if:a==-4|-4\\pi}}{{if:a==-5|-5\\pi}}{{b;+}}, {{if:-a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Calcule $f'(x)$ et résous $f'(x)=0$ sur l'intervalle. Le signe de $f'(x)$ se lit ensuite sur le cercle."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$ par $f(x)={{a}}x{{b;+}}{{eval:2*a;+}}\\cos x$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -\\frac{\\pi}{2}, ?\\frac{\\pi}{6}, \\frac{\\pi}{2}\n\nsign: f'(x)\n  -\\frac{\\pi}{2},\\frac{\\pi}{6}: ?{{if:-(-a)>0|+|-}}\n  \\frac{\\pi}{6}: z\n  \\frac{\\pi}{6},\\frac{\\pi}{2}: ?{{if:-a>0|+|-}}\n\nvariation: f(x)\n  -\\frac{\\pi}{2}: ?{{if:a==2|-\\pi}}{{if:a==3|-\\frac{3\\pi}{2}}}{{if:a==4|-2\\pi}}{{if:a==5|-\\frac{5\\pi}{2}}}{{if:a==-2|\\pi}}{{if:a==-3|\\frac{3\\pi}{2}}}{{if:a==-4|2\\pi}}{{if:a==-5|\\frac{5\\pi}{2}}}{{b;+}}, {{if:-a>0|top|bottom}}\n  \\frac{\\pi}{6}: ?{{if:a==2|\\frac{\\pi}{3}}}{{if:a==3|\\frac{\\pi}{2}}}{{if:a==4|\\frac{2\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{6}}}{{if:a==-2|-\\frac{\\pi}{3}}}{{if:a==-3|-\\frac{\\pi}{2}}}{{if:a==-4|-\\frac{2\\pi}{3}}}{{if:a==-5|-\\frac{5\\pi}{6}}}{{b;+}}{{eval:a;+}}\\sqrt{3}, {{if:-a>0|bottom|top}}\n  \\frac{\\pi}{2}: ?{{if:a==2|\\pi}}{{if:a==3|\\frac{3\\pi}{2}}}{{if:a==4|2\\pi}}{{if:a==5|\\frac{5\\pi}{2}}}{{if:a==-2|-\\pi}}{{if:a==-3|-\\frac{3\\pi}{2}}}{{if:a==-4|-2\\pi}}{{if:a==-5|-\\frac{5\\pi}{2}}}{{b;+}}, {{if:-a>0|top|bottom}}\n  -\\frac{\\pi}{2},\\frac{\\pi}{6}: ?flèche\n  \\frac{\\pi}{6},\\frac{\\pi}{2}: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Angle",
+							"message": "Vérifie la valeur remarquable : place le point sur le cercle."
+						},
+						{
+							"answer": "-\\frac{\\pi}{6}",
+							"label": "Signe",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : résous $\\sin x=\\dfrac{1}{2}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==2|\\pi}}{{if:a==3|\\frac{3\\pi}{2}}}{{if:a==4|2\\pi}}{{if:a==5|\\frac{5\\pi}{2}}}{{if:a==-2|-\\pi}}{{if:a==-3|-\\frac{3\\pi}{2}}}{{if:a==-4|-2\\pi}}{{if:a==-5|-\\frac{5\\pi}{2}}}{{b;+}}",
+							"label": "Signe de x",
+							"message": "Remplace $x$ par $-\\dfrac{\\pi}{2}$ : attention au signe."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==2|\\frac{\\pi}{3}}}{{if:a==3|\\frac{\\pi}{2}}}{{if:a==4|\\frac{2\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{6}}}{{if:a==-2|-\\frac{\\pi}{3}}}{{if:a==-3|-\\frac{\\pi}{2}}}{{if:a==-4|-\\frac{2\\pi}{3}}}{{if:a==-5|-\\frac{5\\pi}{6}}}{{b;+}}{{a;+}}",
+							"label": "Angle",
+							"message": "$\\cos\\dfrac{\\pi}{6}=\\dfrac{\\sqrt{3}}{2}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==2|\\pi}}{{if:a==3|\\frac{3\\pi}{2}}}{{if:a==4|2\\pi}}{{if:a==5|\\frac{5\\pi}{2}}}{{if:a==-2|-\\pi}}{{if:a==-3|-\\frac{3\\pi}{2}}}{{if:a==-4|-2\\pi}}{{if:a==-5|-\\frac{5\\pi}{2}}}",
+							"label": "Constante oubliée",
+							"message": "N'oublie pas la constante ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}{{eval:-2*a;+}}\\sin x$, qui s'annule quand $\\sin x=\\dfrac{1}{2}$, donc en $x=\\dfrac{\\pi}{6}$ sur $\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$.",
+					"Avant $\\dfrac{\\pi}{6}$, $\\sin x<\\dfrac{1}{2}$ : $f'(x)$ est {{if:a>0|positif|négatif}}. Après, c'est le contraire.",
+					"```variation\nvariable: x\ndomain: -\\frac{\\pi}{2}, \\frac{\\pi}{6}, \\frac{\\pi}{2}\n\nsign: f'(x)\n  -\\frac{\\pi}{2},\\frac{\\pi}{6}: {{if:-(-a)>0|+|-}}\n  \\frac{\\pi}{6}: z\n  \\frac{\\pi}{6},\\frac{\\pi}{2}: {{if:-a>0|+|-}}\n\nvariation: f(x)\n  -\\frac{\\pi}{2}: {{if:a==2|-\\pi}}{{if:a==3|-\\frac{3\\pi}{2}}}{{if:a==4|-2\\pi}}{{if:a==5|-\\frac{5\\pi}{2}}}{{if:a==-2|\\pi}}{{if:a==-3|\\frac{3\\pi}{2}}}{{if:a==-4|2\\pi}}{{if:a==-5|\\frac{5\\pi}{2}}}{{b;+}}, {{if:-a>0|top|bottom}}\n  \\frac{\\pi}{6}: {{if:a==2|\\frac{\\pi}{3}}}{{if:a==3|\\frac{\\pi}{2}}}{{if:a==4|\\frac{2\\pi}{3}}}{{if:a==5|\\frac{5\\pi}{6}}}{{if:a==-2|-\\frac{\\pi}{3}}}{{if:a==-3|-\\frac{\\pi}{2}}}{{if:a==-4|-\\frac{2\\pi}{3}}}{{if:a==-5|-\\frac{5\\pi}{6}}}{{b;+}}{{eval:a;+}}\\sqrt{3}, {{if:-a>0|bottom|top}}\n  \\frac{\\pi}{2}: {{if:a==2|\\pi}}{{if:a==3|\\frac{3\\pi}{2}}}{{if:a==4|2\\pi}}{{if:a==5|\\frac{5\\pi}{2}}}{{if:a==-2|-\\pi}}{{if:a==-3|-\\frac{3\\pi}{2}}}{{if:a==-4|-2\\pi}}{{if:a==-5|-\\frac{5\\pi}{2}}}{{b;+}}, {{if:-a>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Calcule $f'(x)$ et résous $f'(x)=0$ sur l'intervalle. Le signe de $f'(x)$ se lit ensuite sur le cercle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{3}",
+				"-",
+				"+",
+				"1",
+				"↘",
+				"\\frac{2\\pi}{3}+1-2\\sqrt{3}",
+				"↗",
+				"2\\pi+1"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{6}",
+				"-",
+				"+",
+				"1",
+				"↘",
+				"\\frac{2\\pi}{3}+1-2\\sqrt{3}",
+				"↗",
+				"2\\pi+1"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la valeur remarquable : place le point sur le cercle."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{2\\pi}{3}",
+				"-",
+				"+",
+				"1",
+				"↘",
+				"\\frac{2\\pi}{3}+1-2\\sqrt{3}",
+				"↗",
+				"2\\pi+1"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $\\cos x=\\dfrac{1}{2}$ : attention au signe."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 4)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{3}",
+				"-",
+				"+",
+				"0",
+				"↘",
+				"\\frac{2\\pi}{3}+1-2\\sqrt{3}",
+				"↗",
+				"2\\pi+1"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $1$."
+			}
+		},
+		{
+			"description": "Signe (case 6)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{3}",
+				"-",
+				"+",
+				"1",
+				"↘",
+				"\\frac{2\\pi}{3}+1+2\\sqrt{3}",
+				"↗",
+				"2\\pi+1"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin\\dfrac{\\pi}{3}=\\dfrac{\\sqrt{3}}{2}$ est positif : garde le signe de $-4$."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 8)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{3}",
+				"-",
+				"+",
+				"1",
+				"↘",
+				"\\frac{2\\pi}{3}+1-2\\sqrt{3}",
+				"↗",
+				"2\\pi"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": [
+				"\\frac{2\\pi}{3}",
+				"+",
+				"-",
+				"3",
+				"↗",
+				"\\frac{4\\pi}{3}+3+2\\sqrt{3}",
+				"↘",
+				"2\\pi+3"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": [
+				"\\frac{\\pi}{3}",
+				"+",
+				"-",
+				"3",
+				"↗",
+				"\\frac{4\\pi}{3}+3+2\\sqrt{3}",
+				"↘",
+				"2\\pi+3"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $\\cos x=-\\dfrac{1}{2}$ : attention au signe."
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": [
+				"\\frac{5\\pi}{6}",
+				"+",
+				"-",
+				"3",
+				"↗",
+				"\\frac{4\\pi}{3}+3+2\\sqrt{3}",
+				"↘",
+				"2\\pi+3"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la valeur remarquable : place le point sur le cercle."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 4)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": [
+				"\\frac{2\\pi}{3}",
+				"+",
+				"-",
+				"0",
+				"↗",
+				"\\frac{4\\pi}{3}+3+2\\sqrt{3}",
+				"↘",
+				"2\\pi+3"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $3$."
+			}
+		},
+		{
+			"description": "Signe (case 6)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": [
+				"\\frac{2\\pi}{3}",
+				"+",
+				"-",
+				"3",
+				"↗",
+				"\\frac{4\\pi}{3}+3-2\\sqrt{3}",
+				"↘",
+				"2\\pi+3"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin\\dfrac{2\\pi}{3}=\\dfrac{\\sqrt{3}}{2}$ : ce sinus est positif."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 8)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": [
+				"\\frac{2\\pi}{3}",
+				"+",
+				"-",
+				"3",
+				"↗",
+				"\\frac{4\\pi}{3}+3+2\\sqrt{3}",
+				"↘",
+				"2\\pi"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{6}",
+				"+",
+				"-",
+				"-\\pi+1",
+				"↗",
+				"\\frac{\\pi}{3}+1+2\\sqrt{3}",
+				"↘",
+				"\\pi+1"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{3}",
+				"+",
+				"-",
+				"-\\pi+1",
+				"↗",
+				"\\frac{\\pi}{3}+1+2\\sqrt{3}",
+				"↘",
+				"\\pi+1"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie la valeur remarquable : place le point sur le cercle."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"-\\frac{\\pi}{6}",
+				"+",
+				"-",
+				"-\\pi+1",
+				"↗",
+				"\\frac{\\pi}{3}+1+2\\sqrt{3}",
+				"↘",
+				"\\pi+1"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : résous $\\sin x=\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Signe de x (case 4)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{6}",
+				"+",
+				"-",
+				"\\pi+1",
+				"↗",
+				"\\frac{\\pi}{3}+1+2\\sqrt{3}",
+				"↘",
+				"\\pi+1"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$ par $-\\dfrac{\\pi}{2}$ : attention au signe."
+			}
+		},
+		{
+			"description": "Angle (case 6)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{6}",
+				"+",
+				"-",
+				"-\\pi+1",
+				"↗",
+				"\\frac{\\pi}{3}+1+2",
+				"↘",
+				"\\pi+1"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\dfrac{\\pi}{6}=\\dfrac{\\sqrt{3}}{2}$."
+			}
+		},
+		{
+			"description": "Constante oubliée (case 8)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": [
+				"\\frac{\\pi}{6}",
+				"+",
+				"-",
+				"-\\pi+1",
+				"↗",
+				"\\frac{\\pi}{3}+1+2\\sqrt{3}",
+				"↘",
+				"\\pi"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas la constante $1$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

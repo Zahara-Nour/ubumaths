@@ -1,0 +1,240 @@
+{
+	"id": "6adcf0c2-4cea-4eb6-9695-b7f6cb0c3a55",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > équations",
+		"point": "TSPE-457"
+	},
+	"title": "Résoudre une équation du second degré en cos x ou en sin x : pas à pas",
+	"description": "Trois étapes guidées.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut résoudre dans $\\left]-\\pi\\,;\\pi\\right]$ l'équation $2\\cos^2 x{{if:m==1|-3}}{{if:m==2|-}}{{if:m==3|+}}{{if:m==4|+3}}\\cos x{{if:m==1|+1}}{{if:m==2|-1}}{{if:m==3|-1}}{{if:m==4|+1}}=0$.\n\nOn pose $X=\\cos x$. L'équation devient $2X^2{{if:m==1|-3}}{{if:m==2|-}}{{if:m==3|+}}{{if:m==4|+3}}X{{if:m==1|+1}}{{if:m==2|-1}}{{if:m==3|-1}}{{if:m==4|+1}}=0$.\n\nSes racines, dans l'ordre croissant : $X_1=?$ et $X_2=?$\n\nLes solutions de l'équation de départ : $S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==1|\\frac{1}{2}}}{{if:m==2|-\\frac{1}{2}}}{{if:m==3|-1}}{{if:m==4|-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==1|-\\frac{1}{2}}}{{if:m==2|\\frac{1}{2}}}{{if:m==3|1}}{{if:m==4|1}}",
+							"label": "Signe",
+							"message": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:m==1|1}}{{if:m==2|1}}{{if:m==3|\\frac{1}{2}}}{{if:m==4|-\\frac{1}{2}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==1|-1}}{{if:m==2|-1}}{{if:m==3|-\\frac{1}{2}}}{{if:m==4|\\frac{1}{2}}}",
+							"label": "Signe",
+							"message": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:m==1|\\left\\{ -\\frac{\\pi}{3} ; 0 ; \\frac{\\pi}{3} \\right\\}}}{{if:m==2|\\left\\{ -\\frac{2\\pi}{3} ; 0 ; \\frac{2\\pi}{3} \\right\\}}}{{if:m==3|\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} ; \\pi \\right\\}}}{{if:m==4|\\left\\{ -\\frac{2\\pi}{3} ; \\frac{2\\pi}{3} ; \\pi \\right\\}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==1|\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} \\right\\}}}{{if:m==2|\\left\\{ -\\frac{2\\pi}{3} ; \\frac{2\\pi}{3} \\right\\}}}{{if:m==3|\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} \\right\\}}}{{if:m==4|\\left\\{ -\\frac{2\\pi}{3} ; \\frac{2\\pi}{3} \\right\\}}}",
+							"label": "Une valeur de X oubliée",
+							"message": "Il manque les solutions d'une des deux valeurs de $X$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les racines de $2X^2{{if:m==1|-3}}{{if:m==2|-}}{{if:m==3|+}}{{if:m==4|+3}}X{{if:m==1|+1}}{{if:m==2|-1}}{{if:m==3|-1}}{{if:m==4|+1}}$ sont ${{if:m==1|\\frac{1}{2}}}{{if:m==2|-\\frac{1}{2}}}{{if:m==3|-1}}{{if:m==4|-1}}$ et ${{if:m==1|1}}{{if:m==2|1}}{{if:m==3|\\frac{1}{2}}}{{if:m==4|-\\frac{1}{2}}}$.",
+					"Les deux sont entre $-1$ et $1$ : on cherche sur le cercle les $x$ pour chacune.",
+					"$S={{if:m==1|\\left\\{ -\\frac{\\pi}{3} ; 0 ; \\frac{\\pi}{3} \\right\\}}}{{if:m==2|\\left\\{ -\\frac{2\\pi}{3} ; 0 ; \\frac{2\\pi}{3} \\right\\}}}{{if:m==3|\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} ; \\pi \\right\\}}}{{if:m==4|\\left\\{ -\\frac{2\\pi}{3} ; \\frac{2\\pi}{3} ; \\pi \\right\\}}}$."
+				]
+			},
+			"hint": "Pose $X=\\cos x$, résous l'équation du second degré en $X$, puis cherche les $x$ pour chaque valeur de $X$ comprise entre $-1$ et $1$."
+		},
+		{
+			"statement": "On veut résoudre dans $\\left[0\\,;2\\pi\\right[$ l'équation $2\\sin^2 x{{if:m==1|-3}}{{if:m==2|-}}{{if:m==3|+}}{{if:m==4|+3}}\\sin x{{if:m==1|+1}}{{if:m==2|-1}}{{if:m==3|-1}}{{if:m==4|+1}}=0$.\n\nOn pose $X=\\sin x$. L'équation devient $2X^2{{if:m==1|-3}}{{if:m==2|-}}{{if:m==3|+}}{{if:m==4|+3}}X{{if:m==1|+1}}{{if:m==2|-1}}{{if:m==3|-1}}{{if:m==4|+1}}=0$.\n\nSes racines, dans l'ordre croissant : $X_1=?$ et $X_2=?$\n\nLes solutions de l'équation de départ : $S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==1|\\frac{1}{2}}}{{if:m==2|-\\frac{1}{2}}}{{if:m==3|-1}}{{if:m==4|-1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==1|-\\frac{1}{2}}}{{if:m==2|\\frac{1}{2}}}{{if:m==3|1}}{{if:m==4|1}}",
+							"label": "Signe",
+							"message": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:m==1|1}}{{if:m==2|1}}{{if:m==3|\\frac{1}{2}}}{{if:m==4|-\\frac{1}{2}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==1|-1}}{{if:m==2|-1}}{{if:m==3|-\\frac{1}{2}}}{{if:m==4|\\frac{1}{2}}}",
+							"label": "Signe",
+							"message": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:m==1|\\left\\{ \\frac{\\pi}{6} ; \\frac{\\pi}{2} ; \\frac{5\\pi}{6} \\right\\}}}{{if:m==2|\\left\\{ \\frac{\\pi}{2} ; \\frac{7\\pi}{6} ; \\frac{11\\pi}{6} \\right\\}}}{{if:m==3|\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} ; \\frac{3\\pi}{2} \\right\\}}}{{if:m==4|\\left\\{ \\frac{7\\pi}{6} ; \\frac{3\\pi}{2} ; \\frac{11\\pi}{6} \\right\\}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==1|\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} \\right\\}}}{{if:m==2|\\left\\{ \\frac{7\\pi}{6} ; \\frac{11\\pi}{6} \\right\\}}}{{if:m==3|\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} \\right\\}}}{{if:m==4|\\left\\{ \\frac{7\\pi}{6} ; \\frac{11\\pi}{6} \\right\\}}}",
+							"label": "Une valeur de X oubliée",
+							"message": "Il manque les solutions d'une des deux valeurs de $X$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les racines de $2X^2{{if:m==1|-3}}{{if:m==2|-}}{{if:m==3|+}}{{if:m==4|+3}}X{{if:m==1|+1}}{{if:m==2|-1}}{{if:m==3|-1}}{{if:m==4|+1}}$ sont ${{if:m==1|\\frac{1}{2}}}{{if:m==2|-\\frac{1}{2}}}{{if:m==3|-1}}{{if:m==4|-1}}$ et ${{if:m==1|1}}{{if:m==2|1}}{{if:m==3|\\frac{1}{2}}}{{if:m==4|-\\frac{1}{2}}}$.",
+					"Les deux sont entre $-1$ et $1$ : on cherche sur le cercle les $x$ pour chacune.",
+					"$S={{if:m==1|\\left\\{ \\frac{\\pi}{6} ; \\frac{\\pi}{2} ; \\frac{5\\pi}{6} \\right\\}}}{{if:m==2|\\left\\{ \\frac{\\pi}{2} ; \\frac{7\\pi}{6} ; \\frac{11\\pi}{6} \\right\\}}}{{if:m==3|\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} ; \\frac{3\\pi}{2} \\right\\}}}{{if:m==4|\\left\\{ \\frac{7\\pi}{6} ; \\frac{3\\pi}{2} ; \\frac{11\\pi}{6} \\right\\}}}$."
+				]
+			},
+			"hint": "Pose $X=\\sin x$, résous l'équation du second degré en $X$, puis cherche les $x$ pour chaque valeur de $X$ comprise entre $-1$ et $1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": [
+				"\\frac{1}{2}",
+				"1",
+				"\\left\\{ -\\frac{\\pi}{3} ; 0 ; \\frac{\\pi}{3} \\right\\}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": [
+				"-\\frac{1}{2}",
+				"1",
+				"\\left\\{ -\\frac{\\pi}{3} ; 0 ; \\frac{\\pi}{3} \\right\\}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": [
+				"\\frac{1}{2}",
+				"-1",
+				"\\left\\{ -\\frac{\\pi}{3} ; 0 ; \\frac{\\pi}{3} \\right\\}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
+			}
+		},
+		{
+			"description": "Une valeur de X oubliée (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\frac{1}{2}", "1", "\\left\\{ -\\frac{\\pi}{3} ; \\frac{\\pi}{3} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les solutions d'une des deux valeurs de $X$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": [
+				"\\frac{1}{2}",
+				"1",
+				"\\left\\{ \\frac{\\pi}{6} ; \\frac{\\pi}{2} ; \\frac{5\\pi}{6} \\right\\}"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": [
+				"-\\frac{1}{2}",
+				"1",
+				"\\left\\{ \\frac{\\pi}{6} ; \\frac{\\pi}{2} ; \\frac{5\\pi}{6} \\right\\}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
+			}
+		},
+		{
+			"description": "Signe (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": [
+				"\\frac{1}{2}",
+				"-1",
+				"\\left\\{ \\frac{\\pi}{6} ; \\frac{\\pi}{2} ; \\frac{5\\pi}{6} \\right\\}"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $X$ par ta valeur dans l'équation : tu dois trouver $0$."
+			}
+		},
+		{
+			"description": "Une valeur de X oubliée (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["\\frac{1}{2}", "1", "\\left\\{ \\frac{\\pi}{6} ; \\frac{5\\pi}{6} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque les solutions d'une des deux valeurs de $X$."
+			}
+		}
+	]
+}

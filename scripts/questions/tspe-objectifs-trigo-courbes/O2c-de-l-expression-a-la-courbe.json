@@ -1,0 +1,364 @@
+{
+	"id": "58b6ea2b-5284-498e-a9ba-6ce282a09a63",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques",
+		"point": "TSPE-599"
+	},
+	"title": "Reconnaître une courbe avec cos ou sin : cas 3",
+	"description": "De l'expression à la courbe.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe de la fonction $f$ définie sur $\\mathbb{R}$ par $f(x)={{a}}\\cos x$ est :\n\n````choix\n- ```courbe\n  x: -pi ; 2*pi\n  y: -4 ; 4\n  grille: pi/2 ; 1\n  f(x) = {{a}}*cos(x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par le point (0 ; {{a}}).\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -4 ; 4\n  grille: pi/2 ; 1\n  f(x) = {{eval:-a}}*cos(x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par le point (0 ; {{eval:-a}}).\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -4 ; 4\n  grille: pi/2 ; 1\n  f(x) = {{a}}*sin(x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par l'origine et oscille entre -{{eval:abs(a)}} et {{eval:abs(a)}}.\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -4 ; 4\n  grille: pi/2 ; 1\n  f(x) = cos({{a}}*x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par le point (0 ; 1) et oscille entre -1 et 1.\n  ```\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "$f(0)={{a}}\\cos 0={{a}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Sinus ou cosinus",
+							"message": "$f(0)={{a}}\\cos 0={{a}}$ : la courbe ne passe pas par l'origine."
+						},
+						{
+							"answer": "3",
+							"label": "Période au lieu de hauteur",
+							"message": "${{a}}$ multiplie le cosinus : il change la hauteur de la vague, pas sa période."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{a}}\\cos 0={{a}}$, et $f(x)$ reste entre $-{{eval:abs(a)}}$ et ${{eval:abs(a)}}$.",
+					"La période est $2\\pi$, comme pour $\\cos$."
+				]
+			},
+			"hint": "Calcule $f(0)$, cherche les valeurs extrêmes de $f(x)$, puis la longueur d'une vague complète."
+		},
+		{
+			"statement": "La courbe de la fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=\\sin x{{k;+}}$ est :\n\n````choix\n- ```courbe\n  x: -pi ; 2*pi\n  y: -4 ; 4\n  grille: pi/2 ; 1\n  f(x) = sin(x)+({{k}})   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui oscille autour de la droite d'équation y = {{k}} et passe par le point (0 ; {{k}}).\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -4 ; 4\n  grille: pi/2 ; 1\n  f(x) = sin(x)-({{k}})   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui oscille autour de la droite d'équation y = {{eval:-k}}.\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -4 ; 4\n  grille: pi/2 ; 1\n  f(x) = cos(x)+({{k}})   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui oscille autour de la droite d'équation y = {{k}} et passe par le point (0 ; {{eval:k+1}}).\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -4 ; 4\n  grille: pi/2 ; 1\n  f(x) = {{k}}*sin(x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par l'origine et oscille entre -2 et 2.\n  ```\n````",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de k",
+							"message": "$f(0)=\\sin 0{{k;+}}={{k}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Sinus ou cosinus",
+							"message": "$f(0)=\\sin 0{{k;+}}={{k}}$ : la courbe passe par $(0\\,;{{k}})$."
+						},
+						{
+							"answer": "3",
+							"label": "Produit au lieu de somme",
+							"message": "${{k}}$ s'ajoute à $\\sin x$ : toute la courbe monte ou descend."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=\\sin 0{{k;+}}={{k}}$.",
+					"$\\sin x$ reste entre $-1$ et $1$ : $f(x)$ reste entre ${{eval:k-1}}$ et ${{eval:k+1}}$."
+				]
+			},
+			"hint": "Calcule $f(0)$, cherche les valeurs extrêmes de $f(x)$, puis la longueur d'une vague complète."
+		},
+		{
+			"statement": "La courbe de la fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=\\cos\\left(2x\\right)$ est :\n\n````choix\n- ```courbe\n  x: -pi ; 2*pi\n  y: -3 ; 3\n  grille: pi/2 ; 1\n  f(x) = cos(2*x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par le point (0 ; 1), de période π.\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -3 ; 3\n  grille: pi/2 ; 1\n  f(x) = cos(x/2)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par le point (0 ; 1), de période 4π.\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -3 ; 3\n  grille: pi/2 ; 1\n  f(x) = 2*cos(x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par le point (0 ; 2), de période 2π.\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -3 ; 3\n  grille: pi/2 ; 1\n  f(x) = sin(2*x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par l'origine, de période π.\n  ```\n````",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Étirée ou serrée",
+							"message": "$2x$ grandit deux fois plus vite que $x$ : la vague est plus serrée, pas plus étirée."
+						},
+						{
+							"answer": "2",
+							"label": "Hauteur au lieu de période",
+							"message": "$2$ multiplie $x$, pas le cosinus : la courbe reste entre $-1$ et $1$."
+						},
+						{
+							"answer": "3",
+							"label": "Sinus ou cosinus",
+							"message": "$f(0)=\\cos 0=1$ : la courbe ne passe pas par l'origine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=\\cos 0=1$ et $f(x)$ reste entre $-1$ et $1$.",
+					"La période est $\\dfrac{2\\pi}{2}=\\pi$ : il y a deux vagues entre $0$ et $2\\pi$."
+				]
+			},
+			"hint": "Calcule $f(0)$, cherche les valeurs extrêmes de $f(x)$, puis la longueur d'une vague complète."
+		},
+		{
+			"statement": "La courbe de la fonction $f$ définie sur $\\mathbb{R}$ par $f(x)=\\sin\\left(x-\\dfrac{\\pi}{2}\\right)$ est :\n\n````choix\n- ```courbe\n  x: -pi ; 2*pi\n  y: -2 ; 2\n  grille: pi/2 ; 1\n  f(x) = sin(x-pi/2)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par le point (0 ; -1).\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -2 ; 2\n  grille: pi/2 ; 1\n  f(x) = sin(x+pi/2)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par le point (0 ; 1).\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -2 ; 2\n  grille: pi/2 ; 1\n  f(x) = sin(x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par l'origine en montant.\n  ```\n- ```courbe\n  x: -pi ; 2*pi\n  y: -2 ; 2\n  grille: pi/2 ; 1\n  f(x) = -sin(x)   bleu\n  taille: petite\n  description: Courbe en forme de vague, qui passe par l'origine en descendant.\n  ```\n````",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens du décalage",
+							"message": "$f(0)=\\sin\\left(-\\dfrac{\\pi}{2}\\right)=-1$ : la vague de $\\sin$ est décalée vers la droite."
+						},
+						{
+							"answer": "2",
+							"label": "Décalage oublié",
+							"message": "$f(0)=\\sin\\left(-\\dfrac{\\pi}{2}\\right)=-1$ : la courbe ne passe pas par l'origine."
+						},
+						{
+							"answer": "3",
+							"label": "Signe au lieu de décalage",
+							"message": "$f(0)=\\sin\\left(-\\dfrac{\\pi}{2}\\right)=-1$ : la courbe ne passe pas par l'origine."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=\\sin\\left(-\\dfrac{\\pi}{2}\\right)=-1$.",
+					"C'est la vague de $\\sin$, décalée de $\\dfrac{\\pi}{2}$ vers la droite : $f\\left(\\dfrac{\\pi}{2}\\right)=\\sin 0=0$."
+				]
+			},
+			"hint": "Calcule $f(0)$, cherche les valeurs extrêmes de $f(x)$, puis la longueur d'une vague complète."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=-2\\cos 0=-2$."
+			}
+		},
+		{
+			"description": "Sinus ou cosinus",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=-2\\cos 0=-2$ : la courbe ne passe pas par l'origine."
+			}
+		},
+		{
+			"description": "Période au lieu de hauteur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2$ multiplie le cosinus : il change la hauteur de la vague, pas sa période."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=\\sin 0-2=-2$."
+			}
+		},
+		{
+			"description": "Sinus ou cosinus",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=\\sin 0-2=-2$ : la courbe passe par $(0\\,;-2)$."
+			}
+		},
+		{
+			"description": "Produit au lieu de somme",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2$ s'ajoute à $\\sin x$ : toute la courbe monte ou descend."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Étirée ou serrée",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2 x$ grandit deux fois plus vite que $x$ : la vague est plus serrée, pas plus étirée."
+			}
+		},
+		{
+			"description": "Hauteur au lieu de période",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ multiplie $x$, pas le cosinus : la courbe reste entre $-1$ et $1$."
+			}
+		},
+		{
+			"description": "Sinus ou cosinus",
+			"variationIndex": 2,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=\\cos 0=1$ : la courbe ne passe pas par l'origine."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du décalage",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=\\sin\\left(-\\dfrac{\\pi}{2}\\right)=-1$ : la vague de $\\sin$ est décalée vers la droite."
+			}
+		},
+		{
+			"description": "Décalage oublié",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=\\sin\\left(-\\dfrac{\\pi}{2}\\right)=-1$ : la courbe ne passe pas par l'origine."
+			}
+		},
+		{
+			"description": "Signe au lieu de décalage",
+			"variationIndex": 3,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=\\sin\\left(-\\dfrac{\\pi}{2}\\right)=-1$ : la courbe ne passe pas par l'origine."
+			}
+		}
+	]
+}

@@ -1,0 +1,349 @@
+{
+	"id": "603237da-43cf-4454-9f76-9f93a6575c11",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Trouver à quels instants un phénomène périodique atteint ou dépasse une valeur : cas 2",
+	"description": "Valeur dépassée pendant une durée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans une serre, la température, en degrés Celsius, $t$ heures après 9 h est $\\theta(t)={{a}}+{{b}}\\sin\\left(\\dfrac{\\pi t}{12}\\right)$, pour $t\\in\\left[0\\,;24\\right]$.\n\nElle dépasse strictement ${{eval:a+b/2}}~\\unit{\\degree C}$ pour $t\\in ?$\n\nCela dure $?~\\unit{h}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "15..25"
+				},
+				{
+					"name": "b",
+					"expression": "2|4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]2;10[",
+					"expectedErrors": [
+						{
+							"answer": "[2;10]",
+							"label": "Bornes comprises",
+							"message": "À la borne, la valeur est égale : elle n'est pas dépassée."
+						},
+						{
+							"answer": "]4;8[",
+							"label": "Cosinus au lieu de sinus",
+							"message": "$\\sin x=\\dfrac{1}{2}$ pour $x=\\dfrac{\\pi}{6}$ et $x=\\dfrac{5\\pi}{6}$."
+						},
+						{
+							"answer": "]2;24]",
+							"label": "Second instant oublié",
+							"message": "La température redescend : cherche le second instant."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "8",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Instant final",
+							"message": "Calcule la différence entre les deux instants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}+{{b}}\\sin\\left(\\dfrac{\\pi t}{12}\\right)>{{eval:a+b/2}}$ donne $\\sin\\left(\\dfrac{\\pi t}{12}\\right)>\\dfrac{1}{2}$.",
+					"Sur le cercle : $\\dfrac{\\pi}{6}<\\dfrac{\\pi t}{12}<\\dfrac{5\\pi}{6}$, donc $2<t<10$.",
+					"Cela dure $10-2=8$ heures."
+				]
+			},
+			"hint": "Écris l'équation ou l'inéquation, isole le cosinus ou le sinus, puis cherche sur le cercle les angles entre $0$ et $2\\pi$."
+		},
+		{
+			"statement": "La hauteur, en mètres, d'une nacelle de grande roue $t$ minutes après le départ est $h(t)={{a}}-{{b}}\\cos\\left(\\dfrac{2\\pi t}{ {{p}} }\\right)$, pour $t\\in\\left[0\\,;{{p}}\\right]$.\n\nElle dépasse strictement ${{eval:a+b/2}}~\\unit{m}$ pour $t\\in ?$\n\nCela dure $?~\\unit{min}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "30..40"
+				},
+				{
+					"name": "b",
+					"expression": "20|24|28"
+				},
+				{
+					"name": "p",
+					"expression": "12|18|24|30"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{eval:p/3}};{{eval:2*p/3}}[",
+					"expectedErrors": [
+						{
+							"answer": "[{{eval:p/3}};{{eval:2*p/3}}]",
+							"label": "Bornes comprises",
+							"message": "À la borne, la valeur est égale : elle n'est pas dépassée."
+						},
+						{
+							"answer": "]{{eval:p/6}};{{eval:5*p/6}}[",
+							"label": "Signe",
+							"message": "Il faut $\\cos\\left(\\dfrac{2\\pi t}{ {{p}} }\\right)<-\\dfrac{1}{2}$ : attention au signe moins."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "{{eval:p/3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*p/3}}",
+							"label": "Instant final",
+							"message": "Calcule la différence entre les deux instants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}-{{b}}\\cos\\left(\\dfrac{2\\pi t}{ {{p}} }\\right)>{{eval:a+b/2}}$ donne $\\cos\\left(\\dfrac{2\\pi t}{ {{p}} }\\right)<-\\dfrac{1}{2}$.",
+					"Sur le cercle : $\\dfrac{2\\pi}{3}<\\dfrac{2\\pi t}{ {{p}} }<\\dfrac{4\\pi}{3}$, donc ${{eval:p/3}}<t<{{eval:2*p/3}}$.",
+					"Cela dure ${{eval:2*p/3}}-{{eval:p/3}}={{eval:p/3}}$ minutes."
+				]
+			},
+			"hint": "Écris l'équation ou l'inéquation, isole le cosinus ou le sinus, puis cherche sur le cercle les angles entre $0$ et $2\\pi$."
+		},
+		{
+			"statement": "Dans un port, la hauteur d'eau, en mètres, $t$ heures après une marée haute est $h(t)={{a}}+{{b}}\\cos\\left(\\dfrac{\\pi t}{6}\\right)$, pour $t\\in\\left[0\\,;12\\right]$.\n\nElle est strictement plus petite que ${{eval:a-b/2}}~\\unit{m}$ pour $t\\in ?$\n\nCela dure $?~\\unit{h}$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..20"
+				},
+				{
+					"name": "b",
+					"expression": "2|4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]4;8[",
+					"expectedErrors": [
+						{
+							"answer": "[4;8]",
+							"label": "Bornes comprises",
+							"message": "À la borne, la valeur est égale : elle n'est pas dépassée."
+						},
+						{
+							"answer": "]2;10[",
+							"label": "Signe",
+							"message": "Il faut $\\cos\\left(\\dfrac{\\pi t}{6}\\right)<-\\dfrac{1}{2}$ : attention au signe."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Instant final",
+							"message": "Calcule la différence entre les deux instants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}+{{b}}\\cos\\left(\\dfrac{\\pi t}{6}\\right)<{{eval:a-b/2}}$ donne $\\cos\\left(\\dfrac{\\pi t}{6}\\right)<-\\dfrac{1}{2}$.",
+					"Sur le cercle : $\\dfrac{2\\pi}{3}<\\dfrac{\\pi t}{6}<\\dfrac{4\\pi}{3}$, donc $4<t<8$.",
+					"Cela dure $8-4=4$ heures."
+				]
+			},
+			"hint": "Écris l'équation ou l'inéquation, isole le cosinus ou le sinus, puis cherche sur le cercle les angles entre $0$ et $2\\pi$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "6"
+			},
+			"answers": ["]2;10[", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes comprises (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "6"
+			},
+			"answers": ["[2;10]", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la borne, la valeur est égale : elle n'est pas dépassée."
+			}
+		},
+		{
+			"description": "Cosinus au lieu de sinus (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "6"
+			},
+			"answers": ["]4;8[", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin x=\\dfrac{1}{2}$ pour $x=\\dfrac{\\pi}{6}$ et $x=\\dfrac{5\\pi}{6}$."
+			}
+		},
+		{
+			"description": "Second instant oublié (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "6"
+			},
+			"answers": ["]2;24]", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La température redescend : cherche le second instant."
+			}
+		},
+		{
+			"description": "Instant final (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"b": "6"
+			},
+			"answers": ["]2;10[", "10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule la différence entre les deux instants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "24",
+				"p": "18"
+			},
+			"answers": ["]6;12[", "6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes comprises (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "24",
+				"p": "18"
+			},
+			"answers": ["[6;12]", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la borne, la valeur est égale : elle n'est pas dépassée."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "24",
+				"p": "18"
+			},
+			"answers": ["]3;15[", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut $\\cos\\left(\\dfrac{2\\pi t}{ 18 }\\right)<-\\dfrac{1}{2}$ : attention au signe moins."
+			}
+		},
+		{
+			"description": "Instant final (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "32",
+				"b": "24",
+				"p": "18"
+			},
+			"answers": ["]6;12[", "12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule la différence entre les deux instants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["]4;8[", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes comprises (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["[4;8]", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À la borne, la valeur est égale : elle n'est pas dépassée."
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["]2;10[", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut $\\cos\\left(\\dfrac{\\pi t}{6}\\right)<-\\dfrac{1}{2}$ : attention au signe."
+			}
+		},
+		{
+			"description": "Instant final (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "4"
+			},
+			"answers": ["]4;8[", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule la différence entre les deux instants."
+			}
+		}
+	]
+}

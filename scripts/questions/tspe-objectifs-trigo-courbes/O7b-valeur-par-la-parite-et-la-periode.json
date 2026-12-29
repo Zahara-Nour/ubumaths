@@ -1,0 +1,442 @@
+{
+	"id": "809f00bd-641a-43b5-bf87-71bc46806556",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > parité et périodicité",
+		"point": "TSPE-597"
+	},
+	"title": "Trouver d'autres valeurs avec la parité et la période : cas 2",
+	"description": "Parité et période.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est paire et périodique, de période ${{T}}$. On sait que $f({{a}})={{v}}$.\n\n$f({{eval:k*T-a}})=?$",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "5..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-v}}",
+							"label": "Parité",
+							"message": "$f$ est paire : $f(-x)=f(x)$, le signe ne change pas."
+						},
+						{
+							"answer": "{{eval:v*(k*T-a)}}",
+							"label": "Valeur multipliée",
+							"message": "$f$ n'est pas proportionnelle à $x$ : utilise la période et la parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:k*T-a}}=-{{a}}+{{k}}\\times{{T}}$, donc $f({{eval:k*T-a}})=f(-{{a}})$.",
+					"$f$ est paire, donc $f(-{{a}})=f({{a}})={{v}}$."
+				]
+			},
+			"hint": "Commence par la période, pour revenir à un nombre proche de $0$. Utilise ensuite $f(-x)=f(x)$ si $f$ est paire, $f(-x)=-f(x)$ si $f$ est impaire."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est impaire et périodique, de période ${{T}}$. On sait que $f({{a}})={{v}}$.\n\n$f({{eval:k*T-a}})=?$",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "5..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Parité",
+							"message": "$f$ est impaire : $f(-x)=-f(x)$, le signe change."
+						},
+						{
+							"answer": "{{eval:-v*(k*T-a)}}",
+							"label": "Valeur multipliée",
+							"message": "$f$ n'est pas proportionnelle à $x$ : utilise la période et la parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:k*T-a}}=-{{a}}+{{k}}\\times{{T}}$, donc $f({{eval:k*T-a}})=f(-{{a}})$.",
+					"$f$ est impaire, donc $f(-{{a}})=-f({{a}})={{eval:-v}}$."
+				]
+			},
+			"hint": "Commence par la période, pour revenir à un nombre proche de $0$. Utilise ensuite $f(-x)=f(x)$ si $f$ est paire, $f(-x)=-f(x)$ si $f$ est impaire."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est paire et périodique, de période $\\pi$. On sait que $f\\left(\\dfrac{\\pi}{ {{n}} }\\right)={{v}}$.\n\n$f\\left(\\dfrac{ {{eval:n-1}}\\pi }{ {{n}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-v}}",
+							"label": "Parité",
+							"message": "$f$ est paire : $f(-x)=f(x)$, le signe ne change pas."
+						},
+						{
+							"answer": "{{eval:v*(n-1)}}",
+							"label": "Valeur multipliée",
+							"message": "$f$ n'est pas proportionnelle à $x$ : utilise la période et la parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{eval:n-1}}\\pi }{ {{n}} }=-\\dfrac{\\pi}{ {{n}} }+\\pi$, donc la valeur cherchée est $f\\left(-\\dfrac{\\pi}{ {{n}} }\\right)$.",
+					"$f$ est paire, donc $f\\left(-\\dfrac{\\pi}{ {{n}} }\\right)=f\\left(\\dfrac{\\pi}{ {{n}} }\\right)={{v}}$."
+				]
+			},
+			"hint": "Commence par la période, pour revenir à un nombre proche de $0$. Utilise ensuite $f(-x)=f(x)$ si $f$ est paire, $f(-x)=-f(x)$ si $f$ est impaire."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est impaire et périodique, de période $\\pi$. On sait que $f\\left(\\dfrac{\\pi}{ {{n}} }\\right)={{v}}$.\n\n$f\\left(\\dfrac{ {{eval:n-1}}\\pi }{ {{n}} }\\right)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..9"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Parité",
+							"message": "$f$ est impaire : $f(-x)=-f(x)$, le signe change."
+						},
+						{
+							"answer": "{{eval:-v*(n-1)}}",
+							"label": "Valeur multipliée",
+							"message": "$f$ n'est pas proportionnelle à $x$ : utilise la période et la parité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{eval:n-1}}\\pi }{ {{n}} }=-\\dfrac{\\pi}{ {{n}} }+\\pi$, donc la valeur cherchée est $f\\left(-\\dfrac{\\pi}{ {{n}} }\\right)$.",
+					"$f$ est impaire, donc $f\\left(-\\dfrac{\\pi}{ {{n}} }\\right)=-f\\left(\\dfrac{\\pi}{ {{n}} }\\right)={{eval:-v}}$."
+				]
+			},
+			"hint": "Commence par la période, pour revenir à un nombre proche de $0$. Utilise ensuite $f(-x)=f(x)$ si $f$ est paire, $f(-x)=-f(x)$ si $f$ est impaire."
+		},
+		{
+			"statement": "Une fonction $f$ définie sur $\\mathbb{R}$ est impaire et périodique, de période ${{T}}$. On sait que $f({{a}})={{v}}$.\n\n$f({{eval:k*T}})=?$",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "5..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..2"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				},
+				{
+					"name": "v",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "{{v}}",
+							"label": "Valeur donnée",
+							"message": "${{eval:k*T}}$ est un multiple de la période : ramène-le à $0$, pas à ${{a}}$."
+						},
+						{
+							"answer": "{{eval:v*k}}",
+							"label": "Valeur multipliée",
+							"message": "$f$ n'est pas proportionnelle à $x$ : utilise la période, puis $f(0)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:k*T}}={{k}}\\times{{T}}$, donc $f({{eval:k*T}})=f(0)$.",
+					"$f$ est impaire : $f(-0)=-f(0)$, donc $f(0)=0$."
+				]
+			},
+			"hint": "Commence par la période, pour revenir à un nombre proche de $0$. Utilise ensuite $f(-x)=f(x)$ si $f$ est paire, $f(-x)=-f(x)$ si $f$ est impaire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"T": "6",
+				"a": "1",
+				"k": "2",
+				"v": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parité",
+			"variationIndex": 0,
+			"variables": {
+				"T": "6",
+				"a": "1",
+				"k": "2",
+				"v": "4"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est paire : $f\\left( -x \\right) = f\\left( x \\right)$, le signe ne change pas."
+			}
+		},
+		{
+			"description": "Valeur multipliée",
+			"variationIndex": 0,
+			"variables": {
+				"T": "6",
+				"a": "1",
+				"k": "2",
+				"v": "4"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est pas proportionnelle à $x$ : utilise la période et la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"T": "7",
+				"a": "2",
+				"k": "2",
+				"v": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parité",
+			"variationIndex": 1,
+			"variables": {
+				"T": "7",
+				"a": "2",
+				"k": "2",
+				"v": "-3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est impaire : $f\\left( -x \\right) = -f\\left( x \\right)$, le signe change."
+			}
+		},
+		{
+			"description": "Valeur multipliée",
+			"variationIndex": 1,
+			"variables": {
+				"T": "7",
+				"a": "2",
+				"k": "2",
+				"v": "-3"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est pas proportionnelle à $x$ : utilise la période et la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"v": "-2"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parité",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"v": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est paire : $f\\left( -x \\right) = f\\left( x \\right)$, le signe ne change pas."
+			}
+		},
+		{
+			"description": "Valeur multipliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "5",
+				"v": "-2"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est pas proportionnelle à $x$ : utilise la période et la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "7",
+				"v": "6"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parité",
+			"variationIndex": 3,
+			"variables": {
+				"n": "7",
+				"v": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est impaire : $f\\left( -x \\right) = -f\\left( x \\right)$, le signe change."
+			}
+		},
+		{
+			"description": "Valeur multipliée",
+			"variationIndex": 3,
+			"variables": {
+				"n": "7",
+				"v": "6"
+			},
+			"answers": ["-36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est pas proportionnelle à $x$ : utilise la période et la parité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"T": "5",
+				"a": "1",
+				"k": "3",
+				"v": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur donnée",
+			"variationIndex": 4,
+			"variables": {
+				"T": "5",
+				"a": "1",
+				"k": "3",
+				"v": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$15$ est un multiple de la période : ramène-le à $0$, pas à $1$."
+			}
+		},
+		{
+			"description": "Valeur multipliée",
+			"variationIndex": 4,
+			"variables": {
+				"T": "5",
+				"a": "1",
+				"k": "3",
+				"v": "4"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ n'est pas proportionnelle à $x$ : utilise la période, puis $f\\left( 0 \\right)$."
+			}
+		}
+	]
+}

@@ -1,0 +1,360 @@
+{
+	"id": "d18f4ec3-7572-4ccd-8f42-ae695ba659a3",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-454"
+	},
+	"title": "Trouver l'équation d'une tangente à une courbe avec cos ou sin : cas 1",
+	"description": "f avec cos x ou sin x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x{{b;+}}{{k;+}}\\sin x$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $0$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["abs(a+k) > 1", "abs(a-k) > 1", "b != a+k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+k}}x{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}x{{b;+}}",
+							"label": "Dérivée de sin oubliée",
+							"message": "La dérivée de ${{k}}\\sin x$ est ${{k}}\\cos x$, qui vaut ${{k}}$ en $0$."
+						},
+						{
+							"answer": "{{eval:a-k}}x{{b;+}}",
+							"label": "Dérivée de sin",
+							"message": "La dérivée de $\\sin x$ est $\\cos x$, sans signe moins."
+						},
+						{
+							"answer": "{{b}}x{{eval:a+k;+}}",
+							"label": "Valeurs échangées",
+							"message": "$f(a)$ et $f'(a)$ sont échangés dans l'équation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}{{k;+}}\\cos x$, donc $f'(0)={{eval:a+k}}$ ; et $f(0)={{b}}$.",
+					"$y={{eval:a+k}}x{{b;+}}$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\sin x{{b;+}}\\cos x$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $\\dfrac{\\pi}{2}$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-b}}\\left(x-\\dfrac{\\pi}{2}\\right){{a;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}\\left(x-\\dfrac{\\pi}{2}\\right){{a;+}}",
+							"label": "Dérivée de cos",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:-b}}x{{a;+}}",
+							"label": "x − a oublié",
+							"message": "N'oublie pas $x-a$ : l'équation est $y=f'(a)(x-a)+f(a)$."
+						},
+						{
+							"answer": "{{a}}\\left(x-\\dfrac{\\pi}{2}\\right){{eval:-b;+}}",
+							"label": "Valeurs échangées",
+							"message": "$f(a)$ et $f'(a)$ sont échangés dans l'équation."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\cos x{{eval:-b;+}}\\sin x$, donc $f'\\left(\\dfrac{\\pi}{2}\\right)={{eval:-b}}$ ; et $f\\left(\\dfrac{\\pi}{2}\\right)={{a}}$.",
+					"$y={{eval:-b}}\\left(x-\\dfrac{\\pi}{2}\\right){{a;+}}$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x\\cos x$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $\\pi$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a}}x",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}x{{eval:-a;+}}\\pi",
+							"label": "x − a oublié",
+							"message": "N'oublie pas $x-a$ : l'équation est $y=f'(a)(x-a)+f(a)$."
+						},
+						{
+							"answer": "{{eval:-a}}\\pi",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{a}}\\cos x{{eval:-a;+}}x\\sin x$, donc $f'(\\pi)={{eval:-a}}$ ; et $f(\\pi)={{eval:-a}}\\pi$.",
+					"$y={{eval:-a}}(x-\\pi){{eval:-a;+}}\\pi$, soit $y={{eval:-a}}x$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{m}}\\mathrm{e}^{x}\\cos x$.\n\nLa tangente à la courbe de $f$ au point d'abscisse $0$ a pour équation $y=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}x+{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{m}}x",
+							"label": "f(0) oublié",
+							"message": "$f(0)={{m}}\\mathrm{e}^{0}\\cos 0={{m}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{m}}\\mathrm{e}^{x}\\cos x-{{m}}\\mathrm{e}^{x}\\sin x$, donc $f'(0)={{m}}$ ; et $f(0)={{m}}$.",
+					"$y={{m}}x+{{m}}$."
+				]
+			},
+			"hint": "La tangente au point d'abscisse $a$ a pour équation $y=f'(a)(x-a)+f(a)$ : calcule $f(a)$ et $f'(a)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "4"
+			},
+			"answers": ["6x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de sin oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "4"
+			},
+			"answers": ["2x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $4\\sin x$ est $4\\cos x$, qui vaut $4$ en $0$."
+			}
+		},
+		{
+			"description": "Dérivée de sin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "4"
+			},
+			"answers": ["-2x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sin x$ est $\\cos x$, sans signe moins."
+			}
+		},
+		{
+			"description": "Valeurs échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5",
+				"k": "4"
+			},
+			"answers": ["5x+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( a \\right)$ et $f'\\left( a \\right)$ sont échangés dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-2\\left(x-\\dfrac{\\pi}{2}\\right)+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée de cos",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["2\\left(x-\\dfrac{\\pi}{2}\\right)+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		},
+		{
+			"description": "x − a oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-2x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $x - a$ : l'équation est $y = f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Valeurs échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3\\left(x-\\dfrac{\\pi}{2}\\right)-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f\\left( a \\right)$ et $f'\\left( a \\right)$ sont échangés dans l'équation."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-3x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x − a oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-3x-3\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $x - a$ : l'équation est $y = f'\\left( a \\right) \\left( x - a \\right) + f\\left( a \\right)$."
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-3\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3x+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "f(0) oublié",
+			"variationIndex": 3,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=3\\mathrm{e}^{0}\\cos 0=3$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -1,0 +1,240 @@
+{
+	"id": "74fd4de9-c7c3-4900-9f0e-0a2751202382",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "TSPE-455"
+	},
+	"title": "Passer du cercle à la courbe : cas 1",
+	"description": "Choisir la figure, fonction sinus.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le point $M$ du cercle trigonométrique est associé au réel $x={{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}$.\n\n```trig\npreset: all\nlabels: false\npoints: M = {{p}}*pi/6\n```\n\nSur quelle figure le point $P$ de la courbe de la fonction sinus correspond-il au point $M$ ?\n\n````choix\n- ```courbe\n  x: -pi ; pi\n  y: -1.5 ; 1.5\n  grille: pi/6 ; 0.5\n  f(x) = sin(x)   bleu\n  points: P({{p}}*pi/6 ; f({{p}}*pi/6))\n  taille: petite\n  description: Courbe de la fonction sinus entre −π et π, avec un point P marqué sur la courbe.\n  ```\n- ```courbe\n  x: -pi ; pi\n  y: -1.5 ; 1.5\n  grille: pi/6 ; 0.5\n  f(x) = sin(x)   bleu\n  points: P({{b}}*pi/6 ; f({{b}}*pi/6))\n  taille: petite\n  description: Courbe de la fonction sinus entre −π et π, avec un point P marqué sur la courbe.\n  ```\n- ```courbe\n  x: -pi ; pi\n  y: -1.5 ; 1.5\n  grille: pi/6 ; 0.5\n  f(x) = sin(x)   bleu\n  points: P({{c}}*pi/6 ; f({{c}}*pi/6))\n  taille: petite\n  description: Courbe de la fonction sinus entre −π et π, avec un point P marqué sur la courbe.\n  ```\n- ```courbe\n  x: -pi ; pi\n  y: -1.5 ; 1.5\n  grille: pi/6 ; 0.5\n  f(x) = sin(x)   bleu\n  points: P({{d}}*pi/6 ; f({{d}}*pi/6))\n  taille: petite\n  description: Courbe de la fonction sinus entre −π et π, avec un point P marqué sur la courbe.\n  ```\n````",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1|2|4|5|-1|-2|-4|-5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-p"
+				},
+				{
+					"name": "c",
+					"expression": "eval:mod(12-p,12)-6"
+				},
+				{
+					"name": "d",
+					"expression": "eval:mod(9-p,12)-6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe du réel",
+							"message": "Regarde le sens de rotation : au-dessus de l'axe des abscisses, $x$ est positif ; en dessous, $x$ est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Point symétrique sur le cercle",
+							"message": "Ce point correspond à un autre réel : vérifie de quel côté de l'axe des ordonnées se trouve $M$."
+						},
+						{
+							"answer": "3",
+							"label": "Axes échangés",
+							"message": "Mesure l'angle depuis l'axe des abscisses, pas depuis l'axe des ordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est associé au réel $x={{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}$ : le point $P$ a pour abscisse ${{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}$.",
+					"Son ordonnée est l'ordonnée de $M$, soit $\\sin\\left({{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}\\right)={{if:p==1|\\frac{1}{2}}}{{if:p==2|\\frac{\\sqrt{3}}{2}}}{{if:p==4|\\frac{\\sqrt{3}}{2}}}{{if:p==5|\\frac{1}{2}}}{{if:p==-1|-\\frac{1}{2}}}{{if:p==-2|-\\frac{\\sqrt{3}}{2}}}{{if:p==-4|-\\frac{\\sqrt{3}}{2}}}{{if:p==-5|-\\frac{1}{2}}}$."
+				]
+			},
+			"hint": "Le point $P$ a pour abscisse le réel $x$ lui-même. Son ordonnée se lit sur le cercle : l'ordonnée de $M$ pour le sinus, l'abscisse de $M$ pour le cosinus."
+		},
+		{
+			"statement": "Le point $M$ du cercle trigonométrique est associé à un réel $x$ de $\\left]-\\pi\\,;\\pi\\right]$.\n\n```trig\npreset: all\nlabels: false\npoints: M = {{p}}*pi/6\n```\n\nSur quelle figure le point $P$ de la courbe de la fonction sinus correspond-il au point $M$ ?\n\n````choix\n- ```courbe\n  x: -pi ; pi\n  y: -1.5 ; 1.5\n  grille: pi/6 ; 0.5\n  f(x) = sin(x)   bleu\n  points: P({{p}}*pi/6 ; f({{p}}*pi/6))\n  taille: petite\n  description: Courbe de la fonction sinus entre −π et π, avec un point P marqué sur la courbe.\n  ```\n- ```courbe\n  x: -pi ; pi\n  y: -1.5 ; 1.5\n  grille: pi/6 ; 0.5\n  f(x) = sin(x)   bleu\n  points: P({{b}}*pi/6 ; f({{b}}*pi/6))\n  taille: petite\n  description: Courbe de la fonction sinus entre −π et π, avec un point P marqué sur la courbe.\n  ```\n- ```courbe\n  x: -pi ; pi\n  y: -1.5 ; 1.5\n  grille: pi/6 ; 0.5\n  f(x) = sin(x)   bleu\n  points: P({{c}}*pi/6 ; f({{c}}*pi/6))\n  taille: petite\n  description: Courbe de la fonction sinus entre −π et π, avec un point P marqué sur la courbe.\n  ```\n- ```courbe\n  x: -pi ; pi\n  y: -1.5 ; 1.5\n  grille: pi/6 ; 0.5\n  f(x) = sin(x)   bleu\n  points: P({{d}}*pi/6 ; f({{d}}*pi/6))\n  taille: petite\n  description: Courbe de la fonction sinus entre −π et π, avec un point P marqué sur la courbe.\n  ```\n````",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "1|2|4|5|-1|-2|-4|-5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-p"
+				},
+				{
+					"name": "c",
+					"expression": "eval:mod(12-p,12)-6"
+				},
+				{
+					"name": "d",
+					"expression": "eval:mod(9-p,12)-6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe du réel",
+							"message": "Regarde le sens de rotation : au-dessus de l'axe des abscisses, $x$ est positif ; en dessous, $x$ est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Point symétrique sur le cercle",
+							"message": "Ce point correspond à un autre réel : vérifie de quel côté de l'axe des ordonnées se trouve $M$."
+						},
+						{
+							"answer": "3",
+							"label": "Axes échangés",
+							"message": "Mesure l'angle depuis l'axe des abscisses, pas depuis l'axe des ordonnées."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$M$ est associé au réel $x={{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}$ : le point $P$ a pour abscisse ${{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}$.",
+					"Son ordonnée est l'ordonnée de $M$, soit $\\sin\\left({{if:p==1|\\frac{\\pi}{6}}}{{if:p==2|\\frac{\\pi}{3}}}{{if:p==4|\\frac{2\\pi}{3}}}{{if:p==5|\\frac{5\\pi}{6}}}{{if:p==-1|-\\frac{\\pi}{6}}}{{if:p==-2|-\\frac{\\pi}{3}}}{{if:p==-4|-\\frac{2\\pi}{3}}}{{if:p==-5|-\\frac{5\\pi}{6}}}\\right)={{if:p==1|\\frac{1}{2}}}{{if:p==2|\\frac{\\sqrt{3}}{2}}}{{if:p==4|\\frac{\\sqrt{3}}{2}}}{{if:p==5|\\frac{1}{2}}}{{if:p==-1|-\\frac{1}{2}}}{{if:p==-2|-\\frac{\\sqrt{3}}{2}}}{{if:p==-4|-\\frac{\\sqrt{3}}{2}}}{{if:p==-5|-\\frac{1}{2}}}$."
+				]
+			},
+			"hint": "Le point $P$ a pour abscisse le réel $x$ lui-même. Son ordonnée se lit sur le cercle : l'ordonnée de $M$ pour le sinus, l'abscisse de $M$ pour le cosinus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"b": "2",
+				"c": "-4",
+				"d": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du réel",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"b": "2",
+				"c": "-4",
+				"d": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de rotation : au-dessus de l'axe des abscisses, $x$ est positif ; en dessous, $x$ est négatif."
+			}
+		},
+		{
+			"description": "Point symétrique sur le cercle",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"b": "2",
+				"c": "-4",
+				"d": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point correspond à un autre réel : vérifie de quel côté de l'axe des ordonnées se trouve $M$."
+			}
+		},
+		{
+			"description": "Axes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"p": "-2",
+				"b": "2",
+				"c": "-4",
+				"d": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mesure l'angle depuis l'axe des abscisses, pas depuis l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du réel",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le sens de rotation : au-dessus de l'axe des abscisses, $x$ est positif ; en dessous, $x$ est négatif."
+			}
+		},
+		{
+			"description": "Point symétrique sur le cercle",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce point correspond à un autre réel : vérifie de quel côté de l'axe des ordonnées se trouve $M$."
+			}
+		},
+		{
+			"description": "Axes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"p": "4",
+				"b": "-4",
+				"c": "2",
+				"d": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mesure l'angle depuis l'axe des abscisses, pas depuis l'axe des ordonnées."
+			}
+		}
+	]
+}

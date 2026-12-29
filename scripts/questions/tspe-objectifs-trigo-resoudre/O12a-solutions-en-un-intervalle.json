@@ -1,0 +1,357 @@
+{
+	"id": "5da076b9-d37a-4af1-b807-e598fa7d9ab8",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > inéquations",
+		"point": "TSPE-458"
+	},
+	"title": "Résoudre une inéquation avec cos : cas 1",
+	"description": "Solutions en un seul intervalle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Résous dans $\\left[-\\pi\\,;\\pi\\right]$ l'inéquation $\\cos x\\geqslant{{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}]",
+					"expectedErrors": [
+						{
+							"answer": "[-\\pi;{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}}]\\cup[{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+							"label": "Mauvais arc",
+							"message": "Ce sont les $x$ pour lesquels $\\cos x$ est plus petit : prends l'autre arc du cercle."
+						},
+						{
+							"answer": "]{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+							"label": "Bornes",
+							"message": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité sont solutions."
+						},
+						{
+							"answer": "[-\\pi;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}]",
+							"label": "Borne gauche oubliée",
+							"message": "Avant $-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$, le cosinus est trop petit : l'arc a deux bouts."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur le cercle, on garde les points situés à droite de la droite verticale d'abscisse ${{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"```trig\npreset: custom\nangles: {{if:n==2|-pi/6, pi/6}}{{if:n==3|-pi/4, pi/4}}{{if:n==4|-pi/3, pi/3}}{{if:n==8|-2*pi/3, 2*pi/3}}{{if:n==9|-3*pi/4, 3*pi/4}}{{if:n==10|-5*pi/6, 5*pi/6}}\nequation: cos(x) >= cos({{n}}*pi/12)\nmode: arc\nmesures: principales\n```",
+					"$S=\\left[{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}\\right]$."
+				]
+			},
+			"hint": "Résous d'abord l'équation : place les deux points sur le cercle. Repère ensuite l'arc où $\\cos x$ est assez grand, puis lis-le dans l'intervalle demandé."
+		},
+		{
+			"statement": "Résous dans $\\left[-\\pi\\,;\\pi\\right]$ l'inéquation $2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}>0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+					"expectedErrors": [
+						{
+							"answer": "[-\\pi;{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}}[\\cup]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+							"label": "Mauvais arc",
+							"message": "Ce sont les $x$ pour lesquels $\\cos x$ est plus petit : prends l'autre arc du cercle."
+						},
+						{
+							"answer": "[{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}]",
+							"label": "Bornes",
+							"message": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité ne sont pas solutions."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : $\\cos x>{{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"Sur le cercle, on garde les points situés à droite de la droite verticale d'abscisse ${{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"```trig\npreset: custom\nangles: {{if:n==2|-pi/6, pi/6}}{{if:n==3|-pi/4, pi/4}}{{if:n==4|-pi/3, pi/3}}{{if:n==8|-2*pi/3, 2*pi/3}}{{if:n==9|-3*pi/4, 3*pi/4}}{{if:n==10|-5*pi/6, 5*pi/6}}\nequation: cos(x) > cos({{n}}*pi/12)\nmode: arc\nmesures: principales\n```",
+					"$S=\\left]{{if:n==2|-\\frac{\\pi}{6}}}{{if:n==3|-\\frac{\\pi}{4}}}{{if:n==4|-\\frac{\\pi}{3}}}{{if:n==8|-\\frac{2\\pi}{3}}}{{if:n==9|-\\frac{3\\pi}{4}}}{{if:n==10|-\\frac{5\\pi}{6}}};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}\\right[$."
+				]
+			},
+			"hint": "Résous d'abord l'équation : place les deux points sur le cercle. Repère ensuite l'arc où $\\cos x$ est assez grand, puis lis-le dans l'intervalle demandé."
+		},
+		{
+			"statement": "Résous dans $\\left[0\\,;2\\pi\\right]$ l'inéquation $\\cos x\\leqslant{{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\frac{11\\pi}{6}}}{{if:n==3|\\frac{7\\pi}{4}}}{{if:n==4|\\frac{5\\pi}{3}}}{{if:n==8|\\frac{4\\pi}{3}}}{{if:n==9|\\frac{5\\pi}{4}}}{{if:n==10|\\frac{7\\pi}{6}}}]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}]\\cup[{{if:n==2|\\frac{11\\pi}{6}}}{{if:n==3|\\frac{7\\pi}{4}}}{{if:n==4|\\frac{5\\pi}{3}}}{{if:n==8|\\frac{4\\pi}{3}}}{{if:n==9|\\frac{5\\pi}{4}}}{{if:n==10|\\frac{7\\pi}{6}}};2\\pi]",
+							"label": "Mauvais arc",
+							"message": "Ce sont les $x$ pour lesquels $\\cos x$ est plus grand : prends l'autre arc du cercle."
+						},
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\frac{11\\pi}{6}}}{{if:n==3|\\frac{7\\pi}{4}}}{{if:n==4|\\frac{5\\pi}{3}}}{{if:n==8|\\frac{4\\pi}{3}}}{{if:n==9|\\frac{5\\pi}{4}}}{{if:n==10|\\frac{7\\pi}{6}}}[",
+							"label": "Bornes",
+							"message": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité sont solutions."
+						},
+						{
+							"answer": "[{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\pi}}{{if:n==3|\\pi}}{{if:n==4|\\pi}}{{if:n==8|\\pi}}{{if:n==9|\\pi}}{{if:n==10|\\pi}}]",
+							"label": "Moitié du haut seulement",
+							"message": "L'arc continue de l'autre côté de l'axe des abscisses : utilise la symétrie."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur le cercle, on garde les points situés à gauche de la droite verticale d'abscisse ${{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"```trig\npreset: custom\nangles: {{if:n==2|pi/6, 11*pi/6}}{{if:n==3|pi/4, 7*pi/4}}{{if:n==4|pi/3, 5*pi/3}}{{if:n==8|2*pi/3, 4*pi/3}}{{if:n==9|3*pi/4, 5*pi/4}}{{if:n==10|5*pi/6, 7*pi/6}}\nequation: cos(x) <= cos({{n}}*pi/12)\nmode: arc\nmesures: 0-2pi\n```",
+					"$S=\\left[{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\frac{11\\pi}{6}}}{{if:n==3|\\frac{7\\pi}{4}}}{{if:n==4|\\frac{5\\pi}{3}}}{{if:n==8|\\frac{4\\pi}{3}}}{{if:n==9|\\frac{5\\pi}{4}}}{{if:n==10|\\frac{7\\pi}{6}}}\\right]$."
+				]
+			},
+			"hint": "Résous d'abord l'équation : place les deux points sur le cercle. Repère ensuite l'arc où $\\cos x$ est assez petit, puis lis-le dans l'intervalle demandé."
+		},
+		{
+			"statement": "Résous dans $\\left[0\\,;2\\pi\\right]$ l'inéquation $2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}<0$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\frac{11\\pi}{6}}}{{if:n==3|\\frac{7\\pi}{4}}}{{if:n==4|\\frac{5\\pi}{3}}}{{if:n==8|\\frac{4\\pi}{3}}}{{if:n==9|\\frac{5\\pi}{4}}}{{if:n==10|\\frac{7\\pi}{6}}}[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[\\cup]{{if:n==2|\\frac{11\\pi}{6}}}{{if:n==3|\\frac{7\\pi}{4}}}{{if:n==4|\\frac{5\\pi}{3}}}{{if:n==8|\\frac{4\\pi}{3}}}{{if:n==9|\\frac{5\\pi}{4}}}{{if:n==10|\\frac{7\\pi}{6}}};2\\pi]",
+							"label": "Mauvais arc",
+							"message": "Ce sont les $x$ pour lesquels $\\cos x$ est plus grand : prends l'autre arc du cercle."
+						},
+						{
+							"answer": "[{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\frac{11\\pi}{6}}}{{if:n==3|\\frac{7\\pi}{4}}}{{if:n==4|\\frac{5\\pi}{3}}}{{if:n==8|\\frac{4\\pi}{3}}}{{if:n==9|\\frac{5\\pi}{4}}}{{if:n==10|\\frac{7\\pi}{6}}}]",
+							"label": "Bornes",
+							"message": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité ne sont pas solutions."
+						},
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\pi}}{{if:n==3|\\pi}}{{if:n==4|\\pi}}{{if:n==8|\\pi}}{{if:n==9|\\pi}}{{if:n==10|\\pi}}[",
+							"label": "Moitié du haut seulement",
+							"message": "L'arc continue de l'autre côté de l'axe des abscisses : utilise la symétrie."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole : $\\cos x<{{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"Sur le cercle, on garde les points situés à gauche de la droite verticale d'abscisse ${{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$.",
+					"```trig\npreset: custom\nangles: {{if:n==2|pi/6, 11*pi/6}}{{if:n==3|pi/4, 7*pi/4}}{{if:n==4|pi/3, 5*pi/3}}{{if:n==8|2*pi/3, 4*pi/3}}{{if:n==9|3*pi/4, 5*pi/4}}{{if:n==10|5*pi/6, 7*pi/6}}\nequation: cos(x) < cos({{n}}*pi/12)\nmode: arc\nmesures: 0-2pi\n```",
+					"$S=\\left]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\frac{11\\pi}{6}}}{{if:n==3|\\frac{7\\pi}{4}}}{{if:n==4|\\frac{5\\pi}{3}}}{{if:n==8|\\frac{4\\pi}{3}}}{{if:n==9|\\frac{5\\pi}{4}}}{{if:n==10|\\frac{7\\pi}{6}}}\\right[$."
+				]
+			},
+			"hint": "Résous d'abord l'équation : place les deux points sur le cercle. Repère ensuite l'arc où $\\cos x$ est assez petit, puis lis-le dans l'intervalle demandé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["[-\\frac{\\pi}{3};\\frac{\\pi}{3}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais arc",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["[-\\pi;-\\frac{\\pi}{3}]\\cup[\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les $x$ pour lesquels $\\cos x$ est plus petit : prends l'autre arc du cercle."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["]-\\frac{\\pi}{3};\\frac{\\pi}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité sont solutions."
+			}
+		},
+		{
+			"description": "Borne gauche oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["[-\\pi;\\frac{\\pi}{3}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avant $-\\frac{\\pi}{3}$, le cosinus est trop petit : l'arc a deux bouts."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["]-\\frac{3\\pi}{4};\\frac{3\\pi}{4}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais arc",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["[-\\pi;-\\frac{3\\pi}{4}[\\cup]\\frac{3\\pi}{4};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les $x$ pour lesquels $\\cos x$ est plus petit : prends l'autre arc du cercle."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 1,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["[-\\frac{3\\pi}{4};\\frac{3\\pi}{4}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité ne sont pas solutions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["[\\frac{2\\pi}{3};\\frac{4\\pi}{3}]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais arc",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["[0;\\frac{2\\pi}{3}]\\cup[\\frac{4\\pi}{3};2\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les $x$ pour lesquels $\\cos x$ est plus grand : prends l'autre arc du cercle."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["]\\frac{2\\pi}{3};\\frac{4\\pi}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité sont solutions."
+			}
+		},
+		{
+			"description": "Moitié du haut seulement",
+			"variationIndex": 2,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["[\\frac{2\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'arc continue de l'autre côté de l'axe des abscisses : utilise la symétrie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["]\\frac{\\pi}{4};\\frac{7\\pi}{4}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais arc",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["[0;\\frac{\\pi}{4}[\\cup]\\frac{7\\pi}{4};2\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les $x$ pour lesquels $\\cos x$ est plus grand : prends l'autre arc du cercle."
+			}
+		},
+		{
+			"description": "Bornes",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["[\\frac{\\pi}{4};\\frac{7\\pi}{4}]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si l'inégalité est stricte ou large : les bornes où il y a égalité ne sont pas solutions."
+			}
+		},
+		{
+			"description": "Moitié du haut seulement",
+			"variationIndex": 3,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["]\\frac{\\pi}{4};\\pi["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'arc continue de l'autre côté de l'axe des abscisses : utilise la symétrie."
+			}
+		}
+	]
+}

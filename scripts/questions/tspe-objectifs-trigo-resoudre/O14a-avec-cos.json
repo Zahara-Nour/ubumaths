@@ -1,0 +1,254 @@
+{
+	"id": "34bcae63-08d7-44ea-9cd9-3e3e7f8d1fbf",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > inéquations",
+		"point": "TSPE-458"
+	},
+	"title": "Trouver le signe d'une expression avec cos ou sin : cas 1",
+	"description": "Expression avec cosinus.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Sur $\\left[0\\,;\\pi\\right]$, on étudie le signe de l'expression $A(x)=2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}$.\n\n$A(x)>0$ pour $x\\in ?$\n\n$A(x)<0$ pour $x\\in ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(x)=0$ quand $\\cos x={{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$, donc en $x={{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$.",
+					"Sur $\\left[0\\,;\\pi\\right]$, le cosinus diminue : $A(x)$ est positif avant ${{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$, négatif après."
+				]
+			},
+			"hint": "Résous d'abord l'équation $A(x)=0$ dans l'intervalle, puis cherche sur le cercle où $A(x)$ est strictement positif."
+		},
+		{
+			"statement": "Sur $\\left[0\\,;\\pi\\right]$, on étudie le signe de l'expression $A(x)={{if:n==2|\\sqrt{3}}}{{if:n==3|\\sqrt{2}}}{{if:n==4|1}}{{if:n==8|-1}}{{if:n==9|-\\sqrt{2}}}{{if:n==10|-\\sqrt{3}}}-2\\cos x$.\n\n$A(x)>0$ pour $x\\in ?$\n\n$A(x)<0$ pour $x\\in ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[0;{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+					"expectedErrors": [
+						{
+							"answer": "]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(x)=0$ quand $\\cos x={{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$, donc en $x={{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$.",
+					"Sur $\\left[0\\,;\\pi\\right]$, le cosinus diminue, donc $-2\\cos x$ augmente : $A(x)$ est négatif avant ${{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$, positif après."
+				]
+			},
+			"hint": "Résous d'abord l'équation $A(x)=0$ dans l'intervalle, puis cherche sur le cercle où $A(x)$ est strictement positif."
+		},
+		{
+			"statement": "Sur $\\left[-\\pi\\,;\\pi\\right]$, on étudie le signe de l'expression $A(x)=2\\cos x{{if:n==2|-\\sqrt{3}}}{{if:n==3|-\\sqrt{2}}}{{if:n==4|-1}}{{if:n==8|+1}}{{if:n==9|+\\sqrt{2}}}{{if:n==10|+\\sqrt{3}}}$.\n\n$A(x)>0$ pour $x\\in ?$\n\n$A(x)<0$ pour $x\\in ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|4|8|9|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+					"expectedErrors": [
+						{
+							"answer": "[-\\pi;-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[\\cup]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				},
+				{
+					"expectedAnswer": "[-\\pi;-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[\\cup]{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};\\pi]",
+					"expectedErrors": [
+						{
+							"answer": "]-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}};{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}[",
+							"label": "Signes échangés",
+							"message": "C'est l'ensemble où l'expression est du signe contraire."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(x)=0$ quand $\\cos x={{if:n==2|\\dfrac{\\sqrt{3}}{2}}}{{if:n==3|\\dfrac{\\sqrt{2}}{2}}}{{if:n==4|\\dfrac{1}{2}}}{{if:n==8|-\\dfrac{1}{2}}}{{if:n==9|-\\dfrac{\\sqrt{2}}{2}}}{{if:n==10|-\\dfrac{\\sqrt{3}}{2}}}$, donc en $x=-{{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$ et en $x={{if:n==2|\\frac{\\pi}{6}}}{{if:n==3|\\frac{\\pi}{4}}}{{if:n==4|\\frac{\\pi}{3}}}{{if:n==8|\\frac{2\\pi}{3}}}{{if:n==9|\\frac{3\\pi}{4}}}{{if:n==10|\\frac{5\\pi}{6}}}$.",
+					"Le cosinus est grand quand $x$ est proche de $0$ : $A(x)$ est positif entre ces deux valeurs, négatif ailleurs."
+				]
+			},
+			"hint": "Résous d'abord l'équation $A(x)=0$ dans l'intervalle, puis cherche sur le cercle où $A(x)$ est strictement positif."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["[0;\\frac{\\pi}{3}[", "]\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["]\\frac{\\pi}{3};\\pi]", "]\\frac{\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "Signes échangés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["[0;\\frac{\\pi}{3}[", "[0;\\frac{\\pi}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["]\\frac{2\\pi}{3};\\pi]", "[0;\\frac{2\\pi}{3}["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["[0;\\frac{2\\pi}{3}[", "[0;\\frac{2\\pi}{3}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "Signes échangés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "8"
+			},
+			"answers": ["]\\frac{2\\pi}{3};\\pi]", "]\\frac{2\\pi}{3};\\pi]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": [
+				"]-\\frac{3\\pi}{4};\\frac{3\\pi}{4}[",
+				"[-\\pi;-\\frac{3\\pi}{4}[\\cup]\\frac{3\\pi}{4};\\pi]"
+			],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes échangés (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": [
+				"[-\\pi;-\\frac{3\\pi}{4}[\\cup]\\frac{3\\pi}{4};\\pi]",
+				"[-\\pi;-\\frac{3\\pi}{4}[\\cup]\\frac{3\\pi}{4};\\pi]"
+			],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		},
+		{
+			"description": "Signes échangés (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "9"
+			},
+			"answers": ["]-\\frac{3\\pi}{4};\\frac{3\\pi}{4}[", "]-\\frac{3\\pi}{4};\\frac{3\\pi}{4}["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'ensemble où l'expression est du signe contraire."
+			}
+		}
+	]
+}

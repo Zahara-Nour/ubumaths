@@ -1,0 +1,364 @@
+{
+	"id": "72e435d5-baa6-43ed-b4c6-b839eb98bc1d",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-459"
+	},
+	"title": "Trouver l'angle qui rend une grandeur maximale ou minimale : cas 1",
+	"description": "Fonction donnée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$OPMQ$ est un rectangle. $M$ est sur l'arc de cercle de centre $O$ et de rayon ${{r}}$, et $\\widehat{POM}=\\theta$.\n\n```figure\nfenetre: -0.8 ; 4.8 ; -0.8 ; 4.6\ntaille: moyenne\ndescription: Quart de disque de centre O ; rectangle OPMQ, M sur l'arc ; angle thêta entre OP et OM.\n---\nO = point(0, 0, etiquette=\"bas-gauche\")\nI = point(4, 0, etiquette=\"bas-droite\")\nJ = point(0, 4, etiquette=\"haut-gauche\")\nM = point(3.28, 2.29, etiquette=\"haut-droite\")\nP = point(3.28, 0, etiquette=\"bas\")\nQ = point(0, 2.29, etiquette=\"gauche\")\nsegment(O, I)\nsegment(O, J)\narc(O, rayon=4, debut=0, fin=90, couleur=\"noir\", epaisseur=1)\npolygone(O, P, M, Q)\nsegment(O, M)\nangle(P, O, M)\ntexte(1.2, 0.38, \"θ\", ancre=\"centre\")\n```\n\nSon aire est $\\mathcal{A}(\\theta)={{eval:r^2}}\\cos\\theta\\sin\\theta$, avec $\\theta\\in\\left]0\\,;\\dfrac{\\pi}{2}\\right[$.\n\nElle est maximale pour $\\theta=?$ et vaut alors $?$.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{4}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Angle",
+							"message": "$\\cos\\theta=\\sin\\theta$ donne $\\theta=\\dfrac{\\pi}{4}$."
+						},
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "Borne",
+							"message": "En $\\dfrac{\\pi}{2}$, le rectangle est aplati : son aire est nulle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:r==2|2}}{{if:r==3|\\frac{9}{2}}}{{if:r==4|8}}{{if:r==5|\\frac{25}{2}}}{{if:r==6|18}}{{if:r==7|\\frac{49}{2}}}{{if:r==8|32}}{{if:r==9|\\frac{81}{2}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r^2}}",
+							"label": "Produit mal calculé",
+							"message": "$\\cos\\dfrac{\\pi}{4}\\times\\sin\\dfrac{\\pi}{4}=\\dfrac{\\sqrt{2}}{2}\\times\\dfrac{\\sqrt{2}}{2}=\\dfrac{1}{2}$."
+						},
+						{
+							"answer": "\\frac{\\pi}{4}",
+							"label": "Valeur de l'angle",
+							"message": "C'est la valeur de $\\theta$ : calcule la valeur de la fonction pour cet angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{A}'(\\theta)={{eval:r^2}}\\left(\\cos^2\\theta-\\sin^2\\theta\\right)$, qui s'annule quand $\\cos\\theta=\\sin\\theta$, donc en $\\theta=\\dfrac{\\pi}{4}$.",
+					"Avant $\\dfrac{\\pi}{4}$, la dérivée est positive ; après, elle est négative : l'aire est maximale.",
+					"$\\mathcal{A}\\left(\\dfrac{\\pi}{4}\\right)={{eval:r^2}}\\times\\dfrac{1}{2}={{if:r==2|2}}{{if:r==3|\\frac{9}{2}}}{{if:r==4|8}}{{if:r==5|\\frac{25}{2}}}{{if:r==6|18}}{{if:r==7|\\frac{49}{2}}}{{if:r==8|32}}{{if:r==9|\\frac{81}{2}}}$."
+				]
+			},
+			"hint": "Dérive la fonction, cherche où la dérivée s'annule, puis vérifie son signe avant et après."
+		},
+		{
+			"statement": "Le trapèze $ABCD$ a pour bases $[AB]$ et $[DC]$. $AD=DC=CB={{a}}$ et $\\widehat{BAD}=\\widehat{CBA}=\\theta$.\n\n```figure\nfenetre: -0.8 ; 6.4 ; -0.8 ; 3.6\ntaille: moyenne\ndescription: Trapèze ABCD de bases AB et DC ; angle thêta en A.\n---\nA = point(0, 0, etiquette=\"bas-gauche\")\nB = point(5.6, 0, etiquette=\"bas-droite\")\nC = point(4.3, 2.7, etiquette=\"haut-droite\")\nD = point(1.3, 2.7, etiquette=\"haut-gauche\")\npolygone(A, B, C, D)\nangle(B, A, D)\ntexte(1.0, 0.5, \"θ\", ancre=\"centre\")\n```\n\nSon aire est $\\mathcal{A}(\\theta)={{eval:a^2}}\\sin\\theta\\left(1+\\cos\\theta\\right)$, avec $\\theta\\in\\left]0\\,;\\dfrac{\\pi}{2}\\right[$.\n\nElle est maximale pour $\\theta=?$ et vaut alors $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"label": "Angle",
+							"message": "$\\cos\\theta=\\dfrac{1}{2}$ donne $\\theta=\\dfrac{\\pi}{3}$."
+						},
+						{
+							"answer": "\\frac{\\pi}{4}",
+							"label": "π/4",
+							"message": "La dérivée ne s'annule pas en $\\dfrac{\\pi}{4}$ : résous $\\cos\\theta=\\dfrac{1}{2}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{if:a==2|3\\sqrt{3}}}{{if:a==3|\\frac{27\\sqrt{3}}{4}}}{{if:a==4|12\\sqrt{3}}}{{if:a==5|\\frac{75\\sqrt{3}}{4}}}{{if:a==6|27\\sqrt{3}}}{{if:a==7|\\frac{147\\sqrt{3}}{4}}}{{if:a==8|48\\sqrt{3}}}{{if:a==9|\\frac{243\\sqrt{3}}{4}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Valeur en π/2",
+							"message": "C'est la valeur en $\\dfrac{\\pi}{2}$, qui est plus petite."
+						},
+						{
+							"answer": "\\frac{\\pi}{3}",
+							"label": "Valeur de l'angle",
+							"message": "C'est la valeur de $\\theta$ : calcule la valeur de la fonction pour cet angle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{A}'(\\theta)={{eval:a^2}}\\left(\\cos\\theta+\\cos^2\\theta-\\sin^2\\theta\\right)$.",
+					"$\\sin^2\\theta=1-\\cos^2\\theta$, donc $\\mathcal{A}'(\\theta)={{eval:a^2}}\\left(2\\cos\\theta-1\\right)\\left(\\cos\\theta+1\\right)$.",
+					"Elle s'annule quand $\\cos\\theta=\\dfrac{1}{2}$, en $\\theta=\\dfrac{\\pi}{3}$ : elle est positive avant, négative après.",
+					"$\\mathcal{A}\\left(\\dfrac{\\pi}{3}\\right)={{eval:a^2}}\\times\\dfrac{\\sqrt{3}}{2}\\times\\dfrac{3}{2}={{if:a==2|3\\sqrt{3}}}{{if:a==3|\\frac{27\\sqrt{3}}{4}}}{{if:a==4|12\\sqrt{3}}}{{if:a==5|\\frac{75\\sqrt{3}}{4}}}{{if:a==6|27\\sqrt{3}}}{{if:a==7|\\frac{147\\sqrt{3}}{4}}}{{if:a==8|48\\sqrt{3}}}{{if:a==9|\\frac{243\\sqrt{3}}{4}}}$."
+				]
+			},
+			"hint": "Dérive l'aire, remplace $\\sin^2\\theta$ par $1-\\cos^2\\theta$, puis factorise."
+		},
+		{
+			"statement": "Un câble relie trois villages $A$, $B$ et $C$ en passant par un point $M$. $I$ est le milieu de $[AB]$, $AI={{h}}~\\unit{km}$, $IC={{d}}~\\unit{km}$ et $\\widehat{IMA}=\\theta$.\n\n```figure\nfenetre: -0.8 ; 6.8 ; -2.8 ; 2.8\ntaille: moyenne\ndescription: Câble qui relie A, B et C en passant par M ; I milieu de AB ; angle thêta entre MI et MA.\n---\nA = point(0, 2, etiquette=\"haut-gauche\")\nB = point(0, -2, etiquette=\"bas-gauche\")\nI = point(0, 0, etiquette=\"gauche\")\nM = point(1.9, 0, etiquette=\"haut-droite\")\nC = point(6, 0, etiquette=\"droite\")\nsegment(A, B, couleur=\"gris\")\nsegment(I, M, couleur=\"gris\")\nsegment(A, M)\nsegment(B, M)\nsegment(M, C)\nangle(A, M, I)\ntexte(0.9, 0.38, \"θ\", ancre=\"centre\")\n```\n\nLa longueur du câble, en kilomètres, est $L(\\theta)={{d}}+{{h}}\\times\\dfrac{2-\\cos\\theta}{\\sin\\theta}$, avec $\\theta\\in\\left[\\dfrac{\\pi}{6}\\,;\\dfrac{\\pi}{2}\\right]$.\n\nElle est minimale pour $\\theta=?$ et vaut alors $?~\\unit{km}$.",
+			"variables": [
+				{
+					"name": "h",
+					"expression": "2..5"
+				},
+				{
+					"name": "d",
+					"expression": "9..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{\\pi}{3}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{\\pi}{6}",
+							"label": "Angle",
+							"message": "$\\cos\\theta=\\dfrac{1}{2}$ donne $\\theta=\\dfrac{\\pi}{3}$."
+						},
+						{
+							"answer": "\\frac{\\pi}{2}",
+							"label": "Borne",
+							"message": "En $\\dfrac{\\pi}{2}$, le câble est plus long : étudie le signe de $L'(\\theta)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{d}}+{{h}}\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "{{h}}\\sqrt{3}",
+							"label": "Terme oublié",
+							"message": "N'oublie pas d'ajouter ${{d}}$."
+						},
+						{
+							"answer": "{{eval:d+2*h}}",
+							"label": "Valeur en π/2",
+							"message": "C'est la longueur en $\\dfrac{\\pi}{2}$, qui est plus grande."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$L'(\\theta)={{h}}\\times\\dfrac{\\sin^2\\theta-\\left(2-\\cos\\theta\\right)\\cos\\theta}{\\sin^2\\theta}$",
+					"$\\sin^2\\theta+\\cos^2\\theta=1$, donc $L'(\\theta)={{h}}\\times\\dfrac{1-2\\cos\\theta}{\\sin^2\\theta}$.",
+					"Elle s'annule quand $\\cos\\theta=\\dfrac{1}{2}$, en $\\theta=\\dfrac{\\pi}{3}$ : elle est négative avant, positive après.",
+					"$L\\left(\\dfrac{\\pi}{3}\\right)={{d}}+{{h}}\\times\\dfrac{3}{2}\\times\\dfrac{2}{\\sqrt{3}}={{d}}+{{h}}\\sqrt{3}$."
+				]
+			},
+			"hint": "Dérive le quotient avec $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$, puis utilise $\\cos^2\\theta+\\sin^2\\theta=1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\frac{\\pi}{4}", "\\frac{9}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\frac{\\pi}{3}", "\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta=\\sin\\theta$ donne $\\theta=\\dfrac{\\pi}{4}$."
+			}
+		},
+		{
+			"description": "Borne (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\frac{\\pi}{2}", "\\frac{9}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $\\dfrac{\\pi}{2}$, le rectangle est aplati : son aire est nulle."
+			}
+		},
+		{
+			"description": "Produit mal calculé (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\frac{\\pi}{4}", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\dfrac{\\pi}{4}\\times\\sin\\dfrac{\\pi}{4}=\\dfrac{\\sqrt{2}}{2}\\times\\dfrac{\\sqrt{2}}{2}=\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Valeur de l'angle (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3"
+			},
+			"answers": ["\\frac{\\pi}{4}", "\\frac{\\pi}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $\\theta$ : calcule la valeur de la fonction pour cet angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "12\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{\\pi}{6}", "12\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta=\\dfrac{1}{2}$ donne $\\theta=\\dfrac{\\pi}{3}$."
+			}
+		},
+		{
+			"description": "π/4 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{\\pi}{4}", "12\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée ne s'annule pas en $\\dfrac{\\pi}{4}$ : résous $\\cos\\theta=\\dfrac{1}{2}$."
+			}
+		},
+		{
+			"description": "Valeur en π/2 (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur en $\\dfrac{\\pi}{2}$, qui est plus petite."
+			}
+		},
+		{
+			"description": "Valeur de l'angle (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\frac{\\pi}{3}", "\\frac{\\pi}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $\\theta$ : calcule la valeur de la fonction pour cet angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"h": "3",
+				"d": "12"
+			},
+			"answers": ["\\frac{\\pi}{3}", "12+3\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "3",
+				"d": "12"
+			},
+			"answers": ["\\frac{\\pi}{6}", "12+3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos\\theta=\\dfrac{1}{2}$ donne $\\theta=\\dfrac{\\pi}{3}$."
+			}
+		},
+		{
+			"description": "Borne (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "3",
+				"d": "12"
+			},
+			"answers": ["\\frac{\\pi}{2}", "12+3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $\\dfrac{\\pi}{2}$, le câble est plus long : étudie le signe de $L'(\\theta)$."
+			}
+		},
+		{
+			"description": "Terme oublié (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "3",
+				"d": "12"
+			},
+			"answers": ["\\frac{\\pi}{3}", "3\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas d'ajouter $12$."
+			}
+		},
+		{
+			"description": "Valeur en π/2 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"h": "3",
+				"d": "12"
+			},
+			"answers": ["\\frac{\\pi}{3}", "18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la longueur en $\\dfrac{\\pi}{2}$, qui est plus grande."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

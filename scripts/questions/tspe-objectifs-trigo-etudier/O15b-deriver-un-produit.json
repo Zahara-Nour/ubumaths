@@ -1,0 +1,362 @@
+{
+	"id": "7e3e9f94-362a-4bce-9efc-fe530be8346b",
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > dérivées et variations",
+		"point": "TSPE-454"
+	},
+	"title": "Dériver une fonction qui contient cos x ou sin x : cas 2",
+	"description": "Produit.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{a}}x{{b;+}}\\right)\\sin x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\sin x+\\left({{a}}x{{b;+}}\\right)\\cos x",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\cos x",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\left({{a}}x{{b;+}}\\right)\\cos x",
+							"label": "Terme oublié",
+							"message": "Il manque un terme : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{a}}\\sin x-\\left({{a}}x{{b;+}}\\right)\\cos x",
+							"label": "Dérivée de sin",
+							"message": "La dérivée de $\\sin x$ est $\\cos x$, sans signe moins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x{{b;+}}$ et $v(x)=\\sin x$ : $u'(x)={{a}}$ et $v'(x)=\\cos x$.",
+					"$f'(x)={{a}}\\sin x+\\left({{a}}x{{b;+}}\\right)\\cos x$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$. Écris d'abord $u$, $v$, $u'$ et $v'$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{m}}x^2\\cos x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*m}}x\\cos x-{{m}}x^2\\sin x",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-2*m}}x\\sin x",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{eval:2*m}}x\\cos x+{{m}}x^2\\sin x",
+							"label": "Dérivée de cos",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:2*m}}x\\cos x",
+							"label": "Terme oublié",
+							"message": "Il manque un terme : $(uv)'=u'v+uv'$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{m}}x^2$ et $v(x)=\\cos x$ : $u'(x)={{eval:2*m}}x$ et $v'(x)=-\\sin x$.",
+					"$f'(x)={{eval:2*m}}x\\cos x-{{m}}x^2\\sin x$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$. Écris d'abord $u$, $v$, $u'$ et $v'$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{m}}\\mathrm{e}^{x}\\sin x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}\\mathrm{e}^{x}\\sin x+{{m}}\\mathrm{e}^{x}\\cos x",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}\\mathrm{e}^{x}\\cos x",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "{{m}}\\mathrm{e}^{x}\\sin x-{{m}}\\mathrm{e}^{x}\\cos x",
+							"label": "Dérivée de sin",
+							"message": "La dérivée de $\\sin x$ est $\\cos x$, sans signe moins."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{m}}\\mathrm{e}^{x}$ et $v(x)=\\sin x$ : $u'(x)={{m}}\\mathrm{e}^{x}$ et $v'(x)=\\cos x$.",
+					"$f'(x)={{m}}\\mathrm{e}^{x}\\sin x+{{m}}\\mathrm{e}^{x}\\cos x$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$. Écris d'abord $u$, $v$, $u'$ et $v'$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\left({{k}}+\\cos x\\right)\\sin x$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\sin^2 x+\\left({{k}}+\\cos x\\right)\\cos x",
+					"expectedErrors": [
+						{
+							"answer": "-\\sin x\\cos x",
+							"label": "Produit des dérivées",
+							"message": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+						},
+						{
+							"answer": "\\sin^2 x+\\left({{k}}+\\cos x\\right)\\cos x",
+							"label": "Dérivée de cos",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+						},
+						{
+							"answer": "\\left({{k}}+\\cos x\\right)\\cos x",
+							"label": "Terme oublié",
+							"message": "Il manque un terme : $(uv)'=u'v+uv'$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{k}}+\\cos x$ et $v(x)=\\sin x$ : $u'(x)=-\\sin x$ et $v'(x)=\\cos x$.",
+					"$f'(x)=-\\sin x\\times\\sin x+\\left({{k}}+\\cos x\\right)\\cos x$",
+					"$f'(x)=-\\sin^2 x+\\left({{k}}+\\cos x\\right)\\cos x$."
+				]
+			},
+			"hint": "C'est un produit : $(uv)'=u'v+uv'$. Écris d'abord $u$, $v$, $u'$ et $v'$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["3\\sin x+\\left(3x+1\\right)\\cos x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["3\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["\\left(3x+1\\right)\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un terme : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Dérivée de sin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1"
+			},
+			"answers": ["3\\sin x-\\left(3x+1\\right)\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sin x$ est $\\cos x$, sans signe moins."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["6x\\cos x-3x^2\\sin x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["-6x\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Dérivée de cos",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["6x\\cos x+3x^2\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["6x\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un terme : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2\\mathrm{e}^{x}\\sin x+2\\mathrm{e}^{x}\\cos x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2\\mathrm{e}^{x}\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Dérivée de sin",
+			"variationIndex": 2,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2\\mathrm{e}^{x}\\sin x-2\\mathrm{e}^{x}\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sin x$ est $\\cos x$, sans signe moins."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["-\\sin^2 x+\\left(3+\\cos x\\right)\\cos x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["-\\sin x\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un produit n'est pas le produit des dérivées : $(uv)'=u'v+uv'$."
+			}
+		},
+		{
+			"description": "Dérivée de cos",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\sin^2 x+\\left(3+\\cos x\\right)\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : attention au signe."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left(3+\\cos x\\right)\\cos x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque un terme : $(uv)'=u'v+uv'$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}
