@@ -100,31 +100,6 @@
 			]
 		},
 		{
-			"id": "1dc60b62-e0eb-4cb1-b31d-12a610c69547",
-			"title": "1ère G · Comparer deux groupes · Problèmes",
-			"series_type": "problems",
-			"notion": "Tableaux croisés",
-			"notion_node_id": "6924738e-9806-4033-98a9-44a4b9ff2a78",
-			"group_name": "Comparer deux groupes",
-			"part_name": "Deux caractères qualitatifs",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Comparer deux groupes à l'aide de diagrammes",
-					"templateId": "9bedbaf4-d5d1-4464-947d-19b8946452ab",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [1, 2]
-				},
-				{
-					"modele": "Problème : comparer deux groupes avec un tableau croisé",
-					"templateId": "b08b60c8-a486-45c5-8899-515cfa613c6b",
-					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "eaeade2d-e415-4c35-89e0-b9391cb67241",
 			"title": "1ère G · Deux caractères qualitatifs · Bilan",
 			"series_type": "review",
@@ -373,37 +348,6 @@
 					"quantity": 2,
 					"delay": 0,
 					"variations": [0, 1]
-				}
-			]
-		},
-		{
-			"id": "5f0db25a-c0f9-41f4-8122-ec3c85d3b173",
-			"title": "1ère G · Interpoler, extrapoler · Problèmes",
-			"series_type": "problems",
-			"notion": "ajustement affine",
-			"notion_node_id": "61aaeaa9-33cf-4147-bc08-ce66e50c5ec4",
-			"group_name": "Interpoler, extrapoler",
-			"part_name": "Deux caractères quantitatifs",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Interpolation ou extrapolation ?",
-					"templateId": "ef8ade24-f79c-4bd8-b51c-77852ed0496c",
-					"quantity": 1,
-					"delay": 0,
-					"variations": [3]
-				},
-				{
-					"modele": "Problème : extrapoler avec un ajustement affine",
-					"templateId": "ffabe2ce-50b2-4e99-ac9f-f58f66cc004e",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : ajuster par la droite de Mayer, puis prévoir",
-					"templateId": "814ef673-aa60-4d0a-9ad3-cee83a15078f",
-					"quantity": 3,
-					"delay": 0
 				}
 			]
 		},
