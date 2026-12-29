@@ -4,22 +4,18 @@ title: MathLive, corrections de lecture reprises de la 0.112 — journal
 
 # MathLive : corrections de lecture reprises de la 0.112
 
-## Reprendre ici
+## Terminé le 2026-12-29
 
-_Mis à jour le 2026-12-29, après la mise en prod 0.191.0._
-
-- **État** : correction mergée (#4816) et en prod (`origin/production` en 0.191.0, déploiement Vercel réussi).
-- **Prochaine action** : publier l'issue ci-dessous si David dit oui, puis archiver ce journal.
-- **En attente de David** : son accord pour publier l'issue chez arnog/mathlive.
-- **Pièges en cours** : ne pas monter en MathLive 0.112 par un simple changement de version (exports retirés, voir `docs/pratiques/environnement-de-dev.md`). Exposants imbriqués : écart V438.
-- **Worktree / branche** : aucun (retirés au merge).
+- Correction mergée (#4816), en prod avec la 0.191.0.
+- Issue publiée : [arnog/mathlive#3199](https://github.com/arnog/mathlive/issues/3199), sans réponse à cette date.
+- Reste ailleurs : montée en 0.112 (`docs/pratiques/environnement-de-dev.md`), exposants imbriqués (écart V438).
 
 ## Mesures (2026-12-29)
 
 - Rendu identique avant et après sur 1 945 formules de `data/` et du Shtam.
 - Environ 670 000 formules tirées au hasard, aucun blocage, 84 ms au pire.
 
-## Issue à publier (pas encore publiée)
+## Texte de l'issue publiée
 
 Titre : Feature request: export `convertLatexToMarkup()` again, for browser use only
 

@@ -678,6 +678,7 @@ _Vérifié le 2026-12-08._
   (`src/lib/utils/__tests__/mathlive-blocages.test.ts`, même règle). ⚠️ La 0.112 contient tout
   cela mais retire `mathlive/ssr`, l'entrée Node, `convertLatexToMarkup`,
   `convertLatexToSpeakableText` et `validateLatex` : y monter est un chantier, pas un changement de version.
+  Retour de `convertLatexToMarkup` dans le navigateur demandé à l'auteur : arnog/mathlive#3199 ; lire sa réponse avant.
 - **Paquets de la config ESLint** (`typescript-eslint`, `eslint-plugin-svelte`, `globals`) : leur
   montée invalide tout le cache ESLint, donc relecture de tout l'arbre à froid en CI (au-delà de 30 min sur #2537 et
   #2577) ; le job Lint a 60 min. `typescript-eslint` n'est plus épinglé depuis la 8.72.1 : le faux
