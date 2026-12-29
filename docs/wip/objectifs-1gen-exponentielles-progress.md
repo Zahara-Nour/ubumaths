@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 ; liste de 19 objectifs proposée, **pas encore validée**. Rien d'écrit en prod.
-- **Prochaine action** : après validation de la liste, proposer les paquets du premier groupe.
-- **En attente de David** : valider la liste ci-dessous.
+- **État** : étape 2 ; liste de 19 objectifs validée. Rien d'écrit en prod.
+- **Prochaine action** : proposer les paquets, groupe par groupe.
+- **En attente de David** : valider les paquets du premier groupe.
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-exponentielles`, branche `feat/objectifs-1gen-exponentielles`.
@@ -26,7 +26,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches : les lots `1
 - Modèles des séries Applications et Problèmes, tous publiés avec `1_GEN` : `e4e65a69`, `60971c9a`, `2a9c316a`,
   `065eea60`, `9ead685c`, `fc27769e`, `3a8ef5f7`, `f84e23a3`, `a439df84`, `6c83bcee`, `4de7638a`, `33098914`, `1a82af47`.
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Calculer avec des exposants non entiers**
 
@@ -76,3 +76,27 @@ Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches : les lots `1
 Les 11 points sont couverts. Les objectifs 11, 15 et 16 viennent de la capacité « reconnaître un phénomène discret ou
 continu et savoir le modéliser » du BO : ses points sont rattachés au chapitre des suites géométriques, dont le journal
 laisse ici la partie « continu ». « Linéaire ou exponentielle » reste là-bas (son objectif 8).
+
+## Étape 2 : les deux paquets
+
+Un paquet prend un modèle avec toutes ses variations. Les modèles neufs portent un coup de pouce, vu seulement dans
+« M'entraîner ». Ni exposant négatif, ni logarithme : `634b55b8` (2de) et les modèles `T_TECHNO` seuls sont écartés.
+
+**Calculer avec des exposants non entiers : proposé le 2026-12-29, à valider.** 10 modèles à créer.
+
+1. Puissance d'exposant non entier
+   - M'entraîner : `e4e65a69`, et les deux modèles neufs.
+   - Me tester, à créer : k × aˣ, exposant décimal (piège : (k × a)ˣ) ; exposant en fraction, comme 2^(3/4) (piège :
+     parenthèses oubliées à la calculatrice).
+2. Une seule puissance
+   - M'entraîner : `67cb7665`, `60971c9a`, et les quatre modèles neufs.
+   - Me tester, à créer, même énoncé : produit (dont a × aˣ) ; quotient ; puissance d'une puissance ; deux bases, même
+     exposant.
+3. Exposant 1/n
+   - M'entraîner : `3a8ef5f7`, et les deux modèles neufs.
+   - Me tester, à créer : valeur exacte ; valeur arrondie à la calculatrice.
+4. Retrouver un nombre dont on connaît une puissance
+   - M'entraîner : `3a8ef5f7`, et les deux modèles neufs.
+   - Me tester, à créer : xⁿ = b ; k × xⁿ = b (piège : ne pas diviser d'abord par k).
+
+Tous les modèles repris ont déjà `1_GEN`.
