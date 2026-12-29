@@ -1,6 +1,6 @@
 """Écrit les 34 modèles neufs des objectifs du second degré de 1re générale.
 
-Paquets validés par David le 2026-12-29 : docs/wip/objectifs-1gen-second-degre-progress.md, étape 2.
+Paquets validés par David le 2026-12-29 : docs/archive/wip/objectifs-1gen-second-degre-progress.md, étape 2.
 
 - Hors programme ici, donc jamais dans un énoncé ni une correction : discriminant, −b/2a, forme canonique, dérivée.
   L'axe d'une forme développée se trouve en résolvant f(x) = f(0).

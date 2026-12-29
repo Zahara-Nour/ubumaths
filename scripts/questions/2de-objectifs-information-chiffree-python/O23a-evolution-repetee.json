@@ -1,0 +1,62 @@
+{
+	"rangement": {
+		"noeud": "Algorithmique > Boucles > boucle bornée",
+		"point": "2-226"
+	},
+	"title": "Écrire une boucle for : cas 1",
+	"description": "Hausse ou baisse en pourcentage répétée n fois.",
+	"grades": ["2"],
+	"level": 4,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "algorithm"
+	},
+	"variations": [
+		{
+			"statement": "Le loyer d'un studio est de ${{c}}~\\unit{€}$. Il augmente de ${{t}}\\,\\%$ par an.\n\nComplète la fonction `loyer(n)` pour qu'elle renvoie le loyer, en euros, au bout de `n` années. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: loyer\ndepart: |\n  def loyer(n):\n      ...\n      return p\nsolution: |\n  def loyer(n):\n      p = {{c}}\n      for k in range(n):\n          p = p * (1 + {{t}} / 100)\n      return p\nessais: loyer(0) ; loyer(1) ; loyer(5)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "400|450|500|600"
+				},
+				{
+					"name": "t",
+					"expression": "2|3|4|5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`range(n)` fait `n` tours. À chaque tour, `p = p * (1 + {{t}} / 100)` augmente le loyer de ${{t}}\\,\\%$.",
+					"La variable `p` reçoit le loyer de départ **avant** la boucle."
+				]
+			},
+			"hint": "Augmenter d'un pourcentage, c'est multiplier par un nombre : lequel ? Et que vaut la variable avant le premier tour ?"
+		},
+		{
+			"statement": "Une voiture vaut ${{c}}~\\unit{€}$. Sa valeur baisse de ${{t}}\\,\\%$ par an.\n\nComplète la fonction `valeur(n)` pour qu'elle renvoie la valeur de la voiture, en euros, au bout de `n` années. Utilise une boucle `for`.\n\n```python-a-ecrire\nfonction: valeur\ndepart: |\n  def valeur(n):\n      ...\n      return v\nsolution: |\n  def valeur(n):\n      v = {{c}}\n      for k in range(n):\n          v = v * (1 - {{t}} / 100)\n      return v\nessais: valeur(0) ; valeur(1) ; valeur(5)\nexiger: boucle\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "8000|9000|12000|15000"
+				},
+				{
+					"name": "t",
+					"expression": "10|12|15|20"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"`range(n)` fait `n` tours. À chaque tour, `v = v * (1 - {{t}} / 100)` baisse la valeur de ${{t}}\\,\\%$.",
+					"La variable `v` reçoit la valeur de départ **avant** la boucle."
+				]
+			},
+			"hint": "Baisser d'un pourcentage, c'est multiplier par un nombre : lequel ? Et que vaut la variable avant le premier tour ?"
+		}
+	]
+}

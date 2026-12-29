@@ -1,25 +1,19 @@
 ---
 title: Objectifs de « Trouver un sommet : les fonctions du second degré » (1re générale)
 date: 2026-12-29
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Trouver un sommet : les fonctions du second degré » (1re générale)
 
-## Reprendre ici
+## Bilan
 
-_Mis à jour le 2026-12-29._
+Terminé le 2026-12-29. 19 objectifs et 71 modèles en prod, dont 34 neufs (#4838, #4847) ; 8 séries en double retirées (#4850) ;
+trois séries gardées retouchées pour ne plus tirer de question corrigée hors programme (#4853), jugées sur les variations
+réellement tirées. Reste au registre : V440 (une question de méthode cite le discriminant). Jamais fait à l'écran : taper une
+réponse, ouvrir les coups de pouce, regarder l'aperçu du chapitre.
 
-- **État** : étapes 1 à 4 finies ; 19 objectifs écrits en prod et contrôlés (2026-12-29, PR #4847). Étape 5 : retrait des 8
-  séries en double (6 Applications, 2 Problèmes) accepté par David le 2026-12-29, inscrit dans les deux fichiers.
-- **Prochaine action** : David lance `retirer-series-remplacees.ts --publier` ; vérifier en base ; question des Bilans (questions
-  corrigées hors programme) ; puis étape 6 (aperçu, `objectifs-lots.md`, archivage de ce journal).
-- **En attente de David** : la commande de retrait, puis sa décision sur les Bilans.
-- **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
-  tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
-- **Worktree / branche** : aucun (retirés après #4838) ; prochaine PR → nouveau worktree.
-
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 

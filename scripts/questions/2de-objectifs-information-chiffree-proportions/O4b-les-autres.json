@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "2-490"
+	},
+	"title": "Retrouver le tout : cas 2",
+	"description": "On connaît l'effectif des autres.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour un concert, ${{p}}\\,\\%$ des places sont vendues ; il en reste ${{v}}$.\n\nLa salle compte $?$ places.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "60|65|70|75|80|85|90"
+				},
+				{
+					"name": "m",
+					"expression": "10..60"
+				},
+				{
+					"name": "T",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "v",
+					"expression": "eval:T*(100-p)/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:100*v}} }{ {{p}} }",
+							"label": "Mauvais pourcentage",
+							"message": "Tu as utilisé la proportion de l'énoncé, mais elle ne correspond pas à la quantité connue."
+						},
+						{
+							"answer": "{{eval:T-v}}",
+							"label": "Places vendues",
+							"message": "C'est le nombre de places vendues : on cherche toutes les places."
+						},
+						{
+							"answer": "{{eval:v*p/100;d}}",
+							"label": "Pourcentage de la partie",
+							"message": "Tu as pris une proportion de la partie : le tout doit être plus grand que la partie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les places restantes représentent $100-{{p}}={{eval:100-p}}$, soit ${{eval:100-p}}\\,\\%$ du total.",
+					"Tout $=\\dfrac{ {{v}} }{ {{eval:(100-p)/100;d}} }={{T}}$."
+				]
+			},
+			"hint": "La quantité connue n'est pas celle dont on donne la proportion. Quelle proportion du tout représente-t-elle ?"
+		},
+		{
+			"statement": "Un réservoir était plein. On a utilisé les $\\dfrac{ {{a}} }{ {{b}} }$ de l'eau ; il reste ${{v}}~\\unit{L}$.\n\nPlein, le réservoir contient $?~\\unit{L}$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|7|8|9"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "12..60"
+				},
+				{
+					"name": "T",
+					"expression": "eval:b*m"
+				},
+				{
+					"name": "v",
+					"expression": "eval:(b-a)*m"
+				}
+			],
+			"conditions": ["a < b-1", "gcd(a,b) == 1", "2*a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:v*b}} }{ {{a}} }",
+							"label": "Mauvaise fraction",
+							"message": "Tu as utilisé la proportion de l'énoncé, mais elle ne correspond pas à la quantité connue."
+						},
+						{
+							"answer": "{{eval:a*m}}",
+							"label": "Eau utilisée",
+							"message": "C'est la quantité d'eau utilisée : on cherche ce que contient le réservoir plein."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste $1-\\dfrac{ {{a}} }{ {{b}} }=\\dfrac{ {{eval:b-a}} }{ {{b}} }$ de l'eau.",
+					"Une part fait $\\dfrac{ {{v}} }{ {{eval:b-a}} }={{m}}$ litres, donc le tout fait ${{b}}\\times{{m}}={{T}}$ litres."
+				]
+			},
+			"hint": "La quantité connue n'est pas celle dont on donne la proportion. Quelle proportion du tout représente-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "85",
+				"m": "40",
+				"T": "800",
+				"v": "120"
+			},
+			"answers": ["800"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"p": "85",
+				"m": "40",
+				"T": "800",
+				"v": "120"
+			},
+			"answers": ["\\dfrac{ 12000 }{ 85 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la proportion de l'énoncé, mais elle ne correspond pas à la quantité connue."
+			}
+		},
+		{
+			"description": "Places vendues",
+			"variationIndex": 0,
+			"variables": {
+				"p": "85",
+				"m": "40",
+				"T": "800",
+				"v": "120"
+			},
+			"answers": ["680"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de places vendues : on cherche toutes les places."
+			}
+		},
+		{
+			"description": "Pourcentage de la partie",
+			"variationIndex": 0,
+			"variables": {
+				"p": "85",
+				"m": "40",
+				"T": "800",
+				"v": "120"
+			},
+			"answers": ["102"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une proportion de la partie : le tout doit être plus grand que la partie."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "5",
+				"m": "20",
+				"T": "160",
+				"v": "60"
+			},
+			"answers": ["160"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise fraction",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "5",
+				"m": "20",
+				"T": "160",
+				"v": "60"
+			},
+			"answers": ["\\dfrac{ 480 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la proportion de l'énoncé, mais elle ne correspond pas à la quantité connue."
+			}
+		},
+		{
+			"description": "Eau utilisée",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "5",
+				"m": "20",
+				"T": "160",
+				"v": "60"
+			},
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la quantité d'eau utilisée : on cherche ce que contient le réservoir plein."
+			}
+		}
+	]
+}

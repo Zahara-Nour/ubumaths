@@ -1,0 +1,240 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "2-376"
+	},
+	"title": "Calculer un pourcentage de pourcentage : cas 3",
+	"description": "Effectif d'une partie de partie.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un festival accueille ${{N}}$ spectateurs. ${{p1}}\\,\\%$ d'entre eux viennent en train, et ${{p2}}\\,\\%$ de ceux-ci ont moins de $25$ ans.\n\n$?$ spectateurs de moins de $25$ ans viennent en train.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "500|600|800|1200|1500|2000|2400|3000"
+				},
+				{
+					"name": "p1",
+					"expression": "20|30|40|50|60|70|80"
+				},
+				{
+					"name": "p2",
+					"expression": "15|20|25|30|35|40|45|60|70"
+				},
+				{
+					"name": "E",
+					"expression": "eval:N*p1/100"
+				}
+			],
+			"conditions": ["mod(N*p1,100) == 0", "mod(N*p1*p2,10000) == 0", "(p1) - (p2) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:E*p2/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{E}}",
+							"label": "Second pourcentage oublié",
+							"message": "C'est le nombre de tous ceux qui viennent en train : prends encore le second pourcentage."
+						},
+						{
+							"answer": "{{eval:N*p2/100}}",
+							"label": "Premier pourcentage oublié",
+							"message": "Le second pourcentage se prend sur ceux qui viennent en train, pas sur tous les spectateurs."
+						},
+						{
+							"answer": "{{eval:N*(p1+p2)/100}}",
+							"label": "Pourcentages additionnés",
+							"message": "On n'additionne pas ces deux pourcentages : ils ne portent pas sur le même ensemble."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Venus en train : ${{N}}\\times{{eval:p1/100;d}}={{E}}$.",
+					"Parmi eux, moins de $25$ ans : ${{E}}\\times{{eval:p2/100;d}}={{eval:E*p2/100}}$."
+				]
+			},
+			"hint": "Calcule d'abord l'effectif de la première partie : c'est sur lui que se prend le second pourcentage."
+		},
+		{
+			"statement": "Un musée a reçu ${{N}}$ visiteurs. ${{p1}}\\,\\%$ d'entre eux sont des enfants, et ${{p2}}\\,\\%$ des enfants sont entrés gratuitement.\n\n$?$ enfants ont payé leur entrée.",
+			"variables": [
+				{
+					"name": "N",
+					"expression": "500|600|800|1200|1500|2000|2400|3000"
+				},
+				{
+					"name": "p1",
+					"expression": "20|30|40|50|60|70|80"
+				},
+				{
+					"name": "p2",
+					"expression": "15|20|25|30|35|40|45|60|70"
+				},
+				{
+					"name": "E",
+					"expression": "eval:N*p1/100"
+				}
+			],
+			"conditions": ["mod(N*p1,100) == 0", "mod(N*p1*p2,10000) == 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:E*(100-p2)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:E*p2/100}}",
+							"label": "Enfants entrés gratuitement",
+							"message": "C'est le nombre d'enfants entrés gratuitement : on cherche les autres."
+						},
+						{
+							"answer": "{{eval:N*(100-p2)/100}}",
+							"label": "Premier pourcentage oublié",
+							"message": "Le second pourcentage se prend sur les enfants, pas sur tous les visiteurs."
+						},
+						{
+							"answer": "{{E}}",
+							"label": "Tous les enfants",
+							"message": "C'est le nombre de tous les enfants : retire ceux qui sont entrés gratuitement."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Enfants : ${{N}}\\times{{eval:p1/100;d}}={{E}}$.",
+					"$100-{{p2}}={{eval:100-p2}}$ : ${{eval:100-p2}}\\,\\%$ des enfants ont payé.",
+					"${{E}}\\times{{eval:(100-p2)/100;d}}={{eval:E*(100-p2)/100}}$."
+				]
+			},
+			"hint": "Calcule d'abord l'effectif de la première partie : c'est sur lui que se prend le second pourcentage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"N": "1200",
+				"p1": "40",
+				"p2": "25",
+				"E": "480"
+			},
+			"answers": ["120"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Second pourcentage oublié",
+			"variationIndex": 0,
+			"variables": {
+				"N": "1200",
+				"p1": "40",
+				"p2": "25",
+				"E": "480"
+			},
+			"answers": ["480"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de tous ceux qui viennent en train : prends encore le second pourcentage."
+			}
+		},
+		{
+			"description": "Premier pourcentage oublié",
+			"variationIndex": 0,
+			"variables": {
+				"N": "1200",
+				"p1": "40",
+				"p2": "25",
+				"E": "480"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second pourcentage se prend sur ceux qui viennent en train, pas sur tous les spectateurs."
+			}
+		},
+		{
+			"description": "Pourcentages additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"N": "1200",
+				"p1": "40",
+				"p2": "25",
+				"E": "480"
+			},
+			"answers": ["780"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas ces deux pourcentages : ils ne portent pas sur le même ensemble."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"N": "2000",
+				"p1": "30",
+				"p2": "35",
+				"E": "600"
+			},
+			"answers": ["390"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Enfants entrés gratuitement",
+			"variationIndex": 1,
+			"variables": {
+				"N": "2000",
+				"p1": "30",
+				"p2": "35",
+				"E": "600"
+			},
+			"answers": ["210"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre d'enfants entrés gratuitement : on cherche les autres."
+			}
+		},
+		{
+			"description": "Premier pourcentage oublié",
+			"variationIndex": 1,
+			"variables": {
+				"N": "2000",
+				"p1": "30",
+				"p2": "35",
+				"E": "600"
+			},
+			"answers": ["1300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le second pourcentage se prend sur les enfants, pas sur tous les visiteurs."
+			}
+		},
+		{
+			"description": "Tous les enfants",
+			"variationIndex": 1,
+			"variables": {
+				"N": "2000",
+				"p1": "30",
+				"p2": "35",
+				"E": "600"
+			},
+			"answers": ["600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de tous les enfants : retire ceux qui sont entrés gratuitement."
+			}
+		}
+	]
+}

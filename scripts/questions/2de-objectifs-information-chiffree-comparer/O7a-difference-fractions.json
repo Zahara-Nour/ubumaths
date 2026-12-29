@@ -1,0 +1,252 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Inégalités > comparaison et encadrement",
+		"point": "2-264"
+	},
+	"title": "Comparer deux nombres par leur différence : cas 1",
+	"description": "Deux nombres écrits en fractions ou en écriture décimale.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On compare $a=\\dfrac{ {{p}} }{ {{q}} }$ et $b=\\dfrac{ {{r}} }{ {{s}} }$ par leur différence, écrite sous la forme d'une fraction irréductible.\n\n$$a-b=?$$\n\nOn en déduit que :\n\n```choix\nmelanger: non\n- $a<b$\n- $a>b$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4|5|7|9"
+				},
+				{
+					"name": "p",
+					"expression": "2..11"
+				},
+				{
+					"name": "s",
+					"expression": "3|6|8"
+				},
+				{
+					"name": "d",
+					"expression": "0..1"
+				},
+				{
+					"name": "r",
+					"expression": "eval:floor(p*s/q)+d"
+				},
+				{
+					"name": "t",
+					"expression": "eval:max(min(((p)*(s)-(r)*(q)),1),0)"
+				}
+			],
+			"conditions": ["((p)*(s)-(r)*(q)) != 0", "gcd(p,q) == 1", "gcd(r,s) == 1", "r > 0", "p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((p)*(s)-(r)*(q))/(q*s)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-((p)*(s)-(r)*(q))/(q*s)}}",
+							"label": "Ordre inversé",
+							"message": "Tu as calculé la différence dans l'autre sens : on demande le premier nombre moins le second."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:p-r}} }{ {{eval:q-s}} }",
+							"label": "Dénominateurs soustraits",
+							"message": "On ne soustrait pas les dénominateurs : mets d'abord les deux fractions au même dénominateur."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-t}}",
+							"label": "Mauvais choix",
+							"message": "Regarde le signe de la différence : elle est positive quand le premier nombre est le plus grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On met au même dénominateur : $a-b=\\dfrac{ {{eval:p*s}} }{ {{eval:q*s}} }-\\dfrac{ {{eval:r*q}} }{ {{eval:q*s}} }=\\dfrac{ {{eval:((p)*(s)-(r)*(q))}} }{ {{eval:q*s}} }$.",
+					"Fraction irréductible : $a-b={{eval:((p)*(s)-(r)*(q))/(q*s)}}$.",
+					"{{if:t==1|La différence est positive, donc $a>b$.|La différence est négative, donc $a<b$.}}"
+				]
+			},
+			"hint": "Calcule la différence, puis regarde son signe : que veut dire une différence négative ?"
+		},
+		{
+			"statement": "On compare $a=\\dfrac{ {{p}} }{ {{q}} }$ et $b={{eval:r/10;d}}$ par leur différence, écrite sous la forme d'une fraction irréductible.\n\n$$a-b=?$$\n\nOn en déduit que :\n\n```choix\nmelanger: non\n- $a<b$\n- $a>b$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3|6|7|9"
+				},
+				{
+					"name": "p",
+					"expression": "1..13"
+				},
+				{
+					"name": "r",
+					"expression": "1..19"
+				},
+				{
+					"name": "t",
+					"expression": "eval:max(min(((p)*(10)-(r)*(q)),1),0)"
+				}
+			],
+			"conditions": [
+				"((p)*(10)-(r)*(q)) != 0",
+				"gcd(p,q) == 1",
+				"mod(r,10) != 0",
+				"abs(p*10-r*q) < 7"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((p)*(10)-(r)*(q))/(q*10)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-((p)*(10)-(r)*(q))/(q*10)}}",
+							"label": "Ordre inversé",
+							"message": "Tu as calculé la différence dans l'autre sens : on demande le premier nombre moins le second."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-t}}",
+							"label": "Mauvais choix",
+							"message": "Regarde le signe de la différence : elle est positive quand le premier nombre est le plus grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On met au même dénominateur : $a-b=\\dfrac{ {{eval:p*10}} }{ {{eval:q*10}} }-\\dfrac{ {{eval:r*q}} }{ {{eval:q*10}} }=\\dfrac{ {{eval:((p)*(10)-(r)*(q))}} }{ {{eval:q*10}} }$.",
+					"Fraction irréductible : $a-b={{eval:((p)*(10)-(r)*(q))/(q*10)}}$.",
+					"{{if:t==1|La différence est positive, donc $a>b$.|La différence est négative, donc $a<b$.}}"
+				]
+			},
+			"hint": "Calcule la différence, puis regarde son signe : que veut dire une différence négative ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "9",
+				"p": "8",
+				"s": "6",
+				"d": "0",
+				"r": "5",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{18}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"q": "9",
+				"p": "8",
+				"s": "6",
+				"d": "0",
+				"r": "5",
+				"t": "1"
+			},
+			"answers": ["-\\frac{1}{18}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la différence dans l'autre sens : on demande le premier nombre moins le second."
+			}
+		},
+		{
+			"description": "Dénominateurs soustraits",
+			"variationIndex": 0,
+			"variables": {
+				"q": "9",
+				"p": "8",
+				"s": "6",
+				"d": "0",
+				"r": "5",
+				"t": "1"
+			},
+			"answers": ["\\dfrac{ 3 }{ 3 }", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne soustrait pas les dénominateurs : mets d'abord les deux fractions au même dénominateur."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {
+				"q": "9",
+				"p": "8",
+				"s": "6",
+				"d": "0",
+				"r": "5",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{18}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de la différence : elle est positive quand le premier nombre est le plus grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"p": "5",
+				"r": "7",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{70}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"p": "5",
+				"r": "7",
+				"t": "1"
+			},
+			"answers": ["-\\frac{1}{70}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la différence dans l'autre sens : on demande le premier nombre moins le second."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {
+				"q": "7",
+				"p": "5",
+				"r": "7",
+				"t": "1"
+			},
+			"answers": ["\\frac{1}{70}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe de la différence : elle est positive quand le premier nombre est le plus grand."
+			}
+		}
+	]
+}

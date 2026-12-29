@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Pourcentages > calculs de pourcentages",
+		"point": "2-490"
+	},
+	"title": "Retrouver le tout : cas 1",
+	"description": "La partie et sa proportion sont données.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un lycée, ${{k}}$ élèves sont internes, soit ${{p}}\\,\\%$ des élèves.\n\nLe lycée compte $?$ élèves.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "20..60"
+				},
+				{
+					"name": "T",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "p",
+					"expression": "5|10|15|20|25|30|35|40"
+				},
+				{
+					"name": "k",
+					"expression": "eval:T*p/100"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*p/100;d}}",
+							"label": "Pourcentage de la partie",
+							"message": "Tu as pris une proportion de la partie : le tout doit être plus grand que la partie."
+						},
+						{
+							"answer": "{{eval:T-k}}",
+							"label": "Les autres",
+							"message": "C'est le nombre des autres élèves : ajoute les internes."
+						},
+						{
+							"answer": "{{eval:k+100-p}}",
+							"label": "Pourcentage ajouté",
+							"message": "On n'ajoute pas un pourcentage à un nombre d'élèves."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tout $=\\dfrac{\\text{partie}}{\\text{proportion}}=\\dfrac{ {{k}} }{ {{eval:p/100;d}} }={{T}}$.",
+					"Vérification : ${{p}}\\,\\%$ de ${{T}}$ font ${{k}}$."
+				]
+			},
+			"hint": "Partie $=$ proportion $\\times$ tout. Tu connais la partie et la proportion : quelle opération redonne le tout ?"
+		},
+		{
+			"statement": "${{k}}$ films d'une médiathèque sont en anglais, soit les $\\dfrac{ {{a}} }{ {{b}} }$ des films.\n\nLa médiathèque possède $?$ films.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "5|7|8|9"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "20..60"
+				},
+				{
+					"name": "k",
+					"expression": "eval:a*m"
+				},
+				{
+					"name": "T",
+					"expression": "eval:b*m"
+				}
+			],
+			"conditions": ["a < b", "gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{T}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:k*a}} }{ {{b}} }",
+							"label": "Fraction de la partie",
+							"message": "Tu as pris une proportion de la partie : le tout doit être plus grand que la partie."
+						},
+						{
+							"answer": "{{eval:k*b}}",
+							"label": "Numérateur oublié",
+							"message": "Tu n'as utilisé que le dénominateur : à combien de parts correspond la partie ?"
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Une seule part",
+							"message": "Tu as calculé une seule part : combien de parts y a-t-il dans le tout ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ parts font ${{k}}$ films, donc une part fait $\\dfrac{ {{k}} }{ {{a}} }={{m}}$ films.",
+					"Le tout compte ${{b}}$ parts : ${{b}}\\times{{m}}={{T}}$."
+				]
+			},
+			"hint": "Partie $=$ proportion $\\times$ tout. Tu connais la partie et la proportion : quelle opération redonne le tout ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "40",
+				"p": "15",
+				"T": "800",
+				"k": "120"
+			},
+			"answers": ["800"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage de la partie",
+			"variationIndex": 0,
+			"variables": {
+				"m": "40",
+				"p": "15",
+				"T": "800",
+				"k": "120"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une proportion de la partie : le tout doit être plus grand que la partie."
+			}
+		},
+		{
+			"description": "Les autres",
+			"variationIndex": 0,
+			"variables": {
+				"m": "40",
+				"p": "15",
+				"T": "800",
+				"k": "120"
+			},
+			"answers": ["680"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre des autres élèves : ajoute les internes."
+			}
+		},
+		{
+			"description": "Pourcentage ajouté",
+			"variationIndex": 0,
+			"variables": {
+				"m": "40",
+				"p": "15",
+				"T": "800",
+				"k": "120"
+			},
+			"answers": ["205"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'ajoute pas un pourcentage à un nombre d'élèves."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "40",
+				"k": "120",
+				"T": "320"
+			},
+			"answers": ["320"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction de la partie",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "40",
+				"k": "120",
+				"T": "320"
+			},
+			"answers": ["\\dfrac{ 360 }{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris une proportion de la partie : le tout doit être plus grand que la partie."
+			}
+		},
+		{
+			"description": "Numérateur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "40",
+				"k": "120",
+				"T": "320"
+			},
+			"answers": ["960"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as utilisé que le dénominateur : à combien de parts correspond la partie ?"
+			}
+		},
+		{
+			"description": "Une seule part",
+			"variationIndex": 1,
+			"variables": {
+				"b": "8",
+				"a": "3",
+				"m": "40",
+				"k": "120",
+				"T": "320"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé une seule part : combien de parts y a-t-il dans le tout ?"
+			}
+		}
+	]
+}

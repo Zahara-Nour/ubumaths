@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-377"
+	},
+	"title": "Calculer une valeur après une évolution : cas 1",
+	"description": "Hausse en pourcentage.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un loyer de ${{V}}~\\unit{€}$ augmente de ${{t}}\\,\\%$.\n\nLe nouveau loyer est de $?~\\unit{€}$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..15"
+				},
+				{
+					"name": "V",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:V*(100+t)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V*t/100;d}}",
+							"label": "Montant du changement",
+							"message": "C'est seulement le montant du changement : on cherche la valeur d'arrivée."
+						},
+						{
+							"answer": "{{eval:V+t}}",
+							"label": "Pourcentage pris pour une quantité",
+							"message": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+						},
+						{
+							"answer": "{{eval:V*(10+t)/10}}",
+							"label": "Virgule mal placée",
+							"message": "Écris le pourcentage sous la forme d'un nombre décimal : il y a des centièmes, pas des dixièmes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{t}}\\,\\%$, c'est multiplier par $1+{{eval:t/100;d}}={{eval:1+t/100;d}}$.",
+					"${{V}}\\times{{eval:1+t/100;d}}={{eval:V*(100+t)/100;d}}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on la valeur de départ ?"
+		},
+		{
+			"statement": "Une association compte ${{V}}$ membres. En un an, ce nombre augmente de ${{t}}\\,\\%$.\n\nL'association compte alors $?$ membres.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..20"
+				},
+				{
+					"name": "V",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "t",
+					"expression": "15|20|25|30|35|40|45"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:V*(100+t)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:V*t/100;d}}",
+							"label": "Montant du changement",
+							"message": "C'est seulement le montant du changement : on cherche la valeur d'arrivée."
+						},
+						{
+							"answer": "{{eval:V+t}}",
+							"label": "Pourcentage pris pour une quantité",
+							"message": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+						},
+						{
+							"answer": "{{eval:V*(100-t)/100;d}}",
+							"label": "Sens inversé",
+							"message": "La valeur augmente : relis l'énoncé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{t}}\\,\\%$, c'est multiplier par $1+{{eval:t/100;d}}={{eval:1+t/100;d}}$.",
+					"${{V}}\\times{{eval:1+t/100;d}}={{eval:V*(100+t)/100;d}}$."
+				]
+			},
+			"hint": "Par quel nombre multiplie-t-on la valeur de départ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"t": "3",
+				"V": "700"
+			},
+			"answers": ["721"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Montant du changement",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"t": "3",
+				"V": "700"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement le montant du changement : on cherche la valeur d'arrivée."
+			}
+		},
+		{
+			"description": "Pourcentage pris pour une quantité",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"t": "3",
+				"V": "700"
+			},
+			"answers": ["703"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+			}
+		},
+		{
+			"description": "Virgule mal placée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "7",
+				"t": "3",
+				"V": "700"
+			},
+			"answers": ["910"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris le pourcentage sous la forme d'un nombre décimal : il y a des centièmes, pas des dixièmes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "35",
+				"V": "240"
+			},
+			"answers": ["324"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Montant du changement",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "35",
+				"V": "240"
+			},
+			"answers": ["84"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement le montant du changement : on cherche la valeur d'arrivée."
+			}
+		},
+		{
+			"description": "Pourcentage pris pour une quantité",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "35",
+				"V": "240"
+			},
+			"answers": ["275"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage n'est pas une quantité fixe : il se prend sur la valeur de départ."
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "12",
+				"t": "35",
+				"V": "240"
+			},
+			"answers": ["156"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur augmente : relis l'énoncé."
+			}
+		}
+	]
+}

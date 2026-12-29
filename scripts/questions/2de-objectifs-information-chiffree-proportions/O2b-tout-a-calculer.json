@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Représenter des données > effectifs et fréquences",
+		"point": "2-375"
+	},
+	"title": "Calculer une proportion en pourcentage : cas 2",
+	"description": "Le tout n'est pas donné.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans une classe, il y a ${{a}}$ filles et ${{b}}$ garçons.\n\nLes filles représentent $?\\,\\%$ de la classe.",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "a",
+					"expression": "6..35"
+				},
+				{
+					"name": "b",
+					"expression": "eval:T-a"
+				}
+			],
+			"conditions": ["b > 4", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*a/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:100*a}} }{ {{b}} }",
+							"label": "Partie sur partie",
+							"message": "Tu as divisé une partie par l'autre partie : calcule d'abord le total."
+						},
+						{
+							"answer": "{{eval:100*b/T;d}}",
+							"label": "Autre partie",
+							"message": "C'est le pourcentage de l'autre partie : relis la phrase à compléter."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Effectif recopié",
+							"message": "Tu as recopié une quantité : on cherche ce qu'elle représente sur cent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Nombre d'élèves de la classe : ${{a}}+{{b}}={{T}}$.",
+					"La proportion est $\\dfrac{ {{a}} }{ {{T}} }={{eval:a/T;d}}={{eval:100*a/T;d}}\\,\\%$."
+				]
+			},
+			"hint": "La proportion compare une partie au tout. Quel est le tout, ici ?"
+		},
+		{
+			"statement": "On mélange ${{a}}~\\unit{cL}$ de sirop et ${{b}}~\\unit{cL}$ d'eau.\n\nLe sirop représente $?\\,\\%$ de la boisson.",
+			"variables": [
+				{
+					"name": "T",
+					"expression": "20|25|50"
+				},
+				{
+					"name": "a",
+					"expression": "6..35"
+				},
+				{
+					"name": "b",
+					"expression": "eval:T-a"
+				}
+			],
+			"conditions": ["b > 4", "a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:100*a/T;d}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:100*a}} }{ {{b}} }",
+							"label": "Partie sur partie",
+							"message": "Tu as divisé une partie par l'autre partie : calcule d'abord le total."
+						},
+						{
+							"answer": "{{eval:100*b/T;d}}",
+							"label": "Autre partie",
+							"message": "C'est le pourcentage de l'autre partie : relis la phrase à compléter."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "Effectif recopié",
+							"message": "Tu as recopié une quantité : on cherche ce qu'elle représente sur cent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Volume de la boisson, en centilitres : ${{a}}+{{b}}={{T}}$.",
+					"La proportion est $\\dfrac{ {{a}} }{ {{T}} }={{eval:a/T;d}}={{eval:100*a/T;d}}\\,\\%$."
+				]
+			},
+			"hint": "La proportion compare une partie au tout. Quel est le tout, ici ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"T": "25",
+				"a": "11",
+				"b": "14"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie sur partie",
+			"variationIndex": 0,
+			"variables": {
+				"T": "25",
+				"a": "11",
+				"b": "14"
+			},
+			"answers": ["\\dfrac{ 1100 }{ 14 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé une partie par l'autre partie : calcule d'abord le total."
+			}
+		},
+		{
+			"description": "Autre partie",
+			"variationIndex": 0,
+			"variables": {
+				"T": "25",
+				"a": "11",
+				"b": "14"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage de l'autre partie : relis la phrase à compléter."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 0,
+			"variables": {
+				"T": "25",
+				"a": "11",
+				"b": "14"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié une quantité : on cherche ce qu'elle représente sur cent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"T": "50",
+				"a": "15",
+				"b": "35"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Partie sur partie",
+			"variationIndex": 1,
+			"variables": {
+				"T": "50",
+				"a": "15",
+				"b": "35"
+			},
+			"answers": ["\\dfrac{ 1500 }{ 35 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé une partie par l'autre partie : calcule d'abord le total."
+			}
+		},
+		{
+			"description": "Autre partie",
+			"variationIndex": 1,
+			"variables": {
+				"T": "50",
+				"a": "15",
+				"b": "35"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le pourcentage de l'autre partie : relis la phrase à compléter."
+			}
+		},
+		{
+			"description": "Effectif recopié",
+			"variationIndex": 1,
+			"variables": {
+				"T": "50",
+				"a": "15",
+				"b": "35"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié une quantité : on cherche ce qu'elle représente sur cent."
+			}
+		}
+	]
+}
