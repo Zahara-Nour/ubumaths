@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 20 faits
+status: 111 chapitres, 21 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -30,7 +30,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `1spe-suites`                       | 1_SPE  | Modéliser un phénomène discret : les suites                                                        | fait (#4760, 2026-12-28)                       | `1_SPE-suites` · `8a9cb8f3` · 2 classes               |
 | `1spe-derivation`                   | 1_SPE  | Mesurer une vitesse de variation : la dérivation                                                   | fait (#4762, 2026-12-28)                       | `1_SPE-derivation` · `ce84363c`                       |
 | `1spe-quantifier-le-hasard`         | 1_SPE  | Quantifier le hasard : les probabilités                                                            | fait (#4758, 2026-12-28)                       | `1_SPE-quantifier-le-hasard` · `c7546180` · 2 classes |
-| `1spe-trigonometrie`                | 1_SPE  | Prolonger la notion d'angle : la trigonométrie                                                     | objectifs-1spe-trigonometrie (2026-12-29)      | `1_SPE-trigonometrie` · `fe5096cf`                    |
+| `1spe-trigonometrie`                | 1_SPE  | Prolonger la notion d'angle : la trigonométrie                                                     | fait (#4827, 2026-12-29)                       | `1_SPE-trigonometrie` · `fe5096cf`                    |
 | `1spe-fonction-exponentielle`       | 1_SPE  | Modéliser un phénomène explosif : la fonction exponentielle                                        | fait (#4823, 2026-12-29)                       | `1_SPE-fonction-exponentielle` · `e1405a47`           |
 | `1spe-produit-scalaire`             | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              | objectifs-1spe-produit-scalaire (2026-12-29)   | `1_SPE-produit-scalaire` · `62cbc583`                 |
 | `1spe-geometrie-reperee`            | 1_SPE  | Calculer pour démontrer : la géométrie repérée                                                     | fait (#4828, 2026-12-29)                       | `1_SPE-geometrie-reperee` · `aa4c302c`                |
