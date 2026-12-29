@@ -13,7 +13,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 
 ## Règles
 
-1. **Au plus trois lots en cours**, tous niveaux confondus (comme les classiques ; `MAX_EN_COURS` dans
+1. **Au plus six lots en cours**, tous niveaux confondus (David, 2026-12-29 ; `MAX_EN_COURS` dans
    `scripts/objectifs/logique.ts`).
 2. **Un lot = un chantier** : sujet `objectifs-<lot>`, worktree `ubumaths-wt-objectifs-<lot>`, branche
    `feat/objectifs-<lot>`, journal `docs/wip/objectifs-<lot>-progress.md`.

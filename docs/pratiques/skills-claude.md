@@ -220,7 +220,7 @@ la session lit la section au début de l'étape, et y ajoute ses leçons en fin 
 ## `objectifs-chapitre` — les objectifs d'un chapitre et leurs questions
 
 `/objectifs-chapitre <niveau>` (ex. `1spe`) prend le prochain chapitre libre de l'année ; `/objectifs-chapitre
-1spe-derivation` prend celui-là. Pour en mener plusieurs de front, `pnpm objectifs lancer 1spe` ouvre jusqu'à trois
+1spe-derivation` prend celui-là. Pour en mener plusieurs de front, `pnpm objectifs lancer 1spe` ouvre jusqu'à six
 sessions, chacune sur son chapitre ; [`objectifs-lots.md`](../wip/objectifs-lots.md) dit qui fait quoi. La session
 refait pour un autre chapitre ce qui a été fait pour le second degré de 1re spé. Elle te soumet la liste des
 objectifs, puis leurs deux paquets de modèles (« M'entraîner » et « Me tester »), la relecture des modèles neufs,

@@ -30,8 +30,8 @@ export type Niveau = (typeof NIVEAUX)[number];
 
 // Constantes
 
-/** Comme les classiques : chaque session fait rédiger des modèles et attend des validations de David */
-export const MAX_EN_COURS = 3;
+/** Six sessions à la fois (David, 2026-12-29) : chacune fait rédiger des modèles et attend ses validations */
+export const MAX_EN_COURS = 6;
 export const PREFIXE_SUJET = 'objectifs-';
 export const NIVEAUX = ['6e', '5e', '4e', '3e', '2de', '1gen', '1spe', 'tcomp', 'tspe'] as const;
 
