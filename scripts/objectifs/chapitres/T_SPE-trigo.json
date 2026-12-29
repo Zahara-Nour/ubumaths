@@ -1,0 +1,777 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Modéliser un phénomène périodique : sinus et cosinus",
+		"id": "f5d83082-df19-423c-a660-ccfc4e3c8c0a"
+	},
+	"section": "Les exercices",
+	"objectifs": [
+		{
+			"content": "Passer d'un point du cercle trigonométrique au point de la courbe de sinus ou de cosinus",
+			"group_name": "Courbes, parité et période",
+			"entrainer": [
+				{
+					"templateId": "96b90f36-da1d-4d77-be73-ede6ee6420ed",
+					"modele": "Lier la courbe de sinus ou cosinus et le cercle"
+				},
+				{
+					"templateId": "74fd4de9-c7c3-4900-9f0e-0a2751202382",
+					"modele": "Passer du cercle à la courbe : cas 1"
+				},
+				{
+					"templateId": "612b3d66-339f-4745-9fcf-fc7869e268bc",
+					"modele": "Passer du cercle à la courbe : cas 2"
+				},
+				{
+					"templateId": "2891391f-7114-45f1-a021-ec3dec0b40e4",
+					"modele": "Passer du cercle à la courbe : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "74fd4de9-c7c3-4900-9f0e-0a2751202382",
+					"modele": "Passer du cercle à la courbe : cas 1"
+				},
+				{
+					"templateId": "612b3d66-339f-4745-9fcf-fc7869e268bc",
+					"modele": "Passer du cercle à la courbe : cas 2"
+				},
+				{
+					"templateId": "2891391f-7114-45f1-a021-ec3dec0b40e4",
+					"modele": "Passer du cercle à la courbe : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la courbe d'une fonction construite avec cos ou sin",
+			"group_name": "Courbes, parité et période",
+			"entrainer": [
+				{
+					"templateId": "7b4b149a-5a82-4aca-8b7f-7ef48d0ffd48",
+					"modele": "Reconnaître la courbe d'une fonction trigonométrique"
+				},
+				{
+					"templateId": "d4468188-2fbd-45f9-aa47-94829fa2072f",
+					"modele": "Reconnaître une courbe avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "7dd10ecd-097a-4f5b-800d-a50c0f66ee19",
+					"modele": "Reconnaître une courbe avec cos ou sin : cas 2"
+				},
+				{
+					"templateId": "58b6ea2b-5284-498e-a9ba-6ce282a09a63",
+					"modele": "Reconnaître une courbe avec cos ou sin : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d4468188-2fbd-45f9-aa47-94829fa2072f",
+					"modele": "Reconnaître une courbe avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "7dd10ecd-097a-4f5b-800d-a50c0f66ee19",
+					"modele": "Reconnaître une courbe avec cos ou sin : cas 2"
+				},
+				{
+					"templateId": "58b6ea2b-5284-498e-a9ba-6ce282a09a63",
+					"modele": "Reconnaître une courbe avec cos ou sin : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si une fonction qui contient cos ou sin est paire, impaire ou ni l'un ni l'autre",
+			"group_name": "Courbes, parité et période",
+			"entrainer": [
+				{
+					"templateId": "7eec7032-a49c-4662-a2af-73c9ef8f2f98",
+					"modele": "Parité des fonctions cosinus et sinus"
+				},
+				{
+					"templateId": "4c4d43dc-966d-4661-be5c-85272a3d73cf",
+					"modele": "Parité d'une fonction trigonométrique : calculer f(−x)"
+				},
+				{
+					"templateId": "6c16ace9-3c1e-44c8-aa77-61678bdd22c5",
+					"modele": "Trouver la parité d'une fonction avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "8937a3f0-4ac4-417d-9479-81fa0a2c8f49",
+					"modele": "Trouver la parité d'une fonction avec cos ou sin : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6c16ace9-3c1e-44c8-aa77-61678bdd22c5",
+					"modele": "Trouver la parité d'une fonction avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "8937a3f0-4ac4-417d-9479-81fa0a2c8f49",
+					"modele": "Trouver la parité d'une fonction avec cos ou sin : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître sur sa courbe si une fonction est paire, impaire ou ni l'un ni l'autre",
+			"group_name": "Courbes, parité et période",
+			"entrainer": [
+				{
+					"templateId": "18855802-b8e9-4fff-bfa8-256cc4d50c31",
+					"modele": "Lire la parité sur la courbe d'une fonction trigonométrique"
+				},
+				{
+					"templateId": "2d8bcc26-5e8b-4b9c-8a95-73ff118bc20f",
+					"modele": "Reconnaître la parité sur une courbe avec cos ou sin"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2d8bcc26-5e8b-4b9c-8a95-73ff118bc20f",
+					"modele": "Reconnaître la parité sur une courbe avec cos ou sin"
+				}
+			]
+		},
+		{
+			"content": "Lire la période d'une fonction sur sa courbe",
+			"group_name": "Courbes, parité et période",
+			"entrainer": [
+				{
+					"templateId": "5072030d-8036-4621-a92b-75df54d371f9",
+					"modele": "Lire la période sur la courbe d'une fonction trigonométrique"
+				},
+				{
+					"templateId": "9d452366-2967-4e17-9ced-0748c206c511",
+					"modele": "Lire une période sur une courbe : cas 1"
+				},
+				{
+					"templateId": "bfb98be2-b887-4756-ae24-ef05e13181e4",
+					"modele": "Lire une période sur une courbe : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9d452366-2967-4e17-9ced-0748c206c511",
+					"modele": "Lire une période sur une courbe : cas 1"
+				},
+				{
+					"templateId": "bfb98be2-b887-4756-ae24-ef05e13181e4",
+					"modele": "Lire une période sur une courbe : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la période d'une fonction comme cos(ax + b) ou sin(ax + b)",
+			"group_name": "Courbes, parité et période",
+			"entrainer": [
+				{
+					"templateId": "7df468d6-647c-4b59-9a6c-026a2279fd86",
+					"modele": "Période de x ↦ cos(ax + b) et x ↦ sin(ax + b)"
+				},
+				{
+					"templateId": "ffbcfb18-1757-4b2f-9d3b-8d5aecab20ec",
+					"modele": "Calculer une période : cas 1"
+				},
+				{
+					"templateId": "ea3d669b-1f38-4ede-815a-11ba27a6acdf",
+					"modele": "Calculer une période : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ffbcfb18-1757-4b2f-9d3b-8d5aecab20ec",
+					"modele": "Calculer une période : cas 1"
+				},
+				{
+					"templateId": "ea3d669b-1f38-4ede-815a-11ba27a6acdf",
+					"modele": "Calculer une période : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Utiliser la parité et la période pour trouver d'autres valeurs d'une fonction",
+			"group_name": "Courbes, parité et période",
+			"entrainer": [
+				{
+					"templateId": "2b25a807-7ae7-4cb8-90a2-e1ca1a5a73bf",
+					"modele": "Trouver d'autres valeurs avec la parité et la période : pas à pas"
+				},
+				{
+					"templateId": "9df5476d-84f7-4dd4-a60c-656318087b58",
+					"modele": "Trouver d'autres valeurs avec la parité et la période : cas 1"
+				},
+				{
+					"templateId": "809f00bd-641a-43b5-bf87-71bc46806556",
+					"modele": "Trouver d'autres valeurs avec la parité et la période : cas 2"
+				},
+				{
+					"templateId": "4a7584ff-2110-4757-8e08-0d7ee847837e",
+					"modele": "Trouver d'autres valeurs avec la parité et la période : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9df5476d-84f7-4dd4-a60c-656318087b58",
+					"modele": "Trouver d'autres valeurs avec la parité et la période : cas 1"
+				},
+				{
+					"templateId": "809f00bd-641a-43b5-bf87-71bc46806556",
+					"modele": "Trouver d'autres valeurs avec la parité et la période : cas 2"
+				},
+				{
+					"templateId": "4a7584ff-2110-4757-8e08-0d7ee847837e",
+					"modele": "Trouver d'autres valeurs avec la parité et la période : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation cos x = a ou sin x = a sur un intervalle",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "fece187e-691f-488b-84c6-d37c84173066",
+					"modele": "Résoudre cos x = a sur un tour (valeurs remarquables)"
+				},
+				{
+					"templateId": "afd9b3ff-c4ee-4061-ab99-7589aa1dc045",
+					"modele": "Résoudre sin x = a sur un tour (valeurs remarquables)"
+				},
+				{
+					"templateId": "99c772c0-3a0c-4f63-b01e-a7da4de812c4",
+					"modele": "Équations trigonométriques sans solution"
+				},
+				{
+					"templateId": "32696595-493b-4d81-bee2-d611e1abf84f",
+					"modele": "Reconnaître une équation sur le cercle trigonométrique"
+				},
+				{
+					"templateId": "f0f8d5e8-bb9a-487b-9046-e741ede76cc3",
+					"modele": "Résoudre cos x = a ou sin x = a sur un intervalle : cas 1"
+				},
+				{
+					"templateId": "5d016ebb-e321-4be2-88d4-c356ea06b558",
+					"modele": "Résoudre cos x = a ou sin x = a sur un intervalle : cas 2"
+				},
+				{
+					"templateId": "fd9770ad-8ca0-4edd-aa0d-cb3928f23b5c",
+					"modele": "Résoudre cos x = a ou sin x = a sur un intervalle : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f0f8d5e8-bb9a-487b-9046-e741ede76cc3",
+					"modele": "Résoudre cos x = a ou sin x = a sur un intervalle : cas 1"
+				},
+				{
+					"templateId": "5d016ebb-e321-4be2-88d4-c356ea06b558",
+					"modele": "Résoudre cos x = a ou sin x = a sur un intervalle : cas 2"
+				},
+				{
+					"templateId": "fd9770ad-8ca0-4edd-aa0d-cb3928f23b5c",
+					"modele": "Résoudre cos x = a ou sin x = a sur un intervalle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver toutes les solutions réelles d'une équation cos x = a ou sin x = a",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "4314e62e-6357-4374-856d-69dd36883851",
+					"modele": "Résoudre cos x = a ou sin x = a dans ℝ"
+				},
+				{
+					"templateId": "aefd35c3-6793-4dff-a18f-baeabea1d731",
+					"modele": "Résoudre cos x = a ou sin x = a dans ℝ : cas 1"
+				},
+				{
+					"templateId": "5bdb2058-08b5-4103-9af2-f9b6508a1cd5",
+					"modele": "Résoudre cos x = a ou sin x = a dans ℝ : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "aefd35c3-6793-4dff-a18f-baeabea1d731",
+					"modele": "Résoudre cos x = a ou sin x = a dans ℝ : cas 1"
+				},
+				{
+					"templateId": "5bdb2058-08b5-4103-9af2-f9b6508a1cd5",
+					"modele": "Résoudre cos x = a ou sin x = a dans ℝ : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation comme cos(2x) = a ou sin(2x) = a sur un intervalle",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "42f091c1-35f2-47e4-8fb3-e38c1bbf0dfd",
+					"modele": "Résoudre cos(2x) = a ou sin(2x) = a sur un intervalle"
+				},
+				{
+					"templateId": "ca0871cc-53e8-44d9-a15d-fee1b9d6a0da",
+					"modele": "Résoudre une équation comme cos(2x) = a : cas 1"
+				},
+				{
+					"templateId": "1bcb41bc-0f9b-4be3-beda-33441a58e3be",
+					"modele": "Résoudre une équation comme cos(2x) = a : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ca0871cc-53e8-44d9-a15d-fee1b9d6a0da",
+					"modele": "Résoudre une équation comme cos(2x) = a : cas 1"
+				},
+				{
+					"templateId": "1bcb41bc-0f9b-4be3-beda-33441a58e3be",
+					"modele": "Résoudre une équation comme cos(2x) = a : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation du second degré en cos x ou en sin x",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "6adcf0c2-4cea-4eb6-9695-b7f6cb0c3a55",
+					"modele": "Résoudre une équation du second degré en cos x ou en sin x : pas à pas"
+				},
+				{
+					"templateId": "0e3d3b9f-4590-4bb8-abfc-f984d2d45301",
+					"modele": "Résoudre une équation du second degré en cos x ou en sin x : cas 1"
+				},
+				{
+					"templateId": "8081be01-dbdc-49e2-8078-2d64bffddc43",
+					"modele": "Résoudre une équation du second degré en cos x ou en sin x : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "0e3d3b9f-4590-4bb8-abfc-f984d2d45301",
+					"modele": "Résoudre une équation du second degré en cos x ou en sin x : cas 1"
+				},
+				{
+					"templateId": "8081be01-dbdc-49e2-8078-2d64bffddc43",
+					"modele": "Résoudre une équation du second degré en cos x ou en sin x : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme cos x ≤ a sur un intervalle",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "463f483e-51e1-49f9-a347-2e33bdef954a",
+					"modele": "Résoudre cos x ≥ a ou cos x < a sur un tour"
+				},
+				{
+					"templateId": "9c7fb7cf-42b3-462e-9a8b-4c4cd8f37278",
+					"modele": "Résoudre cos x ⩽ a ou sin x ⩾ a entre −π et π (bornes comprises)"
+				},
+				{
+					"templateId": "7d552757-61db-493a-a846-7d2cdc0ec631",
+					"modele": "Reconnaître une inéquation sur le cercle trigonométrique"
+				},
+				{
+					"templateId": "5da076b9-d37a-4af1-b807-e598fa7d9ab8",
+					"modele": "Résoudre une inéquation avec cos : cas 1"
+				},
+				{
+					"templateId": "b168bbbb-0078-4beb-9779-99b45aa9696d",
+					"modele": "Résoudre une inéquation avec cos : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5da076b9-d37a-4af1-b807-e598fa7d9ab8",
+					"modele": "Résoudre une inéquation avec cos : cas 1"
+				},
+				{
+					"templateId": "b168bbbb-0078-4beb-9779-99b45aa9696d",
+					"modele": "Résoudre une inéquation avec cos : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation comme sin x ≤ a sur un intervalle",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "fccd570b-6e51-4fef-88f9-fa7e61a5c673",
+					"modele": "Résoudre sin x > a sur un tour"
+				},
+				{
+					"templateId": "9c7fb7cf-42b3-462e-9a8b-4c4cd8f37278",
+					"modele": "Résoudre cos x ⩽ a ou sin x ⩾ a entre −π et π (bornes comprises)"
+				},
+				{
+					"templateId": "7d552757-61db-493a-a846-7d2cdc0ec631",
+					"modele": "Reconnaître une inéquation sur le cercle trigonométrique"
+				},
+				{
+					"templateId": "03e178c5-1bfb-41dd-a082-9224e5732330",
+					"modele": "Résoudre une inéquation avec sin : cas 1"
+				},
+				{
+					"templateId": "e2710069-a48c-493f-b2f5-0d883df00abc",
+					"modele": "Résoudre une inéquation avec sin : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "03e178c5-1bfb-41dd-a082-9224e5732330",
+					"modele": "Résoudre une inéquation avec sin : cas 1"
+				},
+				{
+					"templateId": "e2710069-a48c-493f-b2f5-0d883df00abc",
+					"modele": "Résoudre une inéquation avec sin : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le signe d'une expression comme 2 cos x − 1 sur un intervalle",
+			"group_name": "Résoudre une équation ou une inéquation",
+			"entrainer": [
+				{
+					"templateId": "0c57d823-9951-46e3-aa1a-bcb52cbe1266",
+					"modele": "Trouver le signe d'une expression avec cos ou sin : pas à pas"
+				},
+				{
+					"templateId": "34bcae63-08d7-44ea-9cd9-3e3e7f8d1fbf",
+					"modele": "Trouver le signe d'une expression avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "1ef8d8dd-b3d3-4085-8c63-7cc75e94fe81",
+					"modele": "Trouver le signe d'une expression avec cos ou sin : cas 2"
+				},
+				{
+					"templateId": "ecb34b9d-ef9d-490d-a3c0-65f0962c2693",
+					"modele": "Trouver le signe d'une expression avec cos ou sin : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "34bcae63-08d7-44ea-9cd9-3e3e7f8d1fbf",
+					"modele": "Trouver le signe d'une expression avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "1ef8d8dd-b3d3-4085-8c63-7cc75e94fe81",
+					"modele": "Trouver le signe d'une expression avec cos ou sin : cas 2"
+				},
+				{
+					"templateId": "ecb34b9d-ef9d-490d-a3c0-65f0962c2693",
+					"modele": "Trouver le signe d'une expression avec cos ou sin : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dériver une somme, un produit ou un quotient qui contient cos x ou sin x",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "0a2d3681-eb19-43db-89e9-762c406d9db4",
+					"modele": "Dériver une fonction construite avec cos et sin"
+				},
+				{
+					"templateId": "b8fefd26-8c19-4492-b92d-ef448deaefa7",
+					"modele": "Dériver une fonction qui contient cos x ou sin x : cas 1"
+				},
+				{
+					"templateId": "7e3e9f94-362a-4bce-9efc-fe530be8346b",
+					"modele": "Dériver une fonction qui contient cos x ou sin x : cas 2"
+				},
+				{
+					"templateId": "c823c5fe-5e81-4df0-9477-70c6eec574ad",
+					"modele": "Dériver une fonction qui contient cos x ou sin x : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b8fefd26-8c19-4492-b92d-ef448deaefa7",
+					"modele": "Dériver une fonction qui contient cos x ou sin x : cas 1"
+				},
+				{
+					"templateId": "7e3e9f94-362a-4bce-9efc-fe530be8346b",
+					"modele": "Dériver une fonction qui contient cos x ou sin x : cas 2"
+				},
+				{
+					"templateId": "c823c5fe-5e81-4df0-9477-70c6eec574ad",
+					"modele": "Dériver une fonction qui contient cos x ou sin x : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dériver une fonction de la forme cos(u(x)) ou sin(u(x))",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "a321dffc-8c50-4bdc-909d-c1036467e27a",
+					"modele": "Dériver une fonction de la forme cos(u(x)) ou sin(u(x)) : cas 1"
+				},
+				{
+					"templateId": "6ccd9d3e-6d49-4175-b584-1fdbe28f18fa",
+					"modele": "Dériver une fonction de la forme cos(u(x)) ou sin(u(x)) : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a321dffc-8c50-4bdc-909d-c1036467e27a",
+					"modele": "Dériver une fonction de la forme cos(u(x)) ou sin(u(x)) : cas 1"
+				},
+				{
+					"templateId": "6ccd9d3e-6d49-4175-b584-1fdbe28f18fa",
+					"modele": "Dériver une fonction de la forme cos(u(x)) ou sin(u(x)) : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'équation d'une tangente à la courbe d'une fonction qui contient cos ou sin",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "d18f4ec3-7572-4ccd-8f42-ae695ba659a3",
+					"modele": "Trouver l'équation d'une tangente à une courbe avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "432b209e-3b26-4181-9d40-76eba7642e8a",
+					"modele": "Trouver l'équation d'une tangente à une courbe avec cos ou sin : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d18f4ec3-7572-4ccd-8f42-ae695ba659a3",
+					"modele": "Trouver l'équation d'une tangente à une courbe avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "432b209e-3b26-4181-9d40-76eba7642e8a",
+					"modele": "Trouver l'équation d'une tangente à une courbe avec cos ou sin : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations d'une fonction qui contient cos ou sin",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "77b5e06d-1040-49ca-b8a4-f524ab0448ac",
+					"modele": "Variations de cos et sin entre −π et π"
+				},
+				{
+					"templateId": "7026a36a-dc96-4d46-8c39-950220a60f82",
+					"modele": "Étudier les variations d'une fonction avec cos ou sin"
+				},
+				{
+					"templateId": "7c42d538-e7fd-45d9-aa37-2bd260e0af6e",
+					"modele": "Dresser le tableau de variations d'une fonction avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "ba347292-da01-46c8-92c9-763066866050",
+					"modele": "Dresser le tableau de variations d'une fonction avec cos ou sin : cas 2"
+				},
+				{
+					"templateId": "da42f535-abde-4b3c-a676-8c3f6ee62a6a",
+					"modele": "Dresser le tableau de variations d'une fonction avec cos ou sin : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7c42d538-e7fd-45d9-aa37-2bd260e0af6e",
+					"modele": "Dresser le tableau de variations d'une fonction avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "ba347292-da01-46c8-92c9-763066866050",
+					"modele": "Dresser le tableau de variations d'une fonction avec cos ou sin : cas 2"
+				},
+				{
+					"templateId": "da42f535-abde-4b3c-a676-8c3f6ee62a6a",
+					"modele": "Dresser le tableau de variations d'une fonction avec cos ou sin : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver le maximum ou le minimum d'une fonction qui contient cos ou sin",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "cac2d6ed-c215-4e58-aaeb-1b314476f41d",
+					"modele": "Optimum d'une fonction avec cos ou sin"
+				},
+				{
+					"templateId": "f96d3e43-ada2-48e5-a6a8-dc2482a4b650",
+					"modele": "Lire un maximum ou un minimum sur une courbe"
+				},
+				{
+					"templateId": "7cbeadf2-b953-4188-bca3-1b7994f620c8",
+					"modele": "Trouver le maximum ou le minimum d'une fonction avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "e0c5ea75-8f2c-49f7-b8bf-18de9a142897",
+					"modele": "Trouver le maximum ou le minimum d'une fonction avec cos ou sin : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7cbeadf2-b953-4188-bca3-1b7994f620c8",
+					"modele": "Trouver le maximum ou le minimum d'une fonction avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "e0c5ea75-8f2c-49f7-b8bf-18de9a142897",
+					"modele": "Trouver le maximum ou le minimum d'une fonction avec cos ou sin : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Étudier la convexité d'une fonction qui contient cos ou sin",
+			"group_name": "Dériver et étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "4e03102f-7b1c-4466-a575-b55fcedc0d0d",
+					"modele": "Étudier la convexité d'une fonction avec cos ou sin : calculer f″"
+				},
+				{
+					"templateId": "fcaa1b50-034c-4e4d-9686-03174a85cf37",
+					"modele": "Étudier la convexité d'une fonction avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "e095ec6b-8c07-4880-81bf-0e31aa947ab3",
+					"modele": "Étudier la convexité d'une fonction avec cos ou sin : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "fcaa1b50-034c-4e4d-9686-03174a85cf37",
+					"modele": "Étudier la convexité d'une fonction avec cos ou sin : cas 1"
+				},
+				{
+					"templateId": "e095ec6b-8c07-4880-81bf-0e31aa947ab3",
+					"modele": "Étudier la convexité d'une fonction avec cos ou sin : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Exprimer une longueur ou une aire en fonction d'un angle",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "bbedf99c-3f17-4b4a-9240-48c2f7649bbd",
+					"modele": "Exprimer une longueur ou une aire en fonction d'un angle : cas 1"
+				},
+				{
+					"templateId": "8f221c98-c477-429a-8a2b-72246296e4f9",
+					"modele": "Exprimer une longueur ou une aire en fonction d'un angle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bbedf99c-3f17-4b4a-9240-48c2f7649bbd",
+					"modele": "Exprimer une longueur ou une aire en fonction d'un angle : cas 1"
+				},
+				{
+					"templateId": "8f221c98-c477-429a-8a2b-72246296e4f9",
+					"modele": "Exprimer une longueur ou une aire en fonction d'un angle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'angle qui rend une longueur ou une aire maximale ou minimale",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "3633f315-c671-4648-8539-c8cfe32ed385",
+					"modele": "Problème : trapèze d'aire maximale dans un demi-cercle"
+				},
+				{
+					"templateId": "72e435d5-baa6-43ed-b4c6-b839eb98bc1d",
+					"modele": "Trouver l'angle qui rend une grandeur maximale ou minimale : cas 1"
+				},
+				{
+					"templateId": "3bb12113-6bb8-4c7d-bc87-7cdec823ca67",
+					"modele": "Trouver l'angle qui rend une grandeur maximale ou minimale : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "72e435d5-baa6-43ed-b4c6-b839eb98bc1d",
+					"modele": "Trouver l'angle qui rend une grandeur maximale ou minimale : cas 1"
+				},
+				{
+					"templateId": "3bb12113-6bb8-4c7d-bc87-7cdec823ca67",
+					"modele": "Trouver l'angle qui rend une grandeur maximale ou minimale : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la période, le maximum et le minimum d'un phénomène périodique dont la formule est donnée",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "139d80f0-18e5-463d-8cfd-11aa698162d1",
+					"modele": "Problème : modéliser un phénomène périodique"
+				},
+				{
+					"templateId": "7f6b9bdc-d318-41f1-a661-dce1ea592d4b",
+					"modele": "Trouver la période, le maximum et le minimum d'un phénomène périodique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7f6b9bdc-d318-41f1-a661-dce1ea592d4b",
+					"modele": "Trouver la période, le maximum et le minimum d'un phénomène périodique"
+				}
+			]
+		},
+		{
+			"content": "Trouver à quels instants un phénomène périodique atteint ou dépasse une valeur",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "139d80f0-18e5-463d-8cfd-11aa698162d1",
+					"modele": "Problème : modéliser un phénomène périodique"
+				},
+				{
+					"templateId": "b1df34fc-f638-47df-b9df-20e6bc4d0cd5",
+					"modele": "Trouver à quels instants un phénomène périodique atteint ou dépasse une valeur : cas 1"
+				},
+				{
+					"templateId": "603237da-43cf-4454-9f76-9f93a6575c11",
+					"modele": "Trouver à quels instants un phénomène périodique atteint ou dépasse une valeur : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b1df34fc-f638-47df-b9df-20e6bc4d0cd5",
+					"modele": "Trouver à quels instants un phénomène périodique atteint ou dépasse une valeur : cas 1"
+				},
+				{
+					"templateId": "603237da-43cf-4454-9f76-9f93a6575c11",
+					"modele": "Trouver à quels instants un phénomène périodique atteint ou dépasse une valeur : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la formule d'un phénomène périodique à partir de son maximum, de son minimum et de sa période",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "d3dbbb6f-3b32-4121-a71c-780191399b04",
+					"modele": "Trouver la formule d'un phénomène périodique : pas à pas"
+				},
+				{
+					"templateId": "9e943152-af37-4e6f-aa8e-b0a0552a7c89",
+					"modele": "Trouver la formule d'un phénomène périodique : cas 1"
+				},
+				{
+					"templateId": "10ced2d0-dcb6-4d27-98db-f79fb9c4e8a4",
+					"modele": "Trouver la formule d'un phénomène périodique : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9e943152-af37-4e6f-aa8e-b0a0552a7c89",
+					"modele": "Trouver la formule d'un phénomène périodique : cas 1"
+				},
+				{
+					"templateId": "10ced2d0-dcb6-4d27-98db-f79fb9c4e8a4",
+					"modele": "Trouver la formule d'un phénomène périodique : cas 2"
+				}
+			]
+		}
+	]
+}

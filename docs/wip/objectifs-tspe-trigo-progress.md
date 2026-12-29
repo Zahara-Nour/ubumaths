@@ -8,17 +8,15 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 
 ## Reprendre ici
 
-- **État** : 25 objectifs et quatre groupes de paquets validés (2026-12-29) ; les 60 modèles neufs sont en prod, en
-  brouillon, rangés et tagués (#4807, migration `20261229100738` appliquée, vérifié en base).
-- **Prochaine action** : après la publication (vérifier 60 publiés en base), étape 4 : générer
-  `scripts/objectifs/chapitres/T_SPE-trigo.json` depuis les paquets validés, simuler, PR.
-- **En attente de David** : relecture validée le 2026-12-29 (aucun « À revoir ») ; publication des quatre lots
-  `scripts/questions/tspe-objectifs-trigo-{courbes,resoudre,etudier,problemes}` par `publier-lot.ts --publier`,
-  simulation verte (17 + 18 + 15 + 10). Lui demander ensuite : ajouter ou non un coup de pouce aux modèles publiés
-  qui n'en ont pas.
+- **État** : 25 objectifs, 60 modèles neufs relus et publiés (2026-12-29). Fichier
+  `scripts/objectifs/chapitres/T_SPE-trigo.json` écrit, simulation verte (25 objectifs, 84 modèles).
+- **Prochaine action** : après l'écriture par David, vérifier en base (nombre, groupes, ordre, section, 0 non publié) et
+  relancer la simulation (« conformes ») ; puis étape 5, les séries en double.
+- **En attente de David** : écriture des objectifs (`creer-objectifs-chapitre.ts --publier`, depuis le dépôt principal).
+  Ensuite, une question à la fois : séries à retirer (voir étape 5) ; coup de pouce ou non aux modèles publiés sans.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
-- **Worktree** : aucun (retiré après #4807) ; en ouvrir un pour la suite.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-trigo`, branche `feat/objectifs-tspe-trigo-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -208,3 +206,14 @@ n-ième, « Pour aller plus loin »), `eeb72d3a` (déjà dans un objectif du cha
 
 Coups de pouce : aucun des modèles publiés des groupes 1 à 3 n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
 `139d80f0` et deux variations de `f52b93c4` en ont. À proposer à David avec la relecture.
+
+## Étape 5 : séries à retirer (à proposer à David, rien n'est validé)
+
+Modèles de chaque série déjà dans au moins un objectif :
+
+- Courbes et cercle trigonométrique · Applications (`47479c88`) : 3 sur 4, hors « Lire une image sur une courbe ».
+- Parité et périodicité · Applications (`bebd92f9`) : 5 sur 5.
+- Dérivées et variations · Applications (`92908ac9`) : 3 sur 4, hors « Dérivée d'une composée » (`f52b93c4`).
+- Équations · Applications (`f3577bb5`) : 6 sur 6.
+- Inéquations · Applications (`76d80a0b`) : 4 sur 4.
+- Étudier une fonction trigonométrique · Problèmes (`6b0d0d16`) : 3 sur 3.
