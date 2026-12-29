@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste des 27 objectifs validée (étape 1).
-- **Prochaine action** : après validation du groupe 5, proposer les paquets du groupe 6, « Ensembles de points et problèmes ».
-- **En attente de David** : valider les paquets du groupe 5, « Angles, longueurs et aires » (étape 2).
+- **Prochaine action** : après validation du groupe 6, étape 3 : écrire les modèles du groupe 1 (couvrir-un-niveau.md § 5 à 8).
+- **En attente de David** : valider les paquets du groupe 6, « Ensembles de points et problèmes » (étape 2).
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -168,7 +168,7 @@ Préparation de Tle spé : ne pas le modifier.
     - M'entraîner : `31af88ed`.
     - Me tester, à créer : avec des coordonnées ; avec la relation de Chasles.
 
-**Angles, longueurs et aires : PROPOSÉ le 2026-12-29, en attente de validation.** 9 modèles à créer. `f7c15433` sert aussi à une
+**Angles, longueurs et aires : validé par David le 2026-12-29.** 9 modèles à créer. `f7c15433` sert aussi à une
 série Préparation de Tle spé : ne pas le modifier.
 
 18. Longueur dans un triangle quelconque
@@ -187,3 +187,22 @@ série Préparation de Tle spé : ne pas le modifier.
     - M'entraîner : `78573563`.
     - Me tester, à créer, même question et mêmes quatre choix (Al-Kashi pour une longueur, Al-Kashi pour un angle, produit
       scalaire avec des coordonnées, triangle rectangle) : données sans figure ; données lues sur une figure.
+
+**Ensembles de points et problèmes : PROPOSÉ le 2026-12-29, en attente de validation.** 10 modèles à créer (61 en tout pour le
+chapitre). Les modèles repris ne servent que dans ce chapitre.
+
+23. Calculer MA·MB à l'aide du milieu de [AB]
+    - M'entraîner : `1a9dabc1` ; à créer : un modèle pas à pas.
+    - Me tester, à créer : un seul modèle, MI et AB donnés, résultat positif, négatif ou nul.
+24. Ensemble des points M tels que MA·MB = 0
+    - M'entraîner : `044a3ae3`.
+    - Me tester, à créer : reconnaître l'ensemble parmi des choix ; donner son centre et son rayon avec des coordonnées.
+25. Ensemble des points M tels que MA·MB = k
+    - M'entraîner : `a6f0ca3f`.
+    - Me tester, à créer : nature de l'ensemble selon k (cercle, un seul point, vide), mêmes choix ; centre et rayon.
+26. Travail d'une force
+    - M'entraîner : `04fd3737`.
+    - Me tester, à créer : force et angle, travail moteur ou résistant ; force et déplacement donnés par leurs coordonnées.
+27. Problème concret
+    - M'entraîner : `4df68d0d`.
+    - Me tester, à créer : trouver une longueur ; trouver un angle.
