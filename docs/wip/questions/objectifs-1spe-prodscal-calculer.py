@@ -1,6 +1,6 @@
 """Écrit les 16 modèles neufs des objectifs « Calculer un produit scalaire » (1 à 6), 1re spé.
 
-Paquets validés par David le 2026-12-29 : docs/wip/objectifs-1spe-produit-scalaire-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-29 : docs/archive/wip/objectifs-1spe-produit-scalaire-progress.md, « Étape 2 ».
 Le titre ne dit pas le cas, la description si.
 
 Usage : python3 docs/wip/questions/objectifs-1spe-prodscal-calculer.py scripts/questions/1spe-objectifs-produit-scalaire-calculer

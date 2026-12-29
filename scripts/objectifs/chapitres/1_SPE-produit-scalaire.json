@@ -1,0 +1,863 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Calculer angles et longueurs dans tout triangle : le produit scalaire",
+		"id": "62cbc583-86ab-46a9-8d85-83194574a28c"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "0d8b9d14-1051-4b6e-8c1a-e48e49230492",
+			"titre": "1ère Spé · Projection et cosinus · Applications"
+		},
+		{
+			"id": "6db1e7dc-f158-423c-b1e4-37b3e10857a1",
+			"titre": "1ère Spé · Coordonnées en base orthonormée · Applications"
+		},
+		{
+			"id": "6479a5ab-0e65-4fb4-9160-55bf975b00a1",
+			"titre": "1ère Spé · Bilinéarité et symétrie · Applications"
+		},
+		{
+			"id": "a710bb5d-ed4f-43e0-9f3f-1a470a5e87e7",
+			"titre": "1ère Spé · Orthogonalité · Applications"
+		},
+		{
+			"id": "43e9b3db-4e0b-4979-983f-1e70c7dbac21",
+			"titre": "1ère Spé · Carré scalaire et normes · Applications"
+		},
+		{
+			"id": "265f7f39-38d9-4ae1-b01f-c131cddb505b",
+			"titre": "1ère Spé · Choisir la méthode de calcul · Applications"
+		},
+		{
+			"id": "5dfb461b-e845-4631-a266-5ad87bb929d2",
+			"titre": "1ère Spé · Al-Kashi et calcul d'angles · Applications"
+		},
+		{
+			"id": "c69bec9e-6fac-4a21-80d9-118c20ebc080",
+			"titre": "1ère Spé · Lieux de points · Applications"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Calculer un produit scalaire avec un projeté orthogonal",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "9c7f7ef0-8491-4ce9-a52c-80bcf907845f",
+					"modele": "Produit scalaire par projection orthogonale"
+				},
+				{
+					"templateId": "b4a813ae-47d2-46bf-97f5-2a011cb3f67e",
+					"modele": "Produit scalaire par projection sur une figure graduée"
+				},
+				{
+					"templateId": "9149b3a4-de58-478d-b11d-2ce15eba8df9",
+					"modele": "Calculer un produit scalaire avec un projeté orthogonal : cas 1"
+				},
+				{
+					"templateId": "dbacc9f2-8ec3-4394-9429-f56ec1e5544a",
+					"modele": "Calculer un produit scalaire avec un projeté orthogonal : cas 2"
+				},
+				{
+					"templateId": "943d01c0-4661-4777-a24f-7f412a2df9ab",
+					"modele": "Calculer un produit scalaire avec un projeté orthogonal : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9149b3a4-de58-478d-b11d-2ce15eba8df9",
+					"modele": "Calculer un produit scalaire avec un projeté orthogonal : cas 1"
+				},
+				{
+					"templateId": "dbacc9f2-8ec3-4394-9429-f56ec1e5544a",
+					"modele": "Calculer un produit scalaire avec un projeté orthogonal : cas 2"
+				},
+				{
+					"templateId": "943d01c0-4661-4777-a24f-7f412a2df9ab",
+					"modele": "Calculer un produit scalaire avec un projeté orthogonal : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire avec des longueurs et un angle",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "ba8ae428-e22b-4b01-b3d7-9d42af96a6c3",
+					"modele": "Produit scalaire avec les normes et l'angle"
+				},
+				{
+					"templateId": "f114cc04-91c1-45e7-ab55-5c51340ec1e9",
+					"modele": "Produit scalaire dans un parallélogramme"
+				},
+				{
+					"templateId": "02789aaf-471e-4a01-a0b5-cd14a46047fe",
+					"modele": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 1"
+				},
+				{
+					"templateId": "68beeaa4-0367-4bd7-9604-f4d71aab2b6e",
+					"modele": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 2"
+				},
+				{
+					"templateId": "823878b8-ad7a-4c70-8cdd-83db5a7a8c6b",
+					"modele": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "02789aaf-471e-4a01-a0b5-cd14a46047fe",
+					"modele": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 1"
+				},
+				{
+					"templateId": "68beeaa4-0367-4bd7-9604-f4d71aab2b6e",
+					"modele": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 2"
+				},
+				{
+					"templateId": "823878b8-ad7a-4c70-8cdd-83db5a7a8c6b",
+					"modele": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire sur un quadrillage",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "e25be0a4-332a-466d-9972-3bcfd51fff4d",
+					"modele": "Produit scalaire sur un quadrillage"
+				},
+				{
+					"templateId": "b59ec561-15df-45d1-ab20-3389c65407a0",
+					"modele": "Calculer un produit scalaire sur un quadrillage : cas 1"
+				},
+				{
+					"templateId": "ec89a2e9-5dca-4551-b7f0-dc0fb853de32",
+					"modele": "Calculer un produit scalaire sur un quadrillage : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b59ec561-15df-45d1-ab20-3389c65407a0",
+					"modele": "Calculer un produit scalaire sur un quadrillage : cas 1"
+				},
+				{
+					"templateId": "ec89a2e9-5dca-4551-b7f0-dc0fb853de32",
+					"modele": "Calculer un produit scalaire sur un quadrillage : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire dans une figure usuelle (carré, rectangle, triangle équilatéral, parallélogramme)",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "b73923a1-ed5a-49b0-ba69-6e389e28cec3",
+					"modele": "Choisir la méthode dans une figure usuelle"
+				},
+				{
+					"templateId": "af1c0d34-c64c-46bb-a7af-4e9e1c2dc134",
+					"modele": "Calculer un produit scalaire dans une figure usuelle : cas 1"
+				},
+				{
+					"templateId": "63b782de-d7f4-4dee-ac1f-cbfb0d14cf71",
+					"modele": "Calculer un produit scalaire dans une figure usuelle : cas 2"
+				},
+				{
+					"templateId": "3f6f2721-0fb2-4552-b8b5-4a6295f408e3",
+					"modele": "Calculer un produit scalaire dans une figure usuelle : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "af1c0d34-c64c-46bb-a7af-4e9e1c2dc134",
+					"modele": "Calculer un produit scalaire dans une figure usuelle : cas 1"
+				},
+				{
+					"templateId": "63b782de-d7f4-4dee-ac1f-cbfb0d14cf71",
+					"modele": "Calculer un produit scalaire dans une figure usuelle : cas 2"
+				},
+				{
+					"templateId": "3f6f2721-0fb2-4552-b8b5-4a6295f408e3",
+					"modele": "Calculer un produit scalaire dans une figure usuelle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Donner le signe d'un produit scalaire",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "2459c177-aa53-4f92-9fab-33e3f4d46f05",
+					"modele": "Cours : le signe du produit scalaire"
+				},
+				{
+					"templateId": "a8eba415-d94b-4309-a656-bd2a4f90c0ae",
+					"modele": "Donner le signe d'un produit scalaire : pas à pas"
+				},
+				{
+					"templateId": "a4d27170-aade-4a38-ba2f-9e5544b0f0a8",
+					"modele": "Donner le signe d'un produit scalaire : cas 1"
+				},
+				{
+					"templateId": "eb3fd590-b920-4a01-9c5e-fb9d4326f545",
+					"modele": "Donner le signe d'un produit scalaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a4d27170-aade-4a38-ba2f-9e5544b0f0a8",
+					"modele": "Donner le signe d'un produit scalaire : cas 1"
+				},
+				{
+					"templateId": "eb3fd590-b920-4a01-9c5e-fb9d4326f545",
+					"modele": "Donner le signe d'un produit scalaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir l'expression du produit scalaire adaptée aux données",
+			"group_name": "Calculer un produit scalaire",
+			"entrainer": [
+				{
+					"templateId": "99cc647a-0d0c-4f85-9f20-dff3f81955f0",
+					"modele": "Méthode : choisir l'expression du produit scalaire"
+				},
+				{
+					"templateId": "e6fe8762-e3b6-4754-bf56-c116cc41de1e",
+					"modele": "Choisir l'expression du produit scalaire dans le plan : cas 1"
+				},
+				{
+					"templateId": "c58bbad1-2327-4631-a0ae-a239428577e2",
+					"modele": "Choisir l'expression du produit scalaire dans le plan : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e6fe8762-e3b6-4754-bf56-c116cc41de1e",
+					"modele": "Choisir l'expression du produit scalaire dans le plan : cas 1"
+				},
+				{
+					"templateId": "c58bbad1-2327-4631-a0ae-a239428577e2",
+					"modele": "Choisir l'expression du produit scalaire dans le plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire avec les règles de calcul",
+			"group_name": "Règles de calcul et normes",
+			"entrainer": [
+				{
+					"templateId": "d520539a-4d14-492d-8d85-a303a6c30798",
+					"modele": "Bilinéarité du produit scalaire"
+				},
+				{
+					"templateId": "6ba40e95-f8d6-4843-b109-f311423b6bcc",
+					"modele": "Symétrie du produit scalaire"
+				},
+				{
+					"templateId": "e263a322-0cc2-45a8-b862-cb695b3909d8",
+					"modele": "Calculer un produit scalaire dans le plan avec les règles de calcul : cas 1"
+				},
+				{
+					"templateId": "572a5f61-4b52-40c4-975a-6973e497ef2f",
+					"modele": "Calculer un produit scalaire dans le plan avec les règles de calcul : cas 2"
+				},
+				{
+					"templateId": "a562867a-28c0-49eb-8807-b9bb8cc5b7df",
+					"modele": "Calculer un produit scalaire dans le plan avec les règles de calcul : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e263a322-0cc2-45a8-b862-cb695b3909d8",
+					"modele": "Calculer un produit scalaire dans le plan avec les règles de calcul : cas 1"
+				},
+				{
+					"templateId": "572a5f61-4b52-40c4-975a-6973e497ef2f",
+					"modele": "Calculer un produit scalaire dans le plan avec les règles de calcul : cas 2"
+				},
+				{
+					"templateId": "a562867a-28c0-49eb-8807-b9bb8cc5b7df",
+					"modele": "Calculer un produit scalaire dans le plan avec les règles de calcul : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la norme d'une somme ou d'une différence de vecteurs",
+			"group_name": "Règles de calcul et normes",
+			"entrainer": [
+				{
+					"templateId": "74363137-8fef-4a59-bb0a-ce1c0908198f",
+					"modele": "Norme d'une somme ou d'une différence"
+				},
+				{
+					"templateId": "bbe14cd6-ae27-46e8-8e23-ad802cc7cad7",
+					"modele": "Calculer la norme d'une somme ou d'une différence de vecteurs du plan : cas 1"
+				},
+				{
+					"templateId": "e961dc7e-71dd-4630-8654-d600a9375bc6",
+					"modele": "Calculer la norme d'une somme ou d'une différence de vecteurs du plan : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bbe14cd6-ae27-46e8-8e23-ad802cc7cad7",
+					"modele": "Calculer la norme d'une somme ou d'une différence de vecteurs du plan : cas 1"
+				},
+				{
+					"templateId": "e961dc7e-71dd-4630-8654-d600a9375bc6",
+					"modele": "Calculer la norme d'une somme ou d'une différence de vecteurs du plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire à partir de normes",
+			"group_name": "Règles de calcul et normes",
+			"entrainer": [
+				{
+					"templateId": "d787d8c0-6f5a-45d0-84de-73b887f81bc8",
+					"modele": "Produit scalaire avec les normes"
+				},
+				{
+					"templateId": "affe59f7-3de6-4f30-89ce-33486ed01fcf",
+					"modele": "Produit scalaire à partir de trois normes"
+				},
+				{
+					"templateId": "a3af13e6-29ee-4e26-9f00-bf8cffa02f49",
+					"modele": "Calculer un produit scalaire dans le plan à partir de normes : cas 1"
+				},
+				{
+					"templateId": "63bb32a9-aa0c-45ec-8b4b-9fa8c167219e",
+					"modele": "Calculer un produit scalaire dans le plan à partir de normes : cas 2"
+				},
+				{
+					"templateId": "a556d7af-23c2-4db6-b28f-b156d06b688d",
+					"modele": "Calculer un produit scalaire dans le plan à partir de normes : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a3af13e6-29ee-4e26-9f00-bf8cffa02f49",
+					"modele": "Calculer un produit scalaire dans le plan à partir de normes : cas 1"
+				},
+				{
+					"templateId": "63bb32a9-aa0c-45ec-8b4b-9fa8c167219e",
+					"modele": "Calculer un produit scalaire dans le plan à partir de normes : cas 2"
+				},
+				{
+					"templateId": "a556d7af-23c2-4db6-b28f-b156d06b688d",
+					"modele": "Calculer un produit scalaire dans le plan à partir de normes : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer un produit scalaire avec des coordonnées",
+			"group_name": "Dans une base orthonormée",
+			"entrainer": [
+				{
+					"templateId": "fe407c88-478d-419e-aa02-8b3c8e1a917a",
+					"modele": "Produit scalaire avec les coordonnées"
+				},
+				{
+					"templateId": "c38567a1-9911-479a-a39c-ed30542ec885",
+					"modele": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 1"
+				},
+				{
+					"templateId": "65eccd09-f795-48b6-9b72-b8a7d751cc14",
+					"modele": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 2"
+				},
+				{
+					"templateId": "52727692-fbc6-4168-a45e-d26e1893ba79",
+					"modele": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c38567a1-9911-479a-a39c-ed30542ec885",
+					"modele": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 1"
+				},
+				{
+					"templateId": "65eccd09-f795-48b6-9b72-b8a7d751cc14",
+					"modele": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 2"
+				},
+				{
+					"templateId": "52727692-fbc6-4168-a45e-d26e1893ba79",
+					"modele": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer la norme d'un vecteur avec ses coordonnées",
+			"group_name": "Dans une base orthonormée",
+			"entrainer": [
+				{
+					"templateId": "8bc17308-837f-4cec-b474-41060efcaea9",
+					"modele": "Norme en base orthonormée"
+				},
+				{
+					"templateId": "2910f1d5-ddcb-4801-81b4-e8c8c2c6e33e",
+					"modele": "Calculer la norme d'un vecteur avec ses coordonnées dans le plan : cas 1"
+				},
+				{
+					"templateId": "c2d7670d-a9fa-48df-8bd9-45168f936c6f",
+					"modele": "Calculer la norme d'un vecteur avec ses coordonnées dans le plan : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2910f1d5-ddcb-4801-81b4-e8c8c2c6e33e",
+					"modele": "Calculer la norme d'un vecteur avec ses coordonnées dans le plan : cas 1"
+				},
+				{
+					"templateId": "c2d7670d-a9fa-48df-8bd9-45168f936c6f",
+					"modele": "Calculer la norme d'un vecteur avec ses coordonnées dans le plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver les coordonnées d'un vecteur à partir de produits scalaires",
+			"group_name": "Dans une base orthonormée",
+			"entrainer": [
+				{
+					"templateId": "d43747e1-9d41-431f-b5de-62d365792469",
+					"modele": "Coordonnées et produits scalaires"
+				},
+				{
+					"templateId": "5f6f7c50-8e14-4b8e-bb38-d8987c844b61",
+					"modele": "Trouver les coordonnées d'un vecteur à partir de produits scalaires : cas 1"
+				},
+				{
+					"templateId": "8e677927-f66d-4ea7-ae37-12dd7e2ec03c",
+					"modele": "Trouver les coordonnées d'un vecteur à partir de produits scalaires : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5f6f7c50-8e14-4b8e-bb38-d8987c844b61",
+					"modele": "Trouver les coordonnées d'un vecteur à partir de produits scalaires : cas 1"
+				},
+				{
+					"templateId": "8e677927-f66d-4ea7-ae37-12dd7e2ec03c",
+					"modele": "Trouver les coordonnées d'un vecteur à partir de produits scalaires : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux vecteurs sont orthogonaux",
+			"group_name": "Orthogonalité",
+			"entrainer": [
+				{
+					"templateId": "f2cc01fc-a317-4052-92d9-2c9f67255a14",
+					"modele": "Orthogonaux ou non ?"
+				},
+				{
+					"templateId": "2f1dd12c-7578-4450-8871-0c7d17f3599f",
+					"modele": "Dire si deux vecteurs du plan sont orthogonaux : cas 1"
+				},
+				{
+					"templateId": "b9257bc2-5117-4846-a335-d9f16af50714",
+					"modele": "Dire si deux vecteurs du plan sont orthogonaux : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2f1dd12c-7578-4450-8871-0c7d17f3599f",
+					"modele": "Dire si deux vecteurs du plan sont orthogonaux : cas 1"
+				},
+				{
+					"templateId": "b9257bc2-5117-4846-a335-d9f16af50714",
+					"modele": "Dire si deux vecteurs du plan sont orthogonaux : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver une coordonnée inconnue pour obtenir une orthogonalité",
+			"group_name": "Orthogonalité",
+			"entrainer": [
+				{
+					"templateId": "2bfbf2fc-e7dc-4fd9-ab50-0cb3e7f5d402",
+					"modele": "Vecteurs orthogonaux"
+				},
+				{
+					"templateId": "c715206c-4a9d-43d0-9827-b4ee0a128a92",
+					"modele": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 1"
+				},
+				{
+					"templateId": "111850fd-3208-4bb1-8c5a-d66ba8bf7d07",
+					"modele": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 2"
+				},
+				{
+					"templateId": "b1b65874-acb3-4533-b5ba-3e59073906c4",
+					"modele": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c715206c-4a9d-43d0-9827-b4ee0a128a92",
+					"modele": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 1"
+				},
+				{
+					"templateId": "111850fd-3208-4bb1-8c5a-d66ba8bf7d07",
+					"modele": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 2"
+				},
+				{
+					"templateId": "b1b65874-acb3-4533-b5ba-3e59073906c4",
+					"modele": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux droites sont perpendiculaires",
+			"group_name": "Orthogonalité",
+			"entrainer": [
+				{
+					"templateId": "042b5afc-b8fe-41ab-acd9-41d4a6f51f4b",
+					"modele": "Méthode : démontrer une perpendicularité"
+				},
+				{
+					"templateId": "6058963e-3c10-4140-94a4-26f008dbe11f",
+					"modele": "Produit scalaire : résoudre un problème géométrique"
+				},
+				{
+					"templateId": "78722c70-204c-43f8-9295-3a2f78c8fb50",
+					"modele": "Dire si deux droites sont perpendiculaires avec un produit scalaire : cas 1"
+				},
+				{
+					"templateId": "da6e9b8d-e9c9-4c94-9e37-a43be24ffdbf",
+					"modele": "Dire si deux droites sont perpendiculaires avec un produit scalaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "78722c70-204c-43f8-9295-3a2f78c8fb50",
+					"modele": "Dire si deux droites sont perpendiculaires avec un produit scalaire : cas 1"
+				},
+				{
+					"templateId": "da6e9b8d-e9c9-4c94-9e37-a43be24ffdbf",
+					"modele": "Dire si deux droites sont perpendiculaires avec un produit scalaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si un triangle est rectangle, et en quel sommet",
+			"group_name": "Orthogonalité",
+			"entrainer": [
+				{
+					"templateId": "63c212b6-9e06-4c1e-b9ad-f743879f6b48",
+					"modele": "Dire si un triangle est rectangle avec des produits scalaires : pas à pas"
+				},
+				{
+					"templateId": "eac9db81-be7f-4473-973e-4a97b34ad140",
+					"modele": "Dire si un triangle est rectangle avec des produits scalaires : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "eac9db81-be7f-4473-973e-4a97b34ad140",
+					"modele": "Dire si un triangle est rectangle avec des produits scalaires : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Remettre dans l'ordre la démonstration d'une orthogonalité",
+			"group_name": "Orthogonalité",
+			"entrainer": [
+				{
+					"templateId": "31af88ed-8603-47fe-bf20-527fdcca6d6d",
+					"modele": "Méthode : triangle rectangle par les coordonnées"
+				},
+				{
+					"templateId": "1e387c59-45f6-4f1a-9b16-f7bd2a9714df",
+					"modele": "Ranger la démonstration d'une orthogonalité dans le plan : cas 1"
+				},
+				{
+					"templateId": "98323aa7-2b24-4352-9917-cc738ce122d0",
+					"modele": "Ranger la démonstration d'une orthogonalité dans le plan : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1e387c59-45f6-4f1a-9b16-f7bd2a9714df",
+					"modele": "Ranger la démonstration d'une orthogonalité dans le plan : cas 1"
+				},
+				{
+					"templateId": "98323aa7-2b24-4352-9917-cc738ce122d0",
+					"modele": "Ranger la démonstration d'une orthogonalité dans le plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une longueur dans un triangle quelconque",
+			"group_name": "Angles, longueurs et aires",
+			"entrainer": [
+				{
+					"templateId": "721324f9-6ab3-4f62-b22e-103b9eb71fda",
+					"modele": "Al-Kashi : calculer une longueur"
+				},
+				{
+					"templateId": "278e3091-a8fe-44bc-9980-e6dfa21f5ba1",
+					"modele": "Calculer une longueur dans un triangle quelconque : cas 1"
+				},
+				{
+					"templateId": "06f49874-a9d3-4550-92e6-4fd7a3cb1b5c",
+					"modele": "Calculer une longueur dans un triangle quelconque : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "278e3091-a8fe-44bc-9980-e6dfa21f5ba1",
+					"modele": "Calculer une longueur dans un triangle quelconque : cas 1"
+				},
+				{
+					"templateId": "06f49874-a9d3-4550-92e6-4fd7a3cb1b5c",
+					"modele": "Calculer une longueur dans un triangle quelconque : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer un angle dans un triangle dont on connaît les trois côtés",
+			"group_name": "Angles, longueurs et aires",
+			"entrainer": [
+				{
+					"templateId": "f7c15433-a944-4440-bb42-4a2f899e5f06",
+					"modele": "Al-Kashi : calculer un angle"
+				},
+				{
+					"templateId": "01fa1cdd-a972-4671-a2cd-b917643a4013",
+					"modele": "Calculer un angle dans un triangle dont on connaît les trois côtés : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "01fa1cdd-a972-4671-a2cd-b917643a4013",
+					"modele": "Calculer un angle dans un triangle dont on connaît les trois côtés : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Calculer un angle avec des coordonnées",
+			"group_name": "Angles, longueurs et aires",
+			"entrainer": [
+				{
+					"templateId": "bf5dadf6-ba11-4fbb-a527-014f59e3145a",
+					"modele": "Angle de deux vecteurs"
+				},
+				{
+					"templateId": "4ef1f870-7da7-4b8f-91ae-fd184df25707",
+					"modele": "Méthode : mesurer un angle à partir des coordonnées"
+				},
+				{
+					"templateId": "19859cc3-0c0a-4903-9e1e-5c8b6f148037",
+					"modele": "Calculer un angle avec des coordonnées dans le plan : cas 1"
+				},
+				{
+					"templateId": "0951e6e9-52a0-4d1b-8f02-eca07d2a0b5a",
+					"modele": "Calculer un angle avec des coordonnées dans le plan : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "19859cc3-0c0a-4903-9e1e-5c8b6f148037",
+					"modele": "Calculer un angle avec des coordonnées dans le plan : cas 1"
+				},
+				{
+					"templateId": "0951e6e9-52a0-4d1b-8f02-eca07d2a0b5a",
+					"modele": "Calculer un angle avec des coordonnées dans le plan : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'aire d'un triangle",
+			"group_name": "Angles, longueurs et aires",
+			"entrainer": [
+				{
+					"templateId": "18ff9913-6be9-4a42-9df2-bdb31751af30",
+					"modele": "Aire d'un triangle avec le produit scalaire"
+				},
+				{
+					"templateId": "2ab89094-ddf8-4246-9117-29079ff14a33",
+					"modele": "Calculer l'aire d'un triangle avec un produit scalaire : cas 1"
+				},
+				{
+					"templateId": "12f73e7b-ee50-49a3-be3f-4e00700c19e6",
+					"modele": "Calculer l'aire d'un triangle avec un produit scalaire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "2ab89094-ddf8-4246-9117-29079ff14a33",
+					"modele": "Calculer l'aire d'un triangle avec un produit scalaire : cas 1"
+				},
+				{
+					"templateId": "12f73e7b-ee50-49a3-be3f-4e00700c19e6",
+					"modele": "Calculer l'aire d'un triangle avec un produit scalaire : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la formule pour calculer une longueur ou un angle",
+			"group_name": "Angles, longueurs et aires",
+			"entrainer": [
+				{
+					"templateId": "78573563-7bb4-40c8-81c0-066990b35308",
+					"modele": "Méthode : que calculer dans un triangle, et avec quoi ?"
+				},
+				{
+					"templateId": "9183044f-5210-4a3e-b0fa-dc55a2bcbe2a",
+					"modele": "Choisir la formule pour une longueur ou un angle dans un triangle : cas 1"
+				},
+				{
+					"templateId": "4af4c521-1008-4a4a-8029-19c3f5ffe162",
+					"modele": "Choisir la formule pour une longueur ou un angle dans un triangle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9183044f-5210-4a3e-b0fa-dc55a2bcbe2a",
+					"modele": "Choisir la formule pour une longueur ou un angle dans un triangle : cas 1"
+				},
+				{
+					"templateId": "4af4c521-1008-4a4a-8029-19c3f5ffe162",
+					"modele": "Choisir la formule pour une longueur ou un angle dans un triangle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer MA·MB à l'aide du milieu de [AB]",
+			"group_name": "Ensembles de points et problèmes",
+			"entrainer": [
+				{
+					"templateId": "1a9dabc1-a0d9-495a-8e97-95163eba5f9e",
+					"modele": "Cours : transformation de MA·MB et cercle de diamètre [AB]"
+				},
+				{
+					"templateId": "a36a9e58-e39b-4eaf-a894-d70f2cdf3c73",
+					"modele": "Calculer MA·MB avec le milieu de [AB] : pas à pas"
+				},
+				{
+					"templateId": "1e362fed-6640-4512-a6ac-67fdcf5bb6a4",
+					"modele": "Calculer MA·MB avec le milieu de [AB] : cas 1"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1e362fed-6640-4512-a6ac-67fdcf5bb6a4",
+					"modele": "Calculer MA·MB avec le milieu de [AB] : cas 1"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'ensemble des points M tels que MA·MB = 0",
+			"group_name": "Ensembles de points et problèmes",
+			"entrainer": [
+				{
+					"templateId": "044a3ae3-c54a-4521-9265-3997fcc6b0d2",
+					"modele": "Cercle de diamètre [AB]"
+				},
+				{
+					"templateId": "36c250a0-da79-45c1-9d36-67c474fca139",
+					"modele": "Trouver l'ensemble des points M tels que MA·MB = 0 : cas 1"
+				},
+				{
+					"templateId": "5cf2405b-e1d1-420c-8ea8-028f6b3bf8d2",
+					"modele": "Trouver l'ensemble des points M tels que MA·MB = 0 : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "36c250a0-da79-45c1-9d36-67c474fca139",
+					"modele": "Trouver l'ensemble des points M tels que MA·MB = 0 : cas 1"
+				},
+				{
+					"templateId": "5cf2405b-e1d1-420c-8ea8-028f6b3bf8d2",
+					"modele": "Trouver l'ensemble des points M tels que MA·MB = 0 : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'ensemble des points M tels que MA·MB = k",
+			"group_name": "Ensembles de points et problèmes",
+			"entrainer": [
+				{
+					"templateId": "a6f0ca3f-e981-479d-80f4-3ce032c93b80",
+					"modele": "Ensemble des points M tels que MA·MB = k"
+				},
+				{
+					"templateId": "23699eac-d4c8-4b75-9594-6f561dfe18cb",
+					"modele": "Trouver l'ensemble des points M tels que MA·MB = k : cas 1"
+				},
+				{
+					"templateId": "081a450a-2459-4d8c-ae72-7ad26b85b9e1",
+					"modele": "Trouver l'ensemble des points M tels que MA·MB = k : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "23699eac-d4c8-4b75-9594-6f561dfe18cb",
+					"modele": "Trouver l'ensemble des points M tels que MA·MB = k : cas 1"
+				},
+				{
+					"templateId": "081a450a-2459-4d8c-ae72-7ad26b85b9e1",
+					"modele": "Trouver l'ensemble des points M tels que MA·MB = k : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer le travail d'une force",
+			"group_name": "Ensembles de points et problèmes",
+			"entrainer": [
+				{
+					"templateId": "04fd3737-eade-4815-852a-e4c91158ef3c",
+					"modele": "Problème : le travail d'une force"
+				},
+				{
+					"templateId": "4f755e65-7cb8-4ecb-ae67-160f094da143",
+					"modele": "Calculer le travail d'une force : cas 1"
+				},
+				{
+					"templateId": "bfe8130b-be61-48a1-9276-a953a36e7e9e",
+					"modele": "Calculer le travail d'une force : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4f755e65-7cb8-4ecb-ae67-160f094da143",
+					"modele": "Calculer le travail d'une force : cas 1"
+				},
+				{
+					"templateId": "bfe8130b-be61-48a1-9276-a953a36e7e9e",
+					"modele": "Calculer le travail d'une force : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret de longueur ou d'angle",
+			"group_name": "Ensembles de points et problèmes",
+			"entrainer": [
+				{
+					"templateId": "4df68d0d-5e90-44aa-9730-21de33f336da",
+					"modele": "Problème : l'angle d'une charpente"
+				},
+				{
+					"templateId": "9aefadb3-0cec-4b58-b009-76a92fd5a551",
+					"modele": "Résoudre un problème concret avec la formule d'Al-Kashi : cas 1"
+				},
+				{
+					"templateId": "05528ce2-9d19-4e21-bad7-03fccabb9c06",
+					"modele": "Résoudre un problème concret avec la formule d'Al-Kashi : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9aefadb3-0cec-4b58-b009-76a92fd5a551",
+					"modele": "Résoudre un problème concret avec la formule d'Al-Kashi : cas 1"
+				},
+				{
+					"templateId": "05528ce2-9d19-4e21-bad7-03fccabb9c06",
+					"modele": "Résoudre un problème concret avec la formule d'Al-Kashi : cas 2"
+				}
+			]
+		}
+	]
+}

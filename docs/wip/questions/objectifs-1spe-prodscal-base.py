@@ -1,6 +1,6 @@
 """Écrit les 7 modèles neufs des objectifs « Dans une base orthonormée » (10 à 12), 1re spé.
 
-Paquets validés par David le 2026-12-29 : docs/wip/objectifs-1spe-produit-scalaire-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-29 : docs/archive/wip/objectifs-1spe-produit-scalaire-progress.md, « Étape 2 ».
 
 Usage : python3 docs/wip/questions/objectifs-1spe-prodscal-base.py scripts/questions/1spe-objectifs-produit-scalaire-base
 """

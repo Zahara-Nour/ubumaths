@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 19 faits
+status: 111 chapitres, 22 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -30,9 +30,9 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `1spe-suites`                       | 1_SPE  | Modéliser un phénomène discret : les suites                                                        | fait (#4760, 2026-12-28)                       | `1_SPE-suites` · `8a9cb8f3` · 2 classes               |
 | `1spe-derivation`                   | 1_SPE  | Mesurer une vitesse de variation : la dérivation                                                   | fait (#4762, 2026-12-28)                       | `1_SPE-derivation` · `ce84363c`                       |
 | `1spe-quantifier-le-hasard`         | 1_SPE  | Quantifier le hasard : les probabilités                                                            | fait (#4758, 2026-12-28)                       | `1_SPE-quantifier-le-hasard` · `c7546180` · 2 classes |
-| `1spe-trigonometrie`                | 1_SPE  | Prolonger la notion d'angle : la trigonométrie                                                     | objectifs-1spe-trigonometrie (2026-12-29)      | `1_SPE-trigonometrie` · `fe5096cf`                    |
+| `1spe-trigonometrie`                | 1_SPE  | Prolonger la notion d'angle : la trigonométrie                                                     | fait (#4827, 2026-12-29)                       | `1_SPE-trigonometrie` · `fe5096cf`                    |
 | `1spe-fonction-exponentielle`       | 1_SPE  | Modéliser un phénomène explosif : la fonction exponentielle                                        | fait (#4823, 2026-12-29)                       | `1_SPE-fonction-exponentielle` · `e1405a47`           |
-| `1spe-produit-scalaire`             | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              | objectifs-1spe-produit-scalaire (2026-12-29)   | `1_SPE-produit-scalaire` · `62cbc583`                 |
+| `1spe-produit-scalaire`             | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              | fait (#4833, 2026-12-29)                       | `1_SPE-produit-scalaire` · `62cbc583`                 |
 | `1spe-geometrie-reperee`            | 1_SPE  | Calculer pour démontrer : la géométrie repérée                                                     | fait (#4828, 2026-12-29)                       | `1_SPE-geometrie-reperee` · `aa4c302c`                |
 | `tspe-suites`                       | T_SPE  | Prouver pas à pas, prédire à l'infini : récurrence et limites de suites                            | fait (#4775, 2026-12-28)                       | `T_SPE-suites` · `fa176f0d`                           |
 | `tspe-denombrement`                 | T_SPE  | Compter sans tout énumérer : le dénombrement                                                       | fait (#4776, 2026-12-28)                       | `T_SPE-denombrement` · `7fdfdb25`                     |
@@ -47,7 +47,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `tspe-trigo`                        | T_SPE  | Modéliser un phénomène périodique : sinus et cosinus                                               | fait (#4812, 2026-12-29)                       | `T_SPE-trigo` · `f5d83082`                            |
 | `tspe-equa-diff`                    | T_SPE  | Trouver une fonction à partir de sa vitesse de variation : les équations différentielles           | fait (#4808, 2026-12-29)                       | `T_SPE-equa-diff` · `31099b4b`                        |
 | `tspe-integrales`                   | T_SPE  | Mesurer une aire, mesurer une variation : le calcul intégral                                       | fait (#4824, 2026-12-29)                       | `T_SPE-integrales` · `4ecf0a50`                       |
-| `tspe-grands-nombres`               | T_SPE  | Dompter le hasard à grande échelle : la loi des grands nombres                                     | objectifs-tspe-grands-nombres (2026-12-29)     | `T_SPE-grands-nombres` · `ca3db65f`                   |
+| `tspe-grands-nombres`               | T_SPE  | Dompter le hasard à grande échelle : la loi des grands nombres                                     | fait (#4822, 2026-12-29)                       | `T_SPE-grands-nombres` · `ca3db65f`                   |
 | `tcomp-suites`                      | T_COMP | Suivre une évolution jusqu'à l'équilibre : les suites                                              |                                                | `T_COMP-suites` · `86b908f8`                          |
 | `tcomp-continuite`                  | T_COMP | Résoudre f(x) = k sans formule : continuité et variations                                          |                                                | `T_COMP-continuite` · `d6391a1e`                      |
 | `tcomp-binomiale`                   | T_COMP | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                |                                                | `T_COMP-binomiale` · `3d30a181`                       |
@@ -61,8 +61,8 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `1gen-variation-lineaire`           | 1_GEN  | Ajouter la même quantité : la variation linéaire                                                   | objectifs-1gen-variation-lineaire (2026-12-29) | `1_GEN-variation-lineaire` · `33488b06`               |
 | `1gen-ajustement`                   | 1_GEN  | Prévoir à partir de données : l'ajustement affine                                                  | objectifs-1gen-ajustement (2026-12-29)         | `1_GEN-ajustement` · `d2bf309e`                       |
 | `1gen-second-degre`                 | 1_GEN  | Trouver un sommet : les fonctions du second degré                                                  | objectifs-1gen-second-degre (2026-12-29)       | `1_GEN-second-degre` · `3c92b11e`                     |
-| `1gen-geometriques`                 | 1_GEN  | Évoluer au même taux : les suites géométriques                                                     |                                                | `1_GEN-geometriques` · `c26b9e6b`                     |
-| `1gen-independance`                 | 1_GEN  | Répéter une expérience : l'indépendance                                                            |                                                | `1_GEN-independance` · `2410d7cc`                     |
+| `1gen-geometriques`                 | 1_GEN  | Évoluer au même taux : les suites géométriques                                                     | objectifs-1gen-geometriques (2026-12-29)       | `1_GEN-geometriques` · `c26b9e6b`                     |
+| `1gen-independance`                 | 1_GEN  | Répéter une expérience : l'indépendance                                                            | objectifs-1gen-independance (2026-12-29)       | `1_GEN-independance` · `2410d7cc`                     |
 | `1gen-exponentielles`               | 1_GEN  | Évoluer en continu au même taux : les fonctions exponentielles                                     |                                                | `1_GEN-exponentielles` · `3962d3c0`                   |
 | `2de-nombres-reels`                 | 2      | Situer et encadrer un nombre : les nombres réels                                                   |                                                | `2-nombres-reels` · `ce0c5746`                        |
 | `2de-notion-de-fonction`            | 2      | Décrire une dépendance : la notion de fonction                                                     |                                                | `2-notion-de-fonction` · `cba078c0`                   |

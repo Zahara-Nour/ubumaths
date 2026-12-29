@@ -1,23 +1,23 @@
 ---
 title: Objectifs de « Calculer angles et longueurs dans tout triangle : le produit scalaire » (1re spé)
 date: 2026-12-29
-status: en cours
+status: fini, 27 objectifs en base, 8 séries retirées (2026-12-29)
 ---
 
 # Objectifs du chapitre « Calculer angles et longueurs dans tout triangle : le produit scalaire » (1re spé)
 
 ## Reprendre ici
 
-- **État** : liste des 27 objectifs (étape 1) et paquets des 6 groupes (étape 2) validés ; étape 3 : les 61 modèles
-  sont écrits, contrôlés et essayés en base locale ; pas encore en prod.
-- **Prochaine action** : après la création des brouillons : commiter les ids, migration de rangement (nœud + point), relecture.
-- **En attente de David** : créer les 61 brouillons en prod (`create-questions --publier`, 6 dossiers).
+- **État** : fini le 2026-12-29. 27 objectifs et 93 modèles en prod (61 neufs, #4829, #4830, #4833) ; les 8 séries
+  « Applications » retirées du chapitre (#4834), 19 restent.
+- **Prochaine action** : aucune.
+- **Pas vu à l'écran** : l'aperçu du chapitre en prod (connexion nécessaire), la fin des corrections longues, les coups
+  de pouce, une partie des photos.
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
-[produit scalaire de Tle spé](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).
+[produit scalaire de Tle spé](objectifs-tspe-produit-scalaire-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
@@ -219,3 +219,12 @@ calculer (16), normes (8), base (7), orthogonalite (11), angles (9), lieux (10).
 - `photos-du-lot.ts` : attend la fin du chargement des figures, et signale une formule coupée au bord de la carte (elle ne
   sortait pas de l'écran, le détecteur ne la voyait pas).
 - Un nombre à 6 chiffres sans espace est jugé mal écrit (`unoptimal_form`) : garder des résultats plus petits.
+
+Adresses de relecture : `https://www.chiph.re/dev/modeles?statut=draft&noeud=1_SPE~<notion>` (aucun autre brouillon mêlé,
+relevé du 2026-12-29) :
+
+- toute la notion, 61 : `13322c55-ec45-43c5-9c84-3fb034df583e` ; les 6 rangés à la racine : ajouter `&point=1SPE-436` ;
+- expressions, 23 : `3779c173-0f56-45f8-9c44-0e4b841c5fb1` ;
+- propriétés, 14 : `b5b42982-2c36-44bf-a658-8a2d4ae6e941` ;
+- angles et longueurs, 12 : `35cfd263-d25e-4680-ae51-471ef852b8ac` ;
+- lieux de points, 6 : `26b15bc5-3885-432e-9cb7-518da9d73fd0`.
