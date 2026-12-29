@@ -126,7 +126,7 @@
 						value={item.value}
 						label={item.label}
 						disabled={item.disabled}
-						class="select-item relative flex h-9 w-full cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground"
+						class="select-item relative flex min-h-9 w-full cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground"
 					>
 						{#snippet children({ selected })}
 							<span class="font-medium">{item.label}</span>
