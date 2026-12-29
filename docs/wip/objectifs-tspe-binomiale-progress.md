@@ -12,8 +12,8 @@ status: en cours, étape 4 (52 modèles publiés, objectifs à écrire)
   `scripts/objectifs/chapitres/T_SPE-binomiale.json` est généré : simulation à 0 refus, 25 objectifs.
 - **Prochaine action** : PR du fichier, merge, puis David lance `creer-objectifs-chapitre.ts --fichier … --publier` ;
   vérifier en base ; ensuite étape 5 (`retirer-series-remplacees.ts`) et étape 6.
-- **En attente de David** : la section qui reçoit les objectifs (« Les exercices » proposée), puis l'accord sur le retrait
-  des 9 séries (liste ci-dessous).
+- **En attente de David** : lancer l'écriture des objectifs après le merge, puis l'accord sur le retrait des 9 séries
+  (liste ci-dessous). Section « Les exercices » validée le 2026-12-29.
 - **Pièges** : beaucoup de modèles du chapitre servent aussi en 1re ou en Terminale complémentaire : ne pas les modifier
   sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-binomiale`, branche `feat/objectifs-tspe-binomiale-fichier`.
