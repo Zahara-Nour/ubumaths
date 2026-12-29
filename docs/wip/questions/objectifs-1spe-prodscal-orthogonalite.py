@@ -1,6 +1,6 @@
 """Écrit les 11 modèles neufs des objectifs « Orthogonalité » (13 à 17), 1re spé.
 
-Paquets validés par David le 2026-12-29 : docs/wip/objectifs-1spe-produit-scalaire-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-29 : docs/archive/wip/objectifs-1spe-produit-scalaire-progress.md, « Étape 2 ».
 
 Usage : python3 docs/wip/questions/objectifs-1spe-prodscal-orthogonalite.py scripts/questions/1spe-objectifs-produit-scalaire-orthogonalite
 """

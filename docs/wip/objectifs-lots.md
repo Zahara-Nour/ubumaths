@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 21 faits
+status: 111 chapitres, 22 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -32,7 +32,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `1spe-quantifier-le-hasard`         | 1_SPE  | Quantifier le hasard : les probabilités                                                            | fait (#4758, 2026-12-28)                       | `1_SPE-quantifier-le-hasard` · `c7546180` · 2 classes |
 | `1spe-trigonometrie`                | 1_SPE  | Prolonger la notion d'angle : la trigonométrie                                                     | fait (#4827, 2026-12-29)                       | `1_SPE-trigonometrie` · `fe5096cf`                    |
 | `1spe-fonction-exponentielle`       | 1_SPE  | Modéliser un phénomène explosif : la fonction exponentielle                                        | fait (#4823, 2026-12-29)                       | `1_SPE-fonction-exponentielle` · `e1405a47`           |
-| `1spe-produit-scalaire`             | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              | objectifs-1spe-produit-scalaire (2026-12-29)   | `1_SPE-produit-scalaire` · `62cbc583`                 |
+| `1spe-produit-scalaire`             | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              | fait (#4833, 2026-12-29)                       | `1_SPE-produit-scalaire` · `62cbc583`                 |
 | `1spe-geometrie-reperee`            | 1_SPE  | Calculer pour démontrer : la géométrie repérée                                                     | fait (#4828, 2026-12-29)                       | `1_SPE-geometrie-reperee` · `aa4c302c`                |
 | `tspe-suites`                       | T_SPE  | Prouver pas à pas, prédire à l'infini : récurrence et limites de suites                            | fait (#4775, 2026-12-28)                       | `T_SPE-suites` · `fa176f0d`                           |
 | `tspe-denombrement`                 | T_SPE  | Compter sans tout énumérer : le dénombrement                                                       | fait (#4776, 2026-12-28)                       | `T_SPE-denombrement` · `7fdfdb25`                     |
