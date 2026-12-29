@@ -8,12 +8,12 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies ; étape 3 : les 74 brouillons sont en prod, rangés et tagués (#4813, #4817, migration appliquée le 2026-12-29).
-- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, simuler la publication, puis étape 4 (fichier des objectifs).
-- **En attente de David** : la relecture des 74 brouillons (adresses en fin de journal).
+- **État** : étapes 1 à 3 finies, les 74 modèles sont publiés en prod (2026-12-29). Étape 4 : fichier `scripts/objectifs/chapitres/T_SPE-grands-nombres.json` dans la PR #4822, simulation « prêt à écrire », 0 refus.
+- **Prochaine action** : `pnpm pr:merger 4822` (premier passage : « Types des tests (cliquet) » annulé à 20 min, sans erreur trouvée ; CI relancée par la poussée du journal). Puis `git pull` du dépôt principal et donner à David la commande `creer-objectifs-chapitre.ts --fichier … --publier` ; vérifier en base ; étape 5 : 9 séries à retirer (`seriesRemplacees`), à ôter aussi de `scripts/series/chapitres/T_SPE-grands-nombres.json`, accord de David requis.
+- **En attente de David** : rien avant le merge de #4822 ; ensuite, écrire les 28 objectifs en prod.
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
-- **Worktree** : aucun (retiré au merge) ; en rouvrir un pour les corrections ou l'étape 4.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
