@@ -1135,6 +1135,10 @@ Répétition espacée FSRS greffée sur les modèles de questions. Détail : [sr
   (`security invoker`, ne lit que les cartes de `auth.uid()`, 5 000 points au plus, refusée à
   `anon` ; migration `20261218162629`). Copie SQL de la règle `templateToBadge` + `worstBadge`
   ([srs.md](srs.md)), prouvée identique par `tests/integration/badges-en-une-demande.test.ts`.
+- Modèles publiés d'une liste de points : RPC `published_point_templates(p_point_ids)` (`security
+invoker`, objet jsonb, 5 000 points au plus, refusée à `anon` ; migration `20261229155013`). Lue par
+  la Chatterie ([mathoux.md](mathoux.md#coût)), prouvée par
+  `tests/integration/modeles-publies-des-points.test.ts`.
 
 Accès : l'élève gère ses paquets **non assignés et non automatiques** ; il ne crée ni ne transforme un
 paquet assigné, automatique ou copié (policies RESTRICTIVE `srs_decks_paquets_serveur_*`) — ces

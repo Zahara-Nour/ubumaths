@@ -1,7 +1,7 @@
 ---
 title: Lot fin-de-serie-mathoux — retour au chapitre lent après une série (V439)
 date: 2026-12-29
-status: phase 0 à valider
+status: en cours
 ---
 
 # Lot `fin-de-serie-mathoux` (V439)
@@ -10,9 +10,9 @@ status: phase 0 à valider
 
 _Mis à jour le 2026-12-29._
 
-- **État** : cause établie dans les journaux de prod, phase 0 écrite, rien codé.
-- **Prochaine action** : après la validation de David, tests d'intégration rouges, puis migration.
-- **En attente de David** : validation de la phase 0 ci-dessous.
+- **État** : phase 0 validée par David le 2026-12-29 ; migration, code, tests et doc écrits, tests verts en local.
+- **Prochaine action** : revues `code-reviewer` et `security-auditor`, PR, puis `db:migrate` après le merge (4 conditions).
+- **En attente de David** : rien avant le `deploy:prod`.
 - **Pièges** : la vue du prof partage `computeCollection` ; ses badges passent par un autre calcul. Le filtre « publié » doit être dans la fonction : la RLS laisse le prof lire les brouillons. PostgREST tronque à 1 000 lignes.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-fin-de-serie-mathoux`, `fix/ecarts-fin-de-serie-mathoux`.
 
@@ -27,7 +27,7 @@ _Mis à jour le 2026-12-29._
 - Pourquoi maintenant : 2 288 points travaillables sur 2 540 tous niveaux (6 629 tags publiés), contre
   31 pour un parcours de Tle spé au 2026-10-18. Le commentaire « ≈ 30 en Tle spé, pas 1 600 » est périmé.
 
-## Phase 0 (à valider par David)
+## Phase 0 (validée par David le 2026-12-29)
 
 - **Nominal** : même carte des nouvelles des Mathoux en fin de série, mêmes naissances, croissances,
   étoiles et gidouilles ; le retour au chapitre n'attend plus derrière ce calcul.
@@ -39,7 +39,19 @@ _Mis à jour le 2026-12-29._
 - **Accès** : qui pourra lire quoi, qu'il ne pouvait pas lire avant ? Personne. Fonction
   `security invoker`, sous la RLS actuelle, refusée à `anon`.
 
-## Solution prévue
+## Mesure de la fonction (base de test, 2 288 points, 6 400 modèles, 100 profils fictifs)
+
+| Lecture                                   | Durée  |
+| ----------------------------------------- | ------ |
+| Avant : 23 lots de 100 points, à la suite | 239 ms |
+| 1re écriture, `point_id = any (liste)`    | 839 ms |
+| Écriture livrée, étapes `MATERIALIZED`    | 40 ms  |
+
+La 1re écriture passait tous les tests et était plus lente que l'ancienne lecture : Postgres relisait la
+liste de points pour chaque modèle. La base de test ne reproduit pas les 750 ms par lot de la prod
+(machine plus petite, 19 lectures simultanées) : le gain en prod reste à relever après la mise en ligne.
+
+## Solution
 
 1. Une fonction en base rend en un appel les modèles publiés des points du parcours (19 lectures → 1).
 2. Les états de l'élève lus par élève et par pages, sans découper par points (une vingtaine → 1 ou 2), sans migration.

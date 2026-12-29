@@ -19535,6 +19535,7 @@ export type Database = {
 				Returns: Json;
 			};
 			promote_user_to_admin: { Args: { user_email: string }; Returns: undefined };
+			published_point_templates: { Args: { p_point_ids: string[] }; Returns: Json };
 			purchase_vip_card: { Args: { p_card_id: string; p_student_id: string }; Returns: Json };
 			purge_czar_battles: { Args: Record<PropertyKey, never>; Returns: number };
 			purge_grand_prix_races: { Args: Record<PropertyKey, never>; Returns: number };

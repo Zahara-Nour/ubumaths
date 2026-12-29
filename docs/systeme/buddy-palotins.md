@@ -537,7 +537,7 @@ _Vérifié le 2026-12-08._
 
 Dans la maison, au montage, `BuddyWidget` demande `GET /api/student/mathoux` ; sur les pages de
 passage, `PalotinPresence` le demande une fois par chargement (voir [Maison et passages](#maison-et-passages-2026-11-11)) ; toujours après l'affichage, pas dans le
-layout (le calcul de la collection alourdirait chaque chargement ; le chiffre « environ 39 requêtes pour un parcours de Tle spé » n'est pas confrontable : non vérifié le 2026-12-08). S'il y a une nouveauté (naissance,
+layout (le calcul de la collection alourdirait chaque chargement : [mathoux.md](mathoux.md#coût)). S'il y a une nouveauté (naissance,
 croissance, étoile qu'aucun écran de fin de séance n'a montrée), la bulle l'annonce d'abord, avec
 le même lien. Sinon, si au moins un Mathou fait la sieste,
 la bulle dit « 2 Mathoux font la sieste. » avec le lien « Aller à la Chatterie »
