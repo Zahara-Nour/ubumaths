@@ -12,15 +12,15 @@ H19="Isole d'abord $y'$. Regarde ensuite s'il reste $y$ dans le second membre, e
 def dm(eq,i,iso,vs,dr,dt=SR,cond=()):
     return V(EQ%eq+"Quelle est la démarche la plus directe pour trouver toutes les solutions de (E) "+dt+" ?\n\n"+choix(DE,fixe=True),vs,[B(str(i),*[(str(j),'Démarche %d'%(j+1),WD[j]) for j in range(4) if j!=i])],[("On isole $y'$ : $"+iso+"$. " if iso else "")+"L'équation s'écrit $"+FO[i]+"$.",DE[i]+"."],H19,dr,cond)
 T19="Choisir la démarche pour résoudre une équation différentielle : cas %d"
-M(D,'O19a-equation-y-prime-egal-f',T19%1,"Équation y′ = f.",NF,'TSPE-470',2,45,[
+M(D,'O19a-equation-y-prime-egal-f',T19%1,"Équation y′ = f.",NF,'TSPE-461',2,45,[
  dm("y'={{a}}x"+ex('x^2'),0,'',{'a':'2..9'},{'a':3}),
  dm("y'-{{a}}\\cos x={{b}}",0,"y'={{a}}\\cos x+{{b}}",{'a':'2..9','b':'2..9'},{'a':3,'b':2}),
  dm("{{p}}y'+{{eval:p*a}}x={{eval:p*b}}",0,"y'={{eval:-a}}x+{{b}}",{'p':'2..5','a':'2..5','b':'2..5'},{'p':2,'a':3,'b':4})])
-M(D,'O19b-equation-y-prime-egal-ay',T19%2,"Équation y′ = ay.",NA,'TSPE-470',2,45,[
+M(D,'O19b-equation-y-prime-egal-ay',T19%2,"Équation y′ = ay.",NA,'TSPE-464',2,45,[
  dm("y'={{a}}y",1,'',{'a':'2..9;±'},{'a':-3}),
  dm("y'+{{a}}y=0",1,"y'={{eval:-a}}y",{'a':'2..9'},{'a':4}),
  dm("{{p}}y'={{eval:p*a}}y",1,"y'={{a}}y",{'p':'2..5','a':'2..5;±'},{'p':2,'a':3})])
-M(D,'O19c-equation-y-prime-egal-ay-plus-b',T19%3,"Équation y′ = ay + b.",NB,'TSPE-470',2,45,[
+M(D,'O19c-equation-y-prime-egal-ay-plus-b',T19%3,"Équation y′ = ay + b.",NB,'TSPE-466',2,45,[
  dm("y'={{a}}y{{b;+}}",2,'',{'a':'2..9;±','b':'2..9;±'},{'a':-3,'b':5}),
  dm("y'+{{a}}y={{b}}",2,"y'={{eval:-a}}y{{b;+}}",{'a':'2..9','b':'2..9;±'},{'a':4,'b':3}),
  dm("{{p}}y'-{{eval:p*b}}={{eval:p*a}}y",2,"y'={{a}}y+{{b}}",{'p':'2..5','a':'2..5;±','b':'2..5'},{'p':2,'a':3,'b':4})])

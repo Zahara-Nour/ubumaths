@@ -8,14 +8,14 @@ status: étape 3, écriture des modèles
 
 ## Reprendre ici
 
-- **État** : liste (27 objectifs) et paquets validés par David le 2026-12-29 ; les 61 modèles sont écrits, specs vertes, essayés en
-  base locale, énoncés et corrections vus au format iPhone (photos, aucune réponse tapée). PR des fichiers ouverte.
-- **Prochaine action** : PR mergée → David crée les brouillons en prod (`create-questions.ts --dir <chemin absolu du worktree>
---publier`, cinq dossiers `tspe-objectifs-equa-diff-*`), puis ids commités, migration de rangement, relecture `/dev/modeles`.
-- **En attente de David** : rien tant que la PR n'est pas mergée.
+- **État** : liste (27 objectifs) et paquets validés par David le 2026-12-29 ; les 61 modèles sont en brouillon en prod, ids dans
+  les fichiers ; migration de rangement `20261229093902` écrite, rouge sans (4 échecs), verte avec, auditée sans finding bloquant.
+- **Prochaine action** : PR de rangement mergée → `db:migrate` depuis le dépôt principal, vérifier en prod, donner à David les
+  adresses `/dev/modeles`, puis publication lot par lot (David), puis étape 4 (fichier des objectifs).
+- **En attente de David** : rien avant la relecture.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff`.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff-suite`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
