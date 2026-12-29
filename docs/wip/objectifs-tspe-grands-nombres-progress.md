@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 28 objectifs validée ; étape 2 (paquets) en cours, groupe par groupe.
-- **Prochaine action** : après validation des paquets du premier groupe, proposer ceux de « Décomposer une variable aléatoire en somme ».
-- **En attente de David** : les paquets du groupe « Somme de deux variables aléatoires » (étape 2 ci-dessous).
+- **Prochaine action** : après validation des paquets du groupe 2, proposer ceux de « Espérance et variance de la loi binomiale ».
+- **En attente de David** : les paquets du groupe « Décomposer une variable aléatoire en somme » (étape 2 ci-dessous).
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres`.
@@ -106,7 +106,7 @@ n° 28, `dc08795e` a une variation en situation (le dé), les deux autres sont d
 vN = variation N du modèle publié, comptée à partir de 1. « Tiré de » = modèle neuf à côté ; l'original reste, le Bilan
 s'en sert.
 
-**Somme de deux variables aléatoires : proposé le 2026-12-29, PAS validé.** 14 modèles neufs.
+**Somme de deux variables aléatoires : validé par David le 2026-12-29**, `4643b941` (1re spé) compris. 14 modèles neufs.
 
 1. Valeurs possibles d'une somme
    - M'entraîner : `c413489d`, `4643b941` (`1_SPE` seul : total de deux tours de roue).
@@ -131,3 +131,21 @@ s'en sert.
      s'ajoutent ; V(aX + b) ; variables non indépendantes, aucune de ces formules ne donne la variance de la somme.
 
 Dans aucun paquet : `7a8a67fa` et `26e12581` (questions de cours à choix ; ils restent dans les séries de Cours et le Bilan).
+
+**Décomposer une variable aléatoire en somme : proposé le 2026-12-29, PAS validé.** 9 modèles neufs.
+
+7. Écrire une variable comme somme
+   - M'entraîner : `e8e14e8f`.
+   - Me tester, même énoncé (« Quelle écriture est juste ? ») : un nombre de succès, pièges de nX₁, du produit et de la
+     moyenne (tiré de v1) ; un total dont une partie a un coefficient, comme S = D + 4P (**à créer**).
+8. Espérance d'une somme de plusieurs variables
+   - M'entraîner : `e8e14e8f`.
+   - Me tester : n variables de même loi, à calculer d'abord pour une seule (tiré de v2) ; succès de deux sortes, avec deux
+     probabilités (tiré de v3).
+9. Variance d'une somme de plusieurs variables indépendantes
+   - M'entraîner : `e8e14e8f`.
+   - Me tester : n variables de même loi, piège de n² (**à créer**) ; succès de deux sortes (tiré de v4).
+10. Problème sur un total, espérance et écart type demandés
+    - M'entraîner : `067236d7`.
+    - Me tester, un par situation, tirés de `067236d7` : gain de n parties (v1) ; score formé de deux hasards différents
+      (v2) ; durée de plusieurs allers et retours (v3).
