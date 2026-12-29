@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie : liste **validée par David le 2026-12-29** ; 29 objectifs en 7 groupes depuis le retrait du n° 14 (les autres gardent leur numéro). Étape 2 en cours.
-- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupes 1 à 5 validés, groupe 6 proposé.
+- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupes 1 à 6 validés, groupe 7 (le dernier) proposé ; ensuite étape 3, les 60 modèles à écrire.
 - **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
@@ -207,7 +207,7 @@ commun. `0bd51758` et `53c55b4a` mélangent plusieurs objectifs : dans aucun paq
 La négation d'un « pour tout » ou d'un « il existe » est de 1re spé (le BO de 2de dit « sans implication ni
 quantificateurs ») : ni `cf2473fc`, ni `8020090c`, ni `0ab3faa5`.
 
-**Implications et raisonnements : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+**Implications et raisonnements : validé par David le 2026-12-29.** 12 modèles à créer.
 
 23. Réciproque
     - M'entraîner : `5426cead`.
@@ -229,3 +229,15 @@ quantificateurs ») : ni `cf2473fc`, ni `8020090c`, ni `0ab3faa5`.
 28. Disjonction des cas
     - M'entraîner : `6cd78094`.
     - Me tester, à créer : choisir les cas à distinguer ; compléter les deux cas, n pair et n impair.
+
+**Conditions en Python : proposé le 2026-12-29, à valider.** 4 modèles à créer.
+
+29. Résultat d'un programme avec if et else
+    - M'entraîner : `8b6f9e98` (4e, en langage naturel), `5bd3323d`.
+    - Me tester, à créer : if / else, valeur égale au seuil comprise ; deux seuils, if / elif / else.
+30. Titre proposé : « Écrire une fonction Python avec if et else » (au lieu de « Écrire la condition d'un if en Python »)
+    - M'entraîner : `6c9c9649` (4e), `e2cc8a48`.
+    - Me tester, à créer, l'élève écrit la fonction (bloc `python-a-ecrire`) : un seuil ; deux seuils.
+
+Pas de test « a est multiple de b » dans « Me tester » : c'est l'algorithme 2-241, un approfondissement. Une case Python
+n'est jamais tirée dans un contrôle (jugée dans le navigateur) ; elle marche dans un objectif, comme en Tle spé.
