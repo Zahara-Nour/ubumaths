@@ -122,3 +122,29 @@ n'est découpé sur place, les « Me tester » sont des modèles neufs, à côt�
    - Me tester, à créer : du préfixe à la puissance (4 μm = 4 × 10⁻⁶ m) ; de la puissance au préfixe (choix).
 
 Dans aucun paquet : `fab2680b` (mêle trois objectifs), `2158a2fc` (déjà couvert par `17f3dfcd`), `62694d9b` (énigmes).
+
+**Racines carrées : PROPOSÉ, à valider.** 16 modèles à créer.
+
+8. La racine carrée existe-t-elle
+   - M'entraîner : `516273a4`.
+   - Me tester, à créer : cocher les nombres qui existent parmi cinq (√(−5), √((−5)²), √(−5²), √(3 − π), −√5).
+9. Produit, quotient, carré
+   - M'entraîner : `4c79b893`, `5ddd58db`, `0d2edda7`, et le modèle neuf « quotient » (aucun modèle n'en a).
+   - Me tester, à créer : carré ((3√5)²) ; produit (√2 × √18) ; quotient (√50 / √2).
+10. Racine carrée d'un carré
+    - M'entraîner : `37ef27bc`.
+    - Me tester, à créer : √((−7)²) ; √((1 − √2)²) ; √((x − 3)²) sachant x < 3.
+11. Le plus petit nombre possible sous la racine
+    - M'entraîner : `b1e27739`, `498d6d3e`.
+    - Me tester, à créer : √72 (plusieurs carrés possibles) ; 5√12 (nombre déjà devant).
+12. Réduire une somme
+    - M'entraîner : `f57c0a5a`.
+    - Me tester, à créer : 3√8 − √50 (racines à réduire d'abord) ; 4√5 + 3 − √5 (un terme ne se regroupe pas).
+13. Développer
+    - M'entraîner : `db1834a6`.
+    - Me tester, à créer : √3(2 + √3) ; (3 − √5)² ; (2 + √3)(4 − √3), et (√7 − 2)(√7 + 2) en variation.
+14. Sans racine carrée au dénominateur
+    - M'entraîner : `96ede34c`, `674a756e`.
+    - Me tester, à créer : 6/√3, avec simplification ; 5/(2√3). 1/(√5 − 2) reste dans « M'entraîner » seulement.
+
+Dans aucun paquet : `9408c663` (carte de cours), `efd6bdb4` (démonstration).
