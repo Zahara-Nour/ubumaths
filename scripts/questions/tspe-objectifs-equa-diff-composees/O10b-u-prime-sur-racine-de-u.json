@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TSPE-468"
+	},
+	"title": "Trouver une primitive de la forme u′/u ou u′/√u : cas 2",
+	"description": "Forme u′/√u.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{k}}x }{ \\sqrt{x^2+{{m}}} }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\sqrt{x^2+{{m}}}",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ {{k}}x }{ \\sqrt{x^2+{{m}}} }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2+{{m}}$, $u'(x)=2x$. Une primitive de $\\dfrac{u'}{\\sqrt{u}}$ est $2\\sqrt{u}$ : on ajuste le facteur constant.",
+					"$F(x)={{k}}\\sqrt{x^2+{{m}}}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{\\sqrt{u}}$ : une primitive est $2\\sqrt{u}$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{1}{\\sqrt{ {{eval:2*a}}x{{b;+}} }}$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{ {{a}} }\\sqrt{ {{eval:2*a}}x{{b;+}} }",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{1}{\\sqrt{ {{eval:2*a}}x{{b;+}} }}",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)={{eval:2*a}}x{{b;+}}$, $u'(x)={{eval:2*a}}$. Une primitive de $\\dfrac{u'}{\\sqrt{u}}$ est $2\\sqrt{u}$ : on ajuste le facteur constant.",
+					"$F(x)=\\dfrac{1}{ {{a}} }\\sqrt{ {{eval:2*a}}x{{b;+}} }$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{\\sqrt{u}}$ : une primitive est $2\\sqrt{u}$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ \\sqrt{\\mathrm{e}^{ x }+{{m}}} }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{\\mathrm{e}^{ x }+{{m}}}",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ \\mathrm{e}^{ x } }{ \\sqrt{\\mathrm{e}^{ x }+{{m}}} }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\mathrm{e}^{ x }+{{m}}$, $u'(x)=\\mathrm{e}^{ x }$. Une primitive de $\\dfrac{u'}{\\sqrt{u}}$ est $2\\sqrt{u}$.",
+					"$F(x)=2\\sqrt{\\mathrm{e}^{ x }+{{m}}}$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{\\sqrt{u}}$ : une primitive est $2\\sqrt{u}$. Ajuste ensuite le facteur constant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"k": "3"
+			},
+			"answers": ["3\\sqrt{x^2+1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "double",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"k": "3"
+			},
+			"answers": ["6\\sqrt{x^2+1}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "moitié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"k": "3"
+			},
+			"answers": ["\\frac{3}{2}\\sqrt{x^2+1}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "logarithme",
+			"variationIndex": 0,
+			"variables": {
+				"m": "1",
+				"k": "3"
+			},
+			"answers": ["3\\ln(\\sqrt{x^2+1})"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\dfrac{1}{ 2 }\\sqrt{ 4x+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2\\sqrt{4x+1}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\frac{1}{4}\\sqrt{4x+1}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["2\\sqrt{\\mathrm{e}^{ x }+3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "2 oublié",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\sqrt{\\mathrm{e}^{ x }+3}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "logarithme",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\ln(\\sqrt{\\mathrm{e}^{ x }+3})"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

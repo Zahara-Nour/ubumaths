@@ -1,0 +1,285 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives : notion",
+		"point": "TSPE-462"
+	},
+	"title": "Reconnaître une primitive d'une fonction : cas 1",
+	"description": "Quatre fonctions au choix, F est un produit.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=({{a}}x{{b;+}})\\mathrm{e}^{ x }$.\n\nLaquelle de ces fonctions est une primitive de $f$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto ({{a}}x{{eval:b-a;+}})\\mathrm{e}^{ x }$\n- $x\\mapsto ({{a}}x{{b;+}})\\mathrm{e}^{ x }$\n- $x\\mapsto ({{a}}x{{eval:b+a;+}})\\mathrm{e}^{ x }$\n- $x\\mapsto {{a}}\\mathrm{e}^{ x }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["b != a", "b != -a"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Comme pour exp seule",
+							"message": "Sa dérivée est $({{a}}x{{eval:b+a;+}})\\mathrm{e}^{ x }$ : dans la dérivée d'un produit, il y a deux termes."
+						},
+						{
+							"answer": "2",
+							"label": "Dérivée de f",
+							"message": "C'est la dérivée de $f$. On cherche une fonction dont la dérivée est $f$."
+						},
+						{
+							"answer": "3",
+							"label": "Produit des dérivées",
+							"message": "Sa dérivée est $ {{a}}\\mathrm{e}^{ x }$, pas $f(x)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $x\\mapsto({{a}}x{{eval:b-a;+}})\\mathrm{e}^{ x }$ est $x\\mapsto{{a}}\\mathrm{e}^{ x }+({{a}}x{{eval:b-a;+}})\\mathrm{e}^{ x }$.",
+					"$ {{a}}\\mathrm{e}^{ x }+({{a}}x{{eval:b-a;+}})\\mathrm{e}^{ x }=({{a}}x{{b;+}})\\mathrm{e}^{ x }=f(x)$."
+				]
+			},
+			"hint": "Une primitive de $f$ est une fonction $F$ dont la dérivée est $f$ : dérive chaque proposition. Attention, ici la dérivée est celle d'un produit."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\ln x+{{k}}$.\n\nLaquelle de ces fonctions est une primitive de $f$ sur $\\left]0\\,;+\\infty\\right[$ ?\n\n```choix\n- $x\\mapsto x\\ln x+{{eval:k-1}}x$\n- $x\\mapsto x\\ln x+{{k}}x$\n- $x\\mapsto \\dfrac{1}{x}+{{k}}x$\n- $x\\mapsto \\dfrac{1}{x}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Dérivée du produit incomplète",
+							"message": "La dérivée de $x\\ln x$ est $\\ln x+1$ : celle de cette fonction est $\\ln x+{{eval:k+1}}$."
+						},
+						{
+							"answer": "2",
+							"label": "ln dérivé",
+							"message": "$\\dfrac{1}{x}$ est la dérivée de $\\ln x$, pas une primitive."
+						},
+						{
+							"answer": "3",
+							"label": "Dérivée de f",
+							"message": "C'est la dérivée de $f$. On cherche une fonction dont la dérivée est $f$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $x\\mapsto x\\ln x$ est $x\\mapsto 1\\times\\ln x+x\\times\\dfrac{1}{x}=\\ln x+1$.",
+					"La dérivée de $x\\mapsto x\\ln x+{{eval:k-1}}x$ est donc $x\\mapsto\\ln x+1+{{eval:k-1}}=\\ln x+{{k}}$."
+				]
+			},
+			"hint": "Une primitive de $f$ est une fonction $F$ dont la dérivée est $f$ : dérive chaque proposition. Attention, ici la dérivée est celle d'un produit."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}x\\cos x$.\n\nLaquelle de ces fonctions est une primitive de $f$ sur $\\mathbb{R}$ ?\n\n```choix\n- $x\\mapsto {{a}}x\\sin x+{{a}}\\cos x$\n- $x\\mapsto {{a}}x\\sin x$\n- $x\\mapsto {{a}}x\\sin x-{{a}}\\cos x$\n- $x\\mapsto {{eval:a/2}}x^2\\sin x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "4|6|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Un terme oublié",
+							"message": "Sa dérivée est ${{a}}\\sin x+{{a}}x\\cos x$ : il reste un terme en trop."
+						},
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "La dérivée de $\\cos x$ est $-\\sin x$ : ici, les deux termes en $\\sin x$ s'ajoutent au lieu de s'annuler."
+						},
+						{
+							"answer": "3",
+							"label": "Produit des primitives",
+							"message": "Une primitive d'un produit n'est pas le produit des primitives : dérive pour t'en convaincre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $x\\mapsto{{a}}x\\sin x$ est $x\\mapsto{{a}}\\sin x+{{a}}x\\cos x$, celle de $x\\mapsto{{a}}\\cos x$ est $x\\mapsto-{{a}}\\sin x$.",
+					"La somme des deux est ${{a}}x\\cos x=f(x)$."
+				]
+			},
+			"hint": "Une primitive de $f$ est une fonction $F$ dont la dérivée est $f$ : dérive chaque proposition. Attention, ici la dérivée est celle d'un produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Comme pour exp seule",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sa dérivée est $(2x+3)\\mathrm{e}^{ x }$ : dans la dérivée d'un produit, il y a deux termes."
+			}
+		},
+		{
+			"description": "Dérivée de f",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dérivée de $f$. On cherche une fonction dont la dérivée est $f$."
+			}
+		},
+		{
+			"description": "Produit des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sa dérivée est $ 2\\mathrm{e}^{ x }$, pas $f\\left( x \\right)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée du produit incomplète",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $x\\ln x$ est $\\ln x+1$ : celle de cette fonction est $\\ln x+5$."
+			}
+		},
+		{
+			"description": "ln dérivé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{x}$ est la dérivée de $\\ln x$, pas une primitive."
+			}
+		},
+		{
+			"description": "Dérivée de f",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la dérivée de $f$. On cherche une fonction dont la dérivée est $f$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sa dérivée est $4\\sin x+4x\\cos x$ : il reste un terme en trop."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos x$ est $-\\sin x$ : ici, les deux termes en $\\sin x$ s'ajoutent au lieu de s'annuler."
+			}
+		},
+		{
+			"description": "Produit des primitives",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive d'un produit n'est pas le produit des primitives : dérive pour t'en convaincre."
+			}
+		}
+	]
+}

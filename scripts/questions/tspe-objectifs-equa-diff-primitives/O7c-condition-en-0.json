@@ -1,0 +1,328 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-467"
+	},
+	"title": "Trouver la primitive qui prend une valeur donnée : cas 3",
+	"description": "Avec eˣ, sin x ou cos x, condition en 0.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\mathrm{e}^{ x }{{b;+}}$.\n\nLa primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F(0)={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != a", "a != 2*y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x{{eval:y-(a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F(0)={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : remplace $x$ par $0$ dans toute l'expression."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }{{b;+}}x{{eval:a-y;+}}",
+							"label": "Signe de la constante",
+							"message": "Écris $F(0)={{a}}+k={{y}}$, puis isole $k$ : vérifie son signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto {{a}}\\mathrm{e}^{ x }{{b;+}}x+k$, avec $k$ constante.",
+					"$F(0)={{a}}\\mathrm{e}^{0}+k={{eval:a}}+k={{y}}$, donc $k={{eval:y-(a)}}$.",
+					"$F(x)={{a}}\\mathrm{e}^{ x }{{b;+}}x{{eval:y-(a);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\sin x{{b;+}}$.\n\nLa primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F(0)={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != -a", "y != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}\\cos x{{b;+}}x{{eval:y-(-a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}\\cos x{{b;+}}x",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F(0)={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "-{{a}}\\cos x{{b;+}}x{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : remplace $x$ par $0$ dans toute l'expression."
+						},
+						{
+							"answer": "{{a}}\\cos x{{b;+}}x{{eval:y-a;+}}",
+							"label": "Signe",
+							"message": "Une primitive de $\\sin$ est $-\\cos$ : dérive ton résultat, le signe ne va pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto -{{a}}\\cos x{{b;+}}x+k$, avec $k$ constante.",
+					"$F(0)=-{{a}}\\cos 0+k={{eval:-a}}+k={{y}}$, donc $k={{eval:y-(-a)}}$.",
+					"$F(x)=-{{a}}\\cos x{{b;+}}x{{eval:y-(-a);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\mathrm{e}^{ x }+{{b}}\\cos x$.\n\nLa primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F(0)={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != a", "y != a+b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\mathrm{e}^{ x }+{{b}}\\sin x{{eval:y-(a);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }+{{b}}\\sin x",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F(0)={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }+{{b}}\\sin x{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : remplace $x$ par $0$ dans toute l'expression."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ x }+{{b}}\\sin x{{eval:y-a-b;+}}",
+							"label": "sin 0 = 1",
+							"message": "$\\sin 0=0$, pas $1$ : recalcule la constante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto {{a}}\\mathrm{e}^{ x }+{{b}}\\sin x+k$, avec $k$ constante.",
+					"$F(0)={{a}}\\mathrm{e}^{0}+{{b}}\\sin 0+k={{eval:a}}+k={{y}}$, donc $k={{eval:y-(a)}}$.",
+					"$F(x)={{a}}\\mathrm{e}^{ x }+{{b}}\\sin x{{eval:y-(a);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+2x+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+2x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 0 \\right) = 7$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+2x+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : remplace $x$ par $0$ dans toute l'expression."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"y": "7"
+			},
+			"answers": ["3\\mathrm{e}^{ x }+2x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris $F\\left( 0 \\right) = 3 + k = 7$, puis isole $k$ : vérifie son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"y": "1"
+			},
+			"answers": ["-4\\cos x+3x+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"y": "1"
+			},
+			"answers": ["-4\\cos x+3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 0 \\right) = 1$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"y": "1"
+			},
+			"answers": ["-4\\cos x+3x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : remplace $x$ par $0$ dans toute l'expression."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"y": "1"
+			},
+			"answers": ["4\\cos x+3x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une primitive de $\\sin$ est $-\\cos$ : dérive ton résultat, le signe ne va pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"y": "8"
+			},
+			"answers": ["2\\mathrm{e}^{ x }+3\\sin x+6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"y": "8"
+			},
+			"answers": ["2\\mathrm{e}^{ x }+3\\sin x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 0 \\right) = 8$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"y": "8"
+			},
+			"answers": ["2\\mathrm{e}^{ x }+3\\sin x+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : remplace $x$ par $0$ dans toute l'expression."
+			}
+		},
+		{
+			"description": "sin 0 = 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"y": "8"
+			},
+			"answers": ["2\\mathrm{e}^{ x }+3\\sin x+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\sin 0=0$, pas $1$ : recalcule la constante."
+			}
+		}
+	]
+}

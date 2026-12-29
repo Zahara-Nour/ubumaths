@@ -1,0 +1,187 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-607"
+	},
+	"title": "Résoudre une équation différentielle y′ = ay + b : cas 1",
+	"description": "y′ = ay + b, toutes les solutions.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nEn notant $C$ une constante réelle, les solutions de $(E)$ sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{a}}x }{{m;+}}",
+					"answerKind": "solution-ed",
+					"equation": "y'={{a}}y{{eval:-a*m;+}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La solution constante est $x\\mapsto {{m}}$.",
+					"Les solutions de $y'={{a}}y$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }$.",
+					"$f(x)=C\\mathrm{e}^{ {{a}}x }{{m;+}}$."
+				]
+			},
+			"hint": "Trouve d'abord la solution constante, puis ajoute-lui les solutions de $y'=ay$."
+		},
+		{
+			"statement": "On considère l'équation différentielle $(E)$ :\n\n$$y'={{a}}y{{b;+}}$$\n\nEn notant $C$ une constante réelle, les solutions de $(E)$ sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["mod(b,a) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{a}}x }{{eval:-b/a;+}}",
+					"answerKind": "solution-ed",
+					"equation": "y'={{a}}y{{b;+}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La solution constante est $x\\mapsto {{eval:-b/a}}$.",
+					"Les solutions de $y'={{a}}y$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }$.",
+					"$f(x)=C\\mathrm{e}^{ {{a}}x }{{eval:-b/a;+}}$."
+				]
+			},
+			"hint": "Trouve d'abord la solution constante, puis ajoute-lui les solutions de $y'=ay$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ -2x }+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe de la constante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ -2x }-3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "solution constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ 2x }+3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "division oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ -2x }+6"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "C oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"m": "3"
+			},
+			"answers": ["\\mathrm{e}^{ -2x }+3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }-\\frac{2}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe de la constante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }+\\frac{2}{3}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "nombre recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }+2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

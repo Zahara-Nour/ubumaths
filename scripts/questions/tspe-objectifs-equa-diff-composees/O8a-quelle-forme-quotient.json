@@ -1,0 +1,619 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TSPE-468"
+	},
+	"title": "Choisir la forme à reconnaître pour trouver une primitive : cas 1",
+	"description": "f est un quotient.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche une primitive sur $\\mathbb{R}$ de la fonction $f$ définie par $f(x)=\\dfrac{ x }{ x^2{{m;+}} }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $u'u^n$, avec $n\\geqslant1$\n- $\\dfrac{u'}{u}$\n- $\\dfrac{u'}{u^2}$\n- $\\dfrac{u'}{\\sqrt{u}}$\n- $u'\\mathrm{e}^{u}$\n- $u'\\cos u$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme 1",
+							"message": "Dans $u'u^n$ avec $n\\geqslant1$, c'est une puissance de $u$ qui multiplie $u'$."
+						},
+						{
+							"answer": "2",
+							"label": "Forme 3",
+							"message": "Dans $\\dfrac{u'}{u^2}$, le dénominateur est le carré de $u$."
+						},
+						{
+							"answer": "3",
+							"label": "Forme 4",
+							"message": "Dans $\\dfrac{u'}{\\sqrt{u}}$, le dénominateur est la racine carrée de $u$."
+						},
+						{
+							"answer": "4",
+							"label": "Forme 5",
+							"message": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+						},
+						{
+							"answer": "5",
+							"label": "Forme 6",
+							"message": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose $u(x)=x^2{{m;+}}$, donc $u'(x)=2x$.",
+					"$f(x)=\\dfrac{1}{2}\\times\\dfrac{2x}{x^2{{m;+}}}$ : on reconnaît la forme $\\dfrac{u'}{u}$."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		},
+		{
+			"statement": "On cherche une primitive sur $\\mathbb{R}$ de la fonction $f$ définie par $f(x)=\\dfrac{ x }{ (x^2{{m;+}})^2 }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $u'u^n$, avec $n\\geqslant1$\n- $\\dfrac{u'}{u}$\n- $\\dfrac{u'}{u^2}$\n- $\\dfrac{u'}{\\sqrt{u}}$\n- $u'\\mathrm{e}^{u}$\n- $u'\\cos u$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme 1",
+							"message": "Dans $u'u^n$ avec $n\\geqslant1$, c'est une puissance de $u$ qui multiplie $u'$."
+						},
+						{
+							"answer": "1",
+							"label": "Forme 2",
+							"message": "Dans $\\dfrac{u'}{u}$, le dénominateur est $u$ seul, sans carré ni racine carrée."
+						},
+						{
+							"answer": "3",
+							"label": "Forme 4",
+							"message": "Dans $\\dfrac{u'}{\\sqrt{u}}$, le dénominateur est la racine carrée de $u$."
+						},
+						{
+							"answer": "4",
+							"label": "Forme 5",
+							"message": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+						},
+						{
+							"answer": "5",
+							"label": "Forme 6",
+							"message": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose $u(x)=x^2{{m;+}}$, donc $u'(x)=2x$.",
+					"$f(x)=\\dfrac{1}{2}\\times\\dfrac{2x}{(x^2{{m;+}})^2}$ : on reconnaît la forme $\\dfrac{u'}{u^2}$."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		},
+		{
+			"statement": "On cherche une primitive sur $\\mathbb{R}$ de la fonction $f$ définie par $f(x)=\\dfrac{ x }{ \\sqrt{x^2{{m;+}}} }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $u'u^n$, avec $n\\geqslant1$\n- $\\dfrac{u'}{u}$\n- $\\dfrac{u'}{u^2}$\n- $\\dfrac{u'}{\\sqrt{u}}$\n- $u'\\mathrm{e}^{u}$\n- $u'\\cos u$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme 1",
+							"message": "Dans $u'u^n$ avec $n\\geqslant1$, c'est une puissance de $u$ qui multiplie $u'$."
+						},
+						{
+							"answer": "1",
+							"label": "Forme 2",
+							"message": "Dans $\\dfrac{u'}{u}$, le dénominateur est $u$ seul, sans carré ni racine carrée."
+						},
+						{
+							"answer": "2",
+							"label": "Forme 3",
+							"message": "Dans $\\dfrac{u'}{u^2}$, le dénominateur est le carré de $u$."
+						},
+						{
+							"answer": "4",
+							"label": "Forme 5",
+							"message": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+						},
+						{
+							"answer": "5",
+							"label": "Forme 6",
+							"message": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose $u(x)=x^2{{m;+}}$, donc $u'(x)=2x$.",
+					"$f(x)=\\dfrac{1}{2}\\times\\dfrac{2x}{\\sqrt{x^2{{m;+}}}}$ : on reconnaît la forme $\\dfrac{u'}{\\sqrt{u}}$."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		},
+		{
+			"statement": "On cherche une primitive sur $\\mathbb{R}$ de la fonction $f$ définie par $f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $u'u^n$, avec $n\\geqslant1$\n- $\\dfrac{u'}{u}$\n- $\\dfrac{u'}{u^2}$\n- $\\dfrac{u'}{\\sqrt{u}}$\n- $u'\\mathrm{e}^{u}$\n- $u'\\cos u$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme 1",
+							"message": "Dans $u'u^n$ avec $n\\geqslant1$, c'est une puissance de $u$ qui multiplie $u'$."
+						},
+						{
+							"answer": "2",
+							"label": "Forme 3",
+							"message": "Dans $\\dfrac{u'}{u^2}$, le dénominateur est le carré de $u$."
+						},
+						{
+							"answer": "3",
+							"label": "Forme 4",
+							"message": "Dans $\\dfrac{u'}{\\sqrt{u}}$, le dénominateur est la racine carrée de $u$."
+						},
+						{
+							"answer": "4",
+							"label": "Forme 5",
+							"message": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+						},
+						{
+							"answer": "5",
+							"label": "Forme 6",
+							"message": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose $u(x)=\\mathrm{e}^{ x }+{{m}}$, donc $u'(x)=\\mathrm{e}^{ x }$.",
+					"$f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }$ : on reconnaît la forme $\\dfrac{u'}{u}$."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		},
+		{
+			"statement": "On cherche une primitive sur $\\left]0\\,;+\\infty\\right[$ de la fonction $f$ définie par $f(x)=\\dfrac{ \\left(\\ln x\\right)^{ {{n}} } }{ x }$.\n\nÀ un facteur constant près, quelle forme reconnaît-on ?\n\n```choix\nmelanger: non\n- $u'u^n$, avec $n\\geqslant1$\n- $\\dfrac{u'}{u}$\n- $\\dfrac{u'}{u^2}$\n- $\\dfrac{u'}{\\sqrt{u}}$\n- $u'\\mathrm{e}^{u}$\n- $u'\\cos u$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Forme 2",
+							"message": "Dans $\\dfrac{u'}{u}$, le dénominateur est $u$ seul, sans carré ni racine carrée."
+						},
+						{
+							"answer": "2",
+							"label": "Forme 3",
+							"message": "Dans $\\dfrac{u'}{u^2}$, le dénominateur est le carré de $u$."
+						},
+						{
+							"answer": "3",
+							"label": "Forme 4",
+							"message": "Dans $\\dfrac{u'}{\\sqrt{u}}$, le dénominateur est la racine carrée de $u$."
+						},
+						{
+							"answer": "4",
+							"label": "Forme 5",
+							"message": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+						},
+						{
+							"answer": "5",
+							"label": "Forme 6",
+							"message": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On pose $u(x)=\\ln x$, donc $u'(x)=\\dfrac{1}{x}$.",
+					"$f(x)=\\dfrac{1}{x}\\times\\left(\\ln x\\right)^{ {{n}} }$ : on reconnaît la forme $u'u^n$."
+				]
+			},
+			"hint": "Cherche d'abord $u$, puis regarde si sa dérivée $u'$ est en facteur, à un nombre près."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u' u^n$ avec $n\\geqslant1$, c'est une puissance de $u$ qui multiplie $u'$."
+			}
+		},
+		{
+			"description": "Forme 3",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u^2}$, le dénominateur est le carré de $u$."
+			}
+		},
+		{
+			"description": "Forme 4",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{\\sqrt{u}}$, le dénominateur est la racine carrée de $u$."
+			}
+		},
+		{
+			"description": "Forme 5",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+			}
+		},
+		{
+			"description": "Forme 6",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 1",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u' u^n$ avec $n\\geqslant1$, c'est une puissance de $u$ qui multiplie $u'$."
+			}
+		},
+		{
+			"description": "Forme 2",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u}$, le dénominateur est $u$ seul, sans carré ni racine carrée."
+			}
+		},
+		{
+			"description": "Forme 4",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{\\sqrt{u}}$, le dénominateur est la racine carrée de $u$."
+			}
+		},
+		{
+			"description": "Forme 5",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+			}
+		},
+		{
+			"description": "Forme 6",
+			"variationIndex": 1,
+			"variables": {
+				"m": "1"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 1",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u' u^n$ avec $n\\geqslant1$, c'est une puissance de $u$ qui multiplie $u'$."
+			}
+		},
+		{
+			"description": "Forme 2",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u}$, le dénominateur est $u$ seul, sans carré ni racine carrée."
+			}
+		},
+		{
+			"description": "Forme 3",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u^2}$, le dénominateur est le carré de $u$."
+			}
+		},
+		{
+			"description": "Forme 5",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+			}
+		},
+		{
+			"description": "Forme 6",
+			"variationIndex": 2,
+			"variables": {
+				"m": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 1",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u' u^n$ avec $n\\geqslant1$, c'est une puissance de $u$ qui multiplie $u'$."
+			}
+		},
+		{
+			"description": "Forme 3",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u^2}$, le dénominateur est le carré de $u$."
+			}
+		},
+		{
+			"description": "Forme 4",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{\\sqrt{u}}$, le dénominateur est la racine carrée de $u$."
+			}
+		},
+		{
+			"description": "Forme 5",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+			}
+		},
+		{
+			"description": "Forme 6",
+			"variationIndex": 3,
+			"variables": {
+				"m": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme 2",
+			"variationIndex": 4,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u}$, le dénominateur est $u$ seul, sans carré ni racine carrée."
+			}
+		},
+		{
+			"description": "Forme 3",
+			"variationIndex": 4,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{u^2}$, le dénominateur est le carré de $u$."
+			}
+		},
+		{
+			"description": "Forme 4",
+			"variationIndex": 4,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $\\dfrac{u'}{\\sqrt{u}}$, le dénominateur est la racine carrée de $u$."
+			}
+		},
+		{
+			"description": "Forme 5",
+			"variationIndex": 4,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\mathrm{e}^{u}$, la fonction $u$ est l'exposant de l'exponentielle."
+			}
+		},
+		{
+			"description": "Forme 6",
+			"variationIndex": 4,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $u'\\cos u$, on prend le cosinus de $u$."
+			}
+		}
+	]
+}
