@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Sinus et cosinus » (Tle spé)
 date: 2026-12-29
-status: étape 2, liste et groupe 1 validés, paquets du groupe 2 à valider
+status: étape 2, liste et groupes 1 et 2 validés, paquets du groupe 3 à valider
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène périodique : sinus et cosinus » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : liste de 25 objectifs validée (2026-12-29) ; étape 2 : groupe 1 validé (17 modèles à créer), groupe 2 proposé. Aucun modèle écrit.
-- **Prochaine action** : après validation du groupe 2, proposer les paquets de « Dériver et étudier une fonction ».
-- **En attente de David** : valider les paquets du groupe « Résoudre une équation ou une inéquation ».
+- **État** : liste de 25 objectifs validée (2026-12-29) ; étape 2 : groupes 1 et 2 validés (35 modèles à créer), groupe 3 proposé. Aucun modèle écrit.
+- **Prochaine action** : après validation du groupe 3, proposer les paquets de « Résoudre un problème ».
+- **En attente de David** : valider les paquets du groupe « Dériver et étudier une fonction ».
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-trigo`, branche `feat/objectifs-tspe-trigo`.
@@ -124,7 +124,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 Écartés : `8afc09bc` (question de cours), `68db64b0` et `f96d3e43` (lecture d'une image ou d'un extremum ; le second est à
 revoir pour les objectifs 19 et 23). Tous les modèles repris sont de Tle spé et ne servent qu'aux séries de ce chapitre.
 
-**Résoudre une équation ou une inéquation : proposé le 2026-12-29, PAS encore validé.** 18 modèles à créer, 35 en tout.
+**Résoudre une équation ou une inéquation : validé par David le 2026-12-29.** 18 modèles à créer, 35 en tout.
 
 8. Équation cos x = a ou sin x = a sur un intervalle
    - M'entraîner : `fece187e`, `afd9b3ff`, `99c772c0`, `32696595`.
@@ -154,5 +154,31 @@ revoir pour les objectifs 19 et 23). Tous les modèles repris sont de Tle spé e
 `9c7fb7cf` et `7d552757` mêlent cos et sin : ils servent à l'entraînement de 12 et de 13. Tous ces modèles sont de Tle spé et ne
 servent qu'aux séries du chapitre.
 
-Coups de pouce : aucun des modèles publiés des groupes 1 et 2 n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
+**Dériver et étudier une fonction : proposé le 2026-12-29, PAS encore validé.** 15 modèles à créer, 50 en tout.
+
+15. Dériver une somme, un produit ou un quotient
+    - M'entraîner : `0a2d3681`.
+    - Me tester, à créer : somme (tiré de v0, v1) ; produit (tiré de v2, v3) ; quotient, comme (sin x)/x.
+16. Dériver cos(u(x)) ou sin(u(x))
+    - M'entraîner : les deux modèles neufs de « Me tester ».
+    - Me tester, à créer : u affine (tiré de v2 de `f52b93c4`) ; u non affine, comme x² ou eˣ (tiré de v3).
+17. Équation d'une tangente (aucun modèle publié)
+    - M'entraîner : les deux modèles neufs de « Me tester ».
+    - Me tester, à créer : somme ou produit, en un réel remarquable ; fonction de la forme cos(ax + b) ou sin(ax + b).
+18. Tableau de variations
+    - M'entraîner : `77b5e06d`, `7026a36a`.
+    - Me tester, à créer, sur un intervalle donné : ax + b + k cos x ou k sin x (tiré de `7026a36a`) ; dérivée à factoriser,
+      comme pour sin²x + cos x ; cos(ax + b) ou sin(ax + b).
+19. Maximum ou minimum
+    - M'entraîner : `cac2d6ed`, `f96d3e43`.
+    - Me tester, à créer, valeur de x et extremum : atteint à l'intérieur de l'intervalle (tiré de v0, v1, v2 de `cac2d6ed`) ;
+      atteint à une borne.
+20. Convexité
+    - M'entraîner, à créer : calculer f″.
+    - Me tester, à créer : intervalles où f est convexe ou concave ; points d'inflexion.
+
+Écartés : `f52b93c4` (quatre variations sur six sans cos ni sin, sert aussi au chapitre « convexité »), `9a8bf09c` (dérivée
+n-ième, « Pour aller plus loin »), `eeb72d3a` (déjà dans un objectif du chapitre « convexité », aucune expression donnée).
+
+Coups de pouce : aucun des modèles publiés des groupes 1 à 3 n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
 `139d80f0` et deux variations de `f52b93c4` en ont. À proposer à David en fin d'étape 2.
