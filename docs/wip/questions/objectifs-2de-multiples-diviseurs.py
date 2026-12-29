@@ -103,8 +103,8 @@ def profil(pas, justes):
                   [('k', f'{-(-100 // pas)}..{999 // pas}'), ('n', f'eval:{pas}*k'), ('u', 'eval:mod(n,10)'), ('d', 'eval:mod((n-u)/10,10)'),
                    ('c', 'eval:(n-10*d-u)/100'), ('s', 'eval:c+d+u')],
                   ['**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.',
-                   '**Par $3$ et par $9$** : la somme des chiffres est ${{c}}+{{d}}+{{u}}={{s}}$.',
-                   '**Par $4$** : les deux derniers chiffres forment le nombre $' + ev('10*d+u') + '$.',
+                   '**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.',
+                   '**Par $4$** : les deux derniers chiffres, ${{d}}$ et ${{u}}$, forment le nombre $' + ev('10*d+u') + '$.',
                    '${{n}}$ est divisible par ' + liste + '.'],
                   'Pour $2$ et $5$, regarde le dernier chiffre ; pour $4$, les deux derniers ; pour $3$ et $9$, la somme des chiffres.',
                   [f'mod(n,{D3[i]}) != 0' for i in non], melanger=False)
@@ -114,7 +114,7 @@ modele('O3a-cocher-criteres', 'Utiliser les critères de divisibilité : cas 1',
        [profil(12, (2, 3, 4)), profil(18, (2, 3, 9)), profil(45, (3, 5, 9)), profil(20, (2, 4, 5)), profil(30, (2, 3, 5)), profil(36, (2, 3, 4, 9))],
        combien=1, delay=60)
 
-Q3B = 'Quels chiffres peut-on écrire à la place de $\\square$ pour que ${{a}}\\square{{c}}$ soit divisible par $%d$ ? Coche toutes les bonnes réponses.'
+Q3B = 'Coche tous les chiffres que l\'on peut écrire à la place de $\\square$ pour que ${{a}}\\square{{c}}$ soit divisible par $%d$.'
 V3B = [('a', '1..9'), ('c', '0..9'), ('s', 'eval:a+c')]
 PAS3 = ('Critère de 3', 'Avec ce chiffre, la somme des chiffres n\'est pas un multiple de 3.')
 SEUL3 = ('Multiple de 3 seulement', 'Avec ce chiffre, la somme des chiffres est un multiple de 3, mais pas de 9.')

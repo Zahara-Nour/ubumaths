@@ -62,8 +62,8 @@
 			"correction": {
 				"steps": [
 					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
-					"**Par $3$ et par $9$** : la somme des chiffres est ${{c}}+{{d}}+{{u}}={{s}}$.",
-					"**Par $4$** : les deux derniers chiffres forment le nombre ${{eval:10*d+u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"**Par $4$** : les deux derniers chiffres, ${{d}}$ et ${{u}}$, forment le nombre ${{eval:10*d+u}}$.",
 					"${{n}}$ est divisible par $2$, $3$ et $4$."
 				]
 			},
@@ -118,8 +118,8 @@
 			"correction": {
 				"steps": [
 					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
-					"**Par $3$ et par $9$** : la somme des chiffres est ${{c}}+{{d}}+{{u}}={{s}}$.",
-					"**Par $4$** : les deux derniers chiffres forment le nombre ${{eval:10*d+u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"**Par $4$** : les deux derniers chiffres, ${{d}}$ et ${{u}}$, forment le nombre ${{eval:10*d+u}}$.",
 					"${{n}}$ est divisible par $2$, $3$ et $9$."
 				]
 			},
@@ -174,8 +174,8 @@
 			"correction": {
 				"steps": [
 					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
-					"**Par $3$ et par $9$** : la somme des chiffres est ${{c}}+{{d}}+{{u}}={{s}}$.",
-					"**Par $4$** : les deux derniers chiffres forment le nombre ${{eval:10*d+u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"**Par $4$** : les deux derniers chiffres, ${{d}}$ et ${{u}}$, forment le nombre ${{eval:10*d+u}}$.",
 					"${{n}}$ est divisible par $3$, $5$ et $9$."
 				]
 			},
@@ -230,8 +230,8 @@
 			"correction": {
 				"steps": [
 					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
-					"**Par $3$ et par $9$** : la somme des chiffres est ${{c}}+{{d}}+{{u}}={{s}}$.",
-					"**Par $4$** : les deux derniers chiffres forment le nombre ${{eval:10*d+u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"**Par $4$** : les deux derniers chiffres, ${{d}}$ et ${{u}}$, forment le nombre ${{eval:10*d+u}}$.",
 					"${{n}}$ est divisible par $2$, $4$ et $5$."
 				]
 			},
@@ -286,8 +286,8 @@
 			"correction": {
 				"steps": [
 					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
-					"**Par $3$ et par $9$** : la somme des chiffres est ${{c}}+{{d}}+{{u}}={{s}}$.",
-					"**Par $4$** : les deux derniers chiffres forment le nombre ${{eval:10*d+u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"**Par $4$** : les deux derniers chiffres, ${{d}}$ et ${{u}}$, forment le nombre ${{eval:10*d+u}}$.",
 					"${{n}}$ est divisible par $2$, $3$ et $5$."
 				]
 			},
@@ -337,8 +337,8 @@
 			"correction": {
 				"steps": [
 					"**Par $2$ et par $5$** : le chiffre des unités est ${{u}}$.",
-					"**Par $3$ et par $9$** : la somme des chiffres est ${{c}}+{{d}}+{{u}}={{s}}$.",
-					"**Par $4$** : les deux derniers chiffres forment le nombre ${{eval:10*d+u}}$.",
+					"**Par $3$ et par $9$** : la somme des chiffres ${{c}}$, ${{d}}$ et ${{u}}$ est ${{s}}$.",
+					"**Par $4$** : les deux derniers chiffres, ${{d}}$ et ${{u}}$, forment le nombre ${{eval:10*d+u}}$.",
 					"${{n}}$ est divisible par $2$, $3$, $4$ et $9$."
 				]
 			},

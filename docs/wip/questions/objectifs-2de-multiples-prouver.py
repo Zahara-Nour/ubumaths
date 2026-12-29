@@ -48,11 +48,11 @@ modele('O5b-factoriser-1', 'Montrer qu\'une expression est un multiple : cas 1',
               'Par combien faut-il multiplier ${{d}}$ pour obtenir chaque terme ?', ['gcd(p,q) == 1'])], delay=60)
 SOMME5 = '({{a}}n+{{b}})+(' + ev('d*p-a') + 'n+' + ev('d*q-b') + ')'
 modele('O5c-factoriser-2', 'Montrer qu\'une expression est un multiple : cas 2', 'Une somme à réduire d\'abord.', '2-236',
-       [poser(ENTIER + ' Complète pour montrer que $' + SOMME5 + '$ est un multiple de ${{d}}$.\n\n$' + SOMME5 + '={{d}}\\times\\left(?\\right)$',
+       [poser(ENTIER + ' On note $S$ la somme $' + SOMME5 + '$. Complète pour montrer que $S$ est un multiple de ${{d}}$.\n\n$S={{d}}\\times\\left(?\\right)$',
               [('d', '3..7'), ('p', '2..4'), ('q', '2..5'), ('a', '2..20'), ('b', '1..20')], [quotient5()],
-              ['On réduit d\'abord : $' + SOMME5 + '=' + ev('d*p') + 'n+' + ev('d*q') + '$.',
-               'On met ${{d}}$ en facteur : $' + ev('d*p') + 'n+' + ev('d*q') + '={{d}}\\times\\left(' + VERT % '{{p}}n+{{q}}' + '\\right)$.',
-               '${{p}}n+{{q}}$ est un entier, donc l\'expression est un multiple de ${{d}}$.'],
+              ['On réduit d\'abord : $S=' + ev('d*p') + 'n+' + ev('d*q') + '$.',
+               'On met ${{d}}$ en facteur : $S={{d}}\\times\\left(' + VERT % '{{p}}n+{{q}}' + '\\right)$.',
+               '${{p}}n+{{q}}$ est un entier, donc $S$ est un multiple de ${{d}}$.'],
               'Réduis d\'abord la somme, puis mets ${{d}}$ en facteur.',
               ['gcd(p,q) == 1', 'a < d*p-1', 'b < d*q', 'mod(a,d) != 0', 'mod(b,d) != 0'])], delay=75)
 
@@ -112,10 +112,10 @@ def pair7(c, d):
     c, d = ('{{%s}}' % x if x else '' for x in (c, d))
     s = f'({cc}n+{{{{a}}}})+({dd}m+{{{{b}}}})'
     r = f'{c}n+{d}m+' + ev('(a+b)/2')
-    return poser(NM + f' Complète pour montrer que la somme est paire.\n\n${s}=2\\times\\left(?\\right)$',
+    return poser(NM + f' On note $S$ la somme ${s}$. Complète pour montrer que $S$ est paire.\n\n$S=2\\times\\left(?\\right)$',
                  [('a', '1|3|5|7'), ('b', '1|3|5|7'), *([('c', '2..5')] if c else [])],
                  [case(r, [err(f'{c}n+{d}m+' + ev('a+b'), *MOITIE), err(f'{cc}n+{dd}m+' + ev('(a+b)/2'), *LETTRES), err(f'{cc}n+{dd}m+' + ev('a+b'), *RIEN)], U)],
-                 [f'${s}={cc}n+{dd}m+' + ev('a+b') + '$', '$=2\\times\\left(' + VERT % r + '\\right)$',
+                 [f'$S={cc}n+{dd}m+' + ev('a+b') + '$', '$S=2\\times\\left(' + VERT % r + '\\right)$',
                   'La parenthèse contient un entier : la somme est paire.'], 'Réduis la somme, puis mets $2$ en facteur.')
 
 
@@ -127,12 +127,12 @@ modele('O7c-montrer-impair', 'Montrer qu\'une expression est paire ou impaire : 
               [('c', '2..5'), ('d', '1..6')],
               [case('{{c}}n+{{d}}', [err('{{c}}n+' + ev('2*d+1'), *UN), err(ev('2*c') + 'n+{{d}}', 'Coefficient de n non divisé', 'Tu n\'as pas divisé le coefficient de la lettre par 2.'),
                                      err('{{c}}n+' + ev('2*d'), *MOITIE)], U)],
-              ['$' + ev('2*c') + 'n+' + ev('2*d+1') + '=' + ev('2*c') + 'n+' + ev('2*d') + '+1$', '$=2\\times\\left(' + VERT % '{{c}}n+{{d}}' + '\\right)+1$',
+              ['$' + ev('2*c') + 'n+' + ev('2*d+1') + '=' + ev('2*c') + 'n+' + ev('2*d') + '+1$', '$' + ev('2*c') + 'n+' + ev('2*d+1') + '=2\\times\\left(' + VERT % '{{c}}n+{{d}}' + '\\right)+1$',
                'La parenthèse contient un entier : le nombre est impair.'], 'Mets d\'abord le $+1$ de côté, puis mets $2$ en facteur dans ce qui reste.'),
-        poser(NM + ' Complète pour montrer que la somme est impaire.\n\n$(2n+' + ev('2*a') + ')+(2m+' + ev('2*b+1') + ')=2\\times\\left(?\\right)+1$',
+        poser(NM + ' On note $S$ la somme $(2n+' + ev('2*a') + ')+(2m+' + ev('2*b+1') + ')$. Complète pour montrer que $S$ est impaire.\n\n$S=2\\times\\left(?\\right)+1$',
               [('a', '1..5'), ('b', '1..5')],
               [case('n+m+' + ev('a+b'), [err('n+m+' + ev('2*a+2*b+1'), *UN), err('n+m+' + ev('2*a+2*b'), *MOITIE), err('2n+2m+' + ev('a+b'), *LETTRES)], U)],
-              ['$(2n+' + ev('2*a') + ')+(2m+' + ev('2*b+1') + ')=2n+2m+' + ev('2*a+2*b') + '+1$', '$=2\\times\\left(' + VERT % ('n+m+' + ev('a+b')) + '\\right)+1$',
+              ['$S=2n+2m+' + ev('2*a+2*b') + '+1$', '$S=2\\times\\left(' + VERT % ('n+m+' + ev('a+b')) + '\\right)+1$',
                'La parenthèse contient un entier : la somme est impaire.'], 'Mets d\'abord le $+1$ de côté, puis mets $2$ en facteur dans ce qui reste.')],
        noeud=PARITE, delay=75)
 

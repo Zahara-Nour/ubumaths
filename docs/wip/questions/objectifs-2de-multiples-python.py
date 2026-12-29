@@ -57,7 +57,7 @@ modele('O29b-si-sinon-si', 'Trouver le résultat d\'un programme avec if : cas 2
        [prix('s+d', 1, ['$' + ev('s+d') + '$ n\'est pas plus petit que ${{s}}$ : la première condition est fausse.', '$' + ev('s+d') + '$ est plus petit que ${{t}}$ : la deuxième est vraie. `prix` vaut ${{q}}$.']),
         prix('t', 2, ['${{t}}$ n\'est plus petit ni que ${{s}}$, ni que ${{t}}$ : les deux conditions sont fausses.', 'On exécute la ligne qui suit `else` : `prix` vaut ${{r}}$.']),
         remise('t+d', 0, ['$' + ev('t+d') + '$ est plus grand que ${{t}}$ : la première condition est vraie, `remise` vaut ${{r}}$.', 'Python ne regarde pas la condition suivante, même si elle est vraie aussi.']),
-        remise('s', 1, ['${{s}}$ est plus petit que ${{t}}$ : la première condition est fausse.', '${{s}}\\geqslant{{s}}$ : la deuxième est vraie. `remise` vaut ${{q}}$.'])], combien=1, delay=75)
+        remise('s', 1, ['${{s}}$ est plus petit que ${{t}}$ : la première condition est fausse.', '${{s}}$ est égal à ${{s}}$, donc la condition `n >= {{s}}` est vraie. `remise` vaut ${{q}}$.'])], combien=1, delay=75)
 
 # --- 30. Écrire une fonction ------------------------------------------------------------------------------------------------------
 PROGRAMMES = []

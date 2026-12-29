@@ -83,7 +83,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La première est une identité remarquable. $3n+{{eval:3*b}}=3(n+{{b}})$ est un multiple de $3$.",
+					"L'égalité avec $(x+{{a}})^2$ est une identité remarquable. $3n+{{eval:3*b}}=3(n+{{b}})$ est un multiple de $3$.",
 					"Contre-exemples : $2\\times(-1)=-2$ est plus petit que $-1$ ; $1^2=1$ n'est pas strictement supérieur à $1$."
 				]
 			},

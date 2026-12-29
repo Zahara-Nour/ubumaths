@@ -59,14 +59,14 @@
 			"correction": {
 				"steps": [
 					"${{eval:2*c}}n+{{eval:2*d+1}}={{eval:2*c}}n+{{eval:2*d}}+1$",
-					"$=2\\times\\left(\\textcolor{{{color:primary.0}}}{ {{c}}n+{{d}} }\\right)+1$",
+					"${{eval:2*c}}n+{{eval:2*d+1}}=2\\times\\left(\\textcolor{{{color:primary.0}}}{ {{c}}n+{{d}} }\\right)+1$",
 					"La parenthèse contient un entier : le nombre est impair."
 				]
 			},
 			"hint": "Mets d'abord le $+1$ de côté, puis mets $2$ en facteur dans ce qui reste."
 		},
 		{
-			"statement": "$n$ et $m$ désignent des entiers. Complète pour montrer que la somme est impaire.\n\n$(2n+{{eval:2*a}})+(2m+{{eval:2*b+1}})=2\\times\\left(?\\right)+1$",
+			"statement": "$n$ et $m$ désignent des entiers. On note $S$ la somme $(2n+{{eval:2*a}})+(2m+{{eval:2*b+1}})$. Complète pour montrer que $S$ est impaire.\n\n$S=2\\times\\left(?\\right)+1$",
 			"variables": [
 				{
 					"name": "a",
@@ -105,8 +105,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$(2n+{{eval:2*a}})+(2m+{{eval:2*b+1}})=2n+2m+{{eval:2*a+2*b}}+1$",
-					"$=2\\times\\left(\\textcolor{{{color:primary.0}}}{ n+m+{{eval:a+b}} }\\right)+1$",
+					"$S=2n+2m+{{eval:2*a+2*b}}+1$",
+					"$S=2\\times\\left(\\textcolor{{{color:primary.0}}}{ n+m+{{eval:a+b}} }\\right)+1$",
 					"La parenthèse contient un entier : la somme est impaire."
 				]
 			},

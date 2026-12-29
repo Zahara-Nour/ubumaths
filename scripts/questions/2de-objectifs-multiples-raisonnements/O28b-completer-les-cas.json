@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On veut démontrer que, pour tout entier $n$, $n(n+{{a}})$ est pair. Complète.\n\n**Premier cas** : $n$ est pair, $n=2k$.\n\n$n(n+{{a}})=2k(2k+{{a}})=2\\times\\left(?\\right)$\n\n**Second cas** : $n$ est impair, $n=2k+1$.\n\n$n(n+{{a}})=(2k+1)(2k+{{eval:a+1}})=2\\times\\left(?\\right)$\n\nLa démonstration est complète, car :\n\n```choix\n- tout entier est pair ou impair\n- un des deux cas suffit\n- $n$ et $n+{{a}}$ sont tous les deux pairs\n- on a vérifié deux exemples\n```",
+			"statement": "On veut démontrer que, pour tout entier $n$, $n(n+{{a}})$ est pair. Complète.\n\n**Premier cas** : $n$ est pair, $n=2k$.\n\n$n(n+{{a}})=2k(2k+{{a}})$, donc\n\n$n(n+{{a}})=2\\times\\left(?\\right)$\n\n**Second cas** : $n$ est impair, $n=2k+1$.\n\n$n(n+{{a}})=(2k+1)(2k+{{eval:a+1}})$, donc\n\n$n(n+{{a}})=2\\times\\left(?\\right)$\n\nLa démonstration est complète, car :\n\n```choix\n- tout entier est pair ou impair\n- un des deux cas suffit\n- $n$ et $n+{{a}}$ sont tous les deux pairs\n- on a vérifié deux exemples\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -88,14 +88,14 @@
 			"correction": {
 				"steps": [
 					"Premier cas : $2k(2k+{{a}})=2\\times k(2k+{{a}})$.",
-					"Second cas : $2k+{{eval:a+1}}=2(k+{{eval:(a+1)/2}})$, donc $(2k+1)(2k+{{eval:a+1}})=2\\times(2k+1)(k+{{eval:(a+1)/2}})$.",
+					"Second cas : $2k+{{eval:a+1}}=2(k+{{eval:(a+1)/2}})$, donc le produit est égal à $2\\times(2k+1)(k+{{eval:(a+1)/2}})$.",
 					"Tout entier est pair ou impair : les deux cas couvrent tous les entiers."
 				]
 			},
 			"hint": "Dans chaque produit, un des facteurs contient $2$ : sors ce $2$, et garde tout le reste."
 		},
 		{
-			"statement": "On veut démontrer que, pour tout entier $n$, $n(n-{{a}})$ est pair. Complète.\n\n**Premier cas** : $n$ est pair, $n=2k$.\n\n$n(n-{{a}})=2k(2k-{{a}})=2\\times\\left(?\\right)$\n\n**Second cas** : $n$ est impair, $n=2k+1$.\n\n$n(n-{{a}})=(2k+1)(2k-{{eval:a-1}})=2\\times\\left(?\\right)$\n\nLa démonstration est complète, car :\n\n```choix\n- tout entier est pair ou impair\n- un des deux cas suffit\n- $n$ et $n-{{a}}$ sont tous les deux pairs\n- on a vérifié deux exemples\n```",
+			"statement": "On veut démontrer que, pour tout entier $n$, $n(n-{{a}})$ est pair. Complète.\n\n**Premier cas** : $n$ est pair, $n=2k$.\n\n$n(n-{{a}})=2k(2k-{{a}})$, donc\n\n$n(n-{{a}})=2\\times\\left(?\\right)$\n\n**Second cas** : $n$ est impair, $n=2k+1$.\n\n$n(n-{{a}})=(2k+1)(2k-{{eval:a-1}})$, donc\n\n$n(n-{{a}})=2\\times\\left(?\\right)$\n\nLa démonstration est complète, car :\n\n```choix\n- tout entier est pair ou impair\n- un des deux cas suffit\n- $n$ et $n-{{a}}$ sont tous les deux pairs\n- on a vérifié deux exemples\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -164,7 +164,7 @@
 			"correction": {
 				"steps": [
 					"Premier cas : $2k(2k-{{a}})=2\\times k(2k-{{a}})$.",
-					"Second cas : $2k-{{eval:a-1}}=2(k-{{eval:(a-1)/2}})$, donc $(2k+1)(2k-{{eval:a-1}})=2\\times(2k+1)(k-{{eval:(a-1)/2}})$.",
+					"Second cas : $2k-{{eval:a-1}}=2(k-{{eval:(a-1)/2}})$, donc le produit est égal à $2\\times(2k+1)(k-{{eval:(a-1)/2}})$.",
 					"Tout entier est pair ou impair : les deux cas couvrent tous les entiers."
 				]
 			},

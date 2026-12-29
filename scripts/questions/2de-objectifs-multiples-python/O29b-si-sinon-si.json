@@ -216,7 +216,7 @@
 			"correction": {
 				"steps": [
 					"${{s}}$ est plus petit que ${{t}}$ : la première condition est fausse.",
-					"${{s}}\\geqslant{{s}}$ : la deuxième est vraie. `remise` vaut ${{q}}$."
+					"${{s}}$ est égal à ${{s}}$, donc la condition `n >= {{s}}` est vraie. `remise` vaut ${{q}}$."
 				]
 			},
 			"hint": "Lis les conditions dans l'ordre, et arrête-toi à la première qui est vraie."

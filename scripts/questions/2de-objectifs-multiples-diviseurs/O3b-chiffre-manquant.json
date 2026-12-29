@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Quels chiffres peut-on écrire à la place de $\\square$ pour que ${{a}}\\square{{c}}$ soit divisible par $3$ ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $0$\n- $1$\n- $2$\n- $3$\n- $4$\n- $5$\n- $6$\n- $7$\n- $8$\n- $9$\n```",
+			"statement": "Coche tous les chiffres que l'on peut écrire à la place de $\\square$ pour que ${{a}}\\square{{c}}$ soit divisible par $3$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $0$\n- $1$\n- $2$\n- $3$\n- $4$\n- $5$\n- $6$\n- $7$\n- $8$\n- $9$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -70,7 +70,7 @@
 			"hint": "Additionne les chiffres connus. Que faut-il ajouter pour obtenir un multiple de $3$ ?"
 		},
 		{
-			"statement": "Quels chiffres peut-on écrire à la place de $\\square$ pour que ${{a}}\\square{{c}}$ soit divisible par $9$ ? Coche toutes les bonnes réponses.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $0$\n- $1$\n- $2$\n- $3$\n- $4$\n- $5$\n- $6$\n- $7$\n- $8$\n- $9$\n```",
+			"statement": "Coche tous les chiffres que l'on peut écrire à la place de $\\square$ pour que ${{a}}\\square{{c}}$ soit divisible par $9$.\n\n```choix\nplusieurs: oui\nmelanger: non\n- $0$\n- $1$\n- $2$\n- $3$\n- $4$\n- $5$\n- $6$\n- $7$\n- $8$\n- $9$\n```",
 			"variables": [
 				{
 					"name": "a",

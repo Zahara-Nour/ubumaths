@@ -105,7 +105,7 @@ modele('O26a-contre-exemple-1', T26 % 1, '« Pour tout réel x, … » ; l\'él�
         contre(Q26 % ('$(x+{{a}})^2=x^2+' + ev('a^2') + '$'), [('a', '2..9')], '1', [regle('answer != 0', 'Pour ce nombre, l\'égalité est vraie : ce n\'est pas un contre-exemple.')],
                ['Pour $x=1$ : $(1+{{a}})^2=' + ev('(1+a)^2') + '$, mais $1^2+' + ev('a^2') + '=' + ev('1+a^2') + '$. L\'égalité est fausse.', 'Tous les réels différents de $0$ conviennent.'], H26)], noeud=CE, delay=60,
        en_plus=[*essais(0, {'a': 4}, ['3', '0.5'], ['0', '-1', '4', '6']), *essais(1, {'a': 4}, ['-3'], ['0', '1', '-4']), *essais(2, {'a': 4}, ['-7'], ['0'])])
-MULT = [{'type': 'range', 'min': '1', 'max': '1000000', 'inclusive': True}]
+MULT = [{'type': 'range', 'min': '-1000000', 'max': '1000000', 'inclusive': True}]
 H26B = 'Un contre-exemple remplit la condition, mais pas la conclusion.'
 modele('O26b-contre-exemple-2', T26 % 2, '« Si…, alors… » sur des entiers ; l\'élève écrit le nombre.', '2-212',
        [contre('La proposition « si un entier $n$ est un multiple de ${{a}}$, alors $n$ est un multiple de ${{b}}$ » est fausse.\n\nUn contre-exemple est $n=?$.', [('a', '3..15'), ('b', '3..10')], '{{a}}',
@@ -114,7 +114,7 @@ modele('O26b-contre-exemple-2', T26 % 2, '« Si…, alors… » sur des entiers 
         contre('La proposition « si un entier $n$ est un multiple de ${{a}}$, alors $n$ est impair » est fausse.\n\nUn contre-exemple est $n=?$.', [('a', '3|5|7|9|11|13|15')], ev('2*a'),
                [*MULT, {'type': 'multiple', 'base': '{{a}}'}, regle('answer % 2 == 0', 'Ce nombre est impair : la conclusion est vraie pour lui.')],
                ['$' + ev('2*a') + '={{a}}\\times2$ est un multiple de ${{a}}$ : la condition est remplie.', 'Mais $' + ev('2*a') + '$ est pair : la conclusion est fausse. $n=' + ev('2*a') + '$ est un contre-exemple.'], H26B)], noeud=CE, delay=60,
-       en_plus=[*essais(0, {'a': 6, 'b': 4}, ['18'], ['4', '12', '24', '0', '7']), *essais(1, {'a': 5}, ['20'], ['5', '2', '15'])])
+       en_plus=[*essais(0, {'a': 6, 'b': 4}, ['18', '-6'], ['4', '12', '24', '0', '7']), *essais(1, {'a': 5}, ['20', '0', '-10'], ['5', '2', '15', '-5'])])
 
 # --- 27. Choisir le raisonnement --------------------------------------------------------------------------------------------------
 C27 = ['donner un exemple', 'donner un contre-exemple', 'démontrer pour un nombre quelconque', 'vérifier sur quelques valeurs']
@@ -170,12 +170,12 @@ def deux_cas(signe):
     reste = ev('(a+1)/2') if signe == '+' else ev('(a-1)/2')
     somme = ev('a+1') if signe == '+' else ev('a-1')
     produit = f'n(n{signe}{{{{a}}}})'
-    return poser(f'On veut démontrer que, pour tout entier $n$, ${produit}$ est pair. Complète.\n\n**Premier cas** : $n$ est pair, $n=2k$.\n\n${produit}=2k(2k{signe}{{{{a}}}})=2\\times\\left(?\\right)$\n\n'
-                 f'**Second cas** : $n$ est impair, $n=2k+1$.\n\n${produit}=(2k+1)(2k{signe}{somme})=2\\times\\left(?\\right)$\n\nLa démonstration est complète, car :\n\n' + FIN28.replace('{{s}}', signe), [('a', '5|7|9|11')],
+    return poser(f'On veut démontrer que, pour tout entier $n$, ${produit}$ est pair. Complète.\n\n**Premier cas** : $n$ est pair, $n=2k$.\n\n${produit}=2k(2k{signe}{{{{a}}}})$, donc\n\n${produit}=2\\times\\left(?\\right)$\n\n'
+                 f'**Second cas** : $n$ est impair, $n=2k+1$.\n\n${produit}=(2k+1)(2k{signe}{somme})$, donc\n\n${produit}=2\\times\\left(?\\right)$\n\nLa démonstration est complète, car :\n\n' + FIN28.replace('{{s}}', signe), [('a', '5|7|9|11')],
                  [case(f'k(2k{signe}{{{{a}}}})', [err(f'2k(2k{signe}{{{{a}}}})', 'Rien divisé par 2', 'Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans.'), err(f'2k{signe}{{{{a}}}}', 'Facteur k perdu', 'Il reste un facteur devant la parenthèse.')], U),
                   case(f'(2k+1)(k{signe}{reste})', [err(f'(2k+1)(2k{signe}{somme})', 'Rien divisé par 2', 'Le facteur 2 est déjà devant la parenthèse : ne le laisse pas dedans.'), err(f'k{signe}{reste}', 'Facteur impair perdu', 'Il reste aussi le premier facteur.')], U),
                   case('0', [err('1', 'Un seul cas', 'Un seul cas ne traite que la moitié des entiers.'), err('2', 'Deux facteurs pairs', 'Un des deux est pair, l\'autre est impair.'), err('3', 'Deux exemples', 'Avec la lettre, chaque cas traite une infinité d\'entiers : ce ne sont pas des exemples.')])],
-                 [f'Premier cas : $2k(2k{signe}{{{{a}}}})=2\\times k(2k{signe}{{{{a}}}})$.', f'Second cas : $2k{signe}{somme}=2(k{signe}{reste})$, donc $(2k+1)(2k{signe}{somme})=2\\times(2k+1)(k{signe}{reste})$.', 'Tout entier est pair ou impair : les deux cas couvrent tous les entiers.'],
+                 [f'Premier cas : $2k(2k{signe}{{{{a}}}})=2\\times k(2k{signe}{{{{a}}}})$.', f'Second cas : $2k{signe}{somme}=2(k{signe}{reste})$, donc le produit est égal à $2\\times(2k+1)(k{signe}{reste})$.', 'Tout entier est pair ou impair : les deux cas couvrent tous les entiers.'],
                  'Dans chaque produit, un des facteurs contient $2$ : sors ce $2$, et garde tout le reste.')
 
 

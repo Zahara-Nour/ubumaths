@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$n$ et $m$ désignent des entiers. Complète pour montrer que la somme est paire.\n\n$(2n+{{a}})+(2m+{{b}})=2\\times\\left(?\\right)$",
+			"statement": "$n$ et $m$ désignent des entiers. On note $S$ la somme $(2n+{{a}})+(2m+{{b}})$. Complète pour montrer que $S$ est paire.\n\n$S=2\\times\\left(?\\right)$",
 			"variables": [
 				{
 					"name": "a",
@@ -58,15 +58,15 @@
 			],
 			"correction": {
 				"steps": [
-					"$(2n+{{a}})+(2m+{{b}})=2n+2m+{{eval:a+b}}$",
-					"$=2\\times\\left(\\textcolor{{{color:primary.0}}}{ n+m+{{eval:(a+b)/2}} }\\right)$",
+					"$S=2n+2m+{{eval:a+b}}$",
+					"$S=2\\times\\left(\\textcolor{{{color:primary.0}}}{ n+m+{{eval:(a+b)/2}} }\\right)$",
 					"La parenthèse contient un entier : la somme est paire."
 				]
 			},
 			"hint": "Réduis la somme, puis mets $2$ en facteur."
 		},
 		{
-			"statement": "$n$ et $m$ désignent des entiers. Complète pour montrer que la somme est paire.\n\n$({{eval:2*c}}n+{{a}})+(2m+{{b}})=2\\times\\left(?\\right)$",
+			"statement": "$n$ et $m$ désignent des entiers. On note $S$ la somme $({{eval:2*c}}n+{{a}})+(2m+{{b}})$. Complète pour montrer que $S$ est paire.\n\n$S=2\\times\\left(?\\right)$",
 			"variables": [
 				{
 					"name": "a",
@@ -109,8 +109,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$({{eval:2*c}}n+{{a}})+(2m+{{b}})={{eval:2*c}}n+2m+{{eval:a+b}}$",
-					"$=2\\times\\left(\\textcolor{{{color:primary.0}}}{ {{c}}n+m+{{eval:(a+b)/2}} }\\right)$",
+					"$S={{eval:2*c}}n+2m+{{eval:a+b}}$",
+					"$S=2\\times\\left(\\textcolor{{{color:primary.0}}}{ {{c}}n+m+{{eval:(a+b)/2}} }\\right)$",
 					"La parenthèse contient un entier : la somme est paire."
 				]
 			},
