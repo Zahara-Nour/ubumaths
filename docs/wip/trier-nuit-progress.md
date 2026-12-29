@@ -6,14 +6,14 @@ status: tri du matin en service à partir de la nuit du 2026-12-07
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-28, tri de la nuit du 2026-12-28, PR #4748 mergée._
+_Mis à jour le 2026-12-29, tri de la nuit du 2026-12-29._
 
-- **État** : nuit du 2026-12-28 triée : 21 rouges nouveaux, dix tests. Un vrai défaut, E127 (grille à traverser, chemin tracé à largeur nulle ; test laissé rouge). Q30 recalé. Sept tests rouges sous WebKit seulement : même cause (page rechargée par SvelteKit en dev), attentes corrigées. Un rouge Android non reproduit (`atelier-cartes`, lot 4a).
-- **Prochaine action** : à la prochaine nuit, vérifier sous WebKit `defilement-pages` V423, `constructions` #1750/#1619, `pages-prof-admin` #1675, `programme` #1581 (pas rejoués de jour) ; relire `atelier-cartes` lot 4a sur Android. E127 se prend par `/prendre-lot`.
-- **En attente de David** : rien.
+- **État** : nuit du 2026-12-29 triée : 7 rouges nouveaux, trois tests. #2574 recalé (plus de photo Google affichée), #1599/#1600/#1588 corrigé (course à la connexion), `cahier-pastilles-auto` = E107, laissé rouge. Aucun vrai défaut neuf. Les suivis de la nuit du 28 sont tous verts, WebKit compris.
+- **Prochaine action** : à la prochaine nuit, vérifier #2574 sous WebKit (pas rejoué de jour) et `gamification` #1599/#1600/#1588 sur Chrome. E107 et E127 se prennent par `/prendre-lot`.
+- **En attente de David** : merger la PR de la branche `test/verifs-nuit-2026-12-29`.
 - **Rouges à ne pas retrier** : E107, E120, E127 (`pages-prof-admin` #1764/#1767), `chapitres` #1394 sur iPhone, `cahier-encadres` menu `/` sur iPhone.
 - **Pièges en cours** : une nuit arrêtée (« délai dépassé ») saute les `afterAll` : la base locale garde le décor du test interrompu ; regarder les dates en base (`purchased_at`, `age_declared_at`) avant de classer ; un test écrit entre-temps peut dépendre de ce décor sali (#1747). Le décor bouge aussi par les captures de la doc : compter en base, jamais en dur. WebKit interdit de jour : rejouer un rouge iPhone sous Chrome avec `test.use({ viewport: { width: 393, height: 659 }, isMobile: true, hasTouch: true })`. `fiches.spec` se rejoue un navigateur à la fois (L273). Un décor de test nommé « Verifs … » (avec l'espace) est effacé par `wipeFiches` (`fiches.spec`) : préfixe collé et propre au navigateur.
-- **Worktree / branche** : aucun pour la nuit du 28 (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
+- **Worktree / branche** : `../ubumaths-wt-trier-nuit-2026-12-29`, `test/verifs-nuit-2026-12-29` (retirés au merge). `../ubumaths-wt-trier-nuit-2026-12-24`, sans commit, ne sert plus.
 - **La nuit n'ouvre pas le tri si la session du tri précédent est encore ouverte** (nuit du 26 : « trier-nuit-2026-12-25 encore ouvert ») : la fermer une fois le tri mergé.
 
 Une section par nuit triée, la plus récente en tête. Écrite par la session `trier-nuit-<date>`
@@ -30,6 +30,34 @@ navigateurs. Le tri s'ouvre désormais quel que soit le nombre (#3833).
 Rouges connus, à ne pas retrier (au 2026-12-06) : #2866 #2536 #2492 sous Firefox (plantage du
 Firefox de Playwright 1.65, corrigé par Playwright 1.66) ; #2978 sous Firefox (E88) ; #2634
 Tortue Chrome + Android (charge) ; #1816 #1822 Chrome + Firefox (E101, lot `editeur-apercu`).
+
+## Nuit du 2026-12-29
+
+_Main joué : f21a270d23. 7 rouges nouveaux (trois tests), 0 preuve cassée ; 6528 verts, 17 rouges,
+6 instables, 664 sautés. La nuit a ouvert le tri. Rejoué sur f21a270d23 (Chrome, Firefox, Android ;
+WebKit jamais de jour), PR de la branche `test/verifs-nuit-2026-12-29`._
+
+- **palotin-paquet7 › #2574 catalogue rempli** (cinq navigateurs, deux essais) : **défaut du test,
+  changement voulu** 4dab1e3ddb (décision de David du 2026-12-28 : plus aucune photo Google
+  affichée). Le test attendait la photo Google dans l'en-tête, avant « Porter » et après « Retirer
+  mon avatar » ; il attend maintenant l'avatar de l'élève (Galopin), le profil gardant une photo
+  Google en base. Titre changé en conséquence. Rouge reproduit seul sous Chrome, puis vert sur les
+  trois.
+- **gamification › #1599 #1600 #1588 retour noté dès la première page vue** (Chrome, deux essais ;
+  vert toutes les nuits jouées depuis le 16) : **défaut du test, course**. Le test coupe `/dashboard`
+  pendant la connexion et levait la coupure dès le cookie de session. Or SvelteKit, ses données
+  coupées, les redemande puis charge vraiment `/dashboard` : au premier essai, cette page est partie
+  coupure levée (réponse 200 dans la trace) et a noté la visite avant l'heure. Le second essai est un
+  ricochet : le serveur, le même, avait déjà noté eleve15 et n'écrit qu'une fois par jour. Le rouge
+  lui-même n'est pas revenu de jour, mais une sonde montre la requête suivante arriver au serveur une
+  fois la coupure levée. Le test attend désormais que le chargement de `/dashboard` soit coupé ;
+  attendus inchangés. Vert trois fois sous Chrome, chaque fois sur un serveur neuf.
+- **cahier-pastilles-auto › une série citée** (Chrome, deux essais) : **vrai défaut connu, E107**
+  (`Entrée` en fin de texte sans ligne dix secondes durant). La trace des touches montre chaque
+  `Entrée` « empêchée » en fin de course, sans ligne créée : quelque chose la dit traitée, ce qui va
+  dans le sens de la piste de E107. Vert seul 6 fois. Rien ajouté au registre ; test laissé rouge.
+- **Suivis de la nuit du 28** : V423, #1750/#1619, #1675 et #1581 verts sous WebKit au premier
+  essai ; `atelier-cartes` lot 4a vert sur Android.
 
 ## Nuit du 2026-12-28
 

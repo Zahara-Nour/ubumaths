@@ -87,6 +87,8 @@ const LOCK = 'eleves-16-20';
 const RECOVERY = '.captures/verifs/palotin-paquet7-reprise.json';
 /** Une photo Google fictive et les images de la boutique (servies par une interception) */
 const GOOGLE_PHOTO = 'https://lh3.googleusercontent.com/verifs7-photo';
+/** L'image du rôle « élève » (`getAvatarFallback`), montrée quand aucun avatar n'est porté */
+const STUDENT_AVATAR = /\/avatar-galopin\b[^/]*\.webp$/;
 /** Ce que les bulles du Palotin ne disent jamais : un nombre de jours, la Constance Royale */
 const FORBIDDEN_IN_BUBBLE = /\bjours?\b|Constance/i;
 
@@ -1210,7 +1212,7 @@ test('#2574 — « Mon profil » : la section Avatars est là, catalogue vide ; 
 	await setMarketplaceOpen(E19, true);
 });
 
-test('#2574 — catalogue rempli : rangé par famille avec prix, « Il te manque N gidouilles » ; acheter débite et inscrit au journal, « Porter » change l’en-tête aussitôt, « Retirer mon avatar » rend la photo Google', async ({
+test('#2574 — catalogue rempli : rangé par famille avec prix, « Il te manque N gidouilles » ; acheter débite et inscrit au journal, « Porter » change l’en-tête aussitôt, « Retirer mon avatar » rend l’avatar de l’élève', async ({
 	page
 }) => {
 	test.setTimeout(180_000);
@@ -1257,7 +1259,8 @@ test('#2574 — catalogue rempli : rangé par famille avec prix, « Il te manque
 	expect(journal.map((row) => `${Number(row.delta)} ${row.reason}`)).toEqual([
 		'-15 Avatar : Verifs7 Emblème acheté'
 	]);
-	await expect(headerImage(page)).toHaveAttribute('src', GOOGLE_PHOTO);
+	// Profil à photo Google : jamais montrée, l'avatar de l'élève à la place (4dab1e3ddb)
+	await expect(headerImage(page)).toHaveAttribute('src', STUDENT_AVATAR);
 
 	// Porter : l'en-tête change aussitôt (sans recharger la page à la main)
 	await emblem.getByRole('button', { name: 'Porter' }).click();
@@ -1265,9 +1268,9 @@ test('#2574 — catalogue rempli : rangé par famille avec prix, « Il te manque
 	await expect(emblem.getByText('Porté', { exact: true })).toBeVisible();
 	await shootPage(page, '2574-porte');
 
-	// Retirer : la photo Google revient
+	// Retirer : l'avatar de l'élève revient, pas la photo Google
 	await page.getByRole('button', { name: 'Retirer mon avatar' }).click();
-	await expect(headerImage(page)).toHaveAttribute('src', GOOGLE_PHOTO);
+	await expect(headerImage(page)).toHaveAttribute('src', STUDENT_AVATAR);
 	await expect(page.getByRole('button', { name: 'Retirer mon avatar' })).toHaveCount(0);
 	await expect(emblem.getByRole('button', { name: 'Porter' })).toBeVisible();
 });
