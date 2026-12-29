@@ -1,0 +1,217 @@
+{
+	"id": "52263566-ba7b-4ec2-b8f9-b837931f45ea",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Développer avec des exponentielles : cas 3",
+	"description": "Deux parenthèses, avec deux exponentielles inverses.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ x }{{a;+}}\\right)\\left(\\mathrm{e}^{ -x }{{b;+}}\\right)=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..7;±"
+				}
+			],
+			"conditions": ["a+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}\\mathrm{e}^{ x }{{a;+}}\\mathrm{e}^{ -x }{{eval:1+a*b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}\\mathrm{e}^{ x }{{a;+}}\\mathrm{e}^{ -x }{{eval:a*b;+}}",
+							"label": "Un produit oublié",
+							"message": "$\\mathrm{e}^{ x }\\times \\mathrm{e}^{ -x }=\\mathrm{e}^{0}=1$ : ce produit n'est pas nul."
+						},
+						{
+							"answer": "{{b}}\\mathrm{e}^{ x }{{a;+}}\\mathrm{e}^{ -x }{{eval:1-a*b;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de ${{a}}\\times{{b;()}}$."
+						},
+						{
+							"answer": "{{eval:1+a*b}}",
+							"label": "Deux produits oubliés",
+							"message": "Il y a quatre produits à faire : chaque terme de la première parenthèse par chaque terme de la seconde."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ x }\\times \\mathrm{e}^{ -x }=\\mathrm{e}^{0}=1$ et ${{a}}\\times{{b;()}}={{eval:a*b}}$.",
+					"On obtient ${{b}}\\mathrm{e}^{ x }{{a;+}}\\mathrm{e}^{ -x }{{eval:1+a*b;+}}$."
+				]
+			},
+			"hint": "Fais les quatre produits. $\\mathrm{e}^{x}\\times \\mathrm{e}^{ -x }=\\mathrm{e}^{0}$ : combien cela vaut-il ?"
+		},
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ {{k}}x }{{a;+}}\\right)\\left(\\mathrm{e}^{ -{{k}}x }{{b;+}}\\right)=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}\\mathrm{e}^{ {{k}}x }{{a;+}}\\mathrm{e}^{ -{{k}}x }{{eval:1+a*b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{b}}\\mathrm{e}^{ {{k}}x }{{a;+}}\\mathrm{e}^{ -{{k}}x }{{eval:a*b;+}}",
+							"label": "Un produit oublié",
+							"message": "$\\mathrm{e}^{ {{k}}x }\\times \\mathrm{e}^{ -{{k}}x }=\\mathrm{e}^{0}=1$ : ce produit n'est pas nul."
+						},
+						{
+							"answer": "{{b}}\\mathrm{e}^{ {{k}}x }{{a;+}}\\mathrm{e}^{ -{{k}}x }{{eval:1-a*b;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe de ${{a}}\\times{{b;()}}$."
+						},
+						{
+							"answer": "{{eval:1+a*b}}",
+							"label": "Deux produits oubliés",
+							"message": "Il y a quatre produits à faire : chaque terme de la première parenthèse par chaque terme de la seconde."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }\\times \\mathrm{e}^{ -{{k}}x }=\\mathrm{e}^{0}=1$ et ${{a}}\\times{{b;()}}={{eval:a*b}}$.",
+					"On obtient ${{b}}\\mathrm{e}^{ {{k}}x }{{a;+}}\\mathrm{e}^{ -{{k}}x }{{eval:1+a*b;+}}$."
+				]
+			},
+			"hint": "Fais les quatre produits. $\\mathrm{e}^{x}\\times \\mathrm{e}^{ -x }=\\mathrm{e}^{0}$ : combien cela vaut-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2"
+			},
+			"answers": ["2\\mathrm{e}^{ x }-3\\mathrm{e}^{ -x }-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2"
+			},
+			"answers": ["2\\mathrm{e}^{ x }-3\\mathrm{e}^{ -x }-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ x }\\times \\mathrm{e}^{ -x }=\\mathrm{e}^{0}=1$ : ce produit n'est pas nul."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2"
+			},
+			"answers": ["2\\mathrm{e}^{ x }-3\\mathrm{e}^{ -x }+7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $-3\\times2$."
+			}
+		},
+		{
+			"description": "Deux produits oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "2"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a quatre produits à faire : chaque terme de la première parenthèse par chaque terme de la seconde."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "2"
+			},
+			"answers": ["3\\mathrm{e}^{ 2x }+4\\mathrm{e}^{ -2x }+13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "2"
+			},
+			"answers": ["3\\mathrm{e}^{ 2x }+4\\mathrm{e}^{ -2x }+12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 2x }\\times \\mathrm{e}^{ -2x }=\\mathrm{e}^{0}=1$ : ce produit n'est pas nul."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "2"
+			},
+			"answers": ["3\\mathrm{e}^{ 2x }+4\\mathrm{e}^{ -2x }-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $4\\times3$."
+			}
+		},
+		{
+			"description": "Deux produits oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"k": "2"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a quatre produits à faire : chaque terme de la première parenthèse par chaque terme de la seconde."
+			}
+		}
+	],
+	"exerciseInstruction": "Développe et réduis."
+}

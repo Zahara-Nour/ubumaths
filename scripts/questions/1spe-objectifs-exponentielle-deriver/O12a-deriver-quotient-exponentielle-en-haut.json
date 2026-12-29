@@ -1,0 +1,302 @@
+{
+	"id": "503f838c-8440-4d7f-953b-6c4ae4f59606",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Dériver un quotient avec une exponentielle : cas 1",
+	"description": "Exponentielle au numérateur.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie pour $x\\neq {{eval:-b/a}}$ par $f(x)=\\dfrac{ {{k}}\\mathrm{e}^{ x } }{ {{a}}x{{b;+}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != b", "gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{k}}({{a}}x{{eval:b-a;+}})\\mathrm{e}^{ x } }{ ({{a}}x{{b;+}})^2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{k}}\\mathrm{e}^{ x } }{ {{a}} }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						},
+						{
+							"answer": "\\dfrac{ {{k}}({{eval:-a}}x{{eval:a-b;+}})\\mathrm{e}^{ x } }{ ({{a}}x{{b;+}})^2 }",
+							"label": "Ordre des termes",
+							"message": "Le numérateur est $u'v-uv'$, dans cet ordre."
+						},
+						{
+							"answer": "\\dfrac{ {{k}}({{a}}x{{eval:b-a;+}})\\mathrm{e}^{ x } }{ {{a}}x{{b;+}} }",
+							"label": "Carré oublié",
+							"message": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{k}}\\mathrm{e}^{ x }$ et $v(x)={{a}}x{{b;+}}$ : $u'(x)={{k}}\\mathrm{e}^{ x }$ et $v'(x)={{a}}$.",
+					"$u'(x)v(x)-u(x)v'(x)={{k}}\\mathrm{e}^{ x }({{a}}x{{b;+}})-{{eval:a*k}}\\mathrm{e}^{ x }$.",
+					"$f'(x)=\\dfrac{ {{k}}({{a}}x{{eval:b-a;+}})\\mathrm{e}^{ x } }{ ({{a}}x{{b;+}})^2 }$."
+				]
+			},
+			"hint": "C'est un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ \\mathrm{e}^{ x } }{ x^2+{{c}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ (x^2-2x+{{c}})\\mathrm{e}^{ x } }{ (x^2+{{c}})^2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ \\mathrm{e}^{ x } }{ 2x }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						},
+						{
+							"answer": "\\dfrac{ (x^2+2x+{{c}})\\mathrm{e}^{ x } }{ (x^2+{{c}})^2 }",
+							"label": "Somme au numérateur",
+							"message": "Le numérateur est une différence : $u'v-uv'$."
+						},
+						{
+							"answer": "\\dfrac{ (x^2-2x+{{c}})\\mathrm{e}^{ x } }{ x^2+{{c}} }",
+							"label": "Carré oublié",
+							"message": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)=\\mathrm{e}^{ x }$ et $v(x)=x^2+{{c}}$ : $u'(x)=\\mathrm{e}^{ x }$ et $v'(x)=2x$.",
+					"$u'(x)v(x)-u(x)v'(x)=(x^2+{{c}})\\mathrm{e}^{ x }-2x\\mathrm{e}^{ x }$.",
+					"$f'(x)=\\dfrac{ (x^2-2x+{{c}})\\mathrm{e}^{ x } }{ (x^2+{{c}})^2 }$."
+				]
+			},
+			"hint": "C'est un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x)=\\dfrac{ {{k}}\\mathrm{e}^{ x } }{ x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{k}}(x-1)\\mathrm{e}^{ x } }{ x^2 }",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\mathrm{e}^{ x }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						},
+						{
+							"answer": "\\dfrac{ {{k}}(1-x)\\mathrm{e}^{ x } }{ x^2 }",
+							"label": "Ordre des termes",
+							"message": "Le numérateur est $u'v-uv'$, dans cet ordre."
+						},
+						{
+							"answer": "\\dfrac{ {{k}}(x-1)\\mathrm{e}^{ x } }{ x }",
+							"label": "Carré oublié",
+							"message": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{k}}\\mathrm{e}^{ x }$ et $v(x)=x$ : $u'(x)={{k}}\\mathrm{e}^{ x }$ et $v'(x)=1$.",
+					"$f'(x)=\\dfrac{ {{k}}x\\mathrm{e}^{ x }-{{k}}\\mathrm{e}^{ x } }{ x^2 }=\\dfrac{ {{k}}(x-1)\\mathrm{e}^{ x } }{ x^2 }$."
+				]
+			},
+			"hint": "C'est un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 3(2x+3)\\mathrm{e}^{ x } }{ (2x+5)^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 3\\mathrm{e}^{ x } }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 3(-2x-3)\\mathrm{e}^{ x } }{ (2x+5)^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est $u' v - u v'$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 3(2x+3)\\mathrm{e}^{ x } }{ 2x+5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ (x^2-2x+3)\\mathrm{e}^{ x } }{ (x^2+3)^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ x } }{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "Somme au numérateur",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ (x^2+2x+3)\\mathrm{e}^{ x } }{ (x^2+3)^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est une différence : $u' v - u v'$."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["\\dfrac{ (x^2-2x+3)\\mathrm{e}^{ x } }{ x^2+3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\dfrac{ 5(x-1)\\mathrm{e}^{ x } }{ x^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["5\\mathrm{e}^{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\dfrac{ 5(1-x)\\mathrm{e}^{ x } }{ x^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est $u' v - u v'$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "5"
+			},
+			"answers": ["\\dfrac{ 5(x-1)\\mathrm{e}^{ x } }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

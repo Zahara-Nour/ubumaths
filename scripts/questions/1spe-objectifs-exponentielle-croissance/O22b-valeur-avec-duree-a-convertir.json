@@ -1,0 +1,284 @@
+{
+	"id": "a62e7465-191d-4e1e-b00c-3dbf31b411ce",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Calculer une valeur dans une évolution exponentielle : cas 2",
+	"description": "Durée à convertir dans l'unité de t.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Au bout de $t$ heures, il reste $Q(t)={{c}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$ mg d'un médicament dans le sang.\n\nAu bout de ${{u}}$ minutes, il en reste environ $?$ mg (arrondi au dixième).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "40|60|80|100"
+				},
+				{
+					"name": "r",
+					"expression": "15|20|25|30|40"
+				},
+				{
+					"name": "u",
+					"expression": "30|45|90|150"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*exp(-r/100*(u)/60);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*exp(-r/100*(u));a1}}",
+							"label": "Durée non convertie",
+							"message": "$t$ est en heures : convertis d'abord la durée."
+						},
+						{
+							"answer": "{{eval:c*exp(-r/100*u/100);a1}}",
+							"label": "Minutes prises pour des centièmes",
+							"message": "Une heure compte $60$ minutes, pas $100$ : divise par $60$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 1
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ minutes, c'est ${{eval:u/60;d}}$ h, car ${{u}}\\div60={{eval:u/60;d}}$.",
+					"$Q({{eval:u/60;d}})={{c}}\\mathrm{e}^{ -{{eval:r/100;d}}\\times{{eval:u/60;d}} }$.",
+					"On trouve environ ${{eval:c*exp(-r/100*(u)/60);a1}}$."
+				]
+			},
+			"hint": "Remplace $t$ par sa valeur, dans la bonne unité, puis utilise la touche $\\mathrm{e}^{x}$ de ta calculatrice."
+		},
+		{
+			"statement": "Au bout de $t$ années, un capital vaut $C(t)={{c}}\\mathrm{e}^{ {{eval:r/100;d}}t }$ euros.\n\nAu bout de ${{u}}$ mois, il vaut environ $?$ euros (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2000|3000|5000|8000"
+				},
+				{
+					"name": "r",
+					"expression": "3|4|5|6"
+				},
+				{
+					"name": "u",
+					"expression": "6|18|30|42"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*exp(r/100*(u)/12);a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*exp(r/100*(u));a0}}",
+							"label": "Durée non convertie",
+							"message": "$t$ est en années : convertis d'abord la durée."
+						},
+						{
+							"answer": "{{eval:c*exp(r/100*u/10);a0}}",
+							"label": "Mois pris pour des dixièmes",
+							"message": "Une année compte $12$ mois, pas $10$ : divise par $12$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ mois, c'est ${{eval:u/12;d}}$ {{if:u>=24|ans|an}}, car ${{u}}\\div12={{eval:u/12;d}}$.",
+					"$C({{eval:u/12;d}})={{c}}\\mathrm{e}^{ {{eval:r/100;d}}\\times{{eval:u/12;d}} }$.",
+					"On trouve environ ${{eval:c*exp(r/100*(u)/12);a0}}$."
+				]
+			},
+			"hint": "Remplace $t$ par sa valeur, dans la bonne unité, puis utilise la touche $\\mathrm{e}^{x}$ de ta calculatrice."
+		},
+		{
+			"statement": "Au bout de $t$ jours, une colonie compte $N(t)={{c}}\\mathrm{e}^{ {{eval:r/100;d}}t }$ fourmis.\n\nAu bout de ${{u}}$ heures, elle en compte environ $?$ (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "300|400|600|900"
+				},
+				{
+					"name": "r",
+					"expression": "10|15|20|25"
+				},
+				{
+					"name": "u",
+					"expression": "12|36|60|84"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c*exp(r/100*(u)/24);a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:c*exp(r/100*(u));a0}}",
+							"label": "Durée non convertie",
+							"message": "$t$ est en jours : convertis d'abord la durée."
+						},
+						{
+							"answer": "{{eval:c*exp(r/100*u/10);a0}}",
+							"label": "Heures prises pour des dixièmes",
+							"message": "Un jour compte $24$ heures, pas $10$ : divise par $24$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ heures, c'est ${{eval:u/24;d}}$ {{if:u>=48|jours|jour}}, car ${{u}}\\div24={{eval:u/24;d}}$.",
+					"$N({{eval:u/24;d}})={{c}}\\mathrm{e}^{ {{eval:r/100;d}}\\times{{eval:u/24;d}} }$.",
+					"On trouve environ ${{eval:c*exp(r/100*(u)/24);a0}}$."
+				]
+			},
+			"hint": "Remplace $t$ par sa valeur, dans la bonne unité, puis utilise la touche $\\mathrm{e}^{x}$ de ta calculatrice."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "80",
+				"r": "20",
+				"u": "90"
+			},
+			"answers": ["59.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durée non convertie",
+			"variationIndex": 0,
+			"variables": {
+				"c": "80",
+				"r": "20",
+				"u": "90"
+			},
+			"answers": ["0.0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$t$ est en heures : convertis d'abord la durée."
+			}
+		},
+		{
+			"description": "Minutes prises pour des centièmes",
+			"variationIndex": 0,
+			"variables": {
+				"c": "80",
+				"r": "20",
+				"u": "90"
+			},
+			"answers": ["66.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure compte $60$ minutes, pas $100$ : divise par $60$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3000",
+				"r": "4",
+				"u": "18"
+			},
+			"answers": ["3186"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durée non convertie",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3000",
+				"r": "4",
+				"u": "18"
+			},
+			"answers": ["6163"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$t$ est en années : convertis d'abord la durée."
+			}
+		},
+		{
+			"description": "Mois pris pour des dixièmes",
+			"variationIndex": 1,
+			"variables": {
+				"c": "3000",
+				"r": "4",
+				"u": "18"
+			},
+			"answers": ["3224"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une année compte $12$ mois, pas $10$ : divise par $12$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "400",
+				"r": "20",
+				"u": "36"
+			},
+			"answers": ["540"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durée non convertie",
+			"variationIndex": 2,
+			"variables": {
+				"c": "400",
+				"r": "20",
+				"u": "36"
+			},
+			"answers": ["535772"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$t$ est en jours : convertis d'abord la durée."
+			}
+		},
+		{
+			"description": "Heures prises pour des dixièmes",
+			"variationIndex": 2,
+			"variables": {
+				"c": "400",
+				"r": "20",
+				"u": "36"
+			},
+			"answers": ["822"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un jour compte $24$ heures, pas $10$ : divise par $24$."
+			}
+		}
+	]
+}

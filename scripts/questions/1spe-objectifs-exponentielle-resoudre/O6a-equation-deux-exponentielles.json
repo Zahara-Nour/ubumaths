@@ -1,0 +1,256 @@
+{
+	"id": "8e1dc5b2-8d83-4f29-b75e-3a37cffaa0bc",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Résoudre une équation avec des exponentielles : cas 1",
+	"description": "Égalité de deux exponentielles.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }=\\mathrm{e}^{ {{c}}x{{d;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["d != b", "abs(a-c) > 1", "a+c != 0", "a+c != a-c"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:(d-b)/(a-c)}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:(d+b)/(a-c)}} \\right\\}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						},
+						{
+							"answer": "\\left\\{ {{eval:(d-b)/(a+c)}} \\right\\}",
+							"label": "Signe de c",
+							"message": "En passant ${{c}}x$ dans l'autre membre, on change son signe."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les exposants sont égaux : ${{a}}x{{b;+}}={{c}}x{{d;+}}$.",
+					"${{eval:a-c}}x={{eval:d-b}}$, donc $x={{eval:(d-b)/(a-c)}}$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{u}=\\mathrm{e}^{v}$ quand $u=v$ : compare les exposants."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ x^2 }=\\mathrm{e}^{ {{eval:r+s}}x{{eval:-r*s;+}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "-6..6"
+				},
+				{
+					"name": "s",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["r != 0", "r < s", "abs(r+s) > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{r}} ; {{s}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-r}} ; {{eval:-s}} \\right\\}",
+							"label": "Signes",
+							"message": "Vérifie les signes des racines : remplace $x$ dans l'équation."
+						},
+						{
+							"answer": "\\left\\{ {{s}} \\right\\}",
+							"label": "Une seule solution",
+							"message": "L'équation des exposants est du second degré : cherche ses deux racines."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les exposants sont égaux : $x^2={{eval:r+s}}x{{eval:-r*s;+}}$, soit $x^2{{eval:-(r+s);+}}x{{eval:r*s;+}}=0$.",
+					"Les racines sont ${{r}}$ et ${{s}}$."
+				]
+			},
+			"hint": "$\\mathrm{e}^{u}=\\mathrm{e}^{v}$ quand $u=v$ : compare les exposants."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ x^2 }=\\mathrm{e}^{ {{eval:k^2}} }$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ -{{k}} ; {{k}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{k}} \\right\\}",
+							"label": "Solution oubliée",
+							"message": "$(-{{k}})^2$ vaut aussi ${{eval:k^2}}$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:k^2}} \\right\\}",
+							"label": "Carré oublié",
+							"message": "L'exposant est $x^2$, pas $x$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": ["Les exposants sont égaux : $x^2={{eval:k^2}}$.", "$x=-{{k}}$ ou $x={{k}}$."]
+			},
+			"hint": "$\\mathrm{e}^{u}=\\mathrm{e}^{v}$ quand $u=v$ : compare les exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["\\left\\{ 2 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["\\left\\{ 4 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $2$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "Signe de c",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "2",
+				"c": "3",
+				"d": "6"
+			},
+			"answers": ["\\left\\{ \\frac{1}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $3 x$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["\\left\\{ -2 ; 5 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["\\left\\{ 2 ; -5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes des racines : remplace $x$ dans l'équation."
+			}
+		},
+		{
+			"description": "Une seule solution",
+			"variationIndex": 1,
+			"variables": {
+				"r": "-2",
+				"s": "5"
+			},
+			"answers": ["\\left\\{ 5 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'équation des exposants est du second degré : cherche ses deux racines."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ -3 ; 3 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ 3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( -3 \\right)^2$ vaut aussi $9$."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ 9 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est $x^2$, pas $x$."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

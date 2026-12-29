@@ -1,0 +1,191 @@
+{
+	"id": "b3fe9058-1785-4f33-9ee1-7393457599b6",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Trouver une durée à la calculatrice : cas 2",
+	"description": "Durée à 0,1 près, comme une demi-vie.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Au bout de $t$ heures, il reste $Q(t)={{c}}\\mathrm{e}^{ -{{eval:r/100;d}}t }$ mg d'un médicament dans le sang.\n\nLa quantité est divisée par $2$ au bout d'environ $?$ heures (valeur approchée à $0.1$ près).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "40|60|80|100"
+				},
+				{
+					"name": "r",
+					"expression": "8|12|15|18|22|25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ln(2)/(r/100);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(1-1/2)/(r/100);a1}}",
+							"label": "Évolution constante",
+							"message": "La grandeur n'évolue pas régulièrement : cherche la durée avec l'exponentielle."
+						},
+						{
+							"answer": "{{eval:10*ln(2)/(r/100);a1}}",
+							"label": "Virgule",
+							"message": "Vérifie en remplaçant $t$ par ta réponse : la valeur obtenue est trop petite."
+						}
+					],
+					"precision": {
+						"type": "tolerance",
+						"mode": "absolute",
+						"tolerance": 0.11
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $t$ tel que $\\mathrm{e}^{ -{{eval:r/100;d}}t }=0.5$, avec un tableau de valeurs.",
+					"Pour $t={{eval:floor(10*ln(2)/(r/100))/10;d}}$, l'exponentielle vaut environ ${{eval:exp(-r*(floor(10*ln(2)/(r/100))/10)/100);a4}}$ ; pour $t={{eval:(floor(10*ln(2)/(r/100))+1)/10;d}}$, environ ${{eval:exp(-r*((floor(10*ln(2)/(r/100))+1)/10)/100);a4}}$.",
+					"La durée est d'environ ${{eval:ln(2)/(r/100);a1}}$."
+				]
+			},
+			"hint": "La valeur de départ ne compte pas : cherche quand l'exponentielle vaut $0.5$. Affine ensuite le pas de ton tableau à $0.1$."
+		},
+		{
+			"statement": "Au bout de $t$ jours, une culture contient $N(t)={{c}}\\mathrm{e}^{ {{eval:r/100;d}}t }$ bactéries.\n\nLeur nombre est multiplié par ${{m}}$ au bout d'environ $?$ jours (valeur approchée à $0.1$ près).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "200|300|500"
+				},
+				{
+					"name": "r",
+					"expression": "12|15|18|22|25|35"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:ln(m)/(r/100);a1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(m-1)/(r/100);a1}}",
+							"label": "Évolution constante",
+							"message": "La grandeur n'évolue pas régulièrement : cherche la durée avec l'exponentielle."
+						},
+						{
+							"answer": "{{eval:10*ln(m)/(r/100);a1}}",
+							"label": "Virgule",
+							"message": "Vérifie en remplaçant $t$ par ta réponse : la valeur obtenue est trop grande."
+						}
+					],
+					"precision": {
+						"type": "tolerance",
+						"mode": "absolute",
+						"tolerance": 0.11
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche $t$ tel que $\\mathrm{e}^{ {{eval:r/100;d}}t }={{m}}$, avec un tableau de valeurs.",
+					"Pour $t={{eval:floor(10*ln(m)/(r/100))/10;d}}$, l'exponentielle vaut environ ${{eval:exp(r*(floor(10*ln(m)/(r/100))/10)/100);a4}}$ ; pour $t={{eval:(floor(10*ln(m)/(r/100))+1)/10;d}}$, environ ${{eval:exp(r*((floor(10*ln(m)/(r/100))+1)/10)/100);a4}}$.",
+					"La durée est d'environ ${{eval:ln(m)/(r/100);a1}}$."
+				]
+			},
+			"hint": "La valeur de départ ne compte pas : cherche quand l'exponentielle vaut ${{m}}$. Affine ensuite le pas de ton tableau à $0.1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "60",
+				"r": "15"
+			},
+			"answers": ["4.6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évolution constante",
+			"variationIndex": 0,
+			"variables": {
+				"c": "60",
+				"r": "15"
+			},
+			"answers": ["3.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La grandeur n'évolue pas régulièrement : cherche la durée avec l'exponentielle."
+			}
+		},
+		{
+			"description": "Virgule",
+			"variationIndex": 0,
+			"variables": {
+				"c": "60",
+				"r": "15"
+			},
+			"answers": ["46.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie en remplaçant $t$ par ta réponse : la valeur obtenue est trop petite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "300",
+				"r": "18",
+				"m": "2"
+			},
+			"answers": ["3.9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Évolution constante",
+			"variationIndex": 1,
+			"variables": {
+				"c": "300",
+				"r": "18",
+				"m": "2"
+			},
+			"answers": ["5.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La grandeur n'évolue pas régulièrement : cherche la durée avec l'exponentielle."
+			}
+		},
+		{
+			"description": "Virgule",
+			"variationIndex": 1,
+			"variables": {
+				"c": "300",
+				"r": "18",
+				"m": "2"
+			},
+			"answers": ["38.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie en remplaçant $t$ par ta réponse : la valeur obtenue est trop grande."
+			}
+		}
+	]
+}

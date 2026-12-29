@@ -1,0 +1,326 @@
+{
+	"id": "4aa1e48c-2f70-46f7-a730-0005284e982a",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Compléter une factorisation avec des exponentielles",
+	"description": "Le facteur commun est donné, la parenthèse est à compléter.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$${{a}}x\\mathrm{e}^{ {{k}}x }{{b;+}}\\mathrm{e}^{ {{k}}x }=\\mathrm{e}^{ {{k}}x }(?)$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["a+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x{{b;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}{{b;+}}",
+							"label": "x oublié",
+							"message": "Le premier terme laisse ${{a}}x$ dans la parenthèse."
+						},
+						{
+							"answer": "{{a}}x",
+							"label": "Terme oublié",
+							"message": "Le deuxième terme laisse ${{b}}$ dans la parenthèse."
+						},
+						{
+							"answer": "{{a}}x{{b;+}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Facteur gardé",
+							"message": "Le facteur $\\mathrm{e}^{ {{k}}x }$ est déjà devant la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }$ est un facteur commun aux deux termes.",
+					"La parenthèse contient ${{a}}x{{b;+}}$."
+				]
+			},
+			"hint": "Par quoi faut-il multiplier le facteur écrit pour retrouver chaque terme ?"
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{p}}x }{{a;+}}\\mathrm{e}^{ {{q}}x }=\\mathrm{e}^{ {{q}}x }(?)$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "4..8"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["p-q > 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{eval:p-q}}x }{{a;+}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{p}}x }{{a;+}}",
+							"label": "Terme recopié",
+							"message": "$\\mathrm{e}^{ {{p}}x }=\\mathrm{e}^{ {{q}}x }\\times \\mathrm{e}^{ {{eval:p-q}}x }$ : les exposants s'ajoutent."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:p-q}}x }{{a;+}}\\mathrm{e}^{ {{q}}x }",
+							"label": "Facteur gardé",
+							"message": "Le facteur $\\mathrm{e}^{ {{q}}x }$ est déjà devant la parenthèse."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:p-q}}x }",
+							"label": "Terme oublié",
+							"message": "Le deuxième terme laisse ${{a}}$ dans la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{p}}x }=\\mathrm{e}^{ {{q}}x }\\times \\mathrm{e}^{ {{eval:p-q}}x }$.",
+					"La parenthèse contient $\\mathrm{e}^{ {{eval:p-q}}x }{{a;+}}$."
+				]
+			},
+			"hint": "Par quoi faut-il multiplier le facteur écrit pour retrouver chaque terme ?"
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{k}}x }{{a;+}}\\mathrm{e}^{ -{{m}}x }=\\mathrm{e}^{ -{{m}}x }(?)$$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{eval:k+m}}x }{{a;+}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{k}}x }{{a;+}}",
+							"label": "Terme recopié",
+							"message": "$\\mathrm{e}^{ {{k}}x }=\\mathrm{e}^{ -{{m}}x }\\times \\mathrm{e}^{ {{eval:k+m}}x }$ : les exposants s'ajoutent."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:k+m}}x }",
+							"label": "Terme oublié",
+							"message": "Le deuxième terme laisse ${{a}}$ dans la parenthèse."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:k+m}}x }{{a;+}}\\mathrm{e}^{ -{{m}}x }",
+							"label": "Facteur gardé",
+							"message": "Le facteur $\\mathrm{e}^{ -{{m}}x }$ est déjà devant la parenthèse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }=\\mathrm{e}^{ -{{m}}x }\\times \\mathrm{e}^{ {{eval:k+m}}x }$.",
+					"La parenthèse contient $\\mathrm{e}^{ {{eval:k+m}}x }{{a;+}}$."
+				]
+			},
+			"hint": "Par quoi faut-il multiplier le facteur écrit pour retrouver chaque terme ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"k": "2"
+			},
+			"answers": ["3x-5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"k": "2"
+			},
+			"answers": ["3-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme laisse $3 x$ dans la parenthèse."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"k": "2"
+			},
+			"answers": ["3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le deuxième terme laisse $-5$ dans la parenthèse."
+			}
+		},
+		{
+			"description": "Facteur gardé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "-5",
+				"k": "2"
+			},
+			"answers": ["3x-5\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $\\mathrm{e}^{ 2x }$ est déjà devant la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ 3x }-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme recopié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ 5x }-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 5x }=\\mathrm{e}^{ 2x }\\times \\mathrm{e}^{ 3x }$ : les exposants s'ajoutent."
+			}
+		},
+		{
+			"description": "Facteur gardé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ 3x }-2\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $\\mathrm{e}^{ 2x }$ est déjà devant la parenthèse."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "5",
+				"q": "2",
+				"a": "-2"
+			},
+			"answers": ["\\mathrm{e}^{ 3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le deuxième terme laisse $-2$ dans la parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 5x }+4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme recopié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ 2x }=\\mathrm{e}^{ -3x }\\times \\mathrm{e}^{ 5x }$ : les exposants s'ajoutent."
+			}
+		},
+		{
+			"description": "Terme oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 5x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le deuxième terme laisse $4$ dans la parenthèse."
+			}
+		},
+		{
+			"description": "Facteur gardé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"m": "3",
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 5x }+4\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le facteur $\\mathrm{e}^{ -3x }$ est déjà devant la parenthèse."
+			}
+		}
+	]
+}

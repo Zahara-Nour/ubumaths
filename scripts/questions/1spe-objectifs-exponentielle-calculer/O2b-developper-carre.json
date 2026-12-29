@@ -1,0 +1,422 @@
+{
+	"id": "c2a0465d-75e7-4046-b5de-330eede4c05c",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > propriétés algébriques",
+		"point": "1SPE-294"
+	},
+	"title": "Développer avec des exponentielles : cas 2",
+	"description": "Carré d'une somme ou d'une différence.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ x }+{{a}}\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ 2x }+{{eval:2*a}}\\mathrm{e}^{ x }+{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ 2x }+{{eval:a^2}}",
+							"label": "Double produit oublié",
+							"message": "$(A+B)^2$ contient aussi le double produit $2AB$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ 2x }+{{a}}\\mathrm{e}^{ x }+{{eval:a^2}}",
+							"label": "Double oublié",
+							"message": "Le terme du milieu est le double du produit."
+						},
+						{
+							"answer": "\\mathrm{e}^{ 2x }+{{eval:2*a}}\\mathrm{e}^{ x }+{{eval:2*a}}",
+							"label": "Dernier terme",
+							"message": "Le dernier terme est le carré de ${{a}}$ : ${{a}}^2={{eval:a^2}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\mathrm{e}^{ x }\\right)^2=\\mathrm{e}^{ 2x }$ et $2\\times {{a}}\\mathrm{e}^{ x }={{eval:2*a}}\\mathrm{e}^{ x }$.",
+					"On obtient $\\mathrm{e}^{ 2x }+{{eval:2*a}}\\mathrm{e}^{ x }+{{eval:a^2}}$."
+				]
+			},
+			"hint": "Utilise $(A+B)^2=A^2+2AB+B^2$ ou $(A-B)^2=A^2-2AB+B^2$. Le carré de $\\mathrm{e}^{u}$ est $\\mathrm{e}^{2u}$."
+		},
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ x }-{{a}}\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ 2x }-{{eval:2*a}}\\mathrm{e}^{ x }+{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ 2x }-{{eval:a^2}}",
+							"label": "Double produit oublié",
+							"message": "$(A-B)^2$ contient aussi le double produit $-2AB$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ 2x }-{{a}}\\mathrm{e}^{ x }+{{eval:a^2}}",
+							"label": "Double oublié",
+							"message": "Le terme du milieu est le double du produit."
+						},
+						{
+							"answer": "\\mathrm{e}^{ 2x }-{{eval:2*a}}\\mathrm{e}^{ x }-{{eval:a^2}}",
+							"label": "Dernier terme",
+							"message": "Le dernier terme est le carré de ${{a}}$ : ${{a}}^2={{eval:a^2}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\mathrm{e}^{ x }\\right)^2=\\mathrm{e}^{ 2x }$ et $2\\times {{a}}\\mathrm{e}^{ x }={{eval:2*a}}\\mathrm{e}^{ x }$.",
+					"On obtient $\\mathrm{e}^{ 2x }-{{eval:2*a}}\\mathrm{e}^{ x }+{{eval:a^2}}$."
+				]
+			},
+			"hint": "Utilise $(A+B)^2=A^2+2AB+B^2$ ou $(A-B)^2=A^2-2AB+B^2$. Le carré de $\\mathrm{e}^{u}$ est $\\mathrm{e}^{2u}$."
+		},
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ {{k}}x }-{{a}}\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{eval:2*k}}x }-{{eval:2*a}}\\mathrm{e}^{ {{k}}x }+{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{eval:2*k}}x }-{{eval:a^2}}",
+							"label": "Double produit oublié",
+							"message": "$(A-B)^2$ contient aussi le double produit $-2AB$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:2*k}}x }-{{a}}\\mathrm{e}^{ {{k}}x }+{{eval:a^2}}",
+							"label": "Double oublié",
+							"message": "Le terme du milieu est le double du produit."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:2*k}}x }-{{eval:2*a}}\\mathrm{e}^{ {{k}}x }-{{eval:a^2}}",
+							"label": "Dernier terme",
+							"message": "Le dernier terme est le carré de ${{a}}$ : ${{a}}^2={{eval:a^2}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\mathrm{e}^{ {{k}}x }\\right)^2=\\mathrm{e}^{ {{eval:2*k}}x }$ et $2\\times {{a}}\\mathrm{e}^{ {{k}}x }={{eval:2*a}}\\mathrm{e}^{ {{k}}x }$.",
+					"On obtient $\\mathrm{e}^{ {{eval:2*k}}x }-{{eval:2*a}}\\mathrm{e}^{ {{k}}x }+{{eval:a^2}}$."
+				]
+			},
+			"hint": "Utilise $(A+B)^2=A^2+2AB+B^2$ ou $(A-B)^2=A^2-2AB+B^2$. Le carré de $\\mathrm{e}^{u}$ est $\\mathrm{e}^{2u}$."
+		},
+		{
+			"statement": "$$\\left(\\mathrm{e}^{ -x }+{{a}}\\right)^2=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ -2x }+{{eval:2*a}}\\mathrm{e}^{ -x }+{{eval:a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ -2x }+{{eval:a^2}}",
+							"label": "Double produit oublié",
+							"message": "$(A+B)^2$ contient aussi le double produit $2AB$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ -2x }+{{a}}\\mathrm{e}^{ -x }+{{eval:a^2}}",
+							"label": "Double oublié",
+							"message": "Le terme du milieu est le double du produit."
+						},
+						{
+							"answer": "\\mathrm{e}^{ -2x }+{{eval:2*a}}\\mathrm{e}^{ -x }+{{eval:2*a}}",
+							"label": "Dernier terme",
+							"message": "Le dernier terme est le carré de ${{a}}$ : ${{a}}^2={{eval:a^2}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\mathrm{e}^{ -x }\\right)^2=\\mathrm{e}^{ -2x }$ et $2\\times {{a}}\\mathrm{e}^{ -x }={{eval:2*a}}\\mathrm{e}^{ -x }$.",
+					"On obtient $\\mathrm{e}^{ -2x }+{{eval:2*a}}\\mathrm{e}^{ -x }+{{eval:a^2}}$."
+				]
+			},
+			"hint": "Utilise $(A+B)^2=A^2+2AB+B^2$ ou $(A-B)^2=A^2-2AB+B^2$. Le carré de $\\mathrm{e}^{u}$ est $\\mathrm{e}^{2u}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+6\\mathrm{e}^{ x }+9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( A + B \\right)^2$ contient aussi le double produit $2 AB$."
+			}
+		},
+		{
+			"description": "Double oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+3\\mathrm{e}^{ x }+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme du milieu est le double du produit."
+			}
+		},
+		{
+			"description": "Dernier terme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+6\\mathrm{e}^{ x }+6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier terme est le carré de $3$ : $3^2 = 9$."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["(\\mathrm{e}^{ x }+3)^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }-10\\mathrm{e}^{ x }+25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( A - B \\right)^2$ contient aussi le double produit $-2 AB$."
+			}
+		},
+		{
+			"description": "Double oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }-5\\mathrm{e}^{ x }+25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme du milieu est le double du produit."
+			}
+		},
+		{
+			"description": "Dernier terme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }-10\\mathrm{e}^{ x }-25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier terme est le carré de $5$ : $5^2 = 25$."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5"
+			},
+			"answers": ["(\\mathrm{e}^{ x }-5)^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\mathrm{e}^{ 4x }-6\\mathrm{e}^{ 2x }+9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\mathrm{e}^{ 4x }-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( A - B \\right)^2$ contient aussi le double produit $-2 AB$."
+			}
+		},
+		{
+			"description": "Double oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\mathrm{e}^{ 4x }-3\\mathrm{e}^{ 2x }+9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme du milieu est le double du produit."
+			}
+		},
+		{
+			"description": "Dernier terme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["\\mathrm{e}^{ 4x }-6\\mathrm{e}^{ 2x }-9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier terme est le carré de $3$ : $3^2 = 9$."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"k": "2"
+			},
+			"answers": ["(\\mathrm{e}^{ 2x }-3)^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -2x }+8\\mathrm{e}^{ -x }+16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Double produit oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -2x }+16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( A + B \\right)^2$ contient aussi le double produit $2 AB$."
+			}
+		},
+		{
+			"description": "Double oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -2x }+4\\mathrm{e}^{ -x }+16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme du milieu est le double du produit."
+			}
+		},
+		{
+			"description": "Dernier terme",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -2x }+8\\mathrm{e}^{ -x }+8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier terme est le carré de $4$ : $4^2 = 16$."
+			}
+		},
+		{
+			"description": "énoncé recopié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4"
+			},
+			"answers": ["(\\mathrm{e}^{ -x }+4)^2"],
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			}
+		}
+	],
+	"exerciseInstruction": "Développe et réduis."
+}

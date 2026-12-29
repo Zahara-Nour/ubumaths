@@ -1,0 +1,341 @@
+{
+	"id": "9d60f20e-a70b-4364-9a2c-30f7999123ac",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-293"
+	},
+	"title": "Reconnaître une suite géométrique écrite avec une exponentielle : cas 2",
+	"description": "Exposant affine, ou exponentielle au dénominateur.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n=\\mathrm{e}^{ {{k}}n{{b;+}} }$.\n\nLa suite $(u_n)$ est géométrique, de premier terme $u_0=?$ et de raison $?$ (valeurs exactes).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["k+b != 0", "abs(k+b) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exposant mal calculé",
+							"message": "Pour $n=0$, l'exposant est ${{b}}$, pas $0$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Exponentielle oubliée",
+							"message": "$u_0=\\mathrm{e}^{ {{b}} }$ : garde l'exponentielle."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\mathrm{e}^{ {{k}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{eval:k+b}} }",
+							"label": "Terme de rang 1",
+							"message": "C'est $u_1$. Sépare : $\\mathrm{e}^{ {{k}}n{{b;+}} }=\\mathrm{e}^{ {{b}} }\\times\\left(\\mathrm{e}^{ {{k}} }\\right)^{n}$."
+						},
+						{
+							"answer": "{{k}}",
+							"label": "Exponentielle oubliée",
+							"message": "La raison est $\\mathrm{e}$ élevé au nombre devant $n$ : $\\mathrm{e}^{kn}=\\left(\\mathrm{e}^{k}\\right)^{n}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}n{{b;+}} }=\\mathrm{e}^{ {{b}} }\\times\\left(\\mathrm{e}^{ {{k}} }\\right)^{n}$.",
+					"$u_0=\\mathrm{e}^{ {{b}} }$ et la raison est $\\mathrm{e}^{ {{k}} }$."
+				]
+			},
+			"hint": "Le premier terme est la valeur pour $n=0$. La raison est le nombre par lequel on multiplie pour passer d'un terme au suivant."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n=\\dfrac{ {{c}} }{ \\mathrm{e}^{ {{k}}n } }$.\n\nLa suite $(u_n)$ est géométrique, de premier terme $u_0=?$ et de raison $?$ (valeurs exactes).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{c}} }{ \\mathrm{e}^{ {{k}} } }",
+							"label": "Terme de rang 1",
+							"message": "C'est $u_1$ : pour $n=0$, $\\mathrm{e}^{0}=1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\mathrm{e}^{ -{{k}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{k}} }",
+							"label": "Dénominateur oublié",
+							"message": "L'exponentielle est au dénominateur : $\\dfrac{1}{\\mathrm{e}^{ {{k}}n }}=\\mathrm{e}^{ -{{k}}n }$."
+						},
+						{
+							"answer": "-{{k}}",
+							"label": "Exponentielle oubliée",
+							"message": "La raison est $\\mathrm{e}$ élevé au nombre devant $n$ : $\\mathrm{e}^{kn}=\\left(\\mathrm{e}^{k}\\right)^{n}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{c}} }{ \\mathrm{e}^{ {{k}}n } }={{c}}\\mathrm{e}^{ -{{k}}n }={{c}}\\times\\left(\\mathrm{e}^{ -{{k}} }\\right)^{n}$.",
+					"$u_0={{c}}$ et la raison est $\\mathrm{e}^{ -{{k}} }$."
+				]
+			},
+			"hint": "Le premier terme est la valeur pour $n=0$. La raison est le nombre par lequel on multiplie pour passer d'un terme au suivant."
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n={{c}}\\mathrm{e}^{ {{b}}-n }$.\n\nLa suite $(u_n)$ est géométrique, de premier terme $u_0=?$ et de raison $?$ (valeurs exactes).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\mathrm{e}^{ {{b}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Exposant mal calculé",
+							"message": "Pour $n=0$, l'exposant est ${{b}}$, pas $0$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\mathrm{e}^{ -1 }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}",
+							"label": "Signe oublié",
+							"message": "Le nombre devant $n$ est $-1$ : la raison est $\\mathrm{e}^{ -1 }$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:b-1}} }",
+							"label": "Terme de rang 1",
+							"message": "Sépare : $\\mathrm{e}^{ {{b}}-n }=\\mathrm{e}^{ {{b}} }\\times\\left(\\mathrm{e}^{ -1 }\\right)^{n}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{c}}\\mathrm{e}^{ {{b}}-n }={{c}}\\mathrm{e}^{ {{b}} }\\times\\left(\\mathrm{e}^{ -1 }\\right)^{n}$.",
+					"$u_0={{c}}\\mathrm{e}^{ {{b}} }$ et la raison est $\\mathrm{e}^{ -1 }$."
+				]
+			},
+			"hint": "Le premier terme est la valeur pour $n=0$. La raison est le nombre par lequel on multiplie pour passer d'un terme au suivant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "\\mathrm{e}^{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant mal calculé (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "3"
+			},
+			"answers": ["1", "\\mathrm{e}^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $n = 0$, l'exposant est $3$, pas $0$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "3"
+			},
+			"answers": ["3", "\\mathrm{e}^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u_0=\\mathrm{e}^{ 3 }$ : garde l'exponentielle."
+			}
+		},
+		{
+			"description": "Terme de rang 1 (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "\\mathrm{e}^{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_1$. Sépare : $\\mathrm{e}^{ 2n+3 }=\\mathrm{e}^{ 3 }\\times\\left(\\mathrm{e}^{ 2 }\\right)^{n}$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 3 }", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est $\\mathrm{e}$ élevé au nombre devant $n$ : $\\mathrm{e}^{kn}=\\left(\\mathrm{e}^{k}\\right)^{n}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"k": "3"
+			},
+			"answers": ["5", "\\mathrm{e}^{ -3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Terme de rang 1 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"k": "3"
+			},
+			"answers": ["\\dfrac{ 5 }{ \\mathrm{e}^{ 3 } }", "\\mathrm{e}^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $u_1$ : pour $n = 0$, $\\mathrm{e}^{0}=1$."
+			}
+		},
+		{
+			"description": "Dénominateur oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"k": "3"
+			},
+			"answers": ["5", "\\mathrm{e}^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est au dénominateur : $\\dfrac{1}{\\mathrm{e}^{ 3n }}=\\mathrm{e}^{ -3n }$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"k": "3"
+			},
+			"answers": ["5", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La raison est $\\mathrm{e}$ élevé au nombre devant $n$ : $\\mathrm{e}^{kn}=\\left(\\mathrm{e}^{k}\\right)^{n}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4",
+				"b": "3"
+			},
+			"answers": ["4\\mathrm{e}^{ 3 }", "\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant mal calculé (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4",
+				"b": "3"
+			},
+			"answers": ["4", "\\mathrm{e}^{ -1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $n = 0$, l'exposant est $3$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe oublié (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4",
+				"b": "3"
+			},
+			"answers": ["4\\mathrm{e}^{ 3 }", "\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant $n$ est $-1$ : la raison est $\\mathrm{e}^{ -1 }$."
+			}
+		},
+		{
+			"description": "Terme de rang 1 (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4",
+				"b": "3"
+			},
+			"answers": ["4\\mathrm{e}^{ 3 }", "\\mathrm{e}^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sépare : $\\mathrm{e}^{ 3-n }=\\mathrm{e}^{ 3 }\\times\\left(\\mathrm{e}^{ -1 }\\right)^{n}$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

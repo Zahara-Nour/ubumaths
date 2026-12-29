@@ -1,0 +1,196 @@
+{
+	"id": "099fc458-3648-4f10-8d5a-6d64999667e4",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1SPE-297"
+	},
+	"title": "Écrire la fonction exponentielle d'une situation : cas 1",
+	"description": "Facteur donné pour chaque unité de temps.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une vidéo a ${{c}}$ vues au départ. Leur nombre est multiplié par $\\mathrm{e}^{ {{eval:p/10;d}} }$ chaque jour.\n\nAu bout de $t$ jours, le nombre de vues est $N(t)=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "100|200|500|800"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\mathrm{e}^{ {{eval:p/10;d}}t }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\mathrm{e}^{ -{{eval:p/10;d}}t }",
+							"label": "Signe",
+							"message": "Le nombre de vues augmente : l'exposant est positif."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:p/10;d}}t }",
+							"label": "Départ oublié",
+							"message": "Il manque la valeur de départ : pour $t=0$, on doit trouver ${{c}}$."
+						},
+						{
+							"answer": "{{c}}\\mathrm{e}^{ {{eval:p/10;d}} }t",
+							"label": "t hors de l'exposant",
+							"message": "On multiplie chaque jour par $\\mathrm{e}^{ {{eval:p/10;d}} }$ : $t$ va dans l'exposant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N(0)={{c}}$, et en $t$ jours on multiplie par $\\left(\\mathrm{e}^{ {{eval:p/10;d}} }\\right)^{t}=\\mathrm{e}^{ {{eval:p/10;d}}t }$.",
+					"$N(t)={{c}}\\mathrm{e}^{ {{eval:p/10;d}}t }$."
+				]
+			},
+			"hint": "Cherche la fonction sous la forme $C\\mathrm{e}^{ kt }$ : $C$ est la valeur de départ."
+		},
+		{
+			"statement": "Un étang contient ${{c}}$ kg d'algues. On le traite : la masse d'algues est divisée par $\\mathrm{e}^{ {{eval:p/10;d}} }$ chaque semaine.\n\nAu bout de $t$ semaines, la masse, en kg, est $m(t)=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "40|50|60|80"
+				},
+				{
+					"name": "p",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\mathrm{e}^{ -{{eval:p/10;d}}t }",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\mathrm{e}^{ {{eval:p/10;d}}t }",
+							"label": "Signe",
+							"message": "La masse diminue : diviser par $\\mathrm{e}^{ {{eval:p/10;d}} }$, c'est multiplier par $\\mathrm{e}^{ -{{eval:p/10;d}} }$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ -{{eval:p/10;d}}t }",
+							"label": "Départ oublié",
+							"message": "Il manque la valeur de départ : pour $t=0$, on doit trouver ${{c}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par $\\mathrm{e}^{ {{eval:p/10;d}} }$, c'est multiplier par $\\mathrm{e}^{ -{{eval:p/10;d}} }$.",
+					"$m(0)={{c}}$, donc $m(t)={{c}}\\mathrm{e}^{ -{{eval:p/10;d}}t }$."
+				]
+			},
+			"hint": "Cherche la fonction sous la forme $C\\mathrm{e}^{ kt }$ : $C$ est la valeur de départ."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "200",
+				"p": "3"
+			},
+			"answers": ["200\\mathrm{e}^{ 0.3t }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"c": "200",
+				"p": "3"
+			},
+			"answers": ["200\\mathrm{e}^{ -0.3t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de vues augmente : l'exposant est positif."
+			}
+		},
+		{
+			"description": "Départ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "200",
+				"p": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 0.3t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur de départ : pour $t = 0$, on doit trouver $200$."
+			}
+		},
+		{
+			"description": "t hors de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "200",
+				"p": "3"
+			},
+			"answers": ["200\\mathrm{e}^{ 0.3 }t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie chaque jour par $\\mathrm{e}^{ 0.3 }$ : $t$ va dans l'exposant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "50",
+				"p": "4"
+			},
+			"answers": ["50\\mathrm{e}^{ -0.4t }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"c": "50",
+				"p": "4"
+			},
+			"answers": ["50\\mathrm{e}^{ 0.4t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La masse diminue : diviser par $\\mathrm{e}^{ 0.4 }$, c'est multiplier par $\\mathrm{e}^{ -0.4 }$."
+			}
+		},
+		{
+			"description": "Départ oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "50",
+				"p": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -0.4t }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il manque la valeur de départ : pour $t = 0$, on doit trouver $50$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}
