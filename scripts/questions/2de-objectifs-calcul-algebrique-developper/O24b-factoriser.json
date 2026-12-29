@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Factorise le plus possible, si c'est possible.\n\n$$(x+{{a}})({{b}}x-{{c}})-(x+{{a}})(x+{{d}})=?$$",
+			"statement": "Factorise le plus possible, si c'est possible.\n\n$$A=(x+{{a}})({{b}}x-{{c}})-(x+{{a}})(x+{{d}})$$\n\n$$A=?$$",
 			"variables": [
 				{
 					"name": "a",
@@ -57,7 +57,7 @@
 			"hint": "Cherche d'abord un facteur commun. Sinon, compare avec les identités remarquables."
 		},
 		{
-			"statement": "Factorise le plus possible, si c'est possible.\n\n$$(x+{{a}})({{b}}x-{{c}})+(x+{{a}})(x+{{d}})=?$$",
+			"statement": "Factorise le plus possible, si c'est possible.\n\n$$A=(x+{{a}})({{b}}x-{{c}})+(x+{{a}})(x+{{d}})$$\n\n$$A=?$$",
 			"variables": [
 				{
 					"name": "a",

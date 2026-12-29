@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Coche les écritures égales à $\\dfrac{\\,\\dfrac{x}{ {{a}} }\\,}{ {{b}} }$ ($x\\neq0$).\n\n```choix\nplusieurs: oui\n- $\\dfrac{x}{ {{eval:a*b}} }$\n- $\\dfrac{x}{ {{a}} }\\times\\dfrac{1}{ {{b}} }$\n- $\\dfrac{x}{ {{eval:a+b}} }$\n- $\\dfrac{ {{b}}x }{ {{a}} }$\n- $\\dfrac{ {{a}}x }{ {{b}} }$\n```",
+			"statement": "Coche les écritures égales à $\\dfrac{\\,\\dfrac{x}{ {{a}} }\\,}{ {{b}} }$, pour $x\\neq0$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{x}{ {{eval:a*b}} }$\n- $\\dfrac{x}{ {{a}} }\\times\\dfrac{1}{ {{b}} }$\n- $\\dfrac{x}{ {{eval:a+b}} }$\n- $\\dfrac{ {{b}}x }{ {{a}} }$\n- $\\dfrac{ {{a}}x }{ {{b}} }$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -56,7 +56,7 @@
 			"hint": "Diviser par un nombre, c'est multiplier par son inverse. Regarde bien quelle barre de fraction est la plus longue."
 		},
 		{
-			"statement": "Coche les écritures égales à $\\dfrac{x}{\\,\\dfrac{ {{a}} }{ {{b}} }\\,}$ ($x\\neq0$).\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{b}}x }{ {{a}} }$\n- $x\\times\\dfrac{ {{b}} }{ {{a}} }$\n- $\\dfrac{ {{a}}x }{ {{b}} }$\n- $\\dfrac{x}{ {{eval:a*b}} }$\n- $\\dfrac{ {{b}} }{ {{a}}x }$\n```",
+			"statement": "Coche les écritures égales à $\\dfrac{x}{\\,\\dfrac{ {{a}} }{ {{b}} }\\,}$, pour $x\\neq0$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{b}}x }{ {{a}} }$\n- $x\\times\\dfrac{ {{b}} }{ {{a}} }$\n- $\\dfrac{ {{a}}x }{ {{b}} }$\n- $\\dfrac{x}{ {{eval:a*b}} }$\n- $\\dfrac{ {{b}} }{ {{a}}x }$\n```",
 			"variables": [
 				{
 					"name": "a",

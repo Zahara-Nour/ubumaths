@@ -51,6 +51,7 @@
 				"a/b+c/d > 0",
 				"b*d*g <= 100",
 				"mod(a*d+c*b,b*d) != 0",
+				"mod((a*d+c*b)*h,b*d*g) != 0",
 				"((a/b+c/d)*h/g) - ((a/b+c/d)*g/h) != 0",
 				"((a/b+c/d)*h/g) - (a/b+c*h/(d*g)) != 0",
 				"((a/b+c/d)*g/h) - (a/b+c*h/(d*g)) != 0"
@@ -86,7 +87,7 @@
 			"variables": [
 				{
 					"name": "a",
-					"expression": "1..5"
+					"expression": "3..9"
 				},
 				{
 					"name": "b",
@@ -118,6 +119,7 @@
 				"a/b-c/d > 0",
 				"b*d*g <= 100",
 				"mod(a*d-c*b,b*d) != 0",
+				"mod((a*d-c*b)*h,b*d*g) != 0",
 				"((a/b-c/d)*h/g) - ((a/b-c/d)*g/h) != 0",
 				"((a/b-c/d)*h/g) - (a/b-c*h/(d*g)) != 0",
 				"((a/b-c/d)*g/h) - (a/b-c*h/(d*g)) != 0"
@@ -204,14 +206,14 @@
 			"description": "juste",
 			"variationIndex": 1,
 			"variables": {
-				"a": "1",
+				"a": "5",
 				"b": "2",
 				"c": "1",
 				"d": "3",
 				"g": "5",
 				"h": "4"
 			},
-			"answers": ["\\frac{2}{15}"],
+			"answers": ["\\frac{26}{15}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -220,14 +222,14 @@
 			"description": "Produit au lieu du quotient",
 			"variationIndex": 1,
 			"variables": {
-				"a": "1",
+				"a": "5",
 				"b": "2",
 				"c": "1",
 				"d": "3",
 				"g": "5",
 				"h": "4"
 			},
-			"answers": ["\\frac{5}{24}"],
+			"answers": ["\\frac{65}{24}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
@@ -237,14 +239,14 @@
 			"description": "Parenthèses oubliées",
 			"variationIndex": 1,
 			"variables": {
-				"a": "1",
+				"a": "5",
 				"b": "2",
 				"c": "1",
 				"d": "3",
 				"g": "5",
 				"h": "4"
 			},
-			"answers": ["\\frac{7}{30}"],
+			"answers": ["\\frac{67}{30}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Le calcul entre parenthèses se fait en premier."

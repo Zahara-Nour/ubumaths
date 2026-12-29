@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Écris sous la forme d'un seul quotient ($x\\neq0$ et $x\\neq-{{c}}$).\n\n$$\\dfrac{ {{a}} }{ x }-\\dfrac{ {{b}} }{ x+{{c}} }=?$$",
+			"statement": "Écris sous la forme d'un seul quotient, pour $x\\neq0$ et $x\\neq-{{c}}$.\n\n$$\\dfrac{ {{a}} }{ x }-\\dfrac{ {{b}} }{ x+{{c}} }=?$$",
 			"variables": [
 				{
 					"name": "a",
@@ -62,7 +62,7 @@
 			"hint": "Un dénominateur commun est le produit des deux dénominateurs."
 		},
 		{
-			"statement": "Écris sous la forme d'un seul quotient ($x\\neq0$ et $x\\neq-{{c}}$).\n\n$$\\dfrac{ {{a}} }{ x }+\\dfrac{ {{b}} }{ x+{{c}} }=?$$",
+			"statement": "Écris sous la forme d'un seul quotient, pour $x\\neq0$ et $x\\neq-{{c}}$.\n\n$$\\dfrac{ {{a}} }{ x }+\\dfrac{ {{b}} }{ x+{{c}} }=?$$",
 			"variables": [
 				{
 					"name": "a",

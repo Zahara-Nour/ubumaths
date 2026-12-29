@@ -79,9 +79,11 @@ S24 = 'Factorise le plus possible, si c\'est possible.\n\n'
 H24 = 'Cherche d\'abord un facteur commun. Sinon, compare avec les identités remarquables.'
 
 
-def factoriser(formule, r, faux, variables, etapes, conditions=(), forme=None):
+def factoriser(formule, r, faux, variables, etapes, conditions=(), forme=None, longue=False):
     c = {**case(r, [err(*e) for e in faux], forme), 'impossibleLabel': PAS}
-    return variation(S24 + '$$%s=?$$' % formule, variables, [c], etapes, H24, list(conditions))
+    # Une expression longue touche les bords de la carte sur téléphone : elle est nommée, la case vient dessous
+    question = '$$A=%s$$\n\n$$A=?$$' if longue else '$$%s=?$$'
+    return variation(S24 + question % formule, variables, [c], etapes, H24, list(conditions))
 
 
 M24 = {'delay': 60, 'noeud': IDENTITES}
@@ -90,7 +92,7 @@ modele('O24a-factoriser', T24 % 1, 'Facteur commun : un nombre et la lettre.', '
                    ['Le facteur commun est ${{g}}x$ : $%sx^2={{g}}x\\times{{a}}x$ et $%sx={{g}}x\\times{{b}}$.' % (ev('g*a'), ev('g*b')), 'Le résultat est ${{g}}x({{a}}x%s{{b}})$.' % s], ['gcd(a,b) == 1']) for s, o in ('-+', '+-')], [{'g': 2, 'a': 3, 'b': 2}] * 2, **M24)
 modele('O24b-factoriser', T24 % 2, 'Facteur commun : une parenthèse.', '2-262',
        [factoriser('(x+{{a}})({{b}}x-{{c}})%s(x+{{a}})(x+{{d}})' % s, '(x+{{a}})(%sx%s)' % (ev('b%s1' % s), ev('-c%sd' % s, '+')), [('(x+{{a}})(%sx%s)' % (ev('b%s1' % s), ev(faux, '+')), nom, m)], [var('a', '1..9'), var('b', '3..6'), var('c', '1..9'), var('d', '1..9')],
-                   ['Le facteur commun est $x+{{a}}$ : il reste $({{b}}x-{{c}})%s(x+{{d}})$.' % s, '$({{b}}x-{{c}})%s(x+{{d}})=%sx%s$.' % (s, ev('b%s1' % s), ev('-c%sd' % s, '+')), 'Le résultat est $(x+{{a}})(%sx%s)$.' % (ev('b%s1' % s), ev('-c%sd' % s, '+'))], ['a != d', 'gcd(b%s1,abs(-c%sd)) == 1' % (s, s), '-c%sd != 0' % s] + distinctes('-c%sd' % s, faux))
+                   ['Le facteur commun est $x+{{a}}$ : il reste $({{b}}x-{{c}})%s(x+{{d}})$.' % s, '$({{b}}x-{{c}})%s(x+{{d}})=%sx%s$.' % (s, ev('b%s1' % s), ev('-c%sd' % s, '+')), 'Le résultat est $(x+{{a}})(%sx%s)$.' % (ev('b%s1' % s), ev('-c%sd' % s, '+'))], ['a != d', 'gcd(b%s1,abs(-c%sd)) == 1' % (s, s), '-c%sd != 0' % s] + distinctes('-c%sd' % s, faux), longue=True)
         for s, faux, nom, m in (('-', '-c+d', 'Parenthèses oubliées', 'Le signe moins porte sur toute la seconde parenthèse : garde les parenthèses.'), ('+', 'c+d', 'Erreur de signe', 'Attention au signe dans la première parenthèse.'))], [{'a': 1, 'b': 3, 'c': 3, 'd': 4}, {'a': 1, 'b': 3, 'c': 3, 'd': 4}], delay=75, noeud=IDENTITES)
 modele('O24c-factoriser', T24 % 3, 'Différence de deux carrés.', '2-262',
        [factoriser('%sx^2-%s' % (ev('a^2'), ev('b^2')), '({{a}}x-{{b}})({{a}}x+{{b}})', [('({{a}}x-{{b}})^2', 'Carré d\'une différence', 'Il n\'y a pas de double produit : c\'est une différence de deux carrés.'), ('(%sx-{{b}})(%sx+{{b}})' % (ev('a^2'), ev('a^2')), 'Racine du coefficient oubliée', 'Le premier terme est le carré de quelle expression ?')], [var('a', '2..7'), var('b', '2..9')],

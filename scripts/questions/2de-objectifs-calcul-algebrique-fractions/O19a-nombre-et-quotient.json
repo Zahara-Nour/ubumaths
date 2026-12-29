@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Écris sous la forme d'un seul quotient ($x\\neq-{{b}}$).\n\n$${{k}}+\\dfrac{ {{a}} }{ x+{{b}} }=?$$",
+			"statement": "Écris sous la forme d'un seul quotient, pour $x\\neq-{{b}}$.\n\n$${{k}}+\\dfrac{ {{a}} }{ x+{{b}} }=?$$",
 			"variables": [
 				{
 					"name": "k",
@@ -61,7 +61,7 @@
 			"hint": "Écris les deux termes avec le même dénominateur."
 		},
 		{
-			"statement": "Écris sous la forme d'un seul quotient ($x\\neq-{{b}}$).\n\n$${{k}}-\\dfrac{ {{a}} }{ x+{{b}} }=?$$",
+			"statement": "Écris sous la forme d'un seul quotient, pour $x\\neq-{{b}}$.\n\n$${{k}}-\\dfrac{ {{a}} }{ x+{{b}} }=?$$",
 			"variables": [
 				{
 					"name": "k",

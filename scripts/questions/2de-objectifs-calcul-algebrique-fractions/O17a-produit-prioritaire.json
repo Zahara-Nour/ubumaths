@@ -50,6 +50,7 @@
 				"a/b-c*g/(d*h) != 0",
 				"c*g != d*h",
 				"mod(c*g,d*h) != 0",
+				"mod(a*d*h-c*g*b,b*d*h) != 0",
 				"(a/b-c*g/(d*h)) - ((a/b-c/d)*g/h) != 0",
 				"(a/b-c*g/(d*h)) - (a/b-c*h/(d*g)) != 0",
 				"((a/b-c/d)*g/h) - (a/b-c*h/(d*g)) != 0"
@@ -116,6 +117,7 @@
 				"a/b+c*g/(d*h) != 0",
 				"c*g != d*h",
 				"mod(c*g,d*h) != 0",
+				"mod(a*d*h+c*g*b,b*d*h) != 0",
 				"(a/b+c*g/(d*h)) - ((a/b+c/d)*g/h) != 0",
 				"(a/b+c*g/(d*h)) - (a/b+c*h/(d*g)) != 0",
 				"((a/b+c/d)*g/h) - (a/b+c*h/(d*g)) != 0"

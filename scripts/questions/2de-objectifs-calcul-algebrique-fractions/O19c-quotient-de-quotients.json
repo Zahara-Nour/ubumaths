@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Écris sous la forme d'un seul quotient, le plus simple possible ($x\\neq0$).\n\n$$\\dfrac{ {{a}} }{ x }\\div\\dfrac{ {{b}} }{ x^2 }=?$$",
+			"statement": "Écris sous la forme d'un seul quotient, le plus simple possible, pour $x\\neq0$.\n\n$$\\dfrac{ {{a}} }{ x }\\div\\dfrac{ {{b}} }{ x^2 }=?$$",
 			"variables": [
 				{
 					"name": "a",
@@ -56,7 +56,7 @@
 			"hint": "Diviser par une fraction, c'est multiplier par son inverse. Simplifie ensuite."
 		},
 		{
-			"statement": "Écris sous la forme d'un seul quotient, le plus simple possible ($x\\neq0$).\n\n$$\\dfrac{ {{a}} }{ x^2 }\\div\\dfrac{ {{b}} }{ x }=?$$",
+			"statement": "Écris sous la forme d'un seul quotient, le plus simple possible, pour $x\\neq0$.\n\n$$\\dfrac{ {{a}} }{ x^2 }\\div\\dfrac{ {{b}} }{ x }=?$$",
 			"variables": [
 				{
 					"name": "a",

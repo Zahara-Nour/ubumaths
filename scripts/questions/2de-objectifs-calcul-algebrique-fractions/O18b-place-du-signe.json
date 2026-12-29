@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Coche les écritures égales à $-\\dfrac{x}{ {{a}} }$ ($x\\neq0$).\n\n```choix\nplusieurs: oui\n- $\\dfrac{-x}{ {{a}} }$\n- $\\dfrac{x}{-{{a}} }$\n- $\\dfrac{-x}{-{{a}} }$\n- $-\\dfrac{x}{-{{a}} }$\n- $-\\dfrac{ {{a}} }{x}$\n```",
+			"statement": "Coche les écritures égales à $-\\dfrac{x}{ {{a}} }$, pour $x\\neq0$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{-x}{ {{a}} }$\n- $\\dfrac{x}{-{{a}} }$\n- $\\dfrac{-x}{-{{a}} }$\n- $-\\dfrac{x}{-{{a}} }$\n- $-\\dfrac{ {{a}} }{x}$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -53,7 +53,7 @@
 			"hint": "En cas de doute, remplace $x$ par un nombre simple, dans l'énoncé et dans la proposition."
 		},
 		{
-			"statement": "Coche les écritures égales à $-\\dfrac{x}{ {{a}} }$ ($x\\neq0$).\n\n```choix\nplusieurs: oui\n- $-\\dfrac{1}{ {{a}} }\\times x$\n- $\\dfrac{x}{-{{a}} }$\n- $-\\dfrac{-x}{ {{a}} }$\n- $x-\\dfrac{1}{ {{a}} }$\n- $\\dfrac{-x}{-{{a}} }$\n```",
+			"statement": "Coche les écritures égales à $-\\dfrac{x}{ {{a}} }$, pour $x\\neq0$.\n\n```choix\nplusieurs: oui\n- $-\\dfrac{1}{ {{a}} }\\times x$\n- $\\dfrac{x}{-{{a}} }$\n- $-\\dfrac{-x}{ {{a}} }$\n- $x-\\dfrac{1}{ {{a}} }$\n- $\\dfrac{-x}{-{{a}} }$\n```",
 			"variables": [
 				{
 					"name": "a",

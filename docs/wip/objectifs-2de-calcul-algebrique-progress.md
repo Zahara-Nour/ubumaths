@@ -13,12 +13,11 @@ _Mis à jour le 2026-12-29._
 - **État** : étapes 1 et 2 validées par David le 2026-12-29. Étape 3 : les 96 modèles neufs sont écrits, six dossiers
   `scripts/questions/2de-objectifs-calcul-algebrique-<groupe>/` (puissances 21, racines 16, fractions 16, developper 16,
   formules 17, python 10), créés par les scripts `docs/wip/questions/objectifs-2de-calcul-algebrique/g1.py` à `g6.py`.
-- **Essai à l'écran** : lancé, pas encore lu. Résultats dans
-  `/private/tmp/claude-501/s/040594559168/scratchpad/` : `photos/<groupe>/planche-*.png`, `photos-<groupe>.log`,
-  `essai-<groupe>.log`. S'ils manquent : `photos-du-lot.ts` et `essai-du-lot.ts` (`docs/wip/questions/`), serveur de dev
-  sur 5190 (le mien, à arrêter à la fin) ; `essai-du-lot` lit les copies à ids locaux, `scratchpad/local/<groupe>`.
-- **Prochaine action** : lire ces planches et journaux, corriger, ouvrir la PR, merger ; puis David crée les brouillons en
-  prod (`create-questions --publier`, chemin absolu du worktree), migration de rangement, relecture dans `/dev/modeles`.
+- **Essai fait en base locale** (2026-12-29) : 96 modèles joués, une réponse juste et une fausse, bien jugés ; 213
+  variations photographiées au format téléphone, débordements mesurés sur toutes ; environ 60 regardées une à une.
+- **Prochaine action** : la PR des 96 modèles mergée, ouvrir un worktree de suite, simuler `create-questions --dir` des six
+  dossiers, puis donner à David la commande `--publier` (chemin absolu du worktree : les ids s'écrivent dans les fichiers).
+  Ensuite : commiter les ids, migration de rangement, relecture dans `/dev/modeles`, publication, étape 4.
 - **En attente de David** : rien.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
@@ -26,6 +25,8 @@ _Mis à jour le 2026-12-29._
   Un modèle se corrige dans son script `gN.py`, puis se régénère (jamais dans le JSON seul, tant qu'il n'a pas d'id).
   `exactReduced` accepte l'énoncé recopié. `√A/√6` pour `√(A/6)` est refusé par le moteur (V442) : consigne « avec une
   seule racine carrée » dans `O28d`.
+  Contrôles du lot : `verifier.ts` (specs, tirages), `entiers.ts` (réponse entière là où l'on demande une fraction),
+  `gestes.ts` (« pas factorisable », programme Python), à côté des `gN.py`.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-calcul-algebrique`, `feat/objectifs-2de-calcul-algebrique`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).

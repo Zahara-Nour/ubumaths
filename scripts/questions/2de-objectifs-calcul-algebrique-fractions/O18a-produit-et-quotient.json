@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Coche les écritures égales à $\\dfrac{ {{a}}x }{ {{b}} }$ ($x\\neq0$).\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{a}} }{ {{b}} }\\times x$\n- ${{a}}\\times\\dfrac{x}{ {{b}} }$\n- $\\dfrac{ {{a}} }{ {{b}}x }$\n- $\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{x}{ {{b}} }$\n- $\\dfrac{ {{b}}x }{ {{a}} }$\n```",
+			"statement": "Coche les écritures égales à $\\dfrac{ {{a}}x }{ {{b}} }$, pour $x\\neq0$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{a}} }{ {{b}} }\\times x$\n- ${{a}}\\times\\dfrac{x}{ {{b}} }$\n- $\\dfrac{ {{a}} }{ {{b}}x }$\n- $\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{x}{ {{b}} }$\n- $\\dfrac{ {{b}}x }{ {{a}} }$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -57,7 +57,7 @@
 			"hint": "En cas de doute, remplace $x$ par un nombre simple, dans l'énoncé et dans la proposition."
 		},
 		{
-			"statement": "Coche les écritures égales à $\\dfrac{ {{a}}x }{ {{b}} }$ ($x\\neq0$).\n\n```choix\nplusieurs: oui\n- $\\dfrac{1}{ {{b}} }\\times{{a}}x$\n- $\\dfrac{ {{eval:k*a}}x }{ {{eval:k*b}} }$\n- $\\dfrac{ {{a}} }{ {{b}}x }$\n- $\\dfrac{ {{a}}x+{{k}} }{ {{b}}+{{k}} }$\n- $\\dfrac{ {{eval:k*a}}x }{ {{b}} }$\n```",
+			"statement": "Coche les écritures égales à $\\dfrac{ {{a}}x }{ {{b}} }$, pour $x\\neq0$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{1}{ {{b}} }\\times{{a}}x$\n- $\\dfrac{ {{eval:k*a}}x }{ {{eval:k*b}} }$\n- $\\dfrac{ {{a}} }{ {{b}}x }$\n- $\\dfrac{ {{a}}x+{{k}} }{ {{b}}+{{k}} }$\n- $\\dfrac{ {{eval:k*a}}x }{ {{b}} }$\n```",
 			"variables": [
 				{
 					"name": "a",
