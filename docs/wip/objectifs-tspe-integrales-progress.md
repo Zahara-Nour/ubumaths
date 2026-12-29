@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets des groupes 1 à 3 validés, ceux du groupe 4 proposés ; ensuite le groupe 5 (étape 2).
-- **En attente de David** : la validation des paquets du groupe 4, « Intégrer un produit ».
+- **Prochaine action** : paquets des groupes 1 à 4 validés, ceux du groupe 5 proposés ; ensuite le groupe 6 (étape 2).
+- **En attente de David** : la validation des paquets du groupe 5, « Inégalités et suites d'intégrales ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -182,7 +182,7 @@ sert qu'à l'objectif 8. Développer un produit avant d'intégrer est déjà tes
 `3b396d9c`, `95ee8348` et `5e702745` servent aussi à des séries de Tle complémentaires : repris tels quels. Écarté : `a497be81`,
 questions de cours. x en borne du bas, comme ∫ de x à 3, n'est pas testé : le programme ne cite que ∫ de a à x.
 
-**Intégrer un produit : proposé le 2026-12-29, à valider.** 8 modèles à créer, 33 en tout.
+**Intégrer un produit : validé par David le 2026-12-29.** 8 modèles à créer, 33 en tout.
 
 13. Choisir entre une primitive directe et une intégration par parties
     - M'entraîner : les deux modèles neufs de « Me tester », avec le coup de pouce.
@@ -202,3 +202,37 @@ questions de cours. x en borne du bas, comme ∫ de x à 3, n'est pas testé : l
 
 `1bd91c5b` et `fc2ea212` n'ont que la Tle spé ; repris tels quels. Un modèle se prend entier : `fc2ea212` sert donc à
 l'entraînement de 15 et de 16, avec les deux familles mêlées. Écarté : `b4554528`, questions de cours sur la formule.
+
+**Inégalités et suites d'intégrales : proposé le 2026-12-29, à valider.** 13 modèles à créer, 46 en tout.
+
+17. Comparer deux intégrales
+    - M'entraîner : `74da1cd6` (sa v1 ; les autres portent sur le signe) ; et les deux modèles neufs de « Me tester ».
+    - Me tester, à créer, même consigne et mêmes choix : bornes dans l'ordre croissant, sur [0 ; 1] ou au-delà de 1, comme x² et
+      x³ (l'erreur : croire que x³ ⩾ x² partout) ; bornes dans l'ordre décroissant (l'erreur : garder le sens de l'inégalité).
+18. Encadrer une intégrale à partir d'un encadrement de la fonction
+    - M'entraîner : `dd0ee69a`.
+    - Me tester, à créer : m ⩽ f(x) ⩽ M donné (l'erreur : oublier de multiplier par b − a) ; f monotone donnée par son
+      expression, m et M à trouver.
+19. Majorer ou minorer une intégrale à l'aide d'une autre fonction
+    - M'entraîner : `fafe2d94`.
+    - Me tester, à créer : inégalité entre les deux fonctions donnée, à intégrer ; encadrement d'un facteur donné, à multiplier
+      d'abord, comme 1 ⩽ eˣ ⩽ e pour encadrer ∫ de 0 à 1 de xⁿeˣ.
+20. Trouver le sens de variation d'une suite d'intégrales
+    - M'entraîner : `6035aa61` (v1, v4) et `cdfcedb6` (v0).
+    - Me tester, à créer, mêmes choix (croissante, décroissante, ni l'un ni l'autre) : n dans la fonction, comme xⁿ/(1 + x) ;
+      n dans une borne, comme ∫ de 0 à n.
+21. Trouver la limite d'une suite d'intégrales
+    - M'entraîner : `cdfcedb6` (v1) ; et les deux modèles neufs de « Me tester ».
+    - Me tester, à créer : intégrale à encadrer, encadrement donné ; intégrale qui se calcule en fonction de n, comme ∫ de 1 à n
+      de 1/x² (limite non nulle).
+22. Trouver une relation de récurrence entre deux intégrales d'une suite
+    - M'entraîner : `cdfcedb6` (v2) ; et les deux modèles neufs de « Me tester ».
+    - Me tester, à créer, égalité à compléter : par une intégration par parties, comme I(n+1) = e − (n + 1)I(n) ; en ajoutant
+      les deux intégrales, comme J(n) + J(n+1) = 1/(n + 1).
+23. Calculer un terme d'une suite d'intégrales à partir d'une relation de récurrence
+    - M'entraîner : `6035aa61` (v2, v3).
+    - Me tester, à créer : relation donnée, premier terme à calculer (les erreurs : le rang décalé, le premier terme faux).
+
+`dd0ee69a` sert aussi à des séries de Tle complémentaires : repris tel quel. `6035aa61` et `cdfcedb6`, de Tle spé seule, mêlent
+plusieurs objectifs : ils servent à l'entraînement de chacun. Écartés : `caa5cd6f` (valeur exacte ou estimation : aucun objectif de
+la liste ne le demande) et `a4fab858` (encadrement de Hₙ : approfondissement).
