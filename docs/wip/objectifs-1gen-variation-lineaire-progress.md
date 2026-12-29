@@ -8,11 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; 25 modèles neufs écrits (`scripts/questions/1gen-objectifs-lineaire-{suites,affines,modeliser}/`),
-  specs vertes, chaque variation vue au format iPhone (question et correction), simulation en prod verte, branche poussée.
-- **Prochaine action** : après la création des brouillons, commiter les `id`, écrire la migration de rangement
-  (`migration-rangement.ts`), ouvrir **une** PR (modèles + migration), puis relecture dans `/dev/modeles`.
-- **En attente de David** : lancer la création des 25 brouillons (`create-questions.ts --publier`, trois dossiers).
+- **État** : étape 3 ; 25 modèles neufs créés en prod **en brouillon** le 2026-12-29 (`id` dans les fichiers de
+  `scripts/questions/1gen-objectifs-lineaire-{suites,affines,modeliser}/`), migration de rangement
+  `20261229154520` testée en local, PR ouverte.
+- **Prochaine action** : merger la PR, `migration list --linked`, `db:migrate`, donner les adresses de relecture ; après
+  la publication par David, étape 4 (fichier des objectifs).
+- **En attente de David** : relecture dans `/dev/modeles` (essayer au doigt : placer, tracer, associer), une fois la
+  migration passée.
 - **À inscrire au registre des écarts** (registre pris par une autre session le 2026-12-29) : `sonde-courbes.ts` ne lit que
   les avertissements du parseur ; « termes hors de la fenêtre » vient du dessin (`courbe-scene.ts`), l'élève le voit, la
   sonde dit « 0 problème ».

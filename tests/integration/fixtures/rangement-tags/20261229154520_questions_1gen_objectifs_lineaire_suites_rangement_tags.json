@@ -1,0 +1,232 @@
+{
+	"migration": "supabase/migrations/20261229154520_questions_1gen_objectifs_lineaire_suites_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "58a56d11-6f35-4c7c-8c1b-d5d3e71d2a6f",
+			"title": "Repérer les suites arithmétiques : cas 1",
+			"fichier": "1gen-objectifs-lineaire-suites/O1a-reconnaitre-formules.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "définition",
+			"points": ["1GEN-013"]
+		},
+		{
+			"id": "cedebf3b-df17-4454-86e9-0257ea0a3fbc",
+			"title": "Repérer les suites arithmétiques : cas 2",
+			"fichier": "1gen-objectifs-lineaire-suites/O1b-reconnaitre-recurrences.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": "définition",
+			"points": ["1GEN-013"]
+		},
+		{
+			"id": "7203fae1-523d-4ec3-8d35-f6fb97e60368",
+			"title": "Trouver un terme éloigné : cas 1",
+			"fichier": "1gen-objectifs-lineaire-suites/O4a-terme-par-la-formule.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": null,
+			"points": ["1GEN-018"]
+		},
+		{
+			"id": "b22c0b81-44f6-4e40-b38f-6bf9b02e53d5",
+			"title": "Trouver un terme éloigné : cas 2",
+			"fichier": "1gen-objectifs-lineaire-suites/O4b-terme-par-recurrence.json",
+			"branche": "Suites",
+			"notion": "Suites arithmétiques",
+			"sousNotion": null,
+			"points": ["1GEN-049"]
+		},
+		{
+			"id": "7651d2a8-2982-4d8c-9482-5dfe4e8d6803",
+			"title": "Représenter quatre termes d'une suite : cas 1",
+			"fichier": "1gen-objectifs-lineaire-suites/O6a-placer-formule.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1GEN-019"]
+		},
+		{
+			"id": "0ed23c55-e592-42c4-8da5-b79d8a94aa5b",
+			"title": "Représenter quatre termes d'une suite : cas 2",
+			"fichier": "1gen-objectifs-lineaire-suites/O6b-placer-recurrence.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1GEN-019"]
+		},
+		{
+			"id": "f7d8e6eb-fbec-4f2c-8208-e0c41a47bab0",
+			"title": "Écrire la formule d'une suite à partir de son nuage de points",
+			"fichier": "1gen-objectifs-lineaire-suites/O7a-nuage-vers-formule.json",
+			"branche": "Suites",
+			"notion": "Généralités sur les suites",
+			"sousNotion": "représentation graphique",
+			"points": ["1GEN-050"]
+		},
+		{
+			"id": "cb6ffb18-3974-495e-9f60-22ced7f53025",
+			"title": "Tracer la droite d'une fonction affine : cas 1",
+			"fichier": "1gen-objectifs-lineaire-affines/O10a-tracer-formule.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["1GEN-020"]
+		},
+		{
+			"id": "6696fe6a-2b9b-4463-803e-d74481e21818",
+			"title": "Tracer la droite d'une fonction affine : cas 2",
+			"fichier": "1gen-objectifs-lineaire-affines/O10b-tracer-fraction.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["1GEN-020"]
+		},
+		{
+			"id": "160ecd4d-d7bc-4f5f-b037-1dad5e4baa3d",
+			"title": "Lire une image sur la droite d'une fonction affine",
+			"fichier": "1gen-objectifs-lineaire-affines/O11a-lire-image.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["1GEN-051"]
+		},
+		{
+			"id": "c01f153e-a406-4c44-af60-9b094041d1da",
+			"title": "Lire un antécédent sur la droite d'une fonction affine",
+			"fichier": "1gen-objectifs-lineaire-affines/O11b-lire-antecedent.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["1GEN-051"]
+		},
+		{
+			"id": "e13e163a-0c54-46fe-a156-2abec1629da2",
+			"title": "Trouver l'expression d'une fonction affine à partir de sa droite",
+			"fichier": "1gen-objectifs-lineaire-affines/O12a-expression-droite.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["1GEN-051"]
+		},
+		{
+			"id": "7666f6b0-0f2f-459b-9525-01b2433371fb",
+			"title": "Donner le sens de variation d'une fonction affine : cas 1",
+			"fichier": "1gen-objectifs-lineaire-affines/O13a-sens-formule.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["1GEN-051"]
+		},
+		{
+			"id": "980d3352-213a-4baa-95cd-8c85e130a63b",
+			"title": "Donner le sens de variation d'une fonction affine : cas 2",
+			"fichier": "1gen-objectifs-lineaire-affines/O13b-sens-deux-images.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "expression et droite",
+			"points": ["1GEN-051"]
+		},
+		{
+			"id": "386a9cd4-2ec7-4f5c-9c56-060af9b1c9c9",
+			"title": "Calculer le coefficient directeur d'une droite avec deux points",
+			"fichier": "1gen-objectifs-lineaire-affines/O8a-coefficient-deux-points.json",
+			"branche": "Fonctions",
+			"notion": "Fonctions affines",
+			"sousNotion": "coefficient directeur et ordonnée à l'origine",
+			"points": ["1GEN-064"]
+		},
+		{
+			"id": "40cf9bb4-2436-46ea-ae1b-9f61cd0e139b",
+			"title": "Tracer une droite avec un point et son coefficient directeur",
+			"fichier": "1gen-objectifs-lineaire-affines/O9a-tracer-point-coefficient.json",
+			"branche": "Géométrie",
+			"notion": "Géométrie repérée",
+			"sousNotion": "équations de droites",
+			"points": ["1GEN-063"]
+		},
+		{
+			"id": "3d4a7a63-c7fb-4d4c-bdbc-fbcc88ac65b5",
+			"title": "Repérer les évolutions linéaires parmi des situations",
+			"fichier": "1gen-objectifs-lineaire-modeliser/O15a-situations.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-017"]
+		},
+		{
+			"id": "3d80c60b-d8a9-41e6-a595-ba8f9b9fb904",
+			"title": "Repérer les évolutions linéaires parmi des relevés",
+			"fichier": "1gen-objectifs-lineaire-modeliser/O15b-releves.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-017"]
+		},
+		{
+			"id": "9ff6b893-0a23-441f-9597-e5a95134b5e9",
+			"title": "Choisir entre une suite arithmétique et une fonction affine",
+			"fichier": "1gen-objectifs-lineaire-modeliser/O16a-discret-continu.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-017"]
+		},
+		{
+			"id": "9988b39c-bd38-4b76-b7b7-d827d983b14e",
+			"title": "Traduire une situation par une suite arithmétique",
+			"fichier": "1gen-objectifs-lineaire-modeliser/O17a-situation-recurrence.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-048"]
+		},
+		{
+			"id": "6ce37df2-0b0e-4884-8a14-c9cce062692e",
+			"title": "Traduire une situation par une fonction affine",
+			"fichier": "1gen-objectifs-lineaire-modeliser/O17b-situation-deux-releves.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-048"]
+		},
+		{
+			"id": "d86e6276-9fbf-4bea-a79b-ffe5925c0274",
+			"title": "Trouver la formule d'un motif qui grandit régulièrement",
+			"fichier": "1gen-objectifs-lineaire-modeliser/O18a-motif.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-048"]
+		},
+		{
+			"id": "662b48c0-0747-47e1-8058-41df6a450f68",
+			"title": "Trouver l'instant où un seuil est atteint",
+			"fichier": "1gen-objectifs-lineaire-modeliser/O20a-seuil-continu.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-021"]
+		},
+		{
+			"id": "e05def02-568f-4406-a6dc-5c6f98b53e38",
+			"title": "Lire un seuil sur un graphique",
+			"fichier": "1gen-objectifs-lineaire-modeliser/O20b-seuil-graphique.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": "seuil",
+			"points": ["1GEN-021"]
+		},
+		{
+			"id": "c5d51762-f0c7-4714-833c-c53914b4d950",
+			"title": "Trouver quand deux évolutions linéaires sont égales",
+			"fichier": "1gen-objectifs-lineaire-modeliser/O21a-deux-evolutions.json",
+			"branche": "Suites",
+			"notion": "Modèles d'évolution",
+			"sousNotion": null,
+			"points": ["1GEN-048"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
