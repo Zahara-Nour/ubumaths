@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Sinus et cosinus » (Tle spé)
 date: 2026-12-29
-status: étape 3, liste et paquets validés, 60 modèles à écrire
+status: terminé le 2026-12-29
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène périodique : sinus et cosinus » (Tle spé)
@@ -9,15 +9,14 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 ## Reprendre ici
 
 - **État** : chapitre fait (2026-12-29) : 25 objectifs, six séries retirées, 13 restent ; vérifié en base (#4807, #4811, #4812).
-- **Prochaine action** : selon la réponse de David ci-dessous, lot de coups de pouce par `migration-contenu.ts`, ou rien ;
-  puis archiver ce journal.
-- **En attente de David** : ajouter ou non un coup de pouce aux 22 modèles publiés de « M'entraîner » qui n'en ont pas (80
-  variations). Les chapitres voisins ne l'ont pas fait. À regarder par lui : l'aperçu du chapitre (Chrome non connecté).
+- **Prochaine action** : aucune, chantier clos.
+- **En attente de David** : rien. Tranché le 2026-12-29 : les 22 modèles publiés de « M'entraîner » sans coup de pouce restent
+  ainsi, chaque objectif ayant des modèles neufs qui en ont un. Aperçu du chapitre non vu à l'écran par la session.
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : aucun.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
