@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie : liste **validée par David le 2026-12-29** ; 29 objectifs en 7 groupes depuis le retrait du n° 14 (les autres gardent leur numéro). Étape 2 en cours.
-- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupes 1 à 4 validés, groupe 5 proposé.
+- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupes 1 à 5 validés, groupe 6 proposé.
 - **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
@@ -187,7 +187,7 @@ Tous les modèles de 3e cités n'ont pas le niveau 2de ; `37ffa268`, `f15363a0` 
 Les mots PGCD et PPCM ne sont pas dans le programme de 2de : les modèles neufs parlent de diviseur commun et de multiple
 commun. `0bd51758` et `53c55b4a` mélangent plusieurs objectifs : dans aucun paquet.
 
-**Propositions : proposé le 2026-12-29, à valider.** 8 modèles à créer.
+**Propositions : validé par David le 2026-12-29.** 8 modèles à créer.
 
 19. Proposition mathématique ou non
     - M'entraîner : `fa39b703`.
@@ -206,3 +206,26 @@ commun. `0bd51758` et `53c55b4a` mélangent plusieurs objectifs : dans aucun paq
 
 La négation d'un « pour tout » ou d'un « il existe » est de 1re spé (le BO de 2de dit « sans implication ni
 quantificateurs ») : ni `cf2473fc`, ni `8020090c`, ni `0ab3faa5`.
+
+**Implications et raisonnements : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+
+23. Réciproque
+    - M'entraîner : `5426cead`.
+    - Me tester, à créer : implication sur des nombres (v1 de `5426cead`) ; implication de géométrie.
+24. Contraposée
+    - M'entraîner : `bed58c24`, et le modèle neuf.
+    - Me tester : `bed58c24` (nombres, 2de et 1re spé) ; à créer : implication de géométrie.
+25. Implication et réciproque, vraies ou fausses
+    - M'entraîner : `e05203b0`, et les deux modèles neufs.
+    - Me tester, à créer, mêmes quatre choix : multiples (v2 de `5426cead`) ; égalités et inégalités.
+26. Contre-exemple
+    - M'entraîner : `f98164b1`, `5be54667` (1re spé).
+    - Me tester, à créer, l'élève écrit le nombre : « pour tout réel x, … » (v1 de `f98164b1`) ; « si …, alors … » sur des
+      entiers (v3).
+27. Choisir le raisonnement
+    - M'entraîner : `8f161127`.
+    - Me tester, à créer, mêmes quatre choix partout (donner un exemple, donner un contre-exemple, démontrer pour un nombre
+      quelconque, vérifier sur quelques valeurs) : « il existe » vraie ; « pour tout » fausse ; « pour tout » vraie.
+28. Disjonction des cas
+    - M'entraîner : `6cd78094`.
+    - Me tester, à créer : choisir les cas à distinguer ; compléter les deux cas, n pair et n impair.
