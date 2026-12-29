@@ -10,7 +10,8 @@ status: étape 3, brouillons créés, rangement en cours
 
 - **État** : 32 objectifs et leurs paquets validés (2026-12-29) ; 60 modèles mergés (#4814) et créés en brouillon en prod par
   David, ids dans les fichiers. Migration de rangement `20261229114036` écrite, audit de sécurité sans finding bloquant.
-- **Prochaine action** : merger la PR de rangement, `db:migrate` (relister les migrations en attente avant), vérifier en prod
+- **Prochaine action** : `migrations-rangement-tags.test.ts` est vert avec la migration (1131) ; reste à prouver qu'il est rouge sans
+  elle (retirer le fichier, relancer, le remettre). Branche pas encore poussée : fusionner `origin/main`, pousser, PR, merger, `db:migrate` (relister les migrations en attente avant), vérifier en prod
   60 modèles rangés et tagués, puis donner à David les adresses de relecture dans `/dev/modeles`.
 - **En attente de David** : rien avant la relecture ; ensuite la publication (`publier-lot --publier`), après ma simulation.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
