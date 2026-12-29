@@ -1,25 +1,21 @@
 ---
 title: Objectifs de « Répéter une expérience : l'indépendance » (1re générale)
 date: 2026-12-29
-status: en cours
+status: terminé le 2026-12-29 ; 14 objectifs en base, 5 modèles neufs, 6 séries retirées
 ---
 
 # Objectifs du chapitre « Répéter une expérience : l'indépendance » (1re générale)
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies (5 modèles neufs publiés le 2026-12-29). PR #4842 : fichier des 14 objectifs et retrait des
-  6 séries en double (accord de David le 2026-12-29).
-- **Prochaine action** : après l'écriture par David, vérifier en base (nombre, groupes, ordre, section), puis simuler
-  `retirer-series-remplacees.ts` ; après le retrait, étape 6 (aperçu, `objectifs-lots.md`, archivage).
-- **En attente de David** : lancer `creer-objectifs-chapitre.ts --publier`, puis `retirer-series-remplacees.ts --publier`,
-  depuis le dépôt principal à jour.
-- **Pièges** : les modèles « Me tester » écrits pour la 1re spé n'ont pas le niveau `1_GEN` ; ne pas les prendre sans le
-  dire à David, ni les modifier sans regarder où ils servent.
-- **Worktree** : `../ubumaths-wt-objectifs-1gen-independance`, branche `feat/objectifs-1gen-independance-fichier`.
+- **État** : **terminé** le 2026-12-29 (#4837, #4842). En prod, vérifié en base : 14 objectifs en 3 groupes dans « Les
+  exercices », 67 modèles tous publiés, dont 5 neufs ; 6 séries retirées du modèle de chapitre, 13 restent. Le modèle de
+  chapitre est toujours en brouillon, sans classe ni document.
+- **Non vu à l'écran** : étapes détaillées des corrections et coups de pouce des 5 modèles neufs, les objectifs sur la page
+  du chapitre.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
-[quantifier le hasard, 1re spé](../archive/wip/objectifs-1spe-quantifier-le-hasard-progress.md).
+[quantifier le hasard, 1re spé](objectifs-1spe-quantifier-le-hasard-progress.md).
 
 ## Relevé en prod (2026-12-29, lecture seule)
 
