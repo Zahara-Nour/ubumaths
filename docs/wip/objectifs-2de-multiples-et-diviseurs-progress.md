@@ -170,7 +170,7 @@ Tous les modèles de 3e cités n'ont pas le niveau 2de ; `37ffa268`, `f15363a0` 
 **Problèmes sur les entiers : proposé le 2026-12-29, à valider.** 10 modèles à créer.
 
 15. Quotient et reste
-    - M'entraîner : `c98c7039`, `3f4bacc6` (6e), `1c7a2f93` (3e).
+    - M'entraîner : `1f76360a`, `3f4bacc6` (6e), `1c7a2f93` (3e).
     - Me tester, à créer : le quotient et le reste (équipes complètes, élèves sans équipe) ; le quotient plus 1 (cars à
       réserver) ; le reste seul (quel jour de la semaine dans 100 jours).
 16. Partage sans reste
