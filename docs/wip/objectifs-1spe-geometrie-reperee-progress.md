@@ -1,18 +1,18 @@
 ---
 title: Objectifs de « Calculer pour démontrer : la géométrie repérée » (1re spé)
 date: 2026-12-29
-status: étapes 1 et 2 validées, étape 3 en cours (42 modèles à écrire)
+status: étapes 1 et 2 validées, étape 3 en cours (42 modèles écrits, brouillons à créer)
 ---
 
 # Objectifs du chapitre « Calculer pour démontrer : la géométrie repérée » (1re spé)
 
 ## Reprendre ici
 
-- **État** : liste de 22 objectifs et paquets des quatre groupes validés par David le 2026-12-29 ; 42 modèles neufs à
-  écrire (13, 8, 13 et 8), aucun écrit.
-- **Prochaine action** : écrire les modèles, groupe par groupe, dans `scripts/questions/1spe-objectifs-geometrie-reperee-<groupe>/`,
-  fichiers `O<n><lettre>-<sujet>.json` (couvrir-un-niveau.md § 5 à 8).
-- **En attente de David** : rien.
+- **État** : liste et paquets validés par David le 2026-12-29 ; les 42 modèles neufs sont écrits (13, 8, 13 et 8) dans
+  `scripts/questions/1spe-objectifs-repere-{normal,projete,cercle,figure}/`, simulation verte, pas encore en prod.
+- **Prochaine action** : une fois les brouillons créés, commiter les ids, générer la migration de rangement (un seul
+  lancement avec les quatre `--dir`), PR, puis relecture de David dans `/dev/modeles`.
+- **En attente de David** : lancer `create-questions --publier` sur les quatre dossiers (chemin absolu du worktree).
 - **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
   équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee`.
@@ -175,3 +175,11 @@ attend l'objectif 21.
 
 `31af88ed` sert au chapitre du produit scalaire, pris par une autre session : repris tel quel. `f60d5079` et `67c491ca`
 traitent le même sujet que l'objectif 20, mais pour la 2de seulement : pas repris.
+
+## Étape 3 : les modèles (2026-12-29)
+
+- Écrits par `docs/wip/questions/objectifs-1spe-repere-<groupe>.py` et `objectifs_repere_commun.py` (tout est calculé).
+  ⚠️ Relancer un script réécrit les fichiers **sans leur `id`** : le remettre avant de commiter.
+- Vérifié : simulation contre la prod (42 verts), LaTeX (4 643 formules, 0 en défaut), affichage des 42 fiches en base
+  locale à la largeur d'un téléphone (0 formule en erreur, 0 débordement), énoncé de 13 modèles et correction de 6 lus à l'écran.
+- « Projeté orthogonal » : titres « Dans le plan, calculer… », le titre court est déjà pris par la Terminale.
