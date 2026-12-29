@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Calcul intégral » (Tle spé)
 date: 2026-12-29
-status: étape 1, liste proposée
+status: étape 2, les deux paquets
 ---
 
 # Objectifs du chapitre « Mesurer une aire, mesurer une variation : le calcul intégral » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 32 objectifs en sept groupes proposée le 2026-12-29, pas encore validée.
-- **Prochaine action** : après validation de la liste, proposer les deux paquets, groupe par groupe (étape 2).
-- **En attente de David** : la validation de la liste.
+- **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
+- **Prochaine action** : proposer les deux paquets du groupe 1, « Intégrale et aire » (étape 2).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -25,7 +25,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Six sections, dont « Les exercices » (`e9e5ebbd`). Seules les deux séries de préparation sont rangées dans une section.
 - Les primitives, formes composées comprises, ont leurs objectifs dans le chapitre des équations différentielles, vu avant.
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Intégrale et aire**
 
