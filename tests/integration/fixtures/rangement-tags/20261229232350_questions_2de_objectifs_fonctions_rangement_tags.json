@@ -1,0 +1,511 @@
+{
+	"migration": "supabase/migrations/20261229232350_questions_2de_objectifs_fonctions_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "15bffb49-d09b-4c3f-9bb2-635ab3ced0e0",
+			"title": "Écrire une égalité f(a) = b à partir d'une phrase",
+			"fichier": "2de-objectifs-fonctions-images/O1a-ecrire-egalite.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": []
+		},
+		{
+			"id": "a399d3c0-26fe-492f-9f35-f45affd29de6",
+			"title": "Lire une image sur une courbe : cas 1",
+			"fichier": "2de-objectifs-fonctions-images/O2a-lire-image.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["2-491"]
+		},
+		{
+			"id": "a03dec0a-c449-4656-a96e-95c427f24bf2",
+			"title": "Lire une image sur une courbe : cas 2",
+			"fichier": "2de-objectifs-fonctions-images/O2b-lire-image-graduation.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["2-491"]
+		},
+		{
+			"id": "4b80957a-8746-4b64-8c9c-99786a6c5e06",
+			"title": "Lire les antécédents d'un nombre sur une courbe : cas 1",
+			"fichier": "2de-objectifs-fonctions-images/O3a-lire-antecedents.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["2-492"]
+		},
+		{
+			"id": "c2882548-63e1-4529-8b04-00f7f5bf2835",
+			"title": "Lire les antécédents d'un nombre sur une courbe : cas 2",
+			"fichier": "2de-objectifs-fonctions-images/O3b-lire-antecedents.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": ["2-492"]
+		},
+		{
+			"id": "a20eb3a4-f9ef-498c-989f-9074ce863260",
+			"title": "Équation f(x) = k : lire les solutions sur la courbe",
+			"fichier": "2de-objectifs-fonctions-images/O3c-equation-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "b0e71751-4f5f-4e46-ab0b-a5e9c82d2ada",
+			"title": "Calculer une image avec la formule d'une fonction : cas 1",
+			"fichier": "2de-objectifs-fonctions-images/O4a-image-second-degre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": []
+		},
+		{
+			"id": "6bbd1e37-5759-4893-9c6d-c1371fdeceb4",
+			"title": "Calculer une image avec la formule d'une fonction : cas 2",
+			"fichier": "2de-objectifs-fonctions-images/O4b-image-moins-x-carre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": []
+		},
+		{
+			"id": "53bd0991-9f71-42b9-a024-275b877dae29",
+			"title": "Calculer une image avec la formule d'une fonction : cas 3",
+			"fichier": "2de-objectifs-fonctions-images/O4c-image-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": []
+		},
+		{
+			"id": "c7e56cf5-5eef-4da6-a2e0-ea6887119826",
+			"title": "Calculer f(n + 1) pour une fonction affine",
+			"fichier": "2de-objectifs-fonctions-images/O4d-image-n-plus-un.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "images et antécédents",
+			"points": []
+		},
+		{
+			"id": "f12528c8-429e-40ed-9e8f-4eceef11e15d",
+			"title": "Calculer l'antécédent d'un nombre : fonction affine",
+			"fichier": "2de-objectifs-fonctions-images/O5a-antecedent-affine.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "13287e50-0a55-406b-aaa8-5e57d00a07c1",
+			"title": "Calculer les antécédents d'un nombre : fonction x² + c",
+			"fichier": "2de-objectifs-fonctions-images/O5b-antecedents-carre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "e5ef7fc4-adf1-449d-91cd-d375d6eeb271",
+			"title": "Calculer l'antécédent d'un nombre : formule avec parenthèses",
+			"fichier": "2de-objectifs-fonctions-images/O5c-antecedent-parenthese.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "d94c8a86-db9e-4b6b-b976-ccdd58234919",
+			"title": "Placer un point par rapport à une courbe, par le calcul",
+			"fichier": "2de-objectifs-fonctions-courbe/O10a-position-point.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "appartenance à une courbe",
+			"points": ["2-331"]
+		},
+		{
+			"id": "d53d2874-7137-4265-82cf-7cb2ee8fc355",
+			"title": "Ensemble de définition lu sur la courbe : cas 1",
+			"fichier": "2de-objectifs-fonctions-courbe/O6a-definition-un-morceau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "ensemble de définition",
+			"points": ["2-325"]
+		},
+		{
+			"id": "513ea6c0-8ffd-44ba-8c03-e17036d1bc4c",
+			"title": "Ensemble de définition lu sur la courbe : cas 2",
+			"fichier": "2de-objectifs-fonctions-courbe/O6b-definition-deux-morceaux.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "ensemble de définition",
+			"points": ["2-325"]
+		},
+		{
+			"id": "6bbe82ba-d0ce-4c4d-82c3-e7f876dfdcd7",
+			"title": "Ensemble de définition lu sur la courbe : cas 3",
+			"fichier": "2de-objectifs-fonctions-courbe/O6c-definition-sans-fin.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "ensemble de définition",
+			"points": ["2-325"]
+		},
+		{
+			"id": "9c2d6688-9650-4614-af11-e36c98fa5dbb",
+			"title": "Valeurs interdites d'un quotient : cas 1",
+			"fichier": "2de-objectifs-fonctions-courbe/O7a-definition-quotient-affine.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "ensemble de définition",
+			"points": ["2-326"]
+		},
+		{
+			"id": "584a0f72-6a98-4f05-92f7-10b99756d148",
+			"title": "Valeurs interdites d'un quotient : cas 2",
+			"fichier": "2de-objectifs-fonctions-courbe/O7b-definition-quotient-produit.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "ensemble de définition",
+			"points": ["2-326"]
+		},
+		{
+			"id": "02facc0a-fe0e-427f-8ea7-200f2c0fed88",
+			"title": "Valeurs interdites d'un quotient : cas 3",
+			"fichier": "2de-objectifs-fonctions-courbe/O7c-definition-quotient-carre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "ensemble de définition",
+			"points": ["2-326"]
+		},
+		{
+			"id": "b941b068-7ceb-466d-b520-783ed89ef4a2",
+			"title": "Repérer les points de la courbe d'une fonction : cas 1",
+			"fichier": "2de-objectifs-fonctions-courbe/O8a-points-second-degre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "appartenance à une courbe",
+			"points": ["2-331"]
+		},
+		{
+			"id": "67bbbc20-45ee-4078-888b-0e103358304f",
+			"title": "Repérer les points de la courbe d'une fonction : cas 2",
+			"fichier": "2de-objectifs-fonctions-courbe/O8b-points-quotient.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "appartenance à une courbe",
+			"points": ["2-331"]
+		},
+		{
+			"id": "0701b214-1aa6-47c9-b6e3-8ce7b9dfc212",
+			"title": "Trouver une coordonnée d'un point de la courbe : cas 1",
+			"fichier": "2de-objectifs-fonctions-courbe/O9a-ordonnee-point.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "appartenance à une courbe",
+			"points": ["2-447"]
+		},
+		{
+			"id": "9ce9fd8d-5b67-4a9a-804f-d51e5e0e2b3d",
+			"title": "Trouver une coordonnée d'un point de la courbe : cas 2",
+			"fichier": "2de-objectifs-fonctions-courbe/O9b-abscisse-point.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "appartenance à une courbe",
+			"points": ["2-447"]
+		},
+		{
+			"id": "99c5e3bc-9bdf-4c50-9e0b-14da298482ce",
+			"title": "Trouver où la courbe coupe les axes",
+			"fichier": "2de-objectifs-fonctions-courbe/O9c-points-axes.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "appartenance à une courbe",
+			"points": ["2-447"]
+		},
+		{
+			"id": "62ff3ff7-af77-4676-af29-863917abe2de",
+			"title": "Équation f(x) = g(x), lue sur les courbes : cas 1",
+			"fichier": "2de-objectifs-fonctions-equations/O12a-egalite-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-338"]
+		},
+		{
+			"id": "c4b0caba-874e-4b77-afd7-6d7062523039",
+			"title": "Équation f(x) = g(x), lue sur les courbes : cas 2",
+			"fichier": "2de-objectifs-fonctions-equations/O12b-egalite-graphique.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-338"]
+		},
+		{
+			"id": "a6ba770f-48f7-4c40-95dc-246d501bf8f7",
+			"title": "Inéquation f(x) < k, lue sur la courbe : cas 1",
+			"fichier": "2de-objectifs-fonctions-equations/O13a-inequation-k.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-448"]
+		},
+		{
+			"id": "79c05306-e5db-451a-a303-57bde2fe6da0",
+			"title": "Inéquation f(x) < k, lue sur la courbe : cas 2",
+			"fichier": "2de-objectifs-fonctions-equations/O13b-inequation-k.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-448"]
+		},
+		{
+			"id": "e74d5f73-9b5b-4e7a-98ff-16519fdb846a",
+			"title": "Inéquation f(x) < k, lue sur la courbe : cas 3",
+			"fichier": "2de-objectifs-fonctions-equations/O13c-inequation-k.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-448"]
+		},
+		{
+			"id": "2baf1e14-79ca-488c-85b4-d59b9ef293f9",
+			"title": "Inéquation f(x) < g(x), lue sur les courbes : cas 1",
+			"fichier": "2de-objectifs-fonctions-equations/O14a-inequation-g.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-453"]
+		},
+		{
+			"id": "5966b56f-54ec-446e-b37a-df3a2b63c280",
+			"title": "Inéquation f(x) < g(x), lue sur les courbes : cas 2",
+			"fichier": "2de-objectifs-fonctions-equations/O14b-inequation-g.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-453"]
+		},
+		{
+			"id": "9e501467-6224-451e-9374-dcbcdc505fc8",
+			"title": "Encadrer la solution de f(x) = k avec un tableau de valeurs",
+			"fichier": "2de-objectifs-fonctions-equations/O15a-encadrer-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "2405f6a6-1fe1-462d-86a7-1ee879b9db6e",
+			"title": "Résoudre f(x) < k avec un tableau de valeurs",
+			"fichier": "2de-objectifs-fonctions-equations/O16a-inequation-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-448"]
+		},
+		{
+			"id": "3aac6e83-bd8d-4263-8cce-9593514da0d4",
+			"title": "Choisir une méthode pour résoudre f(x) = k : cas 1",
+			"fichier": "2de-objectifs-fonctions-equations/O17a-methode-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "e119b4e7-f1a4-4294-896c-c537018afe37",
+			"title": "Choisir une méthode pour résoudre f(x) = k : cas 2",
+			"fichier": "2de-objectifs-fonctions-equations/O17b-methode-calcul.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "c13bb078-ebac-4c6e-a716-b27f274731fd",
+			"title": "Choisir une méthode pour résoudre f(x) = k : cas 3",
+			"fichier": "2de-objectifs-fonctions-equations/O17c-methode-tableau.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": "équations et inéquations f(x) = k",
+			"points": ["2-336"]
+		},
+		{
+			"id": "0b8bc905-fda6-4bec-8801-b91926edbe2c",
+			"title": "Exprimer une grandeur en fonction d'une autre : cas 1",
+			"fichier": "2de-objectifs-fonctions-modeliser/O18a-grandeur-affine.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "8b0c4cbd-11a5-4192-92f1-f6c1b8936169",
+			"title": "Exprimer une grandeur en fonction d'une autre : cas 2",
+			"fichier": "2de-objectifs-fonctions-modeliser/O18b-aire-rectangle.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "cf57d03f-9643-44ef-98bc-10d49a8597af",
+			"title": "Exprimer une grandeur en fonction d'une autre : cas 3",
+			"fichier": "2de-objectifs-fonctions-modeliser/O18c-aire-soustraction.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "eb9221a0-9e6f-40f9-bf85-74a7357962a3",
+			"title": "Trouver les valeurs possibles de la variable : cas 1",
+			"fichier": "2de-objectifs-fonctions-modeliser/O19a-valeurs-longueur.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "d5578796-4272-4224-9f6d-83871c25b182",
+			"title": "Trouver les valeurs possibles de la variable : cas 2",
+			"fichier": "2de-objectifs-fonctions-modeliser/O19b-valeurs-duree.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "7948c26b-4806-497e-95da-20d5b2bbda32",
+			"title": "Traduire un programme de calcul par une fonction : cas 1",
+			"fichier": "2de-objectifs-fonctions-modeliser/O20a-programme-parentheses.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "5d405174-a7d2-4674-8be5-cac34ed740b7",
+			"title": "Traduire un programme de calcul par une fonction : cas 2",
+			"fichier": "2de-objectifs-fonctions-modeliser/O20b-programme-carre.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "d7283f95-3122-4f6c-81f4-fddacc9de099",
+			"title": "Interpréter la courbe d'une situation : cas 1",
+			"fichier": "2de-objectifs-fonctions-modeliser/O21a-lire-valeur-instant.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "ee6c678b-73b2-4f78-bbd7-8d9e8d7ac15c",
+			"title": "Interpréter la courbe d'une situation : cas 2",
+			"fichier": "2de-objectifs-fonctions-modeliser/O21b-duree-seuil.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "4bada881-3358-4e4c-ab5f-34b26c4150aa",
+			"title": "Résoudre un problème avec une fonction : cas 1",
+			"fichier": "2de-objectifs-fonctions-modeliser/O22a-probleme-affine.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "aea05f77-ca5f-46a6-aa5f-aea9e3531810",
+			"title": "Résoudre un problème avec une fonction : cas 2",
+			"fichier": "2de-objectifs-fonctions-modeliser/O22b-probleme-courbe.json",
+			"branche": "Fonctions",
+			"notion": "Généralités sur les fonctions",
+			"sousNotion": null,
+			"points": ["2-495"]
+		},
+		{
+			"id": "f48b3f4a-384e-44c1-b601-0bb8d9d0940a",
+			"title": "Prévoir ce que renvoie un appel de fonction : cas 1",
+			"fichier": "2de-objectifs-fonctions-python/O23a-appel-arguments.json",
+			"branche": "Algorithmique",
+			"notion": "Fonctions Python",
+			"sousNotion": "définir une fonction",
+			"points": ["2-229"]
+		},
+		{
+			"id": "e684c294-b36b-48e9-bcc5-64fecfc9fea8",
+			"title": "Prévoir ce que renvoie un appel de fonction : cas 2",
+			"fichier": "2de-objectifs-fonctions-python/O23b-appels-combines.json",
+			"branche": "Algorithmique",
+			"notion": "Fonctions Python",
+			"sousNotion": "appeler une fonction",
+			"points": ["2-416"]
+		},
+		{
+			"id": "c86bd344-c35d-4048-a850-47f556efb840",
+			"title": "Écrire une fonction Python avec une condition",
+			"fichier": "2de-objectifs-fonctions-python/O24a-ecrire-condition.json",
+			"branche": "Algorithmique",
+			"notion": "Fonctions Python",
+			"sousNotion": "définir une fonction",
+			"points": ["2-231"]
+		},
+		{
+			"id": "8bddbc45-09a3-43d7-b7fa-9d8f807cea24",
+			"title": "Trouver ce que renvoie une fonction Python : cas 1",
+			"fichier": "2de-objectifs-fonctions-python/O25a-comprendre-condition.json",
+			"branche": "Algorithmique",
+			"notion": "Fonctions Python",
+			"sousNotion": "définir une fonction",
+			"points": ["2-232"]
+		},
+		{
+			"id": "4066b69f-66c8-4ac3-a029-004e00d9e09a",
+			"title": "Trouver ce que renvoie une fonction Python : cas 2",
+			"fichier": "2de-objectifs-fonctions-python/O25b-comprendre-for.json",
+			"branche": "Algorithmique",
+			"notion": "Fonctions Python",
+			"sousNotion": "définir une fonction",
+			"points": ["2-232"]
+		},
+		{
+			"id": "7c711c94-b242-4074-8803-df30c5e71bb2",
+			"title": "Trouver ce que renvoie une fonction Python : cas 3",
+			"fichier": "2de-objectifs-fonctions-python/O25c-comprendre-while.json",
+			"branche": "Algorithmique",
+			"notion": "Fonctions Python",
+			"sousNotion": "définir une fonction",
+			"points": ["2-232"]
+		},
+		{
+			"id": "a7917d8c-30f3-4de4-ba41-9410db15cf4d",
+			"title": "Compléter une fonction Python avec une boucle",
+			"fichier": "2de-objectifs-fonctions-python/O26a-completer-boucle.json",
+			"branche": "Algorithmique",
+			"notion": "Fonctions Python",
+			"sousNotion": "définir une fonction",
+			"points": ["2-232"]
+		},
+		{
+			"id": "6a656dff-ea04-4b9b-8e02-8eaaa3c31895",
+			"title": "Corriger une fonction Python qui se trompe",
+			"fichier": "2de-objectifs-fonctions-python/O26b-corriger-fonction.json",
+			"branche": "Algorithmique",
+			"notion": "Fonctions Python",
+			"sousNotion": "définir une fonction",
+			"points": ["2-232"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

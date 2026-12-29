@@ -1,7 +1,7 @@
 {
 	"id": "f48b3f4a-384e-44c1-b601-0bb8d9d0940a",
 	"rangement": {
-		"noeud": "Algorithmique > Fonctions Python > appeler une fonction",
+		"noeud": "Algorithmique > Fonctions Python > définir une fonction",
 		"point": "2-229"
 	},
 	"title": "Prévoir ce que renvoie un appel de fonction : cas 1",

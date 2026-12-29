@@ -9,10 +9,10 @@ status: étape 3, 56 modèles neufs écrits, brouillons à créer en prod
 ## Reprendre ici
 
 - **État** : étape 3. Liste (26 objectifs, 5 groupes) et paquets validés par David le 2026-12-29. Les 56 modèles sont écrits,
-  specs vertes, vus à l'écran en base locale (énoncé et corrigé de chaque variation). PR #4856 mergée. Rien en prod.
-- **Prochaine action** : dès les brouillons créés, commiter les ids, écrire `rangement` (points : voir les paquets), générer la
-  migration nœud + tag, donner les adresses de relecture `/dev/modeles`.
-- **En attente de David** : créer les brouillons en prod (`create-questions --dir <chemin absolu de ce worktree> --publier`).
+  specs vertes, vus à l'écran en base locale (énoncé et corrigé de chaque variation). PR #4856 mergée ; 56 brouillons créés en prod, ids commités.
+- **Prochaine action** : PR de rangement mergée → `pnpm db:migrate`, vérifier en prod (nœud, tag, brouillon), donner à David les
+  adresses de relecture `/dev/modeles`, puis publier lot par lot (`publier-lot.ts`, David).
+- **En attente de David** : relecture des 56 modèles, une fois rangés.
 - **Pièges** : les JSON sortent de `docs/wip/questions/objectifs-2de-fonctions/g1.py` à `g5.py` (`essai.sh` génère et vérifie) ;
   les régénérer **efface les ids** : après la création en prod, retoucher en gardant l'`id`.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-notion-de-fonction`, branche `feat/objectifs-2de-notion-de-fonction-rangement`.
