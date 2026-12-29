@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 19 faits
+status: 111 chapitres, 20 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -47,7 +47,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `tspe-trigo`                        | T_SPE  | Modéliser un phénomène périodique : sinus et cosinus                                               | fait (#4812, 2026-12-29)                       | `T_SPE-trigo` · `f5d83082`                            |
 | `tspe-equa-diff`                    | T_SPE  | Trouver une fonction à partir de sa vitesse de variation : les équations différentielles           | fait (#4808, 2026-12-29)                       | `T_SPE-equa-diff` · `31099b4b`                        |
 | `tspe-integrales`                   | T_SPE  | Mesurer une aire, mesurer une variation : le calcul intégral                                       | fait (#4824, 2026-12-29)                       | `T_SPE-integrales` · `4ecf0a50`                       |
-| `tspe-grands-nombres`               | T_SPE  | Dompter le hasard à grande échelle : la loi des grands nombres                                     | objectifs-tspe-grands-nombres (2026-12-29)     | `T_SPE-grands-nombres` · `ca3db65f`                   |
+| `tspe-grands-nombres`               | T_SPE  | Dompter le hasard à grande échelle : la loi des grands nombres                                     | fait (#4822, 2026-12-29)                       | `T_SPE-grands-nombres` · `ca3db65f`                   |
 | `tcomp-suites`                      | T_COMP | Suivre une évolution jusqu'à l'équilibre : les suites                                              |                                                | `T_COMP-suites` · `86b908f8`                          |
 | `tcomp-continuite`                  | T_COMP | Résoudre f(x) = k sans formule : continuité et variations                                          |                                                | `T_COMP-continuite` · `d6391a1e`                      |
 | `tcomp-binomiale`                   | T_COMP | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                |                                                | `T_COMP-binomiale` · `3d30a181`                       |
