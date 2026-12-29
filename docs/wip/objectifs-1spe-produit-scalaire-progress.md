@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste des 27 objectifs validée (étape 1).
-- **Prochaine action** : étape 2, les paquets du groupe « Calculer un produit scalaire ».
-- **En attente de David** : rien pour l'instant.
+- **Prochaine action** : après validation des paquets du groupe 1, proposer ceux de « Règles de calcul et normes ».
+- **En attente de David** : valider les paquets du groupe « Calculer un produit scalaire » (étape 2).
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -87,3 +87,30 @@ Attendus sans objectif : 322 et 323, les deux démonstrations (Al-Kashi, ensembl
 Démonstrations. Approfondissements, donc jamais objectifs : 324 (loi des sinus), 325 (hauteurs), 326 (médianes).
 
 Laissés au chapitre « géométrie repérée » : vecteur normal, projeté orthogonal par les coordonnées, équation de cercle.
+
+## Étape 2 : les deux paquets
+
+**Calculer un produit scalaire : PROPOSÉ le 2026-12-29, en attente de validation.** 16 modèles à créer. Tous les modèles
+repris sont publiés et de niveau 1re spé ; `ba8ae428` sert aussi à une série Préparation de Tle spé : ne pas le modifier.
+
+1. Avec un projeté orthogonal
+   - M'entraîner : `9c7f7ef0`, `b4a813ae`.
+   - Me tester, à créer : projeté du même côté ; projeté de l'autre côté (résultat négatif) ; vecteurs qui ne partent pas
+     du même point.
+2. Avec des longueurs et un angle
+   - M'entraîner : `ba8ae428`, `f114cc04`.
+   - Me tester, à créer : angle aigu ou obtus, en degrés ou en radians ; vecteurs colinéaires, de même sens ou de sens
+     contraires ; vecteurs qui ne partent pas du même point.
+3. Sur un quadrillage
+   - M'entraîner : `e25be0a4`.
+   - Me tester, à créer : un des vecteurs suit les lignes ; les deux vecteurs sont obliques.
+4. Dans une figure usuelle
+   - M'entraîner : `b73923a1`.
+   - Me tester, à créer : carré ou rectangle ; triangle équilatéral ; parallélogramme ou losange.
+5. Signe d'un produit scalaire
+   - M'entraîner : `2459c177` ; à créer : un modèle sur une figure, avec coup de pouce.
+   - Me tester, à créer, mêmes choix (positif, négatif, nul) : sur une figure ; sans figure (angle ou place du projeté).
+6. Choisir l'expression adaptée
+   - M'entraîner : `99cc647a`.
+   - Me tester, à créer, même question et mêmes quatre choix (projeté, normes et angle, coordonnées, normes seules) :
+     données sans figure ; données lues sur une figure.
