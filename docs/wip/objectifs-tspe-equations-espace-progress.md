@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 56 modèles écrits, contrôlés et vus à l'écran ; PR des fichiers ouverte ; aucun créé en prod.
-- **Prochaine action** : merger la PR, puis création des brouillons par David, puis migration de rangement.
-- **En attente de David** : `create-questions --publier` sur les cinq dossiers, quand la PR est mergée.
+- **État** : 56 modèles écrits, contrôlés, vus à l'écran et mergés (#4803) ; aucun créé en prod.
+- **Prochaine action** : David crée les brouillons, puis commiter les ids, migration de rangement, PR.
+- **En attente de David** : lancer `create-questions --publier` sur les cinq dossiers du worktree.
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-equations-espace`, branche `feat/objectifs-tspe-equations-espace`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-equations-espace`, branche `feat/objectifs-tspe-equations-espace-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [produit scalaire](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).
