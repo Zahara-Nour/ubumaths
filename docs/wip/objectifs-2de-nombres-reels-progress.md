@@ -2,14 +2,15 @@
 
 ## Reprendre ici
 
-- **État** : liste (28 objectifs, 5 groupes) et paquets **validés** par David le 2026-12-29. Étape 3 : les 74 modèles neufs sont
-  écrits et vérifiés, la migration des coups de pouce des 24 publiés est écrite (PR de contenu).
-- **Prochaine action** : après le merge, passer la migration de contenu, donner à David les commandes de création des 74
-  brouillons, puis commiter les ids et faire la migration de rangement ; relecture dans `/dev/modeles` ; ensuite étape 4.
-- **En attente de David** : création des 74 brouillons (après le merge), relecture, publication.
+- **État** : étape 3. Les 74 modèles neufs sont sur `main` (#4855) ; la migration des coups de pouce des 24 publiés est jouée en
+  prod. Les 74 brouillons ne sont pas encore créés en prod.
+- **Prochaine action** : quand David a créé les brouillons, commiter les `id` écrits dans les fichiers, puis
+  `migration-rangement.ts` (les 5 dossiers), PR, migration ; relecture dans `/dev/modeles` ; ensuite étape 4.
+- **En attente de David** : lancer la création des 74 brouillons (5 dossiers `scripts/questions/2de-objectifs-reels-{ensembles,
+nombres,intervalles,valeur-absolue,encadrer-arrondir}`, `create-questions.ts --publier`, depuis ce worktree).
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
-- **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
+- **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
