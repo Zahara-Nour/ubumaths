@@ -9,8 +9,8 @@ status: étape 2, liste validée, paquets à proposer groupe par groupe
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 18 objectifs en trois groupes validée le 2026-12-29.
-- **Prochaine action** : étape 2, les deux paquets du groupe « Cosinus et sinus d'un réel » (premier groupe validé).
-- **En attente de David** : la validation des paquets du deuxième groupe.
+- **Prochaine action** : étape 2, les deux paquets du groupe « Résoudre un problème » (groupes 1 et 2 validés), puis étape 3, écrire les modèles.
+- **En attente de David** : la validation des paquets du troisième groupe.
 - **Pièges** : les équations cos x = a sont en Terminale (`tspe-trigo`), pas ici ; `9a57f548`, `dbd5debf`, `1044ba78`,
   `1e018c93`, `57c73be1` (série de préparation) sont de 3e.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie`, branche `feat/objectifs-1spe-trigonometrie`.
@@ -104,7 +104,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 `f7194c9d`, `6a461989` et `aad6c700` servent aussi à une série de préparation de Tle spé : ni découpés ni modifiés. Aucun de
 ces modèles n'est dans un objectif. `34e9cd14`, `eb4f8168`, `b13ea56f` sont gardés pour le groupe « Résoudre un problème ».
 
-**Cosinus et sinus d'un réel : proposé le 2026-12-29, PAS ENCORE VALIDÉ.** 18 modèles à créer, 33 en tout.
+**Cosinus et sinus d'un réel : validé par David le 2026-12-29.** 18 modèles à créer, 33 en tout.
 
 8. Lire une valeur approchée (aucun modèle publié)
    - M'entraîner : les deux modèles neufs de « Me tester ».
@@ -137,3 +137,24 @@ ces modèles n'est dans un objectif. `34e9cd14`, `eb4f8168`, `b13ea56f` sont gar
 `679a2e3e` mêle un seul tour et plus d'un tour : il ne sert qu'à l'entraînement. `9e1f0575`, `2985f0c7`, `5a89b292` et `679a2e3e`
 servent aussi à une série de préparation de Tle spé : ni découpés ni modifiés. Écartés : `c86a9989`, `8841143f` (cours),
 `32696595` (Tle spé). π/2 − x et π/2 + x ne sont pas demandés.
+
+À vérifier avant d'écrire les deux modèles de l'objectif 8 : la figure (cercle, quadrillage au dixième) se lit-elle sur
+téléphone ? Sinon, revenir vers David.
+
+**Résoudre un problème : proposé le 2026-12-29, PAS ENCORE VALIDÉ.** 9 modèles à créer, 42 en tout.
+
+15. Distance parcourue par un point qui tourne
+    - M'entraîner : `eb4f8168`, `34e9cd14`, `b13ea56f`.
+    - Me tester, à créer, autres contextes : nombre de tours ou fraction de tour donnés ; angle donné, en degrés ou en radians.
+16. Angle ou nombre de tours
+    - M'entraîner : `eb4f8168`, `34e9cd14`, `b13ea56f`.
+    - Me tester, à créer, à partir de la distance parcourue : trouver l'angle ; trouver le nombre de tours complets.
+17. Hauteur ou position d'un point qui tourne
+    - M'entraîner : `1fd789e2`.
+    - Me tester, à créer : hauteur, réel donné, axe plus haut que le rayon ; coordonnées du point sur un cercle de rayon R ;
+      hauteur après une durée, le réel étant à trouver d'abord.
+18. Longueur exacte, triangle rectangle, angle en radians (aucun modèle publié)
+    - M'entraîner : les deux modèles neufs de « Me tester ».
+    - Me tester, à créer, sur une figure, angle π/6, π/4 ou π/3 : hypoténuse connue ; hypoténuse cherchée.
+
+Les trois problèmes publiés mêlent distance et angle : ils servent à l'entraînement de 15 et de 16.
