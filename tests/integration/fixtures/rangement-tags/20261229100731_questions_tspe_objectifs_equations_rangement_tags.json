@@ -1,0 +1,511 @@
+{
+	"migration": "supabase/migrations/20261229100731_questions_tspe_objectifs_equations_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "df38c83c-a309-4782-a91f-af21bf2ebb4a",
+			"title": "Écrire une représentation paramétrique d'une droite : cas 1",
+			"fichier": "tspe-objectifs-equations-droites/O1a-point-et-vecteur.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-365"]
+		},
+		{
+			"id": "d9679e51-2162-4222-9c19-aed326f6d36b",
+			"title": "Écrire une représentation paramétrique d'une droite : cas 2",
+			"fichier": "tspe-objectifs-equations-droites/O1b-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-365"]
+		},
+		{
+			"id": "40556bf1-8896-451d-b405-2c932003313d",
+			"title": "Écrire une représentation paramétrique d'une droite : cas 3",
+			"fichier": "tspe-objectifs-equations-droites/O1c-parallele.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-365"]
+		},
+		{
+			"id": "7c1ad47e-3b1c-4ad8-a9f9-278b3ae0ea49",
+			"title": "Donner un point et un vecteur directeur d'une droite : cas 1",
+			"fichier": "tspe-objectifs-equations-droites/O2a-lire.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-366"]
+		},
+		{
+			"id": "3d4840ff-75b4-4f9c-bf3f-0f1989e702f7",
+			"title": "Donner un point et un vecteur directeur d'une droite : cas 2",
+			"fichier": "tspe-objectifs-equations-droites/O2b-cocher.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-366"]
+		},
+		{
+			"id": "fcf50504-2bfb-45d0-9516-b48ede98f89f",
+			"title": "Donner un point et un vecteur directeur d'une droite : pas à pas",
+			"fichier": "tspe-objectifs-equations-droites/O2e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-366"]
+		},
+		{
+			"id": "b6f507b2-87b9-402b-829e-ee850d7a1d75",
+			"title": "Dire si un point appartient à une droite donnée par une représentation",
+			"fichier": "tspe-objectifs-equations-droites/O3a-cocher.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-366"]
+		},
+		{
+			"id": "fd544ddd-689a-483e-93e0-77986b7c8165",
+			"title": "Dire si deux représentations décrivent la même droite",
+			"fichier": "tspe-objectifs-equations-droites/O4a-comparer.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-366"]
+		},
+		{
+			"id": "2fda7c9b-6906-4c8a-92ad-cf322466086d",
+			"title": "Dire si deux représentations décrivent la même droite : pas à pas",
+			"fichier": "tspe-objectifs-equations-droites/O4e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-366"]
+		},
+		{
+			"id": "774f18d6-3250-4ba3-90a6-864fb9ef05b0",
+			"title": "Choisir la démarche pour représenter une droite ou un plan : cas 1",
+			"fichier": "tspe-objectifs-equations-plans/O10a-droite.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-365"]
+		},
+		{
+			"id": "6dc29fe2-bbea-4279-b279-eec0f30a3742",
+			"title": "Choisir la démarche pour représenter une droite ou un plan : cas 2",
+			"fichier": "tspe-objectifs-equations-plans/O10b-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-367"]
+		},
+		{
+			"id": "53e973e9-f299-448e-ab62-bab566664e5a",
+			"title": "Donner un vecteur normal à un plan donné par une équation : cas 1",
+			"fichier": "tspe-objectifs-equations-plans/O5a-lire.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-565"]
+		},
+		{
+			"id": "dfdd0324-e991-42aa-a870-8a2e37e82650",
+			"title": "Donner un vecteur normal à un plan donné par une équation : cas 2",
+			"fichier": "tspe-objectifs-equations-plans/O5b-cocher.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-565"]
+		},
+		{
+			"id": "ecd7f1ce-0a6e-4153-82ba-d7426ef5351e",
+			"title": "Écrire une équation d'un plan avec un vecteur normal : cas 1",
+			"fichier": "tspe-objectifs-equations-plans/O6a-point-et-normal.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-367"]
+		},
+		{
+			"id": "cf756b25-8d92-4fda-8aab-e547dc683f30",
+			"title": "Écrire une équation d'un plan avec un vecteur normal : cas 2",
+			"fichier": "tspe-objectifs-equations-plans/O6b-droite-contenue.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-367"]
+		},
+		{
+			"id": "d5048548-a5d3-40ff-8591-7f69848e92d3",
+			"title": "Écrire une équation d'un plan avec un vecteur normal : pas à pas",
+			"fichier": "tspe-objectifs-equations-plans/O6e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-367"]
+		},
+		{
+			"id": "db1735ae-173f-4242-af40-346d4478a81c",
+			"title": "Écrire une équation d'un plan sans vecteur normal donné : cas 1",
+			"fichier": "tspe-objectifs-equations-plans/O7a-plan-parallele.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-367"]
+		},
+		{
+			"id": "82bbe974-cbd5-46a9-b63c-032f1ebb16df",
+			"title": "Écrire une équation d'un plan sans vecteur normal donné : cas 2",
+			"fichier": "tspe-objectifs-equations-plans/O7b-orthogonal-a-une-droite.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-367"]
+		},
+		{
+			"id": "e9aa0298-183a-4dc1-98ac-2748aae8cc5b",
+			"title": "Écrire une équation d'un plan sans vecteur normal donné : cas 3",
+			"fichier": "tspe-objectifs-equations-plans/O7c-plan-mediateur.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-367"]
+		},
+		{
+			"id": "1fb51279-8c20-406d-8be8-9e2fca8fa551",
+			"title": "Écrire une équation d'un plan sans vecteur normal donné : pas à pas",
+			"fichier": "tspe-objectifs-equations-plans/O7e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-367"]
+		},
+		{
+			"id": "246c4426-728e-4590-a620-dab33c7495db",
+			"title": "Dire si un point appartient à un plan donné par une équation",
+			"fichier": "tspe-objectifs-equations-plans/O8a-cocher.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-368"]
+		},
+		{
+			"id": "e2a8a7a9-5fc6-4f0e-90c1-d17f8273a4b2",
+			"title": "Dire si un point appartient à un plan donné par une équation : pas à pas",
+			"fichier": "tspe-objectifs-equations-plans/O8e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-368"]
+		},
+		{
+			"id": "f4555446-1d23-4215-928a-34015013af9f",
+			"title": "Reconnaître l'ensemble des points décrit par une équation : cas 1",
+			"fichier": "tspe-objectifs-equations-plans/O9a-nature.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-368"]
+		},
+		{
+			"id": "ac2f3bfd-5d88-47c2-81fa-a89a177ddc89",
+			"title": "Reconnaître l'ensemble des points décrit par une équation : cas 2",
+			"fichier": "tspe-objectifs-equations-plans/O9b-plan-du-repere.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "vecteur normal et équation cartésienne",
+			"points": ["TSPE-368"]
+		},
+		{
+			"id": "bc83d4dc-c934-4074-993b-ebb10e7234a9",
+			"title": "Écrire le système qui traduit un problème de géométrie dans l'espace : cas 1",
+			"fichier": "tspe-objectifs-equations-systemes/O11a-coordonnees-dans-une-base.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-566"]
+		},
+		{
+			"id": "94baa243-7bdd-4287-b0d1-2b90fd59dbac",
+			"title": "Écrire le système qui traduit un problème de géométrie dans l'espace : cas 2",
+			"fichier": "tspe-objectifs-equations-systemes/O11b-point-d-un-plan.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "fabcb679-5335-42dd-a5a3-e55d3bf5e816",
+			"title": "Écrire le système qui traduit un problème de géométrie dans l'espace : cas 3",
+			"fichier": "tspe-objectifs-equations-systemes/O11c-droites.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "0cf95dcb-5829-4060-80b4-a2cc2e91b4cf",
+			"title": "Dire si trois vecteurs forment une base, avec leurs coordonnées",
+			"fichier": "tspe-objectifs-equations-systemes/O12a-base.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-371"]
+		},
+		{
+			"id": "14aa9679-128a-415e-a307-87c21f475487",
+			"title": "Calculer les coordonnées d'un vecteur dans une base : cas 1",
+			"fichier": "tspe-objectifs-equations-systemes/O13a-de-proche-en-proche.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-566"]
+		},
+		{
+			"id": "ffd15723-2518-4a6a-b59b-bb480d98bf0b",
+			"title": "Calculer les coordonnées d'un vecteur dans une base : cas 2",
+			"fichier": "tspe-objectifs-equations-systemes/O13b-combiner-deux-lignes.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": null,
+			"points": ["TSPE-566"]
+		},
+		{
+			"id": "a3db3ba1-bc09-44e4-9317-7f14f40103ab",
+			"title": "Interpréter géométriquement les solutions d'un système : cas 1",
+			"fichier": "tspe-objectifs-equations-systemes/O14a-droite-et-plan.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-568"]
+		},
+		{
+			"id": "4d03098f-eafe-40a9-9e4c-3317b48d85f6",
+			"title": "Interpréter géométriquement les solutions d'un système : cas 2",
+			"fichier": "tspe-objectifs-equations-systemes/O14b-deux-droites.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-568"]
+		},
+		{
+			"id": "1ded3116-17fc-4028-8260-1bbe8e67720f",
+			"title": "Interpréter géométriquement les solutions d'un système : cas 3",
+			"fichier": "tspe-objectifs-equations-systemes/O14c-deux-plans.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-568"]
+		},
+		{
+			"id": "e45487a6-796c-4b1e-975a-7f7df39091fc",
+			"title": "Trouver la position relative de deux droites : cas 1",
+			"fichier": "tspe-objectifs-equations-positions/O15a-meme-direction.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "7cd26d09-b0e4-4d28-a77c-215d9997db46",
+			"title": "Trouver la position relative de deux droites : cas 2",
+			"fichier": "tspe-objectifs-equations-positions/O15b-directions-differentes.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "a43e6960-973d-42ab-abce-8f55669e478f",
+			"title": "Calculer le point d'intersection de deux droites : cas 1",
+			"fichier": "tspe-objectifs-equations-positions/O16a-deux-representations.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-372"]
+		},
+		{
+			"id": "034853a5-f1b4-4dbc-adbb-7df1832c58d2",
+			"title": "Calculer le point d'intersection de deux droites : cas 2",
+			"fichier": "tspe-objectifs-equations-positions/O16b-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "4b94461b-d29b-41f2-9eaf-c1cdf9e90923",
+			"title": "Calculer le point d'intersection de deux droites : pas à pas",
+			"fichier": "tspe-objectifs-equations-positions/O16e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-372"]
+		},
+		{
+			"id": "b2edb96e-5dfc-4dda-baf7-20401e844a2b",
+			"title": "Trouver la position relative d'une droite et d'un plan",
+			"fichier": "tspe-objectifs-equations-positions/O17a-position.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "59e74117-990e-4b87-b5a8-992ee3ab62bd",
+			"title": "Calculer le point d'intersection d'une droite et d'un plan : cas 1",
+			"fichier": "tspe-objectifs-equations-positions/O18a-representation.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-372"]
+		},
+		{
+			"id": "dfb28f60-3bac-4dd4-8597-031c07b3738c",
+			"title": "Calculer le point d'intersection d'une droite et d'un plan : cas 2",
+			"fichier": "tspe-objectifs-equations-positions/O18b-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "e8eccb4f-f0b6-4e5f-a1a3-92dce8123653",
+			"title": "Calculer le point d'intersection d'une droite et d'un plan : cas 3",
+			"fichier": "tspe-objectifs-equations-positions/O18c-solide.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "da1e7a8c-a037-41d0-8b84-f9785ac234f0",
+			"title": "Trouver la position relative de deux plans",
+			"fichier": "tspe-objectifs-equations-positions/O19a-position.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "b5e4eb70-41f9-44c6-a599-c676c8f0d212",
+			"title": "Choisir la démarche pour étudier une position ou une intersection : cas 1",
+			"fichier": "tspe-objectifs-equations-positions/O20a-parallelisme.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "72ce5c43-90df-49e0-b316-34df7a88638e",
+			"title": "Choisir la démarche pour étudier une position ou une intersection : cas 2",
+			"fichier": "tspe-objectifs-equations-positions/O20b-intersection.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "positions relatives et intersections",
+			"points": ["TSPE-567"]
+		},
+		{
+			"id": "dd3cc408-6aaa-4060-98c3-3bed9615fec9",
+			"title": "Dire si deux droites données par des représentations sont orthogonales",
+			"fichier": "tspe-objectifs-equations-projetes/O21a-deux-droites.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-357"]
+		},
+		{
+			"id": "64721124-06ae-4beb-9435-1a2b78e596bb",
+			"title": "Dire si une droite est orthogonale à un plan donné par une équation",
+			"fichier": "tspe-objectifs-equations-projetes/O22a-droite-et-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-563"]
+		},
+		{
+			"id": "e39c3662-00c8-441e-871a-060eae4b7eab",
+			"title": "Dire si deux plans donnés par des équations sont perpendiculaires",
+			"fichier": "tspe-objectifs-equations-projetes/O23a-deux-plans.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "orthogonalité de droites et plans",
+			"points": ["TSPE-353"]
+		},
+		{
+			"id": "730dcb94-57a7-4cbb-b6bd-3bcfa2d8825f",
+			"title": "Écrire une représentation paramétrique d'une droite orthogonale à un plan",
+			"fichier": "tspe-objectifs-equations-projetes/O24a-representation.json",
+			"branche": "Géométrie",
+			"notion": "Espace",
+			"sousNotion": "représentation paramétrique",
+			"points": ["TSPE-365"]
+		},
+		{
+			"id": "d9561351-be16-4da1-9c68-91c43a95e600",
+			"title": "Calculer les coordonnées du projeté orthogonal d'un point sur un plan : cas 1",
+			"fichier": "tspe-objectifs-equations-projetes/O25a-plan-quelconque.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-369"]
+		},
+		{
+			"id": "82bbc30c-1de6-423d-8981-7e44fbc5da47",
+			"title": "Calculer les coordonnées du projeté orthogonal d'un point sur un plan : cas 2",
+			"fichier": "tspe-objectifs-equations-projetes/O25b-plan-du-repere.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-369"]
+		},
+		{
+			"id": "c0d8da59-c9dc-48d1-a61f-d7db1905ed09",
+			"title": "Calculer les coordonnées du projeté orthogonal d'un point sur une droite : cas 1",
+			"fichier": "tspe-objectifs-equations-projetes/O26a-point-et-vecteur.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-370"]
+		},
+		{
+			"id": "5c8fed4b-6227-4e3c-957d-006488d69a5a",
+			"title": "Calculer les coordonnées du projeté orthogonal d'un point sur une droite : cas 2",
+			"fichier": "tspe-objectifs-equations-projetes/O26b-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-370"]
+		},
+		{
+			"id": "9d268321-47f9-44eb-b142-ada50a95c446",
+			"title": "Calculer la distance d'un point à un plan donné par une équation",
+			"fichier": "tspe-objectifs-equations-projetes/O27a-distance.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-562"]
+		},
+		{
+			"id": "48192420-76cc-4f0a-ae8e-a062387ceebb",
+			"title": "Remettre dans l'ordre le calcul d'un projeté orthogonal : cas 1",
+			"fichier": "tspe-objectifs-equations-projetes/O28a-plan.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-369"]
+		},
+		{
+			"id": "70cc84e1-1fd6-4058-ba0c-52ad6671a6c0",
+			"title": "Remettre dans l'ordre le calcul d'un projeté orthogonal : cas 2",
+			"fichier": "tspe-objectifs-equations-projetes/O28b-droite.json",
+			"branche": "Géométrie",
+			"notion": "Orthogonalité et distances dans l'espace",
+			"sousNotion": "projeté orthogonal",
+			"points": ["TSPE-370"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

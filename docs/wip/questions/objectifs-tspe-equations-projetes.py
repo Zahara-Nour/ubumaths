@@ -36,7 +36,7 @@ def ortho21(m, u, v, t, s, decale=(0, 0, 0)):
 
 
 V21 = [ortho21(*x) for x in [((2, 1, 3), (1, 2, -1), (3, -1, 1), 1, 1), ((1, 0, 2), (2, 1, 0), (1, -2, 3), 1, -1, (0, 0, 2)), ((3, 2, 1), (1, 1, 2), (2, -1, 1), 2, 1), ((0, 4, -1), (1, -1, 3), (2, 5, 1), -1, 1), ((-1, 2, 0), (3, 0, 1), (1, 2, -3), 1, 2, (0, 1, 0)), ((1, 1, 5), (2, 3, 1), (1, -1, 4), -1, 2, (1, 0, 0))]]
-ortho('O21a-deux-droites', 'Dire si deux droites données par des représentations sont orthogonales', 'Perpendiculaires, orthogonales non sécantes, ou non orthogonales.', 'TSPE-559', V21, vides(V21), level=2, delay=180)
+ortho('O21a-deux-droites', 'Dire si deux droites données par des représentations sont orthogonales', 'Perpendiculaires, orthogonales non sécantes, ou non orthogonales.', 'TSPE-357', V21, vides(V21), level=2, delay=180)
 
 # --- Objectif 22 : droite orthogonale à un plan ou non -------------------------------------------------------------------------------------
 O22 = [f'orthogonale à ${P}$', f'parallèle à ${P}$ ou contenue dans ${P}$', f'ni orthogonale, ni parallèle à ${P}$']
@@ -53,7 +53,7 @@ def ortho22(a, u, plan):
 
 
 V22 = [ortho22(*x) for x in [((1, 0, 3), (2, -4, 6), (1, -2, 3, 5)), ((0, 2, 1), (3, 1, -1), (1, -1, 2, 4)), ((2, -1, 4), (1, 2, 1), (2, 1, 1, -3)), ((4, 1, 0), (-3, 0, 6), (1, 0, -2, 1)), ((-1, 3, 2), (2, 5, 1), (3, -1, -1, 6)), ((3, 0, -2), (1, -2, 3), (1, 2, 3, 0))]]
-ortho('O22a-droite-et-plan', 'Dire si une droite est orthogonale à un plan donné par une équation', 'Orthogonale, parallèle, ou ni l\'un ni l\'autre.', 'TSPE-559', V22, vides(V22), delay=90)
+ortho('O22a-droite-et-plan', 'Dire si une droite est orthogonale à un plan donné par une équation', 'Orthogonale, parallèle, ou ni l\'un ni l\'autre.', 'TSPE-563', V22, vides(V22), delay=90)
 
 # --- Objectif 23 : deux plans perpendiculaires ou non -----------------------------------------------------------------------------------------
 O23 = ['perpendiculaires', 'parallèles', 'sécants, mais pas perpendiculaires']
