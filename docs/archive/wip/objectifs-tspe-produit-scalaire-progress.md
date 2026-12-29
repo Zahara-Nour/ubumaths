@@ -1,24 +1,24 @@
 ---
 title: Objectifs de « Mesurer l'espace : le produit scalaire » (Tle spé)
 date: 2026-12-28
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Mesurer l'espace : le produit scalaire » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : étape 4, les 71 modèles sont validés par David et publiés (2026-12-29) ; fichier des 28 objectifs mergé (#4800),
-  simulé sans refus.
-- **Prochaine action** : quand David a écrit les objectifs, vérifier en base (28 objectifs, 6 groupes, une section), puis
-  lui donner `retirer-series-remplacees … --publier` (étape 5), puis étape 6 (tableau des lots, archivage).
-- **En attente de David** : `creer-objectifs-chapitre --fichier scripts/objectifs/chapitres/T_SPE-produit-scalaire.json --publier`.
-- **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
-  les découper sur place.
-- **Worktree** : aucun, retiré au merge ; la suite se fait depuis le dépôt principal (doc seule).
+**Chantier fini le 2026-12-29.** 71 modèles validés par David et publiés (#4795, #4796), 28 objectifs en base (#4800),
+7 séries « Applications » retirées du modèle de chapitre, 18 séries restent ; le tout relu en base. Aucun worktree.
+
+- Aucune classe liée au modèle de chapitre, encore en brouillon.
+- `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas les découper
+  sur place.
+- Non vu à l'écran : la page d'aperçu du chapitre avec ses objectifs, et environ un tiers des planches de variations.
+- Générateurs et contrôles du lot : `docs/wip/questions/` (`objectifs-tspe-prodscal-*.py`, `controler-prodscal.sh`).
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
-[vecteurs de l'espace](../archive/wip/objectifs-tspe-vecteurs-de-l-espace-progress.md).
+[vecteurs de l'espace](objectifs-tspe-vecteurs-de-l-espace-progress.md).
 
 ## Relevé en prod (2026-12-28)
 
@@ -235,5 +235,5 @@ calculer (17), repere (11), orthogonalite (15), normal (10), distances (9), gran
 
 ## Étape 5 : les séries en double (accord de David, 2026-12-28)
 
-À retirer du modèle de chapitre après l'écriture des objectifs : les 7 séries « Applications ». Leurs 5 questions hors
+Retirées du modèle de chapitre le 2026-12-29 : les 7 séries « Applications ». Leurs 5 questions hors
 objectifs (`f727b567`, `dcabc409`, `f81bbacb`, `8767110f`, `4f056eb3`) restent dans les Bilans. Les 18 autres séries restent.

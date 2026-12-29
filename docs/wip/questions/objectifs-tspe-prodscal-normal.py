@@ -1,6 +1,6 @@
 """Écrit les 10 modèles neufs des objectifs « Vecteur normal et plans » (17 à 20), produit scalaire, Tle spé.
 
-Paquets validés par David le 2026-12-28 : docs/wip/objectifs-tspe-produit-scalaire-progress.md, « Étape 2 ».
+Paquets validés par David le 2026-12-28 : docs/archive/wip/objectifs-tspe-produit-scalaire-progress.md, « Étape 2 ».
 
 Usage : python3 docs/wip/questions/objectifs-tspe-prodscal-normal.py scripts/questions/tspe-objectifs-produit-scalaire-normal
 """
