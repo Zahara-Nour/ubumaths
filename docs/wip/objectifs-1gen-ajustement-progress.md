@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Prévoir à partir de données » (1re générale, ajustement affine)
 date: 2026-12-29
-status: liste proposée, en attente de validation
+status: liste validée, paquets en cours
 ---
 
 # Chantier `objectifs-1gen-ajustement`
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 29 objectifs proposée (ci-dessous).
-- **Prochaine action** : après validation de la liste, proposer les paquets du groupe A.
-- **En attente de David** : validation 1 (la liste).
+- **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-29.
+- **Prochaine action** : après validation des paquets du groupe A, proposer ceux du groupe B.
+- **En attente de David** : validation 2, groupe par groupe.
 - **Pièges** : presque tous les modèles du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO`, et dans les
   séries de ce chapitre : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-ajustement`, branche `feat/objectifs-1gen-ajustement`.
@@ -24,7 +24,7 @@ status: liste proposée, en attente de validation
 - 9 points reliés, tous exigibles, aucun approfondissement : 1GEN-001 à 008 et 1GEN-045.
 - BO : ajustements « au jugé, droite de Mayer, moindres carrés », « aucune connaissance théorique n'est attendue ».
 
-## Liste des objectifs (validation 1, proposée le 2026-12-29)
+## Liste des objectifs (validation 1, validée par David le 2026-12-29)
 
 **A. Le tableau croisé**
 
@@ -85,3 +85,31 @@ status: liste proposée, en attente de validation
 | 006 tableur : tableau, diagramme            | 5, 12         |
 | 007 déterminer un ajustement affine         | 19 à 23, 29   |
 | 045 interpoler ou extrapoler des valeurs    | 25, 26, 29    |
+
+## Les deux paquets de chaque objectif (étape 2)
+
+(vN = variation N ; ids courts)
+
+**A. Le tableau croisé : proposé le 2026-12-29, en attente de David.** Les modèles existants servent aussi en 2de (séries),
+sauf `2e898e54` : aucun ne se découpe, les 8 nouveaux se créent à côté. `grades` sans `1_GEN` : `eb0dcd85`, `89e928a4`,
+`6543f7c7`, `b6ab5599` (2de), `2405ca31` (1re techno).
+
+1. Lire un effectif ou un total
+   - M'entraîner : `eb0dcd85`.
+   - Me tester, **2 à créer** : une case ; le total d'une catégorie, tableau donné sans ses totaux.
+2. Compléter à l'aide des totaux
+   - M'entraîner : `6543f7c7`, `89e928a4`.
+   - Me tester, **2 à créer**, même énoncé : une seule case manque par ligne ; il faut commencer par une colonne.
+3. Compléter à l'aide d'un pourcentage
+   - M'entraîner : `b6ab5599` et le second modèle neuf ci-dessous, avec indice.
+   - Me tester, **2 à créer**, même énoncé : pourcentage d'un groupe (« 30 % des filles sont internes ») ; pourcentage de
+     l'ensemble (« 30 % des élèves sont des filles internes »).
+4. Construire à partir d'une liste de données
+   - M'entraîner et me tester : `2405ca31` (un seul type de question).
+5. Choisir la formule de tableur
+   - M'entraîner et me tester, **2 à créer** : un total ; une fréquence à recopier (le symbole $).
+
+Dans aucun paquet : `2e898e54` (sa v4, choisir un diagramme, relève du n° 12), `23ceafb0` (finit par une probabilité),
+`d4e19afb` (finit par une fréquence), `6fc7ef68` (ET, OU, NON : programme de 2de).
+
+À ajouter : un coup de pouce à `eb0dcd85`, `89e928a4`, `b6ab5599`, `2405ca31`, qui n'en ont pas.
