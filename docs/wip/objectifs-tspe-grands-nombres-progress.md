@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 1 finie, liste de 28 objectifs validée ; étape 2 (paquets) en cours, groupe par groupe.
-- **Prochaine action** : après validation des paquets du groupe 2, proposer ceux de « Espérance et variance de la loi binomiale ».
-- **En attente de David** : les paquets du groupe « Décomposer une variable aléatoire en somme » (étape 2 ci-dessous).
+- **Prochaine action** : après validation des paquets du groupe 3, proposer ceux de « Somme et moyenne d'un échantillon ».
+- **En attente de David** : les paquets du groupe « Espérance et variance de la loi binomiale » (étape 2 ci-dessous).
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres`.
@@ -132,20 +132,39 @@ s'en sert.
 
 Dans aucun paquet : `7a8a67fa` et `26e12581` (questions de cours à choix ; ils restent dans les séries de Cours et le Bilan).
 
-**Décomposer une variable aléatoire en somme : proposé le 2026-12-29, PAS validé.** 9 modèles neufs.
+**Décomposer une variable aléatoire en somme : validé par David le 2026-12-29.** 12 modèles neufs, dont 3 d'entraînement avec coup de pouce, un pour chacun des n° 7 à 9 : `e8e14e8f` mélange ces trois objectifs, il n'est dans aucun paquet et reste dans le Bilan.
 
 7. Écrire une variable comme somme
-   - M'entraîner : `e8e14e8f`.
+   - M'entraîner : **1 à créer**, avec coup de pouce (d'après les variations de `e8e14e8f` sur ce sujet).
    - Me tester, même énoncé (« Quelle écriture est juste ? ») : un nombre de succès, pièges de nX₁, du produit et de la
      moyenne (tiré de v1) ; un total dont une partie a un coefficient, comme S = D + 4P (**à créer**).
 8. Espérance d'une somme de plusieurs variables
-   - M'entraîner : `e8e14e8f`.
+   - M'entraîner : **1 à créer**, avec coup de pouce (d'après les variations de `e8e14e8f` sur ce sujet).
    - Me tester : n variables de même loi, à calculer d'abord pour une seule (tiré de v2) ; succès de deux sortes, avec deux
      probabilités (tiré de v3).
 9. Variance d'une somme de plusieurs variables indépendantes
-   - M'entraîner : `e8e14e8f`.
+   - M'entraîner : **1 à créer**, avec coup de pouce (d'après les variations de `e8e14e8f` sur ce sujet).
    - Me tester : n variables de même loi, piège de n² (**à créer**) ; succès de deux sortes (tiré de v4).
 10. Problème sur un total, espérance et écart type demandés
     - M'entraîner : `067236d7`.
     - Me tester, un par situation, tirés de `067236d7` : gain de n parties (v1) ; score formé de deux hasards différents
       (v2) ; durée de plusieurs allers et retours (v3).
+
+**Espérance et variance de la loi binomiale : proposé le 2026-12-29, PAS validé.** 11 modèles neufs.
+
+11. Espérance, variance et écart type d'une variable de Bernoulli
+    - M'entraîner : `4ccf75c2` (`T_COMP`, 1re techno), `1043c29e`, `a5fd6528` (`T_COMP`).
+    - Me tester, **1 à créer** : situation concrète, les trois nombres demandés ; le pourcentage porte parfois sur le contraire.
+12. Espérance d'une loi binomiale
+    - M'entraîner : `dbee4649`.
+    - Me tester : n et p donnés (tiré de v1) ; situation concrète, n et p à trouver (tiré de v2).
+13. Variance et écart type d'une loi binomiale
+    - M'entraîner : `38001c3f`.
+    - Me tester : la variance, n et p donnés (tiré de v1) ; l'écart type dans une situation concrète (tiré de v2).
+14. Retrouver n et p. Aucun modèle existant.
+    - M'entraîner, **1 à créer**, avec coup de pouce.
+    - Me tester, **2 à créer** : E(X) et V(X) données, piège de p = V/E ; E(X) et σ(X) données, piège de σ non mis au carré.
+15. Gain ou coût qui dépend d'une loi binomiale
+    - M'entraîner : `6f6edeac` (la forme aX + b y est donnée).
+    - Me tester, l'élève trouve lui-même la forme aX + b, tirés de `6f6edeac` : points gagnés et perdus (v1) ; coût avec une
+      partie fixe (v2) ; montant qui dépend des échecs, donc a négatif (v3).
