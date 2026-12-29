@@ -1,0 +1,625 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-369"
+	},
+	"title": "Calculer les coordonnées du projeté orthogonal d'un point sur un plan : cas 2",
+	"description": "Plan parallèle à un plan du repère.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(2\\,;\\,-3\\,;\\,5)$ et le plan $\\mathcal{P}$ d'équation $z=1$.\n\nLe projeté orthogonal de $M$ sur $\\mathcal{P}$ est $H(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+						},
+						{
+							"answer": "4",
+							"label": "Distance",
+							"message": "C'est un écart, pas la coordonnée du projeté."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ est parallèle au plan $(xOy)$ : la droite $(MH)$ est parallèle à l'axe $(Oz)$. Seule la coordonnée $z$ change.",
+					"$H$ est dans $\\mathcal{P}$, donc sa coordonnée $z$ vaut $1$ : $\\textcolor{{{color:primary.0}}}{ H(2\\,;\\,-3\\,;\\,1) }$."
+				]
+			},
+			"hint": "Une droite orthogonale à ce plan est parallèle à un axe du repère. Quelles coordonnées restent les mêmes ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(4\\,;\\,1\\,;\\,-2)$ et le plan $\\mathcal{P}$ d'équation $x=-1$.\n\nLe projeté orthogonal de $M$ sur $\\mathcal{P}$ est $H(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+						},
+						{
+							"answer": "5",
+							"label": "Distance",
+							"message": "C'est un écart, pas la coordonnée du projeté."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ est parallèle au plan $(yOz)$ : la droite $(MH)$ est parallèle à l'axe $(Ox)$. Seule la coordonnée $x$ change.",
+					"$H$ est dans $\\mathcal{P}$, donc sa coordonnée $x$ vaut $-1$ : $\\textcolor{{{color:primary.0}}}{ H(-1\\,;\\,1\\,;\\,-2) }$."
+				]
+			},
+			"hint": "Une droite orthogonale à ce plan est parallèle à un axe du repère. Quelles coordonnées restent les mêmes ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(-1\\,;\\,6\\,;\\,3)$ et le plan $\\mathcal{P}$ d'équation $y=2$.\n\nLe projeté orthogonal de $M$ sur $\\mathcal{P}$ est $H(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+						},
+						{
+							"answer": "4",
+							"label": "Distance",
+							"message": "C'est un écart, pas la coordonnée du projeté."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ est parallèle au plan $(xOz)$ : la droite $(MH)$ est parallèle à l'axe $(Oy)$. Seule la coordonnée $y$ change.",
+					"$H$ est dans $\\mathcal{P}$, donc sa coordonnée $y$ vaut $2$ : $\\textcolor{{{color:primary.0}}}{ H(-1\\,;\\,2\\,;\\,3) }$."
+				]
+			},
+			"hint": "Une droite orthogonale à ce plan est parallèle à un axe du repère. Quelles coordonnées restent les mêmes ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(3\\,;\\,5\\,;\\,7)$ et le plan $\\mathcal{P}$ d'équation $z+2=0$.\n\nLe projeté orthogonal de $M$ sur $\\mathcal{P}$ est $H(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "7",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+						},
+						{
+							"answer": "9",
+							"label": "Distance",
+							"message": "C'est un écart, pas la coordonnée du projeté."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ est parallèle au plan $(xOy)$ : la droite $(MH)$ est parallèle à l'axe $(Oz)$. Seule la coordonnée $z$ change.",
+					"$H$ est dans $\\mathcal{P}$, donc sa coordonnée $z$ vaut $-2$ : $\\textcolor{{{color:primary.0}}}{ H(3\\,;\\,5\\,;\\,-2) }$."
+				]
+			},
+			"hint": "Une droite orthogonale à ce plan est parallèle à un axe du repère. Quelles coordonnées restent les mêmes ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(-4\\,;\\,2\\,;\\,1)$ et le plan $\\mathcal{P}$ d'équation $2x-6=0$.\n\nLe projeté orthogonal de $M$ sur $\\mathcal{P}$ est $H(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-4",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+						},
+						{
+							"answer": "-7",
+							"label": "Distance",
+							"message": "C'est un écart, pas la coordonnée du projeté."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ est parallèle au plan $(yOz)$ : la droite $(MH)$ est parallèle à l'axe $(Ox)$. Seule la coordonnée $x$ change.",
+					"$H$ est dans $\\mathcal{P}$, donc sa coordonnée $x$ vaut $3$ : $\\textcolor{{{color:primary.0}}}{ H(3\\,;\\,2\\,;\\,1) }$."
+				]
+			},
+			"hint": "Une droite orthogonale à ce plan est parallèle à un axe du repère. Quelles coordonnées restent les mêmes ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(1\\,;\\,-5\\,;\\,4)$ et le plan $\\mathcal{P}$ d'équation $y+1=0$.\n\nLe projeté orthogonal de $M$ sur $\\mathcal{P}$ est $H(?\\,;\\,?\\,;\\,?)$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Point de départ",
+							"message": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+						},
+						{
+							"answer": "-4",
+							"label": "Distance",
+							"message": "C'est un écart, pas la coordonnée du projeté."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Coordonnée modifiée",
+							"message": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathcal{P}$ est parallèle au plan $(xOz)$ : la droite $(MH)$ est parallèle à l'axe $(Oy)$. Seule la coordonnée $y$ change.",
+					"$H$ est dans $\\mathcal{P}$, donc sa coordonnée $y$ vaut $-1$ : $\\textcolor{{{color:primary.0}}}{ H(1\\,;\\,-1\\,;\\,4) }$."
+				]
+			},
+			"hint": "Une droite orthogonale à ce plan est parallèle à un axe du repère. Quelles coordonnées restent les mêmes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "-3", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "-3", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+			}
+		},
+		{
+			"description": "Distance",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "-3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un écart, pas la coordonnée du projeté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "1", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+			}
+		},
+		{
+			"description": "Distance",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["5", "1", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un écart, pas la coordonnée du projeté."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "6", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+			}
+		},
+		{
+			"description": "Distance",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un écart, pas la coordonnée du projeté."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-1", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "5", "-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0", "5", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "5", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+			}
+		},
+		{
+			"description": "Distance",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3", "5", "9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un écart, pas la coordonnée du projeté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3", "2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-4", "2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+			}
+		},
+		{
+			"description": "Distance",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-7", "2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un écart, pas la coordonnée du projeté."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3", "2", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "-1", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0", "-1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		},
+		{
+			"description": "Point de départ",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "-5", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une coordonnée de $M$ : le projeté doit être dans le plan."
+			}
+		},
+		{
+			"description": "Distance",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "-4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est un écart, pas la coordonnée du projeté."
+			}
+		},
+		{
+			"description": "Coordonnée modifiée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1", "-1", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On se déplace parallèlement à un axe du repère : cette coordonnée ne change pas."
+			}
+		}
+	]
+}

@@ -1,0 +1,792 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > représentation paramétrique",
+		"point": "TSPE-365"
+	},
+	"title": "Écrire une représentation paramétrique d'une droite orthogonale à un plan",
+	"description": "Point donné, vecteur normal lu sur l'équation, parfois une variable absente.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(1\\,;\\,-2\\,;\\,3)$ et le plan $\\mathcal{P}$ d'équation $2x+5y-z+4=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1+2t",
+					"expectedErrors": [
+						{
+							"answer": "2+t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "1+4t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-2+5t",
+					"expectedErrors": [
+						{
+							"answer": "5-2t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "-2+4t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "3-t",
+					"expectedErrors": [
+						{
+							"answer": "-1+3t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "3+4t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur normal à $\\mathcal{P}$ dirige toute droite orthogonale à $\\mathcal{P}$ : $\\vec{n}\\begin{pmatrix}2\\\\5\\\\-1\\end{pmatrix}$.",
+					"Avec le point $A$ : $\\textcolor{{{color:primary.0}}}{ \\begin{cases}x=1+2t\\\\y=-2+5t\\\\z=3-t\\end{cases}\\quad(t\\in\\mathbb{R}) }$."
+				]
+			},
+			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(3\\,;\\,0\\,;\\,-1)$ et le plan $\\mathcal{P}$ d'équation $4x+3z-5=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3+4t",
+					"expectedErrors": [
+						{
+							"answer": "4+3t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "3-5t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "t",
+							"label": "Variable absente",
+							"message": "Cette variable est absente de l'équation : la coordonnée du vecteur normal est nulle."
+						},
+						{
+							"answer": "-5t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1+3t",
+					"expectedErrors": [
+						{
+							"answer": "3-t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "-1-5t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur normal à $\\mathcal{P}$ dirige toute droite orthogonale à $\\mathcal{P}$ : $\\vec{n}\\begin{pmatrix}4\\\\0\\\\3\\end{pmatrix}$.",
+					"Avec le point $A$ : $\\textcolor{{{color:primary.0}}}{ \\begin{cases}x=3+4t\\\\y=0\\\\z=-1+3t\\end{cases}\\quad(t\\in\\mathbb{R}) }$."
+				]
+			},
+			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(0\\,;\\,4\\,;\\,2)$ et le plan $\\mathcal{P}$ d'équation $x-3y+2z+6=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "t",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "6t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "4-3t",
+					"expectedErrors": [
+						{
+							"answer": "-3+4t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "4+6t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "2+2t",
+					"expectedErrors": [
+						{
+							"answer": "2+6t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur normal à $\\mathcal{P}$ dirige toute droite orthogonale à $\\mathcal{P}$ : $\\vec{n}\\begin{pmatrix}1\\\\-3\\\\2\\end{pmatrix}$.",
+					"Avec le point $A$ : $\\textcolor{{{color:primary.0}}}{ \\begin{cases}x=t\\\\y=4-3t\\\\z=2+2t\\end{cases}\\quad(t\\in\\mathbb{R}) }$."
+				]
+			},
+			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(-2\\,;\\,1\\,;\\,5)$ et le plan $\\mathcal{P}$ d'équation $2y-3z+1=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "-2+t",
+							"label": "Variable absente",
+							"message": "Cette variable est absente de l'équation : la coordonnée du vecteur normal est nulle."
+						},
+						{
+							"answer": "-2t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1+2t",
+					"expectedErrors": [
+						{
+							"answer": "2+t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "1+t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "5-3t",
+					"expectedErrors": [
+						{
+							"answer": "-3+5t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "5+t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur normal à $\\mathcal{P}$ dirige toute droite orthogonale à $\\mathcal{P}$ : $\\vec{n}\\begin{pmatrix}0\\\\2\\\\-3\\end{pmatrix}$.",
+					"Avec le point $A$ : $\\textcolor{{{color:primary.0}}}{ \\begin{cases}x=-2\\\\y=1+2t\\\\z=5-3t\\end{cases}\\quad(t\\in\\mathbb{R}) }$."
+				]
+			},
+			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(5\\,;\\,3\\,;\\,-4)$ et le plan $\\mathcal{P}$ d'équation $-x+4y+2=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5-t",
+					"expectedErrors": [
+						{
+							"answer": "-1+5t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "5+2t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "3+4t",
+					"expectedErrors": [
+						{
+							"answer": "4+3t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "3+2t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-4",
+					"expectedErrors": [
+						{
+							"answer": "-4+t",
+							"label": "Variable absente",
+							"message": "Cette variable est absente de l'équation : la coordonnée du vecteur normal est nulle."
+						},
+						{
+							"answer": "-4t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "-4+2t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur normal à $\\mathcal{P}$ dirige toute droite orthogonale à $\\mathcal{P}$ : $\\vec{n}\\begin{pmatrix}-1\\\\4\\\\0\\end{pmatrix}$.",
+					"Avec le point $A$ : $\\textcolor{{{color:primary.0}}}{ \\begin{cases}x=5-t\\\\y=3+4t\\\\z=-4\\end{cases}\\quad(t\\in\\mathbb{R}) }$."
+				]
+			},
+			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(2\\,;\\,-1\\,;\\,0)$ et le plan $\\mathcal{P}$ d'équation $3x+y-2z-7=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2+3t",
+					"expectedErrors": [
+						{
+							"answer": "3+2t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "2-7t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-1+t",
+					"expectedErrors": [
+						{
+							"answer": "1-t",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "-1-7t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "-2t",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Point et vecteur échangés",
+							"message": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+						},
+						{
+							"answer": "-7t",
+							"label": "Constante de l'équation",
+							"message": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un vecteur normal à $\\mathcal{P}$ dirige toute droite orthogonale à $\\mathcal{P}$ : $\\vec{n}\\begin{pmatrix}3\\\\1\\\\-2\\end{pmatrix}$.",
+					"Avec le point $A$ : $\\textcolor{{{color:primary.0}}}{ \\begin{cases}x=2+3t\\\\y=-1+t\\\\z=-2t\\end{cases}\\quad(t\\in\\mathbb{R}) }$."
+				]
+			},
+			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1+2t", "-2+5t", "3-t"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2+t", "-2+5t", "3-t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1+4t", "-2+5t", "3-t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1+2t", "5-2t", "3-t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1+2t", "-2+4t", "3-t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1+2t", "-2+5t", "-1+3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1+2t", "-2+5t", "3+4t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3+4t", "0", "-1+3t"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4+3t", "0", "-1+3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3-5t", "0", "-1+3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Variable absente",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3+4t", "t", "-1+3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette variable est absente de l'équation : la coordonnée du vecteur normal est nulle."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3+4t", "-5t", "-1+3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3+4t", "0", "3-t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3+4t", "0", "-1-5t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["t", "4-3t", "2+2t"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1", "4-3t", "2+2t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["6t", "4-3t", "2+2t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["t", "-3+4t", "2+2t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["t", "4+6t", "2+2t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["t", "4-3t", "2+6t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "1+2t", "5-3t"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variable absente",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2+t", "1+2t", "5-3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette variable est absente de l'équation : la coordonnée du vecteur normal est nulle."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2t", "1+2t", "5-3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "2+t", "5-3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "1+t", "5-3t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "1+2t", "-3+5t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-2", "1+2t", "5+t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5-t", "3+4t", "-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1+5t", "3+4t", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5+2t", "3+4t", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5-t", "4+3t", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5-t", "3+2t", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Variable absente",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5-t", "3+4t", "-4+t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette variable est absente de l'équation : la coordonnée du vecteur normal est nulle."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5-t", "3+4t", "-4t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["5-t", "3+4t", "-4+2t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2+3t", "-1+t", "-2t"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3+2t", "-1+t", "-2t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2-7t", "-1+t", "-2t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2+3t", "1-t", "-2t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2+3t", "-1-7t", "-2t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2+3t", "-1+t", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point donne le terme constant, et le vecteur le coefficient de $t$."
+			}
+		},
+		{
+			"description": "Constante de l'équation",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2+3t", "-1+t", "-7t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante de l'équation n'est pas une coordonnée du vecteur normal."
+			}
+		}
+	]
+}

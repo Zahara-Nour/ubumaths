@@ -1,0 +1,445 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > projeté orthogonal",
+		"point": "TSPE-562"
+	},
+	"title": "Calculer la distance d'un point à un plan donné par une équation",
+	"description": "Valeur exacte, par le projeté orthogonal.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 300,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(-1\\,;\\,2\\,;\\,-2)$ et le plan $\\mathcal{P}$ d'équation $x-y+2z-5=0$.\n\nLa distance de $M$ à $\\mathcal{P}$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{6}",
+					"expectedErrors": [
+						{
+							"answer": "24",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "12",
+							"label": "Valeur du membre de gauche",
+							"message": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+						},
+						{
+							"answer": "\\sqrt{6}",
+							"label": "Norme du vecteur normal",
+							"message": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passant par $M$ et orthogonale à $\\mathcal{P}$ est dirigée par $\\vec{n}\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}$ : $\\begin{cases}x=-1+t\\\\y=2-t\\\\z=-2+2t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation de $\\mathcal{P}$ : $-12+6t=0$, donc $t=2$.",
+					"Le projeté orthogonal de $M$ est $H(1\\,;\\,0\\,;\\,2)$, donc $\\overrightarrow{MH}\\begin{pmatrix}2\\\\-2\\\\4\\end{pmatrix}$.",
+					"$MH=\\sqrt{2^2+(-2)^2+4^2}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{6} }$."
+				]
+			},
+			"hint": "La distance de $M$ à $\\mathcal{P}$ est $MH$, où $H$ est le projeté orthogonal de $M$ sur $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(4\\,;\\,2\\,;\\,1)$ et le plan $\\mathcal{P}$ d'équation $2x+y+2z-3=0$.\n\nLa distance de $M$ à $\\mathcal{P}$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "9",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passant par $M$ et orthogonale à $\\mathcal{P}$ est dirigée par $\\vec{n}\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix}$ : $\\begin{cases}x=4+2t\\\\y=2+t\\\\z=1+2t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation de $\\mathcal{P}$ : $9+9t=0$, donc $t=-1$.",
+					"Le projeté orthogonal de $M$ est $H(2\\,;\\,1\\,;\\,-1)$, donc $\\overrightarrow{MH}\\begin{pmatrix}-2\\\\-1\\\\-2\\end{pmatrix}$.",
+					"$MH=\\sqrt{(-2)^2+(-1)^2+(-2)^2}=\\textcolor{{{color:primary.0}}}{ 3 }$."
+				]
+			},
+			"hint": "La distance de $M$ à $\\mathcal{P}$ est $MH$, où $H$ est le projeté orthogonal de $M$ sur $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(-3\\,;\\,0\\,;\\,-2)$ et le plan $\\mathcal{P}$ d'équation $x+y+z-4=0$.\n\nLa distance de $M$ à $\\mathcal{P}$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "27",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "9",
+							"label": "Valeur du membre de gauche",
+							"message": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+						},
+						{
+							"answer": "\\sqrt{3}",
+							"label": "Norme du vecteur normal",
+							"message": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passant par $M$ et orthogonale à $\\mathcal{P}$ est dirigée par $\\vec{n}\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$ : $\\begin{cases}x=-3+t\\\\y=t\\\\z=-2+t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation de $\\mathcal{P}$ : $-9+3t=0$, donc $t=3$.",
+					"Le projeté orthogonal de $M$ est $H(0\\,;\\,3\\,;\\,1)$, donc $\\overrightarrow{MH}\\begin{pmatrix}3\\\\3\\\\3\\end{pmatrix}$.",
+					"$MH=\\sqrt{3^2+3^2+3^2}=\\textcolor{{{color:primary.0}}}{ 3\\sqrt{3} }$."
+				]
+			},
+			"hint": "La distance de $M$ à $\\mathcal{P}$ est $MH$, où $H$ est le projeté orthogonal de $M$ sur $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(5\\,;\\,2\\,;\\,-2)$ et le plan $\\mathcal{P}$ d'équation $3x-z+3=0$.\n\nLa distance de $M$ à $\\mathcal{P}$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{10}",
+					"expectedErrors": [
+						{
+							"answer": "40",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "20",
+							"label": "Valeur du membre de gauche",
+							"message": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+						},
+						{
+							"answer": "\\sqrt{10}",
+							"label": "Norme du vecteur normal",
+							"message": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passant par $M$ et orthogonale à $\\mathcal{P}$ est dirigée par $\\vec{n}\\begin{pmatrix}3\\\\0\\\\-1\\end{pmatrix}$ : $\\begin{cases}x=5+3t\\\\y=2\\\\z=-2-t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation de $\\mathcal{P}$ : $20+10t=0$, donc $t=-2$.",
+					"Le projeté orthogonal de $M$ est $H(-1\\,;\\,2\\,;\\,0)$, donc $\\overrightarrow{MH}\\begin{pmatrix}-6\\\\0\\\\2\\end{pmatrix}$.",
+					"$MH=\\sqrt{(-6)^2+0^2+2^2}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{10} }$."
+				]
+			},
+			"hint": "La distance de $M$ à $\\mathcal{P}$ est $MH$, où $H$ est le projeté orthogonal de $M$ sur $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(7\\,;\\,-8\\,;\\,3)$ et le plan $\\mathcal{P}$ d'équation $2x-3y+z-13=0$.\n\nLa distance de $M$ à $\\mathcal{P}$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{14}",
+					"expectedErrors": [
+						{
+							"answer": "56",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "28",
+							"label": "Valeur du membre de gauche",
+							"message": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+						},
+						{
+							"answer": "\\sqrt{14}",
+							"label": "Norme du vecteur normal",
+							"message": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passant par $M$ et orthogonale à $\\mathcal{P}$ est dirigée par $\\vec{n}\\begin{pmatrix}2\\\\-3\\\\1\\end{pmatrix}$ : $\\begin{cases}x=7+2t\\\\y=-8-3t\\\\z=3+t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation de $\\mathcal{P}$ : $28+14t=0$, donc $t=-2$.",
+					"Le projeté orthogonal de $M$ est $H(3\\,;\\,-2\\,;\\,1)$, donc $\\overrightarrow{MH}\\begin{pmatrix}-4\\\\6\\\\-2\\end{pmatrix}$.",
+					"$MH=\\sqrt{(-4)^2+6^2+(-2)^2}=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{14} }$."
+				]
+			},
+			"hint": "La distance de $M$ à $\\mathcal{P}$ est $MH$, où $H$ est le projeté orthogonal de $M$ sur $\\mathcal{P}$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $M(-1\\,;\\,-3\\,;\\,8)$ et le plan $\\mathcal{P}$ d'équation $x+2y-2z+5=0$.\n\nLa distance de $M$ à $\\mathcal{P}$ est égale à $?$ (valeur exacte).",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6",
+					"expectedErrors": [
+						{
+							"answer": "36",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la distance : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "18",
+							"label": "Valeur du membre de gauche",
+							"message": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+						},
+						{
+							"answer": "3",
+							"label": "Norme du vecteur normal",
+							"message": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite passant par $M$ et orthogonale à $\\mathcal{P}$ est dirigée par $\\vec{n}\\begin{pmatrix}1\\\\2\\\\-2\\end{pmatrix}$ : $\\begin{cases}x=-1+t\\\\y=-3+2t\\\\z=8-2t\\end{cases}\\quad(t\\in\\mathbb{R})$.",
+					"On remplace dans l'équation de $\\mathcal{P}$ : $-18+9t=0$, donc $t=2$.",
+					"Le projeté orthogonal de $M$ est $H(1\\,;\\,1\\,;\\,4)$, donc $\\overrightarrow{MH}\\begin{pmatrix}2\\\\4\\\\-4\\end{pmatrix}$.",
+					"$MH=\\sqrt{2^2+4^2+(-4)^2}=\\textcolor{{{color:primary.0}}}{ 6 }$."
+				]
+			},
+			"hint": "La distance de $M$ à $\\mathcal{P}$ est $MH$, où $H$ est le projeté orthogonal de $M$ sur $\\mathcal{P}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Valeur du membre de gauche",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+			}
+		},
+		{
+			"description": "Norme du vecteur normal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Valeur du membre de gauche",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+			}
+		},
+		{
+			"description": "Norme du vecteur normal",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2\\sqrt{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Valeur du membre de gauche",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+			}
+		},
+		{
+			"description": "Norme du vecteur normal",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2\\sqrt{14}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Valeur du membre de gauche",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+			}
+		},
+		{
+			"description": "Norme du vecteur normal",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{14}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la distance : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Valeur du membre de gauche",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du membre de gauche de l'équation en $M$, pas une distance."
+			}
+		},
+		{
+			"description": "Norme du vecteur normal",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la norme du vecteur normal : il faut la longueur entre $M$ et son projeté."
+			}
+		}
+	]
+}

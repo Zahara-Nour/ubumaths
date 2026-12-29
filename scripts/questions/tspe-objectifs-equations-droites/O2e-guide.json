@@ -1,0 +1,932 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > représentation paramétrique",
+		"point": "TSPE-366"
+	},
+	"title": "Donner un point et un vecteur directeur d'une droite : pas à pas",
+	"description": "Guidé : terme constant et coefficient de t, ligne par ligne.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=2+3t\\\\y=-t\\\\z=5\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLigne de $x$ : terme constant $?$, coefficient de $t$ $?$\n\nLigne de $y$ : terme constant $?$, coefficient de $t$ $?$\n\nLigne de $z$ : terme constant $?$, coefficient de $t$ $?$\n\nUn vecteur directeur de $d$ est $\\vec{u}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						},
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Garde le signe qui est devant le terme en $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						},
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Garde le signe qui est devant le terme en $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "(3;-1;0)",
+					"expectedErrors": [
+						{
+							"answer": "(3;-1;5)",
+							"label": "Coordonnée constante",
+							"message": "Une ligne sans $t$ donne une coordonnée nulle du vecteur directeur."
+						},
+						{
+							"answer": "(2;0;5)",
+							"label": "Point pris pour le vecteur",
+							"message": "Le vecteur directeur se lit sur les coefficients de $t$, pas sur les termes constants."
+						},
+						{
+							"answer": "(3;1;0)",
+							"label": "Signe oublié",
+							"message": "Garde le signe de chaque coefficient de $t$."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit chaque ligne sous la forme $x=x_A+at$ : $x=2+3t$, $y=0-1t$, $z=5+0t$.",
+					"Les termes constants donnent le point $\\textcolor{{{color:primary.0}}}{ A(2\\,;\\,0\\,;\\,5) }$ de $d$.",
+					"Les coefficients de $t$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{u}\\begin{pmatrix}3\\\\-1\\\\0\\end{pmatrix} }$."
+				]
+			},
+			"hint": "Une ligne sans $t$ a un coefficient égal à $0$. Une ligne sans nombre seul a un terme constant égal à $0$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=-1\\\\y=4+2t\\\\z=5t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLigne de $x$ : terme constant $?$, coefficient de $t$ $?$\n\nLigne de $y$ : terme constant $?$, coefficient de $t$ $?$\n\nLigne de $z$ : terme constant $?$, coefficient de $t$ $?$\n\nUn vecteur directeur de $d$ est $\\vec{u}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-1",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						},
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Garde le signe qui est devant le terme en $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "5",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						},
+						{
+							"answer": "-5",
+							"label": "Signe",
+							"message": "Garde le signe qui est devant le terme en $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "(0;2;5)",
+					"expectedErrors": [
+						{
+							"answer": "(-1;2;5)",
+							"label": "Coordonnée constante",
+							"message": "Une ligne sans $t$ donne une coordonnée nulle du vecteur directeur."
+						},
+						{
+							"answer": "(-1;4;0)",
+							"label": "Point pris pour le vecteur",
+							"message": "Le vecteur directeur se lit sur les coefficients de $t$, pas sur les termes constants."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit chaque ligne sous la forme $x=x_A+at$ : $x=-1+0t$, $y=4+2t$, $z=0+5t$.",
+					"Les termes constants donnent le point $\\textcolor{{{color:primary.0}}}{ A(-1\\,;\\,4\\,;\\,0) }$ de $d$.",
+					"Les coefficients de $t$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{u}\\begin{pmatrix}0\\\\2\\\\5\\end{pmatrix} }$."
+				]
+			},
+			"hint": "Une ligne sans $t$ a un coefficient égal à $0$. Une ligne sans nombre seul a un terme constant égal à $0$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=4t\\\\y=-3\\\\z=-2t+1\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLigne de $x$ : terme constant $?$, coefficient de $t$ $?$\n\nLigne de $y$ : terme constant $?$, coefficient de $t$ $?$\n\nLigne de $z$ : terme constant $?$, coefficient de $t$ $?$\n\nUn vecteur directeur de $d$ est $\\vec{u}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "4",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						},
+						{
+							"answer": "-4",
+							"label": "Signe",
+							"message": "Garde le signe qui est devant le terme en $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-3",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						},
+						{
+							"answer": "2",
+							"label": "Signe",
+							"message": "Garde le signe qui est devant le terme en $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "(4;0;-2)",
+					"expectedErrors": [
+						{
+							"answer": "(4;-3;-2)",
+							"label": "Coordonnée constante",
+							"message": "Une ligne sans $t$ donne une coordonnée nulle du vecteur directeur."
+						},
+						{
+							"answer": "(0;-3;1)",
+							"label": "Point pris pour le vecteur",
+							"message": "Le vecteur directeur se lit sur les coefficients de $t$, pas sur les termes constants."
+						},
+						{
+							"answer": "(4;0;2)",
+							"label": "Signe oublié",
+							"message": "Garde le signe de chaque coefficient de $t$."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit chaque ligne sous la forme $x=x_A+at$ : $x=0+4t$, $y=-3+0t$, $z=1-2t$.",
+					"Les termes constants donnent le point $\\textcolor{{{color:primary.0}}}{ A(0\\,;\\,-3\\,;\\,1) }$ de $d$.",
+					"Les coefficients de $t$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{u}\\begin{pmatrix}4\\\\0\\\\-2\\end{pmatrix} }$."
+				]
+			},
+			"hint": "Une ligne sans $t$ a un coefficient égal à $0$. Une ligne sans nombre seul a un terme constant égal à $0$."
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère la droite $d$ de représentation paramétrique :\n\n$$\\begin{cases}x=-5t+6\\\\y=1\\\\z=-2+3t\\end{cases}\\quad(t\\in\\mathbb{R})$$\n\nLigne de $x$ : terme constant $?$, coefficient de $t$ $?$\n\nLigne de $y$ : terme constant $?$, coefficient de $t$ $?$\n\nLigne de $z$ : terme constant $?$, coefficient de $t$ $?$\n\nUn vecteur directeur de $d$ est $\\vec{u}$ $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-5",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						},
+						{
+							"answer": "5",
+							"label": "Signe",
+							"message": "Garde le signe qui est devant le terme en $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Nombres échangés",
+							"message": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Nombres échangés",
+							"message": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+						},
+						{
+							"answer": "-3",
+							"label": "Signe",
+							"message": "Garde le signe qui est devant le terme en $t$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "(-5;0;3)",
+					"expectedErrors": [
+						{
+							"answer": "(-5;1;3)",
+							"label": "Coordonnée constante",
+							"message": "Une ligne sans $t$ donne une coordonnée nulle du vecteur directeur."
+						},
+						{
+							"answer": "(6;1;-2)",
+							"label": "Point pris pour le vecteur",
+							"message": "Le vecteur directeur se lit sur les coefficients de $t$, pas sur les termes constants."
+						},
+						{
+							"answer": "(5;0;3)",
+							"label": "Signe oublié",
+							"message": "Garde le signe de chaque coefficient de $t$."
+						}
+					],
+					"answerKind": "vecteur",
+					"vectorMode": "colineaire"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit chaque ligne sous la forme $x=x_A+at$ : $x=6-5t$, $y=1+0t$, $z=-2+3t$.",
+					"Les termes constants donnent le point $\\textcolor{{{color:primary.0}}}{ A(6\\,;\\,1\\,;\\,-2) }$ de $d$.",
+					"Les coefficients de $t$ donnent $\\textcolor{{{color:primary.0}}}{ \\vec{u}\\begin{pmatrix}-5\\\\0\\\\3\\end{pmatrix} }$."
+				]
+			},
+			"hint": "Une ligne sans $t$ a un coefficient égal à $0$. Une ligne sans nombre seul a un terme constant égal à $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "0", "-1", "5", "0", "(3;-1;0)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "3", "0", "-1", "5", "0", "(3;-1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "2", "0", "-1", "5", "0", "(3;-1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "-3", "0", "-1", "5", "0", "(3;-1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe qui est devant le terme en $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "-1", "-1", "5", "0", "(3;-1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "0", "0", "5", "0", "(3;-1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "0", "1", "5", "0", "(3;-1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe qui est devant le terme en $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "0", "-1", "0", "0", "(3;-1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "0", "-1", "5", "5", "(3;-1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Coordonnée constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "0", "-1", "5", "0", "(3;-1;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une ligne sans $t$ donne une coordonnée nulle du vecteur directeur."
+			}
+		},
+		{
+			"description": "Point pris pour le vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "0", "-1", "5", "0", "(2;0;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur se lit sur les coefficients de $t$, pas sur les termes constants."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2", "3", "0", "-1", "5", "0", "(3;1;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe de chaque coefficient de $t$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "4", "2", "0", "5", "(0;2;5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "0", "4", "2", "0", "5", "(0;2;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "-1", "4", "2", "0", "5", "(0;2;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "2", "2", "0", "5", "(0;2;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "4", "4", "0", "5", "(0;2;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "4", "-2", "0", "5", "(0;2;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe qui est devant le terme en $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "4", "2", "5", "5", "(0;2;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "4", "2", "0", "0", "(0;2;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "4", "2", "0", "-5", "(0;2;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe qui est devant le terme en $t$."
+			}
+		},
+		{
+			"description": "Coordonnée constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "4", "2", "0", "5", "(-1;2;5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une ligne sans $t$ donne une coordonnée nulle du vecteur directeur."
+			}
+		},
+		{
+			"description": "Point pris pour le vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1", "0", "4", "2", "0", "5", "(-1;4;0)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur se lit sur les coefficients de $t$, pas sur les termes constants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "-3", "0", "1", "-2", "(4;0;-2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "4", "-3", "0", "1", "-2", "(4;0;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "0", "-3", "0", "1", "-2", "(4;0;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "-4", "-3", "0", "1", "-2", "(4;0;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe qui est devant le terme en $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "0", "0", "1", "-2", "(4;0;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "-3", "-3", "1", "-2", "(4;0;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "-3", "0", "-2", "-2", "(4;0;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "-3", "0", "1", "1", "(4;0;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "-3", "0", "1", "2", "(4;0;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe qui est devant le terme en $t$."
+			}
+		},
+		{
+			"description": "Coordonnée constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "-3", "0", "1", "-2", "(4;-3;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une ligne sans $t$ donne une coordonnée nulle du vecteur directeur."
+			}
+		},
+		{
+			"description": "Point pris pour le vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "-3", "0", "1", "-2", "(0;-3;1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur se lit sur les coefficients de $t$, pas sur les termes constants."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "4", "-3", "0", "1", "-2", "(4;0;2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe de chaque coefficient de $t$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "-5", "1", "0", "-2", "3", "(-5;0;3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-5", "-5", "1", "0", "-2", "3", "(-5;0;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "6", "1", "0", "-2", "3", "(-5;0;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "5", "1", "0", "-2", "3", "(-5;0;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe qui est devant le terme en $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "-5", "0", "0", "-2", "3", "(-5;0;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "-5", "1", "1", "-2", "3", "(-5;0;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "-5", "1", "0", "3", "3", "(-5;0;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le terme constant est le nombre qui n'est pas multiplié par $t$."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "-5", "1", "0", "-2", "-2", "(-5;0;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t$ est le nombre qui multiplie $t$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "-5", "1", "0", "-2", "-3", "(-5;0;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe qui est devant le terme en $t$."
+			}
+		},
+		{
+			"description": "Coordonnée constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "-5", "1", "0", "-2", "3", "(-5;1;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une ligne sans $t$ donne une coordonnée nulle du vecteur directeur."
+			}
+		},
+		{
+			"description": "Point pris pour le vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "-5", "1", "0", "-2", "3", "(6;1;-2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le vecteur directeur se lit sur les coefficients de $t$, pas sur les termes constants."
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["6", "-5", "1", "0", "-2", "3", "(5;0;3)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe de chaque coefficient de $t$."
+			}
+		}
+	]
+}

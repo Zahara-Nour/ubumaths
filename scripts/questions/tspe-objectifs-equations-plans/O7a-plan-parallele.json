@@ -1,0 +1,525 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Orthogonalité et distances dans l'espace > vecteur normal et équation cartésienne",
+		"point": "TSPE-367"
+	},
+	"title": "Écrire une équation d'un plan sans vecteur normal donné : cas 1",
+	"description": "Plan parallèle à un plan donné par une équation.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(1\\,;\\,-1\\,;\\,2)$ et le plan $\\mathcal{Q}$ d'équation $2x+y-3z+5=0$.\n\n$\\mathcal{P}$ est le plan passant par $A$ et parallèle à $\\mathcal{Q}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x+y-3z+5=0",
+					"expectedErrors": [
+						{
+							"answer": "2x+y-3z-5=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x+y-3z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "x-y+2z+5=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux plans parallèles ont les mêmes vecteurs normaux. $\\mathcal{Q}$ donne $\\vec{n}\\begin{pmatrix}2\\\\1\\\\-3\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $2x+y-3z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $2\\times1+(-1)-3\\times2+d=0$, donc $d=5$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 2x+y-3z+5=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quels vecteurs normaux deux plans parallèles ont-ils ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(3\\,;\\,0\\,;\\,-2)$ et le plan $\\mathcal{Q}$ d'équation $x-4y+z+2=0$.\n\n$\\mathcal{P}$ est le plan passant par $A$ et parallèle à $\\mathcal{Q}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x-4y+z-1=0",
+					"expectedErrors": [
+						{
+							"answer": "x-4y+z+2=0",
+							"label": "Équation de l'autre plan",
+							"message": "Ce plan ne passe pas par $A$ : change la constante."
+						},
+						{
+							"answer": "x-4y+z+1=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "x-4y+z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "3x-2z-1=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux plans parallèles ont les mêmes vecteurs normaux. $\\mathcal{Q}$ donne $\\vec{n}\\begin{pmatrix}1\\\\-4\\\\1\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $x-4y+z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $3-4\\times0+(-2)+d=0$, donc $d=-1$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ x-4y+z-1=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quels vecteurs normaux deux plans parallèles ont-ils ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(-1\\,;\\,2\\,;\\,1)$ et le plan $\\mathcal{Q}$ d'équation $3x+2z-4=0$.\n\n$\\mathcal{P}$ est le plan passant par $A$ et parallèle à $\\mathcal{Q}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3x+2z+1=0",
+					"expectedErrors": [
+						{
+							"answer": "3x+2z-4=0",
+							"label": "Équation de l'autre plan",
+							"message": "Ce plan ne passe pas par $A$ : change la constante."
+						},
+						{
+							"answer": "3x+2z-1=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "3x+2z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "-x+2y+z+1=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux plans parallèles ont les mêmes vecteurs normaux. $\\mathcal{Q}$ donne $\\vec{n}\\begin{pmatrix}3\\\\0\\\\2\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $3x+2z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $3\\times(-1)+2\\times1+d=0$, donc $d=1$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 3x+2z+1=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quels vecteurs normaux deux plans parallèles ont-ils ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(2\\,;\\,3\\,;\\,-1)$ et le plan $\\mathcal{Q}$ d'équation $-x+2y+5z+1=0$.\n\n$\\mathcal{P}$ est le plan passant par $A$ et parallèle à $\\mathcal{Q}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-x+2y+5z+1=0",
+					"expectedErrors": [
+						{
+							"answer": "-x+2y+5z-1=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "-x+2y+5z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "2x+3y-z+1=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux plans parallèles ont les mêmes vecteurs normaux. $\\mathcal{Q}$ donne $\\vec{n}\\begin{pmatrix}-1\\\\2\\\\5\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $-x+2y+5z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $-2+2\\times3+5\\times(-1)+d=0$, donc $d=1$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ -x+2y+5z+1=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quels vecteurs normaux deux plans parallèles ont-ils ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(0\\,;\\,4\\,;\\,1)$ et le plan $\\mathcal{Q}$ d'équation $2x-y+3z-6=0$.\n\n$\\mathcal{P}$ est le plan passant par $A$ et parallèle à $\\mathcal{Q}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2x-y+3z+1=0",
+					"expectedErrors": [
+						{
+							"answer": "2x-y+3z-6=0",
+							"label": "Équation de l'autre plan",
+							"message": "Ce plan ne passe pas par $A$ : change la constante."
+						},
+						{
+							"answer": "2x-y+3z-1=0",
+							"label": "Signe de la constante",
+							"message": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+						},
+						{
+							"answer": "2x-y+3z=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "4y+z+1=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux plans parallèles ont les mêmes vecteurs normaux. $\\mathcal{Q}$ donne $\\vec{n}\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $2x-y+3z+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $2\\times0-4+3\\times1+d=0$, donc $d=1$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ 2x-y+3z+1=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quels vecteurs normaux deux plans parallèles ont-ils ?"
+		},
+		{
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(-2\\,;\\,1\\,;\\,3)$ et le plan $\\mathcal{Q}$ d'équation $x+5y+3=0$.\n\n$\\mathcal{P}$ est le plan passant par $A$ et parallèle à $\\mathcal{Q}$.\n\nUne équation cartésienne de $\\mathcal{P}$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "x+5y-3=0",
+					"expectedErrors": [
+						{
+							"answer": "x+5y+3=0",
+							"label": "Équation de l'autre plan",
+							"message": "Ce plan ne passe pas par $A$ : change la constante."
+						},
+						{
+							"answer": "x+5y=0",
+							"label": "Constante oubliée",
+							"message": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+						},
+						{
+							"answer": "-2x+y+3z-3=0",
+							"label": "Point et vecteur échangés",
+							"message": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+						}
+					],
+					"answerKind": "equation"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux plans parallèles ont les mêmes vecteurs normaux. $\\mathcal{Q}$ donne $\\vec{n}\\begin{pmatrix}1\\\\5\\\\0\\end{pmatrix}$.",
+					"$\\mathcal{P}$ a une équation de la forme $x+5y+d=0$.",
+					"$A$ est dans $\\mathcal{P}$ : $(-2)+5\\times1+d=0$, donc $d=-3$.",
+					"Une équation de $\\mathcal{P}$ est $\\textcolor{{{color:primary.0}}}{ x+5y-3=0 }$. Toute équation proportionnelle convient aussi."
+				]
+			},
+			"hint": "Quels vecteurs normaux deux plans parallèles ont-ils ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x+y-3z+5=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x+y-3z-5=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2x+y-3z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["x-y+2z+5=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x-4y+z-1=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de l'autre plan",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x-4y+z+2=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce plan ne passe pas par $A$ : change la constante."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x-4y+z+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["x-4y+z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3x-2z-1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3x+2z+1=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de l'autre plan",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3x+2z-4=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce plan ne passe pas par $A$ : change la constante."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3x+2z-1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3x+2z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-x+2y+z+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-x+2y+5z+1=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-x+2y+5z-1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-x+2y+5z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2x+3y-z+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2x-y+3z+1=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de l'autre plan",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2x-y+3z-6=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce plan ne passe pas par $A$ : change la constante."
+			}
+		},
+		{
+			"description": "Signe de la constante",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2x-y+3z-1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace $x$, $y$, $z$ par les coordonnées du point : le membre de gauche doit donner $0$."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2x-y+3z=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["4y+z+1=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["x+5y-3=0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Équation de l'autre plan",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["x+5y+3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce plan ne passe pas par $A$ : change la constante."
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["x+5y=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que les coordonnées du point donnent bien $0$ : il manque la constante."
+			}
+		},
+		{
+			"description": "Point et vecteur échangés",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-2x+y+3z-3=0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients de $x$, $y$ et $z$ sont les coordonnées du vecteur normal, pas celles du point."
+			}
+		}
+	]
+}

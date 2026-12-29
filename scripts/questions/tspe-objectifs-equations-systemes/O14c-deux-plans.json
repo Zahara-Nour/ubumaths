@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Espace > positions relatives et intersections",
+		"point": "TSPE-568"
+	},
+	"title": "Interpréter géométriquement les solutions d'un système : cas 3",
+	"description": "Deux plans.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On cherche les points communs à deux plans $\\mathcal{P}$ et $\\mathcal{Q}$ avec le système formé par leurs équations. Les solutions sont les triplets $(1+2t\\,;\\,t\\,;\\,3-t)$, avec $t$ réel.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont sécants selon une droite\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont strictement parallèles\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont confondus\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Il faudrait que le système n'ait aucune solution."
+						},
+						{
+							"answer": "2",
+							"label": "Confondus",
+							"message": "Il faudrait que tous les points d'un plan soient aussi dans l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît une représentation paramétrique : les points communs forment la droite passant par $(1\\,;\\,0\\,;\\,3)$ et dirigée par $\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$.",
+					"Conclusion : les plans sont **sécants selon une droite**."
+				]
+			},
+			"hint": "Les solutions sont les points communs. Quel ensemble forment-elles ?"
+		},
+		{
+			"statement": "On cherche les points communs à deux plans $\\mathcal{P}$ et $\\mathcal{Q}$ avec le système formé par leurs équations. Le système n'a aucune solution.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont sécants selon une droite\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont strictement parallèles\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont confondus\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Il faudrait que les solutions décrivent une droite, avec un seul paramètre."
+						},
+						{
+							"answer": "2",
+							"label": "Confondus",
+							"message": "Il faudrait que tous les points d'un plan soient aussi dans l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux plans n'ont aucun point commun.",
+					"Conclusion : les plans sont **strictement parallèles**."
+				]
+			},
+			"hint": "Les solutions sont les points communs. Quel ensemble forment-elles ?"
+		},
+		{
+			"statement": "On cherche les points communs à deux plans $\\mathcal{P}$ et $\\mathcal{Q}$ avec le système formé par leurs équations. Les deux équations sont équivalentes.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont sécants selon une droite\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont strictement parallèles\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont confondus\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Il faudrait que les solutions décrivent une droite, avec un seul paramètre."
+						},
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Il faudrait que le système n'ait aucune solution."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tout point d'un plan est aussi dans l'autre.",
+					"Conclusion : les plans sont **confondus**."
+				]
+			},
+			"hint": "Les solutions sont les points communs. Quel ensemble forment-elles ?"
+		},
+		{
+			"statement": "On cherche les points communs à deux plans $\\mathcal{P}$ et $\\mathcal{Q}$ avec le système formé par leurs équations. Les solutions sont les triplets $(4\\,;\\,-t\\,;\\,t)$, avec $t$ réel.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont sécants selon une droite\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont strictement parallèles\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont confondus\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Strictement parallèles",
+							"message": "Il faudrait que le système n'ait aucune solution."
+						},
+						{
+							"answer": "2",
+							"label": "Confondus",
+							"message": "Il faudrait que tous les points d'un plan soient aussi dans l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On reconnaît une représentation paramétrique : les points communs forment la droite passant par $(4\\,;\\,0\\,;\\,0)$ et dirigée par $\\begin{pmatrix}0\\\\-1\\\\1\\end{pmatrix}$.",
+					"Conclusion : les plans sont **sécants selon une droite**."
+				]
+			},
+			"hint": "Les solutions sont les points communs. Quel ensemble forment-elles ?"
+		},
+		{
+			"statement": "On cherche les points communs à deux plans $\\mathcal{P}$ et $\\mathcal{Q}$ avec le système formé par leurs équations. En combinant les deux équations, on obtient $0=5$.\n\nOn peut en déduire que :\n\n```choix\nmelanger: non\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont sécants selon une droite\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont strictement parallèles\n- $\\mathcal{P}$ et $\\mathcal{Q}$ sont confondus\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sécants",
+							"message": "Il faudrait que les solutions décrivent une droite, avec un seul paramètre."
+						},
+						{
+							"answer": "2",
+							"label": "Confondus",
+							"message": "Il faudrait que tous les points d'un plan soient aussi dans l'autre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Cette égalité est fausse : le système n'a aucune solution, donc les plans n'ont aucun point commun.",
+					"Conclusion : les plans sont **strictement parallèles**."
+				]
+			},
+			"hint": "Les solutions sont les points communs. Quel ensemble forment-elles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que le système n'ait aucune solution."
+			}
+		},
+		{
+			"description": "Confondus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que tous les points d'un plan soient aussi dans l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que les solutions décrivent une droite, avec un seul paramètre."
+			}
+		},
+		{
+			"description": "Confondus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que tous les points d'un plan soient aussi dans l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que les solutions décrivent une droite, avec un seul paramètre."
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que le système n'ait aucune solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Strictement parallèles",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que le système n'ait aucune solution."
+			}
+		},
+		{
+			"description": "Confondus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que tous les points d'un plan soient aussi dans l'autre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sécants",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que les solutions décrivent une droite, avec un seul paramètre."
+			}
+		},
+		{
+			"description": "Confondus",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait que tous les points d'un plan soient aussi dans l'autre."
+			}
+		}
+	]
+}
