@@ -13,12 +13,13 @@ _Mis à jour le 2026-12-29._
 - **État** : étapes 1 et 2 validées par David (2026-12-29) : 29 objectifs en 7 groupes (n° 14 retiré, les autres gardent
   leur numéro). Étape 3 : les 60 modèles sont écrits (dossiers `scripts/questions/2de-objectifs-multiples-<groupe>/`),
   specs vertes, 157 variations sur 157 vues à l'écran en base locale (énoncé et correction, format téléphone).
-- **Prochaine action** : PR des modèles, merge ; puis brouillons en prod (David, `create-questions.ts --dir … --publier`,
-  7 dossiers), ids remis dans les fichiers, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : créer les brouillons en prod, une fois la PR mergée.
+- **Prochaine action** : une fois les brouillons créés (PR #4859 mergée), commiter les ids écrits dans les fichiers, puis
+  migration de rangement (`migration-rangement.ts --dir …`) et relecture dans `/dev/modeles`.
+- **En attente de David** : créer les 60 brouillons en prod, depuis ce worktree (7 dossiers,
+  `create-questions.ts --dir … --publier`).
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-multiples-et-diviseurs`, `feat/objectifs-2de-multiples-et-diviseurs`.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-2de-multiples-et-diviseurs`, `feat/objectifs-2de-multiples-rangement`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
