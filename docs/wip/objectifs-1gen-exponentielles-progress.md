@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 2 ; liste de 19 objectifs validée. Rien d'écrit en prod.
+- **État** : étape 2 ; liste de 19 objectifs validée, paquets du groupe 1 validés. Rien d'écrit en prod.
 - **Prochaine action** : proposer les paquets, groupe par groupe.
-- **En attente de David** : valider les paquets du premier groupe.
+- **En attente de David** : valider les paquets du groupe 2 (sens de variation et courbe).
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-exponentielles`, branche `feat/objectifs-1gen-exponentielles`.
@@ -82,7 +82,7 @@ laisse ici la partie « continu ». « Linéaire ou exponentielle » reste là-b
 Un paquet prend un modèle avec toutes ses variations. Les modèles neufs portent un coup de pouce, vu seulement dans
 « M'entraîner ». Ni exposant négatif, ni logarithme : `634b55b8` (2de) et les modèles `T_TECHNO` seuls sont écartés.
 
-**Calculer avec des exposants non entiers : proposé le 2026-12-29, à valider.** 10 modèles à créer.
+**Calculer avec des exposants non entiers : validé par David le 2026-12-29.** 10 modèles à créer.
 
 1. Puissance d'exposant non entier
    - M'entraîner : `e4e65a69`, et les deux modèles neufs.
@@ -100,3 +100,26 @@ Un paquet prend un modèle avec toutes ses variations. Les modèles neufs porten
    - Me tester, à créer : xⁿ = b ; k × xⁿ = b (piège : ne pas diviser d'abord par k).
 
 Tous les modèles repris ont déjà `1_GEN`.
+
+**Sens de variation et courbe : proposé le 2026-12-29, à valider.** 8 modèles à créer.
+
+5. Sens de variation de x ↦ aˣ
+   - M'entraîner : `2a9c316a`, et le modèle neuf.
+   - Me tester, à créer : a décimal proche de 1 (1,02 ; 0,97) ou en fraction (5/4 ; 2/3) (piège : comparer a à 0).
+6. Comparer deux puissances d'un même nombre
+   - M'entraîner : `2a9c316a`, et le modèle neuf.
+   - Me tester, à créer : a plus grand ou plus petit que 1, exposants décimaux.
+7. Placer des points
+   - M'entraîner : `9ead685c`, et le modèle neuf.
+   - Me tester, à créer : k × aˣ, croissante ou décroissante, valeurs non données.
+8. Image et antécédent
+   - M'entraîner : `fc27769e`, et les deux modèles neufs.
+   - Me tester, à créer : lire une image ; lire un antécédent.
+9. Reconnaître la courbe
+   - M'entraîner : `065eea60`, et le modèle neuf.
+   - Me tester, à créer : relier courbes et fonctions, sans le point (1 ; a) marqué.
+10. Expression à partir de la courbe
+    - M'entraîner : `0105b434`, `fc27769e`, et les deux modèles neufs.
+    - Me tester, à créer : aˣ, lire a ; k × aˣ, lire k et a (piège : a = f(1)).
+
+Tous les modèles repris ont déjà `1_GEN`. Écartés : `f6805041`, `069c1a53` (`T_TECHNO` : sur ℝ, k négatif).
