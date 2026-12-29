@@ -1,0 +1,97 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "1GEN-020"
+	},
+	"title": "Tracer la droite d'une fonction affine : cas 2",
+	"description": "Coefficient fractionnaire.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par $f(x)={{if:k<0|-}}\\dfrac{ {{eval:abs(k)}} }{ {{q}} }x{{b;+}}$.\n\nTrace la droite qui la représente : place deux de ses points.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\ntracer: y = {{k}}/{{q}}x + {{b}}\ntaille: moyenne\ndescription: Repère gradué de 1 en 1, de −6 à 6 sur les deux axes.\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..4"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["gcd(abs(k),q) == 1", "abs(b+k) <= 6"],
+			"correction": {
+				"steps": [
+					"$f(0)={{b}}$ : la droite passe par $A(0\\,;{{b}})$.",
+					"Le coefficient directeur est ${{if:k<0|-}}\\dfrac{ {{eval:abs(k)}} }{ {{q}} }$ : quand on avance de ${{q}}$, on {{if:k>0|monte|descend}} de ${{eval:abs(k)}}$. On arrive en $B({{q}}\\,;{{eval:b+k}})$.",
+					"```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{k}})/({{q}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\npoints: A(0 ; {{b}}), B({{q}} ; {{eval:b+k}})\ntaille: moyenne\ndescription: Droite représentant f et deux de ses points, A et B.\n```"
+				]
+			},
+			"hint": "Place le point d'abscisse $0$, puis sers-toi du coefficient directeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"b": "1"
+			},
+			"answers": ["0;1/3;-1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux autres points",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"b": "1"
+			},
+			"answers": ["-3;3/6;-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"b": "1"
+			},
+			"answers": ["0;1/2;-2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"b": "1"
+			},
+			"answers": ["0;1/3;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

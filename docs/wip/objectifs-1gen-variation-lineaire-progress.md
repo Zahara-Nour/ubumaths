@@ -8,8 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; liste de 21 objectifs et tous les paquets validés. Rien d'écrit en prod.
-- **Prochaine action** : écrire les 25 modèles neufs, un dossier par groupe.
+- **État** : étape 3 ; 25 modèles neufs écrits (`scripts/questions/1gen-objectifs-lineaire-{suites,affines,modeliser}/`),
+  specs et sondes vertes. Rien d'écrit en prod.
+- **Prochaine action** : captures en base locale, PR des fichiers, puis brouillons créés par David.
 - **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
@@ -18,6 +19,10 @@ status: en cours
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [suites (1re spé)](../archive/wip/objectifs-1spe-suites-progress.md), dont les modèles « Suites arithmétiques » existent déjà.
+
+Scripts qui écrivent les modèles : `docs/wip/questions/objectifs-1gen-lineaire/` (`g1.py`, `g2.py`, `g3.py`, contrôle
+par `verifier.sh`). Noms des fichiers : ceux des paquets, sauf O17c → `O17a`, O17d → `O17b`, O20b → `O20a`,
+O20c → `O20b`, O21b → `O21a`.
 
 ## Relevé en prod (2026-12-29)
 

@@ -1,0 +1,278 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > coefficient directeur et ordonnée à l'origine",
+		"point": "1GEN-064"
+	},
+	"title": "Calculer le coefficient directeur d'une droite avec deux points",
+	"description": "Résultat entier, puis fractionnaire.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite $(AB)$ passe par les points $A({{xa}}\\,;{{ya}})$ et $B({{xb}}\\,;{{yb}})$.\n\nSon coefficient directeur est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-8..8"
+				},
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "dx",
+					"expression": "2..4"
+				},
+				{
+					"name": "dy",
+					"expression": "eval:m*dx"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dx/dy}}",
+							"label": "Quotient renversé",
+							"message": "C'est l'écart des ordonnées qu'on divise par l'écart des abscisses."
+						},
+						{
+							"answer": "{{eval:-dy/dx}}",
+							"label": "Signe",
+							"message": "Soustrais les coordonnées dans le même ordre en haut et en bas."
+						},
+						{
+							"answer": "{{dy}}",
+							"label": "Écart non divisé",
+							"message": "Divise l'écart des ordonnées par l'écart des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{yb}}-{{ya;()}} }{ {{xb}}-{{xa;()}} }=\\dfrac{ {{dy}} }{ {{dx}} }={{m}}$."
+				]
+			},
+			"hint": "De $A$ à $B$, de combien change l'ordonnée ? Et l'abscisse ?"
+		},
+		{
+			"statement": "La droite $(AB)$ passe par les points $A({{xa}}\\,;{{ya}})$ et $B({{xb}}\\,;{{yb}})$.\n\nSon coefficient directeur est $?$.",
+			"variables": [
+				{
+					"name": "xa",
+					"expression": "-5..5"
+				},
+				{
+					"name": "ya",
+					"expression": "-8..8"
+				},
+				{
+					"name": "dx",
+					"expression": "2..5"
+				},
+				{
+					"name": "dy",
+					"expression": "1..7;±"
+				},
+				{
+					"name": "xb",
+					"expression": "eval:xa+dx"
+				},
+				{
+					"name": "yb",
+					"expression": "eval:ya+dy"
+				}
+			],
+			"conditions": ["gcd(abs(dy),dx) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:dy/dx}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:dx/dy}}",
+							"label": "Quotient renversé",
+							"message": "C'est l'écart des ordonnées qu'on divise par l'écart des abscisses."
+						},
+						{
+							"answer": "{{eval:-dy/dx}}",
+							"label": "Signe",
+							"message": "Soustrais les coordonnées dans le même ordre en haut et en bas."
+						},
+						{
+							"answer": "{{dy}}",
+							"label": "Écart non divisé",
+							"message": "Divise l'écart des ordonnées par l'écart des abscisses."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$m=\\dfrac{y_B-y_A}{x_B-x_A}=\\dfrac{ {{yb}}-{{ya;()}} }{ {{xb}}-{{xa;()}} }=\\dfrac{ {{dy}} }{ {{dx}} }$."
+				]
+			},
+			"hint": "De $A$ à $B$, de combien change l'ordonnée ? Et l'abscisse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-1",
+				"ya": "4",
+				"m": "-3",
+				"dx": "2",
+				"dy": "-6",
+				"xb": "1",
+				"yb": "-2"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-1",
+				"ya": "4",
+				"m": "-3",
+				"dx": "2",
+				"dy": "-6",
+				"xb": "1",
+				"yb": "-2"
+			},
+			"answers": ["-\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart des ordonnées qu'on divise par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-1",
+				"ya": "4",
+				"m": "-3",
+				"dx": "2",
+				"dy": "-6",
+				"xb": "1",
+				"yb": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées dans le même ordre en haut et en bas."
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"xa": "-1",
+				"ya": "4",
+				"m": "-3",
+				"dx": "2",
+				"dy": "-6",
+				"xb": "1",
+				"yb": "-2"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise l'écart des ordonnées par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"dx": "3",
+				"dy": "-4",
+				"xb": "5",
+				"yb": "-5"
+			},
+			"answers": ["-\\frac{4}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient renversé",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"dx": "3",
+				"dy": "-4",
+				"xb": "5",
+				"yb": "-5"
+			},
+			"answers": ["-\\frac{3}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart des ordonnées qu'on divise par l'écart des abscisses."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"dx": "3",
+				"dy": "-4",
+				"xb": "5",
+				"yb": "-5"
+			},
+			"answers": ["\\frac{4}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustrais les coordonnées dans le même ordre en haut et en bas."
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"xa": "2",
+				"ya": "-1",
+				"dx": "3",
+				"dy": "-4",
+				"xb": "5",
+				"yb": "-5"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise l'écart des ordonnées par l'écart des abscisses."
+			}
+		}
+	]
+}

@@ -1,0 +1,241 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-021"
+	},
+	"title": "Trouver l'instant où un seuil est atteint",
+	"description": "Temps continu, valeur exacte.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une cuve contient ${{v}}~\\unit{L}$ d'eau. Elle se vide régulièrement de ${{r}}~\\unit{L}$ par minute.\n\nIl reste ${{s}}~\\unit{L}$ dans la cuve au bout de $?$ minutes exactement.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4|6|8|12"
+				},
+				{
+					"name": "q",
+					"expression": "5..15"
+				},
+				{
+					"name": "s",
+					"expression": "20..60"
+				},
+				{
+					"name": "v",
+					"expression": "eval:s+r*q+r/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+0.5;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Arrondi",
+							"message": "Le temps varie en continu : on n'arrondit pas à l'entier suivant."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Arrondi en dessous",
+							"message": "Le temps varie en continu : donne la valeur exacte."
+						},
+						{
+							"answer": "{{eval:v/r;d}}",
+							"label": "Cuve vide",
+							"message": "Tu as cherché quand la cuve est vide : il reste ${{s}}$ litres."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le volume au bout de $t$ minutes est ${{v}}-{{r}}t$.",
+					"${{v}}-{{r}}t={{s}}$ donne ${{r}}t={{eval:v-s}}$, donc $t=\\dfrac{ {{eval:v-s}} }{ {{r}} }={{eval:q+0.5;d}}$."
+				]
+			},
+			"hint": "Quelle quantité faut-il retirer ? À quelle vitesse ?"
+		},
+		{
+			"statement": "Un ballon est à ${{s}}~\\unit{m}$ d'altitude. Il monte régulièrement de ${{r}}~\\unit{m}$ par minute.\n\nIl atteint l'altitude de ${{v}}~\\unit{m}$ au bout de $?$ minutes exactement.",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "4|6|8|12"
+				},
+				{
+					"name": "q",
+					"expression": "5..15"
+				},
+				{
+					"name": "s",
+					"expression": "20..60"
+				},
+				{
+					"name": "v",
+					"expression": "eval:s+r*q+r/2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q+0.5;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q+1}}",
+							"label": "Arrondi",
+							"message": "Le temps varie en continu : on n'arrondit pas à l'entier suivant."
+						},
+						{
+							"answer": "{{q}}",
+							"label": "Arrondi en dessous",
+							"message": "Le temps varie en continu : donne la valeur exacte."
+						},
+						{
+							"answer": "{{eval:v/r;d}}",
+							"label": "Altitude de départ oubliée",
+							"message": "Le ballon ne part pas du sol : il est déjà à ${{s}}$ mètres."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'altitude au bout de $t$ minutes est ${{s}}+{{r}}t$.",
+					"${{s}}+{{r}}t={{v}}$ donne ${{r}}t={{eval:v-s}}$, donc $t=\\dfrac{ {{eval:v-s}} }{ {{r}} }={{eval:q+0.5;d}}$."
+				]
+			},
+			"hint": "Quelle quantité faut-il gagner ? À quelle vitesse ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "8",
+				"q": "7",
+				"s": "32",
+				"v": "92"
+			},
+			"answers": ["7.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi",
+			"variationIndex": 0,
+			"variables": {
+				"r": "8",
+				"q": "7",
+				"s": "32",
+				"v": "92"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le temps varie en continu : on n'arrondit pas à l'entier suivant."
+			}
+		},
+		{
+			"description": "Arrondi en dessous",
+			"variationIndex": 0,
+			"variables": {
+				"r": "8",
+				"q": "7",
+				"s": "32",
+				"v": "92"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le temps varie en continu : donne la valeur exacte."
+			}
+		},
+		{
+			"description": "Cuve vide",
+			"variationIndex": 0,
+			"variables": {
+				"r": "8",
+				"q": "7",
+				"s": "32",
+				"v": "92"
+			},
+			"answers": ["11.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as cherché quand la cuve est vide : il reste $32$ litres."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8",
+				"q": "7",
+				"s": "32",
+				"v": "92"
+			},
+			"answers": ["7.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Arrondi",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8",
+				"q": "7",
+				"s": "32",
+				"v": "92"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le temps varie en continu : on n'arrondit pas à l'entier suivant."
+			}
+		},
+		{
+			"description": "Arrondi en dessous",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8",
+				"q": "7",
+				"s": "32",
+				"v": "92"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le temps varie en continu : donne la valeur exacte."
+			}
+		},
+		{
+			"description": "Altitude de départ oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"r": "8",
+				"q": "7",
+				"s": "32",
+				"v": "92"
+			},
+			"answers": ["11.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le ballon ne part pas du sol : il est déjà à $32$ mètres."
+			}
+		}
+	]
+}

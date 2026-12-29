@@ -1,0 +1,185 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions affines > expression et droite",
+		"point": "1GEN-051"
+	},
+	"title": "Trouver l'expression d'une fonction affine à partir de sa droite",
+	"description": "Coefficient fractionnaire.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La droite ci-dessous représente une fonction affine $f$.\n\n```courbe\nx: -6 ; 6\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = ({{k}})/({{q}})*x+({{b}})   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Droite représentant f ; elle passe par (0 ; {{b}}) et ({{q}} ; {{eval:b+k}}).\n```\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..3"
+				},
+				{
+					"name": "k",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..4;±"
+				}
+			],
+			"conditions": ["gcd(abs(k),q) == 1", "abs(b+k) <= 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k<0|-}}\\frac{ {{eval:abs(k)}} }{ {{q}} }x{{b;+}}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{q}} }{ {{k}} }x{{b;+}}",
+							"label": "Fraction renversée",
+							"message": "Le coefficient directeur est la montée divisée par l'avancée."
+						},
+						{
+							"answer": "\\frac{ {{eval:-k}} }{ {{q}} }x{{b;+}}",
+							"label": "Signe",
+							"message": "Regarde si la droite monte ou descend."
+						},
+						{
+							"answer": "{{b}}x+\\frac{ {{k}} }{ {{q}} }",
+							"label": "Nombres échangés",
+							"message": "C'est le coefficient directeur qui multiplie $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La droite coupe l'axe des ordonnées au point d'ordonnée ${{b}}$ : l'ordonnée à l'origine est ${{b}}$.",
+					"Quand on avance de ${{q}}$, on {{if:k>0|monte|descend}} de ${{eval:abs(k)}}$ : le coefficient directeur est ${{if:k<0|-}}\\dfrac{ {{eval:abs(k)}} }{ {{q}} }$.",
+					"$f(x)={{if:k<0|-}}\\dfrac{ {{eval:abs(k)}} }{ {{q}} }x{{b;+}}$."
+				]
+			},
+			"hint": "Cherche deux points de la droite placés sur des nœuds du quadrillage."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"b": "1"
+			},
+			"answers": ["-\\frac{ 2 }{ 3 }x+1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"b": "1"
+			},
+			"answers": ["\\frac{ 3 }{ -2 }x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est la montée divisée par l'avancée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"b": "1"
+			},
+			"answers": ["\\frac{ 2 }{ 3 }x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la droite monte ou descend."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"k": "-2",
+				"b": "1"
+			},
+			"answers": ["1x+\\frac{ -2 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient directeur qui multiplie $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"k": "3",
+				"b": "-4"
+			},
+			"answers": ["\\frac{ 3 }{ 2 }x-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Fraction renversée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"k": "3",
+				"b": "-4"
+			},
+			"answers": ["\\frac{ 2 }{ 3 }x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient directeur est la montée divisée par l'avancée."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"k": "3",
+				"b": "-4"
+			},
+			"answers": ["\\frac{ -3 }{ 2 }x-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si la droite monte ou descend."
+			}
+		},
+		{
+			"description": "Nombres échangés",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"k": "3",
+				"b": "-4"
+			},
+			"answers": ["-4x+\\frac{ 3 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient directeur qui multiplie $x$."
+			}
+		}
+	]
+}

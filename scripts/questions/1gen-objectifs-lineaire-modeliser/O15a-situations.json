@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-017"
+	},
+	"title": "Repérer les évolutions linéaires parmi des situations",
+	"description": "Même quantité ajoutée, ou non.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les situations où l'évolution est linéaire.\n\n```choix\nplusieurs: oui\n- Chaque mois, on verse ${{eval:10*m}}~\\unit{€}$ sur un livret sans intérêts ; on note la somme sur le livret.\n- Une bougie raccourcit de ${{r}}~\\unit{mm}$ toutes les dix minutes ; on note sa hauteur.\n- Une ville gagne ${{t}}\\,\\%$ d'habitants chaque année ; on note sa population.\n- Une bactérie se divise en deux toutes les heures ; on note le nombre de bactéries.\n- Le côté d'un carré augmente de $1~\\unit{cm}$ par jour ; on note son aire.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Pourcentage",
+							"message": "Un pourcentage d'un nombre qui grandit donne un ajout de plus en plus grand."
+						},
+						{
+							"answer": "3",
+							"label": "Doublement",
+							"message": "On ajoute $1$, puis $2$, puis $4$ : la quantité ajoutée change."
+						},
+						{
+							"answer": "4",
+							"label": "Aire du carré",
+							"message": "Calcule l'aire pour des côtés de $1$, $2$ et $3$ centimètres : l'écart change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Livret : on ajoute ${{eval:10*m}}~\\unit{€}$ chaque mois. Bougie : on retire ${{r}}~\\unit{mm}$ toutes les dix minutes.",
+					"Dans les autres situations, la quantité ajoutée change à chaque étape."
+				]
+			},
+			"hint": "L'évolution est linéaire quand on ajoute toujours la même quantité pendant des durées égales."
+		},
+		{
+			"statement": "Coche les situations où l'évolution est linéaire.\n\n```choix\nplusieurs: oui\n- Un taxi facture ${{r}}~\\unit{€}$ au départ, puis $2~\\unit{€}$ par kilomètre ; on note le prix selon la distance.\n- Un réservoir perd ${{m}}~\\unit{L}$ par jour ; on note le volume d'eau qui reste.\n- Le prix d'un ordinateur baisse de ${{t}}\\,\\%$ chaque année ; on note son prix.\n- Une pierre tombe de $5~\\unit{m}$ la première seconde, de $15~\\unit{m}$ la deuxième, de $25~\\unit{m}$ la troisième ; on note la distance de chute.\n- Chaque jour, on mange la moitié du chocolat qui reste ; on note la masse restante.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				},
+				{
+					"name": "t",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Pourcentage",
+							"message": "Un pourcentage d'un prix qui baisse donne une baisse de plus en plus petite."
+						},
+						{
+							"answer": "3",
+							"label": "Chute",
+							"message": "La distance parcourue en une seconde change : $5$, puis $15$, puis $25$ mètres."
+						},
+						{
+							"answer": "4",
+							"label": "Moitié",
+							"message": "La moitié de ce qui reste est de plus en plus petite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Taxi : chaque kilomètre ajoute $2~\\unit{€}$. Réservoir : chaque jour retire ${{m}}~\\unit{L}$.",
+					"Dans les autres situations, la quantité ajoutée ou retirée change à chaque étape."
+				]
+			},
+			"hint": "L'évolution est linéaire quand on ajoute toujours la même quantité pendant des durées égales."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "4",
+				"t": "8"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "4",
+				"t": "8"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage d'un nombre qui grandit donne un ajout de plus en plus grand."
+			}
+		},
+		{
+			"description": "Doublement",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "4",
+				"t": "8"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute $1$, puis $2$, puis $4$ : la quantité ajoutée change."
+			}
+		},
+		{
+			"description": "Aire du carré",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"r": "4",
+				"t": "8"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'aire pour des côtés de $1$, $2$ et $3$ centimètres : l'écart change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"r": "4",
+				"t": "8"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"r": "4",
+				"t": "8"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage d'un prix qui baisse donne une baisse de plus en plus petite."
+			}
+		},
+		{
+			"description": "Chute",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"r": "4",
+				"t": "8"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance parcourue en une seconde change : $5$, puis $15$, puis $25$ mètres."
+			}
+		},
+		{
+			"description": "Moitié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"r": "4",
+				"t": "8"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La moitié de ce qui reste est de plus en plus petite."
+			}
+		}
+	]
+}

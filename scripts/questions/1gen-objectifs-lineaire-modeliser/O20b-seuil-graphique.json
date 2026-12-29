@@ -1,0 +1,349 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-021"
+	},
+	"title": "Lire un seuil sur un graphique",
+	"description": "Droite ou nuage de points.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La droite bleue représente une fonction affine $f$ ; la droite rouge en pointillés est à la hauteur ${{s}}$.\n\n```courbe\nx: -1 ; 9\ny: -1 ; 13\ngrille: 1 ; 1\nf(x) = {{a}}*x+{{b}}   bleu   nom=\\mathcal{C}_f\ng(x) = {{s}}   rouge   pointillé\ntaille: moyenne\ndescription: Droite représentant f et droite horizontale à la hauteur {{s}} ; elles se coupent au point ({{c}} ; {{s}}).\n```\n\n$f(x)\\geqslant {{s}}$ si et seulement si $x\\geqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a*c+b"
+				}
+			],
+			"conditions": ["s <= 11", "s != c", "b != c", "b != s", "s != c+1", "b != c+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"label": "Seuil recopié",
+							"message": "Tu as recopié le seuil : lis l'abscisse, pas l'ordonnée."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Valeur en 0",
+							"message": "Tu as lu la valeur en $0$ : cherche où le seuil est atteint."
+						},
+						{
+							"answer": "{{eval:c+1}}",
+							"label": "Une graduation de trop",
+							"message": "Au point d'intersection, le seuil est déjà atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux droites se coupent au point d'abscisse ${{c}}$.",
+					"La droite bleue monte : à partir de là, elle est au-dessus du seuil. $f(x)\\geqslant {{s}}$ pour $x\\geqslant {{c}}$."
+				]
+			},
+			"hint": "Repère le point d'intersection, puis lis son abscisse."
+		},
+		{
+			"statement": "La droite bleue représente une fonction affine $f$ ; la droite rouge en pointillés est à la hauteur ${{s}}$.\n\n```courbe\nx: -1 ; 9\ny: -1 ; 13\ngrille: 1 ; 1\nf(x) = -{{a}}*x+{{b}}   bleu   nom=\\mathcal{C}_f\ng(x) = {{s}}   rouge   pointillé\ntaille: moyenne\ndescription: Droite représentant f et droite horizontale à la hauteur {{s}} ; elles se coupent au point ({{c}} ; {{s}}).\n```\n\n$f(x)\\leqslant {{s}}$ si et seulement si $x\\geqslant ?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "7..12"
+				},
+				{
+					"name": "s",
+					"expression": "eval:b-a*c"
+				}
+			],
+			"conditions": ["s >= 1", "s != c", "b != c", "b != s", "s != c+1", "b != c+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"label": "Seuil recopié",
+							"message": "Tu as recopié le seuil : lis l'abscisse, pas l'ordonnée."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Valeur en 0",
+							"message": "Tu as lu la valeur en $0$ : cherche où le seuil est atteint."
+						},
+						{
+							"answer": "{{eval:c+1}}",
+							"label": "Une graduation de trop",
+							"message": "Au point d'intersection, le seuil est déjà atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux droites se coupent au point d'abscisse ${{c}}$.",
+					"La droite bleue descend : à partir de là, elle est au-dessous du seuil. $f(x)\\leqslant {{s}}$ pour $x\\geqslant {{c}}$."
+				]
+			},
+			"hint": "Repère le point d'intersection, puis lis son abscisse."
+		},
+		{
+			"statement": "Le nuage de points représente une suite arithmétique $u$ ; la droite rouge en pointillés est à la hauteur ${{s}}$.\n\n```courbe\nx: -1 ; 9\ny: -1 ; 13\ngrille: 1 ; 1\nu(n) = {{b}}+{{a}}*n pour n de 0 à 8   bleu\ng(x) = {{s}}   rouge   pointillé\ntaille: moyenne\ndescription: Nuage de points alignés, de (0 ; {{b}}) à (8 ; {{eval:b+8*a}}), et droite horizontale à la hauteur {{s}}.\n```\n\nLe plus petit entier $n$ tel que $u(n)>{{s}}$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "eval:a*c+b"
+				}
+			],
+			"conditions": ["s <= 11", "s != c", "s != c+1", "b != c", "b != c+1", "b != s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:c+1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Seuil atteint, pas dépassé",
+							"message": "Pour cet entier, $u(n)$ est égal au seuil : il ne le dépasse pas."
+						},
+						{
+							"answer": "{{s}}",
+							"label": "Seuil recopié",
+							"message": "Tu as recopié le seuil : lis l'abscisse, pas l'ordonnée."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "Valeur en 0",
+							"message": "Tu as lu la valeur en $0$ : cherche où le seuil est atteint."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le point d'abscisse ${{c}}$ est sur la droite rouge : $u({{c}})={{s}}$, le seuil n'est pas dépassé.",
+					"Le suivant est au-dessus : $u({{eval:c+1}})={{eval:s+a}}$. Le plus petit entier est ${{eval:c+1}}$."
+				]
+			},
+			"hint": "Cherche le premier point situé au-dessus de la droite rouge."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "5",
+				"b": "3",
+				"s": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "5",
+				"b": "3",
+				"s": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le seuil : lis l'abscisse, pas l'ordonnée."
+			}
+		},
+		{
+			"description": "Valeur en 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "5",
+				"b": "3",
+				"s": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la valeur en $0$ : cherche où le seuil est atteint."
+			}
+		},
+		{
+			"description": "Une graduation de trop",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"c": "5",
+				"b": "3",
+				"s": "8"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au point d'intersection, le seuil est déjà atteint."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "4",
+				"b": "10",
+				"s": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "4",
+				"b": "10",
+				"s": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le seuil : lis l'abscisse, pas l'ordonnée."
+			}
+		},
+		{
+			"description": "Valeur en 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "4",
+				"b": "10",
+				"s": "2"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la valeur en $0$ : cherche où le seuil est atteint."
+			}
+		},
+		{
+			"description": "Une graduation de trop",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "4",
+				"b": "10",
+				"s": "2"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au point d'intersection, le seuil est déjà atteint."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "5",
+				"b": "3",
+				"s": "8"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seuil atteint, pas dépassé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "5",
+				"b": "3",
+				"s": "8"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cet entier, $u\\left( n \\right)$ est égal au seuil : il ne le dépasse pas."
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "5",
+				"b": "3",
+				"s": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié le seuil : lis l'abscisse, pas l'ordonnée."
+			}
+		},
+		{
+			"description": "Valeur en 0",
+			"variationIndex": 2,
+			"variables": {
+				"a": "1",
+				"c": "5",
+				"b": "3",
+				"s": "8"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la valeur en $0$ : cherche où le seuil est atteint."
+			}
+		}
+	]
+}

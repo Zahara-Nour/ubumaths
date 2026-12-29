@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques",
+		"point": "1GEN-018"
+	},
+	"title": "Trouver un terme éloigné : cas 1",
+	"description": "Par la formule explicite.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est définie, pour tout entier naturel $n$, par $u(n)={{b}}{{r;+}}n$.\n\n$u({{k}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..40"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "12..40"
+				}
+			],
+			"conditions": [
+				"b+k*r != 0",
+				"b != r",
+				"b+r != 0",
+				"(b+r)*k != b-k*r",
+				"2*b != 0",
+				"abs(b) != abs(2*k*r)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+k*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-k*r}}",
+							"label": "Signe",
+							"message": "Garde le signe du nombre qui multiplie $n$."
+						},
+						{
+							"answer": "{{eval:(b+r)*k}}",
+							"label": "Priorité",
+							"message": "La multiplication se fait avant l'addition."
+						},
+						{
+							"answer": "{{eval:k*r}}",
+							"label": "Nombre seul oublié",
+							"message": "Tu as oublié le nombre ${{b}}$ de la formule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$u({{k}})={{b}}{{r;+}}\\times{{k}}={{eval:b+k*r}}$."]
+			},
+			"hint": "Remplace $n$ par ${{k}}$ dans la formule."
+		},
+		{
+			"statement": "La suite $u$ est définie, pour tout entier naturel $n$, par $u(n)={{r}}n+{{b}}$.\n\n$u({{k}})=?$",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2..40"
+				},
+				{
+					"name": "r",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "12..40"
+				}
+			],
+			"conditions": [
+				"b+k*r != 0",
+				"b != r",
+				"b+r != 0",
+				"(b+r)*k != b-k*r",
+				"2*b != 0",
+				"abs(b) != abs(2*k*r)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b+k*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b-k*r}}",
+							"label": "Signe",
+							"message": "Garde le signe du nombre qui multiplie $n$."
+						},
+						{
+							"answer": "{{eval:(b+r)*k}}",
+							"label": "Priorité",
+							"message": "La multiplication se fait avant l'addition."
+						},
+						{
+							"answer": "{{eval:k*r}}",
+							"label": "Nombre seul oublié",
+							"message": "Tu as oublié le nombre ${{b}}$ de la formule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$u({{k}})={{r}}\\times{{k}}+{{b}}={{eval:b+k*r}}$."]
+			},
+			"hint": "Remplace $n$ par ${{k}}$ dans la formule."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"r": "-3",
+				"k": "20"
+			},
+			"answers": ["-53"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"r": "-3",
+				"k": "20"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du nombre qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Priorité",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"r": "-3",
+				"k": "20"
+			},
+			"answers": ["80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Nombre seul oublié",
+			"variationIndex": 0,
+			"variables": {
+				"b": "7",
+				"r": "-3",
+				"k": "20"
+			},
+			"answers": ["-60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre $7$ de la formule."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"r": "4",
+				"k": "15"
+			},
+			"answers": ["65"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"r": "4",
+				"k": "15"
+			},
+			"answers": ["-55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde le signe du nombre qui multiplie $n$."
+			}
+		},
+		{
+			"description": "Priorité",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"r": "4",
+				"k": "15"
+			},
+			"answers": ["135"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication se fait avant l'addition."
+			}
+		},
+		{
+			"description": "Nombre seul oublié",
+			"variationIndex": 1,
+			"variables": {
+				"b": "5",
+				"r": "4",
+				"k": "15"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre $5$ de la formule."
+			}
+		}
+	]
+}

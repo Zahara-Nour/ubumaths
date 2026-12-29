@@ -1,0 +1,105 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1GEN-017"
+	},
+	"title": "Choisir entre une suite arithmétique et une fonction affine",
+	"description": "Quatre situations à associer.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Associe chaque situation au modèle qui convient le mieux.\n\n```associer\ngeste: étiquettes\n- Chaque semaine, Léa colle ${{m}}$ photos dans un album ; on note le nombre de photos. -> suite arithmétique\n- On remplit une baignoire à débit constant ; on note la hauteur d'eau selon le temps. -> fonction affine\n- Chaque année, un site gagne ${{t}}\\,\\%$ d'abonnés ; on note le nombre d'abonnés. -> ni l'une ni l'autre\n- Un train roule à vitesse constante ; on note la distance parcourue selon le temps. -> fonction affine\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..12"
+				},
+				{
+					"name": "t",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Photos : on ajoute ${{m}}$ une fois par semaine. C'est une suite arithmétique.",
+					"Baignoire et train : la hausse est régulière et le temps prend toutes les valeurs. C'est une fonction affine.",
+					"Abonnés : un pourcentage donne un ajout de plus en plus grand. Ce n'est ni l'une ni l'autre."
+				]
+			},
+			"hint": "Ajoute-t-on toujours la même quantité ? Si oui, est-ce étape par étape, ou à tout instant ?"
+		},
+		{
+			"statement": "Associe chaque situation au modèle qui convient le mieux.\n\n```associer\ngeste: étiquettes\n- Un loyer augmente de ${{m}}~\\unit{€}$ chaque 1er janvier ; on note le loyer de chaque année. -> suite arithmétique\n- On vend des cerises au poids, plus un prix fixe de livraison ; on note le prix selon la masse. -> fonction affine\n- Chaque jour, Zoé fait $2$ pompes de plus que la veille ; on note le nombre de pompes du jour. -> suite arithmétique\n- Une feuille est pliée en deux, encore et encore ; on note le nombre d'épaisseurs. -> ni l'une ni l'autre\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Loyer et pompes : une valeur par année ou par jour. C'est une suite arithmétique.",
+					"Cerises : la masse prend toutes les valeurs. C'est une fonction affine.",
+					"Feuille : le nombre d'épaisseurs double à chaque pli. Ce n'est ni l'une ni l'autre."
+				]
+			},
+			"hint": "Ajoute-t-on toujours la même quantité ? Si oui, est-ce étape par étape, ou à tout instant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"t": "5"
+			},
+			"answers": ["2", "0", "1", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "modèles échangés",
+			"variationIndex": 0,
+			"variables": {
+				"m": "8",
+				"t": "5"
+			},
+			"answers": ["0", "2", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8"
+			},
+			"answers": ["2", "0", "2", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "modèles échangés",
+			"variationIndex": 1,
+			"variables": {
+				"m": "8"
+			},
+			"answers": ["0", "2", "0", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
