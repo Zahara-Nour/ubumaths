@@ -1,0 +1,11 @@
+{
+	"Une longueur est positive. Ici l'arc passe par $I$ : ajoute un tour, $2\\pi$.": "Une longueur est positive. Ici l'arc passe par $I$ : ajoute un tour, $2 \\pi$.",
+	"Leur différence n'est pas un nombre entier de tours, c'est-à-dire un multiple de $2\\pi$.": "Leur différence n'est pas un nombre entier de tours, c'est-à-dire un multiple de $2 \\pi$.",
+	"C'est le point diamétralement opposé : on ajoute ou on retire des multiples de $2\\pi$, pas de $\\pi$.": "C'est le point diamétralement opposé : on ajoute ou on retire des multiples de $2 \\pi$, pas de $\\pi$.",
+	"La longueur d'un tour est $2\\pi R$, pas $\\pi R$.": "La longueur d'un tour est $2 \\pi R$, pas $\\pi R$.",
+	"En un tour, le point parcourt toute la longueur du cercle, $2\\pi R$, pas le rayon.": "En un tour, le point parcourt toute la longueur du cercle, $2 \\pi R$, pas le rayon.",
+	"$\\pi R^2$ est l'aire du disque : ici, il faut la longueur du cercle, $2\\pi R$.": "$\\pi R^2$ est l'aire du disque : ici, il faut la longueur du cercle, $2 \\pi R$.",
+	"Tu as divisé par le rayon : divise par la longueur d'un tour, $2\\pi R$.": "Tu as divisé par le rayon : divise par la longueur d'un tour, $2 \\pi R$.",
+	"$[AC]$ est l'hypoténuse, le plus grand côté : on doit trouver une longueur plus petite que $8$ cm.": "$\\left[ AC \\right]$ est l'hypoténuse, le plus grand côté : on doit trouver une longueur plus petite que $8$ cm.",
+	"$[AC]$ est l'hypoténuse, le plus grand côté : on doit trouver une longueur plus grande que $6$ cm.": "$\\left[ AC \\right]$ est l'hypoténuse, le plus grand côté : on doit trouver une longueur plus grande que $6$ cm."
+}
