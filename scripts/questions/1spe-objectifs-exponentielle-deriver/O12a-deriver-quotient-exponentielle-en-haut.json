@@ -55,7 +55,7 @@
 			"correction": {
 				"steps": [
 					"$u(x)={{k}}\\mathrm{e}^{ x }$ et $v(x)={{a}}x{{b;+}}$ : $u'(x)={{k}}\\mathrm{e}^{ x }$ et $v'(x)={{a}}$.",
-					"$u'(x)v(x)-u(x)v'(x)={{k}}\\mathrm{e}^{ x }({{a}}x{{b;+}})-{{eval:a*k}}\\mathrm{e}^{ x }={{k}}({{a}}x{{eval:b-a;+}})\\mathrm{e}^{ x }$.",
+					"$u'(x)v(x)-u(x)v'(x)={{k}}\\mathrm{e}^{ x }({{a}}x{{b;+}})-{{eval:a*k}}\\mathrm{e}^{ x }$.",
 					"$f'(x)=\\dfrac{ {{k}}({{a}}x{{eval:b-a;+}})\\mathrm{e}^{ x } }{ ({{a}}x{{b;+}})^2 }$."
 				]
 			},

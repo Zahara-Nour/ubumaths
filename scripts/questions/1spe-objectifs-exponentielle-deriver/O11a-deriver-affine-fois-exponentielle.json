@@ -99,7 +99,8 @@
 			"correction": {
 				"steps": [
 					"$u(x)={{b}}-{{a}}x$ et $v(x)=\\mathrm{e}^{ x }$ : $u'(x)=-{{a}}$ et $v'(x)=\\mathrm{e}^{ x }$.",
-					"$f'(x)=-{{a}}\\mathrm{e}^{ x }+({{b}}-{{a}}x)\\mathrm{e}^{ x }=({{eval:b-a}}-{{a}}x)\\mathrm{e}^{ x }$."
+					"$f'(x)=-{{a}}\\mathrm{e}^{ x }+({{b}}-{{a}}x)\\mathrm{e}^{ x }$.",
+					"$f'(x)=({{eval:b-a}}-{{a}}x)\\mathrm{e}^{ x }$."
 				]
 			},
 			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\mathrm{e}^{ x }$."
@@ -142,7 +143,8 @@
 			"correction": {
 				"steps": [
 					"$u(x)={{a}}x$ et $v(x)=\\mathrm{e}^{ {{k}}x }$ : $u'(x)={{a}}$ et $v'(x)={{k}}\\mathrm{e}^{ {{k}}x }$.",
-					"$f'(x)={{a}}\\mathrm{e}^{ {{k}}x }+{{a}}x\\times{{k;()}}\\mathrm{e}^{ {{k}}x }=({{eval:a*k}}x{{a;+}})\\mathrm{e}^{ {{k}}x }$."
+					"$f'(x)={{a}}\\mathrm{e}^{ {{k}}x }+{{a}}x\\times{{k;()}}\\mathrm{e}^{ {{k}}x }$.",
+					"$f'(x)=({{eval:a*k}}x{{a;+}})\\mathrm{e}^{ {{k}}x }$."
 				]
 			},
 			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\mathrm{e}^{ {{k}}x }$."

@@ -84,7 +84,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$C'(t)={{a}}\\mathrm{e}^{ -{{eval:1/d;d}}t }+{{a}}t\\times\\left(-{{eval:1/d;d}}\\right)\\mathrm{e}^{ -{{eval:1/d;d}}t }={{a}}\\left(1-{{eval:1/d;d}}t\\right)\\mathrm{e}^{ -{{eval:1/d;d}}t }$.",
+					"$C'(t)={{a}}\\mathrm{e}^{ -{{eval:1/d;d}}t }+{{a}}t\\times\\left(-{{eval:1/d;d}}\\right)\\mathrm{e}^{ -{{eval:1/d;d}}t }$.",
+					"$C'(t)={{a}}\\left(1-{{eval:1/d;d}}t\\right)\\mathrm{e}^{ -{{eval:1/d;d}}t }$.",
 					"$C'(t)$ a le signe de $1-{{eval:1/d;d}}t$ : positif avant ${{d}}$, négatif après. Le maximum est atteint pour $t={{d}}$.",
 					"$C({{d}})={{a}}\\times {{d}}\\mathrm{e}^{ -1 }\\approx {{eval:a*d*exp(-1);a1}}$."
 				]

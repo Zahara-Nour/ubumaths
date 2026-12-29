@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Fonction exponentielle » (1re spé)
 date: 2026-12-29
-status: en cours, étape 3 (modèles à écrire)
+status: en cours, étape 3 (62 modèles écrits, brouillons à créer)
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène explosif : la fonction exponentielle » (1re spé)
@@ -10,11 +10,15 @@ status: en cours, étape 3 (modèles à écrire)
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étape 1, liste de 25 objectifs **validée** le 2026-12-29 ; étape 2 (paquets) en cours.
-- **Prochaine action** : écrire les 62 modèles, groupe par groupe (étape 3), en commençant par « Calculer avec l’exponentielle ».
-- **En attente de David** : rien.
+- **État** : étapes 1 et 2 validées ; étape 3, les **62 modèles sont écrits** (`scripts/questions/1spe-objectifs-exponentielle-*`,
+  13 + 13 + 12 + 9 + 15), specs vertes, simulation « 62 à créer », les 183 variations vues au format iPhone en base locale.
+- **Prochaine action** : une fois les brouillons créés (ids écrits dans les fichiers), commiter les ids, écrire la migration
+  de rangement (nœud + point), PR, puis relecture dans `/dev/modeles`.
+- **En attente de David** : lancer la création des 62 brouillons en prod (`create-questions.ts --publier`).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
+- **Générateurs** : `docs/wip/questions/objectifs-1spe-exponentielle/g1.py` à `g5.py` réécrivent les fichiers **sans** `id` :
+  ne plus les relancer après la création des brouillons.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).

@@ -112,7 +112,7 @@ M(D,'O25a-etude-guidee-concentration',"Étudier une concentration pas à pas","D
   [B('{{a}}(1-'+kk+'t)'+Et,('-{{eval:a/d;d}}'+Et,'Produit des dérivées',"C'est un produit : $(uv)'=u'v+uv'$."),('{{a}}(1+'+kk+'t)'+Et,'Signe',"La dérivée de $"+Et+"$ est $-"+kk+Et+"$."),('{{a}}(1-t)'+Et,'Coefficient oublié',"La dérivée de $"+Et+"$ est $-"+kk+Et+"$ : n'oublie pas $"+kk+"$.")),
    B('{{d}}',(kk,'Inverse',"$1-"+kk+"t=0$ donne $t=\\dfrac{1}{ "+kk+" }={{d}}$."),('0','Départ',"Pour $t=0$, la concentration est nulle : c'est sa plus petite valeur.")),
    BA(1,'a*d*exp(-1)',('a*d','Exponentielle oubliée',"N'oublie pas le facteur $"+ex('-1')+"$."),('a*d*exp(1)','Signe',"Pour $t={{d}}$, l'exposant vaut $-1$, pas $1$."))],
-  ["$C'(t)={{a}}"+Et+"+{{a}}t\\times\\left(-"+kk+"\\right)"+Et+"={{a}}\\left(1-"+kk+"t\\right)"+Et+"$.","$C'(t)$ a le signe de $1-"+kk+"t$ : positif avant ${{d}}$, négatif après. Le maximum est atteint pour $t={{d}}$.","$C({{d}})={{a}}\\times {{d}}"+ex('-1')+"\\approx "+A('a*d*exp(-1)',1)+"$."],
+  ["$C'(t)={{a}}"+Et+"+{{a}}t\\times\\left(-"+kk+"\\right)"+Et+"$.","$C'(t)={{a}}\\left(1-"+kk+"t\\right)"+Et+"$.","$C'(t)$ a le signe de $1-"+kk+"t$ : positif avant ${{d}}$, négatif après. Le maximum est atteint pour $t={{d}}$.","$C({{d}})={{a}}\\times {{d}}"+ex('-1')+"\\approx "+A('a*d*exp(-1)',1)+"$."],
   "Dérive le produit et factorise par l'exponentielle, qui est toujours positive : le signe de $C'(t)$ est celui de l'autre facteur.",{'a':6,'d':4})],LIBRE)
 T25="Résoudre un problème avec une exponentielle : cas %d"
 H25="Dérive la fonction, cherche où la dérivée change de signe, puis calcule l'image."

@@ -95,7 +95,8 @@
 			"correction": {
 				"steps": [
 					"$u(x)=x^2{{c;+}}$ et $v(x)=\\mathrm{e}^{ x }$ : $u'(x)=2x$ et $v'(x)=\\mathrm{e}^{ x }$.",
-					"$f'(x)=2x\\mathrm{e}^{ x }+(x^2{{c;+}})\\mathrm{e}^{ x }=(x^2+2x{{c;+}})\\mathrm{e}^{ x }$."
+					"$f'(x)=2x\\mathrm{e}^{ x }+(x^2{{c;+}})\\mathrm{e}^{ x }$.",
+					"$f'(x)=(x^2+2x{{c;+}})\\mathrm{e}^{ x }$."
 				]
 			},
 			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\mathrm{e}^{ x }$."
@@ -134,7 +135,8 @@
 			"correction": {
 				"steps": [
 					"$u(x)=x^2{{b;+}}x$ et $v(x)=\\mathrm{e}^{ x }$ : $u'(x)=2x{{b;+}}$ et $v'(x)=\\mathrm{e}^{ x }$.",
-					"$f'(x)=(2x{{b;+}})\\mathrm{e}^{ x }+(x^2{{b;+}}x)\\mathrm{e}^{ x }=(x^2{{eval:b+2;+}}x{{b;+}})\\mathrm{e}^{ x }$."
+					"$f'(x)=(2x{{b;+}})\\mathrm{e}^{ x }+(x^2{{b;+}}x)\\mathrm{e}^{ x }$.",
+					"$f'(x)=(x^2{{eval:b+2;+}}x{{b;+}})\\mathrm{e}^{ x }$."
 				]
 			},
 			"hint": "C'est un produit : $(uv)'=u'v+uv'$, avec $v(x)=\\mathrm{e}^{ x }$."
