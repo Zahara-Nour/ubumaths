@@ -74,8 +74,8 @@ T28 = 'Exprimer une grandeur en fonction des autres : cas %d'
 M28 = {'noeud': LITTERAL + ' > isoler une variable', 'delay': 60}
 
 
-def isoler(formule, lettre, autres, attendu, erreurs, etapes, hint, detail=''):
-    return question('On donne la formule $%s$%s. Exprime $%s$ en fonction de %s.\n\n$%s=?$' % (formule, detail, lettre, autres, lettre), attendu, erreurs, [], etapes, hint, (), U)
+def isoler(formule, lettre, autres, attendu, erreurs, etapes, hint, detail='', consigne=''):
+    return question('On donne la formule $%s$%s. Exprime $%s$ en fonction de %s%s.\n\n$%s=?$' % (formule, detail, lettre, autres, consigne, lettre), attendu, erreurs, [], etapes, hint, (), U)
 
 
 NULS = ' (toutes les grandeurs sont non nulles)'
@@ -92,10 +92,12 @@ modele('O28c-somme-et-produit', T28 % 3, 'Dans une somme multipliée ou divisée
        [isoler('P=2(a+b)', 'b', '$P$ et $a$', '\\frac{P}{2}-a', [('P-2a', 'Division oubliée', 'Il reste à diviser par deux.'), ('\\frac{P-a}{2}', 'Mauvais ordre', 'Divise d\'abord les deux membres par deux, puis soustrais.')], ['On divise les deux membres par $2$ : $\\dfrac{P}{2}=a+b$.', 'On soustrait $a$ : $b=\\dfrac{P}{2}-a$.'], HS),
         isoler('m=\\dfrac{a+b}{2}', 'b', '$m$ et $a$', '2m-a', [('2m+a', 'Erreur de signe', 'Pour défaire une addition, on soustrait.'), ('2(m-a)', 'Mauvais ordre', 'Multiplie d\'abord les deux membres par deux, puis soustrais.')], ['On multiplie les deux membres par $2$ : $2m=a+b$.', 'On soustrait $a$ : $b=2m-a$.'], HS)], [{}, {}], **M28)
 HC = 'Isole d\'abord le carré. Ensuite, quel nombre positif a ce carré ?'
+UNE = ', avec une seule racine carrée'
+DEUX = ('Deux racines', 'C\'est égal, mais on demande une seule racine carrée : elle porte sur tout le quotient.')
 RO = ('Racine oubliée', 'Tu as trouvé le carré de la grandeur : il reste à prendre la racine carrée.')
 modele('O28d-carre', T28 % 4, 'Dans un carré.', '2-273',
-       [isoler('S=\\pi r^2', 'r', '$S$', '\\sqrt{\\frac{S}{\\pi}}', [('\\frac{S}{\\pi}', *RO), ('\\frac{\\sqrt{S}}{\\pi}', 'Racine du numérateur seul', 'La racine carrée porte sur tout le quotient.')], ['On divise par $\\pi$ : $r^2=\\dfrac{S}{\\pi}$.', '$r$ est positif : $r=\\sqrt{\\dfrac{S}{\\pi}}$.'], HC, ', où $r$ est positif'),
-        isoler('A=6c^2', 'c', '$A$', '\\sqrt{\\frac{A}{6}}', [('\\frac{A}{6}', *RO), ('\\frac{\\sqrt{A}}{6}', 'Racine du numérateur seul', 'La racine carrée porte sur tout le quotient.')], ['On divise par $6$ : $c^2=\\dfrac{A}{6}$.', '$c$ est positif : $c=\\sqrt{\\dfrac{A}{6}}$.'], HC, ', où $c$ est positif')], [{}, {}], options={'answerAssumptions': {'S': 'positive', 'A': 'positive'}}, **M28)
+       [isoler('S=\\pi r^2', 'r', '$S$', '\\sqrt{\\frac{S}{\\pi}}', [('\\frac{S}{\\pi}', *RO), ('\\frac{\\sqrt{S}}{\\sqrt{\\pi}}', *DEUX), ('\\frac{\\sqrt{S}}{\\pi}', 'Racine du numérateur seul', 'La racine carrée porte sur tout le quotient.')], ['On divise par $\\pi$ : $r^2=\\dfrac{S}{\\pi}$.', '$r$ est positif : $r=\\sqrt{\\dfrac{S}{\\pi}}$.'], HC, ', où $r$ est positif', UNE),
+        isoler('A=6c^2', 'c', '$A$', '\\sqrt{\\frac{A}{6}}', [('\\frac{A}{6}', *RO), ('\\frac{\\sqrt{A}}{\\sqrt{6}}', *DEUX), ('\\frac{\\sqrt{A}}{6}', 'Racine du numérateur seul', 'La racine carrée porte sur tout le quotient.')], ['On divise par $6$ : $c^2=\\dfrac{A}{6}$.', '$c$ est positif : $c=\\sqrt{\\dfrac{A}{6}}$.'], HC, ', où $c$ est positif', UNE)], [{}, {}], **M28)
 
 # --- Objectif 29 : y en fonction de x ----------------------------------------------------------------------------------------------------------------
 T29 = 'Exprimer $y$ en fonction de $x$ : cas %d'
