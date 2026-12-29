@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.191.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.190.0...v0.191.0) (2026-12-29)
+
+### ✨ Features
+
+- **objectifs:** fichier des 18 objectifs de trigonométrie (1re spé) ([a5b3615](https://github.com/Zahara-Nour/ubumaths/commit/a5b3615af20ee2040479f8f7795ab6439145ffad))
+
 ## [0.190.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.189.0...v0.190.0) (2026-12-29)
 
 ### ✨ Features
