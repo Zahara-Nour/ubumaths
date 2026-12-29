@@ -68,7 +68,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 
 ### Plusieurs sessions à la fois
 
-- Trois au plus. Questions à David : **une par message**, en commençant par le nom du chapitre ; `pnpm prevenir question`.
+- Six au plus, tous niveaux confondus. Questions à David : **une par message**, en commençant par le nom du chapitre ; `pnpm prevenir question`.
 - **Un modèle de questions sert à plusieurs chapitres** : ne jamais modifier un modèle publié sans regarder si le
   chapitre d'une autre session s'en sert (lots « pris » du tableau).
 - `db:migrate` pousse **toutes** les migrations en attente : celle d'une autre session attend → s'arrêter et le dire.

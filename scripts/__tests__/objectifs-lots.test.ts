@@ -33,6 +33,9 @@ const ANNEE = [
 	'| `1spe-derivation` | 1_SPE | C |  |  |',
 	'| `1spe-trigonometrie` | 1_SPE | D |  |  |',
 	'| `1spe-produit-scalaire` | 1_SPE | E |  |  |',
+	'| `1spe-exponentielle` | 1_SPE | H |  |  |',
+	'| `1spe-variables-aleatoires` | 1_SPE | I |  |  |',
+	'| `1spe-geometrie-reperee` | 1_SPE | J |  |  |',
 	'| `4e-relatifs` | 4 | F |  |  |'
 ];
 const noms = (texte: string, ...args: string[]) =>
@@ -51,11 +54,14 @@ describe('choix par niveau', () => {
 		expect(noms(apres, 'reserver', '1spe')).toEqual(['1spe-derivation']);
 	});
 
-	it('lancer <niveau> : trois chapitres au plus, sans déborder sur un autre niveau', () => {
+	it('lancer <niveau> : six chapitres au plus (David, 2026-12-29), sans déborder sur un autre niveau', () => {
 		expect(noms(fichier(ANNEE), 'lancer', '1spe')).toEqual([
 			'1spe-suites',
 			'1spe-derivation',
-			'1spe-trigonometrie'
+			'1spe-trigonometrie',
+			'1spe-produit-scalaire',
+			'1spe-exponentielle',
+			'1spe-variables-aleatoires'
 		]);
 		expect(noms(fichier(ANNEE), 'lancer', '4e')).toEqual(['4e-relatifs']);
 	});
@@ -69,10 +75,10 @@ describe('choix par niveau', () => {
 					(_, i) => `| \`3e-c${i}\` | 3 | G | objectifs-3e-c${i} (2026-12-28) |  |`
 				)
 			]);
-		expect(noms(pris(2), 'lancer', '1spe')).toEqual(['1spe-suites']);
-		const plein = choisir(lireLots(pris(3)), parseArgs(['reserver', '1spe']));
+		expect(noms(pris(5), 'lancer', '1spe')).toEqual(['1spe-suites']);
+		const plein = choisir(lireLots(pris(6)), parseArgs(['reserver', '1spe']));
 		expect(plein.pris).toEqual([]);
-		expect(plein.refus[0].raison).toContain('3 en cours (3e-c0');
+		expect(plein.refus[0].raison).toContain('6 en cours (3e-c0');
 	});
 
 	it('dit quand un niveau est fini', () => {
