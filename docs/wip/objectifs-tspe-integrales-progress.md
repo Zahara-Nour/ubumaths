@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets du groupe 1 validés ; proposer ceux du groupe 2 (étape 2).
-- **En attente de David** : rien.
+- **Prochaine action** : paquets du groupe 1 validés, ceux du groupe 2 proposés ; ensuite le groupe 3 (étape 2).
+- **En attente de David** : la validation des paquets du groupe 2, « Calculer une intégrale avec une primitive ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -136,3 +136,26 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 
 `6ed907d7`, `a32e6d38` et `affbbde3` servent aussi à des séries de Tle complémentaires : repris tels quels. Écarté : `2378be0c`,
 questions de cours.
+
+**Calculer une intégrale avec une primitive : proposé le 2026-12-29, à valider.** 9 modèles à créer, 18 en tout. Valeur exacte
+demandée partout.
+
+5. Calculer l'intégrale d'un polynôme
+   - M'entraîner : `cbf68747` (F donnée, calculer F(b) − F(a)) ; et le modèle neuf de « Me tester ».
+   - Me tester, à créer : polynôme de degré 2 ou 3, borne du bas négative (l'erreur : le signe de F(a)).
+6. Calculer l'intégrale d'une fonction qui contient 1/x, 1/xⁿ ou 1/√x
+   - M'entraîner : les trois modèles neufs de « Me tester », avec le coup de pouce.
+   - Me tester, à créer, chacun dans une somme : a/x (l'erreur : ln 1 pris égal à 1) ; a/xⁿ avec n ≥ 2 (le signe) ; a/√x (le
+     facteur 2).
+7. Calculer l'intégrale d'une fonction qui contient eˣ, sin x ou cos x
+   - M'entraîner : `1093da29` ; et le modèle neuf « eˣ ».
+   - Me tester, à créer : a eˣ + bx + c, borne du bas 0 (l'erreur : e⁰ pris égal à 0) ; a cos x + b sin x (le signe de la
+     primitive de sin x, et cos 0).
+8. Calculer l'intégrale d'une fonction composée
+   - M'entraîner : `b52c53d8`.
+   - Me tester, à créer, facteur à ajuster : u′eᵘ, comme xe^(x²) ; u′/u, comme x/(x² + 1) ; u′uⁿ ou u′/u², comme
+     x(x² + 1)³.
+
+`cbf68747` n'a que le niveau Tle complémentaires (déjà dans des séries du chapitre) ; `b52c53d8` a les deux, `1093da29` n'a que la
+Tle spé. Tous repris tels quels. `b52c53d8` mêle les formes (v0 et v5 : polynômes, v2 : a/x, v1, v3, v4 et v6 : composées) : il ne
+sert qu'à l'objectif 8. Développer un produit avant d'intégrer est déjà testé au chapitre des équations différentielles.
