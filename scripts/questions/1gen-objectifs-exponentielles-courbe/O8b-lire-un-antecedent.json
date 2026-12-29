@@ -40,15 +40,15 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:round(100*(ln(y/k)/ln(a)))/100;d}}",
+					"expectedAnswer": "{{eval:round(10*(ln(y/k)/ln(a)))/10;d}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(y))/100;d}}",
+							"answer": "{{eval:round(10*(y))/10;d}}",
 							"label": "Ordonnée recopiée",
 							"message": "C'est la quantité, lue sur l'axe vertical : on demande la durée."
 						},
 						{
-							"answer": "{{eval:round(100*(2*ln(y/k)/ln(a)))/100;d}}",
+							"answer": "{{eval:round(10*(2*ln(y/k)/ln(a)))/10;d}}",
 							"label": "Graduations comptées",
 							"message": "Sur l'axe des abscisses, une graduation vaut une demi-heure."
 						}
@@ -94,15 +94,15 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:round(100*(ln(y/k)/ln(a)))/100;d}}",
+					"expectedAnswer": "{{eval:round(10*(ln(y/k)/ln(a)))/10;d}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(y))/100;d}}",
+							"answer": "{{eval:round(10*(y))/10;d}}",
 							"label": "Ordonnée recopiée",
 							"message": "C'est la quantité, lue sur l'axe vertical : on demande la durée."
 						},
 						{
-							"answer": "{{eval:round(100*(2*ln(y/k)/ln(a)))/100;d}}",
+							"answer": "{{eval:round(10*(2*ln(y/k)/ln(a)))/10;d}}",
 							"label": "Graduations comptées",
 							"message": "Sur l'axe des abscisses, une graduation vaut une demi-heure."
 						}
@@ -132,7 +132,7 @@
 				"a": "1.5",
 				"y": "8"
 			},
-			"answers": ["5.13"],
+			"answers": ["5.1"],
 			"expected": {
 				"status": "correct"
 			}
@@ -159,7 +159,7 @@
 				"a": "1.5",
 				"y": "8"
 			},
-			"answers": ["10.26"],
+			"answers": ["10.3"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-heure."
@@ -173,7 +173,7 @@
 				"a": "0.7",
 				"y": "5"
 			},
-			"answers": ["3.26"],
+			"answers": ["3.3"],
 			"expected": {
 				"status": "correct"
 			}
@@ -200,7 +200,7 @@
 				"a": "0.7",
 				"y": "5"
 			},
-			"answers": ["6.52"],
+			"answers": ["6.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-heure."

@@ -56,7 +56,7 @@
 			"hint": "Combien d'évolutions mensuelles y a-t-il en un an ? Par combien multiplie-t-on à chaque fois ?"
 		},
 		{
-			"statement": "Les ventes d'un jeu baissent de ${{c}}\\,\\%$ par mois.\n\nLe taux annuel équivalent est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
+			"statement": "Les ventes d'un jeu baissent de ${{c}}\\,\\%$ par mois.\n\nLe taux annuel équivalent est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
 			"variables": [
 				{
 					"name": "c",

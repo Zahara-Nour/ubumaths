@@ -8,9 +8,10 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; liste de 19 objectifs et paquets des 4 groupes validés. Rien d'écrit en prod.
-- **Prochaine action** : écrire les 33 modèles, un dossier `scripts/questions/1gen-objectifs-exponentielles-<groupe>/` par groupe.
-- **En attente de David** : rien.
+- **État** : étape 3 ; liste et paquets validés, les 33 modèles neufs sont écrits et vérifiés. Rien d'écrit en prod.
+- **Prochaine action** : brouillons créés → commiter les ids, migration de rangement, PR, relecture dans `/dev/modeles`.
+- **En attente de David** : créer les 33 brouillons en prod (`create-questions --publier` sur les quatre dossiers
+  `scripts/questions/1gen-objectifs-exponentielles-*`, chemin absolu de ce worktree).
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-exponentielles`, branche `feat/objectifs-1gen-exponentielles`.
@@ -168,3 +169,13 @@ Sans `1_GEN` : `84f9823c` (1re spé, sur une suite géométrique, déjà pris pa
 
 Tous les modèles repris ont déjà `1_GEN`. `6c83bcee` contient aussi « linéaire ou exponentielle » (chapitre des suites
 géométriques), `1a82af47` une variation sur un nuage de suite. Les modèles de 1re spé sont écartés (nombre e).
+
+## Étape 3 : les modèles neufs (2026-12-29)
+
+- Générateur : `docs/wip/questions/objectifs-1gen-exponentielles/` (`g1.py` à `g4.py`, `commun.py`, `verifier.sh`). Dossiers :
+  `…-exposants` (10), `…-courbe` (8), `…-taux` (7), `…-modeliser` (8).
+- Specs vertes pour les 33, sonde des courbes à 0 problème, simulation de création sans refus.
+- À l'écran (base locale, format téléphone, Chrome) : les 74 variations, énoncé ; 67 corrections. Non joués au doigt : placer
+  des points (O7a), relier (O9a), étiquettes (O15a) ; leurs corrections n'ont été lues qu'en texte.
+- Corrigé après lecture : `1/n` en exposant devenait une grande fraction (écrire `1{/}n`), « 1 × 3ˣ » écarté, lectures
+  graphiques données au dixième.

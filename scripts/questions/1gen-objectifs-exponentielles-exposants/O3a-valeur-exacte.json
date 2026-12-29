@@ -20,7 +20,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$${{b}}^{1/{{n}} }=?$$",
+			"statement": "$${{b}}^{1{/}{{n}} }=?$$",
 			"variables": [
 				{
 					"name": "r",
@@ -61,13 +61,13 @@
 			"correction": {
 				"steps": [
 					"On cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$.",
-					"${{r}}^{ {{n}} }={{b}}$, donc ${{b}}^{1/{{n}} }={{r}}$."
+					"${{r}}^{ {{n}} }={{b}}$, donc ${{b}}^{1{/}{{n}} }={{r}}$."
 				]
 			},
 			"hint": "Quel nombre positif, élevé à la puissance ${{n}}$, donne ${{b}}$ ?"
 		},
 		{
-			"statement": "$${{b}}^{1/{{n}} }=?$$",
+			"statement": "$${{b}}^{1{/}{{n}} }=?$$",
 			"variables": [
 				{
 					"name": "r",
@@ -103,7 +103,7 @@
 			"correction": {
 				"steps": [
 					"On cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$.",
-					"${{r}}^{ {{n}} }={{b}}$, donc ${{b}}^{1/{{n}} }={{r}}$."
+					"${{r}}^{ {{n}} }={{b}}$, donc ${{b}}^{1{/}{{n}} }={{r}}$."
 				]
 			},
 			"hint": "Quel nombre positif, élevé à la puissance ${{n}}$, donne ${{b}}$ ?"

@@ -15,7 +15,7 @@
 	"exerciseInstruction": "Calcule.",
 	"variations": [
 		{
-			"statement": "${{b}}^{1/{{n}} }\\approx ?$ (arrondi au centième).",
+			"statement": "${{b}}^{1{/}{{n}} }\\approx ?$ (arrondi au centième).",
 			"variables": [
 				{
 					"name": "b",
@@ -56,7 +56,7 @@
 			"correction": {
 				"steps": [
 					"On tape ${{b}}$, la touche de puissance, puis $(1\\div{{n}})$.",
-					"${{b}}^{1/{{n}} }\\approx{{eval:round(100*b^(1/n))/100;a2}}$."
+					"${{b}}^{1{/}{{n}} }\\approx{{eval:round(100*b^(1/n))/100;a2}}$."
 				]
 			},
 			"hint": "Tout l'exposant se tape entre parenthèses."

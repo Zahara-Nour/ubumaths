@@ -72,7 +72,7 @@
 			"correction": {
 				"steps": [
 					"On divise par ${{k}}$ : $x^{ {{n}} }=\\dfrac{ {{b}} }{ {{k}} }$.",
-					"Donc $x=\\left(\\dfrac{ {{b}} }{ {{k}} }\\right)^{1/{{n}} }\\approx{{eval:round(100*(b/k)^(1/n))/100;a2}}$."
+					"Donc $x=\\left(\\dfrac{ {{b}} }{ {{k}} }\\right)^{1{/}{{n}} }\\approx{{eval:round(100*(b/k)^(1/n))/100;a2}}$."
 				]
 			},
 			"hint": "Commence par isoler la puissance."

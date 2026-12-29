@@ -38,15 +38,15 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:round(100*(ln((k*(100-p)/100)/k)/ln(a)))/100;d}}",
+					"expectedAnswer": "{{eval:round(10*(ln((k*(100-p)/100)/k)/ln(a)))/10;d}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(ln(p/100)/ln(a)))/100;d}}",
+							"answer": "{{eval:round(10*(ln(p/100)/ln(a)))/10;d}}",
 							"label": "Part perdue prise pour la part restante",
 							"message": "Si ${{p}}$ pour cent sont éliminés, quelle part reste-t-il ?"
 						},
 						{
-							"answer": "{{eval:round(100*(2*ln((k*(100-p)/100)/k)/ln(a)))/100;d}}",
+							"answer": "{{eval:round(10*(2*ln((k*(100-p)/100)/k)/ln(a)))/10;d}}",
 							"label": "Graduations comptées",
 							"message": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
 						}
@@ -92,15 +92,15 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:round(100*(ln((k*(100+p)/100)/k)/ln(a)))/100;d}}",
+					"expectedAnswer": "{{eval:round(10*(ln((k*(100+p)/100)/k)/ln(a)))/10;d}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(ln(p/100)/ln(a)))/100;d}}",
+							"answer": "{{eval:round(10*(ln(p/100)/ln(a)))/10;d}}",
 							"label": "Quantité de départ oubliée",
 							"message": "C'est la hausse qu'il faut ajouter à la quantité de départ."
 						},
 						{
-							"answer": "{{eval:round(100*(2*ln((k*(100+p)/100)/k)/ln(a)))/100;d}}",
+							"answer": "{{eval:round(10*(2*ln((k*(100+p)/100)/k)/ln(a)))/10;d}}",
 							"label": "Graduations comptées",
 							"message": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
 						}
@@ -130,7 +130,7 @@
 				"a": "0.7",
 				"p": "80"
 			},
-			"answers": ["4.51"],
+			"answers": ["4.5"],
 			"expected": {
 				"status": "correct"
 			}
@@ -143,7 +143,7 @@
 				"a": "0.7",
 				"p": "80"
 			},
-			"answers": ["0.63"],
+			"answers": ["0.6"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Si $80$ pour cent sont éliminés, quelle part reste-t-il ?"
@@ -157,7 +157,7 @@
 				"a": "0.7",
 				"p": "80"
 			},
-			"answers": ["9.02"],
+			"answers": ["9"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
@@ -171,7 +171,7 @@
 				"a": "1.3",
 				"p": "200"
 			},
-			"answers": ["4.19"],
+			"answers": ["4.2"],
 			"expected": {
 				"status": "correct"
 			}
@@ -184,7 +184,7 @@
 				"a": "1.3",
 				"p": "200"
 			},
-			"answers": ["2.64"],
+			"answers": ["2.6"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est la hausse qu'il faut ajouter à la quantité de départ."
@@ -198,7 +198,7 @@
 				"a": "1.3",
 				"p": "200"
 			},
-			"answers": ["8.37"],
+			"answers": ["8.4"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-unité."

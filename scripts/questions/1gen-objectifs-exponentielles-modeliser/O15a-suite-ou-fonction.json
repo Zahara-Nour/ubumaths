@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Associe chaque situation au modèle qui convient le mieux.\n\n```associer\ngeste: étiquettes\n- Chaque 1er janvier, un loyer augmente de ${{t}}\\,\\%$ ; on note le loyer de chaque année. -> suite géométrique\n- Un médicament s'élimine en continu, de ${{eval:3*t}}\\,\\%$ par heure ; on note la quantité à tout instant. -> fonction exponentielle\n- Un réservoir se vide de ${{m}}~\\unit{L}$ par minute ; on note le volume à tout instant. -> ni l'une ni l'autre\n- Une balle remonte aux trois quarts de sa hauteur à chaque rebond ; on note la hauteur de chaque rebond. -> suite géométrique\n```",
+			"statement": "Associe chaque situation au modèle qui convient le mieux.\n\n```associer\ngeste: étiquettes\n- Chaque 1er janvier, un loyer augmente de ${{t}}\\,\\%$ ; on note le loyer de chaque année. -> suite géométrique\n- Un médicament s'élimine en continu, de ${{eval:3*t}}\\,\\%$ par heure ; on note la quantité à tout instant. -> fonction exponentielle\n- Un réservoir se vide de ${{m}}~\\unit{L}$ par minute ; on note le volume à tout instant. -> ni l'une ni l'autre\n- Une balle remonte aux trois quarts de sa hauteur à chaque rebond ; on note la hauteur de chaque rebond. -> suite géométrique\n```",
 			"variables": [
 				{
 					"name": "t",
@@ -36,7 +36,7 @@
 			"hint": "Multiplie-t-on toujours par le même nombre ? Si oui, est-ce étape par étape, ou à tout instant ?"
 		},
 		{
-			"statement": "Associe chaque situation au modèle qui convient le mieux.\n\n```associer\ngeste: étiquettes\n- Une substance radioactive perd ${{t}}\\,\\%$ de sa masse par jour ; on note la masse à tout instant. -> fonction exponentielle\n- À chaque tour d'un tournoi, la moitié des joueurs est éliminée ; on note le nombre de joueurs à chaque tour. -> suite géométrique\n- Un café refroidit : son écart avec la température de la pièce baisse de ${{eval:2*t}}\\,\\%$ par minute ; on note cet écart à tout instant. -> fonction exponentielle\n- Chaque semaine, Noé épargne ${{m}}~\\unit{€}$ ; on note la somme de chaque semaine. -> ni l'une ni l'autre\n```",
+			"statement": "Associe chaque situation au modèle qui convient le mieux.\n\n```associer\ngeste: étiquettes\n- Une substance radioactive perd ${{t}}\\,\\%$ de sa masse par jour ; on note la masse à tout instant. -> fonction exponentielle\n- À chaque tour d'un tournoi, la moitié des joueurs est éliminée ; on note le nombre de joueurs à chaque tour. -> suite géométrique\n- Un café refroidit : son écart avec la température de la pièce baisse de ${{eval:2*t}}\\,\\%$ par minute ; on note cet écart à tout instant. -> fonction exponentielle\n- Chaque semaine, Noé épargne ${{m}}~\\unit{€}$ ; on note la somme de chaque semaine. -> ni l'une ni l'autre\n```",
 			"variables": [
 				{
 					"name": "t",

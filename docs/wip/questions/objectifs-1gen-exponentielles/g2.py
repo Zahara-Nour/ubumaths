@@ -62,8 +62,8 @@ def specs7(vi, jeu, k, a):
 VG = [var('g', '1|2|5')]
 # le rang des cases d'un geste n'a pas de jeu calculé : specs écrites ici
 modele('O7a-placer-des-points', 'Placer des points de la courbe d\'une fonction k × aˣ', 'Images à calculer.', '1GEN-042',
-       [placer('1.5', '8*g', VG, 29, 'monte de plus en plus vite'), placer('0.5', '16*g', VG, 18, 'descend de moins en moins vite'), placer('3', 'g', VG, 29, 'monte de plus en plus vite')],
-       [{'g': 1}] * 3, specs7(0, {'g': 1, 'k': 8}, 8, 1.5) + specs7(1, {'g': 1, 'k': 16}, 16, 0.5) + specs7(2, {'g': 1, 'k': 1}, 1, 3), delay=90)
+       [placer('1.5', '8*g', VG, 29, 'monte de plus en plus vite'), placer('0.5', '16*g', VG, 18, 'descend de moins en moins vite'), placer('3', 'g', [var('g', '2|3|5')], 29, 'monte de plus en plus vite')],
+       [{'g': 1}, {'g': 1}, {'g': 2}], specs7(0, {'g': 1, 'k': 8}, 8, 1.5) + specs7(1, {'g': 1, 'k': 16}, 16, 0.5) + specs7(2, {'g': 2, 'k': 2}, 2, 3), delay=90)
 
 # --- Objectif 8 : image et antécédent -------------------------------------------------------------------------------------------
 F = 'f(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu   nom=\\mathcal{C}_f'

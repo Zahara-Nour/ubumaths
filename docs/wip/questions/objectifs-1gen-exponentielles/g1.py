@@ -1,5 +1,7 @@
 """Écrit les 10 modèles neufs du groupe « Calculer avec des exposants non entiers » (objectifs 1 à 4).
 
+`1{/}n` en exposant : écrit `1/n` seul, l'appli le change en grande fraction, illisible en exposant.
+
 Usage : python3 docs/wip/questions/objectifs-1gen-exponentielles/g1.py scripts/questions/1gen-objectifs-exponentielles-exposants
 """
 import sys
@@ -103,16 +105,16 @@ T3 = 'Calculer une puissance d\'exposant 1/n : cas %d'
 
 def exacte(vr, vn, racine):
     erreurs = [err('\\frac{ {{b}} }{ {{n}} }', 'Division par n', DIVISE), err('{{b}}^{ {{n}} }', 'Puissance n-ième', INVERSE)]
-    return variation('$${{b}}^{1/{{n}} }=?$$', [var('r', vr), var('n', vn), var('b', 'eval:r^n')], [case('{{r}}', erreurs + ([err('\\sqrt{ {{b}} }', 'Racine carrée', CARRE)] if racine else []))],
-                     ['On cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$.', '${{r}}^{ {{n}} }={{b}}$, donc ${{b}}^{1/{{n}} }={{r}}$.'], H3, ['b <= 700'])
+    return variation('$${{b}}^{1{/}{{n}} }=?$$', [var('r', vr), var('n', vn), var('b', 'eval:r^n')], [case('{{r}}', erreurs + ([err('\\sqrt{ {{b}} }', 'Racine carrée', CARRE)] if racine else []))],
+                     ['On cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$.', '${{r}}^{ {{n}} }={{b}}$, donc ${{b}}^{1{/}{{n}} }={{r}}$.'], H3, ['b <= 700'])
 
 
 modele('O3a-valeur-exacte', T3 % 1, 'Valeur exacte.', '1GEN-036', [exacte('2..6', '3..5', True), exacte('3..12', '2', False)],
        [{'r': 3, 'n': 4}, {'r': 7, 'n': 2}], options=FORME, consigne='Calcule.', delay=45)
 modele('O3b-valeur-arrondie', T3 % 2, 'Valeur arrondie, à la calculatrice.', '1GEN-036',
-       [variation('${{b}}^{1/{{n}} }\\approx ?$ (arrondi au centième).', [var('b', '6..60'), var('n', '3..5')],
+       [variation('${{b}}^{1{/}{{n}} }\\approx ?$ (arrondi au centième).', [var('b', '6..60'), var('n', '3..5')],
                   [approche('b^(1/n)', [('b/n', 'Parenthèses oubliées', 'Tu as divisé ${{b}}$ par ${{n}}$ : à la calculatrice, mets l\'exposant entre parenthèses.'), ('b^0.5', 'Racine carrée', CARRE)])],
-                  ['On tape ${{b}}$, la touche de puissance, puis $(1\\div{{n}})$.', '${{b}}^{1/{{n}} }\\approx{{eval:round(100*b^(1/n))/100;a2}}$.'], 'Tout l\'exposant se tape entre parenthèses.',
+                  ['On tape ${{b}}$, la touche de puissance, puis $(1\\div{{n}})$.', '${{b}}^{1{/}{{n}} }\\approx{{eval:round(100*b^(1/n))/100;a2}}$.'], 'Tout l\'exposant se tape entre parenthèses.',
                   ['abs(b^(1/n)-round(b^(1/n))) > 0.02'] + ecarts(0.03, 'b^(1/n)', 'b/n', 'b^0.5'))],
        [[{'b': 20, 'n': 3}, {'b': 50, 'n': 4}]], consigne='Calcule.', delay=45)
 
@@ -121,7 +123,7 @@ T4 = 'Retrouver un nombre positif à partir d\'une de ses puissances : cas %d'
 modele('O4a-puissance-connue', T4 % 1, 'Équation xⁿ = b.', '1GEN-036',
        [variation('Le nombre positif $x$ tel que $x^{ {{n}} }={{b}}$ est $x\\approx ?$ (arrondi au centième).', [var('b', '6..90'), var('n', '3..6')],
                   [approche('b^(1/n)', [('b/n', 'Division par n', DIVISE), ('b^0.5', 'Racine carrée', CARRE)])],
-                  ['Le nombre positif cherché est $x={{b}}^{1/{{n}} }$.', 'À la calculatrice : $x\\approx{{eval:round(100*b^(1/n))/100;a2}}$.'], 'Quel exposant annule l\'effet de la puissance ${{n}}$ ?',
+                  ['Le nombre positif cherché est $x={{b}}^{1{/}{{n}} }$.', 'À la calculatrice : $x\\approx{{eval:round(100*b^(1/n))/100;a2}}$.'], 'Quel exposant annule l\'effet de la puissance ${{n}}$ ?',
                   ['abs(b^(1/n)-round(b^(1/n))) > 0.02'] + ecarts(0.03, 'b^(1/n)', 'b/n', 'b^0.5')),
         variation('Le nombre positif $x$ tel que $x^{ {{n}} }={{b}}$ est $x=?$.', [var('r', '2..6'), var('n', '3..5'), var('b', 'eval:r^n')],
                   [case('{{r}}', [err('\\frac{ {{b}} }{ {{n}} }', 'Division par n', DIVISE), err('\\sqrt{ {{b}} }', 'Racine carrée', CARRE), err('{{b}}^{ {{n}} }', 'Puissance n-ième', INVERSE)])],
@@ -132,7 +134,7 @@ H4 = 'Commence par isoler la puissance.'
 modele('O4b-puissance-multipliee', T4 % 2, 'Équation k × xⁿ = b.', '1GEN-036',
        [variation('Le nombre positif $x$ tel que ${{k}}\\times x^{ {{n}} }={{b}}$ est $x\\approx ?$ (arrondi au centième).', [var('k', '2..8'), var('b', '30..200'), var('n', '3..5')],
                   [approche('(b/k)^(1/n)', [('b^(1/n)', 'Facteur oublié', DABORD), ('b^(1/n)/k', 'Division en dernier', DABORD), ('b/k', 'Puissance oubliée', 'C\'est la puissance de $x$, pas encore $x$.')])],
-                  ['On divise par ${{k}}$ : $x^{ {{n}} }=\\dfrac{ {{b}} }{ {{k}} }$.', 'Donc $x=\\left(\\dfrac{ {{b}} }{ {{k}} }\\right)^{1/{{n}} }\\approx{{eval:round(100*(b/k)^(1/n))/100;a2}}$.'], H4,
+                  ['On divise par ${{k}}$ : $x^{ {{n}} }=\\dfrac{ {{b}} }{ {{k}} }$.', 'Donc $x=\\left(\\dfrac{ {{b}} }{ {{k}} }\\right)^{1{/}{{n}} }\\approx{{eval:round(100*(b/k)^(1/n))/100;a2}}$.'], H4,
                   ['abs((b/k)^(1/n)-round((b/k)^(1/n))) > 0.02'] + ecarts(0.03, '(b/k)^(1/n)', 'b^(1/n)', 'b^(1/n)/k', 'b/k')),
         variation('Le nombre positif $x$ tel que ${{k}}\\times x^{ {{n}} }={{b}}$ est $x=?$.', [var('k', '3|5|6|7'), var('r', '2..4'), var('n', '3..5'), var('b', 'eval:k*r^n')],
                   [case('{{r}}', [err('{{b}}^{\\frac{1}{ {{n}} }}', 'Facteur oublié', DABORD), err('({{eval:b-k}})^{\\frac{1}{ {{n}} }}', 'Soustraction', 'Le facteur ${{k}}$ multiplie la puissance : on divise, on ne soustrait pas.'), err('{{eval:b/k}}', 'Puissance oubliée', 'C\'est la puissance de $x$, pas encore $x$.')])],

@@ -67,8 +67,8 @@ def moyen(enonce, periode, M, N, variables, etape, hint, extra=(), n=2, conditio
         erreurs.append((f'0-({t})', 'Signe oublié', SIGNE))
     erreurs += list(extra)
     rang = {2: 'centième', 3: 'millième'}[n]
-    return variation(enonce + '\n\nLe taux d\'évolution moyen par %s est $t\\approx ?\\,\\%%$ (arrondi au %s%s).' % (periode, rang, ' ; négatif pour une baisse' if baisse else ''), variables, [approche(t, erreurs, n)],
-                     [etape, 'Donc $1+\\dfrac{t}{100}={{eval:%s;d}}^{1/{{eval:%s}} }$.' % (M, N), 'À la calculatrice : $t\\approx{{eval:round(%d*(%s))/%d;a%d}}$.' % (10 ** n, t, 10 ** n, n)], hint, list(conditions) + ecarts(0.03, t, *[e[0] for e in erreurs]))
+    return variation(enonce + '\n\nLe taux d\'évolution moyen par %s est $t\\approx ?\\,\\%%$ (arrondi au %s%s).' % (periode, rang, ' ; négatif pour une baisse' if baisse else ''), variables, [approche(t, erreurs, n)],
+                     [etape, 'Donc $1+\\dfrac{t}{100}={{eval:%s;d}}^{1{/}{{eval:%s}} }$.' % (M, N), 'À la calculatrice : $t\\approx{{eval:round(%d*(%s))/%d;a%d}}$.' % (10 ** n, t, 10 ** n, n)], hint, list(conditions) + ecarts(0.03, t, *[e[0] for e in erreurs]))
 
 
 T12 = 'Calculer un taux d\'évolution moyen entre un départ et une arrivée : cas %d'
@@ -102,8 +102,8 @@ def repetee(enonce, periode, fois1, fois2, variables):
     erreurs = [(f'100*(((1{s}{x}/100)*(1{s2}{y}/100))^(1/2)-1)', 'Répétition oubliée', COMPTE), (f'({p}*(0{s}{x})+{r}*(0{s2}{y}))/({N})', 'Moyenne des taux', 'Les évolutions se multiplient : on ne fait pas la moyenne des pourcentages.'),
                (f'100*(({M})-1)', 'Taux global', GLOBAL)]
     puiss = lambda sg, z, e: '{{eval:1%s%s/100;d}}' % (sg, z) + ('' if e == '1' else '^{ {{%s}} }' % e if e.isalpha() else '^%s' % e)  # noqa: E731
-    return variation(enonce + '\n\nLe taux d\'évolution moyen par %s est $t\\approx ?\\,\\%%$ (arrondi au centième ; négatif pour une baisse).' % periode, variables, [approche(t, erreurs)],
-                     ['Coefficient multiplicateur global : $%s\\times%s\\approx{{eval:round(10000*%s)/10000;a4}}$.' % (puiss(s, x, p), puiss(s2, y, r), M), 'Il y a ${{eval:%s}}$ évolutions : $1+\\dfrac{t}{100}\\approx{{eval:round(10000*%s)/10000;a4}}^{1/{{eval:%s}} }$.' % (N, M, N),
+    return variation(enonce + '\n\nLe taux d\'évolution moyen par %s est $t\\approx ?\\,\\%%$ (arrondi au centième ; négatif pour une baisse).' % periode, variables, [approche(t, erreurs)],
+                     ['Coefficient multiplicateur global : $%s\\times%s\\approx{{eval:round(10000*%s)/10000;a4}}$.' % (puiss(s, x, p), puiss(s2, y, r), M), 'Il y a ${{eval:%s}}$ évolutions : $1+\\dfrac{t}{100}\\approx{{eval:round(10000*%s)/10000;a4}}^{1{/}{{eval:%s}} }$.' % (N, M, N),
                       'À la calculatrice : $t\\approx{{eval:round(100*(%s))/100;a2}}$.' % t], H13, ecarts(0.03, t, *[e[0] for e in erreurs]) + [f'abs({t}) > 0.1'])
 
 
@@ -122,8 +122,8 @@ def mensuel(enonce, baisse, taux):
     erreurs = [(f'(0{s}c)/12', 'Taux divisé par 12', 'Les douze évolutions se multiplient : on ne divise pas le taux annuel.'), (f'100*(1{s}c/100)^(1/12)', 'Coefficient en pourcentage', RETRANCHE)]
     if baisse:
         erreurs.append((f'0-({t})', 'Signe oublié', SIGNE))
-    return variation(enonce + '\n\nLe taux mensuel équivalent est $t\\approx ?\\,\\%%$ (arrondi au millième%s).' % (' ; négatif pour une baisse' if baisse else ''), [var('c', taux)], [approche(t, erreurs, 3)],
-                     ['Sur un an, on multiplie par ${{eval:1%sc/100;d}}$, en douze évolutions mensuelles.' % s, 'Donc $1+\\dfrac{t}{100}={{eval:1%sc/100;d}}^{1/12}$ : $t\\approx{{eval:round(1000*(%s))/1000;a3}}$.' % (s, t)],
+    return variation(enonce + '\n\nLe taux mensuel équivalent est $t\\approx ?\\,\\%%$ (arrondi au millième%s).' % (' ; négatif pour une baisse' if baisse else ''), [var('c', taux)], [approche(t, erreurs, 3)],
+                     ['Sur un an, on multiplie par ${{eval:1%sc/100;d}}$, en douze évolutions mensuelles.' % s, 'Donc $1+\\dfrac{t}{100}={{eval:1%sc/100;d}}^{1{/}12}$ : $t\\approx{{eval:round(1000*(%s))/1000;a3}}$.' % (s, t)],
                      'Quel nombre, élevé à la puissance $12$, donne le coefficient multiplicateur annuel ?', ecarts(0.003, t, *[e[0] for e in erreurs]))
 
 
@@ -133,7 +133,7 @@ def annuel(enonce, baisse, taux):
     erreurs = [(f'12*(0{s}c)', 'Taux multiplié par 12', 'Les douze évolutions se multiplient : on n\'ajoute pas les taux.'), (f'100*(1{s}c/100)^12', 'Coefficient en pourcentage', RETRANCHE)]
     if baisse:
         erreurs.append((f'0-({t})', 'Signe oublié', SIGNE))
-    return variation(enonce + '\n\nLe taux annuel équivalent est $t\\approx ?\\,\\%%$ (arrondi au centième%s).' % (' ; négatif pour une baisse' if baisse else ''), [var('c', taux)], [approche(t, erreurs)],
+    return variation(enonce + '\n\nLe taux annuel équivalent est $t\\approx ?\\,\\%%$ (arrondi au centième%s).' % (' ; négatif pour une baisse' if baisse else ''), [var('c', taux)], [approche(t, erreurs)],
                      ['Un an, c\'est douze évolutions mensuelles : on multiplie par ${{eval:1%sc/100;d}}^{12}$.' % s, 'Donc $1+\\dfrac{t}{100}={{eval:1%sc/100;d}}^{12}$ : $t\\approx{{eval:round(100*(%s))/100;a2}}$.' % (s, t)],
                      'Combien d\'évolutions mensuelles y a-t-il en un an ? Par combien multiplie-t-on à chaque fois ?', ecarts(0.03, t, *[e[0] for e in erreurs]))
 

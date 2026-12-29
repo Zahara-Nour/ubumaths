@@ -13,10 +13,10 @@ modele = groupe(sys.argv[1], EXPO, G)
 # --- Objectif 15 : suite géométrique ou fonction exponentielle --------------------------------------------------
 SU, FX, NI = 'suite géométrique', 'fonction exponentielle', 'ni l\'une ni l\'autre'
 PLACE = [{SU: '2', FX: '0', NI: '1'}, {SU: '0', FX: '2', NI: '1'}]
-S15 = [[('Chaque 1er janvier, un loyer augmente de ${{t}}\\,\\%$ ; on note le loyer de chaque année.', SU), ('Un médicament s\'élimine en continu, de ${{eval:3*t}}\\,\\%$ par heure ; on note la quantité à tout instant.', FX),
-        ('Un réservoir se vide de ${{m}}~\\unit{L}$ par minute ; on note le volume à tout instant.', NI), ('Une balle remonte aux trois quarts de sa hauteur à chaque rebond ; on note la hauteur de chaque rebond.', SU)],
-       [('Une substance radioactive perd ${{t}}\\,\\%$ de sa masse par jour ; on note la masse à tout instant.', FX), ('À chaque tour d\'un tournoi, la moitié des joueurs est éliminée ; on note le nombre de joueurs à chaque tour.', SU),
-        ('Un café refroidit : son écart avec la température de la pièce baisse de ${{eval:2*t}}\\,\\%$ par minute ; on note cet écart à tout instant.', FX), ('Chaque semaine, Noé épargne ${{m}}~\\unit{€}$ ; on note la somme de chaque semaine.', NI)]]
+S15 = [[('Chaque 1er janvier, un loyer augmente de ${{t}}\\,\\%$ ; on note le loyer de chaque année.', SU), ('Un médicament s\'élimine en continu, de ${{eval:3*t}}\\,\\%$ par heure ; on note la quantité à tout instant.', FX),
+        ('Un réservoir se vide de ${{m}}~\\unit{L}$ par minute ; on note le volume à tout instant.', NI), ('Une balle remonte aux trois quarts de sa hauteur à chaque rebond ; on note la hauteur de chaque rebond.', SU)],
+       [('Une substance radioactive perd ${{t}}\\,\\%$ de sa masse par jour ; on note la masse à tout instant.', FX), ('À chaque tour d\'un tournoi, la moitié des joueurs est éliminée ; on note le nombre de joueurs à chaque tour.', SU),
+        ('Un café refroidit : son écart avec la température de la pièce baisse de ${{eval:2*t}}\\,\\%$ par minute ; on note cet écart à tout instant.', FX), ('Chaque semaine, Noé épargne ${{m}}~\\unit{€}$ ; on note la somme de chaque semaine.', NI)]]
 E15 = [['Loyer et balle : on multiplie toujours par le même nombre, étape par étape. C\'est une suite géométrique.', 'Médicament : l\'évolution est continue, en pourcentage constant. C\'est une fonction exponentielle.', 'Réservoir : on retire toujours ${{m}}$ litres. Ce n\'est ni l\'une ni l\'autre.'],
        ['Substance et café : l\'évolution est continue, en pourcentage constant. C\'est une fonction exponentielle.', 'Tournoi : on divise par deux à chaque tour. C\'est une suite géométrique.', 'Épargne : on ajoute toujours ${{m}}$ euros. Ce n\'est ni l\'une ni l\'autre.']]
 J15 = {'t': 4, 'm': 20}

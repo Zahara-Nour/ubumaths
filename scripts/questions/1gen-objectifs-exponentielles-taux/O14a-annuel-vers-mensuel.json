@@ -50,13 +50,13 @@
 			"correction": {
 				"steps": [
 					"Sur un an, on multiplie par ${{eval:1+c/100;d}}$, en douze évolutions mensuelles.",
-					"Donc $1+\\dfrac{t}{100}={{eval:1+c/100;d}}^{1/12}$ : $t\\approx{{eval:round(1000*(100*((1+c/100)^(1/12)-1)))/1000;a3}}$."
+					"Donc $1+\\dfrac{t}{100}={{eval:1+c/100;d}}^{1{/}12}$ : $t\\approx{{eval:round(1000*(100*((1+c/100)^(1/12)-1)))/1000;a3}}$."
 				]
 			},
 			"hint": "Quel nombre, élevé à la puissance $12$, donne le coefficient multiplicateur annuel ?"
 		},
 		{
-			"statement": "Le nombre d'abonnés d'un journal baisse de ${{c}}\\,\\%$ par an.\n\nLe taux mensuel équivalent est $t\\approx ?\\,\\%$ (arrondi au millième ; négatif pour une baisse).",
+			"statement": "Le nombre d'abonnés d'un journal baisse de ${{c}}\\,\\%$ par an.\n\nLe taux mensuel équivalent est $t\\approx ?\\,\\%$ (arrondi au millième ; négatif pour une baisse).",
 			"variables": [
 				{
 					"name": "c",
@@ -100,7 +100,7 @@
 			"correction": {
 				"steps": [
 					"Sur un an, on multiplie par ${{eval:1-c/100;d}}$, en douze évolutions mensuelles.",
-					"Donc $1+\\dfrac{t}{100}={{eval:1-c/100;d}}^{1/12}$ : $t\\approx{{eval:round(1000*(100*((1-c/100)^(1/12)-1)))/1000;a3}}$."
+					"Donc $1+\\dfrac{t}{100}={{eval:1-c/100;d}}^{1{/}12}$ : $t\\approx{{eval:round(1000*(100*((1-c/100)^(1/12)-1)))/1000;a3}}$."
 				]
 			},
 			"hint": "Quel nombre, élevé à la puissance $12$, donne le coefficient multiplicateur annuel ?"

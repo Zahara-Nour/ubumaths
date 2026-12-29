@@ -74,14 +74,14 @@
 			"correction": {
 				"steps": [
 					"Le coefficient multiplicateur global est $\\dfrac{ {{w}} }{ {{v}} }={{eval:1+h/100;d}}$, pour ${{n}}$ évolutions.",
-					"Donc $1+\\dfrac{t}{100}={{eval:1+h/100;d}}^{1/{{eval:n}} }$.",
+					"Donc $1+\\dfrac{t}{100}={{eval:1+h/100;d}}^{1{/}{{eval:n}} }$.",
 					"À la calculatrice : $t\\approx{{eval:round(100*(100*((1+h/100)^(1/(n))-1)))/100;a2}}$."
 				]
 			},
 			"hint": "Cherche le nombre qui, élevé à la puissance ${{n}}$, donne le coefficient multiplicateur global."
 		},
 		{
-			"statement": "En ${{n}}$ mois, le stock d'un magasin est passé de ${{v}}$ à ${{w}}$ articles.\n\nLe taux d'évolution moyen par mois est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
+			"statement": "En ${{n}}$ mois, le stock d'un magasin est passé de ${{v}}$ à ${{w}}$ articles.\n\nLe taux d'évolution moyen par mois est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
 			"variables": [
 				{
 					"name": "m",
@@ -150,7 +150,7 @@
 			"correction": {
 				"steps": [
 					"Le coefficient multiplicateur global est $\\dfrac{ {{w}} }{ {{v}} }={{eval:1-h/100;d}}$, pour ${{n}}$ évolutions.",
-					"Donc $1+\\dfrac{t}{100}={{eval:1-h/100;d}}^{1/{{eval:n}} }$.",
+					"Donc $1+\\dfrac{t}{100}={{eval:1-h/100;d}}^{1{/}{{eval:n}} }$.",
 					"À la calculatrice : $t\\approx{{eval:round(100*(100*((1-h/100)^(1/(n))-1)))/100;a2}}$."
 				]
 			},

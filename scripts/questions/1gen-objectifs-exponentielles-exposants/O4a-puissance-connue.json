@@ -59,7 +59,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Le nombre positif cherché est $x={{b}}^{1/{{n}} }$.",
+					"Le nombre positif cherché est $x={{b}}^{1{/}{{n}} }$.",
 					"À la calculatrice : $x\\approx{{eval:round(100*b^(1/n))/100;a2}}$."
 				]
 			},

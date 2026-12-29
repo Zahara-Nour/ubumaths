@@ -40,20 +40,20 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:round(100*(k*a^x))/100;d}}",
+					"expectedAnswer": "{{eval:round(10*(k*a^x))/10;d}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(k*a^(x-1)))/100;d}}",
+							"answer": "{{eval:round(10*(k*a^(x-1)))/10;d}}",
 							"label": "Abscisse précédente",
 							"message": "Tu as lu une heure trop tôt : pars de ${{x}}$ sur l'axe des abscisses."
 						},
 						{
-							"answer": "{{eval:round(100*(k*a^(x+1)))/100;d}}",
+							"answer": "{{eval:round(10*(k*a^(x+1)))/10;d}}",
 							"label": "Abscisse suivante",
 							"message": "Tu as lu une heure trop tard : pars de ${{x}}$ sur l'axe des abscisses."
 						},
 						{
-							"answer": "{{eval:round(100*(k))/100;d}}",
+							"answer": "{{eval:round(10*(k))/10;d}}",
 							"label": "Valeur de départ",
 							"message": "C'est la valeur au départ : pars de ${{x}}$ sur l'axe des abscisses."
 						}
@@ -99,20 +99,20 @@
 			],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:round(100*(k*a^x))/100;d}}",
+					"expectedAnswer": "{{eval:round(10*(k*a^x))/10;d}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(k*a^(x-1)))/100;d}}",
+							"answer": "{{eval:round(10*(k*a^(x-1)))/10;d}}",
 							"label": "Abscisse précédente",
 							"message": "Tu as lu une heure trop tôt : pars de ${{x}}$ sur l'axe des abscisses."
 						},
 						{
-							"answer": "{{eval:round(100*(k*a^(x+1)))/100;d}}",
+							"answer": "{{eval:round(10*(k*a^(x+1)))/10;d}}",
 							"label": "Abscisse suivante",
 							"message": "Tu as lu une heure trop tard : pars de ${{x}}$ sur l'axe des abscisses."
 						},
 						{
-							"answer": "{{eval:round(100*(k))/100;d}}",
+							"answer": "{{eval:round(10*(k))/10;d}}",
 							"label": "Valeur de départ",
 							"message": "C'est la valeur au départ : pars de ${{x}}$ sur l'axe des abscisses."
 						}
@@ -142,7 +142,7 @@
 				"a": "1.4",
 				"x": "4"
 			},
-			"answers": ["7.68"],
+			"answers": ["7.7"],
 			"expected": {
 				"status": "correct"
 			}
@@ -155,7 +155,7 @@
 				"a": "1.4",
 				"x": "4"
 			},
-			"answers": ["5.49"],
+			"answers": ["5.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as lu une heure trop tôt : pars de $4$ sur l'axe des abscisses."
@@ -169,7 +169,7 @@
 				"a": "1.4",
 				"x": "4"
 			},
-			"answers": ["10.76"],
+			"answers": ["10.8"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as lu une heure trop tard : pars de $4$ sur l'axe des abscisses."
@@ -197,7 +197,7 @@
 				"a": "0.7",
 				"x": "2"
 			},
-			"answers": ["7.84"],
+			"answers": ["7.8"],
 			"expected": {
 				"status": "correct"
 			}
@@ -224,7 +224,7 @@
 				"a": "0.7",
 				"x": "2"
 			},
-			"answers": ["5.49"],
+			"answers": ["5.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Tu as lu une heure trop tard : pars de $2$ sur l'axe des abscisses."

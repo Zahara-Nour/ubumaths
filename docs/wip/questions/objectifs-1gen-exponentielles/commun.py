@@ -59,7 +59,7 @@ def approche(expression, erreurs, n=2):
 
 def lecture(expression, erreurs, tolerance):
     """Case lue sur un graphique ; `erreurs` : (expression, nom, message)."""
-    lu = '{{eval:round(100*(%s))/100;d}}'
+    lu = '{{eval:round(10*(%s))/10;d}}'
     return case(lu % expression, [err(lu % x, nom, m) for x, nom, m in erreurs], precision={'mode': 'absolute', 'type': 'tolerance', 'tolerance': tolerance})
 
 

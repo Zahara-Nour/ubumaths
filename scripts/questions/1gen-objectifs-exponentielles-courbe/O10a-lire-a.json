@@ -24,15 +24,15 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:round(100*(a))/100;d}}",
+					"expectedAnswer": "{{eval:round(10*(a))/10;d}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(1))/100;d}}",
+							"answer": "{{eval:round(10*(1))/10;d}}",
 							"label": "Point d'abscisse 0",
 							"message": "Toutes ces courbes passent par ce point : lis l'ordonnée du point d'abscisse $1$."
 						},
 						{
-							"answer": "{{eval:round(100*(a^2))/100;d}}",
+							"answer": "{{eval:round(10*(a^2))/10;d}}",
 							"label": "Point d'abscisse 2",
 							"message": "C'est l'image de $2$ : lis l'ordonnée du point d'abscisse $1$."
 						}
@@ -60,15 +60,15 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:round(100*(a))/100;d}}",
+					"expectedAnswer": "{{eval:round(10*(a))/10;d}}",
 					"expectedErrors": [
 						{
-							"answer": "{{eval:round(100*(1))/100;d}}",
+							"answer": "{{eval:round(10*(1))/10;d}}",
 							"label": "Point d'abscisse 0",
 							"message": "Toutes ces courbes passent par ce point : lis l'ordonnée du point d'abscisse $1$."
 						},
 						{
-							"answer": "{{eval:round(100*(a^2))/100;d}}",
+							"answer": "{{eval:round(10*(a^2))/10;d}}",
 							"label": "Point d'abscisse 2",
 							"message": "C'est l'image de $2$ : lis l'ordonnée du point d'abscisse $1$."
 						}
@@ -116,7 +116,7 @@
 			"variables": {
 				"a": "2.5"
 			},
-			"answers": ["6.25"],
+			"answers": ["6.3"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est l'image de $2$ : lis l'ordonnée du point d'abscisse $1$."
@@ -151,7 +151,7 @@
 			"variables": {
 				"a": "0.7"
 			},
-			"answers": ["0.49"],
+			"answers": ["0.5"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "C'est l'image de $2$ : lis l'ordonnée du point d'abscisse $1$."

@@ -60,7 +60,7 @@
 			"variables": [
 				{
 					"name": "g",
-					"expression": "1|2|5"
+					"expression": "2|3|5"
 				},
 				{
 					"name": "k",
@@ -154,10 +154,10 @@
 			"description": "juste",
 			"variationIndex": 2,
 			"variables": {
-				"g": "1",
-				"k": "1"
+				"g": "2",
+				"k": "2"
 			},
-			"answers": ["0;1", "1;3", "2;9", "3;27"],
+			"answers": ["0;2", "1;6", "2;18", "3;54"],
 			"expected": {
 				"status": "correct"
 			}
@@ -166,10 +166,10 @@
 			"description": "valeur en 0 oubliée",
 			"variationIndex": 2,
 			"variables": {
-				"g": "1",
-				"k": "1"
+				"g": "2",
+				"k": "2"
 			},
-			"answers": ["0;0", "1;3", "2;9", "3;27"],
+			"answers": ["0;0", "1;6", "2;18", "3;54"],
 			"expected": {
 				"status": "incorrect"
 			}
@@ -178,10 +178,10 @@
 			"description": "évolution linéaire",
 			"variationIndex": 2,
 			"variables": {
-				"g": "1",
-				"k": "1"
+				"g": "2",
+				"k": "2"
 			},
-			"answers": ["0;1", "1;3", "2;5", "3;7"],
+			"answers": ["0;2", "1;6", "2;10", "3;14"],
 			"expected": {
 				"status": "incorrect"
 			}

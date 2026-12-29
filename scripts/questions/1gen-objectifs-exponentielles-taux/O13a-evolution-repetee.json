@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Un loyer augmente de ${{a}}\\,\\%$ par an pendant ${{n}}$ ans, puis baisse de ${{b}}\\,\\%$ l'année suivante.\n\nLe taux d'évolution moyen par an est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
+			"statement": "Un loyer augmente de ${{a}}\\,\\%$ par an pendant ${{n}}$ ans, puis baisse de ${{b}}\\,\\%$ l'année suivante.\n\nLe taux d'évolution moyen par an est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
 			"variables": [
 				{
 					"name": "a",
@@ -67,14 +67,14 @@
 			"correction": {
 				"steps": [
 					"Coefficient multiplicateur global : ${{eval:1+a/100;d}}^{ {{n}} }\\times{{eval:1-b/100;d}}\\approx{{eval:round(10000*(1+a/100)^n*(1-b/100)^1)/10000;a4}}$.",
-					"Il y a ${{eval:n+1}}$ évolutions : $1+\\dfrac{t}{100}\\approx{{eval:round(10000*(1+a/100)^n*(1-b/100)^1)/10000;a4}}^{1/{{eval:n+1}} }$.",
+					"Il y a ${{eval:n+1}}$ évolutions : $1+\\dfrac{t}{100}\\approx{{eval:round(10000*(1+a/100)^n*(1-b/100)^1)/10000;a4}}^{1{/}{{eval:n+1}} }$.",
 					"À la calculatrice : $t\\approx{{eval:round(100*(100*(((1+a/100)^n*(1-b/100)^1)^(1/(n+1))-1)))/100;a2}}$."
 				]
 			},
 			"hint": "Compte toutes les évolutions, une par période. Par combien multiplie-t-on à chaque fois ?"
 		},
 		{
-			"statement": "Le nombre de visiteurs d'un musée baisse de ${{b}}\\,\\%$ par mois pendant $2$ mois, puis augmente de ${{a}}\\,\\%$ par mois pendant ${{n}}$ mois.\n\nLe taux d'évolution moyen par mois est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
+			"statement": "Le nombre de visiteurs d'un musée baisse de ${{b}}\\,\\%$ par mois pendant $2$ mois, puis augmente de ${{a}}\\,\\%$ par mois pendant ${{n}}$ mois.\n\nLe taux d'évolution moyen par mois est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
 			"variables": [
 				{
 					"name": "a",
@@ -127,7 +127,7 @@
 			"correction": {
 				"steps": [
 					"Coefficient multiplicateur global : ${{eval:1-b/100;d}}^2\\times{{eval:1+a/100;d}}^{ {{n}} }\\approx{{eval:round(10000*(1-b/100)^2*(1+a/100)^n)/10000;a4}}$.",
-					"Il y a ${{eval:2+n}}$ évolutions : $1+\\dfrac{t}{100}\\approx{{eval:round(10000*(1-b/100)^2*(1+a/100)^n)/10000;a4}}^{1/{{eval:2+n}} }$.",
+					"Il y a ${{eval:2+n}}$ évolutions : $1+\\dfrac{t}{100}\\approx{{eval:round(10000*(1-b/100)^2*(1+a/100)^n)/10000;a4}}^{1{/}{{eval:2+n}} }$.",
 					"À la calculatrice : $t\\approx{{eval:round(100*(100*(((1-b/100)^2*(1+a/100)^n)^(1/(2+n))-1)))/100;a2}}$."
 				]
 			},
