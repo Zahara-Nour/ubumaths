@@ -8,13 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste des 27 objectifs (étape 1) et paquets des 6 groupes (étape 2) validés ; étape 3 : les 61 modèles
-  sont écrits, contrôlés et essayés en base locale ; pas encore en prod.
-- **Prochaine action** : après la création des brouillons : commiter les ids, migration de rangement (nœud + point), relecture.
-- **En attente de David** : créer les 61 brouillons en prod (`create-questions --publier`, 6 dossiers).
+- **État** : étapes 1 à 3 presque finies : 61 brouillons créés en prod par David le 2026-12-29 ; migration de rangement
+  (nœud + point) dans la PR de la branche `…-brouillons`.
+- **Prochaine action** : merger cette PR, `pnpm db:migrate`, vérifier en prod, donner les adresses de relecture ; puis étape 4
+  (fichier des objectifs, généré depuis les paquets ci-dessous).
+- **En attente de David** : relire les 61 brouillons dans `/dev/modeles`, puis les publier lot par lot.
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire-brouillons`, branche
+  `feat/objectifs-1spe-produit-scalaire-brouillons`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [produit scalaire de Tle spé](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).

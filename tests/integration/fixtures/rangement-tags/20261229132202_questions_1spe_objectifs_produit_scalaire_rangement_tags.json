@@ -1,0 +1,556 @@
+{
+	"migration": "supabase/migrations/20261229132202_questions_1spe_objectifs_produit_scalaire_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "9149b3a4-de58-478d-b11d-2ce15eba8df9",
+			"title": "Calculer un produit scalaire avec un projeté orthogonal : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O1a-projete-du-meme-cote.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-310"]
+		},
+		{
+			"id": "dbacc9f2-8ec3-4394-9429-f56ec1e5544a",
+			"title": "Calculer un produit scalaire avec un projeté orthogonal : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O1b-projete-de-l-autre-cote.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-310"]
+		},
+		{
+			"id": "943d01c0-4661-4777-a24f-7f412a2df9ab",
+			"title": "Calculer un produit scalaire avec un projeté orthogonal : cas 3",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O1c-origines-differentes.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-310"]
+		},
+		{
+			"id": "02789aaf-471e-4a01-a0b5-cd14a46047fe",
+			"title": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O2a-angle-donne.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-412"]
+		},
+		{
+			"id": "68beeaa4-0367-4bd7-9604-f4d71aab2b6e",
+			"title": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O2b-colineaires.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-412"]
+		},
+		{
+			"id": "823878b8-ad7a-4c70-8cdd-83db5a7a8c6b",
+			"title": "Calculer un produit scalaire dans le plan avec des longueurs et un angle : cas 3",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O2c-origines-differentes.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-412"]
+		},
+		{
+			"id": "b59ec561-15df-45d1-ab20-3389c65407a0",
+			"title": "Calculer un produit scalaire sur un quadrillage : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O3a-un-vecteur-sur-les-lignes.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-310"]
+		},
+		{
+			"id": "ec89a2e9-5dca-4551-b7f0-dc0fb853de32",
+			"title": "Calculer un produit scalaire sur un quadrillage : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O3b-deux-vecteurs-obliques.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-321"]
+		},
+		{
+			"id": "af1c0d34-c64c-46bb-a7af-4e9e1c2dc134",
+			"title": "Calculer un produit scalaire dans une figure usuelle : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O4a-carre-ou-rectangle.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-321"]
+		},
+		{
+			"id": "63b782de-d7f4-4dee-ac1f-cbfb0d14cf71",
+			"title": "Calculer un produit scalaire dans une figure usuelle : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O4b-triangle-equilateral.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-321"]
+		},
+		{
+			"id": "3f6f2721-0fb2-4552-b8b5-4a6295f408e3",
+			"title": "Calculer un produit scalaire dans une figure usuelle : cas 3",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O4c-parallelogramme-ou-losange.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-321"]
+		},
+		{
+			"id": "a4d27170-aade-4a38-ba2f-9e5544b0f0a8",
+			"title": "Donner le signe d'un produit scalaire : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O5a-sur-une-figure.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-310"]
+		},
+		{
+			"id": "eb3fd590-b920-4a01-9c5e-fb9d4326f545",
+			"title": "Donner le signe d'un produit scalaire : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O5b-sans-figure.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-310"]
+		},
+		{
+			"id": "a8eba415-d94b-4309-a656-bd2a4f90c0ae",
+			"title": "Donner le signe d'un produit scalaire : pas à pas",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O5e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-310"]
+		},
+		{
+			"id": "e6fe8762-e3b6-4754-bf56-c116cc41de1e",
+			"title": "Choisir l'expression du produit scalaire dans le plan : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O6a-sans-figure.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-321"]
+		},
+		{
+			"id": "c58bbad1-2327-4631-a0ae-a239428577e2",
+			"title": "Choisir l'expression du produit scalaire dans le plan : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-calculer/O6b-donnees-sur-une-figure.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-321"]
+		},
+		{
+			"id": "e263a322-0cc2-45a8-b862-cb695b3909d8",
+			"title": "Calculer un produit scalaire dans le plan avec les règles de calcul : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-normes/O7a-combinaison.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-312"]
+		},
+		{
+			"id": "572a5f61-4b52-40c4-975a-6973e497ef2f",
+			"title": "Calculer un produit scalaire dans le plan avec les règles de calcul : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-normes/O7b-double-produit.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-312"]
+		},
+		{
+			"id": "a562867a-28c0-49eb-8807-b9bb8cc5b7df",
+			"title": "Calculer un produit scalaire dans le plan avec les règles de calcul : cas 3",
+			"fichier": "1spe-objectifs-produit-scalaire-normes/O7c-relation-de-chasles.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-312"]
+		},
+		{
+			"id": "bbe14cd6-ae27-46e8-8e23-ad802cc7cad7",
+			"title": "Calculer la norme d'une somme ou d'une différence de vecteurs du plan : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-normes/O8a-somme-ou-difference.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-315"]
+		},
+		{
+			"id": "e961dc7e-71dd-4630-8654-d600a9375bc6",
+			"title": "Calculer la norme d'une somme ou d'une différence de vecteurs du plan : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-normes/O8b-avec-coefficients.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-315"]
+		},
+		{
+			"id": "a3af13e6-29ee-4e26-9f00-bf8cffa02f49",
+			"title": "Calculer un produit scalaire dans le plan à partir de normes : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-normes/O9a-norme-de-la-somme.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-315"]
+		},
+		{
+			"id": "63bb32a9-aa0c-45ec-8b4b-9fa8c167219e",
+			"title": "Calculer un produit scalaire dans le plan à partir de normes : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-normes/O9b-norme-de-la-difference.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-416"]
+		},
+		{
+			"id": "a556d7af-23c2-4db6-b28f-b156d06b688d",
+			"title": "Calculer un produit scalaire dans le plan à partir de normes : cas 3",
+			"fichier": "1spe-objectifs-produit-scalaire-normes/O9c-triangle.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-416"]
+		},
+		{
+			"id": "c38567a1-9911-479a-a39c-ed30542ec885",
+			"title": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-base/O10a-deux-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-313"]
+		},
+		{
+			"id": "65eccd09-f795-48b6-9b72-b8a7d751cc14",
+			"title": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-base/O10b-entre-des-points.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-313"]
+		},
+		{
+			"id": "52727692-fbc6-4168-a45e-d26e1893ba79",
+			"title": "Calculer un produit scalaire avec des coordonnées dans le plan : cas 3",
+			"fichier": "1spe-objectifs-produit-scalaire-base/O10c-coordonnees-lues.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-313"]
+		},
+		{
+			"id": "2910f1d5-ddcb-4801-81b4-e8c8c2c6e33e",
+			"title": "Calculer la norme d'un vecteur avec ses coordonnées dans le plan : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-base/O11a-vecteur-donne.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-414"]
+		},
+		{
+			"id": "c2d7670d-a9fa-48df-8bd9-45168f936c6f",
+			"title": "Calculer la norme d'un vecteur avec ses coordonnées dans le plan : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-base/O11b-entre-deux-points.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-414"]
+		},
+		{
+			"id": "5f6f7c50-8e14-4b8e-bb38-d8987c844b61",
+			"title": "Trouver les coordonnées d'un vecteur à partir de produits scalaires : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-base/O12a-avec-i-et-j.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-314"]
+		},
+		{
+			"id": "8e677927-f66d-4ea7-ae37-12dd7e2ec03c",
+			"title": "Trouver les coordonnées d'un vecteur à partir de produits scalaires : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-base/O12b-multiple-ou-somme.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "expressions du produit scalaire",
+			"points": ["1SPE-314"]
+		},
+		{
+			"id": "2f1dd12c-7578-4450-8871-0c7d17f3599f",
+			"title": "Dire si deux vecteurs du plan sont orthogonaux : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O13a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-415"]
+		},
+		{
+			"id": "b9257bc2-5117-4846-a335-d9f16af50714",
+			"title": "Dire si deux vecteurs du plan sont orthogonaux : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O13b-normes.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-311"]
+		},
+		{
+			"id": "c715206c-4a9d-43d0-9827-b4ee0a128a92",
+			"title": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O14a-un-seul-vecteur.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-415"]
+		},
+		{
+			"id": "111850fd-3208-4bb1-8c5a-d66ba8bf7d07",
+			"title": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O14b-deux-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-415"]
+		},
+		{
+			"id": "b1b65874-acb3-4533-b5ba-3e59073906c4",
+			"title": "Trouver une coordonnée pour que deux vecteurs du plan soient orthogonaux : cas 3",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O14c-coordonnees-d-un-point.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-415"]
+		},
+		{
+			"id": "78722c70-204c-43f8-9295-3a2f78c8fb50",
+			"title": "Dire si deux droites sont perpendiculaires avec un produit scalaire : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O15a-quatre-points.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-318"]
+		},
+		{
+			"id": "da6e9b8d-e9c9-4c94-9e37-a43be24ffdbf",
+			"title": "Dire si deux droites sont perpendiculaires avec un produit scalaire : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O15b-figure-sans-repere.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-318"]
+		},
+		{
+			"id": "eac9db81-be7f-4473-973e-4a97b34ad140",
+			"title": "Dire si un triangle est rectangle avec des produits scalaires : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O16a-sommets.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-318"]
+		},
+		{
+			"id": "63c212b6-9e06-4c1e-b9ad-f743879f6b48",
+			"title": "Dire si un triangle est rectangle avec des produits scalaires : pas à pas",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O16e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-318"]
+		},
+		{
+			"id": "1e387c59-45f6-4f1a-9b16-f7bd2a9714df",
+			"title": "Ranger la démonstration d'une orthogonalité dans le plan : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O17a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-318"]
+		},
+		{
+			"id": "98323aa7-2b24-4352-9917-cc738ce122d0",
+			"title": "Ranger la démonstration d'une orthogonalité dans le plan : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-orthogonalite/O17b-relation-de-chasles.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "propriétés",
+			"points": ["1SPE-318"]
+		},
+		{
+			"id": "278e3091-a8fe-44bc-9980-e6dfa21f5ba1",
+			"title": "Calculer une longueur dans un triangle quelconque : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-angles/O18a-valeur-exacte.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-316"]
+		},
+		{
+			"id": "06f49874-a9d3-4550-92e6-4fd7a3cb1b5c",
+			"title": "Calculer une longueur dans un triangle quelconque : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-angles/O18b-valeur-arrondie.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-316"]
+		},
+		{
+			"id": "01fa1cdd-a972-4671-a2cd-b917643a4013",
+			"title": "Calculer un angle dans un triangle dont on connaît les trois côtés : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-angles/O19a-trois-cotes.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-316"]
+		},
+		{
+			"id": "19859cc3-0c0a-4903-9e1e-5c8b6f148037",
+			"title": "Calculer un angle avec des coordonnées dans le plan : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-angles/O20a-deux-vecteurs.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-319"]
+		},
+		{
+			"id": "0951e6e9-52a0-4d1b-8f02-eca07d2a0b5a",
+			"title": "Calculer un angle avec des coordonnées dans le plan : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-angles/O20b-trois-points.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-319"]
+		},
+		{
+			"id": "2ab89094-ddf8-4246-9117-29079ff14a33",
+			"title": "Calculer l'aire d'un triangle avec un produit scalaire : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-angles/O21a-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-320"]
+		},
+		{
+			"id": "12f73e7b-ee50-49a3-be3f-4e00700c19e6",
+			"title": "Calculer l'aire d'un triangle avec un produit scalaire : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-angles/O21b-trois-longueurs.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "angles et longueurs",
+			"points": ["1SPE-320"]
+		},
+		{
+			"id": "9183044f-5210-4a3e-b0fa-dc55a2bcbe2a",
+			"title": "Choisir la formule pour une longueur ou un angle dans un triangle : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-angles/O22a-sans-figure.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": null,
+			"points": ["1SPE-436"]
+		},
+		{
+			"id": "4af4c521-1008-4a4a-8029-19c3f5ffe162",
+			"title": "Choisir la formule pour une longueur ou un angle dans un triangle : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-angles/O22b-donnees-sur-une-figure.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": null,
+			"points": ["1SPE-436"]
+		},
+		{
+			"id": "1e362fed-6640-4512-a6ac-67fdcf5bb6a4",
+			"title": "Calculer MA·MB avec le milieu de [AB] : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O23a-mi-et-ab.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "lieux de points",
+			"points": ["1SPE-317"]
+		},
+		{
+			"id": "a36a9e58-e39b-4eaf-a894-d70f2cdf3c73",
+			"title": "Calculer MA·MB avec le milieu de [AB] : pas à pas",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O23e-guide.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "lieux de points",
+			"points": ["1SPE-317"]
+		},
+		{
+			"id": "36c250a0-da79-45c1-9d36-67c474fca139",
+			"title": "Trouver l'ensemble des points M tels que MA·MB = 0 : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O24a-reconnaitre.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "lieux de points",
+			"points": ["1SPE-317"]
+		},
+		{
+			"id": "5cf2405b-e1d1-420c-8ea8-028f6b3bf8d2",
+			"title": "Trouver l'ensemble des points M tels que MA·MB = 0 : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O24b-centre-et-rayon.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "lieux de points",
+			"points": ["1SPE-317"]
+		},
+		{
+			"id": "23699eac-d4c8-4b75-9594-6f561dfe18cb",
+			"title": "Trouver l'ensemble des points M tels que MA·MB = k : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O25a-nature.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "lieux de points",
+			"points": ["1SPE-317"]
+		},
+		{
+			"id": "081a450a-2459-4d8c-ae72-7ad26b85b9e1",
+			"title": "Trouver l'ensemble des points M tels que MA·MB = k : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O25b-centre-et-rayon.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": "lieux de points",
+			"points": ["1SPE-317"]
+		},
+		{
+			"id": "4f755e65-7cb8-4ecb-ae67-160f094da143",
+			"title": "Calculer le travail d'une force : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O26a-force-et-angle.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": null,
+			"points": ["1SPE-436"]
+		},
+		{
+			"id": "bfe8130b-be61-48a1-9276-a953a36e7e9e",
+			"title": "Calculer le travail d'une force : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O26b-coordonnees.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": null,
+			"points": ["1SPE-436"]
+		},
+		{
+			"id": "9aefadb3-0cec-4b58-b009-76a92fd5a551",
+			"title": "Résoudre un problème concret avec la formule d'Al-Kashi : cas 1",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O27a-une-longueur.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": null,
+			"points": ["1SPE-436"]
+		},
+		{
+			"id": "05528ce2-9d19-4e21-bad7-03fccabb9c06",
+			"title": "Résoudre un problème concret avec la formule d'Al-Kashi : cas 2",
+			"fichier": "1spe-objectifs-produit-scalaire-lieux/O27b-un-angle.json",
+			"branche": "Géométrie",
+			"notion": "Produit scalaire",
+			"sousNotion": null,
+			"points": ["1SPE-436"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
