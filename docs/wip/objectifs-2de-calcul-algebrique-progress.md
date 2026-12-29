@@ -87,3 +87,38 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 - 2-218, 2-223 : 32 ; 2-219, 2-220 : 33 ; 2-225 : 34 ; 2-224, 2-414 : 35.
 - Sans objectif : 2-282 (démonstration, la série « Démonstrations » reste) et les 3 approfondissements.
 - N° 14 : pas nommé par le programme, qui demande seulement des calculs avec des racines carrées.
+
+## Étape 2 : les deux paquets de chaque objectif
+
+Les modèles de 2de servent aussi aux séries Bilan du chapitre, et presque tous mêlent plusieurs types de question : rien
+n'est découpé sur place, les « Me tester » sont des modèles neufs, à côté. (vN = variation N)
+
+**Puissances : PROPOSÉ, à valider.** 21 modèles à créer.
+
+1. Valeur d'une puissance
+   - M'entraîner : `8fb1a23a`, `f8736002`, `747d5773`, `fbb2d0da`.
+   - Me tester, à créer : base négative, avec ou sans parenthèses ((−3)⁴, −3⁴) ; exposant négatif ; exposant 0 ;
+     calcul avec priorités (5 − 2 × (−3)²).
+2. Signe d'une puissance
+   - M'entraîner : `f6d63dfa`.
+   - Me tester, à créer : cocher les nombres négatifs parmi cinq (parenthèses ou non, exposant pair, impair, négatif).
+3. Une seule puissance
+   - M'entraîner : `634b55b8`, `a1ae1558`, `17f3dfcd`, `206df04e`, `fa0dd978`.
+   - Me tester, à créer : produit et quotient avec un exposant négatif ; puissance de puissance ; même exposant et bases
+     différentes (2⁴ × 5⁴) ; base cachée (8² × 4³ en puissance de 2).
+4. Puissance d'un produit ou d'un quotient
+   - M'entraîner : `04b1cc7f`, `73514cdb`.
+   - Me tester, à créer : produit avec un signe ((−3x)²) ; produit avec une puissance ((2x³)²) ; quotient ((x/3)²) ;
+     fraction à exposant négatif ((2/3)⁻²).
+5. Réduire une expression littérale
+   - M'entraîner : `777c5d31`.
+   - Me tester, à créer : (3x²)² × 2x⁻¹ ; quotient à deux lettres ; exposants avec n (2ⁿ⁺³ / 2ⁿ⁻¹).
+6. Puissances de 10 et écriture scientifique
+   - M'entraîner : `0369c9ac`, `a80f1a52`.
+   - Me tester, à créer : écriture scientifique d'un nombre décimal, grand ou petit ; produit, premier nombre à ramener
+     sous 10 ; quotient, premier nombre à ramener au-dessus de 1.
+7. Préfixes
+   - M'entraîner : `204ac445`.
+   - Me tester, à créer : du préfixe à la puissance (4 μm = 4 × 10⁻⁶ m) ; de la puissance au préfixe (choix).
+
+Dans aucun paquet : `fab2680b` (mêle trois objectifs), `2158a2fc` (déjà couvert par `17f3dfcd`), `62694d9b` (énigmes).
