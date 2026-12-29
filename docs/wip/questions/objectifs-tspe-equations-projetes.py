@@ -12,7 +12,7 @@ from objectifs_prodscal_commun import carres, racine
 from objectifs_tspe_suites_ranger import ranger
 
 ortho, proj, param = (groupe(sys.argv[1], n, ('T_SPE',)) for n in (ORTHO, PROJETE, DROITE))
-V, N1, N2 = '\\vec{v}', '\\vec{n_1}', '\\vec{n_2}'
+V, N1, N2 = '\\vec{v}', '\\vec{n}_1', '\\vec{n}_2'
 
 # --- Objectif 21 : deux droites orthogonales ou non ------------------------------------------------------------------------------------
 O21 = ['perpendiculaires', 'orthogonales, mais non sécantes', 'non orthogonales']
@@ -79,7 +79,7 @@ def perp24(a, plan):
     n = plan[:3]
     cases = [case_aff(a[i], n[i], *([(a[i], 1, 'Variable absente', 'Cette variable est absente de l\'équation : la coordonnée du vecteur normal est nulle.')] if not n[i] else []), (n[i], a[i], 'Point et vecteur échangés', 'Le point donne le terme constant, et le vecteur le coefficient de $t$.'),
                       (a[i], plan[3], 'Constante de l\'équation', 'La constante de l\'équation n\'est pas une coordonnée du vecteur normal.')) for i in range(3)]
-    return variation(REPERE + f'le point {pt("A", a)} et le plan ${P}$ d\'équation ${eq(plan)}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à ${P}$, obtenue avec le point $A$ et le vecteur normal lu sur l\'équation ($t\\in\\mathbb{{R}}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$', [], cases,
+    return variation(REPERE + f'le point {pt("A", a)} et le plan ${P}$ d\'équation ${eq(plan)}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à ${P}$, obtenue avec le point $A$ et le vecteur normal lu sur l\'équation $(t\\in\\mathbb{{R}})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$', [], cases,
                      [f'Un vecteur normal à ${P}$ dirige toute droite orthogonale à ${P}$ : {ve(N, n)}.', f'Avec le point $A$ : ${COULEUR % rep(a, n)}$.'], f'Quel vecteur, lu sur l\'équation, dirige une droite orthogonale à ${P}$ ?')
 
 
@@ -156,7 +156,7 @@ def proj26(h, u, t, w, deux_points=False):
     enonce = REPERE + (f'les points {pt("A", a)}, {pt("B", plus(a, u))} et {pt("M", m)}.' if deux_points else f'la droite $d$ passant par {pt("A", a)} et de vecteur directeur {ve(U, u)}, et le point {pt("M", m)}.')
     r = [f'{ve(vec("AB"), u)} dirige $(AB)$.'] if deux_points else []
     return variation(enonce + f'\n\nLe projeté orthogonal de $M$ sur {nom} est $H(?\\,;\\,?\\,;\\,?)$.', [], trois(h, (plus(a, u, -t), 'Signe de t', 'Résous à nouveau l\'équation d\'inconnue $t$ : vérifie le signe.'), (a, 'Point de départ', 'C\'est une coordonnée de $A$ : remplace $t$ par sa valeur.'), (m, 'Point M', 'C\'est une coordonnée de $M$ : le projeté doit être sur la droite.')),
-                     [*r, f'$H$ est sur la droite : {coord_t("H", a, u)}, donc ${vec("MH")}{triplet(*(aff(x, y) for x, y in zip(v0, u)))}$.', f'${vec("MH")}\\cdot{dir_}=0$ donne ${aff(dot(v0, u), dot(u, u))}=0$, donc $t={fr(t)}$.', f'En remplaçant $t$ par ${fr(t)}$ : ${COULEUR % pt("H", h)[1:-1]}$.'],
+                     [*r, f'$H$ est sur la droite : {coord_t("H", a, u)}.', f'Donc ${vec("MH")}{triplet(*(aff(x, y) for x, y in zip(v0, u)))}$.', f'${vec("MH")}\\cdot{dir_}=0$ donne ${aff(dot(v0, u), dot(u, u))}=0$, donc $t={fr(t)}$.', f'En remplaçant $t$ par ${fr(t)}$ : ${COULEUR % pt("H", h)[1:-1]}$.'],
                      f'$H$ est sur la droite, et ${vec("MH")}$ est orthogonal à un vecteur directeur de la droite.')
 
 

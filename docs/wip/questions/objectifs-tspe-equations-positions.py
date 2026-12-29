@@ -208,7 +208,7 @@ modele('O18c-solide', T18 % 3, 'Dans un cube ou un pavé droit muni d\'un repèr
 # --- Objectif 19 : deux plans -------------------------------------------------------------------------------------------------------------------
 O19 = ['sécants', 'strictement parallèles', 'confondus']
 M19 = {0: ('Sécants', 'Compare les vecteurs normaux : ils sont colinéaires.'), 1: ('Strictement parallèles', 'Compare les coefficients des deux équations, puis leurs constantes.'), 2: ('Confondus', 'Les deux équations devraient être proportionnelles, constantes comprises.')}
-N1, N2 = '\\vec{n_1}', '\\vec{n_2}'
+N1, N2 = '\\vec{n}_1', '\\vec{n}_2'
 
 
 def pos19(p, q):

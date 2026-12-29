@@ -29,7 +29,7 @@ def fin1(a, u):
 
 
 def ecrire1(a, u):
-    return variation(REPERE + f'le point {pt("A", a)} et le vecteur {ve(U, u)}.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur ${U}$, obtenue avec ce point et ce vecteur ($t\\in\\mathbb{{R}}$).' + FIN,
+    return variation(REPERE + f'le point {pt("A", a)} et le vecteur {ve(U, u)}.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur ${U}$, obtenue avec ce point et ce vecteur $(t\\in\\mathbb{{R}})$.' + FIN,
                      [], lignes(a, u, lambda i: []), [f'$M(x\\,;\\,y\\,;\\,z)$ est sur $d$ quand ${vec("AM")}=t\\,{U}$, avec $t$ réel.', fin1(a, u)], MODELE)
 
 
@@ -39,7 +39,7 @@ modele('O1a-point-et-vecteur', T1 % 1, 'Un point et un vecteur directeur, dont u
 
 def ecrire2(a, b):
     u = moins(b, a)
-    return variation(REPERE + f'les points {pt("A", a)} et {pt("B", b)}.\n\nÉcris la représentation paramétrique de la droite $(AB)$ obtenue avec le point $A$ et le vecteur directeur ${vec("AB")}$ ($t\\in\\mathbb{{R}}$).' + FIN,
+    return variation(REPERE + f'les points {pt("A", a)} et {pt("B", b)}.\n\nÉcris la représentation paramétrique de la droite $(AB)$ obtenue avec le point $A$ et le vecteur directeur ${vec("AB")}$ $(t\\in\\mathbb{{R}})$.' + FIN,
                      [], lignes(a, u, lambda i: [(a[i], b[i], 'Coordonnées de B', f'Le vecteur directeur est ${vec("AB")}$ : calcule la différence des coordonnées de $B$ et de $A$.')]),
                      [f'{ve(vec("AB"), u)} dirige $(AB)$.', fin1(a, u)], f'Calcule d\'abord les coordonnées de ${vec("AB")}$.')
 
@@ -49,7 +49,7 @@ modele('O1b-deux-points', T1 % 2, 'Deux points.', 'TSPE-365', V1B, vides(V1B), d
 
 
 def ecrire3(a, b, u):
-    return variation(REPERE + f'le point {pt("A", a)} et {droite("d", b, u, "s")}\n\nÉcris la représentation paramétrique de la droite $\\Delta$ passant par $A$ et parallèle à $d$, obtenue avec le point $A$ et le vecteur directeur lu sur $d$ ($t\\in\\mathbb{{R}}$).' + FIN,
+    return variation(REPERE + f'le point {pt("A", a)} et {droite("d", b, u, "s")}\n\nÉcris la représentation paramétrique de la droite $\\Delta$ passant par $A$ et parallèle à $d$, obtenue avec le point $A$ et le vecteur directeur lu sur $d$ $(t\\in\\mathbb{{R}})$.' + FIN,
                      [], lignes(a, u, lambda i: [(b[i], u[i], 'Point de l\'autre droite', 'Cette droite passe par $A$ : le terme constant est une coordonnée de $A$.'), (a[i], b[i], 'Point lu au lieu du vecteur', 'Le vecteur directeur de $d$ se lit sur les coefficients de $s$.')]),
                      [f'Deux droites parallèles ont les mêmes vecteurs directeurs. Sur $d$, on lit {ve(U, u)}.', fin1(a, u)], 'Sur la représentation de $d$, quels nombres donnent un vecteur directeur ?')
 

@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(2\\,;\\,-1\\,;\\,4)$ et le vecteur $\\vec{u}\\begin{pmatrix}3\\\\0\\\\-2\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(2\\,;\\,-1\\,;\\,4)$ et le vecteur $\\vec{u}\\begin{pmatrix}3\\\\0\\\\-2\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -78,7 +78,7 @@
 			"hint": "La droite passant par $A(x_A\\,;\\,y_A\\,;\\,z_A)$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a pour représentation $x=x_A+at$, $y=y_A+bt$, $z=z_A+ct$."
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(-3\\,;\\,5\\,;\\,1)$ et le vecteur $\\vec{u}\\begin{pmatrix}0\\\\2\\\\-1\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(-3\\,;\\,5\\,;\\,1)$ et le vecteur $\\vec{u}\\begin{pmatrix}0\\\\2\\\\-1\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -137,7 +137,7 @@
 			"hint": "La droite passant par $A(x_A\\,;\\,y_A\\,;\\,z_A)$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a pour représentation $x=x_A+at$, $y=y_A+bt$, $z=z_A+ct$."
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(4\\,;\\,0\\,;\\,-2)$ et le vecteur $\\vec{u}\\begin{pmatrix}-1\\\\3\\\\0\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(4\\,;\\,0\\,;\\,-2)$ et le vecteur $\\vec{u}\\begin{pmatrix}-1\\\\3\\\\0\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -196,7 +196,7 @@
 			"hint": "La droite passant par $A(x_A\\,;\\,y_A\\,;\\,z_A)$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a pour représentation $x=x_A+at$, $y=y_A+bt$, $z=z_A+ct$."
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(1\\,;\\,-4\\,;\\,3)$ et le vecteur $\\vec{u}\\begin{pmatrix}2\\\\-5\\\\0\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(1\\,;\\,-4\\,;\\,3)$ et le vecteur $\\vec{u}\\begin{pmatrix}2\\\\-5\\\\0\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -255,7 +255,7 @@
 			"hint": "La droite passant par $A(x_A\\,;\\,y_A\\,;\\,z_A)$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a pour représentation $x=x_A+at$, $y=y_A+bt$, $z=z_A+ct$."
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(-2\\,;\\,3\\,;\\,0)$ et le vecteur $\\vec{u}\\begin{pmatrix}0\\\\-3\\\\4\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(-2\\,;\\,3\\,;\\,0)$ et le vecteur $\\vec{u}\\begin{pmatrix}0\\\\-3\\\\4\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -314,7 +314,7 @@
 			"hint": "La droite passant par $A(x_A\\,;\\,y_A\\,;\\,z_A)$ et de vecteur directeur $\\vec{u}\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$ a pour représentation $x=x_A+at$, $y=y_A+bt$, $z=z_A+ct$."
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(5\\,;\\,2\\,;\\,-1)$ et le vecteur $\\vec{u}\\begin{pmatrix}-4\\\\0\\\\1\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(5\\,;\\,2\\,;\\,-1)$ et le vecteur $\\vec{u}\\begin{pmatrix}-4\\\\0\\\\1\\end{pmatrix}$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et de vecteur directeur $\\vec{u}$, obtenue avec ce point et ce vecteur $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

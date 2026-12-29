@@ -19,7 +19,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(1\\,;\\,-2\\,;\\,3)$ et le plan $\\mathcal{P}$ d'équation $2x+5y-z+4=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(1\\,;\\,-2\\,;\\,3)$ et le plan $\\mathcal{P}$ d'équation $2x+5y-z+4=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -78,7 +78,7 @@
 			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(3\\,;\\,0\\,;\\,-1)$ et le plan $\\mathcal{P}$ d'équation $4x+3z-5=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(3\\,;\\,0\\,;\\,-1)$ et le plan $\\mathcal{P}$ d'équation $4x+3z-5=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -137,7 +137,7 @@
 			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(0\\,;\\,4\\,;\\,2)$ et le plan $\\mathcal{P}$ d'équation $x-3y+2z+6=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(0\\,;\\,4\\,;\\,2)$ et le plan $\\mathcal{P}$ d'équation $x-3y+2z+6=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -191,7 +191,7 @@
 			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(-2\\,;\\,1\\,;\\,5)$ et le plan $\\mathcal{P}$ d'équation $2y-3z+1=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(-2\\,;\\,1\\,;\\,5)$ et le plan $\\mathcal{P}$ d'équation $2y-3z+1=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -250,7 +250,7 @@
 			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(5\\,;\\,3\\,;\\,-4)$ et le plan $\\mathcal{P}$ d'équation $-x+4y+2=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(5\\,;\\,3\\,;\\,-4)$ et le plan $\\mathcal{P}$ d'équation $-x+4y+2=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -314,7 +314,7 @@
 			"hint": "Quel vecteur, lu sur l'équation, dirige une droite orthogonale à $\\mathcal{P}$ ?"
 		},
 		{
-			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(2\\,;\\,-1\\,;\\,0)$ et le plan $\\mathcal{P}$ d'équation $3x+y-2z-7=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation ($t\\in\\mathbb{R}$).\n\n$x=?$\n\n$y=?$\n\n$z=?$",
+			"statement": "Dans l'espace muni d'un repère orthonormé, on considère le point $A(2\\,;\\,-1\\,;\\,0)$ et le plan $\\mathcal{P}$ d'équation $3x+y-2z-7=0$.\n\nÉcris la représentation paramétrique de la droite $d$ passant par $A$ et orthogonale à $\\mathcal{P}$, obtenue avec le point $A$ et le vecteur normal lu sur l'équation $(t\\in\\mathbb{R})$.\n\n$x=?$\n\n$y=?$\n\n$z=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
