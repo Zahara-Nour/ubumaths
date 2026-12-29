@@ -1,0 +1,172 @@
+{
+	"id": "6c3ee9e6-3c71-4ff9-943b-22691a9a92c7",
+	"title": "« Et » et intervalles",
+	"description": "Traduire une proposition composée avec « et » par un intervalle",
+	"grades": ["2", "1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "]{{a}};{{b}}]"
+				}
+			],
+			"statement": "Soit $x$ un nombre réel. On considère la proposition $P$ : « $x>{{a}}$ et $x\\leqslant{{b}}$ ».\n\nÉcris l'ensemble des réels $x$ pour lesquels $P$ est vraie sous la forme d'un intervalle ou d'une réunion d'intervalles (bornes séparées par un point-virgule).\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..6"
+				},
+				{
+					"name": "d",
+					"expression": "1..8"
+				},
+				{
+					"name": "b",
+					"expression": "{{eval:a+d}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« $x>{{a}}$ » correspond à $]{{a}};+\\infty[$ (${{a}}$ exclu) et « $x\\leqslant{{b}}$ » à $]-\\infty;{{b}}]$ (${{b}}$ inclus).",
+					"Le connecteur « et » demande que les **deux** conditions soient vraies : on prend l'**intersection** des deux ensembles.",
+					"$S=]{{a}};+\\infty[\\cap]-\\infty;{{b}}]=\\textcolor{{{color:primary.0}}}{]{{a}};{{b}}]}$"
+				]
+			},
+			"hint": "Avec « et », $x$ vérifie les deux inégalités à la fois : cherche la partie commune sur une droite."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "[{{m}};+\\infty["
+				}
+			],
+			"statement": "Soit $x$ un nombre réel. On considère la proposition $P$ : « $x\\geqslant{{a}}$ et $x\\geqslant{{b}}$ ».\n\nÉcris l'ensemble des réels $x$ pour lesquels $P$ est vraie sous la forme d'un intervalle ou d'une réunion d'intervalles (bornes séparées par un point-virgule).\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "b",
+					"expression": "-9..9"
+				},
+				{
+					"name": "m",
+					"expression": "{{eval:max(a,b)}}"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:min(a,b)}}"
+				}
+			],
+			"conditions": ["a != b"],
+			"correction": {
+				"steps": [
+					"« $x\\geqslant{{a}}$ » correspond à $[{{a}};+\\infty[$ et « $x\\geqslant{{b}}$ » à $[{{b}};+\\infty[$.",
+					"Avec « et », les **deux** conditions doivent être vraies : on prend l'**intersection**. Un réel supérieur ou égal à ${{m}}$ est aussi supérieur ou égal à ${{n}}$, mais pas l'inverse.",
+					"$S=[{{a}};+\\infty[\\cap[{{b}};+\\infty[=\\textcolor{{{color:primary.0}}}{[{{m}};+\\infty[}$"
+				]
+			},
+			"hint": "Avec « et », $x$ vérifie les deux inégalités à la fois : cherche la partie commune sur une droite."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["]2;5]"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"description": "et : ]2;5]",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[2;5]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"description": "et : crochet de 2 faux",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]2;5["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"description": "et : 5 oublié",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["]-\\infty;5]\\cup]2;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "2",
+				"d": "3"
+			},
+			"description": "et : réunion au lieu d'intersection",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["[4;+\\infty["],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4"
+			},
+			"description": "et même sens : max",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-3;+\\infty["],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4"
+			},
+			"description": "et même sens : min (réunion)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["[-3;4]"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "-3",
+				"b": "4"
+			},
+			"description": "et même sens : intervalle entre",
+			"variationIndex": 1
+		}
+	]
+}

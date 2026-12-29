@@ -1,0 +1,74 @@
+{
+	"id": "62b99aa7-ad93-43aa-b7af-7b48c0f8af50",
+	"title": "Résoudre une équation avec une valeur absolue",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 20,
+	"status": "published",
+	"options": {
+		"orderIndependent": true
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}"
+				},
+				{
+					"expectedAnswer": "-{{a}}"
+				}
+			],
+			"statement": "Résous cette équation.\n\n$$abs(x)={{a}}$$\n\n$x=?$ ou $x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$$\t\t\t\t\t\t\t\t\\left\\lvert x \\right\\rvert={{a}} \t\t\t\t\t\t\t\t\\quad \\lrArr \\quad \t\t\t\t\t\t\t\t    \\begin{cases} \t\t\t\t\t\t\t\t       x= {{solution:0}} \\\\ \t\t\t\t\t\t\t\t\t   \\text{ou} \\\\ \t\t\t\t\t\t\t\t       x= {{solution:1}}  \t\t\t\t\t\t\t        \\end{cases} \t\t\t\t\t\t\t $$"
+				]
+			},
+			"hint": "Quels nombres sont à cette distance de $0$ ? Il y en a un de chaque côté."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["7", "-7"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "|x|=7 : 7 ou -7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-7", "7"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "ordre libre : -7 ou 7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["7", "7"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7"
+			},
+			"description": "solution négative oubliée : 7 et 7",
+			"variationIndex": 0
+		}
+	]
+}

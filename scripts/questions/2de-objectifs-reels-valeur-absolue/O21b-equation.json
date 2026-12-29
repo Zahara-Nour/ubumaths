@@ -17,9 +17,10 @@
 	"shared": {
 		"cleanCoefficients": true
 	},
+	"exerciseInstruction": "Résous.",
 	"variations": [
 		{
-			"statement": "Résous cette équation.\n\n$$\\lvert x+{{a}}\\rvert={{r}}$$\n\n$S=?$",
+			"statement": "$$\\lvert x+{{a}}\\rvert={{r}}$$\n\n$S=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -63,7 +64,7 @@
 			"hint": "Lis l'équation comme une distance : $x$ est à une distance donnée de quel nombre ?"
 		},
 		{
-			"statement": "Résous cette équation.\n\n$$\\lvert x-{{a}}\\rvert={{r}}$$\n\n$S=?$",
+			"statement": "$$\\lvert x-{{a}}\\rvert={{r}}$$\n\n$S=?$",
 			"variables": [
 				{
 					"name": "a",

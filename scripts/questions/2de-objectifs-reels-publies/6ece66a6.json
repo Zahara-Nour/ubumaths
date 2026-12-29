@@ -1,0 +1,143 @@
+{
+	"id": "6ece66a6-85e6-45ff-beff-25b9954c1984",
+	"title": "Calculer la valeur d'une valeur absolue",
+	"description": "D'une expression simple à calculer",
+	"grades": ["2"],
+	"level": 6,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9;±"
+			},
+			{
+				"name": "b",
+				"expression": "1..9;±"
+			}
+		]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression1}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "abs({{a}}{{eval:b;+}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left\\lvert {{a}}{{eval:b;+}} \\right\\rvert=\\left\\lvert {{eval:a+(b)}} \\right\\rvert={{eval:abs(a+(b))}}$"
+				]
+			},
+			"hint": "Calcule ce qu'il y a entre les barres. Si le résultat est négatif, prends son opposé."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:{{expression2}}}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "abs({{a}}*{{eval:b;()}})"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left\\lvert {{a}} \\times {{eval:b;()}} \\right\\rvert=\\left\\lvert {{eval:a*(b)}} \\right\\rvert={{eval:abs(a*(b))}}$"
+				]
+			},
+			"hint": "Calcule ce qu'il y a entre les barres. Si le résultat est négatif, prends son opposé."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7"
+			},
+			"description": "|9-7| = 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["14"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-6",
+				"b": "-8"
+			},
+			"description": "|-6-8| = 14",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["-14"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-6",
+				"b": "-8"
+			},
+			"description": "|-6-8| : -14 refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "-6",
+				"b": "2"
+			},
+			"description": "|-6+2| : 8 (|a|+|b|) refusé",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["63"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7"
+			},
+			"description": "|9×(-7)| = 63",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-63"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "9",
+				"b": "-7"
+			},
+			"description": "|9×(-7)| : -63 refusé",
+			"variationIndex": 1
+		}
+	]
+}
