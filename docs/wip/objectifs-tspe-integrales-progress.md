@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Calcul intégral » (Tle spé)
 date: 2026-12-29
-status: étape 3, relecture des brouillons par David
+status: étape 3, brouillons validés, à publier par David
 ---
 
 # Objectifs du chapitre « Mesurer une aire, mesurer une variation : le calcul intégral » (Tle spé)
@@ -10,9 +10,9 @@ status: étape 3, relecture des brouillons par David
 
 - **État** : 32 objectifs et leurs paquets validés ; étape 3 : les 60 brouillons sont en prod, rangés et tagués (#4814, #4820,
   migration `20261229114036` appliquée et vérifiée le 2026-12-29).
-- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, simuler la publication (`publier-lot`), puis
-  étape 4 (fichier des objectifs).
-- **En attente de David** : la relecture des 60 brouillons (adresses en fin de journal) ; ensuite la publication.
+- **Prochaine action** : brouillons validés par David le 2026-12-29 (aucun verdict dans l'appli), publication simulée : 60 passent,
+  0 refus. Après la publication, vérifier 60 `published` en prod, puis étape 4 (fichier des objectifs, worktree neuf).
+- **En attente de David** : publier les sept lots `scripts/questions/tspe-objectifs-integrales-*` (`publier-lot.ts --publier`).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : aucun (retiré au merge) ; en rouvrir un pour les corrections ou l'étape 4.
