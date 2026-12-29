@@ -8,10 +8,10 @@ status: étape 1 validée, étape 2 en cours
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 22 objectifs et paquets des groupes 1 et 2 (13 et 8 modèles) validés par David le 2026-12-29 ;
-  paquets du groupe 3 proposés.
+- **État** : relevé en prod fait ; liste de 22 objectifs et paquets des groupes 1, 2 et 3 (13, 8 et 13 modèles) validés par David le 2026-12-29 ;
+  paquets du groupe 4 proposés.
 - **Prochaine action** : les deux paquets de chaque objectif, groupe par groupe (étape 2).
-- **En attente de David** : valider les paquets du groupe 3 (équations de cercles).
+- **En attente de David** : valider les paquets du groupe 4 (étudier une figure dans un repère).
 - **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
   équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee`.
@@ -123,7 +123,7 @@ question de cours, il n'est dans aucun paquet.
     - M'entraîner, à créer : un modèle guidé (le projeté H, puis H milieu de [MM′]).
     - Me tester, à créer : un modèle.
 
-**Équations de cercles : proposé le 2026-12-29, à valider.** 13 modèles à créer. Les modèles repris ne servent que dans ce
+**Équations de cercles : validé par David le 2026-12-29.** 13 modèles à créer. Les modèles repris ne servent que dans ce
 chapitre.
 
 11. Équation avec le centre et le rayon
@@ -151,3 +151,26 @@ chapitre.
 
 `47d451b4` et `8162b904` ne sont dans aucun paquet : questions de cours. `c244ebc1` (la route tangente au rond-point)
 attend l'objectif 21.
+
+**Étudier une figure dans un repère : proposé le 2026-12-29, à valider.** 8 modèles à créer.
+
+18. Choisir un repère
+    - M'entraîner : `75d7d754`.
+    - Me tester, à créer : « coche tous les repères orthonormés » pour une figure donnée (carré, rectangle, triangle
+      rectangle, triangle isocèle).
+19. Coordonnées des points d'une figure
+    - M'entraîner : `9f4c4a19`.
+    - Me tester, à créer : repère formé par deux côtés d'un carré, avec des coordonnées en fractions ; repère d'unité 1
+      dans un rectangle ou un triangle dont on donne les longueurs.
+20. Nature d'un triangle ou d'un quadrilatère
+    - M'entraîner : `31af88ed` ; à créer : un modèle guidé sur un quadrilatère.
+    - Me tester, à créer : triangle (rectangle ; isocèle ; rectangle isocèle ; quelconque) ; quadrilatère
+      (parallélogramme sans plus ; losange ; rectangle ; carré).
+21. Problème concret
+    - M'entraîner et Me tester, mêmes modèles, sans indice dans Me tester : `376b97ef`, `c244ebc1`.
+22. Problème qui enchaîne droites, projeté et cercle
+    - M'entraîner : `75a03073`, `bbafb6dd`.
+    - Me tester, à créer : cercle de centre donné, tangent à une droite ; cercle passant par trois points.
+
+`31af88ed` sert au chapitre du produit scalaire, pris par une autre session : repris tel quel. `f60d5079` et `67c491ca`
+traitent le même sujet que l'objectif 20, mais pour la 2de seulement : pas repris.
