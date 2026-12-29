@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 14 faits
+status: 111 chapitres, 15 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -43,7 +43,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `tspe-logarithme`                   | T_SPE  | Ramener l'immense à l'échelle humaine : la fonction logarithme                                     | fait (#4802, 2026-12-29)                           | `T_SPE-logarithme` · `2012a7dd`                       |
 | `tspe-produit-scalaire`             | T_SPE  | Mesurer l'espace : le produit scalaire                                                             | fait (#4800, 2026-12-29)                           | `T_SPE-produit-scalaire` · `88ac2990`                 |
 | `tspe-binomiale`                    | T_SPE  | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                | fait (#4801, 2026-12-29)                           | `T_SPE-binomiale` · `9af1f828`                        |
-| `tspe-equations-espace`             | T_SPE  | De la figure aux calculs : représenter les objets de l'espace par des équations                    | objectifs-tspe-equations-espace (2026-12-29)       | `T_SPE-equations-espace` · `fa1c9ed9`                 |
+| `tspe-equations-espace`             | T_SPE  | De la figure aux calculs : représenter les objets de l'espace par des équations                    | fait (#4810, 2026-12-29)                           | `T_SPE-equations-espace` · `fa1c9ed9`                 |
 | `tspe-trigo`                        | T_SPE  | Modéliser un phénomène périodique : sinus et cosinus                                               | objectifs-tspe-trigo (2026-12-29)                  | `T_SPE-trigo` · `f5d83082`                            |
 | `tspe-equa-diff`                    | T_SPE  | Trouver une fonction à partir de sa vitesse de variation : les équations différentielles           | fait (#4808, 2026-12-29)                           | `T_SPE-equa-diff` · `31099b4b`                        |
 | `tspe-integrales`                   | T_SPE  | Mesurer une aire, mesurer une variation : le calcul intégral                                       | objectifs-tspe-integrales (2026-12-29)             | `T_SPE-integrales` · `4ecf0a50`                       |

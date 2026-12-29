@@ -1,23 +1,23 @@
 ---
 title: Objectifs de « De la figure aux calculs » (Tle spé)
 date: 2026-12-29
-status: en cours
+status: terminé le 2026-12-29
 ---
 
 # Objectifs du chapitre « De la figure aux calculs : représenter les objets de l'espace par des équations » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 56 brouillons relus et validés par David (2026-12-29) ; fichier des 28 objectifs écrit.
-- **Prochaine action** : modèles publiés → simuler `creer-objectifs-chapitre.ts` (0 refus attendu), David l'écrit, puis retrait des 6 séries.
-- **En attente de David** : publier les cinq lots (`publier-lot.ts --publier`), puis écrire les objectifs.
+- **État** : terminé le 2026-12-29. En prod : 56 modèles neufs publiés, 28 objectifs en cinq groupes dans « Les exercices », six séries « Applications » détachées du modèle de chapitre, 16 restent (vérifié en base). PR #4803, #4806, #4810.
+- **Prochaine action** : aucune. La page d'aperçu du chapitre n'a pas été vue à l'écran, seulement les données.
+- **En attente de David** : rien.
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-equations-espace`, branche `feat/objectifs-tspe-equations-espace-fichier`.
+- **Worktree** : retiré.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
-[produit scalaire](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).
+[produit scalaire](objectifs-tspe-produit-scalaire-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
