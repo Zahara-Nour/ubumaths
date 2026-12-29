@@ -9,7 +9,7 @@ status: liste validée, paquets en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-29.
-- **Prochaine action** : après validation des paquets du groupe D, proposer ceux du groupe E.
+- **Prochaine action** : après validation des paquets du groupe E, proposer ceux du groupe F.
 - **En attente de David** : validation 2, groupe par groupe.
 - **Pièges** : presque tous les modèles du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO`, et dans les
   séries de ce chapitre : ne pas les découper sur place.
@@ -152,7 +152,7 @@ plusieurs types de questions et servent aussi en 2de ou en 1re spé : ils ne se 
 Un coup de pouce à ajouter : `9bedbaf4`, `86e43598` (v1, v2), `9852d62c` (v1, v2). `grades` sans `1_GEN` : `86e43598`
 (5e), `9852d62c` (1re spé, 1re techno). Dans aucun paquet : `593cb70b` (5e, lire une fraction sur un disque).
 
-**D. Le nuage de points : proposé le 2026-12-29, en attente de David.** 5 à créer. Les modèles existants servent aussi en
+**D. Le nuage de points : validé par David le 2026-12-29**, coups de pouce compris. 5 à créer. Les modèles existants servent aussi en
 `T_COMP` et `1_TECHNO` : aucun ne se découpe.
 
 14. Représenter des données par un nuage de points
@@ -171,3 +171,27 @@ Un coup de pouce à ajouter : `9bedbaf4`, `86e43598` (v1, v2), `9852d62c` (v1, v
 
 Un coup de pouce à ajouter : `f3cb0c7a`, `1c65d58e`. Dans aucun paquet : `7461bb44` (mélange les n° 15, 16 et 17, sans
 le cas « points dispersés »), `4f328c8c` (sa v2, trouver b, relève du n° 23).
+
+**E. La droite d'ajustement : proposé le 2026-12-29, en attente de David.** 10 à créer. `3fec6b41` mélange les n° 19, 21 et
+22 : il ne sert dans aucun paquet et reste publié.
+
+19. Choisir au jugé la droite qui ajuste le mieux un nuage
+    - M'entraîner et me tester, **1 à créer** : quatre droites (la bonne, mauvais sens, trop haute ou trop basse, droite
+      qui joint le premier et le dernier point), la bonne à une place variable.
+20. Déterminer l'équation d'une droite d'ajustement tracée au jugé
+    - M'entraîner et me tester, **2 à créer**, même énoncé : b se lit sur l'axe ; l'axe des abscisses ne commence pas à 0,
+      il faut calculer b à partir de deux points de la droite.
+21. Déterminer l'équation de la droite de Mayer
+    - M'entraîner et me tester, **2 à créer**, même énoncé : tableau rangé selon x ; tableau non rangé, à trier avant de
+      faire les deux groupes.
+22. Écrire l'équation de la droite d'ajustement donnée par la calculatrice
+    - M'entraîner et me tester, **1 à créer** : écrire l'équation avec les coefficients arrondis (a ou b parfois négatif).
+23. Déterminer l'équation d'une droite d'ajustement qui passe par le point moyen
+    - M'entraîner et me tester, **2 à créer** (coefficient directeur donné) : point moyen donné ; point moyen à calculer
+      à partir du tableau.
+24. Interpréter les coefficients d'une droite d'ajustement
+    - M'entraîner : `49fac266`.
+    - Me tester, **2 à créer** : que signifie a (qui peut être négatif) ; que signifie b.
+
+Un coup de pouce à ajouter : `49fac266` (sert aussi en `T_COMP` et `1_TECHNO`). Dans aucun paquet : `b4eae937` (étapes à
+ranger, série Méthodes, qui reste), `4f328c8c`. `814ef673` : voir le n° 29.
