@@ -106,6 +106,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - Bloc `solide` : `centre` n'accepte qu'une face, pas un triangle (passer par un milieu et un rapport) ; ne pas nommer H
   un projeté dans un cube ABCDEFGH.
 - Message d'erreur prévue : le juge réécrit ses formules (`$[AB]$`, `$(Oz)$`, `$n+1$`) et la spec rougit ; dire la chose en mots.
+- « Résous dans ℝ » est refusé par la garde de rédaction : écrire « Les solutions de l'équation … sont les réels x = … + 2kπ et
+  x = … + 2kπ » (sinus et cosinus de Tle spé).
 - Point isolé d'une courbe : deux morceaux ouverts et `points: A(a ; y)` ; l'intervalle `[a ; a]` est refusé.
 - Réponse à arrondir : finir l'`eval` par `;a3` (3 décimales), sinon la bonne réponse montrée à l'élève est la fraction exacte.
 - Brouillons créés par David, migration de rangement, puis relecture dans `/dev/modeles` : donner les adresses.
