@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Prévoir à partir de données » (1re générale, ajustement affine)
 date: 2026-12-29
-status: 40 brouillons rangés en prod, objectifs écrits, retrait des séries à valider
+status: 40 brouillons rangés en prod, objectifs écrits, retrait de 10 séries validé
 ---
 
 # Chantier `objectifs-1gen-ajustement`
@@ -24,14 +24,16 @@ status: 40 brouillons rangés en prod, objectifs écrits, retrait des séries à
 - **PR #4845 mergée** le 2026-12-29 (fichier des 29 objectifs, 8 séries ôtées du fichier des séries) ; simulation rejouée
   depuis `main` : 0 refus.
 - **Objectifs écrits** par David le 2026-12-29 : 29, 6 groupes, section « Les exercices », relance « conformes ».
-- **Prochaine action** : validation 4 posée (retirer les 8 « Applications », et les 2 « Problèmes » ou non). Si les 2
-  aussi : les ajouter à `seriesRemplacees`, les ôter du fichier des séries (PR). Puis David lance
-  `retirer-series-remplacees.ts --fichier … --publier`, vérifier, finir (skill, étape 6).
+- **Validation 4 (David, 2026-12-29)** : retirer les 10 séries, 8 « Applications » et 2 « Problèmes ». PR #4852 ouverte
+  (fichiers à jour ; simulation : 10 à retirer, 13 restent).
+- **Prochaine action** : PR #4852 mergée (`pnpm pr:merger 4852` sinon), `git pull --rebase`, puis David lance `pnpm tsx
+scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/1_GEN-ajustement.json --publier` ;
+  vérifier en base (13 séries), finir (skill, étape 6).
 - **Pas encore déployé** : la correction du disque rogné sur téléphone (`StatChart.svelte`, #4836) attend un `deploy:prod`.
 - **Déjà prêt** : `scripts/objectifs/chapitres/1_GEN-ajustement.json` (29 objectifs, simulé le 2026-12-29 : 0 refus).
 - **À demander à la validation 4** : le fichier retire les 8 séries « Applications ». Les 2 séries « Problèmes » (Comparer
   deux groupes ; Interpoler, extrapoler) ne contiennent que des modèles repris par les objectifs : les retirer aussi ?
-- **En attente de David** : validation 4, le retrait des séries.
+- **En attente de David** : lancer le retrait des 10 séries, une fois la PR #4852 mergée.
 - **Pièges** : les ids des modèles neufs sont ceux de la PROD ; les copies de la base locale n'ont servi qu'aux photos.
   Presque tous les modèles publiés du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO` : ne pas les
   découper. Refaire les fichiers : `docs/wip/questions/objectifs-1gen-ajustement-*.py` (garde l'`id`).
