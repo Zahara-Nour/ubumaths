@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie : liste de 30 objectifs en 7 groupes **validée par David le 2026-12-29**. Étape 2 en cours.
-- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupe 1 d'abord.
+- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupe 1 validé, groupe 2 proposé.
 - **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
@@ -101,7 +101,7 @@ L'implication (2-213), l'équivalence (2-409, 2-410) et l'absurde (2-217) sont r
 
 ## Les deux paquets de chaque objectif (étape 2)
 
-**Multiples et diviseurs : proposé le 2026-12-29, à valider.** 8 modèles à créer.
+**Multiples et diviseurs : validé par David le 2026-12-29.** 8 modèles à créer.
 
 1. Multiple ou diviseur
    - M'entraîner : `faf57d3b` (5e), `9c69a637` (CM2), `c05f73ee` (5e, choisir la démarche), et les deux modèles neufs.
@@ -122,3 +122,26 @@ L'implication (2-213), l'équivalence (2-409, 2-410) et l'absurde (2-217) sont r
 
 Sans le niveau 2de : `faf57d3b`, `c05f73ee`, `e81493f7`, `8cf8128d`, `815f1426` (5e), `c04b78f8` (6e), `9c69a637` (CM2),
 `f7d51551` (3e). `fa65910d` et `2be2c495` mélangent plusieurs objectifs : dans aucun paquet du groupe, ils restent au Bilan.
+
+**Prouver avec des lettres : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+
+5. Expression multiple d'un entier donné
+   - M'entraîner : à créer, cocher les expressions toujours multiples de 3 (intrus 3n + 4) ; et les deux modèles de
+     « Me tester ».
+   - Me tester, à créer : compléter 6n + 15 = 3 × (…) ; même chose avec une somme à réduire d'abord, (4n + 1) + (2n + 5).
+6. Expression paire ou impaire
+   - M'entraîner et Me tester, à créer (tirés de `d264f7aa`) : n quelconque, « toujours paire / toujours impaire / selon
+     n » (v1) ; n pair ou impair donné, n² + 1, 3n + 1… (v5).
+7. Écrire 2 × (…) ou 2 × (…) + 1
+   - M'entraîner : à créer, produit pair (v4 de `d264f7aa`) ; et les deux modèles de « Me tester ».
+   - Me tester, à créer : montrer que c'est pair (v2) ; montrer que c'est impair (v3).
+8. Choisir comment prouver
+   - M'entraîner : `6ca8d5f8`.
+   - Me tester, à créer, mêmes quatre choix partout (factoriser, poser la division euclidienne, donner un contre-exemple,
+     vérifier pour trois valeurs de n) : « pour tout n », vrai ; « pour tout n », faux ; deux nombres donnés.
+9. Compléter une démonstration
+   - M'entraîner : `83082954`, `ae8fc470`.
+   - Me tester, à créer, toutes les étapes à trous dans une seule question : somme de deux multiples de a ; carré d'un
+     nombre impair.
+
+`d264f7aa` mélange les objectifs 6 et 7 : dans aucun paquet, il reste au Bilan.
