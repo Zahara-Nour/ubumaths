@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étapes 1 et 2 finies ; étape 3 : les 74 modèles (155 énoncés) sont écrits, specs et formules vertes, essayés en base locale, énoncés et corrections vus au format téléphone.
-- **Prochaine action** : PR #4813 mergée (fichiers seuls). Une fois les brouillons créés : commiter les `id` écrits dans ce worktree, générer la migration de rangement (`migration-rangement.ts`), puis relecture dans `/dev/modeles`.
-- **En attente de David** : lancer la création des 74 brouillons en prod (`create-questions --publier`, six dossiers, chemins absolus de ce worktree) ; simulation verte.
+- **Prochaine action** : les 74 brouillons sont en prod (ids commités) ; PR de la migration de rangement `20261229113436`, puis `db:migrate`, puis relecture de David dans `/dev/modeles`.
+- **En attente de David** : rien ; ensuite la relecture des 74 brouillons.
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres-brouillons`.
