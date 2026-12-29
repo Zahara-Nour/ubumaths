@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : phase 0 validée par David le 2026-12-29 ; migration, code, tests et doc écrits, tests verts en local.
-- **Prochaine action** : revues `code-reviewer` et `security-auditor`, PR, puis `db:migrate` après le merge (4 conditions).
-- **En attente de David** : rien avant le `deploy:prod`.
+- **État** : phase 0 validée par David le 2026-12-29 ; migration, code, tests et doc écrits ; revues sans point bloquant ; 14 vérifications à l'écran vertes (Chrome, `mathoux-palotin-ecran`).
+- **Prochaine action** : merger la PR sur CI verte, puis `db:migrate` depuis `main` (4 conditions, lister les migrations en attente avant), barrer V439, archiver ce journal.
+- **En attente de David** : rien avant le `deploy:prod`, qui doit venir après `db:migrate` (sans la fonction en base, la Chatterie est indisponible).
 - **Pièges** : la vue du prof partage `computeCollection` ; ses badges passent par un autre calcul. Le filtre « publié » doit être dans la fonction : la RLS laisse le prof lire les brouillons. PostgREST tronque à 1 000 lignes.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-fin-de-serie-mathoux`, `fix/ecarts-fin-de-serie-mathoux`.
 
@@ -58,3 +58,5 @@ liste de points pour chaque modèle. La base de test ne reproduit pas les 750 ms
 3. Mesurer avant et après sur un volume égal à la prod, base locale.
 
 Hors du lot, à décider après mesure : les lectures en série de `student/cours/[chapterId]/+page.server.ts`.
+
+Relevé par la revue, hors du lot : la vue du prof garde des lectures par lots (L285, au registre).
