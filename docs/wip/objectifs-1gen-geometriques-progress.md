@@ -8,9 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; liste de 14 objectifs et tous les paquets validés. Rien d'écrit en prod.
-- **Prochaine action** : écrire les 28 modèles neufs, un dossier par groupe.
-- **En attente de David** : rien.
+- **État** : étape 3 ; les 28 modèles neufs sont écrits (`scripts/questions/1gen-objectifs-geometriques-suites/`, 16, et
+  `…-modeliser/`, 12), PR de contenu ouverte. Rien d'écrit en prod.
+- **Prochaine action** : PR mergée → nouveau worktree, David crée les brouillons en prod (`create-questions --publier`, chemin
+  absolu du worktree), commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
+- **En attente de David** : le lancement de la création des brouillons, dès la PR mergée.
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
@@ -133,3 +135,12 @@ Sans `1_GEN` : `bb7ea1ae`, `5dadd081`, `70ace26c`, `36ca5001`, `381b8f53`, `cd8e
 Écartés, car un paquet prend un modèle avec toutes ses variations : `6c83bcee` (v8) et `1a82af47` (v1, v2) portent sur
 une fonction, au chapitre suivant ; `92120570` et `8222c89c` parlent d'algorithme ; `45da9678` mêle des suites ni
 arithmétiques ni géométriques.
+
+## Étape 3 : les modèles neufs (2026-12-29)
+
+- Générateur : `docs/wip/questions/objectifs-1gen-geometriques/` (`g1.py`, `g2.py`, `commun.py`, `verifier.sh`).
+- Specs vertes pour les 28, sondes courbes et figures à 0 problème, simulation de création sans refus.
+- À l'écran (base locale, format téléphone, Chrome) : les 68 variations, énoncé et réponse ; corrections lues en partie, la
+  carte les coupe. Non joués au doigt : placer des points (O6), associer des étiquettes (O8a).
+- Corrigé après lecture : tableau de relevés mis en hauteur (la 4e valeur était cachée sur téléphone), « 1 × 2ⁿ » écarté,
+  seuil jamais à moins de 2 d'un terme.

@@ -26,7 +26,7 @@
 					"expression": "1|2|3|5|10"
 				}
 			],
-			"conditions": [],
+			"conditions": ["t != 1"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{t}}\\times2^{n-1}",
@@ -47,7 +47,7 @@
 						{
 							"answer": "{{t}}n",
 							"label": "Suite arithmétique",
-							"message": "Les points ne sont pas alignés : on ne rajoute pas toujours le même nombre."
+							"message": "Les points ne sont pas alignés : on n'ajoute pas toujours le même nombre."
 						}
 					]
 				}
@@ -148,7 +148,7 @@
 			"answers": ["5n"],
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Les points ne sont pas alignés : on ne rajoute pas toujours le même nombre."
+				"expectedErrorMessage": "Les points ne sont pas alignés : on n'ajoute pas toujours le même nombre."
 			}
 		},
 		{

@@ -37,7 +37,7 @@
 					"expression": "eval:8*t"
 				}
 			],
-			"conditions": [],
+			"conditions": ["t != 1"],
 			"correction": {
 				"steps": [
 					"On remplace $n$ par $0$, $1$, $2$, puis $3$ : $u(0)={{y0}}$, $u(1)={{y1}}$, $u(2)={{y2}}$, $u(3)={{y3}}$.",

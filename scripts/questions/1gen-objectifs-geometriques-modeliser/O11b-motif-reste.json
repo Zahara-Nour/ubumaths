@@ -79,7 +79,7 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{a}}\\times(\\dfrac{2}{3})^n",
+					"expectedAnswer": "{{a}}\\times\\left(\\dfrac{2}{3}\\right)^n",
 					"requiredForm": {
 						"pattern": "u"
 					},
@@ -170,7 +170,7 @@
 				"m": "9",
 				"a": "27"
 			},
-			"answers": ["27\\times(\\dfrac{2}{3})^n"],
+			"answers": ["27\\times\\left(\\dfrac{2}{3}\\right)^n"],
 			"expected": {
 				"status": "correct"
 			}

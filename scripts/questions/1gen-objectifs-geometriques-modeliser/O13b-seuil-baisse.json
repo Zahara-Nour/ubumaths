@@ -41,7 +41,7 @@
 					"expression": "eval:floor((1-s/a)*100/t)+1"
 				}
 			],
-			"conditions": ["a*(1-t/100)^(N-1) > s", "a*(1-t/100)^(N) < s", "L < N-1", "s >= 10"],
+			"conditions": ["a*(1-t/100)^(N-1) > s+2", "a*(1-t/100)^(N) < s-2", "L < N-1", "s >= 20"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{N}}",
@@ -101,7 +101,7 @@
 					"expression": "eval:floor((1-s/a)*100/t)+1"
 				}
 			],
-			"conditions": ["a*(1-t/100)^(N-1) > s", "a*(1-t/100)^(N) < s", "L < N-1"],
+			"conditions": ["a*(1-t/100)^(N-1) > s+2", "a*(1-t/100)^(N) < s-2", "L < N-1"],
 			"blanks": [
 				{
 					"expectedAnswer": "{{eval:2025+N}}",

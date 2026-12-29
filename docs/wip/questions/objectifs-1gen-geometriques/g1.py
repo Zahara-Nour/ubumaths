@@ -199,7 +199,7 @@ MONTE, DESCEND = (1, 2, 4, 8), (8, 4, 2, 1)
 PASY = var('t', '1|2|3|5|10')
 
 
-def placer(definition, facteurs, etape, depart=0):
+def placer(definition, facteurs, etape, depart=0, conditions=()):
     rangs = [depart + i for i in range(4)]
     noms = ' ; '.join('%s=(%d ; {{y%d}})' % (LETTRES[i], n, i) for i, n in enumerate(rangs))
     return variation(
@@ -208,7 +208,7 @@ def placer(definition, facteurs, etape, depart=0):
         [PASY] + [var('y%d' % i, 'eval:%d*t' % f) for i, f in enumerate(facteurs)], [],
         [etape + ' : ' + ', '.join('$u(%d)={{y%d}}$' % (n, i) for i, n in enumerate(rangs)) + '.',
          'Le point d\'abscisse $n$ a pour ordonnée $u(n)$ : ' + ', '.join('$%s(%d\\,;{{y%d}})$' % (LETTRES[i], n, i) for i, n in enumerate(rangs)) + '.'],
-        'Calcule d\'abord les quatre termes. Le rang se lit en abscisse, le terme en ordonnée.')
+        'Calcule d\'abord les quatre termes. Le rang se lit en abscisse, le terme en ordonnée.', list(conditions))
 
 
 def specs6(vi, t, facteurs, depart=0):
@@ -223,7 +223,7 @@ def specs6(vi, t, facteurs, depart=0):
 T6 = 'Représenter quatre termes d\'une suite géométrique : cas %d'
 REMPLACE = 'On remplace $n$ par $0$, $1$, $2$, puis $3$'
 modele('O6a-placer-formule', T6 % 1, 'Formule explicite.', '1GEN-041',
-       [placer(suite('{{t}}\\times2^n'), MONTE, REMPLACE), placer(suite('{{eval:8*t}}\\times0{,}5^n'), DESCEND, REMPLACE), placer(suite('\\dfrac{ {{eval:8*t}} }{2^n}'), DESCEND, REMPLACE)],
+       [placer(suite('{{t}}\\times2^n'), MONTE, REMPLACE, conditions=['t != 1']), placer(suite('{{eval:8*t}}\\times0{,}5^n'), DESCEND, REMPLACE), placer(suite('\\dfrac{ {{eval:8*t}} }{2^n}'), DESCEND, REMPLACE)],
        [{'t': 5}, {'t': 2}, {'t': 3}], specs6(0, 5, MONTE) + specs6(1, 2, DESCEND) + specs6(2, 3, DESCEND), noeud=GRAPHE, delay=90)
 modele('O6b-placer-recurrence', T6 % 2, 'Relation de récurrence.', '1GEN-041',
        [placer(recurrence('{{t}}', '2\\times u(n)'), MONTE, 'On multiplie par $2$ à chaque fois'), placer(recurrence('{{eval:8*t}}', '0{,}5\\times u(n)'), DESCEND, 'On multiplie par $0{,}5$ à chaque fois'),
@@ -253,15 +253,15 @@ modele('O7a-nuage-vers-terme-et-raison', 'Trouver le premier terme et la raison 
        [{'t': 5}, {'t': 3}, {'t': 5}], noeud=GRAPHE, delay=60)
 
 
-def ecrire(formule, premier, q, termes, erreurs):
+def ecrire(formule, premier, q, termes, erreurs, conditions=()):
     qt = q.replace('.', '{,}')
     return variation('La suite géométrique $u$ commence au rang $1$. Voici ses premiers termes : le point d\'abscisse $n$ a pour ordonnée $u(n)$.\n\n' + nuage(formule, 1, 4, termes) + N, [PASY],
                      [case(premier + '\\times' + q + '^{n-1}', [err(premier + '\\times' + q + '^n', 'u(1) pris pour u(0)', 'Le premier point a pour abscisse $1$, pas $0$ : vérifie ta formule avec lui.')] + erreurs)],
                      ['On lit $u(1)=%s$ et $u(2)={{eval:%d*t}}$ : la raison est $%s$.' % (premier, termes[1], qt), 'De $u(1)$ à $u(n)$, on multiplie $n-1$ fois par $%s$ : $u(n)=%s\\times%s^{n-1}$.' % (qt, premier, qt)],
-                     'Lis les deux premiers termes, trouve la raison, puis vérifie ta formule sur le premier point.')
+                     'Lis les deux premiers termes, trouve la raison, puis vérifie ta formule sur le premier point.', list(conditions))
 
 
 modele('O7b-nuage-vers-formule', 'Écrire la formule d\'une suite géométrique à partir de son nuage de points', 'Nuage qui commence au rang 1.', '1GEN-058',
-       [ecrire('{{t}}*2^(n-1)', '{{t}}', '2', MONTE, [err('{{t}}\\times0.5^{n-1}', 'Quotient inversé', 'Les points montent : la raison est plus grande que $1$.'), err('{{t}}n', 'Suite arithmétique', 'Les points ne sont pas alignés : on ne rajoute pas toujours le même nombre.')]),
+       [ecrire('{{t}}*2^(n-1)', '{{t}}', '2', MONTE, [err('{{t}}\\times0.5^{n-1}', 'Quotient inversé', 'Les points montent : la raison est plus grande que $1$.'), err('{{t}}n', 'Suite arithmétique', 'Les points ne sont pas alignés : on n\'ajoute pas toujours le même nombre.')], ['t != 1']),
         ecrire('{{eval:8*t}}*0.5^(n-1)', '{{eval:8*t}}', '0.5', DESCEND, [err('{{eval:8*t}}\\times2^{n-1}', 'Quotient inversé', 'Les points descendent : la raison est plus petite que $1$.'), err('{{eval:8*t}}-{{eval:4*t}}(n-1)', 'Suite arithmétique', 'Les points ne sont pas alignés : on ne retire pas toujours le même nombre.')])],
        [{'t': 5}, {'t': 3}], [spec('avec u(0) calculé', 1, ['48\\times0.5^n'], 'correct', {'t': 3})], noeud=GRAPHE, delay=75)

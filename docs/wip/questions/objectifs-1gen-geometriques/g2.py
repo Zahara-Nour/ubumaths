@@ -38,7 +38,8 @@ M8 = {0: ('Linéaire', 'Calcule les trois écarts : ils ne sont pas égaux.'), 1
 
 
 def releves(quoi, ligne, valeurs, juste, variables, etapes):
-    t = f'{quoi}\n\n| Année | 2022 | 2023 | 2024 | 2025 |\n| --- | --- | --- | --- | --- |\n| {ligne} | ' + ' | '.join(f'${v}$' for v in valeurs) + ' |'
+    # Tableau en hauteur : en largeur, la quatrième valeur est cachée sur téléphone.
+    t = f'{quoi}\n\n| Année | {ligne} |\n| --- | --- |\n' + '\n'.join(f'| {an} | ${v}$ |' for an, v in enumerate(valeurs, 2022))
     return qcm(t + '\n\nCette évolution peut être :', [LI, EX, 'ni linéaire, ni exponentielle'], juste, {i: e for i, e in M8.items() if i != juste}, variables, etapes, 'Compare les écarts entre deux années, puis les quotients.')
 
 
@@ -154,7 +155,7 @@ def motif(sorte, q, depart):
     nom = 'triangles bleus' if sorte == 'triangle' else 'carrés'
     return variation(ENONCE[sorte] + '\n\n' + figure(dessin(sorte, depart), TRI if sorte == 'triangle' else CAR) + '\n\nOn note $u(n)$ le nombre de %s à l\'étape $n$.' % nom + N, [],
                      [case(juste, [decale, err('%dn' % q, 'Produit au lieu d\'une puissance', 'On multiplie par $%d$ à chaque étape : c\'est une puissance.' % q), err(ajout, 'Suite arithmétique', 'Regarde la troisième étape : on n\'ajoute pas toujours le même nombre.')])],
-                     ['À chaque étape, le nombre de %s est multiplié par $%d$ : $1$, $%d$, $%d$…' % (nom, q, q, q * q), 'La suite est géométrique de raison $%d$, avec $u(%d)=1$ : $u(n)=%s$.' % (q, depart, juste)],
+                     ['Le nombre de %s vaut $1$, $%d$, $%d$… À chaque étape, il est multiplié par $%d$.' % (nom, q, q * q, q), 'La suite est géométrique de raison $%d$, avec $u(%d)=1$ : $u(n)=%s$.' % (q, depart, juste)],
                      'Compte les %s des trois étapes : par combien multiplie-t-on ? Vérifie ta formule sur la première étape dessinée.' % nom)
 
 
@@ -180,7 +181,7 @@ modele('O11b-motif-reste', 'Trouver la formule d\'un motif : ce qui reste', 'Air
                   [case('{{a}}\\times0.75^n', [err('{{a}}\\times0.25^n', 'Part retirée', RETIRE), err('{{a}}-{{m}}n', 'Retrait constant', FIXE), err('{{a}}\\times3^n', 'Nombre de triangles', 'C\'est le nombre de triangles qui est multiplié par $3$, pas l\'aire.')])],
                   ['Retirer le quart, c\'est garder les trois quarts : on multiplie l\'aire par $0{,}75$.', 'La suite est géométrique, avec $u(0)={{a}}$ : $u(n)={{a}}\\times0{,}75^n$.'], 'Quelle part de l\'aire reste-t-il après chaque étape ?'),
         variation('Un trait mesure ${{a}}~\\unit{cm}$. À chaque étape, on efface le tiers du milieu de chaque morceau.\n\n' + figure(cantor(), 'Trois étapes : un trait, puis deux morceaux d\'un tiers, puis quatre morceaux d\'un neuvième.', '-0.5 ; 12.5 ; -0.4 ; 4') + '\n\nOn note $u(n)$ la longueur totale qui reste, en centimètres, à l\'étape $n$.' + N, [var('m', '3..30'), var('a', 'eval:3*m')],
-                  [case('{{a}}\\times(\\dfrac{2}{3})^n', [err('{{a}}\\times(\\dfrac{1}{3})^n', 'Part effacée', RETIRE), err('{{a}}-{{m}}n', 'Retrait constant', FIXE), err('{{a}}\\times2^n', 'Nombre de morceaux', 'C\'est le nombre de morceaux qui double, pas la longueur.')])],
+                  [case('{{a}}\\times\\left(\\dfrac{2}{3}\\right)^n', [err('{{a}}\\times(\\dfrac{1}{3})^n', 'Part effacée', RETIRE), err('{{a}}-{{m}}n', 'Retrait constant', FIXE), err('{{a}}\\times2^n', 'Nombre de morceaux', 'C\'est le nombre de morceaux qui double, pas la longueur.')])],
                   ['Effacer un tiers, c\'est garder deux tiers : on multiplie la longueur par $\\dfrac{2}{3}$.', 'La suite est géométrique, avec $u(0)={{a}}$ : $u(n)={{a}}\\times\\left(\\dfrac{2}{3}\\right)^n$.'], 'Quelle part de la longueur reste-t-il après chaque étape ?')],
        [{'m': 10}, {'m': 9}], delay=90)
 
@@ -201,7 +202,7 @@ def seuil(contexte, signe, variables, annee, unite, conditions):
     if annee:
         erreurs.append(err('{{N}}', 'Durée au lieu de l\'année', 'C\'est le nombre d\'années écoulées : on demande l\'année.'))
     cmp1, cmp2 = ('\\leqslant', '>') if hausse else ('\\geqslant', '<')
-    vrai = [u('N-1') + (' < s' if hausse else ' > s'), u('N') + (' > s' if hausse else ' < s'), 'L > N+1' if hausse else 'L < N-1']
+    vrai = [u('N-1') + (' < s-2' if hausse else ' > s+2'), u('N') + (' > s+2' if hausse else ' < s-2'), 'L > N+1' if hausse else 'L < N-1']
     fin = 'La réponse est ' + ('l\'année $2025+{{N}}={{eval:2025+N}}$.' if annee else '${{N}}$ %s.' % unite)
     return variation(contexte, variables + [var('s', 'eval:10*round(%s*(2%st/100)/20)' % (u('N-1'), signe)), var('L', 'eval:' + lineaire)],
                      [case('{{eval:%sN}}' % base if annee else '{{N}}', erreurs)],
@@ -215,7 +216,7 @@ modele('O13a-seuil-hausse', T13 % 1, 'Situation qui augmente, sans la formule.',
         seuil('En 2025, une ville compte ${{a}}$ habitants. Sa population augmente de ${{t}}\\,\\%$ par an.\n\nElle dépasse ${{s}}$ habitants pour la première fois en $?$.', '+', [var('m', '4..18'), var('a', 'eval:500*m'), var('t', '3..8'), var('N', '8..15')], True, 'années', [])],
        [{'m': 2, 't': 5, 'N': 10, 'L': 13}, {'m': 4, 't': 5, 'N': 10, 'L': 13}], noeud=SEUIL, delay=120)
 modele('O13b-seuil-baisse', T13 % 2, 'Situation qui diminue, sans la formule.', '1GEN-044',
-       [seuil('On injecte ${{a}}~\\unit{mg}$ d\'un médicament dans le sang. Cette quantité baisse de ${{t}}\\,\\%$ par heure.\n\nElle passe sous ${{s}}~\\unit{mg}$ pour la première fois au bout de $?$ heures.', '-', [var('m', '4..16'), var('a', 'eval:50*m'), var('t', '10|12|15|20|25'), var('N', '5..10')], False, 'heures', ['s >= 10']),
+       [seuil('On injecte ${{a}}~\\unit{mg}$ d\'un médicament dans le sang. Cette quantité baisse de ${{t}}\\,\\%$ par heure.\n\nElle passe sous ${{s}}~\\unit{mg}$ pour la première fois au bout de $?$ heures.', '-', [var('m', '4..16'), var('a', 'eval:50*m'), var('t', '10|12|15|20|25'), var('N', '5..10')], False, 'heures', ['s >= 20']),
         seuil('En 2025, une voiture vaut ${{a}}~\\unit{€}$. Elle perd ${{t}}\\,\\%$ de sa valeur chaque année.\n\nElle vaut moins de ${{s}}~\\unit{€}$ pour la première fois en $?$.', '-', [var('m', '10..30'), var('a', 'eval:1000*m'), var('t', '10|12|15|20'), var('N', '5..10')], True, 'années', [])],
        [{'m': 10, 't': 20, 'N': 7, 'L': 4}, {'m': 20, 't': 15, 'N': 8, 'L': 5}], noeud=SEUIL, delay=120)
 

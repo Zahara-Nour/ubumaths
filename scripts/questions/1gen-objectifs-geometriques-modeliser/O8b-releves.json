@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On a relevé le nombre de livres d'une bibliothèque.\n\n| Année | 2022 | 2023 | 2024 | 2025 |\n| --- | --- | --- | --- | --- |\n| Livres | ${{a}}$ | ${{eval:a-r}}$ | ${{eval:a-2*r}}$ | ${{eval:a-3*r}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
+			"statement": "On a relevé le nombre de livres d'une bibliothèque.\n\n| Année | Livres |\n| --- | --- |\n| 2022 | ${{a}}$ |\n| 2023 | ${{eval:a-r}}$ |\n| 2024 | ${{eval:a-2*r}}$ |\n| 2025 | ${{eval:a-3*r}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -51,7 +51,7 @@
 			"hint": "Compare les écarts entre deux années, puis les quotients."
 		},
 		{
-			"statement": "On a relevé le nombre d'abonnés d'une chaîne.\n\n| Année | 2022 | 2023 | 2024 | 2025 |\n| --- | --- | --- | --- | --- |\n| Abonnés | ${{eval:1000*k}}$ | ${{eval:1200*k}}$ | ${{eval:1440*k}}$ | ${{eval:1728*k}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
+			"statement": "On a relevé le nombre d'abonnés d'une chaîne.\n\n| Année | Abonnés |\n| --- | --- |\n| 2022 | ${{eval:1000*k}}$ |\n| 2023 | ${{eval:1200*k}}$ |\n| 2024 | ${{eval:1440*k}}$ |\n| 2025 | ${{eval:1728*k}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
 			"variables": [
 				{
 					"name": "k",
@@ -82,7 +82,7 @@
 			"hint": "Compare les écarts entre deux années, puis les quotients."
 		},
 		{
-			"statement": "On a relevé la valeur d'une machine, en euros.\n\n| Année | 2022 | 2023 | 2024 | 2025 |\n| --- | --- | --- | --- | --- |\n| Valeur | ${{eval:1000*k}}$ | ${{eval:900*k}}$ | ${{eval:810*k}}$ | ${{eval:729*k}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
+			"statement": "On a relevé la valeur d'une machine, en euros.\n\n| Année | Valeur |\n| --- | --- |\n| 2022 | ${{eval:1000*k}}$ |\n| 2023 | ${{eval:900*k}}$ |\n| 2024 | ${{eval:810*k}}$ |\n| 2025 | ${{eval:729*k}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
 			"variables": [
 				{
 					"name": "k",
@@ -113,7 +113,7 @@
 			"hint": "Compare les écarts entre deux années, puis les quotients."
 		},
 		{
-			"statement": "On a relevé le nombre de cigognes d'une réserve.\n\n| Année | 2022 | 2023 | 2024 | 2025 |\n| --- | --- | --- | --- | --- |\n| Cigognes | ${{eval:10*a}}$ | ${{eval:12*a}}$ | ${{eval:16*a}}$ | ${{eval:22*a}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
+			"statement": "On a relevé le nombre de cigognes d'une réserve.\n\n| Année | Cigognes |\n| --- | --- |\n| 2022 | ${{eval:10*a}}$ |\n| 2023 | ${{eval:12*a}}$ |\n| 2024 | ${{eval:16*a}}$ |\n| 2025 | ${{eval:22*a}}$ |\n\nCette évolution peut être :\n\n```choix\nmelanger: non\n- linéaire\n- exponentielle\n- ni linéaire, ni exponentielle\n```",
 			"variables": [
 				{
 					"name": "a",
