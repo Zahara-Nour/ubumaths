@@ -55,7 +55,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln x{{b;+}}x$.",
-					"$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left(\\dfrac{ {{a}} }{ x }{{b;+}}\\right)\\,\\mathrm{d}x=\\left[{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln x{{b;+}}x\\right]_{ 1 }^{ {{n}} }=\\left({{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln({{n}}){{eval:b*n;+}}\\right)-{{if:b<0|\\left({{eval:b}}\\right)|{{eval:b}}}}={{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln({{n}}){{eval:b*(n-1);+}}$."
+					"L'intégrale est $\\left[{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln x{{b;+}}x\\right]_{ 1 }^{ {{n}} }$.",
+					"Elle vaut $\\left({{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln({{n}}){{eval:b*n;+}}\\right)-{{if:b<0|\\left({{eval:b}}\\right)|{{eval:b}}}}$, c'est-à-dire ${{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln({{n}}){{eval:b*(n-1);+}}$."
 				]
 			},
 			"hint": "Une primitive de $\\dfrac{1}{x}$ est $\\ln x$. N'oublie pas la valeur en $1$ : combien vaut $\\ln 1$ ?"
@@ -102,7 +103,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{b}}x^2{{if:a>0|+|-}}{{eval:abs(a)}}\\ln x$.",
-					"$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left({{eval:2*b}}x{{if:a>0|+|-}}\\dfrac{ {{eval:abs(a)}} }{ x }\\right)\\,\\mathrm{d}x=\\left[{{b}}x^2{{if:a>0|+|-}}{{eval:abs(a)}}\\ln x\\right]_{ 1 }^{ {{n}} }=\\left({{eval:b*n^2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})\\right)-{{b}}={{eval:b*(n^2-1)}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})$."
+					"L'intégrale est $\\left[{{b}}x^2{{if:a>0|+|-}}{{eval:abs(a)}}\\ln x\\right]_{ 1 }^{ {{n}} }$.",
+					"Elle vaut $\\left({{eval:b*n^2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})\\right)-{{b}}$, c'est-à-dire ${{eval:b*(n^2-1)}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})$."
 				]
 			},
 			"hint": "Une primitive de $\\dfrac{1}{x}$ est $\\ln x$. N'oublie pas la valeur en $1$ : combien vaut $\\ln 1$ ?"
@@ -145,7 +147,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{a}}\\ln x{{b;+}}x$.",
-					"$\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }\\left(\\dfrac{ {{a}} }{ x }{{b;+}}\\right)\\,\\mathrm{d}x=\\left[{{a}}\\ln x{{b;+}}x\\right]_{ 1 }^{ \\mathrm{e} }=\\left({{a}}{{b;+}}\\mathrm{e}\\right)-{{if:b<0|\\left({{eval:b}}\\right)|{{eval:b}}}}={{b}}\\mathrm{e}{{eval:a-b;+}}$."
+					"L'intégrale est $\\left[{{a}}\\ln x{{b;+}}x\\right]_{ 1 }^{ \\mathrm{e} }$.",
+					"Elle vaut $\\left({{a}}{{b;+}}\\mathrm{e}\\right)-{{if:b<0|\\left({{eval:b}}\\right)|{{eval:b}}}}$, c'est-à-dire ${{b}}\\mathrm{e}{{eval:a-b;+}}$."
 				]
 			},
 			"hint": "Une primitive de $\\dfrac{1}{x}$ est $\\ln x$. N'oublie pas la valeur en $1$ : combien vaut $\\ln 1$ ? Et $\\ln \\mathrm{e}$ ?"
@@ -188,7 +191,8 @@
 			"correction": {
 				"steps": [
 					"$\\dfrac{x^2{{a;+}}}{x}=x{{if:a>0|+|-}}\\dfrac{ {{eval:abs(a)}} }{x}$.",
-					"$\\displaystyle\\int_{ 1 }^{ {{n}} }\\dfrac{ x^2{{a;+}} }{ x }\\,\\mathrm{d}x=\\left[\\dfrac{x^2}{2}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln x\\right]_{ 1 }^{ {{n}} }=\\left({{eval:n^2/2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})\\right)-\\dfrac{1}{2}={{eval:(n^2-1)/2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})$."
+					"L'intégrale est $\\left[\\dfrac{x^2}{2}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln x\\right]_{ 1 }^{ {{n}} }$.",
+					"Elle vaut $\\left({{eval:n^2/2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})\\right)-\\dfrac{1}{2}$, c'est-à-dire ${{eval:(n^2-1)/2}}{{if:a>0|+|-}}{{eval:abs(a)}}\\ln({{n}})$."
 				]
 			},
 			"hint": "Sépare la fraction : $\\dfrac{x^2}{x}$ se simplifie. Prends ensuite une primitive de chaque terme."

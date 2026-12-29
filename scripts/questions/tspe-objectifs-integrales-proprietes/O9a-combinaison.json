@@ -121,7 +121,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Par linéarité, $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x)+g(x)\\right)\\,\\mathrm{d}x={{k}}\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{a}} }^{ {{b}} }g(x)\\,\\mathrm{d}x$.",
+					"Par linéarité, $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x)+g(x)\\right)\\,\\mathrm{d}x$ est égale à ${{k}}\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{a}} }^{ {{b}} }g(x)\\,\\mathrm{d}x$.",
 					"${{t}}={{k}}\\times{{p;()}}+\\displaystyle\\int_{ {{a}} }^{ {{b}} }g(x)\\,\\mathrm{d}x$, donc $\\displaystyle\\int_{ {{a}} }^{ {{b}} }g(x)\\,\\mathrm{d}x={{t}}{{eval:-k*p;+}}={{eval:t-k*p}}$."
 				]
 			},

@@ -68,7 +68,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{if:a/3==1||{{eval:a/3}}}}x^3{{eval:b/2;+}}x^2{{c;+}}x$.",
-					"$\\displaystyle\\int_{ {{eval:-m}} }^{ {{n}} }\\left({{a}}x^2{{b;+}}x{{c;+}}\\right)\\,\\mathrm{d}x=\\left[{{if:a/3==1||{{eval:a/3}}}}x^3{{eval:b/2;+}}x^2{{c;+}}x\\right]_{ {{eval:-m}} }^{ {{n}} }={{eval:(a*n^3/3+b*n^2/2+c*n)}}-{{if:(-a*m^3/3+b*m^2/2-c*m)<0|\\left({{eval:(-a*m^3/3+b*m^2/2-c*m)}}\\right)|{{eval:(-a*m^3/3+b*m^2/2-c*m)}}}}={{eval:(a*n^3/3+b*n^2/2+c*n)-(-a*m^3/3+b*m^2/2-c*m)}}$."
+					"L'intégrale est $\\left[{{if:a/3==1||{{eval:a/3}}}}x^3{{eval:b/2;+}}x^2{{c;+}}x\\right]_{ {{eval:-m}} }^{ {{n}} }$.",
+					"Elle vaut ${{eval:(a*n^3/3+b*n^2/2+c*n)}}-{{if:(-a*m^3/3+b*m^2/2-c*m)<0|\\left({{eval:(-a*m^3/3+b*m^2/2-c*m)}}\\right)|{{eval:(-a*m^3/3+b*m^2/2-c*m)}}}}$, c'est-à-dire ${{eval:(a*n^3/3+b*n^2/2+c*n)-(-a*m^3/3+b*m^2/2-c*m)}}$."
 				]
 			},
 			"hint": "Trouve une primitive terme à terme, puis calcule $F(b)-F(a)$. Mets des parenthèses autour du nombre négatif et autour de $F(a)$."
@@ -128,7 +129,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{eval:a/4}}x^4{{eval:b/3;+}}x^3{{c;+}}x$.",
-					"$\\displaystyle\\int_{ {{eval:-m}} }^{ {{n}} }\\left({{a}}x^3{{b;+}}x^2{{c;+}}\\right)\\,\\mathrm{d}x=\\left[{{eval:a/4}}x^4{{eval:b/3;+}}x^3{{c;+}}x\\right]_{ {{eval:-m}} }^{ {{n}} }={{eval:(a*n^4/4+b*n^3/3+c*n)}}-{{if:(a*m^4/4-b*m^3/3-c*m)<0|\\left({{eval:(a*m^4/4-b*m^3/3-c*m)}}\\right)|{{eval:(a*m^4/4-b*m^3/3-c*m)}}}}={{eval:(a*n^4/4+b*n^3/3+c*n)-(a*m^4/4-b*m^3/3-c*m)}}$."
+					"L'intégrale est $\\left[{{eval:a/4}}x^4{{eval:b/3;+}}x^3{{c;+}}x\\right]_{ {{eval:-m}} }^{ {{n}} }$.",
+					"Elle vaut ${{eval:(a*n^4/4+b*n^3/3+c*n)}}-{{if:(a*m^4/4-b*m^3/3-c*m)<0|\\left({{eval:(a*m^4/4-b*m^3/3-c*m)}}\\right)|{{eval:(a*m^4/4-b*m^3/3-c*m)}}}}$, c'est-à-dire ${{eval:(a*n^4/4+b*n^3/3+c*n)-(a*m^4/4-b*m^3/3-c*m)}}$."
 				]
 			},
 			"hint": "Trouve une primitive terme à terme, puis calcule $F(b)-F(a)$. Mets des parenthèses autour du nombre négatif et autour de $F(a)$."

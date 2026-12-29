@@ -59,7 +59,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{eval:2*a}}\\sqrt x{{if:b>0|+|-}}{{if:abs(b)==1||{{eval:abs(b)}}}}x$.",
-					"$\\displaystyle\\int_{ {{eval:p^2}} }^{ {{eval:q^2}} }\\left(\\dfrac{ {{a}} }{ \\sqrt x }{{b;+}}\\right)\\,\\mathrm{d}x=\\left[{{eval:2*a}}\\sqrt x{{if:b>0|+|-}}{{if:abs(b)==1||{{eval:abs(b)}}}}x\\right]_{ {{eval:p^2}} }^{ {{eval:q^2}} }={{eval:2*a*q+b*q^2}}-{{if:2*a*p+b*p^2<0|\\left({{eval:2*a*p+b*p^2}}\\right)|{{eval:2*a*p+b*p^2}}}}={{eval:2*a*(q-p)+b*(q^2-p^2)}}$."
+					"L'intégrale est $\\left[{{eval:2*a}}\\sqrt x{{if:b>0|+|-}}{{if:abs(b)==1||{{eval:abs(b)}}}}x\\right]_{ {{eval:p^2}} }^{ {{eval:q^2}} }$.",
+					"Elle vaut ${{eval:2*a*q+b*q^2}}-{{if:2*a*p+b*p^2<0|\\left({{eval:2*a*p+b*p^2}}\\right)|{{eval:2*a*p+b*p^2}}}}$, c'est-à-dire ${{eval:2*a*(q-p)+b*(q^2-p^2)}}$."
 				]
 			},
 			"hint": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : quelle fonction a pour dérivée $\\dfrac{1}{\\sqrt x}$ ?"
@@ -106,7 +107,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{if:b==1||{{eval:b}}}}x^2-{{eval:2*a}}\\sqrt x$.",
-					"$\\displaystyle\\int_{ 1 }^{ {{eval:q^2}} }\\left({{eval:2*b}}x-\\dfrac{ {{a}} }{ \\sqrt x }\\right)\\,\\mathrm{d}x=\\left[{{if:b==1||{{eval:b}}}}x^2-{{eval:2*a}}\\sqrt x\\right]_{ 1 }^{ {{eval:q^2}} }={{eval:b*q^4-2*a*q}}-{{if:b-2*a<0|\\left({{eval:b-2*a}}\\right)|{{eval:b-2*a}}}}={{eval:b*(q^4-1)-2*a*(q-1)}}$."
+					"L'intégrale est $\\left[{{if:b==1||{{eval:b}}}}x^2-{{eval:2*a}}\\sqrt x\\right]_{ 1 }^{ {{eval:q^2}} }$.",
+					"Elle vaut ${{eval:b*q^4-2*a*q}}-{{if:b-2*a<0|\\left({{eval:b-2*a}}\\right)|{{eval:b-2*a}}}}$, c'est-à-dire ${{eval:b*(q^4-1)-2*a*(q-1)}}$."
 				]
 			},
 			"hint": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : quelle fonction a pour dérivée $\\dfrac{1}{\\sqrt x}$ ?"

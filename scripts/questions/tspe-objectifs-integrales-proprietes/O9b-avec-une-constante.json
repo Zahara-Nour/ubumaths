@@ -62,7 +62,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Par linéarité, $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x){{c;+}}\\right)\\,\\mathrm{d}x={{k}}\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{a}} }^{ {{b}} }{{c;()}}\\,\\mathrm{d}x$.",
+					"Par linéarité, $\\displaystyle\\int_{ {{a}} }^{ {{b}} }\\left({{k}}f(x){{c;+}}\\right)\\,\\mathrm{d}x$ est égale à ${{k}}\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{a}} }^{ {{b}} }{{c;()}}\\,\\mathrm{d}x$.",
 					"L'intégrale de la constante est ${{c}}\\times{{eval:b-a}}={{eval:c*(b-a)}}$. On obtient ${{eval:k*p}}{{eval:c*(b-a);+}}={{eval:k*p+c*(b-a)}}$."
 				]
 			},

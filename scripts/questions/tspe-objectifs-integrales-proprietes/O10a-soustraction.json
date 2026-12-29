@@ -57,7 +57,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Relation de Chasles : $\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x=\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$.",
+					"Relation de Chasles : $\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$ est la somme $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$.",
 					"${{r}}=\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x{{p;+}}$, donc $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{r}}{{eval:-p;+}}={{eval:r-p}}$."
 				]
 			},
@@ -120,7 +120,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Relation de Chasles : $\\displaystyle\\int_{ {{a}} }^{ {{d}} }f(x)\\,\\mathrm{d}x=\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{c}} }^{ {{d}} }f(x)\\,\\mathrm{d}x$.",
+					"Relation de Chasles : $\\displaystyle\\int_{ {{a}} }^{ {{d}} }f(x)\\,\\mathrm{d}x$ est la somme $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{c}} }^{ {{d}} }f(x)\\,\\mathrm{d}x$.",
 					"$\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{r}}{{eval:-p;+}}{{eval:-q;+}}={{eval:r-p-q}}$."
 				]
 			},

@@ -55,7 +55,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left(x^2+{{m}}\\right)$.",
-					"$\\displaystyle\\int_{ 0 }^{ {{n}} }\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}x }{ x^2+{{m}} }\\,\\mathrm{d}x=\\left[{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left(x^2+{{m}}\\right)\\right]_{ 0 }^{ {{n}} }={{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{eval:n^2+m}}\\right)-{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{m}}\\right)={{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{eval:(n^2+m)/m}}\\right)$."
+					"L'intégrale est $\\left[{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left(x^2+{{m}}\\right)\\right]_{ 0 }^{ {{n}} }$.",
+					"Elle vaut ${{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{eval:n^2+m}}\\right)-{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{m}}\\right)$, c'est-à-dire ${{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{eval:(n^2+m)/m}}\\right)$."
 				]
 			},
 			"hint": "Pose $u(x)=x^2+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
@@ -98,7 +99,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\mathrm{e}^{ x }+{{m}}\\right)$.",
-					"$\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }\\,\\mathrm{d}x=\\left[{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\mathrm{e}^{ x }+{{m}}\\right)\\right]_{ 0 }^{ 1 }={{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\mathrm{e}+{{m}}\\right)-{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left({{eval:m+1}}\\right)={{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\dfrac{ \\mathrm{e}+{{m}} }{ {{eval:m+1}} }\\right)$."
+					"L'intégrale est $\\left[{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\mathrm{e}^{ x }+{{m}}\\right)\\right]_{ 0 }^{ 1 }$.",
+					"Elle vaut ${{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\mathrm{e}+{{m}}\\right)-{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left({{eval:m+1}}\\right)$, c'est-à-dire ${{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\dfrac{ \\mathrm{e}+{{m}} }{ {{eval:m+1}} }\\right)$."
 				]
 			},
 			"hint": "Pose $u(x)=\\mathrm{e}^{ x }+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."

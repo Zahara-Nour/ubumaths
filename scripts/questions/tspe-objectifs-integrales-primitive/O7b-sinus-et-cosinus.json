@@ -51,7 +51,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{a}}\\sin x{{eval:-b;+}}\\cos x$.",
-					"$\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }\\left({{a}}\\cos x{{b;+}}\\sin x\\right)\\,\\mathrm{d}x=\\left[{{a}}\\sin x{{eval:-b;+}}\\cos x\\right]_{ 0 }^{ \\frac{\\pi}{2} }={{a}}-{{if:-b<0|\\left({{eval:-b}}\\right)|{{eval:-b}}}}={{eval:a+b}}$."
+					"L'intégrale est $\\left[{{a}}\\sin x{{eval:-b;+}}\\cos x\\right]_{ 0 }^{ \\frac{\\pi}{2} }$.",
+					"Elle vaut ${{a}}-{{if:-b<0|\\left({{eval:-b}}\\right)|{{eval:-b}}}}$, c'est-à-dire ${{eval:a+b}}$."
 				]
 			},
 			"hint": "$\\sin$ a pour dérivée $\\cos$, et $\\cos$ a pour dérivée $-\\sin$ : attention au signe de la primitive de $\\sin$. Et combien vaut $\\cos 0$ ?"
@@ -94,7 +95,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{a}}\\sin x{{eval:-b;+}}\\cos x$.",
-					"$\\displaystyle\\int_{ 0 }^{ \\pi }\\left({{a}}\\cos x{{b;+}}\\sin x\\right)\\,\\mathrm{d}x=\\left[{{a}}\\sin x{{eval:-b;+}}\\cos x\\right]_{ 0 }^{ \\pi }={{b}}-{{if:-b<0|\\left({{eval:-b}}\\right)|{{eval:-b}}}}={{eval:2*b}}$."
+					"L'intégrale est $\\left[{{a}}\\sin x{{eval:-b;+}}\\cos x\\right]_{ 0 }^{ \\pi }$.",
+					"Elle vaut ${{b}}-{{if:-b<0|\\left({{eval:-b}}\\right)|{{eval:-b}}}}$, c'est-à-dire ${{eval:2*b}}$."
 				]
 			},
 			"hint": "$\\sin$ a pour dérivée $\\cos$, et $\\cos$ a pour dérivée $-\\sin$ : attention au signe de la primitive de $\\sin$. Et combien vaut $\\cos 0$ ?"
@@ -132,7 +134,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{a}}\\sin x{{eval:-b;+}}\\cos x$.",
-					"$\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{3} }\\left({{a}}\\cos x{{b;+}}\\sin x\\right)\\,\\mathrm{d}x=\\left[{{a}}\\sin x{{eval:-b;+}}\\cos x\\right]_{ 0 }^{ \\frac{\\pi}{3} }=\\left(\\dfrac{ {{a}}\\sqrt3 }{2}{{eval:-b/2;+}}\\right)-{{if:-b<0|\\left({{eval:-b}}\\right)|{{eval:-b}}}}=\\dfrac{ {{a}}\\sqrt3{{b;+}} }{ 2 }$."
+					"L'intégrale est $\\left[{{a}}\\sin x{{eval:-b;+}}\\cos x\\right]_{ 0 }^{ \\frac{\\pi}{3} }$.",
+					"Elle vaut $\\left(\\dfrac{ {{a}}\\sqrt3 }{2}{{eval:-b/2;+}}\\right)-{{if:-b<0|\\left({{eval:-b}}\\right)|{{eval:-b}}}}$, c'est-à-dire $\\dfrac{ {{a}}\\sqrt3{{b;+}} }{ 2 }$."
 				]
 			},
 			"hint": "$\\sin$ a pour dérivée $\\cos$, et $\\cos$ a pour dérivée $-\\sin$ : attention au signe de la primitive de $\\sin$. Et combien vaut $\\cos 0$ ?"

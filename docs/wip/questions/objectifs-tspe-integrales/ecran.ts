@@ -58,6 +58,11 @@ for (const f of readdirSync(dossier).filter((n) => n.endsWith('.json') && n.incl
 			.locator('[role="tabpanel"]:visible')
 			.first()
 			.screenshot({ path: `${sortie}/${nom}-v${v}.png` });
+		// Énoncé ou proposition : formule qui sort de la carte
+		const sort = await page.evaluate<number>(
+			`Math.max(0, ...[...document.querySelectorAll('[role="tabpanel"] .katex, [role="tabpanel"] .ML__latex')].filter((e) => e.offsetParent).map((e) => Math.round(e.getBoundingClientRect().right - (innerWidth - 40))))`
+		);
+		if (sort > 0) console.log(`⚠️ ${nom} variation ${v} : énoncé trop large de ${sort} px`);
 		await page.getByRole('tab', { name: 'En classe' }).click();
 		await page.waitForTimeout(300);
 		const bouton = page.getByRole('button', { name: 'Voir le verso' });

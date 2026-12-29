@@ -47,7 +47,7 @@ SO_="Vérifie le signe : dans l'intégration par parties, la seconde intégrale 
 CR_="Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
 PRP="Une primitive d'un produit n'est pas le produit des primitives."
 def ipp(a,b,f,u,vp,up,v,cr,reste,ans,er,vs,h,dr,cond=()):
-    return V('$'+it(a,b,f)+'=?$'+VX,vs,[B(ans,*er)],["On intègre par parties : $u(x)="+u+"$ et $v'(x)="+vp+"$, donc $u'(x)="+up+"$ et $v(x)="+v+"$.","$"+it(a,b,f)+"=\\left["+cr+"\\right]_{ "+a+" }^{ "+b+" }"+reste+"="+ans+"$."],h,dr,cond)
+    return V('$'+it(a,b,f)+'=?$'+VX,vs,[B(ans,*er)],["On intègre par parties : $u(x)="+u+"$ et $v'(x)="+vp+"$, donc $u'(x)="+up+"$ et $v(x)="+v+"$.","L'intégrale cherchée est égale à $\\left["+cr+"\\right]_{ "+a+" }^{ "+b+" }"+reste+"$.","On calcule le crochet, puis la dernière intégrale : on trouve $"+ans+"$."],h,dr,cond)
 A='((a+b)/k-a/k^2)'; Bb='(b/k-a/k^2)'
 K1=si('k','{{if:k==1||\\dfrac{1}{ {{k}} }}}','-{{if:k==-1||\\dfrac{1}{ {{eval:-k}} }}}'); KX=ex('{{if:k==1||{{if:k==-1|-|{{k}}}}}}x'); KE=pe('k')
 def xe(ks,dr): return ipp('0','1',PL+KX,Pl,KX,'{{a}}',K1+KX,K1+pa(Pl)+KX,'-'+it('0','1',si('k','','\\left(')+coef('a/k')+KX+si('k','','\\right)')),ev(A)+KE+ev('-1*'+Bb,';+'),

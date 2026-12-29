@@ -55,7 +55,8 @@
 			"correction": {
 				"steps": [
 					"Sur $\\left[0\\,;{{b}}\\right]$, les courbes se croisent en $0$ et en ${{c}}$. Celle de $g$ est au-dessus avant ${{c}}$, celle de $f$ après.",
-					"L'aire est $\\displaystyle\\int_{ 0 }^{ {{c}} }\\left(g(x)-f(x)\\right)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{c}} }^{ {{b}} }\\left(f(x)-g(x)\\right)\\,\\mathrm{d}x={{eval:c^3/6}}+{{eval:b^3/3-c*b^2/2+c^3/6}}={{eval:b^3/3-c*b^2/2+c^3/3}}$."
+					"De $0$ à ${{c}}$, l'aire est $\\displaystyle\\int_{ 0 }^{ {{c}} }\\left(g(x)-f(x)\\right)\\,\\mathrm{d}x$ ; de ${{c}}$ à ${{b}}$, c'est $\\displaystyle\\int_{ {{c}} }^{ {{b}} }\\left(f(x)-g(x)\\right)\\,\\mathrm{d}x$.",
+					"L'aire totale est ${{eval:c^3/6}}+{{eval:b^3/3-c*b^2/2+c^3/6}}={{eval:b^3/3-c*b^2/2+c^3/3}}$."
 				]
 			},
 			"hint": "Cherche où les courbes se croisent dans l'intervalle. Quelle courbe est au-dessus de chaque côté du croisement ?"
@@ -102,7 +103,8 @@
 			"correction": {
 				"steps": [
 					"Sur $\\left[0\\,;{{b}}\\right]$, les courbes se croisent en $0$ et en ${{c}}$. Celle de $g$ est au-dessus avant ${{c}}$, celle de $f$ après.",
-					"L'aire est $\\displaystyle\\int_{ 0 }^{ {{c}} }\\left(g(x)-f(x)\\right)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{c}} }^{ {{b}} }\\left(f(x)-g(x)\\right)\\,\\mathrm{d}x={{eval:c^4/4}}+{{eval:b^4/4-c^2*b^2/2+c^4/4}}={{eval:b^4/4-c^2*b^2/2+c^4/2}}$."
+					"De $0$ à ${{c}}$, l'aire est $\\displaystyle\\int_{ 0 }^{ {{c}} }\\left(g(x)-f(x)\\right)\\,\\mathrm{d}x$ ; de ${{c}}$ à ${{b}}$, c'est $\\displaystyle\\int_{ {{c}} }^{ {{b}} }\\left(f(x)-g(x)\\right)\\,\\mathrm{d}x$.",
+					"L'aire totale est ${{eval:c^4/4}}+{{eval:b^4/4-c^2*b^2/2+c^4/4}}={{eval:b^4/4-c^2*b^2/2+c^4/2}}$."
 				]
 			},
 			"hint": "Cherche où les courbes se croisent dans l'intervalle. Quelle courbe est au-dessus de chaque côté du croisement ?"

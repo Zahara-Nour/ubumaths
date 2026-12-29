@@ -47,7 +47,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}^{ x^2 }$.",
-					"$\\displaystyle\\int_{ 0 }^{ 1 }{{if:a==1||{{if:a==-1|-|{{a}}}}}}x\\mathrm{e}^{ x^2 }\\,\\mathrm{d}x=\\left[{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}^{ x^2 }\\right]_{ 0 }^{ 1 }={{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}-{{eval:a/2}}={{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\left(\\mathrm{e}-1\\right)$."
+					"L'intégrale est $\\left[{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}^{ x^2 }\\right]_{ 0 }^{ 1 }$.",
+					"Elle vaut ${{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}-{{eval:a/2}}$, c'est-à-dire ${{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\left(\\mathrm{e}-1\\right)$."
 				]
 			},
 			"hint": "Pose $u(x)=x^2$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
@@ -90,7 +91,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto \\dfrac{ 1 }{ {{k}} }\\mathrm{e}^{ {{k}}x{{b;+}} }$.",
-					"$\\displaystyle\\int_{ 0 }^{ 1 }\\mathrm{e}^{ {{k}}x{{b;+}} }\\,\\mathrm{d}x=\\left[\\dfrac{ 1 }{ {{k}} }\\mathrm{e}^{ {{k}}x{{b;+}} }\\right]_{ 0 }^{ 1 }=\\dfrac{ 1 }{ {{k}} }\\mathrm{e}^{ {{eval:k+b}} }-\\dfrac{ 1 }{ {{k}} }\\mathrm{e}^{ {{b}} }=\\dfrac{ 1 }{ {{k}} }\\left(\\mathrm{e}^{ {{eval:k+b}} }-\\mathrm{e}^{ {{b}} }\\right)$."
+					"L'intégrale est $\\left[\\dfrac{ 1 }{ {{k}} }\\mathrm{e}^{ {{k}}x{{b;+}} }\\right]_{ 0 }^{ 1 }$.",
+					"Elle vaut $\\dfrac{ 1 }{ {{k}} }\\mathrm{e}^{ {{eval:k+b}} }-\\dfrac{ 1 }{ {{k}} }\\mathrm{e}^{ {{b}} }$, c'est-à-dire $\\dfrac{ 1 }{ {{k}} }\\left(\\mathrm{e}^{ {{eval:k+b}} }-\\mathrm{e}^{ {{b}} }\\right)$."
 				]
 			},
 			"hint": "Pose $u(x)={{k}}x{{b;+}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
@@ -129,7 +131,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto -{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}^{ -x^2 }$.",
-					"$\\displaystyle\\int_{ 0 }^{ 1 }{{if:a==1||{{if:a==-1|-|{{a}}}}}}x\\mathrm{e}^{ -x^2 }\\,\\mathrm{d}x=\\left[-{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}^{ -x^2 }\\right]_{ 0 }^{ 1 }=-{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}^{ -1 }+{{eval:a/2}}={{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\left(1-\\mathrm{e}^{ -1 }\\right)$."
+					"L'intégrale est $\\left[-{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}^{ -x^2 }\\right]_{ 0 }^{ 1 }$.",
+					"Elle vaut $-{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\mathrm{e}^{ -1 }+{{eval:a/2}}$, c'est-à-dire ${{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\left(1-\\mathrm{e}^{ -1 }\\right)$."
 				]
 			},
 			"hint": "Pose $u(x)=-x^2$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."

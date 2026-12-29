@@ -51,7 +51,8 @@
 			"correction": {
 				"steps": [
 					"On intègre par parties : $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\cos x$, donc $u'(x)={{a}}$ et $v(x)=\\sin x$.",
-					"$\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }\\left({{eval:a}}x{{b;+}}\\right)\\cos x\\,\\mathrm{d}x=\\left[\\left({{eval:a}}x{{b;+}}\\right)\\sin x\\right]_{ 0 }^{ \\frac{\\pi}{2} }-\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }{{a}}\\sin x\\,\\mathrm{d}x={{if:mod(a,2)==0|{{if:a/2==1||{{if:a/2==-1|-|{{eval:a/2}}}}}}\\pi|\\dfrac{ {{a}}\\pi }{2}}}{{eval:b-a;+}}$."
+					"L'intégrale cherchée est égale à $\\left[\\left({{eval:a}}x{{b;+}}\\right)\\sin x\\right]_{ 0 }^{ \\frac{\\pi}{2} }-\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }{{a}}\\sin x\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{if:mod(a,2)==0|{{if:a/2==1||{{if:a/2==-1|-|{{eval:a/2}}}}}}\\pi|\\dfrac{ {{a}}\\pi }{2}}}{{eval:b-a;+}}$."
 				]
 			},
 			"hint": "On ne connaît pas de primitive directe. Quel facteur se simplifie quand on le dérive ? N'oublie pas la valeur en $0$."
@@ -94,7 +95,8 @@
 			"correction": {
 				"steps": [
 					"On intègre par parties : $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\sin x$, donc $u'(x)={{a}}$ et $v(x)=-\\cos x$.",
-					"$\\displaystyle\\int_{ 0 }^{ \\pi }\\left({{eval:a}}x{{b;+}}\\right)\\sin x\\,\\mathrm{d}x=\\left[-\\left({{eval:a}}x{{b;+}}\\right)\\cos x\\right]_{ 0 }^{ \\pi }+\\displaystyle\\int_{ 0 }^{ \\pi }{{a}}\\cos x\\,\\mathrm{d}x={{a}}\\pi{{eval:2*b;+}}$."
+					"L'intégrale cherchée est égale à $\\left[-\\left({{eval:a}}x{{b;+}}\\right)\\cos x\\right]_{ 0 }^{ \\pi }+\\displaystyle\\int_{ 0 }^{ \\pi }{{a}}\\cos x\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{a}}\\pi{{eval:2*b;+}}$."
 				]
 			},
 			"hint": "On ne connaît pas de primitive directe. Quel facteur se simplifie quand on le dérive ? N'oublie pas la valeur en $0$."
@@ -137,7 +139,8 @@
 			"correction": {
 				"steps": [
 					"On intègre par parties : $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\sin x$, donc $u'(x)={{a}}$ et $v(x)=-\\cos x$.",
-					"$\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }\\left({{eval:a}}x{{b;+}}\\right)\\sin x\\,\\mathrm{d}x=\\left[-\\left({{eval:a}}x{{b;+}}\\right)\\cos x\\right]_{ 0 }^{ \\frac{\\pi}{2} }+\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }{{a}}\\cos x\\,\\mathrm{d}x={{eval:a+b}}$."
+					"L'intégrale cherchée est égale à $\\left[-\\left({{eval:a}}x{{b;+}}\\right)\\cos x\\right]_{ 0 }^{ \\frac{\\pi}{2} }+\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }{{a}}\\cos x\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{eval:a+b}}$."
 				]
 			},
 			"hint": "On ne connaît pas de primitive directe. Quel facteur se simplifie quand on le dérive ? N'oublie pas la valeur en $0$."

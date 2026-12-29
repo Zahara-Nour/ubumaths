@@ -4,7 +4,7 @@ D='tspe-objectifs-integrales-primitive'
 VX=' (valeur exacte)'
 def cal(a,b,f,ans,er,vs,F,val,h,dr,cond=(),av=None):
     "F : une primitive ; val : F(b) − F(a) écrit, avant le résultat"
-    return V('$'+it(a,b,f)+'=?$'+VX,vs,[B(ans,*er)],[av or "Une primitive de la fonction est $x\\mapsto "+F+"$.","$"+it(a,b,f)+"=\\left["+F+"\\right]_{ "+a+" }^{ "+b+" }="+val+"="+ans+"$."],h,dr,cond)
+    return V('$'+it(a,b,f)+'=?$'+VX,vs,[B(ans,*er)],[av or "Une primitive de la fonction est $x\\mapsto "+F+"$.","L'intégrale est $\\left["+F+"\\right]_{ "+a+" }^{ "+b+" }$.","Elle vaut $"+val+"$"+("." if val==ans else ", c'est-à-dire $"+ans+"$.")],h,dr,cond)
 pa=lambda f:'\\left('+f+'\\right)'
 def par(x): return '{{if:%s<0|\\left({{eval:%s}}\\right)|{{eval:%s}}}}'%(x,x,x)
 def coef(c): return '{{if:%s==1||{{eval:%s}}}}'%(c,c)

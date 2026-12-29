@@ -14,12 +14,12 @@ M(D,'O9a-combinaison',T9%1,"Combinaison de deux fonctions.",NLI,'TSPE-480',1,60,
   ["L'intégrale est linéaire : $"+it(A_,B_,pa('{{k}}f(x)'+mg))+"={{k}}\\times{{p;()}}{{m;+}}\\times{{q;()}}$.","${{k}}\\times{{p;()}}{{m;+}}\\times{{q;()}}={{eval:k*p}}{{eval:m*q;+}}={{eval:k*p+m*q}}$."],H9,{'a':0,'b':3,'p':4,'q':-1,'k':3,'m':-2}),
  su("$f$ et $g$ sont deux fonctions continues sur $\\left[{{a}}\\,;{{b}}\\right]$, avec $"+it(A_,B_)+"={{p}}$ et $"+it(A_,B_,pa('{{k}}f(x)+g(x)'))+"={{t}}$.",it(A_,B_,'g(x)'),ev('t-k*p'),
   [(ev('t+k*p'),'Somme au lieu de différence',"L'intégrale de ${{k}}f+g$ est la somme des deux : pour trouver celle de $g$, on retranche."),(ev('t-p'),'Coefficient de f oublié',"Retranche l'intégrale de ${{k}}f$, pas celle de $f$."),(ev('k*p-t'),"Différence à l'envers","C'est l'intégrale de ${{k}}f$ qui se retranche de celle de ${{k}}f+g$.")],{**AB,'p':'1..6;±','k':'2..5','t':'1..9;±'},
-  ["Par linéarité, $"+it(A_,B_,pa('{{k}}f(x)+g(x)'))+"={{k}}"+it(A_,B_)+"+"+it(A_,B_,'g(x)')+"$.","${{t}}={{k}}\\times{{p;()}}+"+it(A_,B_,'g(x)')+"$, donc $"+it(A_,B_,'g(x)')+"={{t}}{{eval:-k*p;+}}={{eval:t-k*p}}$."],"Écris l'intégrale de ${{k}}f+g$ avec celles de $f$ et de $g$. Il reste une petite équation.",{'a':1,'b':4,'p':2,'k':3,'t':5},['t != k*p'])])
+  ["Par linéarité, $"+it(A_,B_,pa('{{k}}f(x)+g(x)'))+"$ est égale à ${{k}}"+it(A_,B_)+"+"+it(A_,B_,'g(x)')+"$.","${{t}}={{k}}\\times{{p;()}}+"+it(A_,B_,'g(x)')+"$, donc $"+it(A_,B_,'g(x)')+"={{t}}{{eval:-k*p;+}}={{eval:t-k*p}}$."],"Écris l'intégrale de ${{k}}f+g$ avec celles de $f$ et de $g$. Il reste une petite équation.",{'a':1,'b':4,'p':2,'k':3,'t':5},['t != k*p'])])
 CB="L'intégrale d'une constante $c$ est $c\\times(b-a)$ : c'est l'aire d'un rectangle."
 M(D,'O9b-avec-une-constante',T9%2,"Fonction plus une constante ou un terme en x.",NLI,'TSPE-480',2,60,[
  su("$f$ est une fonction continue sur $\\left[{{a}}\\,;{{b}}\\right]$, avec $"+it(A_,B_)+"={{p}}$.",it(A_,B_,pa('{{k}}f(x){{c;+}}')),ev('k*p+c*(b-a)'),
   [(ev('k*p+c'),'Intégrale de c égale à c',CB),(ev('k*(p+c*(b-a))'),'Coefficient mis en facteur',"Le coefficient ${{k}}$ ne multiplie que $f$, pas la constante."),(ev('k*p+c*(b+a)'),'Bornes additionnées',"La largeur de l'intervalle est la différence des bornes, pas leur somme.")],{'a':'-3..2','b':'3..6','p':'1..9;±','k':'2..5','c':'1..6;±'},
-  ["Par linéarité, $"+it(A_,B_,pa('{{k}}f(x){{c;+}}'))+"={{k}}"+it(A_,B_)+"+"+it(A_,B_,'{{c;()}}')+"$.","L'intégrale de la constante est ${{c}}\\times{{eval:b-a}}={{eval:c*(b-a)}}$. On obtient ${{eval:k*p}}{{eval:c*(b-a);+}}={{eval:k*p+c*(b-a)}}$."],"Sépare en deux intégrales. Quelle aire représente l'intégrale d'une constante ?",{'a':1,'b':4,'p':2,'k':3,'c':5},['a != 0','b-a != 1']),
+  ["Par linéarité, $"+it(A_,B_,pa('{{k}}f(x){{c;+}}'))+"$ est égale à ${{k}}"+it(A_,B_)+"+"+it(A_,B_,'{{c;()}}')+"$.","L'intégrale de la constante est ${{c}}\\times{{eval:b-a}}={{eval:c*(b-a)}}$. On obtient ${{eval:k*p}}{{eval:c*(b-a);+}}={{eval:k*p+c*(b-a)}}$."],"Sépare en deux intégrales. Quelle aire représente l'intégrale d'une constante ?",{'a':1,'b':4,'p':2,'k':3,'c':5},['a != 0','b-a != 1']),
  su("$f$ est une fonction continue sur $\\left[0\\,;{{b}}\\right]$, avec $"+it('0',B_)+"={{p}}$.",it('0',B_,pa('{{k}}f(x){{eval:2*c;+}}x')),ev('k*p+c*b^2'),
   [(ev('k*p+2*c*b'),'Primitive de x oubliée',"Une primitive de $x\\mapsto {{eval:2*c}}x$ est $x\\mapsto {{c}}x^2$ : tu as pris la valeur de la fonction."),(ev('p+c*b^2'),'Coefficient de f oublié',"L'intégrale de ${{k}}f$ est ${{k}}$ fois celle de $f$."),(ev('k*(p+c*b^2)'),'Coefficient mis en facteur',"Le coefficient ${{k}}$ ne multiplie que $f$.")],{'b':'1|3|4','p':'1..9;±','k':'2..5','c':'2..4;±'},
   ["Par linéarité, c'est ${{k}}"+it('0',B_)+"+"+it('0',B_,'{{eval:2*c}}x')+"$.","$"+it('0',B_,'{{eval:2*c}}x')+"=\\left[{{c}}x^2\\right]_{ 0 }^{ {{b}} }={{eval:c*b^2}}$. On obtient ${{eval:k*p}}{{eval:c*b^2;+}}={{eval:k*p+c*b^2}}$."],"Sépare en deux intégrales. La seconde se calcule avec une primitive.",{'b':3,'p':4,'k':2,'c':-2})])
@@ -30,7 +30,7 @@ IN_="$f$ est une fonction continue sur $\\mathbb{R}$, avec "
 def ch(l,ask,ans,er,vs,st,dr,cond=(),h=H10): return su(IN_+l+".",ask,ans,er,vs,st,h,dr,cond)
 AJ="Tu as additionné. Ici, on connaît l'intégrale sur tout l'intervalle : on retranche ce qui est en trop."
 EN="C'est l'intégrale sur le petit intervalle qui se retranche de celle sur le grand."
-CHA="Relation de Chasles : $%s=%s$."
+CHA="Relation de Chasles : $%s$ est la somme $%s$."
 P3={'a':'-4..-1','b':'0..2','c':'3..6','p':'1..9;±','r':'1..9;±'}
 M(D,'O10a-soustraction',T10%1,"L'intégrale sur le grand intervalle est connue.",NCH,'TSPE-482',1,60,[
  ch("$"+it(A_,C_)+"={{r}}$ et $"+it(B_,C_)+"={{p}}$",it(A_,B_),ev('r-p'),[(ev('r+p'),'Addition',AJ),(ev('p-r'),"Différence à l'envers",EN)],P3,
@@ -40,9 +40,9 @@ M(D,'O10a-soustraction',T10%1,"L'intégrale sur le grand intervalle est connue."
 IV="Échanger les bornes change le signe de l'intégrale."
 M(D,'O10b-bornes-inversees',T10%2,"Une des intégrales a ses bornes dans l'ordre décroissant.",NCH,'TSPE-482',2,75,[
  ch("$"+it(A_,B_)+"={{p}}$ et $"+it(C_,B_)+"={{r}}$",it(A_,C_),ev('p-r'),[(ev('p+r'),'Bornes inversées non vues',"Regarde les bornes de la deuxième intégrale. "+IV),(ev('r-p'),'Mauvais signe changé',"C'est la deuxième intégrale qui a ses bornes inversées, pas la première.")],P3,
-  ["$"+it(B_,C_)+"=-"+it(C_,B_)+"={{eval:-r}}$.","$"+it(A_,C_)+"="+it(A_,B_)+"+"+it(B_,C_)+"={{p}}{{eval:-r;+}}={{eval:p-r}}$."],{'a':-1,'b':1,'c':4,'p':5,'r':2},['p != r'],"Échange d'abord les bornes de l'intégrale qui les a dans l'ordre décroissant. "+IV),
+  ["$"+it(B_,C_)+"=-"+it(C_,B_)+"={{eval:-r}}$.","D'après la relation de Chasles, $"+it(A_,C_)+"={{p}}{{eval:-r;+}}={{eval:p-r}}$."],{'a':-1,'b':1,'c':4,'p':5,'r':2},['p != r'],"Échange d'abord les bornes de l'intégrale qui les a dans l'ordre décroissant. "+IV),
  ch("$"+it(A_,C_)+"={{r}}$ et $"+it(B_,A_)+"={{p}}$",it(B_,C_),ev('p+r'),[(ev('r-p'),'Signe changé à tort',"Relis la relation de Chasles : on va de ${{b}}$ à ${{a}}$, puis de ${{a}}$ à ${{c}}$. Les bornes s'enchaînent déjà."),(ev('p-r'),'Mauvais signe changé',"Les bornes s'enchaînent déjà : de ${{b}}$ à ${{a}}$, puis de ${{a}}$ à ${{c}}$.")],P3,
-  ["La relation de Chasles est vraie quel que soit l'ordre des bornes : $"+it(B_,C_)+"="+it(B_,A_)+"+"+it(A_,C_)+"$.","$"+it(B_,C_)+"={{p}}{{r;+}}={{eval:p+r}}$."],{'a':-2,'b':1,'c':3,'p':4,'r':3},['p != -r'],"La relation de Chasles est vraie quel que soit l'ordre des bornes : il suffit qu'elles s'enchaînent.")])
+  ["La relation de Chasles est vraie quel que soit l'ordre des bornes : $"+it(B_,C_)+"$ est la somme $"+it(B_,A_)+"+"+it(A_,C_)+"$.","$"+it(B_,C_)+"={{p}}{{r;+}}={{eval:p+r}}$."],{'a':-2,'b':1,'c':3,'p':4,'r':3},['p != -r'],"La relation de Chasles est vraie quel que soit l'ordre des bornes : il suffit qu'elles s'enchaînent.")])
 # O11
 T11="Trouver la dérivée d'une fonction définie par une intégrale : cas 1"
 FD="Soit $F$ la fonction définie sur $\\mathbb{R}$ par $F(x)="+it(A_,'x','%s','t')+"$.\n\n"

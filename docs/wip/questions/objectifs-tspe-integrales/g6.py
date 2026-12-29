@@ -6,7 +6,10 @@ A_,B_,C_='{{a}}','{{b}}','{{c}}'
 fg=pa('f(x)-g(x)'); gf=pa('g(x)-f(x)')
 # O24
 T24="Écrire une aire avec des intégrales : cas %d"
-def exp4(txt,fig,opts,er,vs,st,h,dr,cond=()): return V(txt+"\n\n"+fig+"\n\nQuelle expression donne l'aire du domaine colorié, en unités d'aire ?\n\n"+choix(['$'+o+'$' for o in opts]),vs,[B('0',*er_(er))],st,h,dr,cond)
+def coupe(o):
+    "une formule par intégrale : la proposition peut passer à la ligne sur téléphone"
+    return '$'+re.sub(r'(\\mathrm\{d\}x)(?=[+\-{])',r'\1$ $',o)+'$'
+def exp4(txt,fig,opts,er,vs,st,h,dr,cond=()): return V(txt+"\n\n"+fig+"\n\nQuelle expression donne l'aire du domaine colorié, en unités d'aire ?\n\n"+choix([coupe(o) for o in opts]),vs,[B('0',*er_(er))],st,h,dr,cond)
 AL=('Intégrale seule',"C'est une intégrale, pas une aire : ce qui est en dessous de l'axe des abscisses se retranche au lieu de s'ajouter.")
 SI=('Signes échangés',"Vérifie les signes : cette expression est négative, et une aire est positive.")
 H24="Une aire est positive. Découpe là où la courbe coupe l'axe, et regarde de quel côté elle se trouve à chaque fois."
@@ -41,7 +44,7 @@ M(D,'O25a-signe',T25%1,"Fonction négative ou qui change de signe.",NIA,'TSPE-47
  aire('x^2-{{eval:c^2}}','0','{{b}}',ev('b^3/3-c^2*b+4*c^3/3'),[(ev('b^3/3-c^2*b'),'Intégrale',IS),(ev('2*c^3/3'),'Un seul morceau',UM),(ev('b^3/3-c^2*b+2*c^3/3'),'Un seul morceau',UM)],{'c':'1..3','b':'2..5'},
   ["Sur $\\left[0\\,;{{b}}\\right]$, $f$ s'annule en ${{c}}$ : elle est négative avant, positive après.","L'aire est $-"+it('0','{{c}}')+"+"+it('{{c}}','{{b}}')+"={{eval:2*c^3/3}}+{{eval:b^3/3-c^2*b+2*c^3/3}}={{eval:b^3/3-c^2*b+4*c^3/3}}$."],H25,{'c':1,'b':3},['b > c','b != 2*c','b^2 != 3*c^2']),
  aire(ex('x')+'-1','{{eval:-a}}','{{b}}',pe('b')+'+'+ex('-{{a}}')+ev('a-b-2',';+'),[(pe('b')+'-'+ex('-{{a}}')+ev('-a-b',';+'),'Intégrale',IS),(pe('b')+ev('-b-1',';+'),'Un seul morceau',UM),(ex('-{{a}}')+ev('a-1',';+'),'Un seul morceau',UM)],{'a':'2..4','b':'1..4'},
-  ["$f(x)=0$ quand $x=0$ : $f$ est négative avant $0$, positive après.","L'aire est $-"+it('{{eval:-a}}','0')+"+"+it('0','{{b}}')+"="+pa(ex('-{{a}}')+ev('a-1',';+'))+"+"+pa(pe('b')+ev('-b-1',';+'))+"="+pe('b')+"+"+ex('-{{a}}')+ev('a-b-2',';+')+"$."],H25,{'a':2,'b':1},['a-b-2 != 0'])])
+  ["$f(x)=0$ quand $x=0$ : $f$ est négative avant $0$, positive après.","L'aire est $-"+it('{{eval:-a}}','0')+"+"+it('0','{{b}}')+"$.","Elle vaut $"+pa(ex('-{{a}}')+ev('a-1',';+'))+"+"+pa(pe('b')+ev('-b-1',';+'))+"="+pe('b')+"+"+ex('-{{a}}')+ev('a-b-2',';+')+"$."],H25,{'a':2,'b':1},['a-b-2 != 0'])])
 H25b="Calcule l'aire en unités d'aire. Combien de cm² vaut le rectangle dont les côtés sont les unités des deux axes ?"
 def cm(f,b,I_,er,vs,st,dr,cond=()): return V("Dans un repère orthogonal, l'unité est ${{u}}$ cm sur l'axe des abscisses et ${{w}}$ cm sur l'axe des ordonnées. On considère le domaine compris entre la courbe de la fonction $f$ définie par $f(x)="+f+"$, l'axe des abscisses et les droites d'équations $x="+b[0]+"$ et $x="+b[1]+"$.\n\nAire du domaine (valeur exacte) : $?$ cm²",vs,[B(I_('u*w'),(I_('1'),'Unités d\'aire',"C'est l'aire en unités d'aire. Une unité d'aire ne mesure pas $1$ cm² ici."),(I_('(u+w)'),'Unités ajoutées',"Une unité d'aire est un rectangle : son aire est le produit des deux unités, pas leur somme."))],["$f$ est positive sur cet intervalle : l'aire est $"+it(b[0],b[1])+"="+I_('1')+"$ unités d'aire.","Une unité d'aire mesure ${{u}}\\times{{w}}={{eval:u*w}}$ cm². L'aire du domaine est $"+I_('u*w')+"$ cm²."],H25b,dr,list(cond)+['u*w != 1','u != w','u*w != u+w'])
 UW={'u':'1..4','w':'1..5'}
@@ -57,7 +60,7 @@ OR=lambda x:(x,'Ordre',"Une aire est positive : c'est la fonction du dessus moin
 PR=lambda x:(x,'Parenthèse oubliée',"Le signe moins porte sur toute l'expression de $g(x)$ : mets-la entre parenthèses.")
 FS=lambda x:(x,'Aire sous f seule',"C'est l'aire sous la courbe de $f$ seule : il reste à retrancher celle qui est sous la courbe de $g$.")
 H26="L'aire est l'intégrale d'une différence. Quelle fonction faut-il retrancher ? Mets-la entre parenthèses."
-FI=lambda a,b,s,F_,ans:["La courbe de $f$ est au-dessus : l'aire est $"+it(a,b,fg)+"$, avec $f(x)-g(x)="+s+"$.","$"+it(a,b,fg)+"=\\left["+F_+"\\right]_{ "+a+" }^{ "+b+" }="+ans+"$."]
+FI=lambda a,b,s,F_,ans:["La courbe de $f$ est au-dessus : l'aire est $"+it(a,b,fg)+"$, avec $f(x)-g(x)="+s+"$.","Cette intégrale est $\\left["+F_+"\\right]_{ "+a+" }^{ "+b+" }$. Elle vaut $"+ans+"$."]
 a0=ev('-b^3/3+p*b^2+(q-r)*b'); a1=pe('b')+ev('c*b-b^2/2-1',';+'); a2=ev('k*(n-1)')+'-\\ln({{n}})'
 M(D,'O26a-position-donnee',T26%1,"La courbe du dessus est donnée.",NA2,'TSPE-490',2,120,[
  entre('{{eval:2*p}}x{{q;+}}','x^2{{r;+}}',DS('0',B_),a0,[OR(ev('b^3/3-p*b^2-(q-r)*b')),PR(ev('-b^3/3+p*b^2+(q+r)*b')),FS(ev('p*b^2+q*b'))],{'p':'1..3','q':'2..9','r':'1..5','b':'1..4'},FI('0',B_,'-x^2+{{eval:2*p}}x{{eval:q-r;+}}','-\\dfrac{x^3}{3}+'+co('p')+'x^2{{eval:q-r;+}}x',a0),H26,{'p':1,'q':5,'r':1,'b':3},['q-r > 1','-b^2+2*p*b+q-r > 0']),
@@ -77,7 +80,7 @@ H27b="Cherche où les courbes se croisent dans l'intervalle. Quelle courbe est a
 DM="On considère le domaine compris entre les deux courbes et les droites d'équations $x=0$ et $x={{b}}$."
 XS="C'est une seule intégrale. Les courbes se croisent dans l'intervalle : il faut découper en deux."
 XM="C'est l'aire d'un seul des deux morceaux : les courbes se croisent dans l'intervalle."
-def cro(f,g,tot,p1,p2,vs,dr,cond): return entre(f,g,DM,ev(tot),[(ev(p2+'-('+p1+')'),'Une seule intégrale',XS),(ev(p1+'-('+p2+')'),'Une seule intégrale',XS),(ev(p2),'Un seul morceau',XM)],vs,["Sur $\\left[0\\,;{{b}}\\right]$, les courbes se croisent en $0$ et en ${{c}}$. Celle de $g$ est au-dessus avant ${{c}}$, celle de $f$ après.","L'aire est $"+it('0',C_,gf)+"+"+it(C_,B_,fg)+"={{eval:"+p1+"}}+{{eval:"+p2+"}}={{eval:"+tot+"}}$."],H27b,dr,list(cond)+['b > c',p1+' != '+p2,tot+' != 0'])
+def cro(f,g,tot,p1,p2,vs,dr,cond): return entre(f,g,DM,ev(tot),[(ev(p2+'-('+p1+')'),'Une seule intégrale',XS),(ev(p1+'-('+p2+')'),'Une seule intégrale',XS),(ev(p2),'Un seul morceau',XM)],vs,["Sur $\\left[0\\,;{{b}}\\right]$, les courbes se croisent en $0$ et en ${{c}}$. Celle de $g$ est au-dessus avant ${{c}}$, celle de $f$ après.","De $0$ à ${{c}}$, l'aire est $"+it('0',C_,gf)+"$ ; de ${{c}}$ à ${{b}}$, c'est $"+it(C_,B_,fg)+"$.","L'aire totale est ${{eval:"+p1+"}}+{{eval:"+p2+"}}={{eval:"+tot+"}}$."],H27b,dr,list(cond)+['b > c',p1+' != '+p2,tot+' != 0'])
 M(D,'O27b-courbes-qui-se-croisent',T27%2,"Intervalle donné, courbes qui se croisent à l'intérieur.",NA2,'TSPE-490',3,210,[
  cro('x^2{{r;+}}',co('c')+'x{{r;+}}','b^3/3-c*b^2/2+c^3/3','c^3/6','b^3/3-c*b^2/2+c^3/6',{'c':'1..4','b':'2..6','r':'1..9;±'},{'c':1,'b':2,'r':1},[]),
  cro('x^3{{r;+}}',co('c^2').replace('{{c^2}}','{{eval:c^2}}')+'x{{r;+}}','b^4/4-c^2*b^2/2+c^4/2','c^4/4','b^4/4-c^2*b^2/2+c^4/4',{'c':'1|2','b':'2..4','r':'1..9;±'},{'c':1,'b':2,'r':-3},[])])

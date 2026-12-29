@@ -55,7 +55,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto -\\dfrac{ {{a}} }{ x }{{b;+}}x$.",
-					"$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left(\\dfrac{ {{a}} }{ x^2 }{{b;+}}\\right)\\,\\mathrm{d}x=\\left[-\\dfrac{ {{a}} }{ x }{{b;+}}x\\right]_{ 1 }^{ {{n}} }={{eval:b*n-a/n}}-{{if:b-a<0|\\left({{eval:b-a}}\\right)|{{eval:b-a}}}}={{eval:a-a/n+b*(n-1)}}$."
+					"L'intégrale est $\\left[-\\dfrac{ {{a}} }{ x }{{b;+}}x\\right]_{ 1 }^{ {{n}} }$.",
+					"Elle vaut ${{eval:b*n-a/n}}-{{if:b-a<0|\\left({{eval:b-a}}\\right)|{{eval:b-a}}}}$, c'est-à-dire ${{eval:a-a/n+b*(n-1)}}$."
 				]
 			},
 			"hint": "Écris $\\dfrac{1}{x^n}$ sous la forme $x^{-n}$, ou rappelle-toi que $\\dfrac{1}{x}$ a pour dérivée $-\\dfrac{1}{x^2}$. Attention au signe."
@@ -102,7 +103,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{if:b/2==1||{{eval:b/2}}}}x^2-\\dfrac{ {{eval:a/2}} }{ x^2 }$.",
-					"$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left({{b}}x+\\dfrac{ {{a}} }{ x^3 }\\right)\\,\\mathrm{d}x=\\left[{{if:b/2==1||{{eval:b/2}}}}x^2-\\dfrac{ {{eval:a/2}} }{ x^2 }\\right]_{ 1 }^{ {{n}} }={{eval:b*n^2/2-a/(2*n^2)}}-{{if:b/2-a/2<0|\\left({{eval:b/2-a/2}}\\right)|{{eval:b/2-a/2}}}}={{eval:b*(n^2-1)/2+a/2-a/(2*n^2)}}$."
+					"L'intégrale est $\\left[{{if:b/2==1||{{eval:b/2}}}}x^2-\\dfrac{ {{eval:a/2}} }{ x^2 }\\right]_{ 1 }^{ {{n}} }$.",
+					"Elle vaut ${{eval:b*n^2/2-a/(2*n^2)}}-{{if:b/2-a/2<0|\\left({{eval:b/2-a/2}}\\right)|{{eval:b/2-a/2}}}}$, c'est-à-dire ${{eval:b*(n^2-1)/2+a/2-a/(2*n^2)}}$."
 				]
 			},
 			"hint": "Écris $\\dfrac{1}{x^n}$ sous la forme $x^{-n}$, ou rappelle-toi que $\\dfrac{1}{x}$ a pour dérivée $-\\dfrac{1}{x^2}$. Attention au signe."

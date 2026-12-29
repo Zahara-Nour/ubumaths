@@ -51,7 +51,8 @@
 			"correction": {
 				"steps": [
 					"On intègre par parties : $u(x)={{k}}\\ln x$ et $v'(x)=1$, donc $u'(x)=\\dfrac{ {{k}} }{x}$ et $v(x)=x$.",
-					"$\\displaystyle\\int_{ 1 }^{ {{n}} }{{k}}\\ln x\\,\\mathrm{d}x=\\left[{{k}}x\\ln x\\right]_{ 1 }^{ {{n}} }-\\displaystyle\\int_{ 1 }^{ {{n}} }{{k}}\\,\\mathrm{d}x={{eval:k*n}}\\ln({{n}}){{eval:k-k*n;+}}$."
+					"L'intégrale cherchée est égale à $\\left[{{k}}x\\ln x\\right]_{ 1 }^{ {{n}} }-\\displaystyle\\int_{ 1 }^{ {{n}} }{{k}}\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{eval:k*n}}\\ln({{n}}){{eval:k-k*n;+}}$."
 				]
 			},
 			"hint": "On ne connaît pas de primitive de $\\ln$, mais on connaît sa dérivée. Quelle méthode permet de dériver un facteur du produit ?"
@@ -90,7 +91,8 @@
 			"correction": {
 				"steps": [
 					"On intègre par parties : $u(x)={{k}}\\ln x$ et $v'(x)=1$, donc $u'(x)=\\dfrac{ {{k}} }{x}$ et $v(x)=x$.",
-					"$\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }{{k}}\\ln x\\,\\mathrm{d}x=\\left[{{k}}x\\ln x\\right]_{ 1 }^{ \\mathrm{e} }-\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }{{k}}\\,\\mathrm{d}x={{k}}$."
+					"L'intégrale cherchée est égale à $\\left[{{k}}x\\ln x\\right]_{ 1 }^{ \\mathrm{e} }-\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }{{k}}\\,\\mathrm{d}x$.",
+					"On calcule le crochet, puis la dernière intégrale : on trouve ${{k}}$."
 				]
 			},
 			"hint": "On ne connaît pas de primitive de $\\ln$, mais on connaît sa dérivée. Quelle méthode permet de dériver un facteur du produit ?"

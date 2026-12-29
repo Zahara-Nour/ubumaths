@@ -55,7 +55,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{eval:a/(2*(n+1))}}\\left(x^2+{{m}}\\right)^{ {{eval:n+1}} }$.",
-					"$\\displaystyle\\int_{ 0 }^{ 1 }{{if:a==1||{{if:a==-1|-|{{a}}}}}}x\\left(x^2+{{m}}\\right)^{ {{n}} }\\,\\mathrm{d}x=\\left[{{eval:a/(2*(n+1))}}\\left(x^2+{{m}}\\right)^{ {{eval:n+1}} }\\right]_{ 0 }^{ 1 }={{eval:a*(m+1)^(n+1)/(2*(n+1))}}-{{eval:a*m^(n+1)/(2*(n+1))}}={{eval:a*((m+1)^(n+1)-m^(n+1))/(2*(n+1))}}$."
+					"L'intégrale est $\\left[{{eval:a/(2*(n+1))}}\\left(x^2+{{m}}\\right)^{ {{eval:n+1}} }\\right]_{ 0 }^{ 1 }$.",
+					"Elle vaut ${{eval:a*(m+1)^(n+1)/(2*(n+1))}}-{{eval:a*m^(n+1)/(2*(n+1))}}$, c'est-à-dire ${{eval:a*((m+1)^(n+1)-m^(n+1))/(2*(n+1))}}$."
 				]
 			},
 			"hint": "Pose $u(x)=x^2+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
@@ -98,7 +99,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto -\\dfrac{ {{a}} }{ 2\\left(x^2+{{m}}\\right) }$.",
-					"$\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{a}}x }{ \\left(x^2+{{m}}\\right)^2 }\\,\\mathrm{d}x=\\left[-\\dfrac{ {{a}} }{ 2\\left(x^2+{{m}}\\right) }\\right]_{ 0 }^{ 1 }={{eval:-a/(2*(m+1))}}-\\left({{eval:-a/(2*m)}}\\right)={{eval:a/(2*m)-a/(2*(m+1))}}$."
+					"L'intégrale est $\\left[-\\dfrac{ {{a}} }{ 2\\left(x^2+{{m}}\\right) }\\right]_{ 0 }^{ 1 }$.",
+					"Elle vaut ${{eval:-a/(2*(m+1))}}-\\left({{eval:-a/(2*m)}}\\right)$, c'est-à-dire ${{eval:a/(2*m)-a/(2*(m+1))}}$."
 				]
 			},
 			"hint": "Pose $u(x)=x^2+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
@@ -149,7 +151,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{a}}\\sqrt{x^2+{{m}}}$.",
-					"$\\displaystyle\\int_{ 0 }^{ {{n}} }\\dfrac{ {{a}}x }{ \\sqrt{x^2+{{m}}} }\\,\\mathrm{d}x=\\left[{{a}}\\sqrt{x^2+{{m}}}\\right]_{ 0 }^{ {{n}} }={{a}}\\times5-{{a}}\\times{{eval:5-r}}={{eval:a*r}}$."
+					"L'intégrale est $\\left[{{a}}\\sqrt{x^2+{{m}}}\\right]_{ 0 }^{ {{n}} }$.",
+					"Elle vaut ${{a}}\\times5-{{a}}\\times{{eval:5-r}}$, c'est-à-dire ${{eval:a*r}}$."
 				]
 			},
 			"hint": "Pose $u(x)=x^2+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."

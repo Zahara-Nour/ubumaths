@@ -58,7 +58,7 @@
 			"correction": {
 				"steps": [
 					"$\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x=-\\displaystyle\\int_{ {{c}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{eval:-r}}$.",
-					"$\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x=\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{p}}{{eval:-r;+}}={{eval:p-r}}$."
+					"D'après la relation de Chasles, $\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{p}}{{eval:-r;+}}={{eval:p-r}}$."
 				]
 			},
 			"hint": "Échange d'abord les bornes de l'intégrale qui les a dans l'ordre décroissant. Échanger les bornes change le signe de l'intégrale."
@@ -107,7 +107,7 @@
 			],
 			"correction": {
 				"steps": [
-					"La relation de Chasles est vraie quel que soit l'ordre des bornes : $\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x=\\displaystyle\\int_{ {{b}} }^{ {{a}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$.",
+					"La relation de Chasles est vraie quel que soit l'ordre des bornes : $\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$ est la somme $\\displaystyle\\int_{ {{b}} }^{ {{a}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$.",
 					"$\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{p}}{{r;+}}={{eval:p+r}}$."
 				]
 			},

@@ -1,16 +1,18 @@
 ---
 title: Objectifs du chapitre « Calcul intégral » (Tle spé)
 date: 2026-12-29
-status: étape 3, les modèles à créer
+status: étape 3, les 60 modèles écrits, brouillons à créer
 ---
 
 # Objectifs du chapitre « Mesurer une aire, mesurer une variation : le calcul intégral » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets des sept groupes validés ; écrire les 60 modèles, groupe par groupe (étape 3).
-- **En attente de David** : rien.
+- **État** : 32 objectifs et leurs paquets validés par David (2026-12-29). Les 60 modèles neufs sont écrits, dans sept dossiers
+  `scripts/questions/tspe-objectifs-integrales-*` ; simulations vertes.
+- **Prochaine action** : PR des fichiers mergée, ouvrir un worktree neuf, puis donner à David les sept commandes
+  `create-questions --dir <chemin absolu> --publier` ; commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
+- **En attente de David** : rien avant le merge ; ensuite, la création des brouillons.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -283,3 +285,11 @@ repris tels quels.
 `ef513335` n'a que le niveau Tle complémentaires (déjà dans une série du chapitre) ; il mêle grandeurs (v0, v2, v4) et moyennes
 (v1, v3), donc il sert à 31 et à 32. Les autres ont les deux niveaux. Tous repris tels quels. Écartés : `c537dba8` et `3e7d47c6`,
 questions de cours.
+
+## Étape 3 : les modèles (2026-12-29)
+
+- 60 modèles, 154 variations, générés par `docs/wip/questions/objectifs-tspe-integrales/g1.py` à `g7.py` (`./tour.sh <n> <dossier>`).
+- Specs vertes, formules et courbes sans problème. Énoncé de chaque variation vu au format iPhone en base locale ; largeur des
+  corrections mesurée sur 8 tirages par modèle, aucune coupée.
+- Trouvé en relisant, specs vertes : `-n+1` attendu au lieu de `-(n+1)` (O22a, k = 1). Vu à l'écran : propositions à plusieurs
+  intégrales coupées à droite (O24), donc une formule `$…$` par intégrale ; corrections en étapes courtes.

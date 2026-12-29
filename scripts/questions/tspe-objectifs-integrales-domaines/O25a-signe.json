@@ -179,7 +179,8 @@
 			"correction": {
 				"steps": [
 					"$f(x)=0$ quand $x=0$ : $f$ est négative avant $0$, positive après.",
-					"L'aire est $-\\displaystyle\\int_{ {{eval:-a}} }^{ 0 }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ 0 }^{ {{b}} }f(x)\\,\\mathrm{d}x=\\left(\\mathrm{e}^{ -{{a}} }{{eval:a-1;+}}\\right)+\\left({{if:b==1|\\mathrm{e}|{{if:b==0|1|\\mathrm{e}^{ {{b}} }}}}}{{eval:-b-1;+}}\\right)={{if:b==1|\\mathrm{e}|{{if:b==0|1|\\mathrm{e}^{ {{b}} }}}}}+\\mathrm{e}^{ -{{a}} }{{eval:a-b-2;+}}$."
+					"L'aire est $-\\displaystyle\\int_{ {{eval:-a}} }^{ 0 }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ 0 }^{ {{b}} }f(x)\\,\\mathrm{d}x$.",
+					"Elle vaut $\\left(\\mathrm{e}^{ -{{a}} }{{eval:a-1;+}}\\right)+\\left({{if:b==1|\\mathrm{e}|{{if:b==0|1|\\mathrm{e}^{ {{b}} }}}}}{{eval:-b-1;+}}\\right)={{if:b==1|\\mathrm{e}|{{if:b==0|1|\\mathrm{e}^{ {{b}} }}}}}+\\mathrm{e}^{ -{{a}} }{{eval:a-b-2;+}}$."
 				]
 			},
 			"hint": "Étudie d'abord le signe de $f$ entre les deux bornes. Où s'annule-t-elle ?"

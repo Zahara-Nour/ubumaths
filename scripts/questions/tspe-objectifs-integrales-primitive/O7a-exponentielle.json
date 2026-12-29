@@ -65,7 +65,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto {{a}}\\mathrm{e}^{ x }{{if:b>0|+|-}}{{if:abs(b)==1||{{eval:abs(b)}}}}x^2{{if:c>0|+|-}}{{if:abs(c)==1||{{eval:abs(c)}}}}x$.",
-					"$\\displaystyle\\int_{ 0 }^{ {{n}} }\\left({{a}}\\mathrm{e}^{ x }{{eval:2*b;+}}x{{c;+}}\\right)\\,\\mathrm{d}x=\\left[{{a}}\\mathrm{e}^{ x }{{if:b>0|+|-}}{{if:abs(b)==1||{{eval:abs(b)}}}}x^2{{if:c>0|+|-}}{{if:abs(c)==1||{{eval:abs(c)}}}}x\\right]_{ 0 }^{ {{n}} }=\\left({{a}}{{if:n==1|\\mathrm{e}|{{if:n==0|1|\\mathrm{e}^{ {{n}} }}}}}{{eval:b*n^2+c*n;+}}\\right)-{{a}}={{a}}{{if:n==1|\\mathrm{e}|{{if:n==0|1|\\mathrm{e}^{ {{n}} }}}}}{{eval:b*n^2+c*n-a;+}}$."
+					"L'intégrale est $\\left[{{a}}\\mathrm{e}^{ x }{{if:b>0|+|-}}{{if:abs(b)==1||{{eval:abs(b)}}}}x^2{{if:c>0|+|-}}{{if:abs(c)==1||{{eval:abs(c)}}}}x\\right]_{ 0 }^{ {{n}} }$.",
+					"Elle vaut $\\left({{a}}{{if:n==1|\\mathrm{e}|{{if:n==0|1|\\mathrm{e}^{ {{n}} }}}}}{{eval:b*n^2+c*n;+}}\\right)-{{a}}$, c'est-à-dire ${{a}}{{if:n==1|\\mathrm{e}|{{if:n==0|1|\\mathrm{e}^{ {{n}} }}}}}{{eval:b*n^2+c*n-a;+}}$."
 				]
 			},
 			"hint": "La fonction exponentielle est sa propre primitive. Calcule bien la valeur en $0$ : combien vaut $\\mathrm{e}^0$ ?"
@@ -112,7 +113,8 @@
 			"correction": {
 				"steps": [
 					"Une primitive de la fonction est $x\\mapsto -{{a}}\\mathrm{e}^{ -x }{{c;+}}x$.",
-					"$\\displaystyle\\int_{ 0 }^{ {{n}} }\\left({{a}}\\mathrm{e}^{ -x }{{c;+}}\\right)\\,\\mathrm{d}x=\\left[-{{a}}\\mathrm{e}^{ -x }{{c;+}}x\\right]_{ 0 }^{ {{n}} }=\\left(-{{a}}\\mathrm{e}^{ -{{n}} }{{eval:c*n;+}}\\right)-\\left(-{{a}}\\right)={{eval:a+c*n}}-{{a}}\\mathrm{e}^{ -{{n}} }$."
+					"L'intégrale est $\\left[-{{a}}\\mathrm{e}^{ -x }{{c;+}}x\\right]_{ 0 }^{ {{n}} }$.",
+					"Elle vaut $\\left(-{{a}}\\mathrm{e}^{ -{{n}} }{{eval:c*n;+}}\\right)-\\left(-{{a}}\\right)$, c'est-à-dire ${{eval:a+c*n}}-{{a}}\\mathrm{e}^{ -{{n}} }$."
 				]
 			},
 			"hint": "Quelle est la dérivée de $\\mathrm{e}^{ -x }$ ? Déduis-en une primitive, avec le bon signe. Pense à la valeur en $0$."
