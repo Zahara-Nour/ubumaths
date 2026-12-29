@@ -99,6 +99,9 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   choix de mots s'écrit en bloc `choix`.
 - Pas de tableau dans une proposition de choix : il est coupé à droite sur téléphone. Le remplacer par une phrase.
 - Tableau de relevés dans un énoncé : l'écrire en hauteur ; en largeur, la 4e valeur est cachée sur téléphone.
+- Tableau d'effectifs dans un énoncé : le mettre en colonne ; en ligne, il est coupé à droite sur téléphone. Vérifier aussi
+  les tableaux croisés à longs libellés.
+- Nuage dans un bloc `courbe` : chaque point de `points:` doit porter un nom (`A(2 ; 5)`).
 - `\substack` s'affiche en rouge, specs vertes : écrire « à gauche de a », « à droite de a ». Pas de `\frac` en exposant :
   illisible sur téléphone, écrire `/` ; `1/n` seul y redevient une fraction, écrire `1{/}n`.
 - α est refusé comme borne d'une réponse `answerKind: intervalles` : poser un choix d'intervalles. Dans un tableau de

@@ -1,43 +1,21 @@
 ---
 title: Objectifs de « Prévoir à partir de données » (1re générale, ajustement affine)
 date: 2026-12-29
-status: 40 brouillons rangés en prod, objectifs écrits, retrait de 10 séries validé
+status: terminé le 2026-12-29 ; 29 objectifs en base, 40 modèles neufs, 10 séries retirées
 ---
 
 # Chantier `objectifs-1gen-ajustement`
 
 ## Reprendre ici
 
-- **État** : 29 objectifs et paquets validés par David le 2026-12-29. 40 modèles neufs écrits (specs vertes, tous
-  photographiés sur téléphone, aucun énoncé coupé) ; 37 coups de pouce ajoutés aux 15 modèles publiés.
-- **Livré** : PR #4836 mergée ; `db:migrate` fait le 2026-12-29 (`20261229155931`), 15 modèles vérifiés en prod, plus
-  aucune variation sans coup de pouce.
-- **Fait** : les 40 brouillons créés en prod par David le 2026-12-29, ids commités ; migration de rangement
-  `20261229171153` générée.
-- **Rangement en prod** : `20261229171153` appliquée le 2026-12-29 (oui de David), 40 brouillons vérifiés (nœud et point).
-- **Relecture (validation 3)**, brouillons seuls : [tableaux et diagrammes, 15](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~6924738e-9806-4033-98a9-44a4b9ff2a78) ·
-  [formules de tableur et type de diagramme, 3](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~d5f49f81-c74a-4e91-a2ec-405f6962c296) ·
-  [nuage, droite, prévoir, 22](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~492d0ee4-d488-4a34-877d-6c569bbd881d). Verdicts : table `question_template_reviews`.
-- **Validé** : David a validé les 40 brouillons le 2026-12-29 (message, aucun verdict en base) ; `publier-lot` simulé sur
-  les six dossiers, 40 passent.
-- **Publiés** : les 40 modèles, par David, le 2026-12-29 (40/40 relus en base).
-- **PR #4845 mergée** le 2026-12-29 (fichier des 29 objectifs, 8 séries ôtées du fichier des séries) ; simulation rejouée
-  depuis `main` : 0 refus.
-- **Objectifs écrits** par David le 2026-12-29 : 29, 6 groupes, section « Les exercices », relance « conformes ».
-- **Validation 4 (David, 2026-12-29)** : retirer les 10 séries, 8 « Applications » et 2 « Problèmes ». PR #4852 ouverte
-  (fichiers à jour ; simulation : 10 à retirer, 13 restent).
-- **Prochaine action** : PR #4852 mergée (`pnpm pr:merger 4852` sinon), `git pull --rebase`, puis David lance `pnpm tsx
-scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/1_GEN-ajustement.json --publier` ;
-  vérifier en base (13 séries), finir (skill, étape 6).
-- **Pas encore déployé** : la correction du disque rogné sur téléphone (`StatChart.svelte`, #4836) attend un `deploy:prod`.
-- **Déjà prêt** : `scripts/objectifs/chapitres/1_GEN-ajustement.json` (29 objectifs, simulé le 2026-12-29 : 0 refus).
-- **À demander à la validation 4** : le fichier retire les 8 séries « Applications ». Les 2 séries « Problèmes » (Comparer
-  deux groupes ; Interpoler, extrapoler) ne contiennent que des modèles repris par les objectifs : les retirer aussi ?
-- **En attente de David** : lancer le retrait des 10 séries, une fois la PR #4852 mergée.
-- **Pièges** : les ids des modèles neufs sont ceux de la PROD ; les copies de la base locale n'ont servi qu'aux photos.
-  Presque tous les modèles publiés du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO` : ne pas les
-  découper. Refaire les fichiers : `docs/wip/questions/objectifs-1gen-ajustement-*.py` (garde l'`id`).
-- **Worktree** : retiré ; la suite se fait depuis le dépôt principal (doc sur `main`).
+- **État** : **terminé** le 2026-12-29 (#4836, #4843, #4845, #4852). En prod, vérifié en base : 29 objectifs en 6 groupes
+  dans « Les exercices », 61 modèles tous publiés, dont 40 neufs ; 37 coups de pouce ajoutés à 15 modèles déjà publiés ;
+  10 séries retirées du modèle de chapitre (8 « Applications », 2 « Problèmes », accord de David), 13 restent. Le modèle de
+  chapitre est sans classe.
+- **Pas encore déployé au 2026-12-29** : la correction du disque rogné sur téléphone (`StatChart.svelte`, #4836).
+- **Non vu à l'écran** : les objectifs sur la page du chapitre ; les coups de pouce ; aucune réponse tapée dans l'appli. Les
+  variations ont toutes été photographiées au format téléphone, relues à l'œil en partie seulement.
+- **Refaire les fichiers** : `docs/wip/questions/objectifs-1gen-ajustement-*.py` (garde l'`id` de prod).
 
 ## Relevé en prod (lecture seule, 2026-12-29)
 
