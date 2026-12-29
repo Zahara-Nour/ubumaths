@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1, liste de 28 objectifs proposée, pas encore validée.
-- **Prochaine action** : une fois la liste validée, proposer les deux paquets du premier groupe (étape 2).
-- **En attente de David** : la validation de la liste, avec les ajouts n° 14, 19 et 27, et le n° 28.
+- **État** : étape 1 finie, liste de 28 objectifs validée ; étape 2 (paquets) en cours, groupe par groupe.
+- **Prochaine action** : après validation des paquets du premier groupe, proposer ceux de « Décomposer une variable aléatoire en somme ».
+- **En attente de David** : les paquets du groupe « Somme de deux variables aléatoires » (étape 2 ci-dessous).
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-grands-nombres`, branche `feat/objectifs-tspe-grands-nombres`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - 25 points du programme : 17 attendus, 8 approfondissements.
 - Sections : Préparation, Le cours, Les exercices (`038f4058`), Méthodes, Résumé, Bilan.
 
-## Étape 1 : la liste (proposée le 2026-12-29, PAS validée)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle, ajouts 14, 19 et 27 et n° 28 compris)
 
 **Somme de deux variables aléatoires**
 
@@ -100,3 +100,34 @@ Sans objectif :
 
 Aucun modèle vu dans les séries du chapitre pour les n° 14 et 19. Le n° 27 n'existe que dans v3 de `5d1fe092`. Pour le
 n° 28, `dc08795e` a une variation en situation (le dé), les deux autres sont des questions de cours.
+
+## Étape 2 : les deux paquets de chaque objectif
+
+vN = variation N du modèle publié, comptée à partir de 1. « Tiré de » = modèle neuf à côté ; l'original reste, le Bilan
+s'en sert.
+
+**Somme de deux variables aléatoires : proposé le 2026-12-29, PAS validé.** 14 modèles neufs.
+
+1. Valeurs possibles d'une somme
+   - M'entraîner : `c413489d`, `4643b941` (`1_SPE` seul : total de deux tours de roue).
+   - Me tester, **1 à créer** : écrire l'ensemble des valeurs de X + Y ; deux couples donnent parfois la même somme.
+2. Probabilité que la somme prenne une valeur donnée
+   - M'entraîner : `c413489d`.
+   - Me tester : les deux lois données (tiré de v1) ; situation concrète, lois à trouver soi-même (tiré de v2).
+3. Espérance de X + Y ou de aX + bY
+   - M'entraîner : `7974722d`.
+   - Me tester : E(X) et E(Y) données, un coefficient parfois négatif (tiré de v1) ; situation concrète où l'élève écrit
+     lui-même la somme, variables non indépendantes (**à créer**).
+4. Variance et écart type de aX + b
+   - M'entraîner : `32bf80ae`.
+   - Me tester : la variance, pièges de a non mis au carré et de b ajouté (tiré de v2) ; l'écart type, a négatif (tiré de v3).
+5. Variance et écart type d'une somme de variables indépendantes
+   - M'entraîner : `71cb8ab7`.
+   - Me tester : V(X − Y), piège de la soustraction (tiré de v2) ; V(aX + bY) (tiré de v3) ; σ(X + Y) à partir des deux
+     écarts types (tiré de v4).
+6. Choisir la propriété
+   - M'entraîner : `02e88f5b`.
+   - Me tester, **4 à créer**, même énoncé et mêmes choix : linéarité de l'espérance, sans indépendance ; variances qui
+     s'ajoutent ; V(aX + b) ; variables non indépendantes, aucune de ces formules ne donne la variance de la somme.
+
+Dans aucun paquet : `7a8a67fa` et `26e12581` (questions de cours à choix ; ils restent dans les séries de Cours et le Bilan).
