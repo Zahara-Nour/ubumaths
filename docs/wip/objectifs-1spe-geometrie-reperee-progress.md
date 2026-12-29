@@ -1,16 +1,16 @@
 ---
 title: Objectifs de « Calculer pour démontrer : la géométrie repérée » (1re spé)
 date: 2026-12-29
-status: étape 1, liste proposée, en attente de validation
+status: étape 1 validée, étape 2 en cours
 ---
 
 # Objectifs du chapitre « Calculer pour démontrer : la géométrie repérée » (1re spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 22 objectifs proposée, pas encore validée.
-- **Prochaine action** : après la validation de la liste, les deux paquets du premier groupe (étape 2).
-- **En attente de David** : valider la liste ci-dessous (étape 1).
+- **État** : relevé en prod fait ; liste de 22 objectifs validée par David le 2026-12-29.
+- **Prochaine action** : les deux paquets de chaque objectif, groupe par groupe (étape 2).
+- **En attente de David** : valider les paquets du premier groupe.
 - **Pièges** : l'intersection d'un cercle ou d'une parabole avec une droite parallèle à un axe, et les points
   équidistants d'un axe et d'un point, sont des approfondissements, jamais des objectifs. `64f54fc1` sert aussi en 2de.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-geometrie-reperee`, branche `feat/objectifs-1spe-geometrie-reperee`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
   3 « Applications » (`b76665b7`, `9b1bd5da`, `9d168495`).
 - 14 points du programme : 11 attendus, 3 approfondissements.
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Vecteur normal et équations de droites**
 
@@ -73,3 +73,33 @@ Tous les points attendus sont couverts. Approfondissements, donc jamais objectif
 
 Le programme ne nomme ni le symétrique (10) ni la tangente à un cercle (17) : ce sont des usages du projeté et du
 vecteur normal. La tangente a déjà des modèles dans le chapitre (`9901905a` v4, `c244ebc1`), le symétrique aucun.
+
+## Étape 2 : les deux paquets
+
+`71d10661`, `e710f32f` et `ecb6c280` servent aussi en Tle spé : ne pas les découper sur place.
+
+**Vecteur normal et équations de droites : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+
+1. Donner un vecteur normal
+   - M'entraîner : `71d10661`.
+   - Me tester, à créer : équation cartésienne, avec une variable absente ou des termes des deux côtés ; équation
+     réduite ; « coche tous les vecteurs normaux à la droite », vecteurs directeurs parmi les choix.
+2. Droites perpendiculaires ou non
+   - M'entraîner, à créer : un modèle guidé (les deux vecteurs normaux, leur produit scalaire, la conclusion).
+   - Me tester, à créer, mêmes trois choix partout (perpendiculaires ; parallèles ; sécantes, mais pas
+     perpendiculaires) : deux équations cartésiennes ; deux équations réduites, ou une de chaque.
+3. Équation avec un point et un vecteur normal
+   - M'entraîner : `03e2dd42`, `e710f32f`.
+   - Me tester, à créer : un modèle, dont le cas d'une coordonnée nulle.
+4. Perpendiculaire passant par un point
+   - M'entraîner : `518f7f0b`.
+   - Me tester, à créer : droite donnée par une équation cartésienne ; par une équation réduite ; par deux points.
+5. Médiatrice ou hauteur
+   - M'entraîner : `c2add21a`, `81811b59`.
+   - Me tester, à créer, sans figure : médiatrice, dont « l'ensemble des points M tels que MA = MB » ; hauteur.
+6. Choisir un point et un vecteur normal
+   - M'entraîner : `9901905a`.
+   - Me tester, à créer, mêmes quatre choix partout (vecteur AB et A ; vecteur AB et C ; vecteur AB et le milieu de
+     [AB] ; vecteur BC et A) : un modèle, où l'on demande une médiatrice, une hauteur, une perpendiculaire ou une tangente.
+
+`ecb6c280` n'est dans aucun paquet : question de cours, elle reste dans la série Cours.
