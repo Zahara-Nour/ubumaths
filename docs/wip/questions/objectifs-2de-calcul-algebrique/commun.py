@@ -11,6 +11,7 @@ from fractions import Fraction
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 
 import objectifs_suites_commun as _suites  # noqa: E402
+from objectifs_second_degre_commun import IMPOSSIBLE  # noqa: E402
 from objectifs_suites_commun import case, choix, cocher, distinctes, err, groupe, qcm, spec, var, variation  # noqa: E402,F401
 
 G = ('2',)
@@ -40,6 +41,7 @@ def _rendre(gabarit, valeurs):
 def _spec(desc, vi, reponses, statut, variables, message=None):
     """Une lettre se fixe par `x|x` : `x` seul serait lu comme une variable."""
     fixees = {k: '%s|%s' % (v, v) if re.fullmatch(r'[a-z]', str(v)) else v for k, v in variables.items()}
+    reponses = [IMPOSSIBLE if r == 'impossible' else r for r in reponses]
     return spec(desc, vi, reponses, statut, fixees, message)
 
 

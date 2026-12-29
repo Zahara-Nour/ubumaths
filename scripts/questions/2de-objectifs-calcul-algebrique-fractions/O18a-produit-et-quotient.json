@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > réduction",
+		"point": "2-489"
+	},
+	"title": "Reconnaître deux écritures d'un même quotient : cas 1",
+	"description": "Quotient d'un produit.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les écritures égales à $\\dfrac{ {{a}}x }{ {{b}} }$ ($x\\neq0$).\n\n```choix\nplusieurs: oui\n- $\\dfrac{ {{a}} }{ {{b}} }\\times x$\n- ${{a}}\\times\\dfrac{x}{ {{b}} }$\n- $\\dfrac{ {{a}} }{ {{b}}x }$\n- $\\dfrac{ {{a}} }{ {{b}} }\\times\\dfrac{x}{ {{b}} }$\n- $\\dfrac{ {{b}}x }{ {{a}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Lettre au dénominateur",
+							"message": "Dans l'expression de l'énoncé, la lettre est au numérateur, pas au dénominateur."
+						},
+						{
+							"answer": "3",
+							"label": "Division faite deux fois",
+							"message": "Ici les deux facteurs sont divisés : on divise deux fois au lieu d'une."
+						},
+						{
+							"answer": "4",
+							"label": "Fraction inversée",
+							"message": "Le numérateur et le dénominateur sont échangés."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}}x }{ {{b}} }$ se lit « ${{a}}x$ divisé par ${{b}}$ » : on ne divise qu'une fois par ${{b}}$.",
+					"Les écritures égales sont $\\dfrac{ {{a}} }{ {{b}} }\\times x$ et ${{a}}\\times\\dfrac{x}{ {{b}} }$."
+				]
+			},
+			"hint": "En cas de doute, remplace $x$ par un nombre simple, dans l'énoncé et dans la proposition."
+		},
+		{
+			"statement": "Coche les écritures égales à $\\dfrac{ {{a}}x }{ {{b}} }$ ($x\\neq0$).\n\n```choix\nplusieurs: oui\n- $\\dfrac{1}{ {{b}} }\\times{{a}}x$\n- $\\dfrac{ {{eval:k*a}}x }{ {{eval:k*b}} }$\n- $\\dfrac{ {{a}} }{ {{b}}x }$\n- $\\dfrac{ {{a}}x+{{k}} }{ {{b}}+{{k}} }$\n- $\\dfrac{ {{eval:k*a}}x }{ {{b}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Lettre au dénominateur",
+							"message": "Dans l'expression de l'énoncé, la lettre est au numérateur, pas au dénominateur."
+						},
+						{
+							"answer": "3",
+							"label": "Nombre ajouté en haut et en bas",
+							"message": "On ne change pas un quotient en multipliant en haut et en bas, mais on le change en ajoutant."
+						},
+						{
+							"answer": "4",
+							"label": "Numérateur seul multiplié",
+							"message": "Seul le numérateur a été multiplié : le quotient a changé."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par ${{b}}$, c'est multiplier par $\\dfrac{1}{ {{b}} }$.",
+					"En multipliant le numérateur et le dénominateur par ${{k}}$, on ne change pas le quotient : $\\dfrac{ {{eval:k*a}}x }{ {{eval:k*b}} }$."
+				]
+			},
+			"hint": "En cas de doute, remplace $x$ par un nombre simple, dans l'énoncé et dans la proposition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lettre au dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'expression de l'énoncé, la lettre est au numérateur, pas au dénominateur."
+			}
+		},
+		{
+			"description": "Division faite deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici les deux facteurs sont divisés : on divise deux fois au lieu d'une."
+			}
+		},
+		{
+			"description": "Fraction inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur sont échangés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Lettre au dénominateur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans l'expression de l'énoncé, la lettre est au numérateur, pas au dénominateur."
+			}
+		},
+		{
+			"description": "Nombre ajouté en haut et en bas",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne change pas un quotient en multipliant en haut et en bas, mais on le change en ajoutant."
+			}
+		},
+		{
+			"description": "Numérateur seul multiplié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seul le numérateur a été multiplié : le quotient a changé."
+			}
+		}
+	]
+}

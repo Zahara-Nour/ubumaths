@@ -1,0 +1,163 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "2-262"
+	},
+	"title": "Factoriser le plus possible : cas 2",
+	"description": "Facteur commun : une parenthèse.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible, si c'est possible.\n\n$$(x+{{a}})({{b}}x-{{c}})-(x+{{a}})(x+{{d}})=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != d", "gcd(b-1,abs(-c-d)) == 1", "-c-d != 0", "(-c-d) - (-c+d) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+{{a}})({{eval:b-1}}x{{eval:-c-d;+}})",
+					"expectedErrors": [
+						{
+							"answer": "(x+{{a}})({{eval:b-1}}x{{eval:-c+d;+}})",
+							"label": "Parenthèses oubliées",
+							"message": "Le signe moins porte sur toute la seconde parenthèse : garde les parenthèses."
+						}
+					],
+					"impossibleLabel": "pas factorisable"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur commun est $x+{{a}}$ : il reste $({{b}}x-{{c}})-(x+{{d}})$.",
+					"$({{b}}x-{{c}})-(x+{{d}})={{eval:b-1}}x{{eval:-c-d;+}}$.",
+					"Le résultat est $(x+{{a}})({{eval:b-1}}x{{eval:-c-d;+}})$."
+				]
+			},
+			"hint": "Cherche d'abord un facteur commun. Sinon, compare avec les identités remarquables."
+		},
+		{
+			"statement": "Factorise le plus possible, si c'est possible.\n\n$$(x+{{a}})({{b}}x-{{c}})+(x+{{a}})(x+{{d}})=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != d", "gcd(b+1,abs(-c+d)) == 1", "-c+d != 0", "(-c+d) - (c+d) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "(x+{{a}})({{eval:b+1}}x{{eval:-c+d;+}})",
+					"expectedErrors": [
+						{
+							"answer": "(x+{{a}})({{eval:b+1}}x{{eval:c+d;+}})",
+							"label": "Erreur de signe",
+							"message": "Attention au signe dans la première parenthèse."
+						}
+					],
+					"impossibleLabel": "pas factorisable"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le facteur commun est $x+{{a}}$ : il reste $({{b}}x-{{c}})+(x+{{d}})$.",
+					"$({{b}}x-{{c}})+(x+{{d}})={{eval:b+1}}x{{eval:-c+d;+}}$.",
+					"Le résultat est $(x+{{a}})({{eval:b+1}}x{{eval:-c+d;+}})$."
+				]
+			},
+			"hint": "Cherche d'abord un facteur commun. Sinon, compare avec les identités remarquables."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["(x+1)(2x-7)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["(x+1)(2x+1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins porte sur toute la seconde parenthèse : garde les parenthèses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["(x+1)(4x+1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "3",
+				"d": "4"
+			},
+			"answers": ["(x+1)(4x+7)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe dans la première parenthèse."
+			}
+		}
+	]
+}

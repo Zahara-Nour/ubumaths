@@ -1,0 +1,96 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > identités remarquables",
+		"point": "2-262"
+	},
+	"title": "Factoriser le plus possible : cas 3",
+	"description": "Différence de deux carrés.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Factorise le plus possible, si c'est possible.\n\n$${{eval:a^2}}x^2-{{eval:b^2}}=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["gcd(a,b) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "({{a}}x-{{b}})({{a}}x+{{b}})",
+					"expectedErrors": [
+						{
+							"answer": "({{a}}x-{{b}})^2",
+							"label": "Carré d'une différence",
+							"message": "Il n'y a pas de double produit : c'est une différence de deux carrés."
+						},
+						{
+							"answer": "({{eval:a^2}}x-{{b}})({{eval:a^2}}x+{{b}})",
+							"label": "Racine du coefficient oubliée",
+							"message": "Le premier terme est le carré de quelle expression ?"
+						}
+					],
+					"impossibleLabel": "pas factorisable"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:a^2}}x^2-{{eval:b^2}}=({{a}}x)^2-{{b}}^2$ : c'est une différence de deux carrés.",
+					"Le résultat est $({{a}}x-{{b}})({{a}}x+{{b}})$."
+				]
+			},
+			"hint": "Cherche d'abord un facteur commun. Sinon, compare avec les identités remarquables."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["(3x-5)(3x+5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré d'une différence",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["(3x-5)^2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de double produit : c'est une différence de deux carrés."
+			}
+		},
+		{
+			"description": "Racine du coefficient oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["(9x-5)(9x+5)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est le carré de quelle expression ?"
+			}
+		}
+	]
+}

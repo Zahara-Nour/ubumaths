@@ -1,0 +1,185 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-262"
+	},
+	"title": "Écrire une expression littérale en un seul quotient : cas 3",
+	"description": "Quotient de deux quotients.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris sous la forme d'un seul quotient, le plus simple possible ($x\\neq0$).\n\n$$\\dfrac{ {{a}} }{ x }\\div\\dfrac{ {{b}} }{ x^2 }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ x }{ {{k}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{k}} }{ x }",
+							"label": "Mauvais quotient inversé",
+							"message": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+						},
+						{
+							"answer": "\\frac{ {{eval:a*b}} }{ x^3 }",
+							"label": "Produit au lieu du quotient",
+							"message": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{ x }\\times\\dfrac{ x^2 }{ {{b}} }=\\dfrac{ {{a}}x^2 }{ {{b}}x }$.",
+					"On simplifie par ${{a}}x$ : le résultat est $\\dfrac{ x }{ {{k}} }$."
+				]
+			},
+			"hint": "Diviser par une fraction, c'est multiplier par son inverse. Simplifie ensuite."
+		},
+		{
+			"statement": "Écris sous la forme d'un seul quotient, le plus simple possible ($x\\neq0$).\n\n$$\\dfrac{ {{a}} }{ x^2 }\\div\\dfrac{ {{b}} }{ x }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:a*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ 1 }{ {{k}}x }",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}x",
+							"label": "Mauvais quotient inversé",
+							"message": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+						},
+						{
+							"answer": "\\frac{ {{eval:a*b}} }{ x^3 }",
+							"label": "Produit au lieu du quotient",
+							"message": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{a}} }{ x^2 }\\times\\dfrac{ x }{ {{b}} }=\\dfrac{ {{a}}x }{ {{b}}x^2 }$.",
+					"On simplifie par ${{a}}x$ : le résultat est $\\dfrac{ 1 }{ {{k}}x }$."
+				]
+			},
+			"hint": "Diviser par une fraction, c'est multiplier par son inverse. Simplifie ensuite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{ x }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{ 3 }{ x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{ 12 }{ x^3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{ 1 }{ 3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"b": "6"
+			},
+			"answers": ["3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la fraction par laquelle on divise qu'il faut inverser, pas la première."
+			}
+		},
+		{
+			"description": "Produit au lieu du quotient",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"k": "3",
+				"b": "6"
+			},
+			"answers": ["\\frac{ 12 }{ x^3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une division : il faut multiplier par l'inverse de la seconde fraction."
+			}
+		}
+	]
+}

@@ -1,0 +1,252 @@
+{
+	"rangement": {
+		"noeud": "Algèbre > Calcul littéral > expressions fractionnaires",
+		"point": "2-272"
+	},
+	"title": "Calculer une expression avec des fractions en respectant les priorités : cas 1",
+	"description": "La multiplication passe d'abord.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{b}} }-\\dfrac{ {{c}} }{ {{d}} }\\times\\dfrac{ {{g}} }{ {{h}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "g",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"gcd(g,h) == 1",
+				"b*d*h <= 100",
+				"a/b-c*g/(d*h) != 0",
+				"c*g != d*h",
+				"mod(c*g,d*h) != 0",
+				"(a/b-c*g/(d*h)) - ((a/b-c/d)*g/h) != 0",
+				"(a/b-c*g/(d*h)) - (a/b-c*h/(d*g)) != 0",
+				"((a/b-c/d)*g/h) - (a/b-c*h/(d*g)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/b-c*g/(d*h)}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a/b-c/d)*g/h}}",
+							"label": "Calcul de gauche à droite",
+							"message": "La multiplication passe avant l'addition et la soustraction."
+						},
+						{
+							"answer": "{{eval:a/b-c*h/(d*g)}}",
+							"label": "Seconde fraction inversée",
+							"message": "On n'inverse une fraction que pour une division."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication d'abord : $\\dfrac{ {{c}} }{ {{d}} }\\times\\dfrac{ {{g}} }{ {{h}} }={{eval:c*g/(d*h)}}$.",
+					"$\\dfrac{ {{a}} }{ {{b}} }-{{eval:c*g/(d*h)}}={{eval:a/b-c*g/(d*h)}}$."
+				]
+			},
+			"hint": "Quelle opération faut-il faire en premier ?"
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}} }{ {{b}} }+\\dfrac{ {{c}} }{ {{d}} }\\times\\dfrac{ {{g}} }{ {{h}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "d",
+					"expression": "2..6"
+				},
+				{
+					"name": "g",
+					"expression": "1..5"
+				},
+				{
+					"name": "h",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"gcd(a,b) == 1",
+				"gcd(c,d) == 1",
+				"gcd(g,h) == 1",
+				"b*d*h <= 100",
+				"a/b+c*g/(d*h) != 0",
+				"c*g != d*h",
+				"mod(c*g,d*h) != 0",
+				"(a/b+c*g/(d*h)) - ((a/b+c/d)*g/h) != 0",
+				"(a/b+c*g/(d*h)) - (a/b+c*h/(d*g)) != 0",
+				"((a/b+c/d)*g/h) - (a/b+c*h/(d*g)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/b+c*g/(d*h)}}",
+					"requiredForm": "reducedFraction",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a/b+c/d)*g/h}}",
+							"label": "Calcul de gauche à droite",
+							"message": "La multiplication passe avant l'addition et la soustraction."
+						},
+						{
+							"answer": "{{eval:a/b+c*h/(d*g)}}",
+							"label": "Seconde fraction inversée",
+							"message": "On n'inverse une fraction que pour une division."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La multiplication d'abord : $\\dfrac{ {{c}} }{ {{d}} }\\times\\dfrac{ {{g}} }{ {{h}} }={{eval:c*g/(d*h)}}$.",
+					"$\\dfrac{ {{a}} }{ {{b}} }+{{eval:c*g/(d*h)}}={{eval:a/b+c*g/(d*h)}}$."
+				]
+			},
+			"hint": "Quelle opération faut-il faire en premier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"g": "2",
+				"h": "5"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul de gauche à droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"g": "2",
+				"h": "5"
+			},
+			"answers": ["-\\frac{1}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication passe avant l'addition et la soustraction."
+			}
+		},
+		{
+			"description": "Seconde fraction inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"g": "2",
+				"h": "5"
+			},
+			"answers": ["-\\frac{11}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'inverse une fraction que pour une division."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"g": "2",
+				"h": "5"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Calcul de gauche à droite",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"g": "2",
+				"h": "5"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La multiplication passe avant l'addition et la soustraction."
+			}
+		},
+		{
+			"description": "Seconde fraction inversée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"c": "3",
+				"d": "4",
+				"g": "2",
+				"h": "5"
+			},
+			"answers": ["\\frac{19}{8}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'inverse une fraction que pour une division."
+			}
+		}
+	]
+}
