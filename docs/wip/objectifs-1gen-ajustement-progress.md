@@ -1,16 +1,17 @@
 ---
 title: Objectifs de « Prévoir à partir de données » (1re générale, ajustement affine)
 date: 2026-12-29
-status: liste validée, paquets en cours
+status: liste et paquets validés, modèles à écrire
 ---
 
 # Chantier `objectifs-1gen-ajustement`
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-29.
-- **Prochaine action** : après validation des paquets du groupe F, écrire les 40 modèles neufs (étape 3), groupe par groupe.
-- **En attente de David** : validation 2, groupe par groupe.
+- **État** : liste de 29 objectifs et paquets des six groupes validés par David le 2026-12-29.
+- **Prochaine action** : étape 3, écrire les 40 modèles neufs, groupe par groupe (A : 8, B : 3, C : 7, D : 5, E : 10, F : 7),
+  dans `scripts/questions/1gen-objectifs-ajustement-<groupe>/`, puis les coups de pouce des modèles publiés.
+- **En attente de David** : rien ; ensuite, la relecture des modèles (validation 3).
 - **Pièges** : presque tous les modèles du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO`, et dans les
   séries de ce chapitre : ne pas les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-ajustement`, branche `feat/objectifs-1gen-ajustement`.
@@ -196,7 +197,7 @@ le cas « points dispersés »), `4f328c8c` (sa v2, trouver b, relève du n° 23
 Un coup de pouce à ajouter : `49fac266` (sert aussi en `T_COMP` et `1_TECHNO`). Dans aucun paquet : `b4eae937` (étapes à
 ranger, série Méthodes, qui reste), `4f328c8c`. `814ef673` : voir le n° 29.
 
-**F. Prévoir : proposé le 2026-12-29, en attente de David.** 7 à créer (40 en tout, groupes A à F).
+**F. Prévoir : validé par David le 2026-12-29**, coup de pouce compris. 7 à créer (40 en tout, groupes A à F).
 
 25. Estimer une valeur à l'aide d'une droite d'ajustement
     - M'entraîner et me tester, **2 à créer** : la valeur de x est donnée ; une année est donnée, il faut trouver son rang.
