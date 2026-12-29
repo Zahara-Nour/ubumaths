@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-29, avant la PR._
+_Mis à jour le 2026-12-29, après #4826._
 
-- **État** : phase 0 validée par David le 2026-12-29 ; code, doc, revue et audit faits, une seule PR.
-- **Prochaine action** : merger la PR si la CI est verte, puis archiver ce journal ; visible en prod au prochain `deploy:prod` de David.
-- **En attente de David** : rien.
-- **Pièges** : publier une fiche la distribue, publier un exercice l'ouvre : passer par `setContentPublication`.
-- **Worktree / branche** : `../ubumaths-wt-publier-par-section`, `feat/publier-par-section`.
+- **État** : chantier terminé, #4826 mergée. Visible en prod au prochain `deploy:prod` de David.
+- **Prochaine action** : aucune. Le durable est dans `docs/systeme/cours-et-chapitres.md`, « Tout publier ».
 
 ## Comportements validés (David, 2026-12-29)
 
