@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > terme général",
+		"point": "1GEN-029"
+	},
+	"title": "Exprimer une suite géométrique en fonction de n : cas 1",
+	"description": "Premier terme u(0) et relation de récurrence.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est définie par $u(0)={{a}}$ et, pour tout entier naturel $n$, $u(n+1)={{q;d}}\\times u(n)$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{q;d}}^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}+{{q;d}}n",
+							"label": "Suite arithmétique",
+							"message": "On multiplie par la raison, on ne l'ajoute pas."
+						},
+						{
+							"answer": "{{eval:a*q;d}}^n",
+							"label": "Produit élevé à la puissance",
+							"message": "Seule la raison est élevée à la puissance, pas le premier terme."
+						},
+						{
+							"answer": "{{a}}\\times{{q;d}}^{n+1}",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule avec le premier terme donné."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est géométrique, de premier terme $u(0)={{a}}$ et de raison ${{q;d}}$.",
+					"De $u(0)$ à $u(n)$, on multiplie $n$ fois par ${{q;d}}$ : $u(n)={{a}}\\times{{q;d}}^n$."
+				]
+			},
+			"hint": "De $u(0)$ à $u(n)$, combien de fois multiplie-t-on par la raison ?"
+		},
+		{
+			"statement": "La suite $u$ est définie par $u(0)={{a}}$ et, pour tout entier naturel $n$, $u(n+1)={{q;d}}\\times u(n)$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..90"
+				},
+				{
+					"name": "q",
+					"expression": "0.5|0.8|1.2|1.5"
+				}
+			],
+			"conditions": ["a != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{q;d}}^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}+{{q;d}}n",
+							"label": "Suite arithmétique",
+							"message": "On multiplie par la raison, on ne l'ajoute pas."
+						},
+						{
+							"answer": "{{eval:a*q;d}}^n",
+							"label": "Produit élevé à la puissance",
+							"message": "Seule la raison est élevée à la puissance, pas le premier terme."
+						},
+						{
+							"answer": "{{a}}\\times{{q;d}}^{n+1}",
+							"label": "Rang décalé",
+							"message": "Vérifie ta formule avec le premier terme donné."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La suite est géométrique, de premier terme $u(0)={{a}}$ et de raison ${{q;d}}$.",
+					"De $u(0)$ à $u(n)$, on multiplie $n$ fois par ${{q;d}}$ : $u(n)={{a}}\\times{{q;d}}^n$."
+				]
+			},
+			"hint": "De $u(0)$ à $u(n)$, combien de fois multiplie-t-on par la raison ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["5\\times3^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["5+3n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par la raison, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Produit élevé à la puissance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["15^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule la raison est élevée à la puissance, pas le premier terme."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"q": "3"
+			},
+			"answers": ["5\\times3^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le premier terme donné."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"q": "0.8"
+			},
+			"answers": ["20\\times0.8^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"q": "0.8"
+			},
+			"answers": ["20+0.8n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par la raison, on ne l'ajoute pas."
+			}
+		},
+		{
+			"description": "Produit élevé à la puissance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"q": "0.8"
+			},
+			"answers": ["16^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule la raison est élevée à la puissance, pas le premier terme."
+			}
+		},
+		{
+			"description": "Rang décalé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "20",
+				"q": "0.8"
+			},
+			"answers": ["20\\times0.8^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le premier terme donné."
+			}
+		}
+	]
+}

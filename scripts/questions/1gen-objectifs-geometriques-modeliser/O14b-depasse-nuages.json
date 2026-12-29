@@ -1,0 +1,122 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-044"
+	},
+	"title": "Trouver quand une évolution exponentielle dépasse une évolution linéaire : cas 2",
+	"description": "Lu sur deux nuages de points.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les points bleus représentent une suite arithmétique $u$ ; les points orange, une suite géométrique $v$.\n\n```courbe\nx: -1 ; 6\ny: -1 ; 22\ngrille: 1 ; 2\nu(n) = {{b}}+{{r}}*n pour n de 0 à 5   bleu\nv(n) = {{a}}*{{q}}^n pour n de 0 à 5   orange\ntaille: moyenne\ndescription: Deux nuages de points d'abscisses 0 à 5 : le bleu est aligné, l'orange monte de plus en plus vite.\n```\n\nLe plus petit entier $n$ tel que $v(n)>u(n)$ est $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1.5|2|2.5|3|4"
+				},
+				{
+					"name": "q",
+					"expression": "1.3|1.4|1.5|1.6"
+				},
+				{
+					"name": "r",
+					"expression": "0.5|1|1.5|2"
+				},
+				{
+					"name": "N",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:floor(a*q^N-r*N)"
+				}
+			],
+			"conditions": [
+				"a*q^5 <= 21",
+				"b+5*r <= 21",
+				"a*q^N - b - r*N > 0.5",
+				"b+r*(N-1) - a*q^(N-1) > 0.5",
+				"b >= a+1"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Un rang trop tôt",
+							"message": "Pour ce rang, le point orange est encore au-dessous du point bleu."
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"label": "Un rang trop tard",
+							"message": "Le point orange est déjà au-dessus du point bleu au rang précédent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour chaque abscisse, on compare la hauteur des deux points.",
+					"Jusqu'au rang ${{eval:N-1}}$, le point orange est au-dessous du point bleu. Au rang ${{N}}$, il est au-dessus : la réponse est ${{N}}$."
+				]
+			},
+			"hint": "Pour chaque abscisse, regarde lequel des deux points est le plus haut."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"q": "1.5",
+				"r": "1.5",
+				"N": "5",
+				"b": "7"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un rang trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"q": "1.5",
+				"r": "1.5",
+				"N": "5",
+				"b": "7"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour ce rang, le point orange est encore au-dessous du point bleu."
+			}
+		},
+		{
+			"description": "Un rang trop tard",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"q": "1.5",
+				"r": "1.5",
+				"N": "5",
+				"b": "7"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point orange est déjà au-dessus du point bleu au rang précédent."
+			}
+		}
+	]
+}

@@ -1,0 +1,347 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > terme général",
+		"point": "1GEN-029"
+	},
+	"title": "Exprimer une suite géométrique en fonction de n : cas 3",
+	"description": "Deux premiers termes, sans la raison.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La suite $u$ est géométrique, avec $u(0)={{c}}$ et $u(1)={{f}}$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times{{q;d}}^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{f}}\\times{{q;d}}^n",
+							"label": "Mauvais terme de départ",
+							"message": "Vérifie ta formule avec le premier terme donné."
+						},
+						{
+							"answer": "{{c}}{{eval:f-c;+}}n",
+							"label": "Suite arithmétique",
+							"message": "La suite est géométrique : cherche par combien on multiplie."
+						},
+						{
+							"answer": "{{c}}\\times({{eval:1/q}})^n",
+							"label": "Quotient inversé",
+							"message": "Pour trouver la raison, divise un terme par celui qui le précède."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est $\\dfrac{ {{f}} }{ {{c}} }={{q;d}}$.",
+					"$u(n)={{c}}\\times{{q;d}}^n$."
+				]
+			},
+			"hint": "Trouve d'abord la raison."
+		},
+		{
+			"statement": "La suite $u$ est géométrique, avec $u(0)={{c}}$ et $u(1)={{f}}$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "0.4|0.6|0.75|1.2|1.5"
+				},
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "eval:20*m"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times{{q;d}}^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{f}}\\times{{q;d}}^n",
+							"label": "Mauvais terme de départ",
+							"message": "Vérifie ta formule avec le premier terme donné."
+						},
+						{
+							"answer": "{{c}}{{eval:f-c;+}}n",
+							"label": "Suite arithmétique",
+							"message": "La suite est géométrique : cherche par combien on multiplie."
+						},
+						{
+							"answer": "{{c}}\\times({{eval:1/q}})^n",
+							"label": "Quotient inversé",
+							"message": "Pour trouver la raison, divise un terme par celui qui le précède."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est $\\dfrac{ {{f}} }{ {{c}} }={{q;d}}$.",
+					"$u(n)={{c}}\\times{{q;d}}^n$."
+				]
+			},
+			"hint": "Trouve d'abord la raison."
+		},
+		{
+			"statement": "La suite $u$ est géométrique, avec $u(1)={{c}}$ et $u(2)={{f}}$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "f",
+					"expression": "eval:c*q"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times{{q}}^{n-1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times{{q}}^n",
+							"label": "Départ au rang 0",
+							"message": "Le premier terme donné est de rang $1$ : vérifie ta formule avec lui."
+						},
+						{
+							"answer": "{{c}}\\times{{q}}^{n+1}",
+							"label": "Signe du décalage",
+							"message": "Vérifie ta formule avec le premier terme donné."
+						},
+						{
+							"answer": "{{c}}{{eval:f-c;+}}(n-1)",
+							"label": "Suite arithmétique",
+							"message": "La suite est géométrique : cherche par combien on multiplie."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La raison est $\\dfrac{ {{f}} }{ {{c}} }={{q}}$.",
+					"De $u(1)$ à $u(n)$, on multiplie $n-1$ fois par ${{q}}$ : $u(n)={{c}}\\times{{q}}^{n-1}$."
+				]
+			},
+			"hint": "Trouve d'abord la raison, puis regarde le rang du premier terme donné."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"c": "5",
+				"f": "15"
+			},
+			"answers": ["5\\times3^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais terme de départ",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"c": "5",
+				"f": "15"
+			},
+			"answers": ["15\\times3^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le premier terme donné."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"c": "5",
+				"f": "15"
+			},
+			"answers": ["5+10n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est géométrique : cherche par combien on multiplie."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 0,
+			"variables": {
+				"q": "3",
+				"c": "5",
+				"f": "15"
+			},
+			"answers": ["5\\times(\\frac{1}{3})^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour trouver la raison, divise un terme par celui qui le précède."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0.6",
+				"m": "2",
+				"c": "40",
+				"f": "24"
+			},
+			"answers": ["40\\times0.6^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais terme de départ",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0.6",
+				"m": "2",
+				"c": "40",
+				"f": "24"
+			},
+			"answers": ["24\\times0.6^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le premier terme donné."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0.6",
+				"m": "2",
+				"c": "40",
+				"f": "24"
+			},
+			"answers": ["40-16n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est géométrique : cherche par combien on multiplie."
+			}
+		},
+		{
+			"description": "Quotient inversé",
+			"variationIndex": 1,
+			"variables": {
+				"q": "0.6",
+				"m": "2",
+				"c": "40",
+				"f": "24"
+			},
+			"answers": ["40\\times(\\frac{5}{3})^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour trouver la raison, divise un terme par celui qui le précède."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"c": "5",
+				"f": "15"
+			},
+			"answers": ["5\\times3^{n-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Départ au rang 0",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"c": "5",
+				"f": "15"
+			},
+			"answers": ["5\\times3^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme donné est de rang $1$ : vérifie ta formule avec lui."
+			}
+		},
+		{
+			"description": "Signe du décalage",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"c": "5",
+				"f": "15"
+			},
+			"answers": ["5\\times3^{n+1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule avec le premier terme donné."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 2,
+			"variables": {
+				"q": "3",
+				"c": "5",
+				"f": "15"
+			},
+			"answers": ["5+10(n-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La suite est géométrique : cherche par combien on multiplie."
+			}
+		}
+	]
+}

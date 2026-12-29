@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-056"
+	},
+	"title": "Traduire une situation par une suite géométrique : cas 3",
+	"description": "Formule explicite, départ au rang 1.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "La première semaine, Inès court ${{a}}~\\unit{km}$. Chaque semaine, sa distance augmente de ${{t}}\\,\\%$. On note $u(n)$ la distance, en kilomètres, de la $n$-ième semaine.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "8..30"
+				},
+				{
+					"name": "t",
+					"expression": "5|8|10|12|15|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{eval:1+t/100;d}}^{n-1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times{{eval:t/100;d}}^{n-1}",
+							"label": "Taux pris pour la raison",
+							"message": "C'est seulement la part qui change : que devient la quantité entière ?"
+						},
+						{
+							"answer": "{{a}}+{{eval:a*t/100;d}}(n-1)",
+							"label": "Évolution linéaire",
+							"message": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+						},
+						{
+							"answer": "{{a}}\\times{{eval:1+t/100;d}}^{n}",
+							"label": "Départ au rang 0",
+							"message": "Le premier terme est de rang $1$ : vérifie ta formule avec lui."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de ${{t}}\\,\\%$, c'est multiplier par ${{eval:1+t/100;d}}$.",
+					"De $u(1)$ à $u(n)$, on multiplie $n-1$ fois : $u(n)={{a}}\\times{{eval:1+t/100;d}}^{n-1}$."
+				]
+			},
+			"hint": "Quelle est la valeur de départ ? Par combien multiplie-t-on pour passer d'une étape à la suivante ?"
+		},
+		{
+			"statement": "Le premier mois, un jeu est vendu à ${{a}}$ exemplaires. Chaque mois, les ventes baissent de ${{t}}\\,\\%$. On note $u(n)$ le nombre d'exemplaires vendus le $n$-ième mois.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "10..90"
+				},
+				{
+					"name": "a",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "4..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times{{eval:1-t/100;d}}^{n-1}",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times{{eval:t/100;d}}^{n-1}",
+							"label": "Taux pris pour la raison",
+							"message": "C'est seulement la part qui change : que devient la quantité entière ?"
+						},
+						{
+							"answer": "{{a}}-{{eval:a*t/100;d}}(n-1)",
+							"label": "Évolution linéaire",
+							"message": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+						},
+						{
+							"answer": "{{a}}\\times{{eval:1-t/100;d}}^{n}",
+							"label": "Départ au rang 0",
+							"message": "Le premier terme est de rang $1$ : vérifie ta formule avec lui."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Baisser de ${{t}}\\,\\%$, c'est multiplier par ${{eval:1-t/100;d}}$.",
+					"De $u(1)$ à $u(n)$, on multiplie $n-1$ fois : $u(n)={{a}}\\times{{eval:1-t/100;d}}^{n-1}$."
+				]
+			},
+			"hint": "Quelle est la valeur de départ ? Par combien multiplie-t-on pour passer d'une étape à la suivante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"t": "10"
+			},
+			"answers": ["20\\times1.1^{n-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux pris pour la raison",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"t": "10"
+			},
+			"answers": ["20\\times0.1^{n-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement la part qui change : que devient la quantité entière ?"
+			}
+		},
+		{
+			"description": "Évolution linéaire",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"t": "10"
+			},
+			"answers": ["20+2(n-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "Départ au rang 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"t": "10"
+			},
+			"answers": ["20\\times1.1^{n}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est de rang $1$ : vérifie ta formule avec lui."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "8",
+				"a": "2000"
+			},
+			"answers": ["2000\\times0.92^{n-1}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux pris pour la raison",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "8",
+				"a": "2000"
+			},
+			"answers": ["2000\\times0.08^{n-1}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement la part qui change : que devient la quantité entière ?"
+			}
+		},
+		{
+			"description": "Évolution linéaire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "8",
+				"a": "2000"
+			},
+			"answers": ["2000-160(n-1)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la quantité du moment : on n'ajoute pas toujours le même nombre."
+			}
+		},
+		{
+			"description": "Départ au rang 0",
+			"variationIndex": 1,
+			"variables": {
+				"m": "20",
+				"t": "8",
+				"a": "2000"
+			},
+			"answers": ["2000\\times0.92^{n}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le premier terme est de rang $1$ : vérifie ta formule avec lui."
+			}
+		}
+	]
+}

@@ -1,0 +1,218 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-056"
+	},
+	"title": "Trouver la formule d'un motif : ce qui reste",
+	"description": "Aire du triangle de Sierpinski, longueur de l'ensemble de Cantor.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un triangle bleu a une aire de ${{a}}~\\unit{cm^2}$. À chaque étape, on retire le quart de l'aire bleue qui reste.\n\n```figure\nfenetre: -0.5 ; 14.5 ; -1.3 ; 4\ntaille: grande\ndescription: Trois étapes : un triangle plein, puis trois triangles pleins, puis neuf, disposés en un grand triangle.\n---\nAa1 = point(0, 0, visible=faux)\nAa2 = point(4, 0, visible=faux)\nAa3 = point(2, 3.464, visible=faux)\nZAa = polygone(Aa1, Aa2, Aa3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(2, -0.8, \"Étape 0\")\nBa1 = point(5, 0, visible=faux)\nBa2 = point(7, 0, visible=faux)\nBa3 = point(6, 1.732, visible=faux)\nZBa = polygone(Ba1, Ba2, Ba3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nBb1 = point(7, 0, visible=faux)\nBb2 = point(9, 0, visible=faux)\nBb3 = point(8, 1.732, visible=faux)\nZBb = polygone(Bb1, Bb2, Bb3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nBc1 = point(6, 1.732, visible=faux)\nBc2 = point(8, 1.732, visible=faux)\nBc3 = point(7, 3.464, visible=faux)\nZBc = polygone(Bc1, Bc2, Bc3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(7, -0.8, \"Étape 1\")\nCa1 = point(10, 0, visible=faux)\nCa2 = point(11, 0, visible=faux)\nCa3 = point(10.5, 0.866, visible=faux)\nZCa = polygone(Ca1, Ca2, Ca3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCb1 = point(11, 0, visible=faux)\nCb2 = point(12, 0, visible=faux)\nCb3 = point(11.5, 0.866, visible=faux)\nZCb = polygone(Cb1, Cb2, Cb3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCc1 = point(10.5, 0.866, visible=faux)\nCc2 = point(11.5, 0.866, visible=faux)\nCc3 = point(11, 1.732, visible=faux)\nZCc = polygone(Cc1, Cc2, Cc3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCd1 = point(12, 0, visible=faux)\nCd2 = point(13, 0, visible=faux)\nCd3 = point(12.5, 0.866, visible=faux)\nZCd = polygone(Cd1, Cd2, Cd3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCf1 = point(13, 0, visible=faux)\nCf2 = point(14, 0, visible=faux)\nCf3 = point(13.5, 0.866, visible=faux)\nZCf = polygone(Cf1, Cf2, Cf3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCg1 = point(12.5, 0.866, visible=faux)\nCg2 = point(13.5, 0.866, visible=faux)\nCg3 = point(13, 1.732, visible=faux)\nZCg = polygone(Cg1, Cg2, Cg3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCh1 = point(11, 1.732, visible=faux)\nCh2 = point(12, 1.732, visible=faux)\nCh3 = point(11.5, 2.598, visible=faux)\nZCh = polygone(Ch1, Ch2, Ch3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCj1 = point(12, 1.732, visible=faux)\nCj2 = point(13, 1.732, visible=faux)\nCj3 = point(12.5, 2.598, visible=faux)\nZCj = polygone(Cj1, Cj2, Cj3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCk1 = point(11.5, 2.598, visible=faux)\nCk2 = point(12.5, 2.598, visible=faux)\nCk3 = point(12, 3.464, visible=faux)\nZCk = polygone(Ck1, Ck2, Ck3, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(12, -0.8, \"Étape 2\")\n```\n\nOn note $u(n)$ l'aire bleue, en centimètres carrés, à l'étape $n$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..25"
+				},
+				{
+					"name": "a",
+					"expression": "eval:4*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times0.75^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times0.25^n",
+							"label": "Part retirée",
+							"message": "C'est la part retirée : cherche la part qui reste."
+						},
+						{
+							"answer": "{{a}}-{{m}}n",
+							"label": "Retrait constant",
+							"message": "La part retirée se prend sur ce qui reste : on ne retire pas toujours la même quantité."
+						},
+						{
+							"answer": "{{a}}\\times3^n",
+							"label": "Nombre de triangles",
+							"message": "C'est le nombre de triangles qui est multiplié par $3$, pas l'aire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Retirer le quart, c'est garder les trois quarts : on multiplie l'aire par $0{,}75$.",
+					"La suite est géométrique, avec $u(0)={{a}}$ : $u(n)={{a}}\\times0{,}75^n$."
+				]
+			},
+			"hint": "Quelle part de l'aire reste-t-il après chaque étape ?"
+		},
+		{
+			"statement": "Un trait mesure ${{a}}~\\unit{cm}$. À chaque étape, on efface le tiers du milieu de chaque morceau.\n\n```figure\nfenetre: -0.5 ; 12.5 ; -0.4 ; 4\ntaille: grande\ndescription: Trois étapes : un trait, puis deux morceaux d'un tiers, puis quatre morceaux d'un neuvième.\n---\nAa1 = point(0, 3, visible=faux)\nAa2 = point(9, 3, visible=faux)\nAa3 = point(9, 3.35, visible=faux)\nAa4 = point(0, 3.35, visible=faux)\nZAa = polygone(Aa1, Aa2, Aa3, Aa4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(11, 3.17, \"Étape 0\")\nBa1 = point(0, 1.6, visible=faux)\nBa2 = point(3, 1.6, visible=faux)\nBa3 = point(3, 1.95, visible=faux)\nBa4 = point(0, 1.95, visible=faux)\nZBa = polygone(Ba1, Ba2, Ba3, Ba4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nBb1 = point(6, 1.6, visible=faux)\nBb2 = point(9, 1.6, visible=faux)\nBb3 = point(9, 1.95, visible=faux)\nBb4 = point(6, 1.95, visible=faux)\nZBb = polygone(Bb1, Bb2, Bb3, Bb4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(11, 1.77, \"Étape 1\")\nCa1 = point(0, 0.2, visible=faux)\nCa2 = point(1, 0.2, visible=faux)\nCa3 = point(1, 0.55, visible=faux)\nCa4 = point(0, 0.55, visible=faux)\nZCa = polygone(Ca1, Ca2, Ca3, Ca4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCb1 = point(2, 0.2, visible=faux)\nCb2 = point(3, 0.2, visible=faux)\nCb3 = point(3, 0.55, visible=faux)\nCb4 = point(2, 0.55, visible=faux)\nZCb = polygone(Cb1, Cb2, Cb3, Cb4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCc1 = point(6, 0.2, visible=faux)\nCc2 = point(7, 0.2, visible=faux)\nCc3 = point(7, 0.55, visible=faux)\nCc4 = point(6, 0.55, visible=faux)\nZCc = polygone(Cc1, Cc2, Cc3, Cc4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\nCd1 = point(8, 0.2, visible=faux)\nCd2 = point(9, 0.2, visible=faux)\nCd3 = point(9, 0.55, visible=faux)\nCd4 = point(8, 0.55, visible=faux)\nZCd = polygone(Cd1, Cd2, Cd3, Cd4, couleur=\"bleu\", remplissage=\"bleu\", opacite_fond=0.85)\ntexte(11, 0.37, \"Étape 2\")\n```\n\nOn note $u(n)$ la longueur totale qui reste, en centimètres, à l'étape $n$.\n\nEn fonction de $n$ : $u(n)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..30"
+				},
+				{
+					"name": "a",
+					"expression": "eval:3*m"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\times\\left(\\dfrac{2}{3}\\right)^n",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\times(\\dfrac{1}{3})^n",
+							"label": "Part effacée",
+							"message": "C'est la part retirée : cherche la part qui reste."
+						},
+						{
+							"answer": "{{a}}-{{m}}n",
+							"label": "Retrait constant",
+							"message": "La part retirée se prend sur ce qui reste : on ne retire pas toujours la même quantité."
+						},
+						{
+							"answer": "{{a}}\\times2^n",
+							"label": "Nombre de morceaux",
+							"message": "C'est le nombre de morceaux qui double, pas la longueur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Effacer un tiers, c'est garder deux tiers : on multiplie la longueur par $\\dfrac{2}{3}$.",
+					"La suite est géométrique, avec $u(0)={{a}}$ : $u(n)={{a}}\\times\\left(\\dfrac{2}{3}\\right)^n$."
+				]
+			},
+			"hint": "Quelle part de la longueur reste-t-il après chaque étape ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"a": "40"
+			},
+			"answers": ["40\\times0.75^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part retirée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"a": "40"
+			},
+			"answers": ["40\\times0.25^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part retirée : cherche la part qui reste."
+			}
+		},
+		{
+			"description": "Retrait constant",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"a": "40"
+			},
+			"answers": ["40-10n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La part retirée se prend sur ce qui reste : on ne retire pas toujours la même quantité."
+			}
+		},
+		{
+			"description": "Nombre de triangles",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"a": "40"
+			},
+			"answers": ["40\\times3^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de triangles qui est multiplié par $3$, pas l'aire."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"a": "27"
+			},
+			"answers": ["27\\times\\left(\\dfrac{2}{3}\\right)^n"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part effacée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"a": "27"
+			},
+			"answers": ["27\\times(\\dfrac{1}{3})^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la part retirée : cherche la part qui reste."
+			}
+		},
+		{
+			"description": "Retrait constant",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"a": "27"
+			},
+			"answers": ["27-9n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La part retirée se prend sur ce qui reste : on ne retire pas toujours la même quantité."
+			}
+		},
+		{
+			"description": "Nombre de morceaux",
+			"variationIndex": 1,
+			"variables": {
+				"m": "9",
+				"a": "27"
+			},
+			"answers": ["27\\times2^n"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de morceaux qui double, pas la longueur."
+			}
+		}
+	]
+}

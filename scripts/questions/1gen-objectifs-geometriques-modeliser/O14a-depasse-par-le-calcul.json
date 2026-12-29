@@ -1,0 +1,281 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-044"
+	},
+	"title": "Trouver quand une évolution exponentielle dépasse une évolution linéaire : cas 1",
+	"description": "Par le calcul : population et ressources, deux livrets.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un village compte ${{a}}$ habitants ; sa population augmente de ${{t}}\\,\\%$ par an. Ses récoltes peuvent nourrir ${{b}}$ personnes, et ${{r}}$ personnes de plus chaque année.\n\nLes récoltes ne suffisent plus, pour la première fois, au bout de $?$ années.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..10"
+				},
+				{
+					"name": "a",
+					"expression": "eval:500*m"
+				},
+				{
+					"name": "t",
+					"expression": "4|5|6"
+				},
+				{
+					"name": "r",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "N",
+					"expression": "8..14"
+				},
+				{
+					"name": "b",
+					"expression": "eval:10*floor((a*(1+t/100)^(N)-r*N)/10)"
+				}
+			],
+			"conditions": [
+				"a*(1+t/100)^(N) - (b+r*N) > 1",
+				"b+r*(N-1) - a*(1+t/100)^(N-1) > 1",
+				"b > a+100"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Une année trop tôt",
+							"message": "À ce moment-là, ce n'est pas encore dépassé : continue d'une année."
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"label": "Une année trop tard",
+							"message": "C'est déjà dépassé une année plus tôt."
+						},
+						{
+							"answer": "{{eval:round(a*(1+t/100)^(N))}}",
+							"label": "Valeur au lieu de la durée",
+							"message": "C'est la quantité atteinte : on demande le nombre d'années."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ années : la population, $v(n)={{a}}\\times{{eval:1+t/100;d}}^n$ ; les récoltes, $u(n)={{b}}+{{r}}n$.",
+					"À la calculatrice : $v({{eval:N-1}})\\approx{{eval:round(a*(1+t/100)^(N-1))}}$ et $u({{eval:N-1}})={{eval:b+r*(N-1)}}$, puis $v({{N}})\\approx{{eval:round(a*(1+t/100)^(N))}}$ et $u({{N}})={{eval:b+r*N}}$.",
+					"La réponse est ${{N}}$ années."
+				]
+			},
+			"hint": "Écris les deux quantités en fonction de $n$, puis compare-les année par année à la calculatrice."
+		},
+		{
+			"statement": "Sofia place ${{a}}~\\unit{€}$ à intérêts composés, à ${{t}}\\,\\%$ par an. Hugo a ${{b}}~\\unit{€}$ dans une tirelire et y ajoute ${{r}}~\\unit{€}$ par an.\n\nSofia a plus d'argent que Hugo, pour la première fois, au bout de $?$ années.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..10"
+				},
+				{
+					"name": "a",
+					"expression": "eval:500*m"
+				},
+				{
+					"name": "t",
+					"expression": "4|5|6"
+				},
+				{
+					"name": "r",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "N",
+					"expression": "8..14"
+				},
+				{
+					"name": "b",
+					"expression": "eval:10*floor((a*(1+t/100)^(N)-r*N)/10)"
+				}
+			],
+			"conditions": [
+				"a*(1+t/100)^(N) - (b+r*N) > 1",
+				"b+r*(N-1) - a*(1+t/100)^(N-1) > 1",
+				"b > a+100"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{N}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:N-1}}",
+							"label": "Une année trop tôt",
+							"message": "À ce moment-là, ce n'est pas encore dépassé : continue d'une année."
+						},
+						{
+							"answer": "{{eval:N+1}}",
+							"label": "Une année trop tard",
+							"message": "C'est déjà dépassé une année plus tôt."
+						},
+						{
+							"answer": "{{eval:round(a*(1+t/100)^(N))}}",
+							"label": "Valeur au lieu de la durée",
+							"message": "C'est la quantité atteinte : on demande le nombre d'années."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au bout de $n$ années : Sofia, $v(n)={{a}}\\times{{eval:1+t/100;d}}^n$ ; Hugo, $u(n)={{b}}+{{r}}n$.",
+					"À la calculatrice : $v({{eval:N-1}})\\approx{{eval:round(a*(1+t/100)^(N-1))}}$ et $u({{eval:N-1}})={{eval:b+r*(N-1)}}$, puis $v({{N}})\\approx{{eval:round(a*(1+t/100)^(N))}}$ et $u({{N}})={{eval:b+r*N}}$.",
+					"La réponse est ${{N}}$ années."
+				]
+			},
+			"hint": "Écris les deux quantités en fonction de $n$, puis compare-les année par année à la calculatrice."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "5",
+				"r": "40",
+				"N": "10",
+				"b": "2850",
+				"a": "2000"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une année trop tôt",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "5",
+				"r": "40",
+				"N": "10",
+				"b": "2850",
+				"a": "2000"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce moment-là, ce n'est pas encore dépassé : continue d'une année."
+			}
+		},
+		{
+			"description": "Une année trop tard",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "5",
+				"r": "40",
+				"N": "10",
+				"b": "2850",
+				"a": "2000"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est déjà dépassé une année plus tôt."
+			}
+		},
+		{
+			"description": "Valeur au lieu de la durée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"t": "5",
+				"r": "40",
+				"N": "10",
+				"b": "2850",
+				"a": "2000"
+			},
+			"answers": ["3258"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la quantité atteinte : on demande le nombre d'années."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"t": "4",
+				"r": "50",
+				"N": "12",
+				"b": "4200",
+				"a": "3000"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une année trop tôt",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"t": "4",
+				"r": "50",
+				"N": "12",
+				"b": "4200",
+				"a": "3000"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À ce moment-là, ce n'est pas encore dépassé : continue d'une année."
+			}
+		},
+		{
+			"description": "Une année trop tard",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"t": "4",
+				"r": "50",
+				"N": "12",
+				"b": "4200",
+				"a": "3000"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est déjà dépassé une année plus tôt."
+			}
+		},
+		{
+			"description": "Valeur au lieu de la durée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "6",
+				"t": "4",
+				"r": "50",
+				"N": "12",
+				"b": "4200",
+				"a": "3000"
+			},
+			"answers": ["4803"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la quantité atteinte : on demande le nombre d'années."
+			}
+		}
+	]
+}

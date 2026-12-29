@@ -1,0 +1,111 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-038"
+	},
+	"title": "Dire si une évolution est linéaire ou exponentielle : quatre situations",
+	"description": "Linéaire, exponentielle, ni l'une ni l'autre.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Associe chaque situation au type d'évolution qui convient.\n\n```associer\ngeste: étiquettes\n- Un glacier perd ${{t}}\\,\\%$ de son volume chaque année ; on note son volume. -> exponentielle\n- Un compteur d'eau tourne de ${{m}}~\\unit{L}$ par heure ; on note le volume affiché. -> linéaire\n- Chaque année, une forêt perd ${{t}}\\,\\%$ de ses arbres, puis on en plante ${{v}}$ ; on note le nombre d'arbres. -> ni l'une ni l'autre\n- Une vidéo est vue trois fois plus chaque jour ; on note le nombre de vues du jour. -> exponentielle\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..15"
+				},
+				{
+					"name": "t",
+					"expression": "3..9"
+				},
+				{
+					"name": "v",
+					"expression": "50|100|200"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Compteur : on ajoute toujours ${{m}}~\\unit{L}$, l'évolution est linéaire.",
+					"Glacier et vidéo : on multiplie toujours par le même nombre, l'évolution est exponentielle.",
+					"Forêt : on multiplie, puis on ajoute, donc ni l'une ni l'autre."
+				]
+			},
+			"hint": "Ajoute-t-on toujours le même nombre ? Multiplie-t-on toujours par le même nombre ?"
+		},
+		{
+			"statement": "Associe chaque situation au type d'évolution qui convient.\n\n```associer\ngeste: étiquettes\n- Une bougie raccourcit de ${{m}}~\\unit{mm}$ par heure ; on note sa hauteur. -> linéaire\n- L'arête d'un cube augmente de $1~\\unit{cm}$ par jour ; on note son volume. -> ni l'une ni l'autre\n- La masse d'un produit radioactif est divisée par deux chaque jour ; on note cette masse. -> exponentielle\n- Un salaire augmente de ${{eval:10*m}}~\\unit{€}$ par an ; on note ce salaire. -> linéaire\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "4..15"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Bougie et salaire : on retire ou on ajoute toujours le même nombre, l'évolution est linéaire.",
+					"Produit radioactif : on divise toujours par deux, l'évolution est exponentielle.",
+					"Volume du cube : $1$, $8$, $27$… ni l'une ni l'autre."
+				]
+			},
+			"hint": "Ajoute-t-on toujours le même nombre ? Multiplie-t-on toujours par le même nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"t": "5",
+				"v": "100"
+			},
+			"answers": ["2", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10"
+			},
+			"answers": ["2", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "forêt prise pour une évolution exponentielle",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"t": "5",
+				"v": "100"
+			},
+			"answers": ["2", "0", "2", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "volume pris pour une évolution linéaire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "10"
+			},
+			"answers": ["2", "2", "1", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

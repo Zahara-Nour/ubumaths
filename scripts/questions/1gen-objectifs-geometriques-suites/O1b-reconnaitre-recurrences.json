@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > définition",
+		"point": "1GEN-028"
+	},
+	"title": "Repérer les suites géométriques : cas 2",
+	"description": "Relations de récurrence, notation u(n).",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les suites géométriques.\n\n```choix\nplusieurs: oui\n- $u(0)={{a}}$ et $u(n+1)={{c}}\\times u(n)$\n- $u(0)={{b}}$ et $u(n+1)=\\dfrac{u(n)}{ {{c}} }$\n- $u(0)={{a}}$ et $u(n+1)={{c}}\\times u(n)+{{b}}$\n- $u(0)={{b}}$ et $u(n+1)=u(n)+{{c}}$\n- $u(0)={{a}}$ et $u(n+1)=(n+1)\\times u(n)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "7|9"
+				},
+				{
+					"name": "c",
+					"expression": "2|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Multiplication et ajout",
+							"message": "On ajoute aussi un nombre : le quotient de deux termes change."
+						},
+						{
+							"answer": "3",
+							"label": "Suite arithmétique",
+							"message": "Ici, on ajoute toujours le même nombre."
+						},
+						{
+							"answer": "4",
+							"label": "Facteur variable",
+							"message": "On multiplie par $1$, puis par $2$, puis par $3$ : le facteur change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(n+1)={{c}}\\times u(n)$ : raison ${{c}}$. $u(n+1)=\\dfrac{u(n)}{ {{c}} }$ : raison $\\dfrac{1}{ {{c}} }$.",
+					"Dans les autres, le quotient de deux termes qui se suivent change."
+				]
+			},
+			"hint": "Une suite est géométrique quand on multiplie toujours par le même nombre pour passer d'un terme au suivant."
+		},
+		{
+			"statement": "Coche les suites géométriques.\n\n```choix\nplusieurs: oui\n- $u(0)={{a}}$ et $u(n+1)=u(n)+0{,}{{c}}\\times u(n)$\n- $u(0)={{b}}$ et $u(n+1)=\\dfrac{ {{c}} }{ {{b}} }\\times u(n)$\n- $u(0)={{b}}$ et $u(n+1)=u(n)\\times u(n)$\n- $u(0)={{a}}$ et $u(n+1)=\\dfrac{u(n)}{ {{c}} }+{{b}}$\n- $u(0)={{a}}$ et $u(n+1)=u(n)+0{,}{{c}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "7|9"
+				},
+				{
+					"name": "c",
+					"expression": "2|4|5"
+				}
+			],
+			"conditions": ["a*(c-1) != b*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Carré",
+							"message": "On multiplie par le terme lui-même, qui change à chaque étape."
+						},
+						{
+							"answer": "3",
+							"label": "Division et ajout",
+							"message": "On ajoute aussi un nombre : calcule trois termes."
+						},
+						{
+							"answer": "4",
+							"label": "Suite arithmétique",
+							"message": "Ici, on ajoute toujours le même nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(n)+0{,}{{c}}\\times u(n)=1{,}{{c}}\\times u(n)$ : raison $1{,}{{c}}$.",
+					"$u(n+1)=\\dfrac{ {{c}} }{ {{b}} }\\times u(n)$ : raison $\\dfrac{ {{c}} }{ {{b}} }$.",
+					"Dans les autres, le quotient de deux termes qui se suivent change."
+				]
+			},
+			"hint": "Une suite est géométrique quand on multiplie toujours par le même nombre pour passer d'un terme au suivant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"c": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplication et ajout",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"c": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute aussi un nombre : le quotient de deux termes change."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"c": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on ajoute toujours le même nombre."
+			}
+		},
+		{
+			"description": "Facteur variable",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"c": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par $1$, puis par $2$, puis par $3$ : le facteur change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"c": "2"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"c": "2"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie par le terme lui-même, qui change à chaque étape."
+			}
+		},
+		{
+			"description": "Division et ajout",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"c": "2"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute aussi un nombre : calcule trois termes."
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "7",
+				"c": "2"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ici, on ajoute toujours le même nombre."
+			}
+		}
+	]
+}

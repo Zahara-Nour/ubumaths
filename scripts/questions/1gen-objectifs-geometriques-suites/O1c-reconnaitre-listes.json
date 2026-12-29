@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > définition",
+		"point": "1GEN-028"
+	},
+	"title": "Repérer les suites géométriques : cas 3",
+	"description": "Listes de premiers termes.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici les quatre premiers termes de cinq suites. Coche celles qui peuvent être géométriques.\n\n```choix\nplusieurs: oui\n- ${{a}}$ ; ${{eval:a*q}}$ ; ${{eval:a*q^2}}$ ; ${{eval:a*q^3}}$\n- ${{eval:8*b}}$ ; ${{eval:4*b}}$ ; ${{eval:2*b}}$ ; ${{eval:1*b}}$\n- ${{eval:1*a}}$ ; ${{eval:2*a}}$ ; ${{eval:3*a}}$ ; ${{eval:4*a}}$\n- ${{eval:1*b}}$ ; ${{eval:2*b}}$ ; ${{eval:6*b}}$ ; ${{eval:24*b}}$\n- ${{eval:1*a}}$ ; ${{eval:4*a}}$ ; ${{eval:9*a}}$ ; ${{eval:16*a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "3|4|5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Suite arithmétique",
+							"message": "On ajoute toujours le même nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Facteurs qui changent",
+							"message": "Calcule tous les quotients, pas seulement le premier."
+						},
+						{
+							"answer": "4",
+							"label": "Carrés",
+							"message": "Calcule tous les quotients : ils changent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{a}}$ à ${{eval:a*q^3}}$, on multiplie par ${{q}}$ à chaque fois. De ${{eval:8*b}}$ à ${{b}}$, on multiplie par $0{,}5$ à chaque fois.",
+					"Dans les autres, le quotient de deux termes qui se suivent change."
+				]
+			},
+			"hint": "Calcule les trois quotients de chaque liste."
+		},
+		{
+			"statement": "Voici les quatre premiers termes de cinq suites. Coche celles qui peuvent être géométriques.\n\n```choix\nplusieurs: oui\n- ${{eval:8*b}}$ ; ${{eval:12*b}}$ ; ${{eval:18*b}}$ ; ${{eval:27*b}}$\n- ${{eval:1000*a}}$ ; ${{eval:900*a}}$ ; ${{eval:810*a}}$ ; ${{eval:729*a}}$\n- ${{eval:100*a}}$ ; ${{eval:90*a}}$ ; ${{eval:80*a}}$ ; ${{eval:70*a}}$\n- ${{eval:5*b}}$ ; ${{eval:10*b}}$ ; ${{eval:20*b}}$ ; ${{eval:50*b}}$\n- ${{eval:2*b}}$ ; ${{eval:4*b}}$ ; ${{eval:7*b}}$ ; ${{eval:11*b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Suite arithmétique",
+							"message": "On retire toujours le même nombre."
+						},
+						{
+							"answer": "3",
+							"label": "Dernier facteur différent",
+							"message": "Calcule tous les quotients, jusqu'au dernier."
+						},
+						{
+							"answer": "4",
+							"label": "Écarts qui grandissent",
+							"message": "L'écart grandit, mais le quotient change aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{eval:8*b}}$ à ${{eval:27*b}}$, on multiplie par $1{,}5$ à chaque fois. De ${{eval:1000*a}}$ à ${{eval:729*a}}$, on multiplie par $0{,}9$ à chaque fois.",
+					"Dans les autres, le quotient de deux termes qui se suivent change."
+				]
+			},
+			"hint": "Calcule les trois quotients de chaque liste."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"q": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"q": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ajoute toujours le même nombre."
+			}
+		},
+		{
+			"description": "Facteurs qui changent",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"q": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule tous les quotients, pas seulement le premier."
+			}
+		},
+		{
+			"description": "Carrés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3",
+				"q": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule tous les quotients : ils changent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Suite arithmétique",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On retire toujours le même nombre."
+			}
+		},
+		{
+			"description": "Dernier facteur différent",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule tous les quotients, jusqu'au dernier."
+			}
+		},
+		{
+			"description": "Écarts qui grandissent",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart grandit, mais le quotient change aussi."
+			}
+		}
+	]
+}
