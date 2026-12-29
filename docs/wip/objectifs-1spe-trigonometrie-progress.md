@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « La trigonométrie » (1re spé)
 date: 2026-12-29
-status: étape 2, liste validée, paquets à proposer groupe par groupe
+status: étape 3, liste et paquets validés, 42 modèles à écrire
 ---
 
 # Objectifs du chapitre « Prolonger la notion d'angle : la trigonométrie » (1re spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 18 objectifs en trois groupes validée le 2026-12-29.
-- **Prochaine action** : étape 2, les deux paquets du groupe « Résoudre un problème » (groupes 1 et 2 validés), puis étape 3, écrire les modèles.
-- **En attente de David** : la validation des paquets du troisième groupe.
+- **État** : 18 objectifs et trois groupes de paquets validés (2026-12-29) ; 42 modèles neufs à écrire (15 + 18 + 9).
+- **Prochaine action** : étape 3, écrire les lots `scripts/questions/1spe-objectifs-trigonometrie-{cercle,cosinus,problemes}`.
+- **En attente de David** : rien.
 - **Pièges** : les équations cos x = a sont en Terminale (`tspe-trigo`), pas ici ; `9a57f548`, `dbd5debf`, `1044ba78`,
   `1e018c93`, `57c73be1` (série de préparation) sont de 3e.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie`, branche `feat/objectifs-1spe-trigonometrie`.
@@ -141,7 +141,7 @@ servent aussi à une série de préparation de Tle spé : ni découpés ni modif
 À vérifier avant d'écrire les deux modèles de l'objectif 8 : la figure (cercle, quadrillage au dixième) se lit-elle sur
 téléphone ? Sinon, revenir vers David.
 
-**Résoudre un problème : proposé le 2026-12-29, PAS ENCORE VALIDÉ.** 9 modèles à créer, 42 en tout.
+**Résoudre un problème : validé par David le 2026-12-29.** 9 modèles à créer, 42 en tout.
 
 15. Distance parcourue par un point qui tourne
     - M'entraîner : `eb4f8168`, `34e9cd14`, `b13ea56f`.
