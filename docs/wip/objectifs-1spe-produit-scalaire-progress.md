@@ -8,12 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 61 brouillons créés et rangés en prod (#4829, #4830, migration `20261229132202` appliquée). Fichier des 27
-  objectifs généré (`scripts/objectifs/chapitres/1_SPE-produit-scalaire.json`, 93 modèles) : simulation refusée
-  seulement parce que les 61 modèles ne sont pas publiés.
-- **Prochaine action** : corriger d'après la relecture ; simuler `publier-lot.ts` pour les 6 dossiers, David publie ; PR du
-  fichier des objectifs ; puis étape 5 (`seriesRemplacees` est vide : proposer les 8 séries Applications).
-- **En attente de David** : relire les 61 brouillons (adresses en fin de journal) ; valider la section « Les exercices ».
+- **État** : 61 modèles neufs relus et publiés en prod par David (2026-12-29). Section « Les exercices » validée. PR du
+  fichier des 27 objectifs (93 modèles) ouverte, simulation sans refus.
+- **Prochaine action** : PR mergée → David lance `creer-objectifs-chapitre.ts --publier` ; vérifier en base ; puis étape 5
+  (`seriesRemplacees` est vide : proposer les 8 séries Applications).
+- **En attente de David** : écrire les objectifs en prod, après le merge.
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche
