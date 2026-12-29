@@ -1,0 +1,915 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > nuage de points",
+		"point": "1GEN-002"
+	},
+	"title": "Lire une information sur un nuage de points : cas 1",
+	"description": "Lire une ordonnée ou une abscisse ; axe vertical gradué de 2 en 2 ou de 5 en 5.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Chaque point représente un élève : son temps de révision et sa note au contrôle.\n\n```courbe\nx: 0 ; 7\ny: 0 ; 22\ngrille: 1 ; 2\naxes: x = Révision (h) ; y = Note\npoints: A(1 ; {{eval:2*y1}}), B(2 ; {{eval:2*y2}}), C(3 ; {{eval:2*y3}}), D(4 ; {{eval:2*y4}}), E(5 ; {{eval:2*y5}}), F(6 ; {{eval:2*y6}})\ntaille: moyenne\ndescription: Nuage de six points, d'abscisses 1 à 6 ; ordonnées graduées de 2 en 2.\n```\n\nL'élève qui a révisé ${{k}}$ heures a eu la note $?$.",
+			"variables": [
+				{
+					"name": "y1",
+					"expression": "1..10"
+				},
+				{
+					"name": "y2",
+					"expression": "1..10"
+				},
+				{
+					"name": "y3",
+					"expression": "1..10"
+				},
+				{
+					"name": "y4",
+					"expression": "1..10"
+				},
+				{
+					"name": "y5",
+					"expression": "1..10"
+				},
+				{
+					"name": "y6",
+					"expression": "1..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:2*(y1*max(1-abs(k-1),0)+y2*max(1-abs(k-2),0)+y3*max(1-abs(k-3),0)+y4*max(1-abs(k-4),0)+y5*max(1-abs(k-5),0)+y6*max(1-abs(k-6),0))"
+				}
+			],
+			"conditions": [
+				"(y1-y2)*(y1-y3)*(y1-y4)*(y1-y5)*(y1-y6)*(y2-y3)*(y2-y4)*(y2-y5)*(y2-y6)*(y3-y4)*(y3-y5)*(y3-y6)*(y4-y5)*(y4-y6)*(y5-y6) != 0",
+				"(r) - (2*(y1*max(1-abs((k+1)-1),0)+y2*max(1-abs((k+1)-2),0)+y3*max(1-abs((k+1)-3),0)+y4*max(1-abs((k+1)-4),0)+y5*max(1-abs((k+1)-5),0)+y6*max(1-abs((k+1)-6),0))) != 0",
+				"(r) - (2*(y1*max(1-abs((k-1)-1),0)+y2*max(1-abs((k-1)-2),0)+y3*max(1-abs((k-1)-3),0)+y4*max(1-abs((k-1)-4),0)+y5*max(1-abs((k-1)-5),0)+y6*max(1-abs((k-1)-6),0))) != 0",
+				"(r) - (k) != 0",
+				"(2*(y1*max(1-abs((k+1)-1),0)+y2*max(1-abs((k+1)-2),0)+y3*max(1-abs((k+1)-3),0)+y4*max(1-abs((k+1)-4),0)+y5*max(1-abs((k+1)-5),0)+y6*max(1-abs((k+1)-6),0))) - (2*(y1*max(1-abs((k-1)-1),0)+y2*max(1-abs((k-1)-2),0)+y3*max(1-abs((k-1)-3),0)+y4*max(1-abs((k-1)-4),0)+y5*max(1-abs((k-1)-5),0)+y6*max(1-abs((k-1)-6),0))) != 0",
+				"(2*(y1*max(1-abs((k+1)-1),0)+y2*max(1-abs((k+1)-2),0)+y3*max(1-abs((k+1)-3),0)+y4*max(1-abs((k+1)-4),0)+y5*max(1-abs((k+1)-5),0)+y6*max(1-abs((k+1)-6),0))) - (k) != 0",
+				"(2*(y1*max(1-abs((k-1)-1),0)+y2*max(1-abs((k-1)-2),0)+y3*max(1-abs((k-1)-3),0)+y4*max(1-abs((k-1)-4),0)+y5*max(1-abs((k-1)-5),0)+y6*max(1-abs((k-1)-6),0))) - (k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(y1*max(1-abs((k+1)-1),0)+y2*max(1-abs((k+1)-2),0)+y3*max(1-abs((k+1)-3),0)+y4*max(1-abs((k+1)-4),0)+y5*max(1-abs((k+1)-5),0)+y6*max(1-abs((k+1)-6),0))}}",
+							"label": "Point voisin",
+							"message": "Tu as lu le point voisin : vérifie son abscisse."
+						},
+						{
+							"answer": "{{eval:2*(y1*max(1-abs((k-1)-1),0)+y2*max(1-abs((k-1)-2),0)+y3*max(1-abs((k-1)-3),0)+y4*max(1-abs((k-1)-4),0)+y5*max(1-abs((k-1)-5),0)+y6*max(1-abs((k-1)-6),0))}}",
+							"label": "Point voisin",
+							"message": "Tu as lu le point voisin : vérifie son abscisse."
+						},
+						{
+							"answer": "{{eval:k}}",
+							"label": "Donnée recopiée",
+							"message": "Tu as recopié l'abscisse : on veut l'ordonnée du point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point d'abscisse ${{k}}$, puis on lit son ordonnée sur l'axe vertical : $\\textcolor{{{color:primary.0}}}{ {{eval:r}} }$."
+				]
+			},
+			"hint": "Quel axe porte la valeur donnée ? Pars de cet axe, rejoins le point, puis lis l'autre axe."
+		},
+		{
+			"statement": "Chaque point représente un élève : son temps de révision et sa note au contrôle.\n\n```courbe\nx: 0 ; 7\ny: 0 ; 22\ngrille: 1 ; 2\naxes: x = Révision (h) ; y = Note\npoints: A(1 ; {{eval:2*y1}}), B(2 ; {{eval:2*y2}}), C(3 ; {{eval:2*y3}}), D(4 ; {{eval:2*y4}}), E(5 ; {{eval:2*y5}}), F(6 ; {{eval:2*y6}})\ntaille: moyenne\ndescription: Nuage de six points, d'abscisses 1 à 6 ; ordonnées graduées de 2 en 2.\n```\n\nL'élève qui a eu la note ${{r}}$ a révisé $?$ heures.",
+			"variables": [
+				{
+					"name": "y1",
+					"expression": "1..10"
+				},
+				{
+					"name": "y2",
+					"expression": "1..10"
+				},
+				{
+					"name": "y3",
+					"expression": "1..10"
+				},
+				{
+					"name": "y4",
+					"expression": "1..10"
+				},
+				{
+					"name": "y5",
+					"expression": "1..10"
+				},
+				{
+					"name": "y6",
+					"expression": "1..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:2*(y1*max(1-abs(k-1),0)+y2*max(1-abs(k-2),0)+y3*max(1-abs(k-3),0)+y4*max(1-abs(k-4),0)+y5*max(1-abs(k-5),0)+y6*max(1-abs(k-6),0))"
+				}
+			],
+			"conditions": [
+				"(y1-y2)*(y1-y3)*(y1-y4)*(y1-y5)*(y1-y6)*(y2-y3)*(y2-y4)*(y2-y5)*(y2-y6)*(y3-y4)*(y3-y5)*(y3-y6)*(y4-y5)*(y4-y6)*(y5-y6) != 0",
+				"(k) - (k+1) != 0",
+				"(k) - (k-1) != 0",
+				"(k) - (r) != 0",
+				"(k+1) - (k-1) != 0",
+				"(k+1) - (r) != 0",
+				"(k-1) - (r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+1}}",
+							"label": "Point voisin",
+							"message": "Tu as lu le point voisin : vérifie son ordonnée."
+						},
+						{
+							"answer": "{{eval:k-1}}",
+							"label": "Point voisin",
+							"message": "Tu as lu le point voisin : vérifie son ordonnée."
+						},
+						{
+							"answer": "{{eval:r}}",
+							"label": "Donnée recopiée",
+							"message": "Tu as recopié l'ordonnée : on veut l'abscisse du point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point d'ordonnée ${{r}}$, puis on lit son abscisse sur l'axe horizontal : $\\textcolor{{{color:primary.0}}}{ {{eval:k}} }$."
+				]
+			},
+			"hint": "Quel axe porte la valeur donnée ? Pars de cet axe, rejoins le point, puis lis l'autre axe."
+		},
+		{
+			"statement": "Chaque point représente un plant : son âge et sa hauteur.\n\n```courbe\nx: 0 ; 7\ny: 0 ; 55\ngrille: 1 ; 5\naxes: x = Âge (semaines) ; y = Hauteur (cm)\npoints: A(1 ; {{eval:5*y1}}), B(2 ; {{eval:5*y2}}), C(3 ; {{eval:5*y3}}), D(4 ; {{eval:5*y4}}), E(5 ; {{eval:5*y5}}), F(6 ; {{eval:5*y6}})\ntaille: moyenne\ndescription: Nuage de six points, d'abscisses 1 à 6 ; ordonnées graduées de 5 en 5.\n```\n\nLe plant âgé de ${{k}}$ semaines mesure $?$ cm.",
+			"variables": [
+				{
+					"name": "y1",
+					"expression": "1..10"
+				},
+				{
+					"name": "y2",
+					"expression": "1..10"
+				},
+				{
+					"name": "y3",
+					"expression": "1..10"
+				},
+				{
+					"name": "y4",
+					"expression": "1..10"
+				},
+				{
+					"name": "y5",
+					"expression": "1..10"
+				},
+				{
+					"name": "y6",
+					"expression": "1..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:5*(y1*max(1-abs(k-1),0)+y2*max(1-abs(k-2),0)+y3*max(1-abs(k-3),0)+y4*max(1-abs(k-4),0)+y5*max(1-abs(k-5),0)+y6*max(1-abs(k-6),0))"
+				}
+			],
+			"conditions": [
+				"(y1-y2)*(y1-y3)*(y1-y4)*(y1-y5)*(y1-y6)*(y2-y3)*(y2-y4)*(y2-y5)*(y2-y6)*(y3-y4)*(y3-y5)*(y3-y6)*(y4-y5)*(y4-y6)*(y5-y6) != 0",
+				"(r) - (5*(y1*max(1-abs((k+1)-1),0)+y2*max(1-abs((k+1)-2),0)+y3*max(1-abs((k+1)-3),0)+y4*max(1-abs((k+1)-4),0)+y5*max(1-abs((k+1)-5),0)+y6*max(1-abs((k+1)-6),0))) != 0",
+				"(r) - (5*(y1*max(1-abs((k-1)-1),0)+y2*max(1-abs((k-1)-2),0)+y3*max(1-abs((k-1)-3),0)+y4*max(1-abs((k-1)-4),0)+y5*max(1-abs((k-1)-5),0)+y6*max(1-abs((k-1)-6),0))) != 0",
+				"(r) - (k) != 0",
+				"(5*(y1*max(1-abs((k+1)-1),0)+y2*max(1-abs((k+1)-2),0)+y3*max(1-abs((k+1)-3),0)+y4*max(1-abs((k+1)-4),0)+y5*max(1-abs((k+1)-5),0)+y6*max(1-abs((k+1)-6),0))) - (5*(y1*max(1-abs((k-1)-1),0)+y2*max(1-abs((k-1)-2),0)+y3*max(1-abs((k-1)-3),0)+y4*max(1-abs((k-1)-4),0)+y5*max(1-abs((k-1)-5),0)+y6*max(1-abs((k-1)-6),0))) != 0",
+				"(5*(y1*max(1-abs((k+1)-1),0)+y2*max(1-abs((k+1)-2),0)+y3*max(1-abs((k+1)-3),0)+y4*max(1-abs((k+1)-4),0)+y5*max(1-abs((k+1)-5),0)+y6*max(1-abs((k+1)-6),0))) - (k) != 0",
+				"(5*(y1*max(1-abs((k-1)-1),0)+y2*max(1-abs((k-1)-2),0)+y3*max(1-abs((k-1)-3),0)+y4*max(1-abs((k-1)-4),0)+y5*max(1-abs((k-1)-5),0)+y6*max(1-abs((k-1)-6),0))) - (k) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:5*(y1*max(1-abs((k+1)-1),0)+y2*max(1-abs((k+1)-2),0)+y3*max(1-abs((k+1)-3),0)+y4*max(1-abs((k+1)-4),0)+y5*max(1-abs((k+1)-5),0)+y6*max(1-abs((k+1)-6),0))}}",
+							"label": "Point voisin",
+							"message": "Tu as lu le point voisin : vérifie son abscisse."
+						},
+						{
+							"answer": "{{eval:5*(y1*max(1-abs((k-1)-1),0)+y2*max(1-abs((k-1)-2),0)+y3*max(1-abs((k-1)-3),0)+y4*max(1-abs((k-1)-4),0)+y5*max(1-abs((k-1)-5),0)+y6*max(1-abs((k-1)-6),0))}}",
+							"label": "Point voisin",
+							"message": "Tu as lu le point voisin : vérifie son abscisse."
+						},
+						{
+							"answer": "{{eval:k}}",
+							"label": "Donnée recopiée",
+							"message": "Tu as recopié l'abscisse : on veut l'ordonnée du point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point d'abscisse ${{k}}$, puis on lit son ordonnée sur l'axe vertical : $\\textcolor{{{color:primary.0}}}{ {{eval:r}} }$."
+				]
+			},
+			"hint": "Quel axe porte la valeur donnée ? Pars de cet axe, rejoins le point, puis lis l'autre axe."
+		},
+		{
+			"statement": "Chaque point représente un plant : son âge et sa hauteur.\n\n```courbe\nx: 0 ; 7\ny: 0 ; 55\ngrille: 1 ; 5\naxes: x = Âge (semaines) ; y = Hauteur (cm)\npoints: A(1 ; {{eval:5*y1}}), B(2 ; {{eval:5*y2}}), C(3 ; {{eval:5*y3}}), D(4 ; {{eval:5*y4}}), E(5 ; {{eval:5*y5}}), F(6 ; {{eval:5*y6}})\ntaille: moyenne\ndescription: Nuage de six points, d'abscisses 1 à 6 ; ordonnées graduées de 5 en 5.\n```\n\nLe plant qui mesure ${{r}}$ cm est âgé de $?$ semaines.",
+			"variables": [
+				{
+					"name": "y1",
+					"expression": "1..10"
+				},
+				{
+					"name": "y2",
+					"expression": "1..10"
+				},
+				{
+					"name": "y3",
+					"expression": "1..10"
+				},
+				{
+					"name": "y4",
+					"expression": "1..10"
+				},
+				{
+					"name": "y5",
+					"expression": "1..10"
+				},
+				{
+					"name": "y6",
+					"expression": "1..10"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "r",
+					"expression": "eval:5*(y1*max(1-abs(k-1),0)+y2*max(1-abs(k-2),0)+y3*max(1-abs(k-3),0)+y4*max(1-abs(k-4),0)+y5*max(1-abs(k-5),0)+y6*max(1-abs(k-6),0))"
+				}
+			],
+			"conditions": [
+				"(y1-y2)*(y1-y3)*(y1-y4)*(y1-y5)*(y1-y6)*(y2-y3)*(y2-y4)*(y2-y5)*(y2-y6)*(y3-y4)*(y3-y5)*(y3-y6)*(y4-y5)*(y4-y6)*(y5-y6) != 0",
+				"(k) - (k+1) != 0",
+				"(k) - (k-1) != 0",
+				"(k) - (r) != 0",
+				"(k+1) - (k-1) != 0",
+				"(k+1) - (r) != 0",
+				"(k-1) - (r) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k+1}}",
+							"label": "Point voisin",
+							"message": "Tu as lu le point voisin : vérifie son ordonnée."
+						},
+						{
+							"answer": "{{eval:k-1}}",
+							"label": "Point voisin",
+							"message": "Tu as lu le point voisin : vérifie son ordonnée."
+						},
+						{
+							"answer": "{{eval:r}}",
+							"label": "Donnée recopiée",
+							"message": "Tu as recopié l'ordonnée : on veut l'abscisse du point."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le point d'ordonnée ${{r}}$, puis on lit son abscisse sur l'axe horizontal : $\\textcolor{{{color:primary.0}}}{ {{eval:k}} }$."
+				]
+			},
+			"hint": "Quel axe porte la valeur donnée ? Pars de cet axe, rejoins le point, puis lis l'autre axe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"y1": "6",
+				"y2": "3",
+				"y3": "7",
+				"y4": "1",
+				"y5": "2",
+				"y6": "9",
+				"k": "2",
+				"r": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 0,
+			"variables": {
+				"y1": "6",
+				"y2": "3",
+				"y3": "7",
+				"y4": "1",
+				"y5": "2",
+				"y6": "9",
+				"k": "2",
+				"r": "6"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son abscisse."
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 0,
+			"variables": {
+				"y1": "6",
+				"y2": "3",
+				"y3": "7",
+				"y4": "1",
+				"y5": "2",
+				"y6": "9",
+				"k": "2",
+				"r": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son abscisse."
+			}
+		},
+		{
+			"description": "Donnée recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"y1": "6",
+				"y2": "3",
+				"y3": "7",
+				"y4": "1",
+				"y5": "2",
+				"y6": "9",
+				"k": "2",
+				"r": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'abscisse : on veut l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"y1": "3",
+				"y2": "4",
+				"y3": "2",
+				"y4": "10",
+				"y5": "5",
+				"y6": "9",
+				"k": "5",
+				"r": "10"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 0,
+			"variables": {
+				"y1": "3",
+				"y2": "4",
+				"y3": "2",
+				"y4": "10",
+				"y5": "5",
+				"y6": "9",
+				"k": "5",
+				"r": "10"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son abscisse."
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 0,
+			"variables": {
+				"y1": "3",
+				"y2": "4",
+				"y3": "2",
+				"y4": "10",
+				"y5": "5",
+				"y6": "9",
+				"k": "5",
+				"r": "10"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son abscisse."
+			}
+		},
+		{
+			"description": "Donnée recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"y1": "3",
+				"y2": "4",
+				"y3": "2",
+				"y4": "10",
+				"y5": "5",
+				"y6": "9",
+				"k": "5",
+				"r": "10"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'abscisse : on veut l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"y1": "1",
+				"y2": "8",
+				"y3": "6",
+				"y4": "3",
+				"y5": "10",
+				"y6": "2",
+				"k": "5",
+				"r": "20"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 1,
+			"variables": {
+				"y1": "1",
+				"y2": "8",
+				"y3": "6",
+				"y4": "3",
+				"y5": "10",
+				"y6": "2",
+				"k": "5",
+				"r": "20"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son ordonnée."
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 1,
+			"variables": {
+				"y1": "1",
+				"y2": "8",
+				"y3": "6",
+				"y4": "3",
+				"y5": "10",
+				"y6": "2",
+				"k": "5",
+				"r": "20"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son ordonnée."
+			}
+		},
+		{
+			"description": "Donnée recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"y1": "1",
+				"y2": "8",
+				"y3": "6",
+				"y4": "3",
+				"y5": "10",
+				"y6": "2",
+				"k": "5",
+				"r": "20"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'ordonnée : on veut l'abscisse du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"y1": "10",
+				"y2": "6",
+				"y3": "5",
+				"y4": "9",
+				"y5": "7",
+				"y6": "3",
+				"k": "2",
+				"r": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 1,
+			"variables": {
+				"y1": "10",
+				"y2": "6",
+				"y3": "5",
+				"y4": "9",
+				"y5": "7",
+				"y6": "3",
+				"k": "2",
+				"r": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son ordonnée."
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 1,
+			"variables": {
+				"y1": "10",
+				"y2": "6",
+				"y3": "5",
+				"y4": "9",
+				"y5": "7",
+				"y6": "3",
+				"k": "2",
+				"r": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son ordonnée."
+			}
+		},
+		{
+			"description": "Donnée recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"y1": "10",
+				"y2": "6",
+				"y3": "5",
+				"y4": "9",
+				"y5": "7",
+				"y6": "3",
+				"k": "2",
+				"r": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'ordonnée : on veut l'abscisse du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"y1": "9",
+				"y2": "4",
+				"y3": "8",
+				"y4": "3",
+				"y5": "7",
+				"y6": "2",
+				"k": "5",
+				"r": "35"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 2,
+			"variables": {
+				"y1": "9",
+				"y2": "4",
+				"y3": "8",
+				"y4": "3",
+				"y5": "7",
+				"y6": "2",
+				"k": "5",
+				"r": "35"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son abscisse."
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 2,
+			"variables": {
+				"y1": "9",
+				"y2": "4",
+				"y3": "8",
+				"y4": "3",
+				"y5": "7",
+				"y6": "2",
+				"k": "5",
+				"r": "35"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son abscisse."
+			}
+		},
+		{
+			"description": "Donnée recopiée",
+			"variationIndex": 2,
+			"variables": {
+				"y1": "9",
+				"y2": "4",
+				"y3": "8",
+				"y4": "3",
+				"y5": "7",
+				"y6": "2",
+				"k": "5",
+				"r": "35"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'abscisse : on veut l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"y1": "8",
+				"y2": "1",
+				"y3": "7",
+				"y4": "6",
+				"y5": "9",
+				"y6": "10",
+				"k": "4",
+				"r": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 2,
+			"variables": {
+				"y1": "8",
+				"y2": "1",
+				"y3": "7",
+				"y4": "6",
+				"y5": "9",
+				"y6": "10",
+				"k": "4",
+				"r": "30"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son abscisse."
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 2,
+			"variables": {
+				"y1": "8",
+				"y2": "1",
+				"y3": "7",
+				"y4": "6",
+				"y5": "9",
+				"y6": "10",
+				"k": "4",
+				"r": "30"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son abscisse."
+			}
+		},
+		{
+			"description": "Donnée recopiée",
+			"variationIndex": 2,
+			"variables": {
+				"y1": "8",
+				"y2": "1",
+				"y3": "7",
+				"y4": "6",
+				"y5": "9",
+				"y6": "10",
+				"k": "4",
+				"r": "30"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'abscisse : on veut l'ordonnée du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "5",
+				"y2": "2",
+				"y3": "8",
+				"y4": "1",
+				"y5": "6",
+				"y6": "9",
+				"k": "5",
+				"r": "30"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "5",
+				"y2": "2",
+				"y3": "8",
+				"y4": "1",
+				"y5": "6",
+				"y6": "9",
+				"k": "5",
+				"r": "30"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son ordonnée."
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "5",
+				"y2": "2",
+				"y3": "8",
+				"y4": "1",
+				"y5": "6",
+				"y6": "9",
+				"k": "5",
+				"r": "30"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son ordonnée."
+			}
+		},
+		{
+			"description": "Donnée recopiée",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "5",
+				"y2": "2",
+				"y3": "8",
+				"y4": "1",
+				"y5": "6",
+				"y6": "9",
+				"k": "5",
+				"r": "30"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'ordonnée : on veut l'abscisse du point."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "5",
+				"y2": "10",
+				"y3": "3",
+				"y4": "1",
+				"y5": "9",
+				"y6": "4",
+				"k": "2",
+				"r": "50"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "5",
+				"y2": "10",
+				"y3": "3",
+				"y4": "1",
+				"y5": "9",
+				"y6": "4",
+				"k": "2",
+				"r": "50"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son ordonnée."
+			}
+		},
+		{
+			"description": "Point voisin",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "5",
+				"y2": "10",
+				"y3": "3",
+				"y4": "1",
+				"y5": "9",
+				"y6": "4",
+				"k": "2",
+				"r": "50"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le point voisin : vérifie son ordonnée."
+			}
+		},
+		{
+			"description": "Donnée recopiée",
+			"variationIndex": 3,
+			"variables": {
+				"y1": "5",
+				"y2": "10",
+				"y3": "3",
+				"y4": "1",
+				"y5": "9",
+				"y6": "4",
+				"k": "2",
+				"r": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié l'ordonnée : on veut l'abscisse du point."
+			}
+		}
+	]
+}

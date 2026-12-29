@@ -1,0 +1,1081 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-007"
+	},
+	"title": "Déterminer l'équation de la droite de Mayer : cas 2",
+	"description": "Tableau non rangé : il faut trier avant de faire les groupes.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne, pour six magasins, le nombre $x$ de vendeurs et le nombre $y$ de clients par heure.\n\n| $x$ | ${{eval:m+d-r}}$ | ${{eval:m-p}}$ | ${{eval:m+d+r}}$ | ${{eval:m}}$ | ${{eval:m+d}}$ | ${{eval:m+p}}$ |\n|---|---|---|---|---|---|---|\n| $y$ | ${{eval:k+s}}$ | ${{eval:g-q}}$ | ${{eval:k-2}}$ | ${{eval:g+q-1}}$ | ${{eval:k-s+2}}$ | ${{eval:g+1}}$ |\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "d",
+					"expression": "5|6"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "g",
+					"expression": "40..70"
+				},
+				{
+					"name": "q",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "eval:g+a*d"
+				},
+				{
+					"name": "b",
+					"expression": "eval:g-a*m"
+				}
+			],
+			"conditions": [
+				"(a) - (k-g) != 0",
+				"(a) - (-(a)) != 0",
+				"(a) - (round(100*((g+q-1)+(k-s+2)+(g+1)-((k+s)+(g-q)+(k-2)))/((m)+(m+d)+(m+p)-((m+d-r)+(m-p)+(m+d+r))))/100) != 0",
+				"(k-g) - (-(a)) != 0",
+				"(k-g) - (round(100*((g+q-1)+(k-s+2)+(g+1)-((k+s)+(g-q)+(k-2)))/((m)+(m+d)+(m+p)-((m+d-r)+(m-p)+(m+d+r))))/100) != 0",
+				"(-(a)) - (round(100*((g+q-1)+(k-s+2)+(g+1)-((k+s)+(g-q)+(k-2)))/((m)+(m+d)+(m+p)-((m+d-r)+(m-p)+(m+d+r))))/100) != 0",
+				"(b) - (g) != 0",
+				"(b) - (g+m*(a)) != 0",
+				"(g) - (g+m*(a)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-g;d}}",
+							"label": "Écart non divisé",
+							"message": "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."
+						},
+						{
+							"answer": "{{eval:-(a);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : calcule les deux écarts dans le même ordre."
+						},
+						{
+							"answer": "{{eval:round(100*((g+q-1)+(k-s+2)+(g+1)-((k+s)+(g-q)+(k-2)))/((m)+(m+d)+(m+p)-((m+d-r)+(m-p)+(m+d+r))))/100;d}}",
+							"label": "Colonnes non triées",
+							"message": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g;d}}",
+							"label": "Ordonnée du premier point moyen",
+							"message": "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:g+m*(a);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier groupe : abscisses ${{eval:m-p}}$, ${{eval:m}}$, ${{eval:m+p}}$ ; point moyen $G_1({{m}}\\,;{{g}})$.",
+					"Second groupe : abscisses ${{eval:m+d-r}}$, ${{eval:m+d}}$, ${{eval:m+d+r}}$ ; point moyen $G_2({{eval:m+d}}\\,;{{k}})$.",
+					"$a=\\dfrac{ {{k}}-{{g}} }{ {{eval:m+d}}-{{m}} }=\\textcolor{{{color:primary.0}}}{ {{eval:a}} }$.",
+					"$G_1$ est sur la droite : ${{g}}={{eval:a}}\\times{{m}}+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:b}} }$."
+				]
+			},
+			"hint": "Calcule le point moyen de chaque groupe. La droite de Mayer est celle qui passe par ces deux points."
+		},
+		{
+			"statement": "Le tableau donne, pour six voitures d'occasion, l'âge $x$ (en années) et le prix $y$ (en centaines d'euros).\n\n| $x$ | ${{eval:m}}$ | ${{eval:m+d+r}}$ | ${{eval:m-p}}$ | ${{eval:m+d}}$ | ${{eval:m+p}}$ | ${{eval:m+d-r}}$ |\n|---|---|---|---|---|---|---|\n| $y$ | ${{eval:g+q-1}}$ | ${{eval:k-2}}$ | ${{eval:g-q}}$ | ${{eval:k-s+2}}$ | ${{eval:g+1}}$ | ${{eval:k+s}}$ |\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "d",
+					"expression": "5|6"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "g",
+					"expression": "40..70"
+				},
+				{
+					"name": "q",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "eval:g-a*d"
+				},
+				{
+					"name": "b",
+					"expression": "eval:g+a*m"
+				}
+			],
+			"conditions": [
+				"(-a) - (k-g) != 0",
+				"(-a) - (-(-a)) != 0",
+				"(-a) - (round(100*((k-s+2)+(g+1)+(k+s)-((g+q-1)+(k-2)+(g-q)))/((m+d)+(m+p)+(m+d-r)-((m)+(m+d+r)+(m-p))))/100) != 0",
+				"(k-g) - (-(-a)) != 0",
+				"(k-g) - (round(100*((k-s+2)+(g+1)+(k+s)-((g+q-1)+(k-2)+(g-q)))/((m+d)+(m+p)+(m+d-r)-((m)+(m+d+r)+(m-p))))/100) != 0",
+				"(-(-a)) - (round(100*((k-s+2)+(g+1)+(k+s)-((g+q-1)+(k-2)+(g-q)))/((m+d)+(m+p)+(m+d-r)-((m)+(m+d+r)+(m-p))))/100) != 0",
+				"(b) - (g) != 0",
+				"(b) - (g+m*(-a)) != 0",
+				"(g) - (g+m*(-a)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-a;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-g;d}}",
+							"label": "Écart non divisé",
+							"message": "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."
+						},
+						{
+							"answer": "{{eval:-(-a);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : calcule les deux écarts dans le même ordre."
+						},
+						{
+							"answer": "{{eval:round(100*((k-s+2)+(g+1)+(k+s)-((g+q-1)+(k-2)+(g-q)))/((m+d)+(m+p)+(m+d-r)-((m)+(m+d+r)+(m-p))))/100;d}}",
+							"label": "Colonnes non triées",
+							"message": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g;d}}",
+							"label": "Ordonnée du premier point moyen",
+							"message": "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:g+m*(-a);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier groupe : abscisses ${{eval:m-p}}$, ${{eval:m}}$, ${{eval:m+p}}$ ; point moyen $G_1({{m}}\\,;{{g}})$.",
+					"Second groupe : abscisses ${{eval:m+d-r}}$, ${{eval:m+d}}$, ${{eval:m+d+r}}$ ; point moyen $G_2({{eval:m+d}}\\,;{{k}})$.",
+					"$a=\\dfrac{ {{k}}-{{g}} }{ {{eval:m+d}}-{{m}} }=\\textcolor{{{color:primary.0}}}{ {{eval:-a}} }$.",
+					"$G_1$ est sur la droite : ${{g}}={{eval:-a}}\\times{{m}}+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:b}} }$."
+				]
+			},
+			"hint": "Calcule le point moyen de chaque groupe. La droite de Mayer est celle qui passe par ces deux points."
+		},
+		{
+			"statement": "Le tableau donne, pour six plants, la durée $x$ d'éclairage par jour (en heures) et la hauteur $y$ (en cm).\n\n| $x$ | ${{eval:m+d}}$ | ${{eval:m}}$ | ${{eval:m+d-r}}$ | ${{eval:m-p}}$ | ${{eval:m+p}}$ | ${{eval:m+d+r}}$ |\n|---|---|---|---|---|---|---|\n| $y$ | ${{eval:k-s+2}}$ | ${{eval:g+q-1}}$ | ${{eval:k+s}}$ | ${{eval:g-q}}$ | ${{eval:g+1}}$ | ${{eval:k-2}}$ |\n\nPour la droite de Mayer, le premier groupe contient les trois plus petites valeurs de $x$, le second les trois autres. L'équation de cette droite est $y=ax+b$, avec $a=?$ et $b=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..2"
+				},
+				{
+					"name": "d",
+					"expression": "5|6"
+				},
+				{
+					"name": "r",
+					"expression": "1..2"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "g",
+					"expression": "40..70"
+				},
+				{
+					"name": "q",
+					"expression": "1..4"
+				},
+				{
+					"name": "s",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "eval:g+a*d"
+				},
+				{
+					"name": "b",
+					"expression": "eval:g-a*m"
+				}
+			],
+			"conditions": [
+				"(a) - (k-g) != 0",
+				"(a) - (-(a)) != 0",
+				"(a) - (round(100*((g-q)+(g+1)+(k-2)-((k-s+2)+(g+q-1)+(k+s)))/((m-p)+(m+p)+(m+d+r)-((m+d)+(m)+(m+d-r))))/100) != 0",
+				"(k-g) - (-(a)) != 0",
+				"(k-g) - (round(100*((g-q)+(g+1)+(k-2)-((k-s+2)+(g+q-1)+(k+s)))/((m-p)+(m+p)+(m+d+r)-((m+d)+(m)+(m+d-r))))/100) != 0",
+				"(-(a)) - (round(100*((g-q)+(g+1)+(k-2)-((k-s+2)+(g+q-1)+(k+s)))/((m-p)+(m+p)+(m+d+r)-((m+d)+(m)+(m+d-r))))/100) != 0",
+				"(b) - (g) != 0",
+				"(b) - (g+m*(a)) != 0",
+				"(g) - (g+m*(a)) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k-g;d}}",
+							"label": "Écart non divisé",
+							"message": "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."
+						},
+						{
+							"answer": "{{eval:-(a);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : calcule les deux écarts dans le même ordre."
+						},
+						{
+							"answer": "{{eval:round(100*((g-q)+(g+1)+(k-2)-((k-s+2)+(g+q-1)+(k+s)))/((m-p)+(m+p)+(m+d+r)-((m+d)+(m)+(m+d-r))))/100;d}}",
+							"label": "Colonnes non triées",
+							"message": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:b;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:g;d}}",
+							"label": "Ordonnée du premier point moyen",
+							"message": "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."
+						},
+						{
+							"answer": "{{eval:g+m*(a);d}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Premier groupe : abscisses ${{eval:m-p}}$, ${{eval:m}}$, ${{eval:m+p}}$ ; point moyen $G_1({{m}}\\,;{{g}})$.",
+					"Second groupe : abscisses ${{eval:m+d-r}}$, ${{eval:m+d}}$, ${{eval:m+d+r}}$ ; point moyen $G_2({{eval:m+d}}\\,;{{k}})$.",
+					"$a=\\dfrac{ {{k}}-{{g}} }{ {{eval:m+d}}-{{m}} }=\\textcolor{{{color:primary.0}}}{ {{eval:a}} }$.",
+					"$G_1$ est sur la droite : ${{g}}={{eval:a}}\\times{{m}}+b$, donc $b=\\textcolor{{{color:primary.0}}}{ {{eval:b}} }$."
+				]
+			},
+			"hint": "Calcule le point moyen de chaque groupe. La droite de Mayer est celle qui passe par ces deux points."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "66",
+				"q": "1",
+				"s": "3",
+				"k": "78",
+				"b": "58"
+			},
+			"answers": ["2", "58"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "66",
+				"q": "1",
+				"s": "3",
+				"k": "78",
+				"b": "58"
+			},
+			"answers": ["12", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "66",
+				"q": "1",
+				"s": "3",
+				"k": "78",
+				"b": "58"
+			},
+			"answers": ["-2", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : calcule les deux écarts dans le même ordre."
+			}
+		},
+		{
+			"description": "Colonnes non triées",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "66",
+				"q": "1",
+				"s": "3",
+				"k": "78",
+				"b": "58"
+			},
+			"answers": ["3", "58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+			}
+		},
+		{
+			"description": "Ordonnée du premier point moyen",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "66",
+				"q": "1",
+				"s": "3",
+				"k": "78",
+				"b": "58"
+			},
+			"answers": ["2", "66"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "66",
+				"q": "1",
+				"s": "3",
+				"k": "78",
+				"b": "58"
+			},
+			"answers": ["2", "74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "53",
+				"q": "4",
+				"s": "1",
+				"k": "63",
+				"b": "43"
+			},
+			"answers": ["2", "43"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "53",
+				"q": "4",
+				"s": "1",
+				"k": "63",
+				"b": "43"
+			},
+			"answers": ["10", "43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "53",
+				"q": "4",
+				"s": "1",
+				"k": "63",
+				"b": "43"
+			},
+			"answers": ["-2", "43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : calcule les deux écarts dans le même ordre."
+			}
+		},
+		{
+			"description": "Colonnes non triées",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "53",
+				"q": "4",
+				"s": "1",
+				"k": "63",
+				"b": "43"
+			},
+			"answers": ["0", "43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+			}
+		},
+		{
+			"description": "Ordonnée du premier point moyen",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "53",
+				"q": "4",
+				"s": "1",
+				"k": "63",
+				"b": "43"
+			},
+			"answers": ["2", "53"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "53",
+				"q": "4",
+				"s": "1",
+				"k": "63",
+				"b": "43"
+			},
+			"answers": ["2", "63"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "70",
+				"q": "2",
+				"s": "1",
+				"k": "58",
+				"b": "76"
+			},
+			"answers": ["-2", "76"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "70",
+				"q": "2",
+				"s": "1",
+				"k": "58",
+				"b": "76"
+			},
+			"answers": ["-12", "76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "70",
+				"q": "2",
+				"s": "1",
+				"k": "58",
+				"b": "76"
+			},
+			"answers": ["2", "76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : calcule les deux écarts dans le même ordre."
+			}
+		},
+		{
+			"description": "Colonnes non triées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "70",
+				"q": "2",
+				"s": "1",
+				"k": "58",
+				"b": "76"
+			},
+			"answers": ["-1", "76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+			}
+		},
+		{
+			"description": "Ordonnée du premier point moyen",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "70",
+				"q": "2",
+				"s": "1",
+				"k": "58",
+				"b": "76"
+			},
+			"answers": ["-2", "70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "6",
+				"r": "1",
+				"a": "2",
+				"g": "70",
+				"q": "2",
+				"s": "1",
+				"k": "58",
+				"b": "76"
+			},
+			"answers": ["-2", "64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"p": "2",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "57",
+				"q": "2",
+				"s": "3",
+				"k": "47",
+				"b": "67"
+			},
+			"answers": ["-2", "67"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"p": "2",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "57",
+				"q": "2",
+				"s": "3",
+				"k": "47",
+				"b": "67"
+			},
+			"answers": ["-10", "67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"p": "2",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "57",
+				"q": "2",
+				"s": "3",
+				"k": "47",
+				"b": "67"
+			},
+			"answers": ["2", "67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : calcule les deux écarts dans le même ordre."
+			}
+		},
+		{
+			"description": "Colonnes non triées",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"p": "2",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "57",
+				"q": "2",
+				"s": "3",
+				"k": "47",
+				"b": "67"
+			},
+			"answers": ["-0.57", "67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+			}
+		},
+		{
+			"description": "Ordonnée du premier point moyen",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"p": "2",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "57",
+				"q": "2",
+				"s": "3",
+				"k": "47",
+				"b": "67"
+			},
+			"answers": ["-2", "57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"p": "2",
+				"d": "5",
+				"r": "1",
+				"a": "2",
+				"g": "57",
+				"q": "2",
+				"s": "3",
+				"k": "47",
+				"b": "67"
+			},
+			"answers": ["-2", "47"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "5",
+				"r": "2",
+				"a": "3",
+				"g": "43",
+				"q": "2",
+				"s": "3",
+				"k": "58",
+				"b": "31"
+			},
+			"answers": ["3", "31"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "5",
+				"r": "2",
+				"a": "3",
+				"g": "43",
+				"q": "2",
+				"s": "3",
+				"k": "58",
+				"b": "31"
+			},
+			"answers": ["15", "31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "5",
+				"r": "2",
+				"a": "3",
+				"g": "43",
+				"q": "2",
+				"s": "3",
+				"k": "58",
+				"b": "31"
+			},
+			"answers": ["-3", "31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : calcule les deux écarts dans le même ordre."
+			}
+		},
+		{
+			"description": "Colonnes non triées",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "5",
+				"r": "2",
+				"a": "3",
+				"g": "43",
+				"q": "2",
+				"s": "3",
+				"k": "58",
+				"b": "31"
+			},
+			"answers": ["21", "31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+			}
+		},
+		{
+			"description": "Ordonnée du premier point moyen",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "5",
+				"r": "2",
+				"a": "3",
+				"g": "43",
+				"q": "2",
+				"s": "3",
+				"k": "58",
+				"b": "31"
+			},
+			"answers": ["3", "43"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "4",
+				"p": "1",
+				"d": "5",
+				"r": "2",
+				"a": "3",
+				"g": "43",
+				"q": "2",
+				"s": "3",
+				"k": "58",
+				"b": "31"
+			},
+			"answers": ["3", "55"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "5",
+				"g": "61",
+				"q": "4",
+				"s": "3",
+				"k": "86",
+				"b": "46"
+			},
+			"answers": ["5", "46"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Écart non divisé",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "5",
+				"g": "61",
+				"q": "4",
+				"s": "3",
+				"k": "86",
+				"b": "46"
+			},
+			"answers": ["25", "46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'écart des ordonnées : divise-le par l'écart des abscisses des deux points moyens."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "5",
+				"g": "61",
+				"q": "4",
+				"s": "3",
+				"k": "86",
+				"b": "46"
+			},
+			"answers": ["-5", "46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : calcule les deux écarts dans le même ordre."
+			}
+		},
+		{
+			"description": "Colonnes non triées",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "5",
+				"g": "61",
+				"q": "4",
+				"s": "3",
+				"k": "86",
+				"b": "46"
+			},
+			"answers": ["11.67", "46"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Range d'abord les colonnes selon les valeurs de x : le premier groupe contient les trois plus petites."
+			}
+		},
+		{
+			"description": "Ordonnée du premier point moyen",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "5",
+				"g": "61",
+				"q": "4",
+				"s": "3",
+				"k": "86",
+				"b": "46"
+			},
+			"answers": ["5", "61"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'ordonnée du premier point moyen : b est l'ordonnée pour x égal à 0."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"p": "1",
+				"d": "5",
+				"r": "1",
+				"a": "5",
+				"g": "61",
+				"q": "4",
+				"s": "3",
+				"k": "86",
+				"b": "46"
+			},
+			"answers": ["5", "76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : retire le produit de a par l'abscisse du point moyen."
+			}
+		}
+	]
+}

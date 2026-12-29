@@ -1,0 +1,454 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Statistique à deux variables > ajustement affine",
+		"point": "1GEN-003"
+	},
+	"title": "Interpréter un coefficient d'une droite d'ajustement : cas 2",
+	"description": "Interpréter l'ordonnée à l'origine.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On étudie le nombre $y$ d'abonnés à une chaîne (en milliers) en fonction du nombre $x$ de mois écoulés. Une droite d'ajustement a pour équation $y={{eval:u/10;d}}x+{{b}}$.\n\nDans cette équation, le nombre ${{b}}$ signifie que :\n\n```choix\n- au départ, la droite donne environ ${{b}}$ milliers d'abonnés\n- la chaîne gagne environ ${{b}}$ milliers d'abonnés par mois\n- la chaîne a eu en moyenne ${{b}}$ milliers d'abonnés\n- la chaîne ne dépassera pas ${{b}}$ milliers d'abonnés\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "60..95"
+				}
+			],
+			"conditions": ["mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise interprétation",
+							"message": "Tu as décrit le coefficient directeur, celui qui multiplie x."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise interprétation",
+							"message": "Ce nombre n'est pas une moyenne des données : c'est la valeur de y pour x égal à 0."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise interprétation",
+							"message": "Une droite d'ajustement ne donne ni maximum ni minimum."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $b$ est la valeur de $y$ donnée par la droite quand $x$ vaut $0$.",
+					"Donc : au départ, la droite donne environ ${{b}}$ milliers d'abonnés."
+				]
+			},
+			"hint": "Dans l'équation, quel nombre donne y quand x vaut 0 ? Et de combien change y quand x augmente de 1 ?"
+		},
+		{
+			"statement": "On étudie l'autonomie $y$ d'une batterie (en heures) en fonction de son âge $x$ (en années). Une droite d'ajustement a pour équation $y=-{{eval:u/10;d}}x+{{b}}$.\n\nDans cette équation, le nombre ${{b}}$ signifie que :\n\n```choix\n- pour une batterie neuve, la droite donne environ ${{b}}$ heures d'autonomie\n- la batterie perd environ ${{b}}$ heures d'autonomie par an\n- la batterie a en moyenne ${{b}}$ heures d'autonomie\n- l'autonomie ne descendra pas sous ${{b}}$ heures\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "60..95"
+				}
+			],
+			"conditions": ["mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise interprétation",
+							"message": "Tu as décrit le coefficient directeur, celui qui multiplie x."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise interprétation",
+							"message": "Ce nombre n'est pas une moyenne des données : c'est la valeur de y pour x égal à 0."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise interprétation",
+							"message": "Une droite d'ajustement ne donne ni maximum ni minimum."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $b$ est la valeur de $y$ donnée par la droite quand $x$ vaut $0$.",
+					"Donc : pour une batterie neuve, la droite donne environ ${{b}}$ heures d'autonomie."
+				]
+			},
+			"hint": "Dans l'équation, quel nombre donne y quand x vaut 0 ? Et de combien change y quand x augmente de 1 ?"
+		},
+		{
+			"statement": "On étudie la consommation $y$ de chauffage d'une maison (en kWh par jour) en fonction de la température extérieure $x$ (en °C). Une droite d'ajustement a pour équation $y=-{{eval:u/10;d}}x+{{b}}$.\n\nDans cette équation, le nombre ${{b}}$ signifie que :\n\n```choix\n- quand il fait $0$ °C dehors, la droite donne environ ${{b}}$ kWh par jour\n- pour un degré de plus dehors, la maison consomme environ ${{b}}$ kWh de moins\n- la maison consomme en moyenne ${{b}}$ kWh par jour\n- la maison ne consomme jamais plus de ${{b}}$ kWh par jour\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "12..48"
+				},
+				{
+					"name": "b",
+					"expression": "60..95"
+				}
+			],
+			"conditions": ["mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mauvaise interprétation",
+							"message": "Tu as décrit le coefficient directeur, celui qui multiplie x."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvaise interprétation",
+							"message": "Ce nombre n'est pas une moyenne des données : c'est la valeur de y pour x égal à 0."
+						},
+						{
+							"answer": "3",
+							"label": "Mauvaise interprétation",
+							"message": "Une droite d'ajustement ne donne ni maximum ni minimum."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre $b$ est la valeur de $y$ donnée par la droite quand $x$ vaut $0$.",
+					"Donc : quand il fait $0$ °C dehors, la droite donne environ ${{b}}$ kWh par jour."
+				]
+			},
+			"hint": "Dans l'équation, quel nombre donne y quand x vaut 0 ? Et de combien change y quand x augmente de 1 ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "69"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "69"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit le coefficient directeur, celui qui multiplie x."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "69"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas une moyenne des données : c'est la valeur de y pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "32",
+				"b": "69"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une droite d'ajustement ne donne ni maximum ni minimum."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "37",
+				"b": "63"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "37",
+				"b": "63"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit le coefficient directeur, celui qui multiplie x."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "37",
+				"b": "63"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas une moyenne des données : c'est la valeur de y pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 0,
+			"variables": {
+				"u": "37",
+				"b": "63"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une droite d'ajustement ne donne ni maximum ni minimum."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "16",
+				"b": "94"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "16",
+				"b": "94"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit le coefficient directeur, celui qui multiplie x."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "16",
+				"b": "94"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas une moyenne des données : c'est la valeur de y pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "16",
+				"b": "94"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une droite d'ajustement ne donne ni maximum ni minimum."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "18",
+				"b": "83"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "18",
+				"b": "83"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit le coefficient directeur, celui qui multiplie x."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "18",
+				"b": "83"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas une moyenne des données : c'est la valeur de y pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 1,
+			"variables": {
+				"u": "18",
+				"b": "83"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une droite d'ajustement ne donne ni maximum ni minimum."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "92"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "92"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit le coefficient directeur, celui qui multiplie x."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "92"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas une moyenne des données : c'est la valeur de y pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "15",
+				"b": "92"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une droite d'ajustement ne donne ni maximum ni minimum."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "25",
+				"b": "62"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "25",
+				"b": "62"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as décrit le coefficient directeur, celui qui multiplie x."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "25",
+				"b": "62"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre n'est pas une moyenne des données : c'est la valeur de y pour x égal à 0."
+			}
+		},
+		{
+			"description": "Mauvaise interprétation",
+			"variationIndex": 2,
+			"variables": {
+				"u": "25",
+				"b": "62"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une droite d'ajustement ne donne ni maximum ni minimum."
+			}
+		}
+	]
+}
