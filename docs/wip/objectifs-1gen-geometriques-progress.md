@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 1 ; liste de 14 objectifs proposée. Rien d'écrit en prod.
-- **Prochaine action** : après la validation de la liste, proposer les paquets du groupe « Suites géométriques ».
-- **En attente de David** : valider la liste (étape 1).
+- **État** : étape 2 ; liste de 14 objectifs validée. Rien d'écrit en prod.
+- **Prochaine action** : proposer les paquets du groupe « Suites géométriques ».
+- **En attente de David** : rien.
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
@@ -27,7 +27,7 @@ Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches :
 - Séries : 17 dans [`1_GEN-geometriques.json`](../../scripts/series/chapitres/1_GEN-geometriques.json) et le
   [journal des séries](../archive/wip/series-1gen-geometriques-progress.md).
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Suites géométriques**
 
