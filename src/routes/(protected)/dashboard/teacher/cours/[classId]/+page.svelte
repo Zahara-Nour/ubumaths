@@ -101,14 +101,19 @@
 
 	// Template form states
 	/** Niveau des modèles proposés : celui de la classe, que le prof peut changer. */
-	let templateGrade = $derived<string>(defaultTemplateGrade(data.templates, data.classData.grade));
+	let defaultGrade = $derived(defaultTemplateGrade(data.templates, data.classData.grade));
+	// En deux temps : un rechargement des données qui laisse `defaultGrade` égal
+	// ne défait pas le choix du prof.
+	let templateGrade = $derived<string>(defaultGrade);
 	let selectedTemplateId = $state('');
 	let templateTitle = $state('');
 	let templateIsVisible = $state(false);
 
 	// Derived template data
+	let visibleTemplates = $derived(filterTemplatesByGrade(data.templates, templateGrade));
+	/** Cherché dans la liste affichée : jamais un modèle choisi puis sorti de la liste. */
 	let selectedTemplate = $derived(
-		data.templates.find((t: TemplateSummary) => t.id === selectedTemplateId)
+		visibleTemplates.find((t: TemplateSummary) => t.id === selectedTemplateId)
 	);
 
 	let editTitle = $state('');
@@ -134,12 +139,7 @@
 
 	// Template items for MySelect
 	let gradeItems = $derived(templateGradeItems(data.templates));
-	let templateItems = $derived(
-		templateSelectItems(
-			filterTemplatesByGrade(data.templates, templateGrade),
-			templateGrade === ALL_GRADES
-		)
-	);
+	let templateItems = $derived(templateSelectItems(visibleTemplates, templateGrade === ALL_GRADES));
 
 	// Handle form results
 	$effect(() => {
@@ -674,9 +674,10 @@
 					bind:value={selectedTemplateId}
 					items={templateItems}
 					placeholder="Sélectionnez un modèle"
+					triggerClass="select-trigger min-h-9 w-full rounded-md border border-input bg-background px-3 py-1.5 text-left text-sm inline-flex items-center justify-between"
 					triggerAriaLabel="Modèle : {selectedTemplate?.title ?? 'aucune sélection'}"
 				/>
-				<input type="hidden" name="templateId" value={selectedTemplateId} />
+				<input type="hidden" name="templateId" value={selectedTemplate?.id ?? ''} />
 			</div>
 
 			<!-- Template preview -->
@@ -775,7 +776,7 @@
 				<Button type="button" variant="outline" onclick={() => (showTemplateDialog = false)}>
 					Annuler
 				</Button>
-				<Button type="submit" disabled={isSubmitting || !selectedTemplateId}>
+				<Button type="submit" disabled={isSubmitting || !selectedTemplate}>
 					<Copy class="mr-2 h-4 w-4" />
 					{isSubmitting ? 'Création…' : 'Créer le chapitre'}
 				</Button>
