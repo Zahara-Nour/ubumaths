@@ -1,0 +1,462 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-270"
+	},
+	"title": "Traduire un préfixe par une puissance de 10 : cas 1",
+	"description": "Du préfixe à la puissance de 10.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Écris cette grandeur en watts, sous la forme $c\\times10^n$.\n\n$${{c}}~\\unit{kW}=?~\\unit{W}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ 3 }",
+					"requiredForm": {
+						"pattern": "{{c}}*10^n:integer",
+						"message": "C'est égal, mais on demande la forme $c\\times10^n$ avec le même nombre $c$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ -3 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe kilo agrandit l'unité : regarde le signe de l'exposant."
+						},
+						{
+							"answer": "{{c}}\\times10^{ 6 }",
+							"label": "Préfixe voisin",
+							"message": "Tu as pris un autre préfixe pour kilo."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe kilo correspond à $10^{ 3 }$.",
+					"${{c}}~\\unit{kW}={{c}}\\times10^{ 3 }~\\unit{W}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Écris cette grandeur en watts, sous la forme $c\\times10^n$.\n\n$${{c}}~\\unit{MW}=?~\\unit{W}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ 6 }",
+					"requiredForm": {
+						"pattern": "{{c}}*10^n:integer",
+						"message": "C'est égal, mais on demande la forme $c\\times10^n$ avec le même nombre $c$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ -6 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe méga agrandit l'unité : regarde le signe de l'exposant."
+						},
+						{
+							"answer": "{{c}}\\times10^{ 3 }",
+							"label": "Préfixe voisin",
+							"message": "Tu as pris un autre préfixe pour méga."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe méga correspond à $10^{ 6 }$.",
+					"${{c}}~\\unit{MW}={{c}}\\times10^{ 6 }~\\unit{W}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Écris cette grandeur en watts, sous la forme $c\\times10^n$.\n\n$${{c}}~\\unit{GW}=?~\\unit{W}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ 9 }",
+					"requiredForm": {
+						"pattern": "{{c}}*10^n:integer",
+						"message": "C'est égal, mais on demande la forme $c\\times10^n$ avec le même nombre $c$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ -9 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe giga agrandit l'unité : regarde le signe de l'exposant."
+						},
+						{
+							"answer": "{{c}}\\times10^{ 6 }",
+							"label": "Préfixe voisin",
+							"message": "Tu as pris un autre préfixe pour giga."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe giga correspond à $10^{ 9 }$.",
+					"${{c}}~\\unit{GW}={{c}}\\times10^{ 9 }~\\unit{W}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Écris cette grandeur en mètres, sous la forme $c\\times10^n$.\n\n$${{c}}~\\unit{mm}=?~\\unit{m}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ -3 }",
+					"requiredForm": {
+						"pattern": "{{c}}*10^n:integer",
+						"message": "C'est égal, mais on demande la forme $c\\times10^n$ avec le même nombre $c$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ 3 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe milli rapetisse l'unité : regarde le signe de l'exposant."
+						},
+						{
+							"answer": "{{c}}\\times10^{ -6 }",
+							"label": "Préfixe voisin",
+							"message": "Tu as pris un autre préfixe pour milli."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe milli correspond à $10^{ -3 }$.",
+					"${{c}}~\\unit{mm}={{c}}\\times10^{ -3 }~\\unit{m}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Écris cette grandeur en mètres, sous la forme $c\\times10^n$.\n\n$${{c}}~\\unit{μm}=?~\\unit{m}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ -6 }",
+					"requiredForm": {
+						"pattern": "{{c}}*10^n:integer",
+						"message": "C'est égal, mais on demande la forme $c\\times10^n$ avec le même nombre $c$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ 6 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe micro rapetisse l'unité : regarde le signe de l'exposant."
+						},
+						{
+							"answer": "{{c}}\\times10^{ -3 }",
+							"label": "Préfixe voisin",
+							"message": "Tu as pris un autre préfixe pour micro."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe micro correspond à $10^{ -6 }$.",
+					"${{c}}~\\unit{μm}={{c}}\\times10^{ -6 }~\\unit{m}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		},
+		{
+			"statement": "Écris cette grandeur en mètres, sous la forme $c\\times10^n$.\n\n$${{c}}~\\unit{nm}=?~\\unit{m}$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}\\times10^{ -9 }",
+					"requiredForm": {
+						"pattern": "{{c}}*10^n:integer",
+						"message": "C'est égal, mais on demande la forme $c\\times10^n$ avec le même nombre $c$."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{c}}\\times10^{ 9 }",
+							"label": "Signe de l'exposant",
+							"message": "Le préfixe nano rapetisse l'unité : regarde le signe de l'exposant."
+						},
+						{
+							"answer": "{{c}}\\times10^{ -6 }",
+							"label": "Préfixe voisin",
+							"message": "Tu as pris un autre préfixe pour nano."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le préfixe nano correspond à $10^{ -9 }$.",
+					"${{c}}~\\unit{nm}={{c}}\\times10^{ -9 }~\\unit{m}$."
+				]
+			},
+			"hint": "Kilo, méga et giga agrandissent l'unité ; milli, micro et nano la rapetissent. D'un préfixe au suivant, l'exposant change de $3$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe kilo agrandit l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "Préfixe voisin",
+			"variationIndex": 0,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un autre préfixe pour kilo."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe méga agrandit l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "Préfixe voisin",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un autre préfixe pour méga."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ 9 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ -9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe giga agrandit l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "Préfixe voisin",
+			"variationIndex": 2,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un autre préfixe pour giga."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ -3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 3,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe milli rapetisse l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "Préfixe voisin",
+			"variationIndex": 3,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un autre préfixe pour milli."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ -6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 4,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ 6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe micro rapetisse l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "Préfixe voisin",
+			"variationIndex": 4,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ -3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un autre préfixe pour micro."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ -9 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 5,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le préfixe nano rapetisse l'unité : regarde le signe de l'exposant."
+			}
+		},
+		{
+			"description": "Préfixe voisin",
+			"variationIndex": 5,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["4\\times10^{ -6 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris un autre préfixe pour nano."
+			}
+		}
+	]
+}

@@ -1,0 +1,302 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-260"
+	},
+	"title": "Calculer la puissance d'un produit ou d'un quotient : cas 4",
+	"description": "Fraction avec un exposant négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Donne le résultat sous la forme d'une fraction irréductible.",
+	"variations": [
+		{
+			"statement": "$$\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^{ -2 }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1", "p^2 <= 125", "q^2 <= 125"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:q^2}} }{ {{eval:p^2}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:p^2}} }{ {{eval:q^2}} }",
+							"label": "Inverse oublié",
+							"message": "Avec un exposant négatif, il faut prendre l'inverse de la fraction."
+						},
+						{
+							"answer": "-\\frac{ {{eval:q^2}} }{ {{eval:p^2}} }",
+							"label": "Erreur de signe",
+							"message": "Le résultat est positif : l'exposant négatif ne change pas le signe."
+						},
+						{
+							"answer": "-\\frac{ {{eval:p^2}} }{ {{eval:q^2}} }",
+							"label": "Opposé au lieu d'inverse",
+							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse de la fraction est $\\dfrac{ {{q}} }{ {{p}} }$ : on l'élève à la puissance $2$.",
+					"Le résultat est $\\dfrac{ {{eval:q^2}} }{ {{eval:p^2}} }$."
+				]
+			},
+			"hint": "Un exposant négatif donne l'inverse : que devient la fraction ?"
+		},
+		{
+			"statement": "$$\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^{ -3 }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1", "p^3 <= 125", "q^3 <= 125"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:q^3}} }{ {{eval:p^3}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:p^3}} }{ {{eval:q^3}} }",
+							"label": "Inverse oublié",
+							"message": "Avec un exposant négatif, il faut prendre l'inverse de la fraction."
+						},
+						{
+							"answer": "-\\frac{ {{eval:q^3}} }{ {{eval:p^3}} }",
+							"label": "Erreur de signe",
+							"message": "Le résultat est positif : l'exposant négatif ne change pas le signe."
+						},
+						{
+							"answer": "-\\frac{ {{eval:p^3}} }{ {{eval:q^3}} }",
+							"label": "Opposé au lieu d'inverse",
+							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse de la fraction est $\\dfrac{ {{q}} }{ {{p}} }$ : on l'élève à la puissance $3$.",
+					"Le résultat est $\\dfrac{ {{eval:q^3}} }{ {{eval:p^3}} }$."
+				]
+			},
+			"hint": "Un exposant négatif donne l'inverse : que devient la fraction ?"
+		},
+		{
+			"statement": "$$\\left(-\\dfrac{ {{p}} }{ {{q}} }\\right)^{ -2 }=?$$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..7"
+				},
+				{
+					"name": "q",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1", "p^2 <= 125", "q^2 <= 125"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{eval:q^2}} }{ {{eval:p^2}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:p^2}} }{ {{eval:q^2}} }",
+							"label": "Inverse oublié",
+							"message": "Avec un exposant négatif, il faut prendre l'inverse de la fraction."
+						},
+						{
+							"answer": "-\\frac{ {{eval:q^2}} }{ {{eval:p^2}} }",
+							"label": "Erreur de signe",
+							"message": "Le carré d'un nombre négatif est positif."
+						},
+						{
+							"answer": "-\\frac{ {{eval:p^2}} }{ {{eval:q^2}} }",
+							"label": "Opposé au lieu d'inverse",
+							"message": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'inverse de la fraction est $-\\dfrac{ {{q}} }{ {{p}} }$ : on l'élève à la puissance $2$.",
+					"Le résultat est $\\dfrac{ {{eval:q^2}} }{ {{eval:p^2}} }$."
+				]
+			},
+			"hint": "Un exposant négatif donne l'inverse : que devient la fraction ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\frac{ 9 }{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse oublié",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\frac{ 4 }{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec un exposant négatif, il faut prendre l'inverse de la fraction."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["-\\frac{ 9 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est positif : l'exposant négatif ne change pas le signe."
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 0,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["-\\frac{ 4 }{ 9 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\frac{ 27 }{ 8 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse oublié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["\\frac{ 8 }{ 27 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec un exposant négatif, il faut prendre l'inverse de la fraction."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["-\\frac{ 27 }{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le résultat est positif : l'exposant négatif ne change pas le signe."
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"q": "3"
+			},
+			"answers": ["-\\frac{ 8 }{ 27 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 25 }{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Inverse oublié",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["\\frac{ 4 }{ 25 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec un exposant négatif, il faut prendre l'inverse de la fraction."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["-\\frac{ 25 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre négatif est positif."
+			}
+		},
+		{
+			"description": "Opposé au lieu d'inverse",
+			"variationIndex": 2,
+			"variables": {
+				"p": "2",
+				"q": "5"
+			},
+			"answers": ["-\\frac{ 4 }{ 25 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse de la puissance."
+			}
+		}
+	]
+}

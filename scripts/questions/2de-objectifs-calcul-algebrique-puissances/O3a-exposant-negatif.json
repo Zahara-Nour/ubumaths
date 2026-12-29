@@ -1,0 +1,299 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Puissances : calculs",
+		"point": "2-260"
+	},
+	"title": "Écrire un calcul sous la forme d'une seule puissance : cas 1",
+	"description": "Produit ou quotient avec un exposant négatif.",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$${{a}}^{ {{m}} }\\times{{a}}^{ -{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [
+				"(m-n) != 0",
+				"(m-n) != 1",
+				"(m-n) - (m+n) != 0",
+				"(m-n) - (-m*n) != 0",
+				"(m+n) - (-m*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m-n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m+n}} }",
+							"label": "Signe oublié",
+							"message": "Attention au signe de l'exposant négatif."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:-m*n}} }",
+							"label": "Exposants multipliés",
+							"message": "Pour un produit de puissances, on ajoute les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute les exposants : ${{m}}+(-{{n}})={{eval:m-n}}$.",
+					"${{a}}^{ {{m}} }\\times{{a}}^{ -{{n}} }={{a}}^{ {{eval:m-n}} }$."
+				]
+			},
+			"hint": "Produit : on ajoute les exposants. Quotient : on les soustrait. Attention au signe des exposants."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ -{{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..7"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [
+				"(m+n) != 0",
+				"(m+n) != 1",
+				"(m+n) - (m-n) != 0",
+				"(m+n) - (-m*n) != 0",
+				"(m-n) - (-m*n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m+n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m-n}} }",
+							"label": "Signe oublié",
+							"message": "Soustraire un exposant négatif revient à ajouter son opposé."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:-m*n}} }",
+							"label": "Exposants multipliés",
+							"message": "Pour un quotient de puissances, on soustrait les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : ${{m}}-(-{{n}})={{m}}+{{n}}={{eval:m+n}}$.",
+					"$\\dfrac{ {{a}}^{ {{m}} } }{ {{a}}^{ -{{n}} } }={{a}}^{ {{eval:m+n}} }$."
+				]
+			},
+			"hint": "Produit : on ajoute les exposants. Quotient : on les soustrait. Attention au signe des exposants."
+		},
+		{
+			"statement": "$$\\dfrac{ {{a}}^{ -{{m}} } }{ {{a}}^{ {{n}} } }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "m",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [
+				"(-m-n) != 0",
+				"(-m-n) != 1",
+				"(-m-n) - (n-m) != 0",
+				"(-m-n) - (m+n) != 0",
+				"(n-m) - (m+n) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:-m-n}} }",
+					"requiredForm": {
+						"pattern": "b:integer^n:integer",
+						"message": "C'est égal, mais on demande une seule puissance, avec le nombre et l'exposant calculés."
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:n-m}} }",
+							"label": "Signe oublié",
+							"message": "Pour un quotient, on soustrait l'exposant du dénominateur."
+						},
+						{
+							"answer": "{{a}}^{ {{eval:m+n}} }",
+							"label": "Signe du résultat",
+							"message": "Attention au signe de l'exposant négatif."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On soustrait les exposants : $-{{m}}-{{n}}={{eval:-m-n}}$.",
+					"$\\dfrac{ {{a}}^{ -{{m}} } }{ {{a}}^{ {{n}} } }={{a}}^{ {{eval:-m-n}} }$."
+				]
+			},
+			"hint": "Produit : on ajoute les exposants. Quotient : on les soustrait. Attention au signe des exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["5^{ -4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["5^{ 10 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de l'exposant négatif."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["5^{ -21 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["5^{ 10 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["5^{ -4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Soustraire un exposant négatif revient à ajouter son opposé."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "5",
+				"m": "3",
+				"n": "7"
+			},
+			"answers": ["5^{ -21 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient de puissances, on soustrait les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["2^{ -8 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["2^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un quotient, on soustrait l'exposant du dénominateur."
+			}
+		},
+		{
+			"description": "Signe du résultat",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"n": "5"
+			},
+			"answers": ["2^{ 8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe de l'exposant négatif."
+			}
+		}
+	]
+}
