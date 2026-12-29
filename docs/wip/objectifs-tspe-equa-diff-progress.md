@@ -8,14 +8,15 @@ status: étape 3, écriture des modèles
 
 ## Reprendre ici
 
-- **État** : liste (27 objectifs) et paquets validés par David le 2026-12-29 ; les 61 modèles sont en brouillon en prod, ids dans
-  les fichiers ; migration de rangement `20261229093902` écrite, rouge sans (4 échecs), verte avec, auditée sans finding bloquant.
-- **Prochaine action** : PR de rangement mergée → `db:migrate` depuis le dépôt principal, vérifier en prod, donner à David les
-  adresses `/dev/modeles`, puis publication lot par lot (David), puis étape 4 (fichier des objectifs).
-- **En attente de David** : rien avant la relecture.
+- **État** : les 61 modèles sont en brouillon en prod, rangés et reliés à leur point (#4804, #4805, migration appliquée le
+  2026-12-29, vérifiée : 61 rangés, 61 tags). Publication simulée sans l'écrire.
+- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger, puis lui donner la commande de
+  publication ; ensuite étape 4 (générer `scripts/objectifs/chapitres/T_SPE-equa-diff.json`) dans un worktree neuf.
+- **En attente de David** : la relecture, <https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~aa4502ec-8825-4779-aaad-9911829c204f>
+  (61 brouillons, aucun autre mêlé).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff-suite`.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, branches mergées, worktree retiré : en rouvrir un.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
