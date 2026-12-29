@@ -10,13 +10,15 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étapes 1 et 2 validées ; étape 3, les 34 modèles sont en brouillon en prod (créés par David le 2026-12-29).
-- **Prochaine action** : PR (fichiers, `id`, migration de rangement `20261229155937`), merge, `db:migrate`, puis donner à David
-  les adresses de relecture dans `/dev/modeles`.
-- **En attente de David** : la relecture des 34 modèles, une fois rangés.
+- **État** : étapes 1 et 2 validées ; étape 3, les 34 modèles sont en brouillon en prod, rangés (PR #4838 mergée,
+  migration `20261229155937` appliquée et contrôlée : 28 sur « parabole », 6 sur « signe », un point chacun).
+- **Prochaine action** : lire les verdicts de David, corriger les « À revoir », simuler `publier-lot.ts` sur les quatre
+  dossiers `scripts/questions/1gen-objectifs-second-degre-*` et lui donner la commande `--publier` ; puis étape 4.
+- **En attente de David** : la relecture des 34 modèles dans `/dev/modeles?statut=draft&noeud=…`, nœuds
+  `0bd9281a-de1a-4990-8386-f01fad5e42c3` (parabole) et `c0113c26-326a-42de-b261-1025cde739e1` (signe).
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
-- **Worktree / branche** : `ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre`.
+- **Worktree / branche** : aucun (retirés après #4838) ; prochaine PR → nouveau worktree.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
