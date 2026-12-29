@@ -1,0 +1,209 @@
+{
+	"id": "d30ce4c2-3b8f-4b83-a209-9cd2aa1d1b19",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-060"
+	},
+	"title": "Lire sur un graphique quand une évolution exponentielle franchit un seuil : cas 2",
+	"description": "Seuil à calculer à partir d'un pourcentage.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe donne la quantité d'un médicament dans le sang, en milligrammes, en fonction du temps, en heures.\n\n```courbe\nx: -0.5 ; 6.5\ny: -5 ; 170\ngrille: 0.5 ; 10\naxes: x = Heures ; y = mg\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu\ntaille: moyenne\ndescription: Courbe décroissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6] ; abscisses graduées de 0,5 en 0,5, ordonnées de 10 en 10.\n```\n\n${{p}}\\,\\%$ du médicament est éliminé au bout d'environ $?$ heures (à une demi-graduation près).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "100|150"
+				},
+				{
+					"name": "a",
+					"expression": "0.6|0.65|0.7|0.75"
+				},
+				{
+					"name": "p",
+					"expression": "60|70|80"
+				}
+			],
+			"conditions": [
+				"ln((k*(100-p)/100)/k)/ln(a) >= 0.8",
+				"ln((k*(100-p)/100)/k)/ln(a) <= 5.7",
+				"abs((ln((k*(100-p)/100)/k)/ln(a))-(ln(p/100)/ln(a))) > 0.55",
+				"abs((ln((k*(100-p)/100)/k)/ln(a))-(2*ln((k*(100-p)/100)/k)/ln(a))) > 0.55",
+				"abs((ln(p/100)/ln(a))-(2*ln((k*(100-p)/100)/k)/ln(a))) > 0.55"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(ln((k*(100-p)/100)/k)/ln(a)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(ln(p/100)/ln(a)))/10;d}}",
+							"label": "Part perdue prise pour la part restante",
+							"message": "Si ${{p}}$ pour cent sont éliminés, quelle part reste-t-il ?"
+						},
+						{
+							"answer": "{{eval:round(10*(2*ln((k*(100-p)/100)/k)/ln(a)))/10;d}}",
+							"label": "Graduations comptées",
+							"message": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.25
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il reste ${{eval:100-p}}\\,\\%$ de ${{k}}~\\unit{mg}$, donc ${{eval:k*(100-p)/100}}~\\unit{mg}$.",
+					"On part de cette quantité sur l'axe des ordonnées, on va horizontalement jusqu'à la courbe, puis on lit l'abscisse : environ ${{eval:round(10*ln((k*(100-p)/100)/k)/ln(a))/10;d}}$."
+				]
+			},
+			"hint": "Le seuil est une ordonnée ; la durée cherchée est une abscisse."
+		},
+		{
+			"statement": "La courbe donne le nombre de cerfs d'une réserve en fonction du temps, en années.\n\n```courbe\nx: -0.5 ; 6.5\ny: -5 ; 170\ngrille: 0.5 ; 10\naxes: x = Années ; y = Cerfs\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu\ntaille: moyenne\ndescription: Courbe croissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6] ; abscisses graduées de 0,5 en 0,5, ordonnées de 10 en 10.\n```\n\nLe nombre de cerfs a augmenté de ${{p}}\\,\\%$ au bout d'environ $?$ ans (à une demi-graduation près).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "20|40"
+				},
+				{
+					"name": "a",
+					"expression": "1.2|1.25|1.3|1.35|1.4|1.5"
+				},
+				{
+					"name": "p",
+					"expression": "150|200|250"
+				}
+			],
+			"conditions": [
+				"k*a^6 <= 165",
+				"ln((k*(100+p)/100)/k)/ln(a) >= 0.8",
+				"ln((k*(100+p)/100)/k)/ln(a) <= 5.7",
+				"abs((ln((k*(100+p)/100)/k)/ln(a))-(ln(p/100)/ln(a))) > 0.55",
+				"abs((ln((k*(100+p)/100)/k)/ln(a))-(2*ln((k*(100+p)/100)/k)/ln(a))) > 0.55",
+				"abs((ln(p/100)/ln(a))-(2*ln((k*(100+p)/100)/k)/ln(a))) > 0.55"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(ln((k*(100+p)/100)/k)/ln(a)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(ln(p/100)/ln(a)))/10;d}}",
+							"label": "Quantité de départ oubliée",
+							"message": "C'est la hausse qu'il faut ajouter à la quantité de départ."
+						},
+						{
+							"answer": "{{eval:round(10*(2*ln((k*(100+p)/100)/k)/ln(a)))/10;d}}",
+							"label": "Graduations comptées",
+							"message": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.25
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Au départ, il y a ${{k}}$ cerfs. Avec ${{p}}\\,\\%$ de plus, il y en a ${{eval:k*(100+p)/100}}$.",
+					"On part de cette quantité sur l'axe des ordonnées, on va horizontalement jusqu'à la courbe, puis on lit l'abscisse : environ ${{eval:round(10*ln((k*(100+p)/100)/k)/ln(a))/10;d}}$."
+				]
+			},
+			"hint": "Le seuil est une ordonnée ; la durée cherchée est une abscisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "150",
+				"a": "0.7",
+				"p": "80"
+			},
+			"answers": ["4.5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Part perdue prise pour la part restante",
+			"variationIndex": 0,
+			"variables": {
+				"k": "150",
+				"a": "0.7",
+				"p": "80"
+			},
+			"answers": ["0.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Si $80$ pour cent sont éliminés, quelle part reste-t-il ?"
+			}
+		},
+		{
+			"description": "Graduations comptées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "150",
+				"a": "0.7",
+				"p": "80"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20",
+				"a": "1.3",
+				"p": "200"
+			},
+			"answers": ["4.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantité de départ oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20",
+				"a": "1.3",
+				"p": "200"
+			},
+			"answers": ["2.6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hausse qu'il faut ajouter à la quantité de départ."
+			}
+		},
+		{
+			"description": "Graduations comptées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "20",
+				"a": "1.3",
+				"p": "200"
+			},
+			"answers": ["8.4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
+			}
+		}
+	]
+}

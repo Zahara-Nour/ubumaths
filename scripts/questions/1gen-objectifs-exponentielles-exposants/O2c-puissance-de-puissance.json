@@ -1,0 +1,197 @@
+{
+	"id": "0b3e09bd-a589-4391-8e4f-fbc9c6b89f34",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-033"
+	},
+	"title": "Écrire sous la forme d'une seule puissance (exposants décimaux) : cas 3",
+	"description": "Puissance d'une puissance.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Écris sous la forme d'une seule puissance.",
+	"variations": [
+		{
+			"statement": "$$\\left({{a}}^{ {{m}} }\\right)^{ {{k}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "m",
+					"expression": "0.5|1.5|2.5|3.5|1.2|2.4"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"abs((m*k)-(m+k)) > 0.05",
+				"abs(ln(a*k)*m-ln(a)*m*k) > 0.05",
+				"abs(ln(a*k)*m-ln(a)*(m+k)) > 0.05"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m*k;d}} }",
+					"requiredForm": "power",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m+k;d}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour la puissance d'une puissance, on multiplie les exposants."
+						},
+						{
+							"answer": "{{eval:a*k;d}}^{ {{m}} }",
+							"label": "Nombre multiplié par l'exposant",
+							"message": "Le nombre élevé à la puissance ne change pas : seul l'exposant change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les exposants : ${{m}}\\times{{k}}={{eval:m*k;d}}$.",
+					"$\\left({{a}}^{ {{m}} }\\right)^{ {{k}} }={{a}}^{ {{eval:m*k;d}} }$."
+				]
+			},
+			"hint": "Écris la puissance comme un produit de facteurs égaux : que devient l'exposant ?"
+		},
+		{
+			"statement": "$$\\left({{a}}^{ {{k}} }\\right)^{ {{m}} }=?$$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|5|7"
+				},
+				{
+					"name": "m",
+					"expression": "0.5|1.5|2.5|3.5|1.2|2.4"
+				},
+				{
+					"name": "k",
+					"expression": "2..4"
+				}
+			],
+			"conditions": [
+				"abs((m*k)-(m+k)) > 0.05",
+				"abs(ln(a*m)*k-ln(a)*m*k) > 0.05",
+				"abs(ln(a*m)*k-ln(a)*(m+k)) > 0.05"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}^{ {{eval:m*k;d}} }",
+					"requiredForm": "power",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}^{ {{eval:m+k;d}} }",
+							"label": "Exposants ajoutés",
+							"message": "Pour la puissance d'une puissance, on multiplie les exposants."
+						},
+						{
+							"answer": "{{eval:a*m;d}}^{ {{k}} }",
+							"label": "Nombre multiplié par l'exposant",
+							"message": "Le nombre élevé à la puissance ne change pas : seul l'exposant change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On multiplie les exposants : ${{k}}\\times{{m}}={{eval:m*k;d}}$.",
+					"$\\left({{a}}^{ {{k}} }\\right)^{ {{m}} }={{a}}^{ {{eval:m*k;d}} }$."
+				]
+			},
+			"hint": "Écris la puissance comme un produit de facteurs égaux : que devient l'exposant ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1.5",
+				"k": "4"
+			},
+			"answers": ["2^{ 6 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1.5",
+				"k": "4"
+			},
+			"answers": ["2^{ 5.5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la puissance d'une puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Nombre multiplié par l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "1.5",
+				"k": "4"
+			},
+			"answers": ["8^{ \\frac{3}{2} }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre élevé à la puissance ne change pas : seul l'exposant change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2.5",
+				"k": "2"
+			},
+			"answers": ["3^{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2.5",
+				"k": "2"
+			},
+			"answers": ["3^{ 4.5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour la puissance d'une puissance, on multiplie les exposants."
+			}
+		},
+		{
+			"description": "Nombre multiplié par l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2.5",
+				"k": "2"
+			},
+			"answers": ["7.5^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre élevé à la puissance ne change pas : seul l'exposant change."
+			}
+		}
+	]
+}

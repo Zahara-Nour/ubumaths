@@ -1,0 +1,276 @@
+{
+	"id": "63c0e764-1001-4145-904c-88063dd66030",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-059"
+	},
+	"title": "Trouver l'expression d'une fonction exponentielle à partir de sa courbe : cas 2",
+	"description": "Fonction k × aˣ : lire k et a.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe représente une fonction $f$ de la forme $f(x)=k\\times a^x$.\n\n```courbe\nx: -0.5 ; 4.5\ny: -0.5 ; 18\ngrille: 1 ; 1\nf(x) = {{k}}*{{a;d}}^x sur [0 ; 4]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe croissante d'une fonction x ↦ k × aˣ sur [0 ; 4], passant par (0 ; {{k}}) et (1 ; {{eval:k*a}}).\n```\n\n$k=?$ et $a=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2|4"
+				},
+				{
+					"name": "m",
+					"expression": "3..5"
+				},
+				{
+					"name": "a",
+					"expression": "eval:m/k"
+				}
+			],
+			"conditions": ["abs(m/k-(m-k)) > 0.05", "m > k", "k*a^4 <= 17"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "a⁰ pris pour k",
+							"message": "La courbe coupe l'axe des ordonnées plus haut : $f(0)=k\\times a^0=k$."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Image de 1",
+							"message": "C'est l'image de $1$ : on lit $k$ au point d'abscisse $0$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{a;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Image de 1",
+							"message": "C'est $k\\times a$ : il reste à diviser par $k$."
+						},
+						{
+							"answer": "{{eval:m-k}}",
+							"label": "Écart au lieu du quotient",
+							"message": "On passe de l'image de $0$ à celle de $1$ en multipliant, pas en ajoutant."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=k\\times a^0=k$ : on lit $k={{k}}$.",
+					"$f(1)=k\\times a={{m}}$, donc $a=\\dfrac{ {{m}} }{ {{k}} }={{a;d}}$."
+				]
+			},
+			"hint": "Que vaut $a^0$ ? Que vaut $a^1$ ? Calcule ensuite $f(0)$ et $f(1)$ avec $k$ et $a$."
+		},
+		{
+			"statement": "La courbe représente une fonction $f$ de la forme $f(x)=k\\times a^x$.\n\n```courbe\nx: -0.5 ; 4.5\ny: -0.5 ; 11\ngrille: 1 ; 1\nf(x) = {{k}}*{{a;d}}^x sur [0 ; 4]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe décroissante d'une fonction x ↦ k × aˣ sur [0 ; 4], passant par (0 ; {{k}}) et (1 ; {{eval:k*a}}).\n```\n\n$k=?$ et $a=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5|8|10"
+				},
+				{
+					"name": "m",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:m/k"
+				}
+			],
+			"conditions": ["abs(m/k-(m-k)) > 0.05", "m < k", "m >= 0.4*k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "a⁰ pris pour k",
+							"message": "La courbe coupe l'axe des ordonnées plus haut : $f(0)=k\\times a^0=k$."
+						},
+						{
+							"answer": "{{m}}",
+							"label": "Image de 1",
+							"message": "C'est l'image de $1$ : on lit $k$ au point d'abscisse $0$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{a;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{m}}",
+							"label": "Image de 1",
+							"message": "C'est $k\\times a$ : il reste à diviser par $k$."
+						},
+						{
+							"answer": "{{eval:m-k}}",
+							"label": "Écart au lieu du quotient",
+							"message": "On passe de l'image de $0$ à celle de $1$ en multipliant, pas en ajoutant."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=k\\times a^0=k$ : on lit $k={{k}}$.",
+					"$f(1)=k\\times a={{m}}$, donc $a=\\dfrac{ {{m}} }{ {{k}} }={{a;d}}$."
+				]
+			},
+			"hint": "Que vaut $a^0$ ? Que vaut $a^1$ ? Calcule ensuite $f(0)$ et $f(1)$ avec $k$ et $a$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"m": "5",
+				"a": "1.25"
+			},
+			"answers": ["4", "1.25"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a⁰ pris pour k",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"m": "5",
+				"a": "1.25"
+			},
+			"answers": ["1", "1.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe coupe l'axe des ordonnées plus haut : $f(0)=k\\times a^0=k$."
+			}
+		},
+		{
+			"description": "Image de 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"m": "5",
+				"a": "1.25"
+			},
+			"answers": ["5", "1.25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de $1$ : on lit $k$ au point d'abscisse $0$."
+			}
+		},
+		{
+			"description": "Image de 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"m": "5",
+				"a": "1.25"
+			},
+			"answers": ["4", "5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $k\\times a$ : il reste à diviser par $k$."
+			}
+		},
+		{
+			"description": "Écart au lieu du quotient",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"m": "5",
+				"a": "1.25"
+			},
+			"answers": ["4", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On passe de l'image de $0$ à celle de $1$ en multipliant, pas en ajoutant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"m": "7",
+				"a": "0.7"
+			},
+			"answers": ["10", "0.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a⁰ pris pour k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"m": "7",
+				"a": "0.7"
+			},
+			"answers": ["1", "0.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe coupe l'axe des ordonnées plus haut : $f(0)=k\\times a^0=k$."
+			}
+		},
+		{
+			"description": "Image de 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"m": "7",
+				"a": "0.7"
+			},
+			"answers": ["7", "0.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de $1$ : on lit $k$ au point d'abscisse $0$."
+			}
+		},
+		{
+			"description": "Image de 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"m": "7",
+				"a": "0.7"
+			},
+			"answers": ["10", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est $k\\times a$ : il reste à diviser par $k$."
+			}
+		},
+		{
+			"description": "Écart au lieu du quotient",
+			"variationIndex": 1,
+			"variables": {
+				"k": "10",
+				"m": "7",
+				"a": "0.7"
+			},
+			"answers": ["10", "-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On passe de l'image de $0$ à celle de $1$ en multipliant, pas en ajoutant."
+			}
+		}
+	]
+}

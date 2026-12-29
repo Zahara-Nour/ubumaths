@@ -1,0 +1,211 @@
+{
+	"id": "d9ba7504-44fd-4cfe-a13d-e1394bf2460d",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-036"
+	},
+	"title": "Calculer une puissance d'exposant 1/n : cas 1",
+	"description": "Valeur exacte.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"options": {
+		"constraints": {
+			"form": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "$${{b}}^{1{/}{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "eval:r^n"
+				}
+			],
+			"conditions": ["b <= 700"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{b}} }{ {{n}} }",
+							"label": "Division par n",
+							"message": "L'exposant ne divise pas ${{b}}$ : cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$."
+						},
+						{
+							"answer": "{{b}}^{ {{n}} }",
+							"label": "Puissance n-ième",
+							"message": "Tu as élevé à la puissance ${{n}}$ : cherche au contraire le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$."
+						},
+						{
+							"answer": "\\sqrt{ {{b}} }",
+							"label": "Racine carrée",
+							"message": "La racine carrée correspond à la puissance $2$ ; ici, c'est la puissance ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$.",
+					"${{r}}^{ {{n}} }={{b}}$, donc ${{b}}^{1{/}{{n}} }={{r}}$."
+				]
+			},
+			"hint": "Quel nombre positif, élevé à la puissance ${{n}}$, donne ${{b}}$ ?"
+		},
+		{
+			"statement": "$${{b}}^{1{/}{{n}} }=?$$",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..12"
+				},
+				{
+					"name": "n",
+					"expression": "2"
+				},
+				{
+					"name": "b",
+					"expression": "eval:r^n"
+				}
+			],
+			"conditions": ["b <= 700"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{b}} }{ {{n}} }",
+							"label": "Division par n",
+							"message": "L'exposant ne divise pas ${{b}}$ : cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$."
+						},
+						{
+							"answer": "{{b}}^{ {{n}} }",
+							"label": "Puissance n-ième",
+							"message": "Tu as élevé à la puissance ${{n}}$ : cherche au contraire le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le nombre positif qui, élevé à la puissance ${{n}}$, donne ${{b}}$.",
+					"${{r}}^{ {{n}} }={{b}}$, donc ${{b}}^{1{/}{{n}} }={{r}}$."
+				]
+			},
+			"hint": "Quel nombre positif, élevé à la puissance ${{n}}$, donne ${{b}}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"n": "4",
+				"b": "81"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par n",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"n": "4",
+				"b": "81"
+			},
+			"answers": ["\\frac{ 81 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne divise pas $81$ : cherche le nombre positif qui, élevé à la puissance $4$, donne $81$."
+			}
+		},
+		{
+			"description": "Puissance n-ième",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"n": "4",
+				"b": "81"
+			},
+			"answers": ["81^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé à la puissance $4$ : cherche au contraire le nombre positif qui, élevé à la puissance $4$, donne $81$."
+			}
+		},
+		{
+			"description": "Racine carrée",
+			"variationIndex": 0,
+			"variables": {
+				"r": "3",
+				"n": "4",
+				"b": "81"
+			},
+			"answers": ["\\sqrt{ 81 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La racine carrée correspond à la puissance $2$ ; ici, c'est la puissance $4$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"n": "2",
+				"b": "49"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division par n",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"n": "2",
+				"b": "49"
+			},
+			"answers": ["\\frac{ 49 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne divise pas $49$ : cherche le nombre positif qui, élevé à la puissance $2$, donne $49$."
+			}
+		},
+		{
+			"description": "Puissance n-ième",
+			"variationIndex": 1,
+			"variables": {
+				"r": "7",
+				"n": "2",
+				"b": "49"
+			},
+			"answers": ["49^{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as élevé à la puissance $2$ : cherche au contraire le nombre positif qui, élevé à la puissance $2$, donne $49$."
+			}
+		}
+	]
+}

@@ -1,0 +1,140 @@
+{
+	"id": "4d9252b7-bb1b-41c0-821b-fba876a87462",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-035"
+	},
+	"title": "Relier des courbes à des fonctions x ↦ aˣ",
+	"description": "Aucun point marqué.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Relie chaque courbe à sa fonction.\n\n````associer\n- ```courbe\n  x: -0.5 ; 4.5\n  y: -0.5 ; 6\n  grille: 1 ; 1\n  f(x) = {{a}}^x sur [0 ; 4]   bleu\n  description: Courbe 1 d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n  ```\n  -> $x\\mapsto{{a}}^x$\n- ```courbe\n  x: -0.5 ; 4.5\n  y: -0.5 ; 6\n  grille: 1 ; 1\n  f(x) = {{b}}^x sur [0 ; 4]   bleu\n  description: Courbe 2 d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n  ```\n  -> $x\\mapsto{{b}}^x$\n- ```courbe\n  x: -0.5 ; 4.5\n  y: -0.5 ; 6\n  grille: 1 ; 1\n  f(x) = {{c}}^x sur [0 ; 4]   bleu\n  description: Courbe 3 d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n  ```\n  -> $x\\mapsto{{c}}^x$\n- ```courbe\n  x: -0.5 ; 4.5\n  y: -0.5 ; 6\n  grille: 1 ; 1\n  f(x) = {{d}}^x sur [0 ; 4]   bleu\n  description: Courbe 4 d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n  ```\n  -> $x\\mapsto{{d}}^x$\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1.2|1.3"
+				},
+				{
+					"name": "b",
+					"expression": "2|2.5"
+				},
+				{
+					"name": "c",
+					"expression": "0.8|0.9"
+				},
+				{
+					"name": "d",
+					"expression": "0.4|0.5"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'ordonnée du point d'abscisse $1$ est $a^1=a$ : on la lit sur chaque courbe.",
+					"Courbe 1 : $x\\mapsto{{a}}^x$, croissante, la moins rapide.",
+					"Courbe 2 : $x\\mapsto{{b}}^x$, croissante, la plus rapide.",
+					"Courbe 3 : $x\\mapsto{{c}}^x$, décroissante, la moins rapide.",
+					"Courbe 4 : $x\\mapsto{{d}}^x$, décroissante, la plus rapide."
+				]
+			},
+			"hint": "La courbe monte-t-elle ou descend-elle ? Quelle est l'ordonnée du point d'abscisse $1$ ?"
+		},
+		{
+			"statement": "Relie chaque courbe à sa fonction.\n\n````associer\n- ```courbe\n  x: -0.5 ; 4.5\n  y: -0.5 ; 6\n  grille: 1 ; 1\n  f(x) = {{a}}^x sur [0 ; 4]   bleu\n  description: Courbe 1 d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n  ```\n  -> $x\\mapsto{{a}}^x$\n- ```courbe\n  x: -0.5 ; 4.5\n  y: -0.5 ; 6\n  grille: 1 ; 1\n  f(x) = {{d}}^x sur [0 ; 4]   bleu\n  description: Courbe 2 d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n  ```\n  -> $x\\mapsto{{d}}^x$\n- ```courbe\n  x: -0.5 ; 4.5\n  y: -0.5 ; 6\n  grille: 1 ; 1\n  f(x) = {{b}}^x sur [0 ; 4]   bleu\n  description: Courbe 3 d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n  ```\n  -> $x\\mapsto{{b}}^x$\n- ```courbe\n  x: -0.5 ; 4.5\n  y: -0.5 ; 6\n  grille: 1 ; 1\n  f(x) = {{c}}^x sur [0 ; 4]   bleu\n  description: Courbe 4 d'une fonction x ↦ aˣ sur [0 ; 4], passant par (0 ; 1).\n  ```\n  -> $x\\mapsto{{c}}^x$\n````",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0.5|0.6|0.7"
+				},
+				{
+					"name": "d",
+					"expression": "1"
+				},
+				{
+					"name": "b",
+					"expression": "1.4|1.5"
+				},
+				{
+					"name": "c",
+					"expression": "2.5|3"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'ordonnée du point d'abscisse $1$ est $a^1=a$ : on la lit sur chaque courbe.",
+					"Courbe 1 : $x\\mapsto{{a}}^x$, décroissante.",
+					"Courbe 2 : $x\\mapsto{{d}}^x$, constante.",
+					"Courbe 3 : $x\\mapsto{{b}}^x$, croissante, la moins rapide.",
+					"Courbe 4 : $x\\mapsto{{c}}^x$, croissante, la plus rapide."
+				]
+			},
+			"hint": "La courbe monte-t-elle ou descend-elle ? Quelle est l'ordonnée du point d'abscisse $1$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1.2",
+				"b": "2",
+				"c": "0.8",
+				"d": "0.4"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux courbes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1.2",
+				"b": "2",
+				"c": "0.8",
+				"d": "0.4"
+			},
+			"answers": ["3", "0", "2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0.5",
+				"d": "1",
+				"b": "1.5",
+				"c": "3"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "deux courbes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0.5",
+				"d": "1",
+				"b": "1.5",
+				"c": "3"
+			},
+			"answers": ["3", "0", "2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

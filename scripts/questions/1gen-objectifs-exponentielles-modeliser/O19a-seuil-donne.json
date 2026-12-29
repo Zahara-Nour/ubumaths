@@ -1,0 +1,211 @@
+{
+	"id": "093019f9-8769-4e21-906a-80a077d7916a",
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1GEN-060"
+	},
+	"title": "Lire sur un graphique quand une évolution exponentielle franchit un seuil : cas 1",
+	"description": "Seuil donné, droite à imaginer.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe donne la quantité d'un médicament dans le sang, en milligrammes, en fonction du temps, en heures.\n\n```courbe\nx: -0.5 ; 6.5\ny: -5 ; 170\ngrille: 0.5 ; 10\naxes: x = Heures ; y = mg\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu\ntaille: moyenne\ndescription: Courbe décroissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6] ; abscisses graduées de 0,5 en 0,5, ordonnées de 10 en 10.\n```\n\nLa quantité passe sous ${{s}}~\\unit{mg}$ au bout d'environ $?$ heures (à une demi-graduation près).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "100|120|150|160"
+				},
+				{
+					"name": "a",
+					"expression": "0.6|0.7|0.75|0.8"
+				},
+				{
+					"name": "s",
+					"expression": "30|40|50|60|70|80"
+				}
+			],
+			"conditions": [
+				"s < k",
+				"ln((s)/k)/ln(a) >= 0.8",
+				"ln((s)/k)/ln(a) <= 5.7",
+				"abs((ln((s)/k)/ln(a))-(s)) > 0.55",
+				"abs((ln((s)/k)/ln(a))-(2*ln((s)/k)/ln(a))) > 0.55",
+				"abs((s)-(2*ln((s)/k)/ln(a))) > 0.55"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(ln((s)/k)/ln(a)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(s))/10;d}}",
+							"label": "Seuil recopié",
+							"message": "C'est le seuil, lu sur l'axe vertical : on demande la durée."
+						},
+						{
+							"answer": "{{eval:round(10*(2*ln((s)/k)/ln(a)))/10;d}}",
+							"label": "Graduations comptées",
+							"message": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.25
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le seuil est ${{s}}~\\unit{mg}$ ; la courbe descend.",
+					"On part de cette quantité sur l'axe des ordonnées, on va horizontalement jusqu'à la courbe, puis on lit l'abscisse : environ ${{eval:round(10*ln((s)/k)/ln(a))/10;d}}$."
+				]
+			},
+			"hint": "Le seuil est une ordonnée ; la durée cherchée est une abscisse."
+		},
+		{
+			"statement": "La courbe donne le nombre de cerfs d'une réserve en fonction du temps, en années.\n\n```courbe\nx: -0.5 ; 6.5\ny: -5 ; 170\ngrille: 0.5 ; 10\naxes: x = Années ; y = Cerfs\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu\ntaille: moyenne\ndescription: Courbe croissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6] ; abscisses graduées de 0,5 en 0,5, ordonnées de 10 en 10.\n```\n\nLa réserve dépasse ${{s}}$ cerfs au bout d'environ $?$ ans (à une demi-graduation près).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "20|30|40"
+				},
+				{
+					"name": "a",
+					"expression": "1.2|1.25|1.3|1.35|1.4"
+				},
+				{
+					"name": "s",
+					"expression": "40|50|60|70|80|90|100"
+				}
+			],
+			"conditions": [
+				"s > k",
+				"k*a^6 <= 165",
+				"ln((s)/k)/ln(a) >= 0.8",
+				"ln((s)/k)/ln(a) <= 5.7",
+				"abs((ln((s)/k)/ln(a))-(s)) > 0.55",
+				"abs((ln((s)/k)/ln(a))-(2*ln((s)/k)/ln(a))) > 0.55",
+				"abs((s)-(2*ln((s)/k)/ln(a))) > 0.55"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(ln((s)/k)/ln(a)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(s))/10;d}}",
+							"label": "Seuil recopié",
+							"message": "C'est le seuil, lu sur l'axe vertical : on demande la durée."
+						},
+						{
+							"answer": "{{eval:round(10*(2*ln((s)/k)/ln(a)))/10;d}}",
+							"label": "Graduations comptées",
+							"message": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.25
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le seuil est ${{s}}$ cerfs ; la courbe monte.",
+					"On part de cette quantité sur l'axe des ordonnées, on va horizontalement jusqu'à la courbe, puis on lit l'abscisse : environ ${{eval:round(10*ln((s)/k)/ln(a))/10;d}}$."
+				]
+			},
+			"hint": "Le seuil est une ordonnée ; la durée cherchée est une abscisse."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "160",
+				"a": "0.7",
+				"s": "50"
+			},
+			"answers": ["3.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "160",
+				"a": "0.7",
+				"s": "50"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le seuil, lu sur l'axe vertical : on demande la durée."
+			}
+		},
+		{
+			"description": "Graduations comptées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "160",
+				"a": "0.7",
+				"s": "50"
+			},
+			"answers": ["6.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30",
+				"a": "1.3",
+				"s": "70"
+			},
+			"answers": ["3.2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Seuil recopié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30",
+				"a": "1.3",
+				"s": "70"
+			},
+			"answers": ["70"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le seuil, lu sur l'axe vertical : on demande la durée."
+			}
+		},
+		{
+			"description": "Graduations comptées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "30",
+				"a": "1.3",
+				"s": "70"
+			},
+			"answers": ["6.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-unité."
+			}
+		}
+	]
+}

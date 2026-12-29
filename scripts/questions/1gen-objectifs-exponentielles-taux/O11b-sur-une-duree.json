@@ -1,0 +1,216 @@
+{
+	"id": "3a8a3675-8fea-42af-a7ec-cca1e3f3c815",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-038"
+	},
+	"title": "Trouver le pourcentage d'une évolution modélisée par une fonction exponentielle : cas 2",
+	"description": "Sur plusieurs années.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le nombre d'habitants d'une ville au bout de $x$ années est modélisé par $f(x)={{k}}\\times{{eval:1+t/100;d}}^x$.\n\nEn ${{n}}$ ans, il augmente d'environ $?\\,\\%$ (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "2..8"
+				},
+				{
+					"name": "n",
+					"expression": "5|8|10|12"
+				}
+			],
+			"conditions": [
+				"abs((100*((1+t/100)^n-1))-(t*n)) > 1.5",
+				"abs((100*((1+t/100)^n-1))-(100*(1+t/100)^n)) > 1.5",
+				"abs((t*n)-(100*(1+t/100)^n)) > 1.5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*((1+t/100)^n-1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(t*n)}}",
+							"label": "Taux multiplié par la durée",
+							"message": "Chaque pourcentage se prend sur une nouvelle valeur : les taux ne s'ajoutent pas."
+						},
+						{
+							"answer": "{{eval:round(100*(1+t/100)^n)}}",
+							"label": "Coefficient en pourcentage",
+							"message": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{n}}$ ans, on multiplie par ${{eval:1+t/100;d}}^{ {{n}} }\\approx{{eval:round(100*(1+t/100)^n)/100;a2}}$.",
+					"En ${{n}}$ ans, il augmente d'environ ${{eval:round(100*((1+t/100)^n-1))}}\\,\\%$."
+				]
+			},
+			"hint": "Par combien la quantité est-elle multipliée pendant toute la durée ?"
+		},
+		{
+			"statement": "La valeur d'un vélo, en euros, au bout de $x$ années est modélisée par $f(x)={{k}}\\times{{eval:1-t/100;d}}^x$.\n\nEn ${{n}}$ ans, elle diminue d'environ $?\\,\\%$ (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "eval:100*m"
+				},
+				{
+					"name": "t",
+					"expression": "5|8|10|15|20"
+				},
+				{
+					"name": "n",
+					"expression": "3..6"
+				}
+			],
+			"conditions": [
+				"abs((100*(1-(1-t/100)^n))-(t*n)) > 1.5",
+				"abs((100*(1-(1-t/100)^n))-(100*(1-t/100)^n)) > 1.5",
+				"abs((t*n)-(100*(1-t/100)^n)) > 1.5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(1-(1-t/100)^n))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(t*n)}}",
+							"label": "Taux multiplié par la durée",
+							"message": "Chaque pourcentage se prend sur une nouvelle valeur : les taux ne s'ajoutent pas."
+						},
+						{
+							"answer": "{{eval:round(100*(1-t/100)^n)}}",
+							"label": "Coefficient en pourcentage",
+							"message": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En ${{n}}$ ans, on multiplie par ${{eval:1-t/100;d}}^{ {{n}} }\\approx{{eval:round(100*(1-t/100)^n)/100;a2}}$.",
+					"En ${{n}}$ ans, elle diminue d'environ ${{eval:round(100*(1-(1-t/100)^n))}}\\,\\%$."
+				]
+			},
+			"hint": "Par combien la quantité est-elle multipliée pendant toute la durée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"t": "3",
+				"n": "10",
+				"k": "500"
+			},
+			"answers": ["34"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux multiplié par la durée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"t": "3",
+				"n": "10",
+				"k": "500"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque pourcentage se prend sur une nouvelle valeur : les taux ne s'ajoutent pas."
+			}
+		},
+		{
+			"description": "Coefficient en pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"m": "5",
+				"t": "3",
+				"n": "10",
+				"k": "500"
+			},
+			"answers": ["134"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"t": "10",
+				"n": "5",
+				"k": "500"
+			},
+			"answers": ["41"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux multiplié par la durée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"t": "10",
+				"n": "5",
+				"k": "500"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque pourcentage se prend sur une nouvelle valeur : les taux ne s'ajoutent pas."
+			}
+		},
+		{
+			"description": "Coefficient en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"m": "5",
+				"t": "10",
+				"n": "5",
+				"k": "500"
+			},
+			"answers": ["59"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est ce que devient la quantité entière : quelle part a été ajoutée ou retirée ?"
+			}
+		}
+	]
+}

@@ -1,0 +1,253 @@
+{
+	"id": "228a4c89-4dd1-4114-b4cf-45326a0f6e27",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-032"
+	},
+	"title": "Calculer une puissance d'exposant non entier : cas 2",
+	"description": "Exposant en fraction, à la calculatrice.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Calcule.",
+	"variations": [
+		{
+			"statement": "${{a}}^{ {{p}}/{{q}} }\\approx ?$ (arrondi au centième).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "p",
+					"expression": "2|3|4"
+				},
+				{
+					"name": "q",
+					"expression": "3|4|5"
+				}
+			],
+			"conditions": [
+				"gcd(p,q) == 1",
+				"p < q",
+				"abs(a^(p/q)-round(a^(p/q))) > 0.02",
+				"abs((a^(p/q))-(a^p/q)) > 0.03",
+				"abs((a^(p/q))-(a*p/q)) > 0.03",
+				"abs((a^(p/q))-(a^(q/p))) > 0.03",
+				"abs((a^p/q)-(a*p/q)) > 0.03",
+				"abs((a^p/q)-(a^(q/p))) > 0.03",
+				"abs((a*p/q)-(a^(q/p))) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(a^(p/q)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(a^p/q))/100;a2}}",
+							"label": "Parenthèses oubliées",
+							"message": "La calculatrice a calculé la puissance, puis divisé : mets l'exposant entre parenthèses."
+						},
+						{
+							"answer": "{{eval:round(100*(a*p/q))/100;a2}}",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit : utilise la touche de puissance."
+						},
+						{
+							"answer": "{{eval:round(100*(a^(q/p)))/100;a2}}",
+							"label": "Fraction à l'envers",
+							"message": "Le numérateur et le dénominateur de l'exposant sont échangés."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant est une fraction : on le met entre parenthèses.",
+					"On tape ${{a}}$, la touche de puissance, puis $({{p}}\\div{{q}})$ : ${{a}}^{ {{p}}/{{q}} }\\approx{{eval:round(100*a^(p/q))/100;a2}}$."
+				]
+			},
+			"hint": "Tout l'exposant se tape entre parenthèses."
+		},
+		{
+			"statement": "${{a}}^{ {{p}}/{{q}} }\\approx ?$ (arrondi au centième).",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "p",
+					"expression": "4|5|7"
+				},
+				{
+					"name": "q",
+					"expression": "3|4|5"
+				}
+			],
+			"conditions": [
+				"gcd(p,q) == 1",
+				"p > q",
+				"abs(a^(p/q)-round(a^(p/q))) > 0.02",
+				"abs((a^(p/q))-(a^p/q)) > 0.03",
+				"abs((a^(p/q))-(a*p/q)) > 0.03",
+				"abs((a^(p/q))-(a^(q/p))) > 0.03",
+				"abs((a^p/q)-(a*p/q)) > 0.03",
+				"abs((a^p/q)-(a^(q/p))) > 0.03",
+				"abs((a*p/q)-(a^(q/p))) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(a^(p/q)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(a^p/q))/100;a2}}",
+							"label": "Parenthèses oubliées",
+							"message": "La calculatrice a calculé la puissance, puis divisé : mets l'exposant entre parenthèses."
+						},
+						{
+							"answer": "{{eval:round(100*(a*p/q))/100;a2}}",
+							"label": "Produit au lieu de puissance",
+							"message": "Une puissance n'est pas un produit : utilise la touche de puissance."
+						},
+						{
+							"answer": "{{eval:round(100*(a^(q/p)))/100;a2}}",
+							"label": "Fraction à l'envers",
+							"message": "Le numérateur et le dénominateur de l'exposant sont échangés."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant est une fraction : on le met entre parenthèses.",
+					"On tape ${{a}}$, la touche de puissance, puis $({{p}}\\div{{q}})$ : ${{a}}^{ {{p}}/{{q}} }\\approx{{eval:round(100*a^(p/q))/100;a2}}$."
+				]
+			},
+			"hint": "Tout l'exposant se tape entre parenthèses."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["1.68"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["2.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La calculatrice a calculé la puissance, puis divisé : mets l'exposant entre parenthèses."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["1.50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit : utilise la touche de puissance."
+			}
+		},
+		{
+			"description": "Fraction à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "4"
+			},
+			"answers": ["2.52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur de l'exposant sont échangés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "5",
+				"q": "4"
+			},
+			"answers": ["3.95"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "5",
+				"q": "4"
+			},
+			"answers": ["60.75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La calculatrice a calculé la puissance, puis divisé : mets l'exposant entre parenthèses."
+			}
+		},
+		{
+			"description": "Produit au lieu de puissance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "5",
+				"q": "4"
+			},
+			"answers": ["3.75"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une puissance n'est pas un produit : utilise la touche de puissance."
+			}
+		},
+		{
+			"description": "Fraction à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"p": "5",
+				"q": "4"
+			},
+			"answers": ["2.41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur et le dénominateur de l'exposant sont échangés."
+			}
+		}
+	]
+}

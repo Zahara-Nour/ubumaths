@@ -1,0 +1,194 @@
+{
+	"id": "1ee247ba-d59f-435a-bad7-c850cf2a27dc",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > taux d'évolution moyen",
+		"point": "1GEN-040"
+	},
+	"title": "Passer d'un taux annuel à un taux mensuel, et inversement : cas 2",
+	"description": "Du taux mensuel au taux annuel.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un crédit coûte ${{c}}\\,\\%$ par mois, à intérêts composés.\n\nLe taux annuel équivalent est $t\\approx ?\\,\\%$ (arrondi au centième).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0.5|0.8|1|1.2|1.5|2"
+				}
+			],
+			"conditions": [
+				"abs((100*((1+c/100)^12-1))-(12*(0+c))) > 0.03",
+				"abs((100*((1+c/100)^12-1))-(100*(1+c/100)^12)) > 0.03",
+				"abs((12*(0+c))-(100*(1+c/100)^12)) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(100*((1+c/100)^12-1)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(12*(0+c)))/100;a2}}",
+							"label": "Taux multiplié par 12",
+							"message": "Les douze évolutions se multiplient : on n'ajoute pas les taux."
+						},
+						{
+							"answer": "{{eval:round(100*(100*(1+c/100)^12))/100;a2}}",
+							"label": "Coefficient en pourcentage",
+							"message": "C'est le coefficient multiplicateur moyen, en pourcentage : quelle part a été ajoutée ou retirée ?"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un an, c'est douze évolutions mensuelles : on multiplie par ${{eval:1+c/100;d}}^{12}$.",
+					"Donc $1+\\dfrac{t}{100}={{eval:1+c/100;d}}^{12}$ : $t\\approx{{eval:round(100*(100*((1+c/100)^12-1)))/100;a2}}$."
+				]
+			},
+			"hint": "Combien d'évolutions mensuelles y a-t-il en un an ? Par combien multiplie-t-on à chaque fois ?"
+		},
+		{
+			"statement": "Les ventes d'un jeu baissent de ${{c}}\\,\\%$ par mois.\n\nLe taux annuel équivalent est $t\\approx ?\\,\\%$ (arrondi au centième ; négatif pour une baisse).",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1|2|3|4|5|6|8"
+				}
+			],
+			"conditions": [
+				"abs((100*((1-c/100)^12-1))-(12*(0-c))) > 0.03",
+				"abs((100*((1-c/100)^12-1))-(100*(1-c/100)^12)) > 0.03",
+				"abs((100*((1-c/100)^12-1))-(0-(100*((1-c/100)^12-1)))) > 0.03",
+				"abs((12*(0-c))-(100*(1-c/100)^12)) > 0.03",
+				"abs((12*(0-c))-(0-(100*((1-c/100)^12-1)))) > 0.03",
+				"abs((100*(1-c/100)^12)-(0-(100*((1-c/100)^12-1)))) > 0.03"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(100*((1-c/100)^12-1)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(12*(0-c)))/100;a2}}",
+							"label": "Taux multiplié par 12",
+							"message": "Les douze évolutions se multiplient : on n'ajoute pas les taux."
+						},
+						{
+							"answer": "{{eval:round(100*(100*(1-c/100)^12))/100;a2}}",
+							"label": "Coefficient en pourcentage",
+							"message": "C'est le coefficient multiplicateur moyen, en pourcentage : quelle part a été ajoutée ou retirée ?"
+						},
+						{
+							"answer": "{{eval:round(100*(0-(100*((1-c/100)^12-1))))/100;a2}}",
+							"label": "Signe oublié",
+							"message": "La quantité diminue : le taux est négatif."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un an, c'est douze évolutions mensuelles : on multiplie par ${{eval:1-c/100;d}}^{12}$.",
+					"Donc $1+\\dfrac{t}{100}={{eval:1-c/100;d}}^{12}$ : $t\\approx{{eval:round(100*(100*((1-c/100)^12-1)))/100;a2}}$."
+				]
+			},
+			"hint": "Combien d'évolutions mensuelles y a-t-il en un an ? Par combien multiplie-t-on à chaque fois ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1.5"
+			},
+			"answers": ["19.56"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux multiplié par 12",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1.5"
+			},
+			"answers": ["18.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les douze évolutions se multiplient : on n'ajoute pas les taux."
+			}
+		},
+		{
+			"description": "Coefficient en pourcentage",
+			"variationIndex": 0,
+			"variables": {
+				"c": "1.5"
+			},
+			"answers": ["119.56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient multiplicateur moyen, en pourcentage : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["-38.73"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Taux multiplié par 12",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["-48.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les douze évolutions se multiplient : on n'ajoute pas les taux."
+			}
+		},
+		{
+			"description": "Coefficient en pourcentage",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["61.27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le coefficient multiplicateur moyen, en pourcentage : quelle part a été ajoutée ou retirée ?"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 1,
+			"variables": {
+				"c": "4"
+			},
+			"answers": ["38.73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La quantité diminue : le taux est négatif."
+			}
+		}
+	]
+}

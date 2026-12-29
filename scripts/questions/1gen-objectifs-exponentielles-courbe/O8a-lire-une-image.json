@@ -1,0 +1,249 @@
+{
+	"id": "0d5d0969-649a-4eb6-b80b-dd5321d35f66",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-059"
+	},
+	"title": "Lire une image sur la courbe d'une fonction exponentielle",
+	"description": "Dans une situation, hausse ou baisse.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe donne le nombre de bactéries d'une culture, en milliers, en fonction du temps, en heures.\n\n```courbe\nx: -0.5 ; 6.5\ny: -0.5 ; 17\ngrille: 1 ; 1\naxes: x = Heures ; y = Milliers\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe croissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6] ; abscisses graduées de 1 en 1, ordonnées de 1 en 1.\n```\n\nAu bout de ${{x}}$ heures, on lit environ $?$ milliers de bactéries (à une demi-graduation près).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "a",
+					"expression": "1.3|1.4|1.5"
+				},
+				{
+					"name": "x",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"k*a^6 <= 16.5",
+				"abs((k*a^x)-(k*a^(x-1))) > 0.55",
+				"abs((k*a^x)-(k*a^(x+1))) > 0.55",
+				"abs((k*a^x)-(k)) > 0.55",
+				"abs((k*a^(x-1))-(k*a^(x+1))) > 0.55",
+				"abs((k*a^(x-1))-(k)) > 0.55",
+				"abs((k*a^(x+1))-(k)) > 0.55"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*a^x))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*a^(x-1)))/10;d}}",
+							"label": "Abscisse précédente",
+							"message": "Tu as lu une heure trop tôt : pars de ${{x}}$ sur l'axe des abscisses."
+						},
+						{
+							"answer": "{{eval:round(10*(k*a^(x+1)))/10;d}}",
+							"label": "Abscisse suivante",
+							"message": "Tu as lu une heure trop tard : pars de ${{x}}$ sur l'axe des abscisses."
+						},
+						{
+							"answer": "{{eval:round(10*(k))/10;d}}",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur au départ : pars de ${{x}}$ sur l'axe des abscisses."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.5
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{x}}$ sur l'axe des abscisses et on va verticalement jusqu'à la courbe.",
+					"On lit l'ordonnée du point : environ ${{eval:round(10*k*a^x)/10;d}}$."
+				]
+			},
+			"hint": "La durée est une abscisse ; on cherche l'ordonnée du point de la courbe."
+		},
+		{
+			"statement": "La courbe donne la quantité d'un médicament dans le sang, en milligrammes, en fonction du temps, en heures.\n\n```courbe\nx: -0.5 ; 6.5\ny: -0.5 ; 17\ngrille: 1 ; 1\naxes: x = Heures ; y = mg\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe décroissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6] ; abscisses graduées de 1 en 1, ordonnées de 1 en 1.\n```\n\nAu bout de ${{x}}$ heures, on lit environ $?$ milligrammes (à une demi-graduation près).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "11|12|14|16"
+				},
+				{
+					"name": "a",
+					"expression": "0.6|0.7|0.8"
+				},
+				{
+					"name": "x",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [
+				"abs((k*a^x)-(k*a^(x-1))) > 0.55",
+				"abs((k*a^x)-(k*a^(x+1))) > 0.55",
+				"abs((k*a^x)-(k)) > 0.55",
+				"abs((k*a^(x-1))-(k*a^(x+1))) > 0.55",
+				"abs((k*a^(x-1))-(k)) > 0.55",
+				"abs((k*a^(x+1))-(k)) > 0.55"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(k*a^x))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(k*a^(x-1)))/10;d}}",
+							"label": "Abscisse précédente",
+							"message": "Tu as lu une heure trop tôt : pars de ${{x}}$ sur l'axe des abscisses."
+						},
+						{
+							"answer": "{{eval:round(10*(k*a^(x+1)))/10;d}}",
+							"label": "Abscisse suivante",
+							"message": "Tu as lu une heure trop tard : pars de ${{x}}$ sur l'axe des abscisses."
+						},
+						{
+							"answer": "{{eval:round(10*(k))/10;d}}",
+							"label": "Valeur de départ",
+							"message": "C'est la valeur au départ : pars de ${{x}}$ sur l'axe des abscisses."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.5
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{x}}$ sur l'axe des abscisses et on va verticalement jusqu'à la courbe.",
+					"On lit l'ordonnée du point : environ ${{eval:round(10*k*a^x)/10;d}}$."
+				]
+			},
+			"hint": "La durée est une abscisse ; on cherche l'ordonnée du point de la courbe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "1.4",
+				"x": "4"
+			},
+			"answers": ["7.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Abscisse précédente",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "1.4",
+				"x": "4"
+			},
+			"answers": ["5.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une heure trop tôt : pars de $4$ sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Abscisse suivante",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "1.4",
+				"x": "4"
+			},
+			"answers": ["10.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une heure trop tard : pars de $4$ sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"a": "1.4",
+				"x": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ : pars de $4$ sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.7",
+				"x": "2"
+			},
+			"answers": ["7.8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Abscisse précédente",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.7",
+				"x": "2"
+			},
+			"answers": ["11.2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une heure trop tôt : pars de $2$ sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Abscisse suivante",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.7",
+				"x": "2"
+			},
+			"answers": ["5.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu une heure trop tard : pars de $2$ sur l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Valeur de départ",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.7",
+				"x": "2"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur au départ : pars de $2$ sur l'axe des abscisses."
+			}
+		}
+	]
+}

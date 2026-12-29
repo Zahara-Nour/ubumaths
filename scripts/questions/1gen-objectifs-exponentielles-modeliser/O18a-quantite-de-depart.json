@@ -1,0 +1,310 @@
+{
+	"id": "2aca1b0c-b23e-4817-ba7c-2f1098791659",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-043"
+	},
+	"title": "Estimer un ordre de grandeur à partir d'une quantité de départ",
+	"description": "Doublements ou moitiés, départ donné.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une culture compte $10^{ {{s}} }$ bactéries. Leur nombre double toutes les heures.\n\nAu bout de ${{eval:10*c}}$ heures, le nombre de bactéries est proche de :\n\n```choix\n- $10^{ {{eval:s+3*c}} }$\n- $10^{ {{eval:3*c}} }$\n- $10^{ {{eval:s+c}} }$\n- $10^{ {{eval:3*s*c}} }$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["s != 2*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantité de départ oubliée",
+							"message": "C'est le nombre par lequel la quantité est multipliée : la quantité de départ manque."
+						},
+						{
+							"answer": "2",
+							"label": "Doublement pris pour une dizaine",
+							"message": "Doubler $10$ fois, c'est multiplier par environ $1000$, pas par $10$."
+						},
+						{
+							"answer": "3",
+							"label": "Exposants multipliés",
+							"message": "Pour un produit de puissances de $10$, on ajoute les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre double ${{eval:10*c}}$ fois : il est multiplié par $2^{ {{eval:10*c}} }\\approx10^{ {{eval:3*c}} }$, car $2^{10}\\approx10^3$.",
+					"$10^{ {{s}} }\\times10^{ {{eval:3*c}} }=10^{ {{eval:s+3*c}} }$."
+				]
+			},
+			"hint": "$2^{10}$ est proche de $10^3$."
+		},
+		{
+			"statement": "Un échantillon contient $10^{ {{s}} }$ noyaux radioactifs. À chaque demi-vie, ce nombre est divisé par $2$.\n\nAu bout de ${{eval:10*c}}$ demi-vies, le nombre de noyaux restants est proche de :\n\n```choix\n- $10^{ {{eval:s-3*c}} }$\n- $10^{ {{eval:3*c}} }$\n- $10^{ {{eval:s-c}} }$\n- $10^{ {{eval:s+3*c}} }$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "13..20"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["s != 6*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantité de départ oubliée",
+							"message": "C'est le nombre par lequel la quantité est divisée : la quantité de départ manque."
+						},
+						{
+							"answer": "2",
+							"label": "Moitié prise pour un dixième",
+							"message": "Diviser $10$ fois par $2$, c'est diviser par environ $1000$, pas par $10$."
+						},
+						{
+							"answer": "3",
+							"label": "Hausse au lieu de baisse",
+							"message": "Le nombre de noyaux diminue."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre est divisé par $2^{ {{eval:10*c}} }\\approx10^{ {{eval:3*c}} }$, car $2^{10}\\approx10^3$.",
+					"$\\dfrac{10^{ {{s}} }}{10^{ {{eval:3*c}} }}=10^{ {{eval:s-3*c}} }$."
+				]
+			},
+			"hint": "$2^{10}$ est proche de $10^3$."
+		},
+		{
+			"statement": "Une vidéo a été vue $10^{ {{s}} }$ fois. Ce nombre double toutes les ${{d}}$ minutes.\n\nAu bout de ${{eval:d*c/6}}$ heures, le nombre de vues est proche de :\n\n```choix\n- $10^{ {{eval:s+3*c}} }$\n- $10^{ {{eval:3*c}} }$\n- $10^{ {{eval:s+c}} }$\n- $10^{ {{eval:3*s*c}} }$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "12|18|30"
+				}
+			],
+			"conditions": ["s != 2*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Quantité de départ oubliée",
+							"message": "C'est le nombre par lequel la quantité est multipliée : la quantité de départ manque."
+						},
+						{
+							"answer": "2",
+							"label": "Doublement pris pour une dizaine",
+							"message": "Doubler $10$ fois, c'est multiplier par environ $1000$, pas par $10$."
+						},
+						{
+							"answer": "3",
+							"label": "Exposants multipliés",
+							"message": "Pour un produit de puissances de $10$, on ajoute les exposants."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:d*c/6}}$ heures, c'est ${{eval:10*d*c}}$ minutes, donc ${{eval:10*c}}$ doublements : on multiplie par environ $10^{ {{eval:3*c}} }$.",
+					"$10^{ {{s}} }\\times10^{ {{eval:3*c}} }=10^{ {{eval:s+3*c}} }$."
+				]
+			},
+			"hint": "$2^{10}$ est proche de $10^3$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantité de départ oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre par lequel la quantité est multipliée : la quantité de départ manque."
+			}
+		},
+		{
+			"description": "Doublement pris pour une dizaine",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Doubler $10$ fois, c'est multiplier par environ $1000$, pas par $10$."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 0,
+			"variables": {
+				"s": "3",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances de $10$, on ajoute les exposants."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "15",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantité de départ oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"s": "15",
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre par lequel la quantité est divisée : la quantité de départ manque."
+			}
+		},
+		{
+			"description": "Moitié prise pour un dixième",
+			"variationIndex": 1,
+			"variables": {
+				"s": "15",
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Diviser $10$ fois par $2$, c'est diviser par environ $1000$, pas par $10$."
+			}
+		},
+		{
+			"description": "Hausse au lieu de baisse",
+			"variationIndex": 1,
+			"variables": {
+				"s": "15",
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre de noyaux diminue."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"c": "2",
+				"d": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quantité de départ oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"c": "2",
+				"d": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre par lequel la quantité est multipliée : la quantité de départ manque."
+			}
+		},
+		{
+			"description": "Doublement pris pour une dizaine",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"c": "2",
+				"d": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Doubler $10$ fois, c'est multiplier par environ $1000$, pas par $10$."
+			}
+		},
+		{
+			"description": "Exposants multipliés",
+			"variationIndex": 2,
+			"variables": {
+				"s": "3",
+				"c": "2",
+				"d": "30"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour un produit de puissances de $10$, on ajoute les exposants."
+			}
+		}
+	]
+}

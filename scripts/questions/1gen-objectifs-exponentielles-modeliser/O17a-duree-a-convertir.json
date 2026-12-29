@@ -1,0 +1,383 @@
+{
+	"id": "80686924-efc6-4b47-afee-d9a8c31b7866",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-032"
+	},
+	"title": "Calculer une valeur à n'importe quel instant d'une évolution exponentielle : cas 1",
+	"description": "Durée à convertir, sans la formule.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On place ${{k}}~\\unit{€}$ à intérêts composés, au taux de ${{p}}\\,\\%$ par an.\n\nAu bout de ${{a}}$ ans et ${{u}}$ mois, le capital est d'environ $?$ euros (arrondi au centime).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "300|400|500|600|700"
+				},
+				{
+					"name": "p",
+					"expression": "3..8"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "3|6|9"
+				}
+			],
+			"conditions": [
+				"abs((k*(1+p/100)^(a+u/12))-(k*(1+p/100)^(a+u/10))) > 0.02",
+				"abs((k*(1+p/100)^(a+u/12))-(k*(1+p/100)^a)) > 0.02",
+				"abs((k*(1+p/100)^(a+u/12))-(k*(1+(a+u/12)*p/100))) > 0.02",
+				"abs((k*(1+p/100)^(a+u/10))-(k*(1+p/100)^a)) > 0.02",
+				"abs((k*(1+p/100)^(a+u/10))-(k*(1+(a+u/12)*p/100))) > 0.02",
+				"abs((k*(1+p/100)^a)-(k*(1+(a+u/12)*p/100))) > 0.02"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(100*(k*(1+p/100)^(a+u/12)))/100;a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(k*(1+p/100)^(a+u/10)))/100;a2}}",
+							"label": "Conversion",
+							"message": "Un an compte $12$ mois : ${{u}}$ mois, ce n'est pas ${{u}}$ dixièmes d'année."
+						},
+						{
+							"answer": "{{eval:round(100*(k*(1+p/100)^a))/100;a2}}",
+							"label": "Fin de la durée oubliée",
+							"message": "Tu n'as compté que les années entières : ajoute les mois."
+						},
+						{
+							"answer": "{{eval:round(100*(k*(1+(a+u/12)*p/100)))/100;a2}}",
+							"label": "Évolution linéaire",
+							"message": "Le pourcentage se prend sur la valeur du moment : calcule une puissance."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ mois, c'est $\\dfrac{ {{u}} }{12}={{eval:u/12;d}}$ an : la durée est ${{eval:a+u/12;d}}$ ans.",
+					"${{k}}\\times{{eval:1+p/100;d}}^{ {{eval:a+u/12;d}} }\\approx{{eval:round(100*(k*(1+p/100)^(a+u/12)))/100;a2}}$."
+				]
+			},
+			"hint": "Écris d'abord toute la durée avec une seule unité, en nombre décimal."
+		},
+		{
+			"statement": "Un scooter vaut ${{k}}~\\unit{€}$. Sa valeur baisse de ${{p}}\\,\\%$ par an.\n\nAu bout de ${{a}}$ ans et ${{u}}$ mois, il vaut environ $?$ euros (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2000|2500|3000|4000"
+				},
+				{
+					"name": "p",
+					"expression": "10|12|15|20"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "u",
+					"expression": "3|6|9"
+				}
+			],
+			"conditions": [
+				"abs((k*(1-p/100)^(a+u/12))-(k*(1-p/100)^(a+u/10))) > 1.5",
+				"abs((k*(1-p/100)^(a+u/12))-(k*(1-p/100)^a)) > 1.5",
+				"abs((k*(1-p/100)^(a+u/12))-(k*(1-(a+u/12)*p/100))) > 1.5",
+				"abs((k*(1-p/100)^(a+u/10))-(k*(1-p/100)^a)) > 1.5",
+				"abs((k*(1-p/100)^(a+u/10))-(k*(1-(a+u/12)*p/100))) > 1.5",
+				"abs((k*(1-p/100)^a)-(k*(1-(a+u/12)*p/100))) > 1.5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(k*(1-p/100)^(a+u/12))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(k*(1-p/100)^(a+u/10))}}",
+							"label": "Conversion",
+							"message": "Un an compte $12$ mois : ${{u}}$ mois, ce n'est pas ${{u}}$ dixièmes d'année."
+						},
+						{
+							"answer": "{{eval:round(k*(1-p/100)^a)}}",
+							"label": "Fin de la durée oubliée",
+							"message": "Tu n'as compté que les années entières : ajoute les mois."
+						},
+						{
+							"answer": "{{eval:round(k*(1-(a+u/12)*p/100))}}",
+							"label": "Évolution linéaire",
+							"message": "Le pourcentage se prend sur la valeur du moment : calcule une puissance."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ mois, c'est $\\dfrac{ {{u}} }{12}={{eval:u/12;d}}$ an : la durée est ${{eval:a+u/12;d}}$ ans.",
+					"${{k}}\\times{{eval:1-p/100;d}}^{ {{eval:a+u/12;d}} }\\approx{{eval:round(k*(1-p/100)^(a+u/12))}}$."
+				]
+			},
+			"hint": "Écris d'abord toute la durée avec une seule unité, en nombre décimal."
+		},
+		{
+			"statement": "Une culture compte ${{k}}$ bactéries. Leur nombre augmente de ${{p}}\\,\\%$ par heure.\n\nAu bout de ${{a}}$ h ${{u}}$ min, il y a environ $?$ bactéries (arrondi à l'unité).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "400|500|600|800"
+				},
+				{
+					"name": "p",
+					"expression": "20|30|40|50"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "u",
+					"expression": "15|30|45"
+				}
+			],
+			"conditions": [
+				"abs((k*(1+p/100)^(a+u/60))-(k*(1+p/100)^(a+u/100))) > 1.5",
+				"abs((k*(1+p/100)^(a+u/60))-(k*(1+p/100)^a)) > 1.5",
+				"abs((k*(1+p/100)^(a+u/60))-(k*(1+(a+u/60)*p/100))) > 1.5",
+				"abs((k*(1+p/100)^(a+u/100))-(k*(1+p/100)^a)) > 1.5",
+				"abs((k*(1+p/100)^(a+u/100))-(k*(1+(a+u/60)*p/100))) > 1.5",
+				"abs((k*(1+p/100)^a)-(k*(1+(a+u/60)*p/100))) > 1.5"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(k*(1+p/100)^(a+u/60))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(k*(1+p/100)^(a+u/100))}}",
+							"label": "Conversion",
+							"message": "Une heure compte $60$ minutes : ${{u}}$ minutes, ce n'est pas ${{u}}$ centièmes d'heure."
+						},
+						{
+							"answer": "{{eval:round(k*(1+p/100)^a)}}",
+							"label": "Fin de la durée oubliée",
+							"message": "Tu n'as compté que les heures entières : ajoute les minutes."
+						},
+						{
+							"answer": "{{eval:round(k*(1+(a+u/60)*p/100))}}",
+							"label": "Évolution linéaire",
+							"message": "Le pourcentage se prend sur la valeur du moment : calcule une puissance."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{u}}$ minutes, c'est $\\dfrac{ {{u}} }{60}={{eval:u/60;d}}$ heure : la durée est ${{eval:a+u/60;d}}$ heures.",
+					"${{k}}\\times{{eval:1+p/100;d}}^{ {{eval:a+u/60;d}} }\\approx{{eval:round(k*(1+p/100)^(a+u/60))}}$."
+				]
+			},
+			"hint": "Écris d'abord toute la durée avec une seule unité, en nombre décimal."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "500",
+				"p": "4",
+				"a": "2",
+				"u": "3"
+			},
+			"answers": ["546.13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conversion",
+			"variationIndex": 0,
+			"variables": {
+				"k": "500",
+				"p": "4",
+				"a": "2",
+				"u": "3"
+			},
+			"answers": ["547.20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un an compte $12$ mois : $3$ mois, ce n'est pas $3$ dixièmes d'année."
+			}
+		},
+		{
+			"description": "Fin de la durée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "500",
+				"p": "4",
+				"a": "2",
+				"u": "3"
+			},
+			"answers": ["540.80"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les années entières : ajoute les mois."
+			}
+		},
+		{
+			"description": "Évolution linéaire",
+			"variationIndex": 0,
+			"variables": {
+				"k": "500",
+				"p": "4",
+				"a": "2",
+				"u": "3"
+			},
+			"answers": ["545.00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la valeur du moment : calcule une puissance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3000",
+				"p": "15",
+				"a": "2",
+				"u": "6"
+			},
+			"answers": ["1998"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conversion",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3000",
+				"p": "15",
+				"a": "2",
+				"u": "6"
+			},
+			"answers": ["1966"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un an compte $12$ mois : $6$ mois, ce n'est pas $6$ dixièmes d'année."
+			}
+		},
+		{
+			"description": "Fin de la durée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3000",
+				"p": "15",
+				"a": "2",
+				"u": "6"
+			},
+			"answers": ["2168"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les années entières : ajoute les mois."
+			}
+		},
+		{
+			"description": "Évolution linéaire",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3000",
+				"p": "15",
+				"a": "2",
+				"u": "6"
+			},
+			"answers": ["1875"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la valeur du moment : calcule une puissance."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "500",
+				"p": "30",
+				"a": "2",
+				"u": "15"
+			},
+			"answers": ["902"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Conversion",
+			"variationIndex": 2,
+			"variables": {
+				"k": "500",
+				"p": "30",
+				"a": "2",
+				"u": "15"
+			},
+			"answers": ["879"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une heure compte $60$ minutes : $15$ minutes, ce n'est pas $15$ centièmes d'heure."
+			}
+		},
+		{
+			"description": "Fin de la durée oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "500",
+				"p": "30",
+				"a": "2",
+				"u": "15"
+			},
+			"answers": ["845"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as compté que les heures entières : ajoute les minutes."
+			}
+		},
+		{
+			"description": "Évolution linéaire",
+			"variationIndex": 2,
+			"variables": {
+				"k": "500",
+				"p": "30",
+				"a": "2",
+				"u": "15"
+			},
+			"answers": ["838"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage se prend sur la valeur du moment : calcule une puissance."
+			}
+		}
+	]
+}

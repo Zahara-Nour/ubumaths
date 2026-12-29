@@ -1,0 +1,348 @@
+{
+	"id": "9034bb2f-b22b-41b7-b0a8-4fed6e2e10aa",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > croissance et décroissance exponentielles",
+		"point": "1GEN-056"
+	},
+	"title": "Écrire la fonction exponentielle qui modélise une situation : cas 2",
+	"description": "Facteur pour plusieurs unités de temps.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"constraints": {
+			"products": "off"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un échantillon contient ${{k}}~\\unit{mg}$ d'un produit radioactif. Cette masse est divisée par $2$ tous les ${{d}}$ jours. On note $f(t)$ la masse, en milligrammes, au bout de $t$ jours.\n\nEn fonction de $t$ : $f(t)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..20"
+				},
+				{
+					"name": "k",
+					"expression": "eval:50*m"
+				},
+				{
+					"name": "d",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\times0.5^{t/{{d}} }",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\times0.5^t",
+							"label": "Durée de la période oubliée",
+							"message": "Vérifie au bout de ${{d}}$ jours : la quantité ne doit avoir changé qu'une fois."
+						},
+						{
+							"answer": "{{k}}\\times0.5^{ {{d}}t}",
+							"label": "Multiplication au lieu de division",
+							"message": "Vérifie au bout de ${{d}}$ jours : la quantité ne doit avoir changé qu'une fois."
+						},
+						{
+							"answer": "{{k}}\\times2^{t/{{d}} }",
+							"label": "Multiplication au lieu de division",
+							"message": "La masse diminue : diviser par $2$, c'est multiplier par un nombre plus petit que $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $t$ jours, il y a $\\dfrac{t}{ {{d}} }$ périodes de ${{d}}$ jours.",
+					"À chaque période, la masse est multipliée par $0{,}5$ : $f(t)={{k}}\\times0.5^{t/{{d}} }$."
+				]
+			},
+			"hint": "En $t$ jours, combien y a-t-il de périodes de ${{d}}$ jours ?"
+		},
+		{
+			"statement": "Une culture compte ${{k}}$ bactéries. Leur nombre double toutes les ${{d}}$ heures. On note $f(t)$ le nombre de bactéries au bout de $t$ heures.\n\nEn fonction de $t$ : $f(t)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..20"
+				},
+				{
+					"name": "k",
+					"expression": "eval:50*m"
+				},
+				{
+					"name": "d",
+					"expression": "3..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\times2^{t/{{d}} }",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\times2^t",
+							"label": "Durée de la période oubliée",
+							"message": "Vérifie au bout de ${{d}}$ heures : la quantité ne doit avoir changé qu'une fois."
+						},
+						{
+							"answer": "{{k}}\\times2^{ {{d}}t}",
+							"label": "Multiplication au lieu de division",
+							"message": "Vérifie au bout de ${{d}}$ heures : la quantité ne doit avoir changé qu'une fois."
+						},
+						{
+							"answer": "2^{t/{{d}} }",
+							"label": "Quantité de départ oubliée",
+							"message": "Vérifie ta formule au départ : elle doit donner ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $t$ heures, il y a $\\dfrac{t}{ {{d}} }$ périodes de ${{d}}$ heures.",
+					"À chaque période, le nombre est multiplié par $2$ : $f(t)={{k}}\\times2^{t/{{d}} }$."
+				]
+			},
+			"hint": "En $t$ heures, combien y a-t-il de périodes de ${{d}}$ heures ?"
+		},
+		{
+			"statement": "Une ville compte ${{k}}$ commerces. Leur nombre baisse de ${{p}}\\,\\%$ tous les ${{d}}$ ans. On note $f(t)$ le nombre de commerces au bout de $t$ années.\n\nEn fonction de $t$ : $f(t)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "3..20"
+				},
+				{
+					"name": "k",
+					"expression": "eval:50*m"
+				},
+				{
+					"name": "d",
+					"expression": "3..8"
+				},
+				{
+					"name": "p",
+					"expression": "5|10|15|20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\times{{eval:1-p/100;d}}^{t/{{d}} }",
+					"requiredForm": {
+						"pattern": "u"
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\times{{eval:1-p/100;d}}^t",
+							"label": "Durée de la période oubliée",
+							"message": "Vérifie au bout de ${{d}}$ ans : la quantité ne doit avoir changé qu'une fois."
+						},
+						{
+							"answer": "{{k}}\\times{{eval:1-p/100;d}}^{ {{d}}t}",
+							"label": "Multiplication au lieu de division",
+							"message": "Vérifie au bout de ${{d}}$ ans : la quantité ne doit avoir changé qu'une fois."
+						},
+						{
+							"answer": "{{k}}\\times{{eval:p/100;d}}^{t/{{d}} }",
+							"label": "Taux pris pour le coefficient",
+							"message": "C'est seulement la part qui change : que devient la quantité entière ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $t$ ans, il y a $\\dfrac{t}{ {{d}} }$ périodes de ${{d}}$ ans.",
+					"À chaque période, le nombre est multiplié par ${{eval:1-p/100;d}}$ : $f(t)={{k}}\\times{{eval:1-p/100;d}}^{t/{{d}} }$."
+				]
+			},
+			"hint": "En $t$ ans, combien y a-t-il de périodes de ${{d}}$ ans ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"d": "8",
+				"k": "500"
+			},
+			"answers": ["500\\times0.5^{t/8 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durée de la période oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"d": "8",
+				"k": "500"
+			},
+			"answers": ["500\\times0.5^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie au bout de $8$ jours : la quantité ne doit avoir changé qu'une fois."
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"d": "8",
+				"k": "500"
+			},
+			"answers": ["500\\times0.5^{ 8t}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie au bout de $8$ jours : la quantité ne doit avoir changé qu'une fois."
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 0,
+			"variables": {
+				"m": "10",
+				"d": "8",
+				"k": "500"
+			},
+			"answers": ["500\\times2^{t/8 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La masse diminue : diviser par $2$, c'est multiplier par un nombre plus petit que $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"d": "5",
+				"k": "200"
+			},
+			"answers": ["200\\times2^{t/5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durée de la période oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"d": "5",
+				"k": "200"
+			},
+			"answers": ["200\\times2^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie au bout de $5$ heures : la quantité ne doit avoir changé qu'une fois."
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"d": "5",
+				"k": "200"
+			},
+			"answers": ["200\\times2^{ 5t}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie au bout de $5$ heures : la quantité ne doit avoir changé qu'une fois."
+			}
+		},
+		{
+			"description": "Quantité de départ oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"d": "5",
+				"k": "200"
+			},
+			"answers": ["2^{t/5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie ta formule au départ : elle doit donner $200$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"d": "5",
+				"p": "20",
+				"k": "300"
+			},
+			"answers": ["300\\times0.8^{t/5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Durée de la période oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"d": "5",
+				"p": "20",
+				"k": "300"
+			},
+			"answers": ["300\\times0.8^t"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie au bout de $5$ ans : la quantité ne doit avoir changé qu'une fois."
+			}
+		},
+		{
+			"description": "Multiplication au lieu de division",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"d": "5",
+				"p": "20",
+				"k": "300"
+			},
+			"answers": ["300\\times0.8^{ 5t}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie au bout de $5$ ans : la quantité ne doit avoir changé qu'une fois."
+			}
+		},
+		{
+			"description": "Taux pris pour le coefficient",
+			"variationIndex": 2,
+			"variables": {
+				"m": "6",
+				"d": "5",
+				"p": "20",
+				"k": "300"
+			},
+			"answers": ["300\\times0.2^{t/5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est seulement la part qui change : que devient la quantité entière ?"
+			}
+		}
+	]
+}

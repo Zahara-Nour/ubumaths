@@ -1,0 +1,318 @@
+{
+	"id": "082c2f48-4b1a-45bd-8e96-94a2bc18bd0a",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-034"
+	},
+	"title": "Donner le sens de variation d'une fonction x ↦ aˣ",
+	"description": "Nombre proche de 1 ou fraction.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie sur $[0\\,;+\\infty[$ par $f(x)={{a}}^x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- constante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1.02|1.005|1.1|1.01|1.3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Le nombre élevé à la puissance $x$ est plus grand que $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Constante",
+							"message": "Elle ne serait constante que pour le nombre $1$ : compare avec soin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["${{a}}>1$.", "La fonction $f$ est donc croissante."]
+			},
+			"hint": "Compare à $1$ le nombre élevé à la puissance $x$."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $[0\\,;+\\infty[$ par $f(x)={{a}}^x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- constante\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "0.97|0.995|0.9|0.99|0.7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Le nombre élevé à la puissance $x$ est plus petit que $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Constante",
+							"message": "Elle ne serait constante que pour le nombre $1$ : compare avec soin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$0<{{a}}<1$.", "La fonction $f$ est donc décroissante."]
+			},
+			"hint": "Compare à $1$ le nombre élevé à la puissance $x$."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $[0\\,;+\\infty[$ par $f(x)=\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- constante\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..9"
+				},
+				{
+					"name": "d",
+					"expression": "1|2"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+d"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Décroissante",
+							"message": "Le nombre élevé à la puissance $x$ est plus grand que $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Constante",
+							"message": "Elle ne serait constante que pour le nombre $1$ : compare avec soin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{ {{p}} }{ {{q}} }>1$, car ${{p}}>{{q}}$.",
+					"La fonction $f$ est donc croissante."
+				]
+			},
+			"hint": "Compare à $1$ le nombre élevé à la puissance $x$."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $[0\\,;+\\infty[$ par $f(x)=\\left(\\dfrac{ {{p}} }{ {{q}} }\\right)^x$.\n\nLa fonction $f$ est :\n\n```choix\nmelanger: non\n- croissante\n- décroissante\n- constante\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "d",
+					"expression": "1|2"
+				},
+				{
+					"name": "q",
+					"expression": "eval:p+d"
+				}
+			],
+			"conditions": ["gcd(p,q) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Croissante",
+							"message": "Le nombre élevé à la puissance $x$ est plus petit que $1$."
+						},
+						{
+							"answer": "2",
+							"label": "Constante",
+							"message": "Elle ne serait constante que pour le nombre $1$ : compare avec soin."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0<\\dfrac{ {{p}} }{ {{q}} }<1$, car ${{p}}<{{q}}$.",
+					"La fonction $f$ est donc décroissante."
+				]
+			},
+			"hint": "Compare à $1$ le nombre élevé à la puissance $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1.02"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1.02"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre élevé à la puissance $x$ est plus grand que $1$."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1.02"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle ne serait constante que pour le nombre $1$ : compare avec soin."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0.97"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0.97"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre élevé à la puissance $x$ est plus petit que $1$."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 1,
+			"variables": {
+				"a": "0.97"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle ne serait constante que pour le nombre $1$ : compare avec soin."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"d": "1",
+				"p": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Décroissante",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"d": "1",
+				"p": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre élevé à la puissance $x$ est plus grand que $1$."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 2,
+			"variables": {
+				"q": "4",
+				"d": "1",
+				"p": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle ne serait constante que pour le nombre $1$ : compare avec soin."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"d": "1",
+				"q": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Croissante",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"d": "1",
+				"q": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre élevé à la puissance $x$ est plus petit que $1$."
+			}
+		},
+		{
+			"description": "Constante",
+			"variationIndex": 3,
+			"variables": {
+				"p": "2",
+				"d": "1",
+				"q": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Elle ne serait constante que pour le nombre $1$ : compare avec soin."
+			}
+		}
+	]
+}

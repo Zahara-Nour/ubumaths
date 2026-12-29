@@ -99,7 +99,7 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
   choix de mots s'écrit en bloc `choix`.
 - Pas de tableau dans une proposition de choix : il est coupé à droite sur téléphone. Le remplacer par une phrase.
 - `\substack` s'affiche en rouge, specs vertes : écrire « à gauche de a », « à droite de a ». Pas de `\frac` en exposant :
-  illisible sur téléphone, écrire `/`.
+  illisible sur téléphone, écrire `/` ; `1/n` seul y redevient une fraction, écrire `1{/}n`.
 - α est refusé comme borne d'une réponse `answerKind: intervalles` : poser un choix d'intervalles. Dans un tableau de
   variations, `middle` efface les flèches (specs vertes) : donner la valeur dans une phrase, « De plus, f(a) = … ».
 - `\times` et toute commande collés à une lettre (`\timesm`) s'affichent en rouge, specs vertes : mettre une espace.

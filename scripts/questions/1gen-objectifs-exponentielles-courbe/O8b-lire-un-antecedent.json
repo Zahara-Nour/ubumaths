@@ -1,0 +1,211 @@
+{
+	"id": "532aa0e2-172e-41b6-86a4-113a626dff04",
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > fonctions x ↦ aˣ",
+		"point": "1GEN-059"
+	},
+	"title": "Lire un antécédent sur la courbe d'une fonction exponentielle",
+	"description": "Dans une situation, hausse ou baisse.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe donne le nombre de bactéries d'une culture, en milliers, en fonction du temps, en heures.\n\n```courbe\nx: -0.5 ; 6.5\ny: -0.5 ; 17\ngrille: 0.5 ; 1\naxes: x = Heures ; y = Milliers\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe croissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6] ; abscisses graduées de 0,5 en 0,5, ordonnées de 1 en 1.\n```\n\nOn lit ${{y}}$ milliers de bactéries au bout d'environ $?$ heures (à une demi-graduation près).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2|3"
+				},
+				{
+					"name": "a",
+					"expression": "1.3|1.4|1.5"
+				},
+				{
+					"name": "y",
+					"expression": "3..13"
+				}
+			],
+			"conditions": [
+				"k*a^6 <= 16.5",
+				"y > k",
+				"ln(y/k)/ln(a) >= 0.8",
+				"ln(y/k)/ln(a) <= 5.7",
+				"abs((ln(y/k)/ln(a))-(y)) > 0.55",
+				"abs((ln(y/k)/ln(a))-(2*ln(y/k)/ln(a))) > 0.55",
+				"abs((y)-(2*ln(y/k)/ln(a))) > 0.55"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(ln(y/k)/ln(a)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(y))/10;d}}",
+							"label": "Ordonnée recopiée",
+							"message": "C'est la quantité, lue sur l'axe vertical : on demande la durée."
+						},
+						{
+							"answer": "{{eval:round(10*(2*ln(y/k)/ln(a)))/10;d}}",
+							"label": "Graduations comptées",
+							"message": "Sur l'axe des abscisses, une graduation vaut une demi-heure."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.25
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{y}}$ sur l'axe des ordonnées et on va horizontalement jusqu'à la courbe.",
+					"On lit l'abscisse du point : environ ${{eval:round(10*ln(y/k)/ln(a))/10;d}}$ heures."
+				]
+			},
+			"hint": "La quantité est une ordonnée ; on cherche l'abscisse du point de la courbe."
+		},
+		{
+			"statement": "La courbe donne la quantité d'un médicament dans le sang, en milligrammes, en fonction du temps, en heures.\n\n```courbe\nx: -0.5 ; 6.5\ny: -0.5 ; 17\ngrille: 0.5 ; 1\naxes: x = Heures ; y = mg\nf(x) = {{k}}*{{a}}^x sur [0 ; 6]   bleu   nom=\\mathcal{C}_f\ntaille: moyenne\ndescription: Courbe décroissante de f(x) = {{k}} × {{a}}^x sur [0 ; 6] ; abscisses graduées de 0,5 en 0,5, ordonnées de 1 en 1.\n```\n\nOn lit ${{y}}$ milligrammes au bout d'environ $?$ heures (à une demi-graduation près).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "11|12|14|16"
+				},
+				{
+					"name": "a",
+					"expression": "0.6|0.7|0.8"
+				},
+				{
+					"name": "y",
+					"expression": "3..13"
+				}
+			],
+			"conditions": [
+				"y < k",
+				"ln(y/k)/ln(a) >= 0.8",
+				"ln(y/k)/ln(a) <= 5.7",
+				"abs((ln(y/k)/ln(a))-(y)) > 0.55",
+				"abs((ln(y/k)/ln(a))-(2*ln(y/k)/ln(a))) > 0.55",
+				"abs((y)-(2*ln(y/k)/ln(a))) > 0.55"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(10*(ln(y/k)/ln(a)))/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(10*(y))/10;d}}",
+							"label": "Ordonnée recopiée",
+							"message": "C'est la quantité, lue sur l'axe vertical : on demande la durée."
+						},
+						{
+							"answer": "{{eval:round(10*(2*ln(y/k)/ln(a)))/10;d}}",
+							"label": "Graduations comptées",
+							"message": "Sur l'axe des abscisses, une graduation vaut une demi-heure."
+						}
+					],
+					"precision": {
+						"mode": "absolute",
+						"type": "tolerance",
+						"tolerance": 0.25
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"On part de ${{y}}$ sur l'axe des ordonnées et on va horizontalement jusqu'à la courbe.",
+					"On lit l'abscisse du point : environ ${{eval:round(10*ln(y/k)/ln(a))/10;d}}$ heures."
+				]
+			},
+			"hint": "La quantité est une ordonnée ; on cherche l'abscisse du point de la courbe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "1.5",
+				"y": "8"
+			},
+			"answers": ["5.1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée recopiée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "1.5",
+				"y": "8"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la quantité, lue sur l'axe vertical : on demande la durée."
+			}
+		},
+		{
+			"description": "Graduations comptées",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"a": "1.5",
+				"y": "8"
+			},
+			"answers": ["10.3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-heure."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.7",
+				"y": "5"
+			},
+			"answers": ["3.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordonnée recopiée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.7",
+				"y": "5"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la quantité, lue sur l'axe vertical : on demande la durée."
+			}
+		},
+		{
+			"description": "Graduations comptées",
+			"variationIndex": 1,
+			"variables": {
+				"k": "16",
+				"a": "0.7",
+				"y": "5"
+			},
+			"answers": ["6.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur l'axe des abscisses, une graduation vaut une demi-heure."
+			}
+		}
+	]
+}
