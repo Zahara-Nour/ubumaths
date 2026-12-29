@@ -1,6 +1,7 @@
 {
+	"id": "681b0b6a-7860-40a1-a65e-d7f8f0929538",
 	"rangement": {
-		"noeud": "Intégration > Intégrale et aire",
+		"noeud": "Intégration > Intégrale et aire > aire algébrique",
 		"point": "TSPE-479"
 	},
 	"title": "Calculer l'aire entre une courbe et l'axe des abscisses : cas 2",

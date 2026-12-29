@@ -1,21 +1,22 @@
 ---
 title: Objectifs du chapitre « Calcul intégral » (Tle spé)
 date: 2026-12-29
-status: étape 3, les 60 modèles écrits, brouillons à créer
+status: étape 3, brouillons créés, rangement en cours
 ---
 
 # Objectifs du chapitre « Mesurer une aire, mesurer une variation : le calcul intégral » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 32 objectifs et leurs paquets validés par David (2026-12-29). Les 60 modèles neufs sont écrits, dans sept dossiers
-  `scripts/questions/tspe-objectifs-integrales-*` ; simulations vertes.
-- **Prochaine action** : PR des fichiers mergée, ouvrir un worktree neuf, puis donner à David les sept commandes
-  `create-questions --dir <chemin absolu> --publier` ; commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant le merge ; ensuite, la création des brouillons.
+- **État** : 32 objectifs et leurs paquets validés (2026-12-29) ; 60 modèles mergés (#4814) et créés en brouillon en prod par
+  David, ids dans les fichiers. Migration de rangement `20261229114036` écrite, audit de sécurité sans finding bloquant.
+- **Prochaine action** : test d'intégration prouvé vert (1131) et rouge sans la migration (2026-12-29). Merger la PR de
+  rangement, `db:migrate` (relister les migrations en attente avant), vérifier en prod 60 modèles rangés et tagués, puis
+  donner à David les adresses de relecture dans `/dev/modeles`.
+- **En attente de David** : rien avant la relecture ; ensuite la publication (`publier-lot --publier`), après ma simulation.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
-- **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales-brouillons`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
@@ -293,3 +294,5 @@ questions de cours.
   corrections mesurée sur 8 tirages par modèle, aucune coupée.
 - Trouvé en relisant, specs vertes : `-n+1` attendu au lieu de `-(n+1)` (O22a, k = 1). Vu à l'écran : propositions à plusieurs
   intégrales coupées à droite (O24), donc une formule `$…$` par intégrale ; corrections en étapes courtes.
+- Rangement : O18, O24 et O25 vont sur « Intégrale et aire > aire algébrique », le nœud de leurs points (608, 475, 479) ; le script
+  refuse un modèle posé ailleurs que sur le nœud de son point ou sur sa notion.

@@ -1,0 +1,547 @@
+{
+	"migration": "supabase/migrations/20261229114036_questions_tspe_objectifs_integrales_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "bc4350df-49f6-4397-a31f-a708babc3857",
+			"title": "Calculer une intégrale à partir de l'aire d'une figure : cas 1",
+			"fichier": "tspe-objectifs-integrales-aire/O1a-trapeze.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-475"]
+		},
+		{
+			"id": "2a01c24d-e39d-4efe-8dc8-caddc62680d9",
+			"title": "Calculer une intégrale à partir de l'aire d'une figure : cas 2",
+			"fichier": "tspe-objectifs-integrales-aire/O1b-figure-a-decouper.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-475"]
+		},
+		{
+			"id": "76565bc6-eb4c-432f-b371-0fd47507c1f6",
+			"title": "Calculer une intégrale quand la fonction change de signe : cas 1",
+			"fichier": "tspe-objectifs-integrales-aire/O2a-deux-triangles.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-479"]
+		},
+		{
+			"id": "5cde8be1-5b2b-4a26-92fc-7ebefd4eb141",
+			"title": "Calculer une intégrale quand la fonction change de signe : cas 2",
+			"fichier": "tspe-objectifs-integrales-aire/O2b-aires-donnees.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-479"]
+		},
+		{
+			"id": "ceef1f2a-35ed-4bfc-8d3b-939261cc1599",
+			"title": "Estimer une intégrale avec un quadrillage : cas 1",
+			"fichier": "tspe-objectifs-integrales-aire/O3a-carreau-unite.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-485"]
+		},
+		{
+			"id": "912a0792-1e83-4339-b0a4-afac89e19a9c",
+			"title": "Estimer une intégrale avec un quadrillage : cas 2",
+			"fichier": "tspe-objectifs-integrales-aire/O3b-autre-carreau.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-485"]
+		},
+		{
+			"id": "b5923d5d-9b69-4d19-a878-01e1b6862fdd",
+			"title": "Trouver le signe d'une intégrale : cas 1",
+			"fichier": "tspe-objectifs-integrales-aire/O4a-signe-constant.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "positivité et inégalités",
+			"points": ["TSPE-481"]
+		},
+		{
+			"id": "2e59aaf9-4323-4acc-9613-09c825f8e17a",
+			"title": "Trouver le signe d'une intégrale : cas 2",
+			"fichier": "tspe-objectifs-integrales-aire/O4b-bornes-decroissantes.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "positivité et inégalités",
+			"points": ["TSPE-481"]
+		},
+		{
+			"id": "94df82e3-42b0-424d-a03f-ac6aa2c093a6",
+			"title": "Trouver le signe d'une intégrale : cas 3",
+			"fichier": "tspe-objectifs-integrales-aire/O4c-courbe.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "positivité et inégalités",
+			"points": ["TSPE-481"]
+		},
+		{
+			"id": "3edad84f-9850-44aa-9365-e66f6da9e614",
+			"title": "Calculer l'intégrale d'un polynôme : cas 1",
+			"fichier": "tspe-objectifs-integrales-primitive/O5a-polynome.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TSPE-487"]
+		},
+		{
+			"id": "87f801c1-9fa5-46e9-879a-791a727be175",
+			"title": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 1",
+			"fichier": "tspe-objectifs-integrales-primitive/O6a-un-sur-x.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TSPE-487"]
+		},
+		{
+			"id": "fd37d5ee-4afe-4e24-9fa5-003a73f96b73",
+			"title": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 2",
+			"fichier": "tspe-objectifs-integrales-primitive/O6b-un-sur-x-puissance-n.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TSPE-487"]
+		},
+		{
+			"id": "b9cbbce0-282e-4cda-b017-10e7d9cf12d0",
+			"title": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 3",
+			"fichier": "tspe-objectifs-integrales-primitive/O6c-un-sur-racine-de-x.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TSPE-487"]
+		},
+		{
+			"id": "83c9a816-e45c-499a-849b-329d146e19e7",
+			"title": "Calculer une intégrale avec eˣ, sin x ou cos x : cas 1",
+			"fichier": "tspe-objectifs-integrales-primitive/O7a-exponentielle.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TSPE-487"]
+		},
+		{
+			"id": "cdd35d07-f120-4004-9de3-2dc8667b6350",
+			"title": "Calculer une intégrale avec eˣ, sin x ou cos x : cas 2",
+			"fichier": "tspe-objectifs-integrales-primitive/O7b-sinus-et-cosinus.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TSPE-487"]
+		},
+		{
+			"id": "1f41cc57-38f4-4dd7-9526-68e7949f4391",
+			"title": "Calculer l'intégrale d'une fonction composée : cas 1",
+			"fichier": "tspe-objectifs-integrales-primitive/O8a-u-prime-exp-u.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TSPE-487"]
+		},
+		{
+			"id": "e1633c5c-69e2-448c-a272-818f2eee8339",
+			"title": "Calculer l'intégrale d'une fonction composée : cas 2",
+			"fichier": "tspe-objectifs-integrales-primitive/O8b-u-prime-sur-u.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TSPE-487"]
+		},
+		{
+			"id": "20479006-19c7-43e8-80d7-2222dbcb6b3f",
+			"title": "Calculer l'intégrale d'une fonction composée : cas 3",
+			"fichier": "tspe-objectifs-integrales-primitive/O8c-puissances-de-u.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "par une primitive",
+			"points": ["TSPE-487"]
+		},
+		{
+			"id": "7bfdd9a1-49dd-47a7-a3bc-d8219671e124",
+			"title": "Calculer une intégrale à partir d'autres intervalles : cas 1",
+			"fichier": "tspe-objectifs-integrales-proprietes/O10a-soustraction.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "relation de Chasles",
+			"points": ["TSPE-482"]
+		},
+		{
+			"id": "1b6f0219-b883-41f6-b01a-24be15febbbe",
+			"title": "Calculer une intégrale à partir d'autres intervalles : cas 2",
+			"fichier": "tspe-objectifs-integrales-proprietes/O10b-bornes-inversees.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "relation de Chasles",
+			"points": ["TSPE-482"]
+		},
+		{
+			"id": "a54f0df0-b5a8-429b-9d4c-0c7612109ed3",
+			"title": "Trouver la dérivée d'une fonction définie par une intégrale : cas 1",
+			"fichier": "tspe-objectifs-integrales-proprietes/O11a-derivee.json",
+			"branche": "Intégration",
+			"notion": "Fonction intégrale",
+			"sousNotion": "dérivée d'une fonction intégrale",
+			"points": ["TSPE-476"]
+		},
+		{
+			"id": "cc0ac9ae-dcc4-43de-a5a6-1a8800ce768e",
+			"title": "Trouver les variations d'une fonction définie par une intégrale : cas 1",
+			"fichier": "tspe-objectifs-integrales-proprietes/O12a-expression.json",
+			"branche": "Intégration",
+			"notion": "Fonction intégrale",
+			"sousNotion": "dérivée d'une fonction intégrale",
+			"points": ["TSPE-476"]
+		},
+		{
+			"id": "b3dd9a6d-a99f-43cd-bf95-d22c7dd97fc9",
+			"title": "Trouver les variations d'une fonction définie par une intégrale : cas 2",
+			"fichier": "tspe-objectifs-integrales-proprietes/O12b-courbe.json",
+			"branche": "Intégration",
+			"notion": "Fonction intégrale",
+			"sousNotion": "dérivée d'une fonction intégrale",
+			"points": ["TSPE-476"]
+		},
+		{
+			"id": "244c86a7-1e09-479c-8ca0-188169f6efa5",
+			"title": "Calculer l'intégrale d'une somme de fonctions : cas 1",
+			"fichier": "tspe-objectifs-integrales-proprietes/O9a-combinaison.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "linéarité",
+			"points": ["TSPE-480"]
+		},
+		{
+			"id": "aa0ff5f7-2c8c-4efa-9b89-a776a57c860e",
+			"title": "Calculer l'intégrale d'une somme de fonctions : cas 2",
+			"fichier": "tspe-objectifs-integrales-proprietes/O9b-avec-une-constante.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "linéarité",
+			"points": ["TSPE-480"]
+		},
+		{
+			"id": "8a3d462e-1f2d-4205-88d6-b0827c2cd19f",
+			"title": "Choisir entre une primitive directe et une intégration par parties : cas 1",
+			"fichier": "tspe-objectifs-integrales-produit/O13a-par-parties.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-488"]
+		},
+		{
+			"id": "cc8884f9-2eaa-4eba-b82b-8425d14d7065",
+			"title": "Choisir entre une primitive directe et une intégration par parties : cas 2",
+			"fichier": "tspe-objectifs-integrales-produit/O13b-primitive-directe.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-488"]
+		},
+		{
+			"id": "8eaa8672-61d9-4377-8644-eb4a3a26575e",
+			"title": "Choisir u et v′ pour une intégration par parties : cas 1",
+			"fichier": "tspe-objectifs-integrales-produit/O14a-polynome-fois-exp-ou-trigo.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-488"]
+		},
+		{
+			"id": "3f7d1cc2-21ad-474f-a823-35994b8964b5",
+			"title": "Choisir u et v′ pour une intégration par parties : cas 2",
+			"fichier": "tspe-objectifs-integrales-produit/O14b-avec-ln.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-488"]
+		},
+		{
+			"id": "3ea87cc2-648b-436b-98bb-9b24dc679f54",
+			"title": "Calculer l'intégrale d'un produit comme xeˣ ou x cos x : cas 1",
+			"fichier": "tspe-objectifs-integrales-produit/O15a-fois-une-exponentielle.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-488"]
+		},
+		{
+			"id": "87f03c5c-4834-440c-9742-010ec5931223",
+			"title": "Calculer l'intégrale d'un produit comme xeˣ ou x cos x : cas 2",
+			"fichier": "tspe-objectifs-integrales-produit/O15b-fois-cos-ou-sin.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-488"]
+		},
+		{
+			"id": "5cde6688-0545-49a1-85f7-be1a0b708d83",
+			"title": "Calculer l'intégrale d'une fonction qui contient ln x : cas 1",
+			"fichier": "tspe-objectifs-integrales-produit/O16a-ln-seul.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-488"]
+		},
+		{
+			"id": "e745707b-97d8-4853-b97c-ca14295ef211",
+			"title": "Calculer l'intégrale d'une fonction qui contient ln x : cas 2",
+			"fichier": "tspe-objectifs-integrales-produit/O16b-puissance-fois-ln.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "intégration par parties",
+			"points": ["TSPE-488"]
+		},
+		{
+			"id": "ce7c544c-5362-4f16-8d7e-060d7153a56b",
+			"title": "Comparer deux intégrales : cas 1",
+			"fichier": "tspe-objectifs-integrales-suites/O17a-bornes-croissantes.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "positivité et inégalités",
+			"points": ["TSPE-481"]
+		},
+		{
+			"id": "3c38b445-d674-4193-a54d-ec8aa5fad2b5",
+			"title": "Comparer deux intégrales : cas 2",
+			"fichier": "tspe-objectifs-integrales-suites/O17b-bornes-decroissantes.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "positivité et inégalités",
+			"points": ["TSPE-481"]
+		},
+		{
+			"id": "df513cae-433a-48fb-bf14-75ab5421daaf",
+			"title": "Encadrer une intégrale : cas 1",
+			"fichier": "tspe-objectifs-integrales-suites/O18a-encadrement-donne.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-608"]
+		},
+		{
+			"id": "54554fef-b0b3-4487-9c87-5606fe73f2f3",
+			"title": "Encadrer une intégrale : cas 2",
+			"fichier": "tspe-objectifs-integrales-suites/O18b-fonction-monotone.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-608"]
+		},
+		{
+			"id": "a908109d-dc1e-4f6b-8ab6-5338bc2563cb",
+			"title": "Majorer ou minorer une intégrale : cas 1",
+			"fichier": "tspe-objectifs-integrales-suites/O19a-inegalite-donnee.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "positivité et inégalités",
+			"points": ["TSPE-489"]
+		},
+		{
+			"id": "8e612fa3-1cd6-4285-9c0c-63aa79055790",
+			"title": "Majorer ou minorer une intégrale : cas 2",
+			"fichier": "tspe-objectifs-integrales-suites/O19b-facteur-a-encadrer.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "positivité et inégalités",
+			"points": ["TSPE-489"]
+		},
+		{
+			"id": "738486df-af69-4a77-a282-8886bfbc2b3e",
+			"title": "Trouver le sens de variation d'une suite d'intégrales : cas 1",
+			"fichier": "tspe-objectifs-integrales-suites/O20a-n-dans-la-fonction.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "suites d'intégrales",
+			"points": ["TSPE-491"]
+		},
+		{
+			"id": "07c8d2a8-eeed-4033-9676-091b42a9f3c0",
+			"title": "Trouver le sens de variation d'une suite d'intégrales : cas 2",
+			"fichier": "tspe-objectifs-integrales-suites/O20b-n-dans-une-borne.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "suites d'intégrales",
+			"points": ["TSPE-491"]
+		},
+		{
+			"id": "1da062d9-0564-4237-998a-301ca2172d14",
+			"title": "Trouver la limite d'une suite d'intégrales : cas 1",
+			"fichier": "tspe-objectifs-integrales-suites/O21a-encadrement.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "suites d'intégrales",
+			"points": ["TSPE-491"]
+		},
+		{
+			"id": "11be2a93-e573-4d79-a6f0-264e5fe2f6c6",
+			"title": "Trouver la limite d'une suite d'intégrales : cas 2",
+			"fichier": "tspe-objectifs-integrales-suites/O21b-calcul-direct.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "suites d'intégrales",
+			"points": ["TSPE-491"]
+		},
+		{
+			"id": "f1a52b5f-c7f2-49d5-bb1b-ac0e12f31431",
+			"title": "Trouver une relation entre deux termes d'une suite d'intégrales : cas 1",
+			"fichier": "tspe-objectifs-integrales-suites/O22a-par-parties.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "suites d'intégrales",
+			"points": ["TSPE-491"]
+		},
+		{
+			"id": "3f16326d-6328-400d-b7a7-039492389449",
+			"title": "Trouver une relation entre deux termes d'une suite d'intégrales : cas 2",
+			"fichier": "tspe-objectifs-integrales-suites/O22b-somme.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "suites d'intégrales",
+			"points": ["TSPE-491"]
+		},
+		{
+			"id": "dc618d28-4223-4f63-870e-1058d673ff1b",
+			"title": "Calculer un terme d'une suite d'intégrales : cas 1",
+			"fichier": "tspe-objectifs-integrales-suites/O23a-terme-par-recurrence.json",
+			"branche": "Intégration",
+			"notion": "Calcul d'intégrales",
+			"sousNotion": "suites d'intégrales",
+			"points": ["TSPE-491"]
+		},
+		{
+			"id": "b1a03164-7d4c-461e-8acf-b12e3477dc3c",
+			"title": "Écrire une aire avec des intégrales : cas 1",
+			"fichier": "tspe-objectifs-integrales-domaines/O24a-courbe-et-axe.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-475"]
+		},
+		{
+			"id": "1a23a1c7-c09b-4c26-98b4-e038f43cab01",
+			"title": "Écrire une aire avec des intégrales : cas 2",
+			"fichier": "tspe-objectifs-integrales-domaines/O24b-deux-courbes.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-475"]
+		},
+		{
+			"id": "7f325b8d-7588-4d3c-af39-87b2fd049ff3",
+			"title": "Calculer l'aire entre une courbe et l'axe des abscisses : cas 1",
+			"fichier": "tspe-objectifs-integrales-domaines/O25a-signe.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-479"]
+		},
+		{
+			"id": "681b0b6a-7860-40a1-a65e-d7f8f0929538",
+			"title": "Calculer l'aire entre une courbe et l'axe des abscisses : cas 2",
+			"fichier": "tspe-objectifs-integrales-domaines/O25b-en-cm2.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire algébrique",
+			"points": ["TSPE-479"]
+		},
+		{
+			"id": "82cc2740-bedf-4338-93c0-8ceeedcb0030",
+			"title": "Calculer l'aire entre deux courbes : cas 1",
+			"fichier": "tspe-objectifs-integrales-domaines/O26a-position-donnee.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire entre deux courbes",
+			"points": ["TSPE-490"]
+		},
+		{
+			"id": "5aaf3add-9b04-4b09-bc0e-fcf4b1c3c78d",
+			"title": "Calculer l'aire entre deux courbes sans figure : cas 1",
+			"fichier": "tspe-objectifs-integrales-domaines/O27a-domaine-ferme.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire entre deux courbes",
+			"points": ["TSPE-490"]
+		},
+		{
+			"id": "eb859e56-fbb4-4bb5-8ffd-cc67011e976f",
+			"title": "Calculer l'aire entre deux courbes sans figure : cas 2",
+			"fichier": "tspe-objectifs-integrales-domaines/O27b-courbes-qui-se-croisent.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": "aire entre deux courbes",
+			"points": ["TSPE-490"]
+		},
+		{
+			"id": "809475a2-9f2e-4cd4-992b-db2922673a8b",
+			"title": "Calculer la valeur moyenne d'une fonction : cas 1",
+			"fichier": "tspe-objectifs-integrales-moyenne/O28a-borne-non-nulle.json",
+			"branche": "Intégration",
+			"notion": "Valeur moyenne",
+			"sousNotion": null,
+			"points": ["TSPE-483"]
+		},
+		{
+			"id": "3ee56c96-e3c3-44ce-a21d-2bff4f0bffa4",
+			"title": "Estimer graphiquement une valeur moyenne : cas 1",
+			"fichier": "tspe-objectifs-integrales-moyenne/O29a-courbe.json",
+			"branche": "Intégration",
+			"notion": "Valeur moyenne",
+			"sousNotion": null,
+			"points": ["TSPE-486"]
+		},
+		{
+			"id": "577feaad-78cc-46c5-869f-a721ac42b282",
+			"title": "Encadrer une valeur moyenne : cas 1",
+			"fichier": "tspe-objectifs-integrales-moyenne/O30a-monotone.json",
+			"branche": "Intégration",
+			"notion": "Valeur moyenne",
+			"sousNotion": null,
+			"points": ["TSPE-609"]
+		},
+		{
+			"id": "0793afad-5aac-464b-a94a-1b5a8fed7e09",
+			"title": "Encadrer une valeur moyenne : cas 2",
+			"fichier": "tspe-objectifs-integrales-moyenne/O30b-non-monotone.json",
+			"branche": "Intégration",
+			"notion": "Valeur moyenne",
+			"sousNotion": null,
+			"points": ["TSPE-609"]
+		},
+		{
+			"id": "99b5f784-ec2c-41aa-a3d2-c955ee0fbd14",
+			"title": "Calculer une grandeur avec une intégrale : cas 1",
+			"fichier": "tspe-objectifs-integrales-moyenne/O31a-quantite-accumulee.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": null,
+			"points": ["TSPE-492"]
+		},
+		{
+			"id": "0e4c6696-3369-4a3d-b5bf-c61e9ce5bbc2",
+			"title": "Calculer une grandeur avec une intégrale : cas 2",
+			"fichier": "tspe-objectifs-integrales-moyenne/O31b-quantite-finale.json",
+			"branche": "Intégration",
+			"notion": "Intégrale et aire",
+			"sousNotion": null,
+			"points": ["TSPE-492"]
+		},
+		{
+			"id": "5ea93b9e-a912-4286-a7b5-8ac58023653d",
+			"title": "Calculer une grandeur moyenne : cas 1",
+			"fichier": "tspe-objectifs-integrales-moyenne/O32a-entre-deux-instants.json",
+			"branche": "Intégration",
+			"notion": "Valeur moyenne",
+			"sousNotion": null,
+			"points": ["TSPE-493"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
