@@ -1,0 +1,221 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-466"
+	},
+	"title": "Trouver la solution de y′ = ay + b avec une condition : cas 2",
+	"description": "Condition ailleurs qu'en 0.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*m;+}}$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f({{t}})={{y}}$ est définie par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "t",
+					"expression": "1|2|-1"
+				},
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["y != m", "y != -m", "abs(y-m) != 1", "abs(y+m) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y-m}}\\mathrm{e}^{ {{a}}x{{eval:-(a)*t;+}} }{{m;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y-m}}\\mathrm{e}^{ {{a}}x }{{m;+}}",
+							"label": "Condition prise en 0",
+							"message": "La condition est donnée en ${{t}}$, pas en $0$ : l'exponentielle n'y vaut pas $1$."
+						},
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{a}}x{{eval:-(a)*t;+}} }{{m;+}}",
+							"label": "C mal calculé",
+							"message": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, solution constante comprise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }{{m;+}}$.",
+					"$f({{t}})=C\\mathrm{e}^{ {{eval:(a)*t}} }{{m;+}}={{y}}$, donc $C={{eval:y-m}}\\mathrm{e}^{ {{eval:-(a)*t}} }$.",
+					"$f(x)={{eval:y-m}}\\mathrm{e}^{ {{a}}x{{eval:-(a)*t;+}} }{{m;+}}$."
+				]
+			},
+			"hint": "Écris d'abord toutes les solutions, solution constante comprise. Trouve ensuite $C$ avec la condition."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f({{t}})={{y}}$ est définie par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "1|2|-1"
+				},
+				{
+					"name": "m",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "y",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["y != m", "y != -m", "abs(y-m) != 1", "abs(y+m) != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:y-m}}\\mathrm{e}^{ {{eval:-a}}x{{eval:-(-a)*t;+}} }{{m;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:y-m}}\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}",
+							"label": "Condition prise en 0",
+							"message": "La condition est donnée en ${{t}}$, pas en $0$ : l'exponentielle n'y vaut pas $1$."
+						},
+						{
+							"answer": "{{y}}\\mathrm{e}^{ {{eval:-a}}x{{eval:-(-a)*t;+}} }{{m;+}}",
+							"label": "C mal calculé",
+							"message": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, solution constante comprise."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}y{{eval:a*m;+}}$. Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$.",
+					"$f({{t}})=C\\mathrm{e}^{ {{eval:(-a)*t}} }{{m;+}}={{y}}$, donc $C={{eval:y-m}}\\mathrm{e}^{ {{eval:-(-a)*t}} }$.",
+					"$f(x)={{eval:y-m}}\\mathrm{e}^{ {{eval:-a}}x{{eval:-(-a)*t;+}} }{{m;+}}$."
+				]
+			},
+			"hint": "Écris d'abord toutes les solutions, solution constante comprise. Trouve ensuite $C$ avec la condition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"y": "7",
+				"t": "1"
+			},
+			"answers": ["4\\mathrm{e}^{ 2x-2 }+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition prise en 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"y": "7",
+				"t": "1"
+			},
+			"answers": ["4\\mathrm{e}^{ 2x }+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est donnée en $1$, pas en $0$ : l'exponentielle n'y vaut pas $1$."
+			}
+		},
+		{
+			"description": "C mal calculé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"y": "7",
+				"t": "1"
+			},
+			"answers": ["7\\mathrm{e}^{ 2x-2 }+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, solution constante comprise."
+			}
+		},
+		{
+			"description": "deux exponentielles",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"m": "3",
+				"y": "7",
+				"t": "1"
+			},
+			"answers": ["4\\mathrm{e}^{ -2 }\\mathrm{e}^{ 2x }+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"y": "-5",
+				"t": "1"
+			},
+			"answers": ["-7\\mathrm{e}^{ -3x+3 }+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition prise en 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"y": "-5",
+				"t": "1"
+			},
+			"answers": ["-7\\mathrm{e}^{ -3x }+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La condition est donnée en $1$, pas en $0$ : l'exponentielle n'y vaut pas $1$."
+			}
+		},
+		{
+			"description": "C mal calculé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"y": "-5",
+				"t": "1"
+			},
+			"answers": ["-5\\mathrm{e}^{ -3x+3 }+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante $C$ n'est pas la valeur imposée : remplace $x$ dans **toute** l'expression, solution constante comprise."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

@@ -1,0 +1,113 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > Généralités > allure des courbes",
+		"point": "TSPE-465"
+	},
+	"title": "Retrouver une équation différentielle à partir d'une courbe : cas 1",
+	"description": "Équation y′ = ay, tangente en 0 donnée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe de la fonction $f$, solution sur $\\mathbb{R}$ de l'une des équations différentielles proposées, et sa tangente au point $A$ d'abscisse $0$. Les nombres à lire sont entiers.\n\n```courbe\nx: -4 ; 4\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{y}}*exp({{a}}*x)   bleu   nom=C_f\npoints: A(0;{{y}})\ntangente: f ; 0\ntaille: moyenne\ndescription: Courbe {{if:a*y>0|croissante|décroissante}} qui passe par A(0 ; {{y}}), avec sa tangente en A, de pente {{eval:a*y}}.\n```\n\nDe quelle équation $f$ est-elle solution ?\n\n```choix\n- $y'={{if:a==1||{{if:a==-1|-|{{eval:a}}}}}}y$\n- $y'={{if:-a==1||{{if:-a==-1|-|{{eval:-a}}}}}}y$\n- $y'={{if:a*y==1||{{if:a*y==-1|-|{{eval:a*y}}}}}}y$\n- $y'={{if:-a*y==1||{{if:-a*y==-1|-|{{eval:-a*y}}}}}}y$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|2|-1|-2"
+				},
+				{
+					"name": "y",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "$f'(0)$ et $f(0)$ se lisent sur la figure : vérifie le signe de leur quotient."
+						},
+						{
+							"answer": "2",
+							"label": "Pente prise pour a",
+							"message": "${{eval:a*y}}$ est la pente de la tangente, donc $f'(0)$. Or $f'(0)=a\\times f(0)$."
+						},
+						{
+							"answer": "3",
+							"label": "Pente prise pour a, signe",
+							"message": "La pente de la tangente est $f'(0)$. Or $f'(0)=a\\times f(0)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit $f(0)={{y}}$, et $f'(0)={{eval:a*y}}$, pente de la tangente.",
+					"Si $y'=ay$, alors $f'(0)=a\\times f(0)$, donc $a=\\dfrac{ {{eval:a*y}} }{ {{y}} }={{a}}$."
+				]
+			},
+			"hint": "Lis $f(0)$, puis $f'(0)$ : c'est la pente de la tangente. L'équation donne $f'(0)=a\\times f(0)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"y": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"y": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f'\\left( 0 \\right)$ et $f\\left( 0 \\right)$ se lisent sur la figure : vérifie le signe de leur quotient."
+			}
+		},
+		{
+			"description": "Pente prise pour a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"y": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$6$ est la pente de la tangente, donc $f'\\left( 0 \\right)$. Or $f'(0)=a\\times f(0)$."
+			}
+		},
+		{
+			"description": "Pente prise pour a, signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"y": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La pente de la tangente est $f'\\left( 0 \\right)$. Or $f'(0)=a\\times f(0)$."
+			}
+		}
+	]
+}

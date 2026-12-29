@@ -1,0 +1,281 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > forme (v′∘u)×u′",
+		"point": "TSPE-468"
+	},
+	"title": "Trouver une primitive de la forme u′/u ou u′/√u : cas 1",
+	"description": "Forme u′/u, facteur à ajuster.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ x }{ x^2+{{m}} }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{2}\\ln(x^2+{{m}})",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ x }{ x^2+{{m}} }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2+{{m}}$, $u'(x)=2x$. Une primitive de $\\dfrac{u'}{u}$, avec $u>0$, est $\\ln u$ : on ajuste le facteur constant.",
+					"$F(x)=\\dfrac{1}{2}\\ln(x^2+{{m}})$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{u}$ : si $u>0$, une primitive est $\\ln u$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{k}}\\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\ln\\left(\\mathrm{e}^{ x }+{{m}}\\right)",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ {{k}}\\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=\\mathrm{e}^{ x }+{{m}}$, $u'(x)=\\mathrm{e}^{ x }$. Une primitive de $\\dfrac{u'}{u}$, avec $u>0$, est $\\ln u$ : on ajuste le facteur constant.",
+					"$F(x)={{k}}\\ln\\left(\\mathrm{e}^{ x }+{{m}}\\right)$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{u}$ : si $u>0$, une primitive est $\\ln u$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{1}{ {{a}}x{{b;+}} }$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{ {{a}} }\\ln({{a}}x{{b;+}})",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{1}{ {{a}}x{{b;+}} }",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)={{a}}x{{b;+}}$, $u'(x)={{a}}$. Une primitive de $\\dfrac{u'}{u}$, avec $u>0$, est $\\ln u$ : on ajuste le facteur constant.",
+					"$F(x)=\\dfrac{1}{ {{a}} }\\ln({{a}}x{{b;+}})$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{u}$ : si $u>0$, une primitive est $\\ln u$. Ajuste ensuite le facteur constant."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ 2x+{{p}} }{ x^2+{{p}}x+{{q}} }$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\ln(x^2+{{p}}x+{{q}})",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ 2x+{{p}} }{ x^2+{{p}}x+{{q}} }",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $u(x)=x^2+{{p}}x+{{q}}$, $u'(x)=2x+{{p}}$. Une primitive de $\\dfrac{u'}{u}$, avec $u>0$, est $\\ln u$.",
+					"$F(x)=\\ln(x^2+{{p}}x+{{q}})$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Reconnais $\\dfrac{u'}{u}$ : si $u>0$, une primitive est $\\ln u$. Ajuste ensuite le facteur constant."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\dfrac{1}{2}\\ln(x^2+3)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\ln(x^2+3)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["2\\ln(x^2+3)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient des primitives",
+			"variationIndex": 0,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["\\frac{x^2}{2}\\ln(x^2+3)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["3\\ln\\left(\\mathrm{e}^{ x }+2\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "facteur oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["\\ln(\\mathrm{e}^{ x }+2)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un sur u",
+			"variationIndex": 1,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["-\\frac{3}{\\mathrm{e}^{ x }+2}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{1}{ 2 }\\ln(2x+5)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\ln(2x+5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["2\\ln(2x+5)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["\\ln(x^2+3x+1)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "un sur u",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["-\\frac{1}{x^2+3x+1}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient des primitives",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["\\frac{x^2+3x}{\\frac{x^3}{3}+x}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

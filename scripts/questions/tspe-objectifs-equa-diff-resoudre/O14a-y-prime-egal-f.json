@@ -1,0 +1,312 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f",
+		"point": "TSPE-461"
+	},
+	"title": "Résoudre une équation différentielle y′ = f : cas 1",
+	"description": "y′ = f, toutes les solutions.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{eval:3*a}}x^2{{eval:2*b;+}}x{{c;+}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x^3{{b;+}}x^2{{c;+}}x+C",
+					"answerKind": "solution-ed",
+					"equation": "y'={{eval:3*a}}x^2{{eval:2*b;+}}x{{c;+}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les primitives de la fonction $x\\mapsto {{eval:3*a}}x^2{{eval:2*b;+}}x{{c;+}}$.",
+					"$f(x)={{a}}x^3{{b;+}}x^2{{c;+}}x+C$."
+				]
+			},
+			"hint": "Résoudre $y'=f$, c'est trouver **toutes** les primitives de $f$ : n'oublie pas la constante."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=\\dfrac{ {{a}} }{x}{{b;+}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\left]0\\,;+\\infty\\right[$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\ln x{{b;+}}x+C",
+					"answerKind": "solution-ed",
+					"equation": "y'=\\dfrac{ {{a}} }{x}{{b;+}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les primitives de la fonction $x\\mapsto \\dfrac{ {{a}} }{x}{{b;+}}$.",
+					"Sur $\\left]0\\,;+\\infty\\right[$, une primitive de $\\dfrac{1}{x}$ est $\\ln x$ : $f(x)={{a}}\\ln x{{b;+}}x+C$."
+				]
+			},
+			"hint": "Résoudre $y'=f$, c'est trouver **toutes** les primitives de $f$ : n'oublie pas la constante."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}\\sin x{{b;+}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}\\cos x{{b;+}}x+C",
+					"answerKind": "solution-ed",
+					"equation": "y'={{a}}\\sin x{{b;+}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les primitives de la fonction $x\\mapsto {{a}}\\sin x{{b;+}}$.",
+					"Une primitive de $\\sin$ est $-\\cos$ : $f(x)=-{{a}}\\cos x{{b;+}}x+C$."
+				]
+			},
+			"hint": "Résoudre $y'=f$, c'est trouver **toutes** les primitives de $f$ : n'oublie pas la constante."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'=\\mathrm{e}^{ {{a}}x }{{b;+}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{ {{a}} }\\mathrm{e}^{ {{a}}x }{{b;+}}x+C",
+					"answerKind": "solution-ed",
+					"equation": "y'=\\mathrm{e}^{ {{a}}x }{{b;+}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les primitives de la fonction $x\\mapsto \\mathrm{e}^{ {{a}}x }{{b;+}}$.",
+					"Une primitive de $x\\mapsto\\mathrm{e}^{ {{a}}x }$ est $x\\mapsto\\dfrac{1}{ {{a}} }\\mathrm{e}^{ {{a}}x }$ : $f(x)=\\dfrac{1}{ {{a}} }\\mathrm{e}^{ {{a}}x }{{b;+}}x+C$."
+				]
+			},
+			"hint": "Résoudre $y'=f$, c'est trouver **toutes** les primitives de $f$ : n'oublie pas la constante."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"answers": ["2x^3-3x^2+4x+C"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "constante oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"answers": ["2x^3-3x^2+4x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"answers": ["12x-6+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "sans diviser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"answers": ["6x^3-6x^2+4x+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "autre lettre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4"
+			},
+			"answers": ["2x^3-3x^2+4x+k"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["3\\ln x-2x+C"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["3\\ln x-2x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante en facteur",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-2"
+			},
+			"answers": ["C(3\\ln x-2x)"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-3\\cos x+2x+C"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["3\\cos x+2x+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "constante oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["-3\\cos x+2x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\dfrac{1}{ 2 }\\mathrm{e}^{ 2x }+3x+C"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "comme y′ = ay",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["C\\mathrm{e}^{ 2x }+3x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "u′ oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }+3x+C"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

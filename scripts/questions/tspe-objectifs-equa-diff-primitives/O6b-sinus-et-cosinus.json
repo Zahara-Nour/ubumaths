@@ -1,0 +1,211 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-605"
+	},
+	"title": "Trouver une primitive avec eˣ, sin x ou cos x : cas 2",
+	"description": "Termes en sin x et cos x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\cos x+{{b}}\\sin x$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\sin x-{{b}}\\cos x",
+					"answerKind": "primitive",
+					"integrand": "{{a}}\\cos x+{{b}}\\sin x"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $\\cos$ est $\\sin$, une primitive de $\\sin$ est $-\\cos$.",
+					"$F(x)={{a}}\\sin x-{{b}}\\cos x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$ : lis ces deux égalités à l'envers, en faisant attention au signe."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{a}}\\sin x-{{b}}\\cos x$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}\\cos x-{{b}}\\sin x",
+					"answerKind": "primitive",
+					"integrand": "{{a}}\\sin x-{{b}}\\cos x"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $\\cos$ est $\\sin$, une primitive de $\\sin$ est $-\\cos$.",
+					"$F(x)=-{{a}}\\cos x-{{b}}\\sin x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$ : lis ces deux égalités à l'envers, en faisant attention au signe."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:2*c}}x-{{a}}\\sin x$.\n\nUne primitive $F$ de $f$ sur $\\mathbb{R}$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}x^2+{{a}}\\cos x",
+					"answerKind": "primitive",
+					"integrand": "{{eval:2*c}}x-{{a}}\\sin x"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de $\\cos$ est $\\sin$, une primitive de $\\sin$ est $-\\cos$.",
+					"$F(x)={{c}}x^2+{{a}}\\cos x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "$\\sin'=\\cos$ et $\\cos'=-\\sin$ : lis ces deux égalités à l'envers, en faisant attention au signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2\\sin x-3\\cos x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe de cos",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["2\\sin x+3\\cos x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["-2\\sin x+3\\cos x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["-4\\cos x-5\\sin x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe de sin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["4\\cos x-5\\sin x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "5"
+			},
+			"answers": ["4\\cos x+5\\sin x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["2x^2+3\\cos x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["2x^2-3\\cos x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"c": "2"
+			},
+			"answers": ["4-3\\cos x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

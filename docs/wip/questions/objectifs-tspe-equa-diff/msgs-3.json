@@ -1,0 +1,5 @@
+{
+	"$xy'=2x\\ln x+2x$, mais $y+2x$ contient en plus $2$.": "$xy'=2x\\ln x+2x$, mais $y + 2 x$ contient en plus $2$.",
+	"$y'=6\\mathrm{e}^{ 2x }=2y$, et non $2xy$.": "$y'=6\\mathrm{e}^{ 2x }=2y$, et non $2 x y$.",
+	"$y'=6x$, mais $2xy=6x^3$.": "$y'=6x$, mais $2 x y = 6 x^3$."
+}

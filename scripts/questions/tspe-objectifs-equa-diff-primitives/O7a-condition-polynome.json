@@ -1,0 +1,249 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-467"
+	},
+	"title": "Trouver la primitive qui prend une valeur donnée : cas 1",
+	"description": "Polynôme, condition ailleurs qu'en 0.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:3*a}}x^2{{eval:2*b;+}}x{{c;+}}$.\n\nLa primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F({{m}})={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..3"
+				},
+				{
+					"name": "b",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "m",
+					"expression": "-1|1|2"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != a*m^3+b*m^2+c*m", "a*m^3+b*m^2+c*m != 0", "3*a*m^3+2*b*m^2+c*m != y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x^3{{b;+}}x^2{{c;+}}x{{eval:y-(a*m^3+b*m^2+c*m);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}x^3{{b;+}}x^2{{c;+}}x",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F({{m}})={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "{{a}}x^3{{b;+}}x^2{{c;+}}x{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : remplace $x$ par ${{m}}$ dans toute l'expression."
+						},
+						{
+							"answer": "{{eval:3*a}}x^3{{eval:2*b;+}}x^2{{c;+}}x{{eval:y-(3*a*m^3+2*b*m^2+c*m);+}}",
+							"label": "Exposant augmenté sans diviser",
+							"message": "Il faut aussi diviser par le nouvel exposant : dérive ton résultat pour vérifier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto {{a}}x^3{{b;+}}x^2{{c;+}}x+k$, avec $k$ constante.",
+					"$F({{m}})={{eval:a*m^3+b*m^2+c*m}}+k={{y}}$, donc $k={{eval:y-(a*m^3+b*m^2+c*m)}}$.",
+					"$F(x)={{a}}x^3{{b;+}}x^2{{c;+}}x{{eval:y-(a*m^3+b*m^2+c*m);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:4*a}}x^3{{c;+}}$.\n\nLa primitive $F$ de $f$ sur $\\mathbb{R}$ telle que $F({{m}})={{y}}$ est définie par :\n\n$F(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "-1|1"
+				},
+				{
+					"name": "y",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["y != a*m^4+c*m", "a*m^4+c*m != 0", "4*a*m^4+c*m != y"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}x^4{{c;+}}x{{eval:y-(a*m^4+c*m);+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}x^4{{c;+}}x",
+							"label": "Condition oubliée",
+							"message": "Tu as oublié la condition $F({{m}})={{y}}$ : il manque une constante."
+						},
+						{
+							"answer": "{{a}}x^4{{c;+}}x{{y;+}}",
+							"label": "Constante = valeur imposée",
+							"message": "La constante n'est pas la valeur imposée : remplace $x$ par ${{m}}$ dans toute l'expression."
+						},
+						{
+							"answer": "{{eval:4*a}}x^4{{c;+}}x{{eval:y-(4*a*m^4+c*m);+}}",
+							"label": "Exposant augmenté sans diviser",
+							"message": "Il faut aussi diviser par le nouvel exposant : dérive ton résultat pour vérifier."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les primitives de $f$ sont les fonctions $x\\mapsto {{a}}x^4{{c;+}}x+k$, avec $k$ constante.",
+					"$F({{m}})={{eval:a*m^4+c*m}}+k={{y}}$, donc $k={{eval:y-(a*m^4+c*m)}}$.",
+					"$F(x)={{a}}x^4{{c;+}}x{{eval:y-(a*m^4+c*m);+}}$."
+				]
+			},
+			"hint": "Trouve d'abord une primitive, ajoute une constante $k$, puis calcule $k$ avec la valeur donnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"m": "1",
+				"y": "5"
+			},
+			"answers": ["2x^3-3x^2+4x+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"m": "1",
+				"y": "5"
+			},
+			"answers": ["2x^3-3x^2+4x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( 1 \\right) = 5$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"m": "1",
+				"y": "5"
+			},
+			"answers": ["2x^3-3x^2+4x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : remplace $x$ par $1$ dans toute l'expression."
+			}
+		},
+		{
+			"description": "Exposant augmenté sans diviser",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"c": "4",
+				"m": "1",
+				"y": "5"
+			},
+			"answers": ["6x^3-6x^2+4x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi diviser par le nouvel exposant : dérive ton résultat pour vérifier."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"m": "-1",
+				"y": "1"
+			},
+			"answers": ["2x^4-3x-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"m": "-1",
+				"y": "1"
+			},
+			"answers": ["2x^4-3x"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la condition $F\\left( -1 \\right) = 1$ : il manque une constante."
+			}
+		},
+		{
+			"description": "Constante = valeur imposée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"m": "-1",
+				"y": "1"
+			},
+			"answers": ["2x^4-3x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La constante n'est pas la valeur imposée : remplace $x$ par $-1$ dans toute l'expression."
+			}
+		},
+		{
+			"description": "Exposant augmenté sans diviser",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"c": "-3",
+				"m": "-1",
+				"y": "1"
+			},
+			"answers": ["8x^4-3x-10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut aussi diviser par le nouvel exposant : dérive ton résultat pour vérifier."
+			}
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+	"Cette courbe passe par le point de coordonnées $(0\\,;-3)$, mais $f(0)=3$.": "Cette courbe passe par le point de coordonnées $(0\\,;-3)$, mais $f\\left( 0 \\right) = 3$.",
+	"Calcule $f'(0)$ avec l'équation : son signe donne le sens de variation, et ce n'est pas celui de cette courbe.": "Calcule $f'\\left( 0 \\right)$ avec l'équation : son signe donne le sens de variation, et ce n'est pas celui de cette courbe.",
+	"$f'(0)$ et $f(0)$ se lisent sur la figure : vérifie le signe de leur quotient.": "$f'\\left( 0 \\right)$ et $f\\left( 0 \\right)$ se lisent sur la figure : vérifie le signe de leur quotient.",
+	"$6$ est la pente de la tangente, donc $f'(0)$. Or $f'(0)=a\\times f(0)$.": "$6$ est la pente de la tangente, donc $f'\\left( 0 \\right)$. Or $f'(0)=a\\times f(0)$.",
+	"La pente de la tangente est $f'(0)$. Or $f'(0)=a\\times f(0)$.": "La pente de la tangente est $f'\\left( 0 \\right)$. Or $f'(0)=a\\times f(0)$.",
+	"Le café est plus chaud que la pièce et il refroidit : $y-20$ est positif, $y'$ doit être négative.": "Le café est plus chaud que la pièce et il refroidit : $y - 20$ est positif, $y'$ doit être négative.",
+	"Le jus est plus froid que la pièce et il se réchauffe : $y-20$ est négatif, $y'$ doit être positive.": "Le jus est plus froid que la pièce et il se réchauffe : $y - 20$ est négatif, $y'$ doit être positive.",
+	"Remplace $t$ par $0$ dans **toute** l'expression, solution constante comprise : $C+20=80$.": "Remplace $t$ par $0$ dans **toute** l'expression, solution constante comprise : $C + 20 = 80$.",
+	"Remplace $t$ par $0$ dans **toute** l'expression, solution constante comprise : $C+100=10$.": "Remplace $t$ par $0$ dans **toute** l'expression, solution constante comprise : $C + 100 = 10$.",
+	"La masse ne diminue pas à vitesse constante : exprime d'abord $y(t)$ avec une exponentielle.": "La masse ne diminue pas à vitesse constante : exprime d'abord $y \\left( t \\right)$ avec une exponentielle."
+}

@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + b",
+		"point": "TSPE-607"
+	},
+	"title": "Résoudre une équation différentielle y′ = ay + b : cas 2",
+	"description": "y′ à isoler d'abord.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*m}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}",
+					"answerKind": "solution-ed",
+					"equation": "y'+{{a}}y={{eval:a*m}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}y{{eval:a*m;+}}$. La solution constante est $x\\mapsto {{m}}$.",
+					"Les solutions de $y'={{eval:-a}}y$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{eval:-a}}x }$.",
+					"$f(x)=C\\mathrm{e}^{ {{eval:-a}}x }{{m;+}}$."
+				]
+			},
+			"hint": "Isole d'abord $y'$ pour lire $a$ et $b$ dans $y'=ay+b$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$${{p}}y'={{eval:p*a}}y{{eval:-p*a*m;+}}$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{a}}x }{{m;+}}",
+					"answerKind": "solution-ed",
+					"equation": "{{p}}y'={{eval:p*a}}y{{eval:-p*a*m;+}}",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise par ${{p}}$ : $y'={{a}}y{{eval:-a*m;+}}$. La solution constante est $x\\mapsto {{m}}$.",
+					"Les solutions de $y'={{a}}y$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }$.",
+					"$f(x)=C\\mathrm{e}^{ {{a}}x }{{m;+}}$."
+				]
+			},
+			"hint": "Isole d'abord $y'$ pour lire $a$ et $b$ dans $y'=ay+b$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'{{eval:a*m;+}}={{a}}y$$\n\nEn notant $C$ une constante réelle, les solutions de (E) sur $\\mathbb{R}$ sont les fonctions $f$ définies par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "m",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "C\\mathrm{e}^{ {{a}}x }{{m;+}}",
+					"answerKind": "solution-ed",
+					"equation": "y'{{eval:a*m;+}}={{a}}y",
+					"solutionMode": "generale"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{a}}y{{eval:-a*m;+}}$. La solution constante est $x\\mapsto {{m}}$.",
+					"Les solutions de $y'={{a}}y$ sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }$.",
+					"$f(x)=C\\mathrm{e}^{ {{a}}x }{{m;+}}$."
+				]
+			},
+			"hint": "Isole d'abord $y'$ pour lire $a$ et $b$ dans $y'=ay+b$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2"
+			},
+			"answers": ["C\\mathrm{e}^{ -3x }+2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }+2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe de la constante",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2"
+			},
+			"answers": ["C\\mathrm{e}^{ -3x }-2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"m": "-4"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }-4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "division oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"m": "-4"
+			},
+			"answers": ["C\\mathrm{e}^{ 6x }-4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe de la constante",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"a": "3",
+				"m": "-4"
+			},
+			"answers": ["C\\mathrm{e}^{ 3x }+4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "5"
+			},
+			"answers": ["C\\mathrm{e}^{ 2x }+5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe de la constante",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "5"
+			},
+			"answers": ["C\\mathrm{e}^{ 2x }-5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "signe de l'exposant",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"m": "5"
+			},
+			"answers": ["C\\mathrm{e}^{ -2x }+5"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

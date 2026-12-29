@@ -1,0 +1,209 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay",
+		"point": "TSPE-464"
+	},
+	"title": "Résoudre une équation différentielle y′ = ay : cas 3",
+	"description": "La solution qui prend une valeur donnée en 0.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f(0)={{k}}$ est définie par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\mathrm{e}^{ {{a}}x }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{a}}x }{{eval:k-1;+}}",
+							"label": "Constante ajoutée",
+							"message": "Les solutions s'écrivent $C\\mathrm{e}^{ax}$ : la constante multiplie, elle ne s'ajoute pas."
+						},
+						{
+							"answer": "{{k}}\\mathrm{e}^{ {{eval:-(a)}}x }",
+							"label": "Signe de l'exposant",
+							"message": "Vérifie le signe de $a$ dans $y'=ay$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{a}}x }",
+							"label": "Condition oubliée",
+							"message": "Cette fonction vaut $1$ en $0$, pas ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{a}}x }$.",
+					"$f(0)=C\\mathrm{e}^{0}=C={{k}}$.",
+					"$f(x)={{k}}\\mathrm{e}^{ {{a}}x }$."
+				]
+			},
+			"hint": "Écris les solutions $x\\mapsto C\\mathrm{e}^{ax}$, puis remplace $x$ par $0$ pour trouver $C$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y=0$$\n\nLa solution $f$ de (E) sur $\\mathbb{R}$ telle que $f(0)={{k}}$ est définie par :\n\n$f(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}\\mathrm{e}^{ {{eval:-a}}x }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{eval:-a}}x }{{eval:k-1;+}}",
+							"label": "Constante ajoutée",
+							"message": "Les solutions s'écrivent $C\\mathrm{e}^{ax}$ : la constante multiplie, elle ne s'ajoute pas."
+						},
+						{
+							"answer": "{{k}}\\mathrm{e}^{ {{eval:-(-a)}}x }",
+							"label": "Signe de l'exposant",
+							"message": "Vérifie le signe de $a$ dans $y'=ay$."
+						},
+						{
+							"answer": "\\mathrm{e}^{ {{eval:-a}}x }",
+							"label": "Condition oubliée",
+							"message": "Cette fonction vaut $1$ en $0$, pas ${{k}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On isole $y'$ : $y'={{eval:-a}}y$. Les solutions sont les fonctions $x\\mapsto C\\mathrm{e}^{ {{eval:-a}}x }$.",
+					"$f(0)=C\\mathrm{e}^{0}=C={{k}}$.",
+					"$f(x)={{k}}\\mathrm{e}^{ {{eval:-a}}x }$."
+				]
+			},
+			"hint": "Écris les solutions $x\\mapsto C\\mathrm{e}^{ax}$, puis remplace $x$ par $0$ pour trouver $C$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "-5"
+			},
+			"answers": ["-5\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "-5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les solutions s'écrivent $C\\mathrm{e}^{ax}$ : la constante multiplie, elle ne s'ajoute pas."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "-5"
+			},
+			"answers": ["-5\\mathrm{e}^{ -2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $a$ dans $y'=ay$."
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "-5"
+			},
+			"answers": ["\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fonction vaut $1$ en $0$, pas $-5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["4\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -3x }+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les solutions s'écrivent $C\\mathrm{e}^{ax}$ : la constante multiplie, elle ne s'ajoute pas."
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["4\\mathrm{e}^{ 3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe de $a$ dans $y'=ay$."
+			}
+		},
+		{
+			"description": "Condition oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -3x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette fonction vaut $1$ en $0$, pas $4$."
+			}
+		}
+	]
+}

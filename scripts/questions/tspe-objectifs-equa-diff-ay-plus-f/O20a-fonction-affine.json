@@ -1,0 +1,212 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + f",
+		"point": "TSPE-470"
+	},
+	"title": "Trouver une solution particulière de forme donnée : cas 1",
+	"description": "Solution affine.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:-a*p;+}}x{{eval:p-a*q;+}}$$\n\nUne fonction $g$ de la forme $g(x)=px+q$, avec $p$ et $q$ réels, est solution de (E) sur $\\mathbb{R}$. Elle est définie par :\n\n$g(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4;±"
+				},
+				{
+					"name": "p",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["p != a*q", "a*q != p", "q*a != 2*p"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}x{{q;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}x{{eval:q-p/a;+}}",
+							"label": "Dérivée oubliée",
+							"message": "Tu as remplacé $y'$ par $0$ : la dérivée de $x\\mapsto px+q$ est $p$."
+						},
+						{
+							"answer": "{{eval:-p}}x{{eval:-q;+}}",
+							"label": "Signe",
+							"message": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+						},
+						{
+							"answer": "{{p}}x{{eval:q-2*p/a;+}}",
+							"label": "Signe de la dérivée",
+							"message": "Le signe de $p$ est faux dans l'équation qui donne $q$ : $p=aq+\\ldots$, à résoudre pas à pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g'(x)=p$. On remplace : $p={{a}}(px+q){{eval:-a*p;+}}x{{eval:p-a*q;+}}$ pour tout $x$.",
+					"Les termes en $x$ : ${{a}}p{{eval:-a*p;+}}=0$, donc $p={{p}}$.",
+					"Les constantes : ${{p}}={{a}}q{{eval:p-a*q;+}}$, donc $q={{q}}$. Ainsi $g(x)={{p}}x{{q;+}}$."
+				]
+			},
+			"hint": "Calcule $g'(x)$, puis remplace $y$ par $g(x)$ et $y'$ par $g'(x)$ dans l'équation. L'égalité doit être vraie pour tout $x$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:a*p}}x{{eval:p+a*q;+}}$$\n\nUne fonction $g$ de la forme $g(x)=px+q$, avec $p$ et $q$ réels, est solution de (E) sur $\\mathbb{R}$. Elle est définie par :\n\n$g(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "p",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "q",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["p+a*q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}x{{q;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{p}}x{{eval:q+p/a;+}}",
+							"label": "Dérivée oubliée",
+							"message": "Tu as remplacé $y'$ par $0$ : la dérivée de $x\\mapsto px+q$ est $p$."
+						},
+						{
+							"answer": "{{eval:-p}}x{{eval:-q;+}}",
+							"label": "Signe",
+							"message": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g'(x)=p$. On remplace : $p+{{a}}(px+q)={{eval:a*p}}x{{eval:p+a*q;+}}$ pour tout $x$.",
+					"Les termes en $x$ : ${{a}}p={{eval:a*p}}$, donc $p={{p}}$.",
+					"Les constantes : ${{p}}+{{a}}q={{eval:p+a*q}}$, donc $q={{q}}$. Ainsi $g(x)={{p}}x{{q;+}}$."
+				]
+			},
+			"hint": "Calcule $g'(x)$, puis remplace $y$ par $g(x)$ et $y'$ par $g'(x)$ dans l'équation. L'égalité doit être vraie pour tout $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "4",
+				"q": "3"
+			},
+			"answers": ["4x+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "4",
+				"q": "3"
+			},
+			"answers": ["4x+1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé $y'$ par $0$ : la dérivée de $x\\mapsto px+q$ est $p$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "4",
+				"q": "3"
+			},
+			"answers": ["-4x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+			}
+		},
+		{
+			"description": "Signe de la dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "4",
+				"q": "3"
+			},
+			"answers": ["4x-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe de $p$ est faux dans l'équation qui donne $q$ : $p=aq+\\ldots$, à résoudre pas à pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "4",
+				"q": "3"
+			},
+			"answers": ["4x+3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dérivée oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "4",
+				"q": "3"
+			},
+			"answers": ["4x+5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as remplacé $y'$ par $0$ : la dérivée de $x\\mapsto px+q$ est $p$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"p": "4",
+				"q": "3"
+			},
+			"answers": ["-4x-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

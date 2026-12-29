@@ -1,0 +1,221 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = f > primitives des fonctions de référence",
+		"point": "TSPE-467"
+	},
+	"title": "Trouver une primitive avec 1/x, 1/xⁿ ou 1/√x : cas 1",
+	"description": "Terme en 1/x.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{ {{a}} }{x}{{eval:2*b;+}}x{{c;+}}$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\ln x{{b;+}}x^2{{c;+}}x",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{ {{a}} }{x}{{eval:2*b;+}}x{{c;+}}",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left]0\\,;+\\infty\\right[$, une primitive de $\\dfrac{1}{x}$ est $\\ln x$.",
+					"$F(x)={{a}}\\ln x{{b;+}}x^2{{c;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Sur $\\left]0\\,;+\\infty\\right[$, une primitive de $\\dfrac{1}{x}$ est $\\ln x$. Prends une primitive de chaque terme."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)={{b}}-\\dfrac{ {{a}} }{x}$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{b}}x-{{a}}\\ln x",
+					"answerKind": "primitive",
+					"integrand": "{{b}}-\\dfrac{ {{a}} }{x}",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left]0\\,;+\\infty\\right[$, une primitive de $\\dfrac{1}{x}$ est $\\ln x$.",
+					"$F(x)={{b}}x-{{a}}\\ln x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Sur $\\left]0\\,;+\\infty\\right[$, une primitive de $\\dfrac{1}{x}$ est $\\ln x$. Prends une primitive de chaque terme."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\left]0\\,;+\\infty\\right[$ par $f(x)=\\dfrac{1}{ {{k}}x }{{c;+}}$.\n\nUne primitive $F$ de $f$ sur $\\left]0\\,;+\\infty\\right[$ est définie par $F(x)=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{1}{ {{k}} }\\ln x{{c;+}}x",
+					"answerKind": "primitive",
+					"integrand": "\\dfrac{1}{ {{k}}x }{{c;+}}",
+					"interval": "]0;+\\infty["
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{ {{k}}x }=\\dfrac{1}{ {{k}} }\\times\\dfrac{1}{x}$, et une primitive de $\\dfrac{1}{x}$ est $\\ln x$.",
+					"$F(x)=\\dfrac{1}{ {{k}} }\\ln x{{c;+}}x$ convient, comme toute fonction $F+k$ avec $k$ constante."
+				]
+			},
+			"hint": "Écris $\\dfrac{1}{ {{k}}x }$ comme un nombre fois $\\dfrac{1}{x}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-5"
+			},
+			"answers": ["3\\ln x+2x^2-5x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-5"
+			},
+			"answers": ["-\\frac{3}{x^2}+4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "1/x gardé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"c": "-5"
+			},
+			"answers": ["\\frac{3}{x}+2x^2-5x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3x-4\\ln x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["3x+4\\ln x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "3"
+			},
+			"answers": ["\\frac{4}{x^2}"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["\\dfrac{1}{ 2 }\\ln x+3x"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "ln(2x)",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["\\ln(2x)+3x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "2 ln x",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"c": "3"
+			},
+			"answers": ["2\\ln x+3x"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

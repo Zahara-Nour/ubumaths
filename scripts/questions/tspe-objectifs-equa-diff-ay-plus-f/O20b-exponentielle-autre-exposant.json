@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Équations différentielles > y′ = ay + f",
+		"point": "TSPE-470"
+	},
+	"title": "Trouver une solution particulière de forme donnée : cas 2",
+	"description": "Solution de la forme Aeᵏˣ.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'={{a}}y{{eval:A*(k-a);+}}\\mathrm{e}^{ {{k}}x }$$\n\nUne fonction $g$ de la forme $g(x)=A\\mathrm{e}^{ {{k}}x }$, avec $A$ réel, est solution de (E) sur $\\mathbb{R}$. Elle est définie par :\n\n$g(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "A",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["k != a", "abs(k-a) != 1", "k != 2*a-1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{A}}\\mathrm{e}^{ {{k}}x }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-A}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Signe",
+							"message": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+						},
+						{
+							"answer": "{{eval:A*(k-a)}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Coefficient recopié",
+							"message": "Le coefficient de l'équation n'est pas $A$ : remplace $y$ et $y'$, puis résous l'équation en $A$."
+						},
+						{
+							"answer": "{{eval:A*(k-a)/(1-a)}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Facteur k oublié",
+							"message": "La dérivée de $x\\mapsto A\\mathrm{e}^{ {{k}}x }$ est $x\\mapsto{{k}}A\\mathrm{e}^{ {{k}}x }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g'(x)={{k}}A\\mathrm{e}^{ {{k}}x }$. On remplace : ${{k}}A\\mathrm{e}^{ {{k}}x }={{a}}A\\mathrm{e}^{ {{k}}x }{{eval:A*(k-a);+}}\\mathrm{e}^{ {{k}}x }$.",
+					"On divise par $\\mathrm{e}^{ {{k}}x }$, qui n'est jamais nul : ${{k}}A={{a}}A{{eval:A*(k-a);+}}$, donc $A={{A}}$.",
+					"$g(x)={{A}}\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "Calcule $g'(x)$, puis remplace $y$ par $g(x)$ et $y'$ par $g'(x)$ dans l'équation. L'égalité doit être vraie pour tout $x$."
+		},
+		{
+			"statement": "On considère l'équation différentielle (E) :\n\n$$y'+{{a}}y={{eval:A*(k+a)}}\\mathrm{e}^{ {{k}}x }$$\n\nUne fonction $g$ de la forme $g(x)=A\\mathrm{e}^{ {{k}}x }$, avec $A$ réel, est solution de (E) sur $\\mathbb{R}$. Elle est définie par :\n\n$g(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "A",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{A}}\\mathrm{e}^{ {{k}}x }",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-A}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Signe",
+							"message": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+						},
+						{
+							"answer": "{{eval:A*(k+a)}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Coefficient recopié",
+							"message": "Le coefficient de l'équation n'est pas $A$ : remplace $y$ et $y'$, puis résous l'équation en $A$."
+						},
+						{
+							"answer": "{{eval:A*(k+a)/(1+a)}}\\mathrm{e}^{ {{k}}x }",
+							"label": "Facteur k oublié",
+							"message": "La dérivée de $x\\mapsto A\\mathrm{e}^{ {{k}}x }$ est $x\\mapsto{{k}}A\\mathrm{e}^{ {{k}}x }$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g'(x)={{k}}A\\mathrm{e}^{ {{k}}x }$. On remplace : ${{k}}A\\mathrm{e}^{ {{k}}x }+{{a}}A\\mathrm{e}^{ {{k}}x }={{eval:A*(k+a)}}\\mathrm{e}^{ {{k}}x }$.",
+					"On divise par $\\mathrm{e}^{ {{k}}x }$, qui n'est jamais nul : ${{eval:k+a}}A={{eval:A*(k+a)}}$, donc $A={{A}}$.",
+					"$g(x)={{A}}\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "Calcule $g'(x)$, puis remplace $y$ par $g(x)$ et $y'$ par $g'(x)$ dans l'équation. L'égalité doit être vraie pour tout $x$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "5",
+				"A": "4"
+			},
+			"answers": ["4\\mathrm{e}^{ 5x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "5",
+				"A": "4"
+			},
+			"answers": ["-4\\mathrm{e}^{ 5x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "5",
+				"A": "4"
+			},
+			"answers": ["12\\mathrm{e}^{ 5x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de l'équation n'est pas $A$ : remplace $y$ et $y'$, puis résous l'équation en $A$."
+			}
+		},
+		{
+			"description": "Facteur k oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"k": "5",
+				"A": "4"
+			},
+			"answers": ["-12\\mathrm{e}^{ 5x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $x\\mapsto A\\mathrm{e}^{ 5x }$ est $x\\mapsto5A\\mathrm{e}^{ 5x }$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4"
+			},
+			"answers": ["4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4"
+			},
+			"answers": ["-4\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Écris l'égalité obtenue en remplaçant $y$ et $y'$, puis vérifie les signes."
+			}
+		},
+		{
+			"description": "Coefficient recopié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4"
+			},
+			"answers": ["20\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de l'équation n'est pas $A$ : remplace $y$ et $y'$, puis résous l'équation en $A$."
+			}
+		},
+		{
+			"description": "Facteur k oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"k": "2",
+				"A": "4"
+			},
+			"answers": ["5\\mathrm{e}^{ 2x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $x\\mapsto A\\mathrm{e}^{ 2x }$ est $x\\mapsto2A\\mathrm{e}^{ 2x }$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}
