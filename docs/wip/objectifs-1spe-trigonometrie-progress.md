@@ -10,13 +10,12 @@ status: étape 3, liste et paquets validés, 42 modèles à écrire
 
 - **État** : 18 objectifs et trois groupes de paquets validés (2026-12-29) ; 42 modèles neufs écrits (15 + 18 + 9),
   specs, formules, figures et simulation vertes, tous vus au format iPhone (une image par variation).
-- **Prochaine action** : 18 objectifs en prod (relus conformes le 2026-12-29, #4827). Étape 5 : avec l'accord de David, remplir
-  `seriesRemplacees` avec `2e371d7e`, `bcdb73df`, `7ee3575d`, `f837c143`, `d9b73fd1` (tous leurs modèles sont dans les objectifs),
-  les ôter de `scripts/series/chapitres/1_SPE-trigonometrie.json`, PR, puis il lance `retirer-series-remplacees.ts --publier`.
-- **En attente de David** : son accord sur le retrait de ces cinq séries.
+- **Prochaine action** : 18 objectifs en prod (#4827). Étape 5 : retrait de cinq séries accepté par David le 2026-12-29, fichiers à
+  jour ; après son lancement, vérifier en base, puis étape 6 (`objectifs-lots.md`, journal archivé).
+- **En attente de David** : `retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/1_SPE-trigonometrie.json --publier`.
 - **Pièges** : les équations cos x = a sont en Terminale (`tspe-trigo`), pas ici ; `9a57f548`, `dbd5debf`, `1044ba78`,
   `1e018c93`, `57c73be1` (série de préparation) sont de 3e.
-- **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie` à rouvrir pour l'étape 5.
+- **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie` (branche `…-retrait`), retiré au merge.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 

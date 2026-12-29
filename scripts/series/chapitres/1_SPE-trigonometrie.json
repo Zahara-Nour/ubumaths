@@ -62,30 +62,6 @@
 			]
 		},
 		{
-			"id": "2e371d7e-4cba-4f6e-93e1-b060904397d1",
-			"title": "1ère Spé · Radians et longueur d'arc · Applications",
-			"series_type": "applications",
-			"notion": "cercle et radians",
-			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
-			"group_name": "Radians et longueur d'arc",
-			"part_name": "Le cercle trigonométrique",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Convertir des degrés en radians",
-					"templateId": "4b3c1d88-c064-45da-8976-820dff5be28e",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Longueur d'un arc du cercle trigonométrique",
-					"templateId": "ac9b1868-c019-42c3-a5fe-4b2952cce654",
-					"quantity": 4,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "5e97ad9d-744c-48a0-8b6b-29af669c6234",
 			"title": "1ère Spé · Radians et longueur d'arc · Algorithmes",
 			"series_type": "algorithms",
@@ -146,42 +122,6 @@
 				{
 					"modele": "Méthode : deux réels ont-ils la même image ?",
 					"templateId": "523dd21b-6410-4b47-832b-05cbf36522e7",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "bcdb73df-18a8-4ac9-8538-c3616cc48391",
-			"title": "1ère Spé · Image d'un réel sur le cercle · Applications",
-			"series_type": "applications",
-			"notion": "cercle et radians",
-			"notion_node_id": "97e09917-2931-435f-9224-ce18d43e0fd0",
-			"group_name": "Image d'un réel sur le cercle",
-			"part_name": "Le cercle trigonométrique",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Placer un point sur le cercle trigonométrique",
-					"templateId": "558c31a7-cbf0-4f7f-b282-2ada6a64c9f3",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Lire le réel associé à un point du cercle",
-					"templateId": "aad6c700-242c-40a4-bd13-f24b016a8a59",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Ramener un réel dans ]−π ; π]",
-					"templateId": "f7194c9d-5056-4444-8a66-78205d1dde32",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Ramener un réel dans [0 ; 2π[",
-					"templateId": "6a461989-66f1-457d-9673-969e869b7dd5",
 					"quantity": 2,
 					"delay": 0
 				}
@@ -308,36 +248,6 @@
 			]
 		},
 		{
-			"id": "7ee3575d-ef0a-414d-bb10-df6f3385ab93",
-			"title": "1ère Spé · Cosinus et sinus d'un réel · Applications",
-			"series_type": "applications",
-			"notion": "cosinus et sinus d'un réel",
-			"notion_node_id": "f7e20059-daa8-400c-bab1-42c02f37f252",
-			"group_name": null,
-			"part_name": "Cosinus et sinus",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Calculer cos x connaissant sin x",
-					"templateId": "ee4e2ac6-c683-47ec-91bd-524409ef241e",
-					"quantity": 4,
-					"delay": 0
-				},
-				{
-					"modele": "Calculer sin x connaissant cos x",
-					"templateId": "7dba5a1d-305e-4cdf-aa9a-a07acfc1b4af",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Cosinus et sinus des multiples de π/2",
-					"templateId": "9e1f0575-389f-4a2a-a8cb-cc0f90f84f2e",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "2181632f-2f44-453e-af04-c8949d19d23c",
 			"title": "1ère Spé · Cosinus et sinus d'un réel · Démonstrations",
 			"series_type": "proofs",
@@ -404,60 +314,6 @@
 				{
 					"modele": "Méthode : cosinus et sinus d'un angle associé",
 					"templateId": "84885d6f-ee4c-43c0-91e7-a5ce78d05ec4",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "f837c143-7b58-4be7-b270-0a1e383a7ca0",
-			"title": "1ère Spé · Angles associés · Applications",
-			"series_type": "applications",
-			"notion": "angles associés",
-			"notion_node_id": "65d5e095-2294-414e-b869-6574028badc2",
-			"group_name": null,
-			"part_name": "Cosinus et sinus",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Cosinus et sinus d'angles associés",
-					"templateId": "679a2e3e-d034-4c9f-8c8f-5e0b6f545d1a",
-					"quantity": 5,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "d9b73fd1-ddf2-453a-9321-bddbd5fbded5",
-			"title": "1ère Spé · Trigonométrie en situation · Problèmes",
-			"series_type": "problems",
-			"notion": "Fonctions trigonométriques",
-			"notion_node_id": "26ca7245-f68b-423b-a1e3-ba8f10edb5f4",
-			"group_name": "Trigonométrie en situation",
-			"part_name": "Cosinus et sinus",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problème : la roue de vélo",
-					"templateId": "eb4f8168-8a02-4df0-9cc2-b97a1affd4ad",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : distance le long d'un méridien",
-					"templateId": "b13ea56f-fed7-42a6-a222-a17cd8ba740f",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : les aiguilles d'une horloge",
-					"templateId": "34e9cd14-6a71-4723-853d-a36e3e031e90",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : la hauteur d'une nacelle de grande roue",
-					"templateId": "1fd789e2-ce84-454d-81ee-8744c66662d5",
 					"quantity": 2,
 					"delay": 0
 				}
