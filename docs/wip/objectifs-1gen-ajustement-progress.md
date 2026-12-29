@@ -9,7 +9,7 @@ status: liste validée, paquets en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-29.
-- **Prochaine action** : après validation des paquets du groupe E, proposer ceux du groupe F.
+- **Prochaine action** : après validation des paquets du groupe F, écrire les 40 modèles neufs (étape 3), groupe par groupe.
 - **En attente de David** : validation 2, groupe par groupe.
 - **Pièges** : presque tous les modèles du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO`, et dans les
   séries de ce chapitre : ne pas les découper sur place.
@@ -172,7 +172,7 @@ Un coup de pouce à ajouter : `9bedbaf4`, `86e43598` (v1, v2), `9852d62c` (v1, v
 Un coup de pouce à ajouter : `f3cb0c7a`, `1c65d58e`. Dans aucun paquet : `7461bb44` (mélange les n° 15, 16 et 17, sans
 le cas « points dispersés »), `4f328c8c` (sa v2, trouver b, relève du n° 23).
 
-**E. La droite d'ajustement : proposé le 2026-12-29, en attente de David.** 10 à créer. `3fec6b41` mélange les n° 19, 21 et
+**E. La droite d'ajustement : validé par David le 2026-12-29**, coup de pouce compris. 10 à créer. `3fec6b41` mélange les n° 19, 21 et
 22 : il ne sert dans aucun paquet et reste publié.
 
 19. Choisir au jugé la droite qui ajuste le mieux un nuage
@@ -195,3 +195,24 @@ le cas « points dispersés »), `4f328c8c` (sa v2, trouver b, relève du n° 23
 
 Un coup de pouce à ajouter : `49fac266` (sert aussi en `T_COMP` et `1_TECHNO`). Dans aucun paquet : `b4eae937` (étapes à
 ranger, série Méthodes, qui reste), `4f328c8c`. `814ef673` : voir le n° 29.
+
+**F. Prévoir : proposé le 2026-12-29, en attente de David.** 7 à créer (40 en tout, groupes A à F).
+
+25. Estimer une valeur à l'aide d'une droite d'ajustement
+    - M'entraîner et me tester, **2 à créer** : la valeur de x est donnée ; une année est donnée, il faut trouver son rang.
+26. Déterminer quand une valeur sera atteinte ou dépassée
+    - M'entraîner : `ffabe2ce` et les deux modèles neufs ci-dessous, avec indice.
+    - Me tester, **2 à créer**, même énoncé : quantité qui augmente ; quantité qui diminue (le sens de l'inégalité change).
+27. Reconnaître une interpolation ou une extrapolation
+    - M'entraîner : `ef8ade24` et le modèle neuf ci-dessous, avec indice.
+    - Me tester, **1 à créer** : parmi quatre estimations, cocher toutes les extrapolations (avant, après, dans la plage
+      observée) ; avec deux choix seulement, une chance sur deux.
+28. Dire si une estimation est fiable
+    - M'entraîner et me tester, **1 à créer**, trois cas et mêmes choix : interpolation et nuage bien ajusté ;
+      extrapolation lointaine ; nuage mal ajusté par une droite.
+29. Déterminer un ajustement affine, puis l'utiliser pour prévoir
+    - M'entraîner et me tester : `814ef673` (droite de Mayer) et **1 à créer** (droite de coefficient donné qui passe par
+      le point moyen).
+
+Un coup de pouce à ajouter : `ef8ade24` (sert aussi en `T_COMP`). `grades` sans `1_GEN` : `ffabe2ce` (`T_COMP`). Dans aucun
+paquet : `a573d517` (mélange les n° 25 et 26), `387e71e4` (logarithme et exponentielle, hors programme de 1re générale).
