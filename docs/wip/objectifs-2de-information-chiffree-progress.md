@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
 date: 2026-12-29
-status: étape 2, paquets
+status: étape 3, modèles à écrire
 ---
 
 # Objectifs du chapitre « Mesurer une hausse ou une baisse : l'information chiffrée » (2de)
@@ -9,7 +9,7 @@ status: étape 2, paquets
 ## Reprendre ici
 
 - **État** : liste de 23 objectifs validée par David le 2026-12-29 (étape 1).
-- **Prochaine action** : paquets validés pour les groupes 1 à 4 ; proposer « Répéter un calcul avec Python ».
+- **Prochaine action** : étape 3, écrire les 44 modèles neufs (tous les paquets sont validés), un dossier par groupe.
 - **En attente de David** : rien pour l'instant.
 - **Pièges** : aucun pour l'instant.
 - **Worktree** : `../ubumaths-wt-objectifs-2de-information-chiffree`, branche `feat/objectifs-2de-information-chiffree`.
@@ -190,3 +190,16 @@ Méthodes).
 
 Écarté : `36abc642` (v4 porte sur le n° 18, le reste sur le n° 17). `8b59ca4b` et `36abc642` servent aussi à des séries de 1re
 générale : ne pas y toucher.
+
+**Répéter un calcul avec Python : validé par David le 2026-12-29.** 4 modèles à créer.
+
+22. Valeur calculée par une boucle
+    - M'entraîner : `2ffa6d80`, et les deux modèles neufs.
+    - Me tester, à créer : la boucle utilise son compteur, `range(5)` ou `range(1, 5)` ; la boucle répète une évolution
+      (`p = p * 1.1`).
+23. Écrire une boucle
+    - M'entraîner : `333c2268`, et les deux modèles neufs.
+    - Me tester, à créer (`python-a-ecrire`, première ligne et `return` donnés) : une évolution en pourcentage répétée n
+      fois ; un même montant ajouté n fois.
+
+**Total : 44 modèles à créer.** Aucun modèle de 1re repris (suites, listes, factorielles).
