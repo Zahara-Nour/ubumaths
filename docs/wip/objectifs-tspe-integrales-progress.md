@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets des groupes 1 à 4 validés, ceux du groupe 5 proposés ; ensuite le groupe 6 (étape 2).
-- **En attente de David** : la validation des paquets du groupe 5, « Inégalités et suites d'intégrales ».
+- **Prochaine action** : paquets des groupes 1 à 5 validés ; proposer ceux du groupe 6 (étape 2).
+- **En attente de David** : rien.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -203,7 +203,7 @@ questions de cours. x en borne du bas, comme ∫ de x à 3, n'est pas testé : l
 `1bd91c5b` et `fc2ea212` n'ont que la Tle spé ; repris tels quels. Un modèle se prend entier : `fc2ea212` sert donc à
 l'entraînement de 15 et de 16, avec les deux familles mêlées. Écarté : `b4554528`, questions de cours sur la formule.
 
-**Inégalités et suites d'intégrales : proposé le 2026-12-29, à valider.** 13 modèles à créer, 46 en tout.
+**Inégalités et suites d'intégrales : validé par David le 2026-12-29.** 13 modèles à créer, 46 en tout.
 
 17. Comparer deux intégrales
     - M'entraîner : `74da1cd6` (sa v1 ; les autres portent sur le signe) ; et les deux modèles neufs de « Me tester ».
