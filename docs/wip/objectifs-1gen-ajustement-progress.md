@@ -14,12 +14,14 @@ status: modèles écrits, à créer en prod puis à relire
   aucune variation sans coup de pouce.
 - **Fait** : les 40 brouillons créés en prod par David le 2026-12-29, ids commités ; migration de rangement
   `20261229171153` générée.
-- **Prochaine action** : PR de rangement mergée → `db:migrate`, vérifier en prod, donner à David les adresses de relecture
-  dans `/dev/modeles` (validation 3). Puis il publie, et on écrit `scripts/objectifs/chapitres/1_GEN-ajustement.json`.
+- **Mergé** : rangement (PR #4843), `security-auditor` sans finding bloquant ; `20261229171153` PAS encore en prod.
+- **Prochaine action** : au oui de David, relister, `pnpm db:migrate --include-all`, vérifier en prod, puis donner les
+  adresses de relecture dans `/dev/modeles` (validation 3). Ensuite il publie, et on simule le fichier des objectifs.
 - **Déjà prêt** : `scripts/objectifs/chapitres/1_GEN-ajustement.json` (29 objectifs, simulé : seuls refus, les 40 brouillons).
 - **À demander à la validation 4** : le fichier retire les 8 séries « Applications ». Les 2 séries « Problèmes » (Comparer
   deux groupes ; Interpoler, extrapoler) ne contiennent que des modèles repris par les objectifs : les retirer aussi ?
-- **En attente de David** : rien avant la relecture.
+- **En attente de David** : son oui pour pousser aussi `20261229155013` (`ecarts-fin-de-serie-mathoux`, qui attend le même
+  oui) et `20261229155937` (`objectifs-1gen-second-degre`).
 - **Pièges** : les ids des modèles neufs sont ceux de la PROD ; les copies de la base locale n'ont servi qu'aux photos.
   Presque tous les modèles publiés du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO` : ne pas les
   découper. Refaire les fichiers : `docs/wip/questions/objectifs-1gen-ajustement-*.py` (garde l'`id`).
