@@ -6,11 +6,11 @@ title: MathLive, corrections de lecture reprises de la 0.112 — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-29, après #4816._
+_Mis à jour le 2026-12-29, après la mise en prod 0.191.0._
 
-- **État** : correction mergée (#4816), pas encore en prod.
-- **Prochaine action** : publier l'issue ci-dessous si David dit oui ; après la mise en prod, archiver ce journal.
-- **En attente de David** : `pnpm deploy:prod`, sans tarder ; son accord pour publier l'issue chez arnog/mathlive.
+- **État** : correction mergée (#4816) et en prod (`origin/production` en 0.191.0, déploiement Vercel réussi).
+- **Prochaine action** : publier l'issue ci-dessous si David dit oui, puis archiver ce journal.
+- **En attente de David** : son accord pour publier l'issue chez arnog/mathlive.
 - **Pièges en cours** : ne pas monter en MathLive 0.112 par un simple changement de version (exports retirés, voir `docs/pratiques/environnement-de-dev.md`). Exposants imbriqués : écart V438.
 - **Worktree / branche** : aucun (retirés au merge).
 
@@ -45,7 +45,7 @@ A detached `<math-span>`, with a call to `render()` and a read of its shadow roo
 
 ## Why it matters for upgrades
 
-These two cases keep us on 0.111.4 for now, so we have to backport the parser fixes ourselves. Other projects that call this function in the browser may be in the same situation.
+These two cases are among the main reasons we are still on 0.111.4, so we have to backport the parser fixes ourselves. Other projects that call this function in the browser may be in the same situation.
 
 ## Proposal
 
