@@ -1,0 +1,619 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Tableaux croisés > tableau croisé d'effectifs",
+		"point": "1GEN-001"
+	},
+	"title": "Lire un effectif dans un tableau croisé : cas 1",
+	"description": "Lire l'effectif d'une case, totaux affichés.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le tableau donne la répartition des élèves d'un lycée selon leur sexe et leur régime.\n\n```tableau-croise\nlignes: Filles ; Garçons\ncolonnes: Externe ; Demi-pensionnaire ; Interne\nFilles = {{a1}} ; {{a2}} ; {{a3}}\nGarçons = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Sexe \\ Régime\n```\n\nLe nombre de garçons internes est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(b3) - (a3+b3) != 0",
+				"(b3) - (b1+b2+b3) != 0",
+				"(b3) - (a3) != 0",
+				"(a3+b3) - (b1+b2+b3) != 0",
+				"(a3+b3) - (a3) != 0",
+				"(b1+b2+b3) - (a3) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b3}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a3+b3}}",
+							"label": "Total de la colonne",
+							"message": "Tu as lu le total de la colonne : on veut un seul groupe."
+						},
+						{
+							"answer": "{{eval:b1+b2+b3}}",
+							"label": "Total de la ligne",
+							"message": "Tu as lu le total de la ligne : on veut une seule de ses cases."
+						},
+						{
+							"answer": "{{eval:a3}}",
+							"label": "Autre ligne",
+							"message": "Tu as lu la bonne colonne, mais pas la bonne ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit la case qui croise la ligne « Garçons » et la colonne « Interne ».",
+					"Le nombre de garçons internes est $\\textcolor{{{color:primary.0}}}{ {{eval:b3}} }$."
+				]
+			},
+			"hint": "Une case croise une ligne et une colonne : repère les deux avant de lire."
+		},
+		{
+			"statement": "Le tableau donne la répartition des adhérents d'un club selon leur niveau et leur sport.\n\n```tableau-croise\nlignes: Débutants ; Confirmés\ncolonnes: Judo ; Natation ; Tennis\nDébutants = {{a1}} ; {{a2}} ; {{a3}}\nConfirmés = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Niveau \\ Sport\n```\n\nLe nombre de débutants qui font de la natation est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(a2) - (a2+b2) != 0",
+				"(a2) - (a1+a2+a3) != 0",
+				"(a2) - (b2) != 0",
+				"(a2+b2) - (a1+a2+a3) != 0",
+				"(a2+b2) - (b2) != 0",
+				"(a1+a2+a3) - (b2) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a2+b2}}",
+							"label": "Total de la colonne",
+							"message": "Tu as lu le total de la colonne : on veut un seul groupe."
+						},
+						{
+							"answer": "{{eval:a1+a2+a3}}",
+							"label": "Total de la ligne",
+							"message": "Tu as lu le total de la ligne : on veut une seule de ses cases."
+						},
+						{
+							"answer": "{{eval:b2}}",
+							"label": "Autre ligne",
+							"message": "Tu as lu la bonne colonne, mais pas la bonne ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit la case qui croise la ligne « Débutants » et la colonne « Natation ».",
+					"Le nombre de débutants qui font de la natation est $\\textcolor{{{color:primary.0}}}{ {{eval:a2}} }$."
+				]
+			},
+			"hint": "Une case croise une ligne et une colonne : repère les deux avant de lire."
+		},
+		{
+			"statement": "Le tableau donne la répartition des prêts d'une médiathèque selon l'âge du lecteur et le type de document.\n\n```tableau-croise\nlignes: Adultes ; Jeunes\ncolonnes: Romans ; BD ; Revues\nAdultes = {{a1}} ; {{a2}} ; {{a3}}\nJeunes = {{b1}} ; {{b2}} ; {{b3}}\ncoin: Âge \\ Document\n```\n\nLe nombre de romans empruntés par des jeunes est $?$.",
+			"variables": [
+				{
+					"name": "a1",
+					"expression": "8..60"
+				},
+				{
+					"name": "a2",
+					"expression": "8..60"
+				},
+				{
+					"name": "a3",
+					"expression": "8..60"
+				},
+				{
+					"name": "b1",
+					"expression": "8..60"
+				},
+				{
+					"name": "b2",
+					"expression": "8..60"
+				},
+				{
+					"name": "b3",
+					"expression": "8..60"
+				}
+			],
+			"conditions": [
+				"(b1) - (a1+b1) != 0",
+				"(b1) - (b1+b2+b3) != 0",
+				"(b1) - (a1) != 0",
+				"(a1+b1) - (b1+b2+b3) != 0",
+				"(a1+b1) - (a1) != 0",
+				"(b1+b2+b3) - (a1) != 0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a1+b1}}",
+							"label": "Total de la colonne",
+							"message": "Tu as lu le total de la colonne : on veut un seul groupe."
+						},
+						{
+							"answer": "{{eval:b1+b2+b3}}",
+							"label": "Total de la ligne",
+							"message": "Tu as lu le total de la ligne : on veut une seule de ses cases."
+						},
+						{
+							"answer": "{{eval:a1}}",
+							"label": "Autre ligne",
+							"message": "Tu as lu la bonne colonne, mais pas la bonne ligne."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On lit la case qui croise la ligne « Jeunes » et la colonne « Romans ».",
+					"Le nombre de romans empruntés par des jeunes est $\\textcolor{{{color:primary.0}}}{ {{eval:b1}} }$."
+				]
+			},
+			"hint": "Une case croise une ligne et une colonne : repère les deux avant de lire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la colonne : on veut un seul groupe."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la ligne : on veut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "28",
+				"a2": "17",
+				"a3": "33",
+				"b1": "49",
+				"b2": "11",
+				"b3": "12"
+			},
+			"answers": ["33"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la bonne colonne, mais pas la bonne ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la colonne : on veut un seul groupe."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["87"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la ligne : on veut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 0,
+			"variables": {
+				"a1": "60",
+				"a2": "42",
+				"a3": "14",
+				"b1": "31",
+				"b2": "45",
+				"b3": "11"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la bonne colonne, mais pas la bonne ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la colonne : on veut un seul groupe."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["71"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la ligne : on veut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "40",
+				"a2": "21",
+				"a3": "10",
+				"b1": "13",
+				"b2": "35",
+				"b3": "34"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la bonne colonne, mais pas la bonne ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["23"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["58"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la colonne : on veut un seul groupe."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la ligne : on veut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 1,
+			"variables": {
+				"a1": "12",
+				"a2": "23",
+				"a3": "13",
+				"b1": "43",
+				"b2": "35",
+				"b3": "11"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la bonne colonne, mais pas la bonne ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["82"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la colonne : on veut un seul groupe."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["118"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la ligne : on veut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "60",
+				"a2": "44",
+				"a3": "15",
+				"b1": "22",
+				"b2": "48",
+				"b3": "48"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la bonne colonne, mais pas la bonne ligne."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Total de la colonne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["38"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la colonne : on veut un seul groupe."
+			}
+		},
+		{
+			"description": "Total de la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["76"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu le total de la ligne : on veut une seule de ses cases."
+			}
+		},
+		{
+			"description": "Autre ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a1": "22",
+				"a2": "10",
+				"a3": "43",
+				"b1": "16",
+				"b2": "26",
+				"b3": "34"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la bonne colonne, mais pas la bonne ligne."
+			}
+		}
+	]
+}
