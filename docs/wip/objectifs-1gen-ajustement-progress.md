@@ -10,14 +10,16 @@ status: modèles écrits, à créer en prod puis à relire
 
 - **État** : 29 objectifs et paquets validés par David le 2026-12-29. 40 modèles neufs écrits (specs vertes, tous
   photographiés sur téléphone, aucun énoncé coupé) ; 37 coups de pouce ajoutés aux 15 modèles publiés
-  (migration `20261229155931`).
-- **Prochaine action** : PR mergée → `db:migrate` ; David crée les brouillons (`create-questions --publier`, six dossiers),
-  commit des ids, migration de rangement, relecture dans `/dev/modeles` (validation 3).
-- **En attente de David** : rien avant le merge.
+  .
+- **Livré** : PR #4836 mergée ; `db:migrate` fait le 2026-12-29 (`20261229155931`), 15 modèles vérifiés en prod, plus
+  aucune variation sans coup de pouce.
+- **Prochaine action** : une fois les 40 brouillons créés, commiter leurs ids, générer la migration de rangement
+  (`migration-rangement.ts`, six `--dir`), PR, `db:migrate`, puis relecture dans `/dev/modeles` (validation 3).
+- **En attente de David** : lancer `create-questions --publier` sur les six dossiers (chemins absolus de ce worktree).
 - **Pièges** : les ids des modèles neufs sont ceux de la PROD ; les copies de la base locale n'ont servi qu'aux photos.
   Presque tous les modèles publiés du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO` : ne pas les
   découper. Refaire les fichiers : `docs/wip/questions/objectifs-1gen-ajustement-*.py` (garde l'`id`).
-- **Worktree** : `../ubumaths-wt-objectifs-1gen-ajustement`, branche `feat/objectifs-1gen-ajustement`.
+- **Worktree** : `../ubumaths-wt-objectifs-1gen-ajustement`, branche `feat/objectifs-1gen-ajustement-rangement`.
 
 ## Relevé en prod (lecture seule, 2026-12-29)
 
