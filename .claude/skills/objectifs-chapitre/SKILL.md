@@ -145,6 +145,8 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 
 - Avant : pour chaque série, rattachements ailleurs, copies dans des classes, évaluations.
 - `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier <f>` : lire « À retirer » **et** « Restent ».
+- Séries gardées : un modèle hors programme s'y juge sur les **variations que la série tire** (`variations`), pas sur le modèle entier.
+  Corriger le fichier des séries, puis `creer-series-chapitre.ts --retoucher <id>,<id>` (simulation, puis David).
 - Accord de David, puis il lance `--publier`. Une série déjà publiée dans une classe y **reste** : le script le dit.
 
 ## 6. Finir

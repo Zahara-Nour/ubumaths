@@ -358,6 +358,44 @@ export function completionSerie(
 }
 
 /**
+ * Ce qui change entre la composition en base et celle du fichier, en phrases à relire avant une
+ * retouche demandée (`--retoucher`) : modèles retirés, ajoutés, réglages ou ordre changés. Vide si
+ * les compositions sont les mêmes ; `null` si la base est illisible.
+ */
+export function retoucheSerie(baseItems: unknown, fichier: SerieChapitre): string[] | null {
+	if (!Array.isArray(baseItems)) return null;
+	const idDe = (i: unknown): string => {
+		const id = (typeof i === 'object' && i !== null ? i : {}) as { templateId?: unknown };
+		return String(id.templateId ?? '?');
+	};
+	const base = new Map(baseItems.map((i) => [idDe(i), cleItem(i)]));
+	const voulus = new Map(fichier.items.map((i) => [i.templateId, i]));
+	const lignes: string[] = [];
+	for (const id of base.keys()) if (!voulus.has(id)) lignes.push(`− ${id}`);
+	for (const [id, item] of voulus) {
+		const nom = `« ${item.modele ?? id} »`;
+		const avant = base.get(id);
+		if (avant === undefined) lignes.push(`+ ${nom}`);
+		else if (avant !== cleItem(versLigneSerie(item))) lignes.push(`~ ${nom} : réglages changés`);
+	}
+	const gardes = [...base.keys()].filter((id) => voulus.has(id));
+	const ordre = [...voulus.keys()].filter((id) => base.has(id));
+	if (gardes.join() !== ordre.join()) lignes.push('ordre des modèles changé');
+	// Filet : une différence que les lignes ci-dessus ne nomment pas (doublon en base) se voit quand même
+	if (
+		lignes.length === 0 &&
+		composition(baseItems) !== composition(fichier.items.map(versLigneSerie))
+	)
+		lignes.push('composition différente');
+	return lignes;
+}
+
+/** Même composition, sans dépendre de l'ordre des clés (relecture avant et après écriture) */
+export function memeComposition(a: unknown, b: unknown): boolean {
+	return Array.isArray(a) && Array.isArray(b) && composition(a) === composition(b);
+}
+
+/**
  * Un essai local qui écrit ne doit pas toucher le vrai fichier : il y écrirait des ids locaux,
  * ensuite refusés en prod et à effacer à la main.
  */

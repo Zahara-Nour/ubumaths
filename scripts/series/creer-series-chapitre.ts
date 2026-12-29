@@ -37,6 +37,9 @@
  *   d'un niveau accepté), plan affiché. Rien n'est écrit.
  * - `--publier` : écrit.
  * - `--sans-publier` : enregistre et rattache, sans publier dans les chapitres.
+ * - `--retoucher <id>[,<id>…]` : pour ces séries-là seulement, remplace la composition en base par celle
+ *   du fichier (retraits, remplacements, variations) ; la simulation nomme chaque changement. Refusé si la
+ *   série est verrouillée. Titre, type et notion ne sont jamais touchés.
  * - `--republier` : publie aussi les séries du fichier déjà rattachées, non publiées, non masquées.
  *
  *   pnpm tsx scripts/series/creer-series-chapitre.ts --fichier scripts/series/chapitres/1_SPE-quantifier-le-hasard.json
@@ -62,9 +65,11 @@ import {
 	estFichierDuDepot,
 	formeDe,
 	lireChapitre,
+	memeComposition,
 	niveauxAcceptesDe,
 	refusBase,
 	remplacerParTitre,
+	retoucheSerie,
 	SECTION_PREPARATION,
 	sectionPreparation,
 	type SerieChapitre
@@ -195,6 +200,13 @@ async function main(): Promise<number> {
 	const republier = hasFlag('--republier');
 	const modeleLocal = valeurArgument(process.argv, '--modele-de-chapitre');
 	const parTitre = hasFlag('--modeles-par-titre');
+	const aRetoucher = new Set(
+		(valeurArgument(process.argv, '--retoucher') ?? '').split(',').filter(Boolean)
+	);
+	if (hasFlag('--retoucher') && aRetoucher.size === 0) {
+		console.error(`⛔ --retoucher : donner les ids des séries, séparés par des virgules`);
+		return 2;
+	}
 	if (!chemin) {
 		console.error(
 			'Usage : pnpm tsx scripts/series/creer-series-chapitre.ts --fichier <fichier.json> [--publier [--sans-publier]]'
@@ -395,6 +407,12 @@ async function main(): Promise<number> {
 
 	// Le plan ; les séries de Préparation à compléter (outil n° 123), par rang dans le fichier
 	const aCompleter = new Set<number>();
+	// Séries nommées par `--retoucher`, avec la composition lue en base au moment du plan
+	const retouches = new Map<number, unknown>();
+	for (const id of aRetoucher) {
+		if (!chapitre.series.some((s) => s.id === id))
+			refus.push(`--retoucher ${id} : pas dans le fichier`);
+	}
 	for (const [i, s] of chapitre.series.entries()) {
 		const n = s.items.reduce((t, it) => t + it.quantity, 0);
 		let etat = 'à créer';
@@ -406,7 +424,19 @@ async function main(): Promise<number> {
 			else {
 				etat = 'enregistrée';
 				let ecarts = ecartsSerie(ex, s);
-				if (s.section === SECTION_PREPARATION && ecarts.includes('items')) {
+				if (aRetoucher.has(s.id)) {
+					const lignes = retoucheSerie(ex.items, s);
+					if (lignes === null) refus.push(`${s.title} — composition illisible en base`);
+					else if (lignes.length > 0) {
+						ecarts = ecarts.filter((e) => e !== 'items');
+						if (await estVerrouillee(supabase, s.id)) {
+							refus.push(`${s.title} — verrouillée par une évaluation commencée`);
+						} else {
+							retouches.set(i, ex.items);
+							complement = ` · à retoucher :${lignes.map((l) => `\n      ${l}`).join('')}`;
+						}
+					}
+				} else if (s.section === SECTION_PREPARATION && ecarts.includes('items')) {
 					const completion = completionSerie(ex.items, s);
 					if ('refus' in completion) {
 						console.warn(`⚠️  ${s.title} : non complétée — ${completion.refus}`);
@@ -479,6 +509,7 @@ async function main(): Promise<number> {
 
 	let creees = 0;
 	let completees = 0;
+	let retouchees = 0;
 	let rattachees = 0;
 	let publiees = 0;
 	for (const [i, s] of chapitre.series.entries()) {
@@ -507,6 +538,29 @@ async function main(): Promise<number> {
 				return 1;
 			}
 			creees++;
+		} else if (retouches.has(i)) {
+			// Relue juste avant : une retouche faite dans l'appli depuis le plan n'est pas écrasée
+			const { data: lue, error: lueError } = await supabase
+				.from('series')
+				.select('items')
+				.eq('id', serieId)
+				.single();
+			if (lueError) throw new Error(`${s.title} : relecture impossible — ${lueError.message}`);
+			if (!memeComposition(lue.items, retouches.get(i))) {
+				throw new Error(`${s.title} : changée depuis le plan, non retouchée`);
+			}
+			const voulue = champs(s).items;
+			const { data, error } = await supabase
+				.from('series')
+				.update({ items: voulue })
+				.eq('id', serieId)
+				.select('items');
+			if (error) throw new Error(`${s.title} : retouche impossible — ${error.message}`);
+			if (!data || data.length !== 1 || !memeComposition(data[0].items, voulue)) {
+				throw new Error(`${s.title} : retouche sans effet`);
+			}
+			retouchees++;
+			console.log(`✅ ${s.title} : retouchée`);
 		} else if (aCompleter.has(i)) {
 			// Outil n° 123 : la composition du fichier, qui ne fait qu'ajouter à celle de la base.
 			// Relue juste avant : une retouche faite dans l'appli depuis le plan n'est pas écrasée
@@ -605,7 +659,7 @@ async function main(): Promise<number> {
 	}
 
 	console.log(
-		`\n✅ ${creees} série(s) enregistrée(s), ${completees} complétée(s), ` +
+		`\n✅ ${creees} série(s) enregistrée(s), ${completees} complétée(s), ${retouchees} retouchée(s), ` +
 			`${rattachees} rattachée(s) au modèle, ` +
 			`${publiees} publication(s) dans ${chapitres.length} chapitre(s)` +
 			(creees > 0 ? ` — ids écrits dans ${chemin}, à commiter` : '')

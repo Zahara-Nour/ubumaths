@@ -10,10 +10,12 @@ import {
 	estFichierDuDepot,
 	formeDe,
 	lireChapitre,
+	memeComposition,
 	niveauxAcceptesDe,
 	sectionPreparation,
 	refusBase,
-	remplacerParTitre
+	remplacerParTitre,
+	retoucheSerie
 } from '../lib/series-chapitre';
 
 const M1 = '00000001-0000-4000-8000-000000000000';
@@ -412,5 +414,48 @@ describe('completionSerie (outil n° 123)', () => {
 
 	it('refuse une composition illisible en base', () => {
 		expect(completionSerie('x', s([item(M1)]))).toHaveProperty('refus');
+	});
+});
+
+describe('retoucheSerie (--retoucher)', () => {
+	const item = (templateId: string, plus: Record<string, unknown> = {}) => ({
+		templateId,
+		quantity: 1,
+		delay: 0,
+		...plus
+	});
+	const s = (items: unknown[]) => lireChapitre(fichier(chapitre([serie({ items })]))).series[0];
+
+	it('nomme retraits, ajouts et réglages changés', () => {
+		expect(
+			retoucheSerie(
+				[item(M1), item(M2, { variations: [0, 1] })],
+				s([
+					{ modele: 'Neuf', ...item(M3) },
+					{ modele: 'Gardé', ...item(M2, { variations: [1] }) }
+				])
+			)
+		).toEqual([`− ${M1}`, '+ « Neuf »', '~ « Gardé » : réglages changés']);
+	});
+
+	it('ne dit rien d’une composition identique, clés dans un autre ordre', () => {
+		expect(retoucheSerie([{ delay: 0, quantity: 1, templateId: M1 }], s([item(M1)]))).toEqual([]);
+	});
+
+	it('signale un changement d’ordre et un doublon en base', () => {
+		expect(retoucheSerie([item(M1), item(M2)], s([item(M2), item(M1)]))).toEqual([
+			'ordre des modèles changé'
+		]);
+		expect(retoucheSerie([item(M1), item(M1)], s([item(M1)]))).toEqual(['composition différente']);
+	});
+
+	it('rend null sur une composition illisible', () => {
+		expect(retoucheSerie('x', s([item(M1)]))).toBeNull();
+	});
+
+	it('memeComposition : vrai à réglages égaux, faux sinon ou illisible', () => {
+		expect(memeComposition([item(M1)], [{ delay: 0, templateId: M1, quantity: 1 }])).toBe(true);
+		expect(memeComposition([item(M1)], [item(M1, { quantity: 2 })])).toBe(false);
+		expect(memeComposition('x', 'x')).toBe(false);
 	});
 });
