@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 à 3 finies, 74 modèles publiés en prod. Étape 4 : fichier des 28 objectifs mergé (#4822, 2026-12-29), simulation refaite depuis `main` : « prêt à écrire », 0 refus, 0 objectif en base.
-- **Prochaine action** : une fois l'écriture lancée par David, vérifier en base (28 objectifs, 6 groupes, ordre, section, 0 modèle non publié ; relance sans `--publier` : « conformes »). Puis étape 5 : contrôler les 9 séries à retirer (rattachements ailleurs, copies dans des classes, évaluations), les ôter aussi de `scripts/series/chapitres/T_SPE-grands-nombres.json`, demander l'accord de David.
-- **En attente de David** : lancer, dans le dépôt principal, `pnpm tsx scripts/objectifs/creer-objectifs-chapitre.ts --fichier scripts/objectifs/chapitres/T_SPE-grands-nombres.json --publier`.
+- **État** : étapes 1 à 4 finies : les 28 objectifs sont en prod (écrits par David le 2026-12-29), vérifiés en base (6 groupes, section « Les exercices », 92 modèles tous publiés, « conformes au fichier »). Étape 5 préparée : simulation du retrait sans refus ; les 9 séries ne servent que dans ce modèle de chapitre (ni copie de classe, ni évaluation, ni devoir, ni séance).
+- **Prochaine action** : accord de David reçu → ôter les 9 séries de `scripts/series/chapitres/T_SPE-grands-nombres.json` (worktree, PR), simuler `creer-series-chapitre.ts`, donner à David la commande `retirer-series-remplacees.ts --fichier … --publier`, vérifier en base ; puis étape 6 (`objectifs-lots.md`, archivage).
+- **En attente de David** : son accord pour retirer du modèle de chapitre les 9 séries « Applications » et « Problèmes » (`seriesRemplacees`).
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : aucun (retiré au merge de #4822) ; en rouvrir un pour l'étape 5.
