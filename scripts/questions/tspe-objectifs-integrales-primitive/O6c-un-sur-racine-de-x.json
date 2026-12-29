@@ -1,0 +1,231 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > par une primitive",
+		"point": "TSPE-487"
+	},
+	"title": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 3",
+	"description": "Somme avec un terme en 1/√x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ {{eval:p^2}} }^{ {{eval:q^2}} }\\left(\\dfrac{ {{a}} }{ \\sqrt x }{{b;+}}\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "p",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["p < q", "2*a*(q-p)+b*(q^2-p^2) != 0", "2*a+b*p != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*a*(q-p)+b*(q^2-p^2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*(q-p)+b*(q^2-p^2)}}",
+							"label": "Facteur 2 oublié",
+							"message": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : une primitive de $\\dfrac{1}{\\sqrt x}$ est donc $2\\sqrt x$."
+						},
+						{
+							"answer": "{{eval:a*(q-p)/2+b*(q^2-p^2)}}",
+							"label": "Divisé par 2",
+							"message": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : une primitive de $\\dfrac{1}{\\sqrt x}$ est donc $2\\sqrt x$."
+						},
+						{
+							"answer": "{{eval:2*a*q+b*q^2}}",
+							"label": "F(a) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en ${{eval:p^2}}$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{eval:2*a}}\\sqrt x{{if:b>0|+|-}}{{if:abs(b)==1||{{eval:abs(b)}}}}x$.",
+					"$\\displaystyle\\int_{ {{eval:p^2}} }^{ {{eval:q^2}} }\\left(\\dfrac{ {{a}} }{ \\sqrt x }{{b;+}}\\right)\\,\\mathrm{d}x=\\left[{{eval:2*a}}\\sqrt x{{if:b>0|+|-}}{{if:abs(b)==1||{{eval:abs(b)}}}}x\\right]_{ {{eval:p^2}} }^{ {{eval:q^2}} }={{eval:2*a*q+b*q^2}}-{{if:2*a*p+b*p^2<0|\\left({{eval:2*a*p+b*p^2}}\\right)|{{eval:2*a*p+b*p^2}}}}={{eval:2*a*(q-p)+b*(q^2-p^2)}}$."
+				]
+			},
+			"hint": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : quelle fonction a pour dérivée $\\dfrac{1}{\\sqrt x}$ ?"
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ {{eval:q^2}} }\\left({{eval:2*b}}x-\\dfrac{ {{a}} }{ \\sqrt x }\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "2|3"
+				}
+			],
+			"conditions": ["b != 2*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*(q^4-1)-2*a*(q-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*(q^4-1)-a*(q-1)}}",
+							"label": "Facteur 2 oublié",
+							"message": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : une primitive de $\\dfrac{1}{\\sqrt x}$ est donc $2\\sqrt x$."
+						},
+						{
+							"answer": "{{eval:b*(q^4-1)-a*(q-1)/2}}",
+							"label": "Divisé par 2",
+							"message": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : une primitive de $\\dfrac{1}{\\sqrt x}$ est donc $2\\sqrt x$."
+						},
+						{
+							"answer": "{{eval:b*q^4-2*a*q}}",
+							"label": "F(1) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{if:b==1||{{eval:b}}}}x^2-{{eval:2*a}}\\sqrt x$.",
+					"$\\displaystyle\\int_{ 1 }^{ {{eval:q^2}} }\\left({{eval:2*b}}x-\\dfrac{ {{a}} }{ \\sqrt x }\\right)\\,\\mathrm{d}x=\\left[{{if:b==1||{{eval:b}}}}x^2-{{eval:2*a}}\\sqrt x\\right]_{ 1 }^{ {{eval:q^2}} }={{eval:b*q^4-2*a*q}}-{{if:b-2*a<0|\\left({{eval:b-2*a}}\\right)|{{eval:b-2*a}}}}={{eval:b*(q^4-1)-2*a*(q-1)}}$."
+				]
+			},
+			"hint": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : quelle fonction a pour dérivée $\\dfrac{1}{\\sqrt x}$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["28"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : une primitive de $\\dfrac{1}{\\sqrt x}$ est donc $2\\sqrt x$."
+			}
+		},
+		{
+			"description": "Divisé par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["19"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : une primitive de $\\dfrac{1}{\\sqrt x}$ est donc $2\\sqrt x$."
+			}
+		},
+		{
+			"description": "F(a) oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"p": "1",
+				"q": "3"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"q": "2"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"q": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : une primitive de $\\dfrac{1}{\\sqrt x}$ est donc $2\\sqrt x$."
+			}
+		},
+		{
+			"description": "Divisé par 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"q": "2"
+			},
+			"answers": ["\\frac{27}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sqrt x$ est $\\dfrac{1}{2\\sqrt x}$ : une primitive de $\\dfrac{1}{\\sqrt x}$ est donc $2\\sqrt x$."
+			}
+		},
+		{
+			"description": "F(1) oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"q": "2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		}
+	]
+}

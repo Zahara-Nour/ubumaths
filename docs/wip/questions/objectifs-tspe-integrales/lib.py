@@ -181,3 +181,9 @@ def it(a,b,f='f(x)',v='x'): return '\\displaystyle\\int_{ %s }^{ %s }%s\\,\\math
 def cou(x,y,l,desc,aires=(),plus='',grille='1 ; 1',taille='moyenne'):
     "l : lignes « f(x) = … » déjà écrites"
     return '```courbe\nx: %s\ny: %s\ngrille: %s\n%s\n%s%staille: %s\ndescription: %s\n```'%(x,y,grille,'\n'.join(l),''.join('aire: %s\n'%a for a in aires),plus,taille,desc)
+VX=' (valeur exacte)'
+pa=lambda f:'\\left('+f+'\\right)'
+def par(x): return '{{if:%s<0|\\left({{eval:%s}}\\right)|{{eval:%s}}}}'%(x,x,x)
+def coef(c): return '{{if:%s==1||{{if:%s==-1|-|{{eval:%s}}}}}}'%(c,c,c)
+def ev(x,f=''): return '{{eval:%s%s}}'%(x,f)
+def er_(l): return [(str(i+1),a,m) for i,(a,m) in enumerate(l)]

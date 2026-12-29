@@ -1,0 +1,199 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > intégration par parties",
+		"point": "TSPE-488"
+	},
+	"title": "Calculer l'intégrale d'une fonction qui contient ln x : cas 1",
+	"description": "k ln x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ {{n}} }{{k}}\\ln x\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*n}}\\ln({{n}}){{eval:k-k*n;+}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:k*n}}\\ln({{n}}){{eval:k*n-k;+}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+						},
+						{
+							"answer": "{{eval:k*n}}\\ln({{n}})",
+							"label": "Crochet seul",
+							"message": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+						},
+						{
+							"answer": "{{eval:k/n-k}}",
+							"label": "Dérivée au lieu de primitive",
+							"message": "$\\dfrac{1}{x}$ est la dérivée de $\\ln x$, pas une primitive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)={{k}}\\ln x$ et $v'(x)=1$, donc $u'(x)=\\dfrac{ {{k}} }{x}$ et $v(x)=x$.",
+					"$\\displaystyle\\int_{ 1 }^{ {{n}} }{{k}}\\ln x\\,\\mathrm{d}x=\\left[{{k}}x\\ln x\\right]_{ 1 }^{ {{n}} }-\\displaystyle\\int_{ 1 }^{ {{n}} }{{k}}\\,\\mathrm{d}x={{eval:k*n}}\\ln({{n}}){{eval:k-k*n;+}}$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive de $\\ln$, mais on connaît sa dérivée. Quelle méthode permet de dériver un facteur du produit ?"
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }{{k}}\\ln x\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*k}}\\mathrm{e}-{{k}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+						},
+						{
+							"answer": "{{k}}\\mathrm{e}",
+							"label": "Crochet seul",
+							"message": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+						},
+						{
+							"answer": "\\dfrac{ {{k}} }{ \\mathrm{e} }-{{k}}",
+							"label": "Dérivée au lieu de primitive",
+							"message": "$\\dfrac{1}{x}$ est la dérivée de $\\ln x$, pas une primitive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On intègre par parties : $u(x)={{k}}\\ln x$ et $v'(x)=1$, donc $u'(x)=\\dfrac{ {{k}} }{x}$ et $v(x)=x$.",
+					"$\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }{{k}}\\ln x\\,\\mathrm{d}x=\\left[{{k}}x\\ln x\\right]_{ 1 }^{ \\mathrm{e} }-\\displaystyle\\int_{ 1 }^{ \\mathrm{e} }{{k}}\\,\\mathrm{d}x={{k}}$."
+				]
+			},
+			"hint": "On ne connaît pas de primitive de $\\ln$, mais on connaît sa dérivée. Quelle méthode permet de dériver un facteur du produit ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["6\\ln(2)-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["6\\ln(2)+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+			}
+		},
+		{
+			"description": "Crochet seul",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["6\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+			}
+		},
+		{
+			"description": "Dérivée au lieu de primitive",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["-\\frac{3}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{x}$ est la dérivée de $\\ln x$, pas une primitive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["8\\mathrm{e}-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans l'intégration par parties, la seconde intégrale se **retranche**."
+			}
+		},
+		{
+			"description": "Crochet seul",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["4\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as gardé que le crochet : il reste à retrancher la seconde intégrale."
+			}
+		},
+		{
+			"description": "Dérivée au lieu de primitive",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\dfrac{ 4 }{ \\mathrm{e} }-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{x}$ est la dérivée de $\\ln x$, pas une primitive."
+			}
+		}
+	]
+}

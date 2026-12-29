@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > par une primitive",
+		"point": "TSPE-487"
+	},
+	"title": "Calculer l'intégrale d'une fonction composée : cas 2",
+	"description": "Forme u′/u, facteur à ajuster.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 105,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ {{n}} }\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}x }{ x^2+{{m}} }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..7"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{eval:(n^2+m)/m}}\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}\\ln\\left({{eval:(n^2+m)/m}}\\right)",
+							"label": "Facteur 1/2 oublié",
+							"message": "Dérive ta primitive : le facteur devant le logarithme n'est pas le bon."
+						},
+						{
+							"answer": "{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{eval:n^2+m}}\\right)",
+							"label": "F(0) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+						},
+						{
+							"answer": "-{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{eval:(n^2+m)/m}}\\right)",
+							"label": "Ordre",
+							"message": "C'est la valeur en la borne du haut moins la valeur en la borne du bas, dans cet ordre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left(x^2+{{m}}\\right)$.",
+					"$\\displaystyle\\int_{ 0 }^{ {{n}} }\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}x }{ x^2+{{m}} }\\,\\mathrm{d}x=\\left[{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left(x^2+{{m}}\\right)\\right]_{ 0 }^{ {{n}} }={{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{eval:n^2+m}}\\right)-{{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{m}}\\right)={{if:mod(a,2)==0|{{if:a/2==1||{{eval:a/2}}}}|\\dfrac{ {{a}} }{2}}}\\ln\\left({{eval:(n^2+m)/m}}\\right)$."
+				]
+			},
+			"hint": "Pose $u(x)=x^2+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\dfrac{ \\mathrm{e}+{{m}} }{ {{eval:m+1}} }\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\dfrac{ \\mathrm{e}+{{m}} }{ {{m}} }\\right)",
+							"label": "e⁰ = 0",
+							"message": "$\\mathrm{e}^0=1$ : en $0$, le dénominateur vaut ${{eval:m+1}}$."
+						},
+						{
+							"answer": "{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\mathrm{e}+{{m}}\\right)",
+							"label": "F(0) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+						},
+						{
+							"answer": "\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\mathrm{e} }{ \\mathrm{e}+{{m}} }-{{eval:a/(m+1)}}",
+							"label": "Fonction au lieu de sa primitive",
+							"message": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\mathrm{e}^{ x }+{{m}}\\right)$.",
+					"$\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{if:a==1||{{if:a==-1|-|{{a}}}}}}\\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{m}} }\\,\\mathrm{d}x=\\left[{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\mathrm{e}^{ x }+{{m}}\\right)\\right]_{ 0 }^{ 1 }={{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\mathrm{e}+{{m}}\\right)-{{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left({{eval:m+1}}\\right)={{if:a==1||{{if:a==-1|-|{{a}}}}}}\\ln\\left(\\dfrac{ \\mathrm{e}+{{m}} }{ {{eval:m+1}} }\\right)$."
+				]
+			},
+			"hint": "Pose $u(x)=\\mathrm{e}^{ x }+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "1"
+			},
+			"answers": ["\\dfrac{ 3 }{2}\\ln\\left(\\frac{3}{2}\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 1/2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "1"
+			},
+			"answers": ["3\\ln\\left(\\frac{3}{2}\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive : le facteur devant le logarithme n'est pas le bon."
+			}
+		},
+		{
+			"description": "F(0) oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "1"
+			},
+			"answers": ["\\dfrac{ 3 }{2}\\ln\\left(3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "2",
+				"n": "1"
+			},
+			"answers": ["-\\dfrac{ 3 }{2}\\ln\\left(\\frac{3}{2}\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur en la borne du haut moins la valeur en la borne du bas, dans cet ordre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "3"
+			},
+			"answers": ["2\\ln\\left(\\dfrac{ \\mathrm{e}+3 }{ 4 }\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "e⁰ = 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "3"
+			},
+			"answers": ["2\\ln\\left(\\dfrac{ \\mathrm{e}+3 }{ 3 }\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^0=1$ : en $0$, le dénominateur vaut $4$."
+			}
+		},
+		{
+			"description": "F(0) oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "3"
+			},
+			"answers": ["2\\ln\\left(\\mathrm{e}+3\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "Fonction au lieu de sa primitive",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"m": "3"
+			},
+			"answers": ["\\dfrac{ 2\\mathrm{e} }{ \\mathrm{e}+3 }-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+			}
+		}
+	]
+}

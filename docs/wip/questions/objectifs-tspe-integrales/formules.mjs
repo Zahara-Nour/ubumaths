@@ -19,7 +19,7 @@ const dire = (q, f, ou) => {
 for (const [f, ou] of vus) {
 	const g = f.replace(/\\placeholder\[\d+\]\{\}/g, 'x');
 	// Une borne d'intégrale égale à 1 n'est pas un exposant 1
-	const h = g.replace(/(\\int_\{(?:[^{}]|\{[^{}]*\})*\})\^\{\s*1\s*\}/g, '$1');
+	const h = g.replace(/((?:\\int|\\right\])_\{(?:[^{}]|\{[^{}]*\})*\})\^\{\s*1\s*\}/g, '$1');
 	const e = validateLatex(g);
 	if (e.length) dire('LaTeX ' + e[0].code, f, ou);
 	let p = 0,

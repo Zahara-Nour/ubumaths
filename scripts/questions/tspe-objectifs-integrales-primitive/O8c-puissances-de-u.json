@@ -1,0 +1,325 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > par une primitive",
+		"point": "TSPE-487"
+	},
+	"title": "Calculer l'intégrale d'une fonction composée : cas 3",
+	"description": "Forme u′uⁿ, u′/u² ou u′/√u, facteur à ajuster.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ 1 }{{if:a==1||{{if:a==-1|-|{{a}}}}}}x\\left(x^2+{{m}}\\right)^{ {{n}} }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "m",
+					"expression": "1|2"
+				},
+				{
+					"name": "n",
+					"expression": "2|3"
+				}
+			],
+			"conditions": ["a != 2*(n+1)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*((m+1)^(n+1)-m^(n+1))/(2*(n+1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*((m+1)^(n+1)-m^(n+1))/(n+1)}}",
+							"label": "Facteur 1/2 oublié",
+							"message": "Dérive ta primitive : le facteur devant la parenthèse n'est pas le bon."
+						},
+						{
+							"answer": "{{eval:a*((m+1)^(n+1)-m^(n+1))/2}}",
+							"label": "Division par n + 1 oubliée",
+							"message": "Dérive ta primitive : le facteur devant la parenthèse n'est pas le bon."
+						},
+						{
+							"answer": "{{eval:a*(m+1)^(n+1)/(2*(n+1))}}",
+							"label": "F(0) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{eval:a/(2*(n+1))}}\\left(x^2+{{m}}\\right)^{ {{eval:n+1}} }$.",
+					"$\\displaystyle\\int_{ 0 }^{ 1 }{{if:a==1||{{if:a==-1|-|{{a}}}}}}x\\left(x^2+{{m}}\\right)^{ {{n}} }\\,\\mathrm{d}x=\\left[{{eval:a/(2*(n+1))}}\\left(x^2+{{m}}\\right)^{ {{eval:n+1}} }\\right]_{ 0 }^{ 1 }={{eval:a*(m+1)^(n+1)/(2*(n+1))}}-{{eval:a*m^(n+1)/(2*(n+1))}}={{eval:a*((m+1)^(n+1)-m^(n+1))/(2*(n+1))}}$."
+				]
+			},
+			"hint": "Pose $u(x)=x^2+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{a}}x }{ \\left(x^2+{{m}}\\right)^2 }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "m",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/(2*m)-a/(2*(m+1))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/(2*(m+1))-a/(2*m)}}",
+							"label": "Signe",
+							"message": "La dérivée de $\\dfrac{1}{u}$ est $-\\dfrac{u'}{u^2}$ : vérifie le signe de ta primitive."
+						},
+						{
+							"answer": "{{eval:a/m-a/(m+1)}}",
+							"label": "Facteur 1/2 oublié",
+							"message": "Dérive ta primitive : le facteur n'est pas le bon."
+						},
+						{
+							"answer": "{{eval:-a/(2*(m+1))}}",
+							"label": "F(0) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto -\\dfrac{ {{a}} }{ 2\\left(x^2+{{m}}\\right) }$.",
+					"$\\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ {{a}}x }{ \\left(x^2+{{m}}\\right)^2 }\\,\\mathrm{d}x=\\left[-\\dfrac{ {{a}} }{ 2\\left(x^2+{{m}}\\right) }\\right]_{ 0 }^{ 1 }={{eval:-a/(2*(m+1))}}-\\left({{eval:-a/(2*m)}}\\right)={{eval:a/(2*m)-a/(2*(m+1))}}$."
+				]
+			},
+			"hint": "Pose $u(x)=x^2+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ {{n}} }\\dfrac{ {{a}}x }{ \\sqrt{x^2+{{m}}} }\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3|4"
+				},
+				{
+					"name": "m",
+					"expression": "eval:25-n^2"
+				},
+				{
+					"name": "r",
+					"expression": "eval:n-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*a*r}}",
+							"label": "Multiplié par 2",
+							"message": "La dérivée de $\\sqrt u$ est $\\dfrac{u'}{2\\sqrt u}$ : dérive ta primitive pour vérifier le facteur."
+						},
+						{
+							"answer": "{{eval:a*r/2}}",
+							"label": "Facteur 1/2 en trop",
+							"message": "La dérivée de $\\sqrt u$ est $\\dfrac{u'}{2\\sqrt u}$ : dérive ta primitive pour vérifier le facteur."
+						},
+						{
+							"answer": "{{eval:5*a}}",
+							"label": "F(0) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{a}}\\sqrt{x^2+{{m}}}$.",
+					"$\\displaystyle\\int_{ 0 }^{ {{n}} }\\dfrac{ {{a}}x }{ \\sqrt{x^2+{{m}}} }\\,\\mathrm{d}x=\\left[{{a}}\\sqrt{x^2+{{m}}}\\right]_{ 0 }^{ {{n}} }={{a}}\\times5-{{a}}\\times{{eval:5-r}}={{eval:a*r}}$."
+				]
+			},
+			"hint": "Pose $u(x)=x^2+{{m}}$. Quel est $u'(x)$ ? Ajuste ensuite le facteur devant la primitive."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "1",
+				"n": "3"
+			},
+			"answers": ["\\frac{45}{8}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur 1/2 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "1",
+				"n": "3"
+			},
+			"answers": ["\\frac{45}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive : le facteur devant la parenthèse n'est pas le bon."
+			}
+		},
+		{
+			"description": "Division par n + 1 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "1",
+				"n": "3"
+			},
+			"answers": ["\\frac{45}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive : le facteur devant la parenthèse n'est pas le bon."
+			}
+		},
+		{
+			"description": "F(0) oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"m": "1",
+				"n": "3"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"m": "2"
+			},
+			"answers": ["\\frac{1}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"m": "2"
+			},
+			"answers": ["-\\frac{1}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\dfrac{1}{u}$ est $-\\dfrac{u'}{u^2}$ : vérifie le signe de ta primitive."
+			}
+		},
+		{
+			"description": "Facteur 1/2 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"m": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dérive ta primitive : le facteur n'est pas le bon."
+			}
+		},
+		{
+			"description": "F(0) oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "6",
+				"m": "2"
+			},
+			"answers": ["-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"m": "9",
+				"r": "2"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"m": "9",
+				"r": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sqrt u$ est $\\dfrac{u'}{2\\sqrt u}$ : dérive ta primitive pour vérifier le facteur."
+			}
+		},
+		{
+			"description": "Facteur 1/2 en trop",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"m": "9",
+				"r": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\sqrt u$ est $\\dfrac{u'}{2\\sqrt u}$ : dérive ta primitive pour vérifier le facteur."
+			}
+		},
+		{
+			"description": "F(0) oublié",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "4",
+				"m": "9",
+				"r": "2"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $0$ : elle n'est pas nulle."
+			}
+		}
+	]
+}

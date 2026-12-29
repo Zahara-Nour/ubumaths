@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > par une primitive",
+		"point": "TSPE-487"
+	},
+	"title": "Calculer une intégrale avec 1/x, 1/xⁿ ou 1/√x : cas 2",
+	"description": "Somme avec un terme en 1/x² ou 1/x³.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left(\\dfrac{ {{a}} }{ x^2 }{{b;+}}\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["a != b", "a-a/n+b*(n-1) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-a/n+b*(n-1)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/n-a+b*(n-1)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : la dérivée de $\\dfrac{1}{x}$ est $-\\dfrac{1}{x^2}$."
+						},
+						{
+							"answer": "{{a}}\\ln\\left({{eval:n^2}}\\right){{eval:b*(n-1);+}}",
+							"label": "Logarithme",
+							"message": "$\\ln$ ne sert que pour $\\dfrac{1}{x}$. Ici, le dénominateur est une puissance de $x$."
+						},
+						{
+							"answer": "{{eval:b*n-a/n}}",
+							"label": "F(1) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto -\\dfrac{ {{a}} }{ x }{{b;+}}x$.",
+					"$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left(\\dfrac{ {{a}} }{ x^2 }{{b;+}}\\right)\\,\\mathrm{d}x=\\left[-\\dfrac{ {{a}} }{ x }{{b;+}}x\\right]_{ 1 }^{ {{n}} }={{eval:b*n-a/n}}-{{if:b-a<0|\\left({{eval:b-a}}\\right)|{{eval:b-a}}}}={{eval:a-a/n+b*(n-1)}}$."
+				]
+			},
+			"hint": "Écris $\\dfrac{1}{x^n}$ sous la forme $x^{-n}$, ou rappelle-toi que $\\dfrac{1}{x}$ a pour dérivée $-\\dfrac{1}{x^2}$. Attention au signe."
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left({{b}}x+\\dfrac{ {{a}} }{ x^3 }\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|4|6|8"
+				},
+				{
+					"name": "b",
+					"expression": "2|4|6"
+				},
+				{
+					"name": "n",
+					"expression": "2|3"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:b*(n^2-1)/2+a/2-a/(2*n^2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*(n^2-1)/2-a/2+a/(2*n^2)}}",
+							"label": "Signe",
+							"message": "Vérifie le signe : la dérivée de $\\dfrac{1}{x^2}$ est $-\\dfrac{2}{x^3}$."
+						},
+						{
+							"answer": "{{eval:b*(n^2-1)/2}}+{{a}}\\ln\\left({{eval:n^3}}\\right)",
+							"label": "Logarithme",
+							"message": "$\\ln$ ne sert que pour $\\dfrac{1}{x}$. Ici, le dénominateur est une puissance de $x$."
+						},
+						{
+							"answer": "{{eval:b*n^2/2-a/(2*n^2)}}",
+							"label": "F(1) oublié",
+							"message": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{if:b/2==1||{{eval:b/2}}}}x^2-\\dfrac{ {{eval:a/2}} }{ x^2 }$.",
+					"$\\displaystyle\\int_{ 1 }^{ {{n}} }\\left({{b}}x+\\dfrac{ {{a}} }{ x^3 }\\right)\\,\\mathrm{d}x=\\left[{{if:b/2==1||{{eval:b/2}}}}x^2-\\dfrac{ {{eval:a/2}} }{ x^2 }\\right]_{ 1 }^{ {{n}} }={{eval:b*n^2/2-a/(2*n^2)}}-{{if:b/2-a/2<0|\\left({{eval:b/2-a/2}}\\right)|{{eval:b/2-a/2}}}}={{eval:b*(n^2-1)/2+a/2-a/(2*n^2)}}$."
+				]
+			},
+			"hint": "Écris $\\dfrac{1}{x^n}$ sous la forme $x^{-n}$, ou rappelle-toi que $\\dfrac{1}{x}$ a pour dérivée $-\\dfrac{1}{x^2}$. Attention au signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"n": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la dérivée de $\\dfrac{1}{x}$ est $-\\dfrac{1}{x^2}$."
+			}
+		},
+		{
+			"description": "Logarithme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"n": "3"
+			},
+			"answers": ["6\\ln\\left(9\\right)+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln$ ne sert que pour $\\dfrac{1}{x}$. Ici, le dénominateur est une puissance de $x$."
+			}
+		},
+		{
+			"description": "F(1) oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"n": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"n": "2"
+			},
+			"answers": ["\\frac{21}{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"n": "2"
+			},
+			"answers": ["\\frac{15}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : la dérivée de $\\dfrac{1}{x^2}$ est $-\\dfrac{2}{x^3}$."
+			}
+		},
+		{
+			"description": "Logarithme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"n": "2"
+			},
+			"answers": ["9+4\\ln\\left(8\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\ln$ ne sert que pour $\\dfrac{1}{x}$. Ici, le dénominateur est une puissance de $x$."
+			}
+		},
+		{
+			"description": "F(1) oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "6",
+				"n": "2"
+			},
+			"answers": ["\\frac{23}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retrancher la valeur de la primitive en $1$ : elle n'est pas nulle."
+			}
+		}
+	]
+}
