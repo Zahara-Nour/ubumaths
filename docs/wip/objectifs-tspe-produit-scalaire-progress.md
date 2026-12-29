@@ -8,11 +8,11 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3, 71 brouillons en prod, rangés et tagués (vérifié en base), `publier-lot` simulé sans refus. Étape 4 prête
-  sur cette branche (pas encore de PR) : fichier des 28 objectifs, section « Les exercices », 7 séries ôtées du JSON.
-- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger les « À revoir » (`--mettre-a-jour`), puis
-  publication par David, `creer-objectifs-chapitre` simulé, PR, écriture par David, retrait des séries (étape 5).
-- **En attente de David** : la relecture : `/dev/modeles?noeud=77bce7c1-9774-44f8-a188-e497a50632d7&statut=draft`.
+- **État** : étape 4, les 71 modèles sont publiés (2026-12-29). Fichier des 28 objectifs simulé sans refus, 7 séries
+  ôtées du JSON des séries.
+- **Prochaine action** : PR du fichier mergée → David lance `creer-objectifs-chapitre … --publier` depuis le dépôt
+  principal ; vérifier en base (28 objectifs, 6 groupes) ; puis `retirer-series-remplacees … --publier` (étape 5).
+- **En attente de David** : ces deux commandes, l'une après l'autre.
 - **Pièges** : `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au chapitre « équations » : ne pas
   les découper sur place.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-produit-scalaire`, branche `feat/objectifs-tspe-produit-scalaire-fichier`.
