@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste des 27 objectifs validée (étape 1).
-- **Prochaine action** : après validation du groupe 2, proposer les paquets du groupe 3, « Dans une base orthonormée ».
-- **En attente de David** : valider les paquets du groupe 2, « Règles de calcul et normes » (étape 2).
+- **Prochaine action** : après validation du groupe 3, proposer les paquets du groupe 4, « Orthogonalité ».
+- **En attente de David** : valider les paquets du groupe 3, « Dans une base orthonormée » (étape 2).
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -115,10 +115,10 @@ repris sont publiés et de niveau 1re spé ; `ba8ae428` sert aussi à une série
    - Me tester, à créer, même question et mêmes quatre choix (projeté, normes et angle, coordonnées, normes seules) :
      données sans figure ; données lues sur une figure.
 
-**Règles de calcul et normes : PROPOSÉ le 2026-12-29, en attente de validation.** 8 modèles à créer. `d520539a` et `74363137`
+**Règles de calcul et normes : validé par David le 2026-12-29.** 8 modèles à créer. `d520539a` et `74363137`
 servent aussi à une série Préparation de Tle spé : ne pas les modifier.
 
-Proposé en même temps, pour tout le chapitre (groupe 1 compris) : les modèles neufs de « Me tester » servent aussi à
+Validé en même temps, pour tout le chapitre (groupe 1 compris) : les modèles neufs de « Me tester » servent aussi à
 « M'entraîner » et portent un coup de pouce, comme en trigonométrie de Tle spé ; les modèles publiés qui n'en ont pas
 restent ainsi.
 
@@ -133,3 +133,18 @@ restent ainsi.
    - Me tester, à créer : avec la norme de `u + v` ; avec celle de `u − v` ; avec les trois longueurs d'un triangle.
 
 Écartés : `1608d73f` et `1ef71e63` (développements), qui mélangent une question de cours et la recherche d'une norme.
+
+**Dans une base orthonormée : PROPOSÉ le 2026-12-29, en attente de validation.** 7 modèles à créer. `fe407c88` sert aussi à une
+série Préparation de Tle spé : ne pas le modifier.
+
+10. Produit scalaire avec des coordonnées
+    - M'entraîner : `fe407c88`.
+    - Me tester, à créer : deux vecteurs donnés ; vecteurs entre des points ; coordonnées lues sur une figure.
+11. Norme d'un vecteur
+    - M'entraîner : `8bc17308`.
+    - Me tester, à créer : vecteur donné, avec des coordonnées négatives ; vecteur entre deux points.
+12. Coordonnées à partir de produits scalaires
+    - M'entraîner : `d43747e1`.
+    - Me tester, à créer : produits scalaires avec `i` et `j` ; produits scalaires avec un multiple ou une somme de `i` et `j`.
+
+Écarté : `cf08f061` (norme d'un vecteur), modèle de 2de, déjà dans la série Préparation du chapitre.
