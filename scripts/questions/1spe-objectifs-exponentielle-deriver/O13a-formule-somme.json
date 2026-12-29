@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Choisir la formule pour dériver avec une exponentielle : cas 1",
+	"description": "Quatre formules au choix.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour dériver $f(x)=x^{ {{n}} }+\\mathrm{e}^{ {{k}}x }$, le plus direct est d'utiliser :\n\n```choix\nmelanger: non\n- la dérivée de $x\\mapsto \\mathrm{e}^{ax+b}$, multipliée par un nombre\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme e^(ax + b)",
+							"message": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+						},
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient",
+							"message": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est la somme de $x^{ {{n}} }$ et de $\\mathrm{e}^{ {{k}}x }$.",
+					"On utilise la dérivée d'une somme, terme à terme."
+				]
+			},
+			"hint": "Quelle opération fais-tu en dernier pour calculer $f(x)$ ? Les deux morceaux contiennent-ils $x$ ?"
+		},
+		{
+			"statement": "Pour dériver $f(x)=\\dfrac{ x^2+\\mathrm{e}^{ x } }{ {{m}} }$, le plus direct est d'utiliser :\n\n```choix\nmelanger: non\n- la dérivée de $x\\mapsto \\mathrm{e}^{ax+b}$, multipliée par un nombre\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme e^(ax + b)",
+							"message": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+						},
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient",
+							"message": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}$ est un nombre : $f(x)=\\dfrac{1}{ {{m}} }\\left(x^2+\\mathrm{e}^{ x }\\right)$, une somme multipliée par un nombre.",
+					"On utilise la dérivée d'une somme, terme à terme."
+				]
+			},
+			"hint": "Quelle opération fais-tu en dernier pour calculer $f(x)$ ? Les deux morceaux contiennent-ils $x$ ?"
+		},
+		{
+			"statement": "Pour dériver $f(x)={{a}}x{{b;+}}-{{c}}\\mathrm{e}^{ {{k}}x }$, le plus direct est d'utiliser :\n\n```choix\nmelanger: non\n- la dérivée de $x\\mapsto \\mathrm{e}^{ax+b}$, multipliée par un nombre\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme e^(ax + b)",
+							"message": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+						},
+						{
+							"answer": "2",
+							"label": "Produit",
+							"message": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient",
+							"message": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est la différence de ${{a}}x{{b;+}}$ et de ${{c}}\\mathrm{e}^{ {{k}}x }$.",
+					"On utilise la dérivée d'une somme, terme à terme."
+				]
+			},
+			"hint": "Quelle opération fais-tu en dernier pour calculer $f(x)$ ? Les deux morceaux contiennent-ils $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme e^(ax + b)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme e^(ax + b)",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "-1",
+				"c": "2",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme e^(ax + b)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "-1",
+				"c": "2",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "-1",
+				"c": "2",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est vrai pour une partie seulement : l'opération faite en dernier est une addition ou une soustraction."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "-1",
+				"c": "2",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+			}
+		}
+	]
+}

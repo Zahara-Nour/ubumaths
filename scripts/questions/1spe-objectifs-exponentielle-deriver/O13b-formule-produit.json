@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Choisir la formule pour dériver avec une exponentielle : cas 2",
+	"description": "Quatre formules au choix.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour dériver $f(x)=({{a}}x{{b;+}})\\mathrm{e}^{ {{k}}x }$, le plus direct est d'utiliser :\n\n```choix\nmelanger: non\n- la dérivée de $x\\mapsto \\mathrm{e}^{ax+b}$, multipliée par un nombre\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme e^(ax + b)",
+							"message": "L'exponentielle est multipliée par une expression qui contient $x$, pas par un nombre."
+						},
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "Regarde la dernière opération du calcul de $f(x)$ : ce n'est ni une addition ni une soustraction."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient",
+							"message": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est le produit de ${{a}}x{{b;+}}$ et de $\\mathrm{e}^{ {{k}}x }$, qui contiennent tous les deux $x$.",
+					"On utilise la dérivée d'un produit $uv$."
+				]
+			},
+			"hint": "Quelle opération fais-tu en dernier pour calculer $f(x)$ ? Les deux morceaux contiennent-ils $x$ ?"
+		},
+		{
+			"statement": "Pour dériver $f(x)=x^{ {{n}} }\\mathrm{e}^{ x }$, le plus direct est d'utiliser :\n\n```choix\nmelanger: non\n- la dérivée de $x\\mapsto \\mathrm{e}^{ax+b}$, multipliée par un nombre\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme e^(ax + b)",
+							"message": "L'exponentielle est multipliée par une expression qui contient $x$, pas par un nombre."
+						},
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "Regarde la dernière opération du calcul de $f(x)$ : ce n'est ni une addition ni une soustraction."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient",
+							"message": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est le produit de $x^{ {{n}} }$ et de $\\mathrm{e}^{ x }$, qui contiennent tous les deux $x$.",
+					"On utilise la dérivée d'un produit $uv$."
+				]
+			},
+			"hint": "Quelle opération fais-tu en dernier pour calculer $f(x)$ ? Les deux morceaux contiennent-ils $x$ ?"
+		},
+		{
+			"statement": "Pour dériver $f(x)=({{b}}-x^2)\\mathrm{e}^{ {{k}}x }$, le plus direct est d'utiliser :\n\n```choix\nmelanger: non\n- la dérivée de $x\\mapsto \\mathrm{e}^{ax+b}$, multipliée par un nombre\n- la dérivée d'une somme, terme à terme\n- la dérivée d'un produit $uv$\n- la dérivée d'un quotient $\\dfrac{u}{v}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Forme e^(ax + b)",
+							"message": "L'exponentielle est multipliée par une expression qui contient $x$, pas par un nombre."
+						},
+						{
+							"answer": "1",
+							"label": "Somme",
+							"message": "Regarde la dernière opération du calcul de $f(x)$ : ce n'est ni une addition ni une soustraction."
+						},
+						{
+							"answer": "3",
+							"label": "Quotient",
+							"message": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)$ est le produit de ${{b}}-x^2$ et de $\\mathrm{e}^{ {{k}}x }$, qui contiennent tous les deux $x$.",
+					"On utilise la dérivée d'un produit $uv$."
+				]
+			},
+			"hint": "Quelle opération fais-tu en dernier pour calculer $f(x)$ ? Les deux morceaux contiennent-ils $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme e^(ax + b)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est multipliée par une expression qui contient $x$, pas par un nombre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la dernière opération du calcul de $f\\left( x \\right)$ : ce n'est ni une addition ni une soustraction."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme e^(ax + b)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est multipliée par une expression qui contient $x$, pas par un nombre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la dernière opération du calcul de $f\\left( x \\right)$ : ce n'est ni une addition ni une soustraction."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Forme e^(ax + b)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exponentielle est multipliée par une expression qui contient $x$, pas par un nombre."
+			}
+		},
+		{
+			"description": "Somme",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde la dernière opération du calcul de $f\\left( x \\right)$ : ce n'est ni une addition ni une soustraction."
+			}
+		},
+		{
+			"description": "Quotient",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il n'y a pas de $x$ au dénominateur : diviser par un nombre, c'est multiplier par son inverse."
+			}
+		}
+	]
+}

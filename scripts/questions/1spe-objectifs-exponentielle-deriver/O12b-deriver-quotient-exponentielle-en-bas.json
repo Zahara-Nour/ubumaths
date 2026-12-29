@@ -1,0 +1,317 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Dériver un quotient avec une exponentielle : cas 2",
+	"description": "Exponentielle au dénominateur.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}x{{b;+}} }{ \\mathrm{e}^{ x } }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != b", "a+b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{eval:a-b}}-{{a}}x }{ \\mathrm{e}^{ x } }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{a}} }{ \\mathrm{e}^{ x } }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}x{{eval:b-a;+}} }{ \\mathrm{e}^{ x } }",
+							"label": "Ordre des termes",
+							"message": "Le numérateur est $u'v-uv'$, dans cet ordre."
+						},
+						{
+							"answer": "\\dfrac{ {{eval:a+b}}-{{a}}x }{ \\mathrm{e}^{ x } }",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout le numérateur : le signe de chaque terme change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x{{b;+}}$ et $v(x)=\\mathrm{e}^{ x }$ : $u'(x)={{a}}$ et $v'(x)=\\mathrm{e}^{ x }$.",
+					"$f'(x)=\\dfrac{ {{a}}\\mathrm{e}^{ x }-({{a}}x{{b;+}})\\mathrm{e}^{ x } }{ \\left(\\mathrm{e}^{ x }\\right)^2 }$.",
+					"On simplifie par $\\mathrm{e}^{ x }$ : $f'(x)=\\dfrac{ {{eval:a-b}}-{{a}}x }{ \\mathrm{e}^{ x } }$."
+				]
+			},
+			"hint": "C'est un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$. Tu peux ensuite simplifier par $\\mathrm{e}^{ x }$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{a}}x^2{{b;+}}x{{c;+}} }{ \\mathrm{e}^{ x } }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["abs(2*a-b) > 1", "abs(2*a+b) > 1", "b != c", "b+c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ -{{a}}x^2{{eval:2*a-b;+}}x{{eval:b-c;+}} }{ \\mathrm{e}^{ x } }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{eval:2*a}}x{{b;+}} }{ \\mathrm{e}^{ x } }",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						},
+						{
+							"answer": "\\dfrac{ {{a}}x^2{{eval:b-2*a;+}}x{{eval:c-b;+}} }{ \\mathrm{e}^{ x } }",
+							"label": "Ordre des termes",
+							"message": "Le numérateur est $u'v-uv'$, dans cet ordre."
+						},
+						{
+							"answer": "\\dfrac{ -{{a}}x^2{{eval:2*a+b;+}}x{{eval:b+c;+}} }{ \\mathrm{e}^{ x } }",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout le numérateur : le signe de chaque terme change."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{a}}x^2{{b;+}}x{{c;+}}$ et $v(x)=\\mathrm{e}^{ x }$ : $u'(x)={{eval:2*a}}x{{b;+}}$ et $v'(x)=\\mathrm{e}^{ x }$.",
+					"On simplifie par $\\mathrm{e}^{ x }$ : il reste $u'(x)-u(x)={{eval:2*a}}x{{b;+}}-\\left({{a}}x^2{{b;+}}x{{c;+}}\\right)$ au numérateur.",
+					"$f'(x)=\\dfrac{ -{{a}}x^2{{eval:2*a-b;+}}x{{eval:b-c;+}} }{ \\mathrm{e}^{ x } }$."
+				]
+			},
+			"hint": "C'est un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$. Tu peux ensuite simplifier par $\\mathrm{e}^{ x }$."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\dfrac{ {{k}} }{ \\mathrm{e}^{ x }+{{c}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\dfrac{ {{k}}\\mathrm{e}^{ x } }{ \\left(\\mathrm{e}^{ x }+{{c}}\\right)^2 }",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Quotient des dérivées",
+							"message": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+						},
+						{
+							"answer": "\\dfrac{ {{k}}\\mathrm{e}^{ x } }{ \\left(\\mathrm{e}^{ x }+{{c}}\\right)^2 }",
+							"label": "Signe",
+							"message": "$u'(x)=0$ : le numérateur est $-uv'$, avec un signe moins."
+						},
+						{
+							"answer": "-\\dfrac{ {{k}}\\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+{{c}} }",
+							"label": "Carré oublié",
+							"message": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u(x)={{k}}$ et $v(x)=\\mathrm{e}^{ x }+{{c}}$ : $u'(x)=0$ et $v'(x)=\\mathrm{e}^{ x }$.",
+					"$f'(x)=\\dfrac{ 0-{{k}}\\mathrm{e}^{ x } }{ \\left(\\mathrm{e}^{ x }+{{c}}\\right)^2 }=-\\dfrac{ {{k}}\\mathrm{e}^{ x } }{ \\left(\\mathrm{e}^{ x }+{{c}}\\right)^2 }$."
+				]
+			},
+			"hint": "C'est un quotient : $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ -3-2x }{ \\mathrm{e}^{ x } }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 2 }{ \\mathrm{e}^{ x } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 2x+3 }{ \\mathrm{e}^{ x } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est $u' v - u v'$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 7-2x }{ \\mathrm{e}^{ x } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout le numérateur : le signe de chaque terme change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-7",
+				"c": "4"
+			},
+			"answers": ["\\dfrac{ -2x^2+11x-11 }{ \\mathrm{e}^{ x } }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-7",
+				"c": "4"
+			},
+			"answers": ["\\dfrac{ 4x-7 }{ \\mathrm{e}^{ x } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "Ordre des termes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-7",
+				"c": "4"
+			},
+			"answers": ["\\dfrac{ 2x^2-11x+11 }{ \\mathrm{e}^{ x } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le numérateur est $u' v - u v'$, dans cet ordre."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "-7",
+				"c": "4"
+			},
+			"answers": ["\\dfrac{ -2x^2-3x-3 }{ \\mathrm{e}^{ x } }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout le numérateur : le signe de chaque terme change."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["-\\dfrac{ 3\\mathrm{e}^{ x } }{ \\left(\\mathrm{e}^{ x }+2\\right)^2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Quotient des dérivées",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée d'un quotient n'est pas le quotient des dérivées."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["\\dfrac{ 3\\mathrm{e}^{ x } }{ \\left(\\mathrm{e}^{ x }+2\\right)^2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$u'\\left( x \\right) = 0$ : le numérateur est $-u v'$, avec un signe moins."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "3",
+				"c": "2"
+			},
+			"answers": ["-\\dfrac{ 3\\mathrm{e}^{ x } }{ \\mathrm{e}^{ x }+2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dénominateur est $v^2$ : n'oublie pas le carré."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}

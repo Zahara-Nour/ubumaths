@@ -1,0 +1,315 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > dérivée",
+		"point": "1SPE-295"
+	},
+	"title": "Dériver une fonction de la forme k e^(ax + b)",
+	"description": "L'exposant est affine.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}\\mathrm{e}^{ {{a}}x{{b;+}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["k != a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*a}}\\mathrm{e}^{ {{a}}x{{b;+}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\mathrm{e}^{ {{a}}x{{b;+}} }",
+							"label": "a oublié",
+							"message": "La dérivée de $\\mathrm{e}^{ax+b}$ est $a\\mathrm{e}^{ax+b}$ : le nombre $a$ passe devant."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ {{a}}x{{b;+}} }",
+							"label": "Coefficient oublié",
+							"message": "Le coefficient ${{k}}$ reste devant."
+						},
+						{
+							"answer": "{{eval:k*a}}\\mathrm{e}^{ {{a}} }",
+							"label": "Exposant dérivé",
+							"message": "L'exposant ne change pas : il reste ${{a}}x{{b;+}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La dérivée de $\\mathrm{e}^{ {{a}}x{{b;+}} }$ est ${{a}}\\mathrm{e}^{ {{a}}x{{b;+}} }$.",
+					"$f'(x)={{k}}\\times{{a;()}}\\mathrm{e}^{ {{a}}x{{b;+}} }={{eval:k*a}}\\mathrm{e}^{ {{a}}x{{b;+}} }$."
+				]
+			},
+			"hint": "La dérivée de $\\mathrm{e}^{ax+b}$ est $a\\mathrm{e}^{ax+b}$ : repère $a$, avec son signe."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)=\\mathrm{e}^{ {{a}}x{{b;+}} }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}\\mathrm{e}^{ {{a}}x{{b;+}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{a}}x{{b;+}} }",
+							"label": "a oublié",
+							"message": "La dérivée de $\\mathrm{e}^{ax+b}$ est $a\\mathrm{e}^{ax+b}$ : le nombre $a$ passe devant."
+						},
+						{
+							"answer": "({{a}}x{{b;+}})\\mathrm{e}^{ {{a}}x{{eval:b-1;+}} }",
+							"label": "Formule des puissances",
+							"message": "Ce n'est pas une puissance de $x$ : l'exposant ne descend pas."
+						},
+						{
+							"answer": "{{a}}\\mathrm{e}^{ {{a}} }",
+							"label": "Exposant dérivé",
+							"message": "L'exposant ne change pas : il reste ${{a}}x{{b;+}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant est $ax+b$ avec $a={{a}}$.",
+					"$f'(x)={{a}}\\mathrm{e}^{ {{a}}x{{b;+}} }$."
+				]
+			},
+			"hint": "La dérivée de $\\mathrm{e}^{ax+b}$ est $a\\mathrm{e}^{ax+b}$ : repère $a$, avec son signe."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{k}}\\mathrm{e}^{ {{b}}-x }$.\n\n$f'(x)=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-k}}\\mathrm{e}^{ {{b}}-x }",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\mathrm{e}^{ {{b}}-x }",
+							"label": "Signe oublié",
+							"message": "Dans ${{b}}-x$, le nombre devant $x$ est $-1$."
+						},
+						{
+							"answer": "{{eval:-k}}\\mathrm{e}^{ {{b}}+x }",
+							"label": "Exposant changé",
+							"message": "L'exposant ne change pas : il reste ${{b}}-x$."
+						},
+						{
+							"answer": "{{eval:k*b}}\\mathrm{e}^{ {{b}}-x }",
+							"label": "Mauvais nombre",
+							"message": "C'est le nombre devant $x$ qui passe devant, pas ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'exposant est $ax+b$ avec $a=-1$.",
+					"$f'(x)={{k}}\\times(-1)\\mathrm{e}^{ {{b}}-x }={{eval:-k}}\\mathrm{e}^{ {{b}}-x }$."
+				]
+			},
+			"hint": "La dérivée de $\\mathrm{e}^{ax+b}$ est $a\\mathrm{e}^{ax+b}$ : repère $a$, avec son signe."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["-6\\mathrm{e}^{ -2x+1 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["3\\mathrm{e}^{ -2x+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{ax+b}$ est $a\\mathrm{e}^{ax+b}$ : le nombre $a$ passe devant."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["-2\\mathrm{e}^{ -2x+1 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient $3$ reste devant."
+			}
+		},
+		{
+			"description": "Exposant dérivé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"a": "-2",
+				"b": "1"
+			},
+			"answers": ["-6\\mathrm{e}^{ -2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne change pas : il reste $-2 x + 1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-3"
+			},
+			"answers": ["4\\mathrm{e}^{ 4x-3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "a oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-3"
+			},
+			"answers": ["\\mathrm{e}^{ 4x-3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\mathrm{e}^{ax+b}$ est $a\\mathrm{e}^{ax+b}$ : le nombre $a$ passe devant."
+			}
+		},
+		{
+			"description": "Formule des puissances",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-3"
+			},
+			"answers": ["(4x-3)\\mathrm{e}^{ 4x-4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce n'est pas une puissance de $x$ : l'exposant ne descend pas."
+			}
+		},
+		{
+			"description": "Exposant dérivé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "-3"
+			},
+			"answers": ["4\\mathrm{e}^{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne change pas : il reste $4 x - 3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "5"
+			},
+			"answers": ["-2\\mathrm{e}^{ 5-x }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe oublié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "5"
+			},
+			"answers": ["2\\mathrm{e}^{ 5-x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Dans $5 - x$, le nombre devant $x$ est $-1$."
+			}
+		},
+		{
+			"description": "Exposant changé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "5"
+			},
+			"answers": ["-2\\mathrm{e}^{ 5+x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant ne change pas : il reste $5 - x$."
+			}
+		},
+		{
+			"description": "Mauvais nombre",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "5"
+			},
+			"answers": ["10\\mathrm{e}^{ 5-x }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre devant $x$ qui passe devant, pas $5$."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"form": "off",
+			"spaces": "off"
+		}
+	}
+}
