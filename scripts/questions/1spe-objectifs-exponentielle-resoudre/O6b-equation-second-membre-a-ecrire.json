@@ -1,0 +1,336 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "1SPE-405"
+	},
+	"title": "Résoudre une équation avec des exponentielles : cas 2",
+	"description": "Second membre égal à 1, à e ou à 1/e.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }=1$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:(1-b)/a}} \\right\\}",
+							"label": "Exposant égal à 1",
+							"message": "$1=\\mathrm{e}^{0}$ : l'exposant vaut $0$, pas $1$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:b/a}} \\right\\}",
+							"label": "Signe de b",
+							"message": "En passant ${{b}}$ dans l'autre membre, on change son signe."
+						},
+						{
+							"answer": "\\emptyset",
+							"label": "Aucune solution",
+							"message": "$1=\\mathrm{e}^{0}$ : l'exposant peut être nul."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": ["$1=\\mathrm{e}^{0}$, donc ${{a}}x{{b;+}}=0$.", "$x={{eval:-b/a}}$."]
+			},
+			"hint": "Écris le membre de droite comme une exponentielle : $1=\\mathrm{e}^{0}$, $\\mathrm{e}=\\mathrm{e}^{1}$, $\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }=\\dfrac{1}{\\mathrm{e}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:(-1-b)/a}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:(1-b)/a}} \\right\\}",
+							"label": "Signe de l'exposant",
+							"message": "$\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$ : l'exposant vaut $-1$, pas $1$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+							"label": "Exposant nul",
+							"message": "$\\mathrm{e}^{0}=1$, pas $\\dfrac{1}{\\mathrm{e}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$, donc ${{a}}x{{b;+}}=-1$.",
+					"${{a}}x={{eval:-1-b}}$, donc $x={{eval:(-1-b)/a}}$."
+				]
+			},
+			"hint": "Écris le membre de droite comme une exponentielle : $1=\\mathrm{e}^{0}$, $\\mathrm{e}=\\mathrm{e}^{1}$, $\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{b}}-{{a}}x }=\\mathrm{e}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ {{eval:(b-1)/a}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:b/a}} \\right\\}",
+							"label": "Exposant nul",
+							"message": "$\\mathrm{e}=\\mathrm{e}^{1}$ : l'exposant vaut $1$, pas $0$."
+						},
+						{
+							"answer": "\\left\\{ {{eval:(1-b)/a}} \\right\\}",
+							"label": "Signe",
+							"message": "On divise par $-{{a}}$ : vérifie le signe de la solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}=\\mathrm{e}^{1}$, donc ${{b}}-{{a}}x=1$.",
+					"$-{{a}}x={{eval:1-b}}$, donc $x={{eval:(b-1)/a}}$."
+				]
+			},
+			"hint": "Écris le membre de droite comme une exponentielle : $1=\\mathrm{e}^{0}$, $\\mathrm{e}=\\mathrm{e}^{1}$, $\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$."
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ x^2-{{eval:k^2}} }=1$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\left\\{ -{{k}} ; {{k}} \\right\\}",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{k}} \\right\\}",
+							"label": "Solution oubliée",
+							"message": "$(-{{k}})^2$ vaut aussi ${{eval:k^2}}$."
+						},
+						{
+							"answer": "\\left\\{ -\\sqrt{ {{eval:k^2+1}} } ; \\sqrt{ {{eval:k^2+1}} } \\right\\}",
+							"label": "Exposant égal à 1",
+							"message": "$1=\\mathrm{e}^{0}$ : l'exposant vaut $0$, pas $1$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1=\\mathrm{e}^{0}$, donc $x^2-{{eval:k^2}}=0$, soit $x^2={{eval:k^2}}$.",
+					"$x=-{{k}}$ ou $x={{k}}$."
+				]
+			},
+			"hint": "Écris le membre de droite comme une exponentielle : $1=\\mathrm{e}^{0}$, $\\mathrm{e}=\\mathrm{e}^{1}$, $\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\left\\{ -\\frac{5}{2} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant égal à 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\left\\{ -2 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : l'exposant vaut $0$, pas $1$."
+			}
+		},
+		{
+			"description": "Signe de b",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\left\\{ \\frac{5}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En passant $5$ dans l'autre membre, on change son signe."
+			}
+		},
+		{
+			"description": "Aucune solution",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : l'exposant peut être nul."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\left\\{ -2 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\left\\{ -\\frac{4}{3} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{\\mathrm{e}}=\\mathrm{e}^{-1}$ : l'exposant vaut $-1$, pas $1$."
+			}
+		},
+		{
+			"description": "Exposant nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\left\\{ -\\frac{5}{3} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{0}=1$, pas $\\dfrac{1}{\\mathrm{e}}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["\\left\\{ \\frac{5}{2} \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant nul",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["\\left\\{ 3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}=\\mathrm{e}^{1}$ : l'exposant vaut $1$, pas $0$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "6"
+			},
+			"answers": ["\\left\\{ -\\frac{5}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par $-2$ : vérifie le signe de la solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ -3 ; 3 \\right\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Solution oubliée",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ 3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\left( -3 \\right)^2$ vaut aussi $9$."
+			}
+		},
+		{
+			"description": "Exposant égal à 1",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\left\\{ -\\sqrt{ 10 } ; \\sqrt{ 10 } \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : l'exposant vaut $0$, pas $1$."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}

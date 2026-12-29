@@ -1,0 +1,395 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-292"
+	},
+	"title": "Étudier le signe d'une expression avec une exponentielle : cas 3",
+	"description": "Signe d'une expression qui ne change pas de signe.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, on pose $f(x)=-{{m}}\\mathrm{e}^{ -{{k}}x }$.\n\n$f(x)$ est :\n\n```choix\nmelanger: non\n- strictement positif pour tout réel $x$\n- strictement négatif pour tout réel $x$\n- du signe de $x$\n- du signe contraire de $x$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe contraire",
+							"message": "$-{{m}}$ est négatif et l'exponentielle est positive : le produit est négatif."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de x",
+							"message": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Signe contraire de x",
+							"message": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ -{{k}}x }>0$ et $-{{m}}<0$.",
+					"Le produit est strictement négatif pour tout réel $x$."
+				]
+			},
+			"hint": "Quel est le signe d'une exponentielle ? Applique ensuite la règle des signes."
+		},
+		{
+			"statement": "Pour tout réel $x$, on pose $f(x)={{m}}\\mathrm{e}^{ -{{k}}x }$.\n\n$f(x)$ est :\n\n```choix\nmelanger: non\n- strictement positif pour tout réel $x$\n- strictement négatif pour tout réel $x$\n- du signe de $x$\n- du signe contraire de $x$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe contraire",
+							"message": "Le signe moins est dans l'exposant : il ne change pas le signe de l'exponentielle."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de x",
+							"message": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Signe contraire de x",
+							"message": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ -{{k}}x }>0$ et ${{m}}>0$.",
+					"Le produit est strictement positif pour tout réel $x$."
+				]
+			},
+			"hint": "Quel est le signe d'une exponentielle ? Applique ensuite la règle des signes."
+		},
+		{
+			"statement": "Pour tout réel $x$, on pose $f(x)=-\\mathrm{e}^{ {{k}}x }-{{m}}$.\n\n$f(x)$ est :\n\n```choix\nmelanger: non\n- strictement positif pour tout réel $x$\n- strictement négatif pour tout réel $x$\n- du signe de $x$\n- du signe contraire de $x$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe contraire",
+							"message": "$-\\mathrm{e}^{ {{k}}x }$ et $-{{m}}$ sont négatifs : leur somme aussi."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de x",
+							"message": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Signe contraire de x",
+							"message": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-\\mathrm{e}^{ {{k}}x }<0$ et $-{{m}}<0$.",
+					"La somme de deux nombres négatifs est négative : $f(x)$ est strictement négatif."
+				]
+			},
+			"hint": "Quel est le signe d'une exponentielle ? Applique ensuite la règle des signes."
+		},
+		{
+			"statement": "Pour tout réel $x$, on pose $f(x)=(x^2+{{m}})\\mathrm{e}^{ -{{k}}x }$.\n\n$f(x)$ est :\n\n```choix\nmelanger: non\n- strictement positif pour tout réel $x$\n- strictement négatif pour tout réel $x$\n- du signe de $x$\n- du signe contraire de $x$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe contraire",
+							"message": "$x^2+{{m}}$ et l'exponentielle sont positifs : le produit aussi."
+						},
+						{
+							"answer": "2",
+							"label": "Signe de x",
+							"message": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+						},
+						{
+							"answer": "3",
+							"label": "Signe contraire de x",
+							"message": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2+{{m}}>0$ et $\\mathrm{e}^{ -{{k}}x }>0$.",
+					"Le produit est strictement positif pour tout réel $x$."
+				]
+			},
+			"hint": "Quel est le signe d'une exponentielle ? Applique ensuite la règle des signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2$ est négatif et l'exponentielle est positive : le produit est négatif."
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+			}
+		},
+		{
+			"description": "Signe contraire de x",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le signe moins est dans l'exposant : il ne change pas le signe de l'exponentielle."
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+			}
+		},
+		{
+			"description": "Signe contraire de x",
+			"variationIndex": 1,
+			"variables": {
+				"m": "4",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-\\mathrm{e}^{ 2x }$ et $-3$ sont négatifs : leur somme aussi."
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+			}
+		},
+		{
+			"description": "Signe contraire de x",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"m": "1",
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe contraire",
+			"variationIndex": 3,
+			"variables": {
+				"m": "1",
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$x^2 + 1$ et l'exponentielle sont positifs : le produit aussi."
+			}
+		},
+		{
+			"description": "Signe de x",
+			"variationIndex": 3,
+			"variables": {
+				"m": "1",
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+			}
+		},
+		{
+			"description": "Signe contraire de x",
+			"variationIndex": 3,
+			"variables": {
+				"m": "1",
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est positive même quand $x$ est négatif : son signe ne dépend pas de $x$."
+			}
+		}
+	]
+}

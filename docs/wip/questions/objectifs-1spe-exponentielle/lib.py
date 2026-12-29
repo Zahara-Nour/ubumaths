@@ -48,6 +48,7 @@ def B(ans,*errs,**kw):
 def V(st,vs,blanks,steps,hint,draw,conds=(),justes=None,extra=()):
     return dict(st=st,vs=vs,blanks=blanks,steps=steps,hint=hint,draw=draw,conds=list(conds),justes=justes,extra=extra)
 _p=os.path.dirname(os.path.abspath(__file__))+'/msgs.json'; MSG=json.load(open(_p)) if os.path.exists(_p) else {}
+_o=os.path.dirname(os.path.abspath(__file__))+'/ordres.json'; ORD=json.load(open(_o)) if os.path.exists(_o) else {}
 def M(dossier,fich,titre,desc,noeud,point,level,delay,vars_,options=None,consigne=None):
     out={'rangement':{'noeud':'Fonctions > '+noeud,'point':point},
       'title':titre,'description':desc,'grades':['1_SPE'],'level':level,'delay':delay,'status':'draft','shared':{'cleanCoefficients':True},'variations':[],'testSpecs':[]}
@@ -60,8 +61,11 @@ def M(dossier,fich,titre,desc,noeud,point,level,delay,vars_,options=None,consign
             if e.startswith('eval:'): d[k]=tex(_ev(e[5:],d))
         for c in v['conds']: assert _ev(c.replace('!=','!='),d),(fich,i,c)
         manque=[k for k in v['vs'] if k not in d and k!='x']; assert not manque,(fich,i,manque)
+        if not v['blanks']:
+            # ranger / associer : l'ordre affiché du tirage est relevé par ordres.py
+            del out['variations'][-1]['blanks']; v['justes']=ORD.get(fich,{}).get(str(i)) or ['0','1','2','3']; v['extra']=[(de,[v['justes'][k] for k in a]) for de,a in v['extra']]
         justes=v['justes'] or [res(b['expectedAnswer'],d) for b in v['blanks']]
-        assert len(justes)==len(v['blanks']) and all(justes),(fich,i,justes)
+        assert (len(justes)==len(v['blanks']) or not v['blanks']) and all(justes),(fich,i,justes)
         dd={k:x for k,x in d.items()}
         spec=lambda de,a,ex:out['testSpecs'].append({'description':de,'variationIndex':i,'variables':dd,'answers':a,'expected':ex})
         spec('juste',justes,{'status':'correct'})

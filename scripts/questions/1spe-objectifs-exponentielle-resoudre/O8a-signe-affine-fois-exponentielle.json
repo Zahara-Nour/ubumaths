@@ -1,0 +1,356 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-292"
+	},
+	"title": "Étudier le signe d'une expression avec une exponentielle : cas 1",
+	"description": "Produit d'une expression affine et d'une exponentielle.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète le tableau de signes de $f(x)=({{a}}x{{b;+}})\\mathrm{e}^{ {{k}}x }$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-b/a}}, +inf\n\nsign: {{a}}x{{b;+}}\n  -inf,{{eval:-b/a}}: ?{{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: ?{{if:a>0|+|-}}\n\nsign: \\mathrm{e}^{ {{k}}x }\n  -inf,{{eval:-b/a}}: ?+\n  {{eval:-b/a}},+inf: ?+\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: ?{{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "-5..-2"
+				}
+			],
+			"conditions": ["a != b", "a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{b;+}}=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:-a/b}}",
+							"label": "Fraction inversée",
+							"message": "${{a}}x={{eval:-b}}$ : divise par ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }>0$ pour tout réel $x$ : $f(x)$ a le signe de ${{a}}x{{b;+}}$.",
+					"${{a}}x{{b;+}}$ s'annule en ${{eval:-b/a}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-b/a}}, +inf\n\nsign: {{a}}x{{b;+}}\n  -inf,{{eval:-b/a}}: {{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: {{if:a>0|+|-}}\n\nsign: \\mathrm{e}^{ {{k}}x }\n  -inf,{{eval:-b/a}}: +\n  {{eval:-b/a}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: {{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Quel est le signe d'une exponentielle ?"
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=({{a}}x{{b;+}})\\mathrm{e}^{ x }$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-b/a}}, +inf\n\nsign: {{a}}x{{b;+}}\n  -inf,{{eval:-b/a}}: ?{{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: ?{{if:a>0|+|-}}\n\nsign: \\mathrm{e}^{ x }\n  -inf,{{eval:-b/a}}: ?+\n  {{eval:-b/a}},+inf: ?+\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: ?{{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["a != b", "a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{b;+}}=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:-a/b}}",
+							"label": "Fraction inversée",
+							"message": "${{a}}x={{eval:-b}}$ : divise par ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ x }>0$ pour tout réel $x$ : $f(x)$ a le signe de ${{a}}x{{b;+}}$.",
+					"${{a}}x{{b;+}}$ s'annule en ${{eval:-b/a}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-b/a}}, +inf\n\nsign: {{a}}x{{b;+}}\n  -inf,{{eval:-b/a}}: {{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: {{if:a>0|+|-}}\n\nsign: \\mathrm{e}^{ x }\n  -inf,{{eval:-b/a}}: +\n  {{eval:-b/a}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: {{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Quel est le signe d'une exponentielle ?"
+		},
+		{
+			"statement": "Complète le tableau de signes de $f(x)=({{a}}x{{b;+}})\\mathrm{e}^{ {{k}}x }$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{eval:-b/a}}, +inf\n\nsign: {{a}}x{{b;+}}\n  -inf,{{eval:-b/a}}: ?{{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: ?{{if:a>0|+|-}}\n\nsign: \\mathrm{e}^{ {{k}}x }\n  -inf,{{eval:-b/a}}: ?+\n  {{eval:-b/a}},+inf: ?+\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: ?{{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: ?{{if:a>0|+|-}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				}
+			],
+			"conditions": ["a != b", "a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/a}}",
+							"label": "Signe",
+							"message": "Résous ${{a}}x{{b;+}}=0$ : attention au signe."
+						},
+						{
+							"answer": "{{eval:-a/b}}",
+							"label": "Fraction inversée",
+							"message": "${{a}}x={{eval:-b}}$ : divise par ${{a}}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathrm{e}^{ {{k}}x }>0$ pour tout réel $x$ : $f(x)$ a le signe de ${{a}}x{{b;+}}$.",
+					"${{a}}x{{b;+}}$ s'annule en ${{eval:-b/a}}$.",
+					"```variation\nvariable: x\ndomain: -inf, {{eval:-b/a}}, +inf\n\nsign: {{a}}x{{b;+}}\n  -inf,{{eval:-b/a}}: {{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: {{if:a>0|+|-}}\n\nsign: \\mathrm{e}^{ {{k}}x }\n  -inf,{{eval:-b/a}}: +\n  {{eval:-b/a}},+inf: +\n\nsign: f(x)\n  -inf,{{eval:-b/a}}: {{if:-(a)>0|+|-}}\n  {{eval:-b/a}}: z\n  {{eval:-b/a}},+inf: {{if:a>0|+|-}}\n```"
+				]
+			},
+			"hint": "Quel est le signe d'une exponentielle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"k": "-2"
+			},
+			"answers": ["\\frac{3}{2}", "-", "+", "+", "+", "-", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"k": "-2"
+			},
+			"answers": ["-\\frac{3}{2}", "-", "+", "+", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $2 x - 3 = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Fraction inversée (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"k": "-2"
+			},
+			"answers": ["\\frac{2}{3}", "-", "+", "+", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2 x = 3$ : divise par $2$."
+			}
+		},
+		{
+			"description": "exponentielle prise pour négative",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "-3",
+				"k": "-2"
+			},
+			"answers": ["\\frac{3}{2}", "-", "+", "-", "-", "+", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{2}", "+", "-", "+", "+", "+", "-"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["-\\frac{5}{2}", "+", "-", "+", "+", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $-2 x + 5 = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Fraction inversée (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["\\frac{2}{5}", "+", "-", "+", "+", "+", "-"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2 x = -5$ : divise par $-2$."
+			}
+		},
+		{
+			"description": "exponentielle prise pour négative",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "5"
+			},
+			"answers": ["\\frac{5}{2}", "+", "-", "-", "-", "-", "+"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "4"
+			},
+			"answers": ["-\\frac{4}{3}", "-", "+", "+", "+", "-", "+"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "4"
+			},
+			"answers": ["\\frac{4}{3}", "-", "+", "+", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Résous $3 x + 4 = 0$ : attention au signe."
+			}
+		},
+		{
+			"description": "Fraction inversée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "4"
+			},
+			"answers": ["-\\frac{3}{4}", "-", "+", "+", "+", "-", "+"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$3 x = -4$ : divise par $3$."
+			}
+		},
+		{
+			"description": "exponentielle prise pour négative",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"k": "4"
+			},
+			"answers": ["-\\frac{4}{3}", "-", "+", "-", "-", "+", "-"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

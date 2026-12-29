@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Comparer des exponentielles : cas 2",
+	"description": "Deux exponentielles de x et de y, avec x < y.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $x$ et $y$ deux réels tels que $x<y$. Alors :\n\n```choix\nmelanger: non\n- $\\mathrm{e}^{ -{{k}}x }<\\mathrm{e}^{ -{{k}}y }$\n- $\\mathrm{e}^{ -{{k}}x }>\\mathrm{e}^{ -{{k}}y }$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sens inversé",
+							"message": "Multiplier par un nombre négatif change le sens de l'inégalité."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de conclusion",
+							"message": "L'ordre des exposants suffit : la fonction exponentielle est strictement croissante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x<y$ et $-{{k}}<0$, donc $-{{k}}x>-{{k}}y$.",
+					"La fonction exponentielle est strictement croissante : l'ordre reste le même, $\\mathrm{e}^{ -{{k}}x }>\\mathrm{e}^{ -{{k}}y }$."
+				]
+			},
+			"hint": "Compare d'abord les exposants : multiplier une inégalité par un nombre négatif change son sens."
+		},
+		{
+			"statement": "Soit $x$ et $y$ deux réels tels que $x<y$. Alors :\n\n```choix\nmelanger: non\n- $\\mathrm{e}^{ {{a}}-{{k}}x }<\\mathrm{e}^{ {{a}}-{{k}}y }$\n- $\\mathrm{e}^{ {{a}}-{{k}}x }>\\mathrm{e}^{ {{a}}-{{k}}y }$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sens inversé",
+							"message": "Multiplier par un nombre négatif change le sens de l'inégalité."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de conclusion",
+							"message": "L'ordre des exposants suffit : la fonction exponentielle est strictement croissante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x<y$ donne $-{{k}}x>-{{k}}y$, puis ${{a}}-{{k}}x>{{a}}-{{k}}y$.",
+					"La fonction exponentielle est strictement croissante : l'ordre reste le même, $\\mathrm{e}^{ {{a}}-{{k}}x }>\\mathrm{e}^{ {{a}}-{{k}}y }$."
+				]
+			},
+			"hint": "Compare d'abord les exposants : multiplier une inégalité par un nombre négatif change son sens."
+		},
+		{
+			"statement": "Soit $x$ et $y$ deux réels tels que $x<y$. Alors :\n\n```choix\nmelanger: non\n- $\\mathrm{e}^{ {{k}}x{{b;+}} }<\\mathrm{e}^{ {{k}}y{{b;+}} }$\n- $\\mathrm{e}^{ {{k}}x{{b;+}} }>\\mathrm{e}^{ {{k}}y{{b;+}} }$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens inversé",
+							"message": "${{k}}$ est positif : le sens de l'inégalité ne change pas."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de conclusion",
+							"message": "L'ordre des exposants suffit : la fonction exponentielle est strictement croissante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x<y$ et ${{k}}>0$, donc ${{k}}x{{b;+}}<{{k}}y{{b;+}}$.",
+					"La fonction exponentielle est strictement croissante : l'ordre reste le même, $\\mathrm{e}^{ {{k}}x{{b;+}} }<\\mathrm{e}^{ {{k}}y{{b;+}} }$."
+				]
+			},
+			"hint": "Compare d'abord les exposants : multiplier une inégalité par un nombre négatif change son sens."
+		},
+		{
+			"statement": "Soit $x$ et $y$ deux réels tels que $x<y$. Alors :\n\n```choix\nmelanger: non\n- $-\\mathrm{e}^{ {{k}}x }<-\\mathrm{e}^{ {{k}}y }$\n- $-\\mathrm{e}^{ {{k}}x }>-\\mathrm{e}^{ {{k}}y }$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sens inversé",
+							"message": "Multiplier par un nombre négatif change le sens de l'inégalité."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de conclusion",
+							"message": "L'ordre des exposants suffit : la fonction exponentielle est strictement croissante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x<y$ donne $\\mathrm{e}^{ {{k}}x }<\\mathrm{e}^{ {{k}}y }$.",
+					"On multiplie par $-1$ : $-\\mathrm{e}^{ {{k}}x }>-\\mathrm{e}^{ {{k}}y }$."
+				]
+			},
+			"hint": "Compare d'abord les exposants : multiplier une inégalité par un nombre négatif change son sens."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par un nombre négatif change le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Pas de conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre des exposants suffit : la fonction exponentielle est strictement croissante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par un nombre négatif change le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Pas de conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3",
+				"a": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre des exposants suffit : la fonction exponentielle est strictement croissante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$2$ est positif : le sens de l'inégalité ne change pas."
+			}
+		},
+		{
+			"description": "Pas de conclusion",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre des exposants suffit : la fonction exponentielle est strictement croissante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens inversé",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplier par un nombre négatif change le sens de l'inégalité."
+			}
+		},
+		{
+			"description": "Pas de conclusion",
+			"variationIndex": 3,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre des exposants suffit : la fonction exponentielle est strictement croissante."
+			}
+		}
+	]
+}

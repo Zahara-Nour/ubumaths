@@ -1,0 +1,274 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > variations",
+		"point": "1SPE-405"
+	},
+	"title": "Comparer deux nombres écrits avec des exponentielles",
+	"description": "Comparer sans calculatrice, un seul couple.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Compare ces deux nombres.\n\n```choix\nmelanger: non\n- $\\mathrm{e}^{ -{{a}} }<\\mathrm{e}^{ -{{b}} }$\n- $\\mathrm{e}^{ -{{a}} }>\\mathrm{e}^{ -{{b}} }$\n- $\\mathrm{e}^{ -{{a}} }=\\mathrm{e}^{ -{{b}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-a<-b|0|{{if:-a>-b|1|2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a<b|0|1}}",
+							"label": "Signes oubliés",
+							"message": "Les exposants sont négatifs : compare $-{{a}}$ et $-{{b}}$, pas ${{a}}$ et ${{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les exposants sont $-{{a}}$ et $-{{b}}$.",
+					"La fonction exponentielle est strictement croissante et ${{eval:-a}}{{if:-a<-b|<|{{if:-a>-b|>|=}}}}{{eval:-b}}$, donc $\\mathrm{e}^{ -{{a}} }{{if:-a<-b|<|{{if:-a>-b|>|=}}}}\\mathrm{e}^{ -{{b}} }$."
+				]
+			},
+			"hint": "Écris les deux nombres sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "Compare ces deux nombres.\n\n```choix\nmelanger: non\n- $\\dfrac{ 1 }{ \\mathrm{e}^{ {{a}} } }<\\mathrm{e}^{ -{{b}} }$\n- $\\dfrac{ 1 }{ \\mathrm{e}^{ {{a}} } }>\\mathrm{e}^{ -{{b}} }$\n- $\\dfrac{ 1 }{ \\mathrm{e}^{ {{a}} } }=\\mathrm{e}^{ -{{b}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-a<-b|0|{{if:-a>-b|1|2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a<b|0|1}}",
+							"label": "Signes oubliés",
+							"message": "$\\dfrac{1}{\\mathrm{e}^{ {{a}} }}=\\mathrm{e}^{ -{{a}} }$ : compare $-{{a}}$ et $-{{b}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{\\mathrm{e}^{ {{a}} }}=\\mathrm{e}^{ -{{a}} }$.",
+					"La fonction exponentielle est strictement croissante et ${{eval:-a}}{{if:-a<-b|<|{{if:-a>-b|>|=}}}}{{eval:-b}}$, donc $\\dfrac{ 1 }{ \\mathrm{e}^{ {{a}} } }{{if:-a<-b|<|{{if:-a>-b|>|=}}}}\\mathrm{e}^{ -{{b}} }$."
+				]
+			},
+			"hint": "Écris les deux nombres sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "Compare ces deux nombres.\n\n```choix\nmelanger: non\n- $\\left(\\mathrm{e}^{ {{a}} }\\right)^{ {{n}} }<\\mathrm{e}^{ {{b}} }$\n- $\\left(\\mathrm{e}^{ {{a}} }\\right)^{ {{n}} }>\\mathrm{e}^{ {{b}} }$\n- $\\left(\\mathrm{e}^{ {{a}} }\\right)^{ {{n}} }=\\mathrm{e}^{ {{b}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..4"
+				},
+				{
+					"name": "k",
+					"expression": "-3..3"
+				},
+				{
+					"name": "b",
+					"expression": "eval:n*a+k"
+				}
+			],
+			"conditions": ["(a+n-b)*(n*a-b) <= 0", "a+n != n*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:n*a<b|0|{{if:n*a>b|1|2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a+n<b|0|{{if:a+n>b|1|2}}}}",
+							"label": "Exposants ajoutés",
+							"message": "Pour une puissance, les exposants se multiplient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\left(\\mathrm{e}^{ {{a}} }\\right)^{ {{n}} }=\\mathrm{e}^{ {{eval:n*a}} }$.",
+					"La fonction exponentielle est strictement croissante et ${{eval:n*a}}{{if:n*a<b|<|{{if:n*a>b|>|=}}}}{{eval:b}}$, donc $\\left(\\mathrm{e}^{ {{a}} }\\right)^{ {{n}} }{{if:n*a<b|<|{{if:n*a>b|>|=}}}}\\mathrm{e}^{ {{b}} }$."
+				]
+			},
+			"hint": "Écris les deux nombres sous la forme d'une seule exponentielle, puis compare les exposants."
+		},
+		{
+			"statement": "Compare ces deux nombres.\n\n```choix\nmelanger: non\n- $\\mathrm{e}^{ -{{a}} }<1$\n- $\\mathrm{e}^{ -{{a}} }>1$\n- $\\mathrm{e}^{ -{{a}} }=1$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:-a<0|0|{{if:-a>0|1|2}}}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nombre négatif oublié",
+							"message": "$1=\\mathrm{e}^{0}$ : compare $-{{a}}$ et $0$."
+						},
+						{
+							"answer": "2",
+							"label": "Exponentielle prise pour 1",
+							"message": "$\\mathrm{e}^{u}=1$ seulement pour $u=0$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1=\\mathrm{e}^{0}$.",
+					"La fonction exponentielle est strictement croissante et ${{eval:-a}}{{if:-a<0|<|{{if:-a>0|>|=}}}}{{eval:0}}$, donc $\\mathrm{e}^{ -{{a}} }{{if:-a<0|<|{{if:-a>0|>|=}}}}1$."
+				]
+			},
+			"hint": "Écris les deux nombres sous la forme d'une seule exponentielle, puis compare les exposants."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les exposants sont négatifs : compare $-5$ et $-3$, pas $5$ et $3$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signes oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "4",
+				"b": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\dfrac{1}{\\mathrm{e}^{ 4 }}=\\mathrm{e}^{ -4 }$ : compare $-4$ et $-7$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"k": "-1",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposants ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"n": "2",
+				"k": "-1",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une puissance, les exposants se multiplient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nombre négatif oublié",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : compare $-3$ et $0$."
+			}
+		},
+		{
+			"description": "Exponentielle prise pour 1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{u}=1$ seulement pour $u = 0$."
+			}
+		}
+	]
+}

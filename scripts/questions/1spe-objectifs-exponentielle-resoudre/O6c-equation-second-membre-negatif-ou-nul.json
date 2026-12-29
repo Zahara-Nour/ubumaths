@@ -1,0 +1,279 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > équations et inéquations",
+		"point": "1SPE-405"
+	},
+	"title": "Résoudre une équation avec des exponentielles : cas 3",
+	"description": "Exponentielle égale à un nombre négatif ou nul.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }=0$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+							"label": "Exposant nul",
+							"message": "Quand l'exposant est nul, l'exponentielle vaut $1$, pas $0$."
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels",
+							"message": "Une exponentielle est toujours strictement positive. Elle ne vaut jamais $0$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive.",
+					"Elle ne s'annule jamais : l'équation n'a pas de solution."
+				]
+			},
+			"hint": "Quelles valeurs une exponentielle peut-elle prendre ?"
+		},
+		{
+			"statement": "$$\\mathrm{e}^{ {{a}}x{{b;+}} }=-{{k}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ {{eval:(-k-b)/a}} \\right\\}",
+							"label": "Exponentielle oubliée",
+							"message": "L'équation compare l'exponentielle à $-{{k}}$, pas l'exposant."
+						},
+						{
+							"answer": "\\left\\{ {{eval:-b/a}} \\right\\}",
+							"label": "Exposant nul",
+							"message": "Quand l'exposant est nul, l'exponentielle vaut $1$, pas $-{{k}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une exponentielle est toujours strictement positive.",
+					"Elle ne peut pas valoir $-{{k}}$ : l'équation n'a pas de solution."
+				]
+			},
+			"hint": "Quelles valeurs une exponentielle peut-elle prendre ?"
+		},
+		{
+			"statement": "$${{m}}\\mathrm{e}^{ {{a}}x }+{{p}}={{q}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "2..7;±"
+				},
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "q",
+					"expression": "1..9"
+				},
+				{
+					"name": "p",
+					"expression": "eval:q+m*k"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\emptyset",
+					"expectedErrors": [
+						{
+							"answer": "\\left\\{ 0 \\right\\}",
+							"label": "Exponentielle prise pour 1",
+							"message": "Pour $x=0$, le membre de gauche vaut ${{eval:m+p}}$, pas ${{q}}$."
+						},
+						{
+							"answer": "\\mathbb{R}",
+							"label": "Tous les réels",
+							"message": "Le membre de gauche est toujours strictement plus grand que ${{p}}$."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{m}}\\mathrm{e}^{ {{a}}x }={{q}}-{{p}}={{eval:-m*k}}$, donc $\\mathrm{e}^{ {{a}}x }={{eval:-k}}$.",
+					"Une exponentielle est toujours strictement positive. L'équation n'a pas de solution."
+				]
+			},
+			"hint": "Quelles valeurs une exponentielle peut-elle prendre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant nul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\left\\{ -\\frac{1}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand l'exposant est nul, l'exponentielle vaut $1$, pas $0$."
+			}
+		},
+		{
+			"description": "Tous les réels",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours strictement positive. Elle ne vaut jamais $0$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ -3 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'équation compare l'exponentielle à $-5$, pas l'exposant."
+			}
+		},
+		{
+			"description": "Exposant nul",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "5"
+			},
+			"answers": ["\\left\\{ -\\frac{1}{2} \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand l'exposant est nul, l'exponentielle vaut $1$, pas $-5$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\emptyset"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exponentielle prise pour 1",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\left\\{ 0 \\right\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 0$, le membre de gauche vaut $10$, pas $1$."
+			}
+		},
+		{
+			"description": "Tous les réels",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3",
+				"a": "2",
+				"k": "2",
+				"q": "1",
+				"p": "7"
+			},
+			"answers": ["\\mathbb{R}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le membre de gauche est toujours strictement plus grand que $7$."
+			}
+		}
+	],
+	"exerciseInstruction": "Résous."
+}
