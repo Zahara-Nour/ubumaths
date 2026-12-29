@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étape 1, liste de 19 objectifs proposée, **pas encore validée**.
-- **Prochaine action** : après validation, les paquets groupe par groupe (étape 2).
-- **En attente de David** : valider ou corriger la liste.
+- **État** : étape 1, liste de 19 objectifs validée par David le 2026-12-29 ; étape 2 (paquets) commencée.
+- **Prochaine action** : proposer les paquets du groupe « La parabole », puis les trois autres.
+- **En attente de David** : rien pour l'instant.
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : `ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre`.
@@ -26,7 +26,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
   2 Bilans. (« Le modèle quadratique », `f74e72c8`, est celui des classes de 1re spé.)
 - 11 points du programme, tous attendus, aucun approfondissement.
 
-## Étape 1 : la liste (proposée le 2026-12-29, à valider)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **La parabole**
 
