@@ -9,9 +9,9 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 2 ; liste de 14 objectifs validée. Rien d'écrit en prod.
-- **Prochaine action** : après la validation du groupe « Suites géométriques », proposer les paquets du groupe
+- **Prochaine action** : proposer les paquets du groupe
   « Modéliser une évolution exponentielle ».
-- **En attente de David** : valider les paquets du groupe « Suites géométriques » (objectifs 1 à 7).
+- **En attente de David** : rien.
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
@@ -71,7 +71,7 @@ fonctions exponentielles. L'objectif 14 ne vient d'aucun point : il vient de la 
 Les modèles neufs portent un coup de pouce, vu seulement dans « M'entraîner », et la notation u(n). Presque tous les
 « Me tester » de 1re spé tirent des termes ou des raisons négatifs : ils ne se reprennent pas.
 
-**Suites géométriques : proposé le 2026-12-29, à valider.** 16 modèles à créer.
+**Suites géométriques : validé par David le 2026-12-29.** 16 modèles à créer.
 
 1. Reconnaître
    - M'entraîner : `dfa271c2`, `d2067413`, `a43de156`.
