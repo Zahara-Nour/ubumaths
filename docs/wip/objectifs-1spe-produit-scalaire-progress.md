@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste des 27 objectifs validée (étape 1).
-- **Prochaine action** : après validation du groupe 4, proposer les paquets du groupe 5, « Angles, longueurs et aires ».
-- **En attente de David** : valider les paquets du groupe 4, « Orthogonalité » (étape 2).
+- **Prochaine action** : après validation du groupe 5, proposer les paquets du groupe 6, « Ensembles de points et problèmes ».
+- **En attente de David** : valider les paquets du groupe 5, « Angles, longueurs et aires » (étape 2).
 - **Pièges** : les chapitres voisins « géométrie repérée » (1re spé) et « produit scalaire » (Tle spé) ont leurs
   propres modèles : vérifier où sert un modèle avant de le reprendre ou de le modifier.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-produit-scalaire`, branche `feat/objectifs-1spe-produit-scalaire`.
@@ -149,7 +149,7 @@ série Préparation de Tle spé : ne pas le modifier.
 
 Écarté : `cf08f061` (norme d'un vecteur), modèle de 2de, déjà dans la série Préparation du chapitre.
 
-**Orthogonalité : PROPOSÉ le 2026-12-29, en attente de validation.** 11 modèles à créer. `f2cc01fc` sert aussi à une série
+**Orthogonalité : validé par David le 2026-12-29.** 11 modèles à créer. `f2cc01fc` sert aussi à une série
 Préparation de Tle spé : ne pas le modifier.
 
 13. Dire si deux vecteurs sont orthogonaux
@@ -167,3 +167,23 @@ Préparation de Tle spé : ne pas le modifier.
 17. Remettre dans l'ordre la démonstration d'une orthogonalité
     - M'entraîner : `31af88ed`.
     - Me tester, à créer : avec des coordonnées ; avec la relation de Chasles.
+
+**Angles, longueurs et aires : PROPOSÉ le 2026-12-29, en attente de validation.** 9 modèles à créer. `f7c15433` sert aussi à une
+série Préparation de Tle spé : ne pas le modifier.
+
+18. Longueur dans un triangle quelconque
+    - M'entraîner : `721324f9`.
+    - Me tester, à créer : valeur exacte, angle remarquable aigu ou obtus ; valeur arrondie, triangle qui ne s'appelle pas ABC.
+19. Angle dans un triangle dont on connaît les trois côtés
+    - M'entraîner : `f7c15433`.
+    - Me tester, à créer : un seul modèle, sommet variable, angle aigu ou obtus.
+20. Angle avec des coordonnées
+    - M'entraîner : `bf5dadf6`, `4ef1f870`.
+    - Me tester, à créer : deux vecteurs donnés ; trois points.
+21. Aire d'un triangle
+    - M'entraîner : `18ff9913`.
+    - Me tester, à créer : avec les coordonnées des sommets ; avec les trois longueurs.
+22. Choisir la formule
+    - M'entraîner : `78573563`.
+    - Me tester, à créer, même question et mêmes quatre choix (Al-Kashi pour une longueur, Al-Kashi pour un angle, produit
+      scalaire avec des coordonnées, triangle rectangle) : données sans figure ; données lues sur une figure.
