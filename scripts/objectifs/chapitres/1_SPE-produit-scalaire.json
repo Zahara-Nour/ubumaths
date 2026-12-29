@@ -4,7 +4,40 @@
 		"id": "62cbc583-86ab-46a9-8d85-83194574a28c"
 	},
 	"section": "Les exercices",
-	"seriesRemplacees": [],
+	"seriesRemplacees": [
+		{
+			"id": "0d8b9d14-1051-4b6e-8c1a-e48e49230492",
+			"titre": "1ère Spé · Projection et cosinus · Applications"
+		},
+		{
+			"id": "6db1e7dc-f158-423c-b1e4-37b3e10857a1",
+			"titre": "1ère Spé · Coordonnées en base orthonormée · Applications"
+		},
+		{
+			"id": "6479a5ab-0e65-4fb4-9160-55bf975b00a1",
+			"titre": "1ère Spé · Bilinéarité et symétrie · Applications"
+		},
+		{
+			"id": "a710bb5d-ed4f-43e0-9f3f-1a470a5e87e7",
+			"titre": "1ère Spé · Orthogonalité · Applications"
+		},
+		{
+			"id": "43e9b3db-4e0b-4979-983f-1e70c7dbac21",
+			"titre": "1ère Spé · Carré scalaire et normes · Applications"
+		},
+		{
+			"id": "265f7f39-38d9-4ae1-b01f-c131cddb505b",
+			"titre": "1ère Spé · Choisir la méthode de calcul · Applications"
+		},
+		{
+			"id": "5dfb461b-e845-4631-a266-5ad87bb929d2",
+			"titre": "1ère Spé · Al-Kashi et calcul d'angles · Applications"
+		},
+		{
+			"id": "c69bec9e-6fac-4a21-80d9-118c20ebc080",
+			"titre": "1ère Spé · Lieux de points · Applications"
+		}
+	],
 	"objectifs": [
 		{
 			"content": "Calculer un produit scalaire avec un projeté orthogonal",
