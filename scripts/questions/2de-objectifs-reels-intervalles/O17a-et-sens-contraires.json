@@ -57,7 +57,7 @@
 			"correction": {
 				"steps": [
 					"$x$ est à la fois plus grand que ${{a}}$ et inférieur ou égal à ${{b}}$.",
-					"$S=]{{a}};{{b}}]$."
+					"$S=\\left]{{a}}\\,;\\,{{b}}\\right]$."
 				]
 			},
 			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
@@ -98,7 +98,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Aucun réel n'est à la fois plus petit que ${{a}}$ et plus grand que ${{b}}$.",
+					"Aucun réel n'est à la fois plus petit que ${{a}}$ et supérieur ou égal à ${{b}}$.",
 					"$S=\\varnothing$."
 				]
 			},

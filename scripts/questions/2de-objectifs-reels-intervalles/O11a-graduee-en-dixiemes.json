@@ -31,7 +31,7 @@
 			"conditions": ["k != 5"],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:(k)/10-(n)}}",
+					"expectedAnswer": "{{eval:(k)/10-(n);d}}",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:-(n)-(k)/10}}",
@@ -74,7 +74,7 @@
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "{{eval:(n)+1+(k)/10}}",
+					"expectedAnswer": "{{eval:(n)+1+(k)/10;d}}",
 					"expectedErrors": [
 						{
 							"answer": "{{eval:(n)+(k)/10}}",

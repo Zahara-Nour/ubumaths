@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Le réel $x$ appartient à l'intervalle ${{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}{{if:sb==1|]|[}}$ quand :\n\n```choix\nmelanger: non\n- ${{a}}\\leqslant x\\leqslant {{b}}$\n- ${{a}}\\leqslant x<{{b}}$\n- ${{a}}<x\\leqslant {{b}}$\n- ${{a}}<x<{{b}}$\n```",
+			"statement": "Le réel $x$ appartient à l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$ quand :\n\n```choix\nmelanger: non\n- ${{a}}\\leqslant x\\leqslant {{b}}$\n- ${{a}}\\leqslant x<{{b}}$\n- ${{a}}<x\\leqslant {{b}}$\n- ${{a}}<x<{{b}}$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -69,7 +69,7 @@
 			"hint": "Une borne comprise (inégalité large) a un crochet tourné vers l'intérieur de l'intervalle ; une borne exclue, vers l'extérieur."
 		},
 		{
-			"statement": "Le réel $x$ appartient à l'intervalle ${{if:s==1|[|]}}{{a}}\\,;\\,+\\infty[$ quand :\n\n```choix\nmelanger: non\n- $x\\geqslant {{a}}$\n- $x>{{a}}$\n- $x\\leqslant {{a}}$\n- $x<{{a}}$\n```",
+			"statement": "Le réel $x$ appartient à l'intervalle $\\left{{if:s==1|[|]}}{{a}}\\,;\\,+\\infty\\right[$ quand :\n\n```choix\nmelanger: non\n- $x\\geqslant {{a}}$\n- $x>{{a}}$\n- $x\\leqslant {{a}}$\n- $x<{{a}}$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -112,7 +112,7 @@
 			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
 		},
 		{
-			"statement": "Le réel $x$ appartient à l'intervalle $]-\\infty\\,;\\,{{a}}{{if:s==1|]|[}}$ quand :\n\n```choix\nmelanger: non\n- $x\\geqslant {{a}}$\n- $x>{{a}}$\n- $x\\leqslant {{a}}$\n- $x<{{a}}$\n```",
+			"statement": "Le réel $x$ appartient à l'intervalle $\\left]-\\infty\\,;\\,{{a}}\\right{{if:s==1|]|[}}$ quand :\n\n```choix\nmelanger: non\n- $x\\geqslant {{a}}$\n- $x>{{a}}$\n- $x\\leqslant {{a}}$\n- $x<{{a}}$\n```",
 			"variables": [
 				{
 					"name": "a",

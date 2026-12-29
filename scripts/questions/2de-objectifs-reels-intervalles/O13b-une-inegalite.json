@@ -47,7 +47,7 @@
 			"correction": {
 				"steps": [
 					"Les réels qui conviennent sont à droite de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
-					"C'est l'intervalle ${{if:s==1|[|]}}{{a}}\\,;\\,+\\infty[$."
+					"C'est l'intervalle $\\left{{if:s==1|[|]}}{{a}}\\,;\\,+\\infty\\right[$."
 				]
 			},
 			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
@@ -86,7 +86,7 @@
 			"correction": {
 				"steps": [
 					"Les réels qui conviennent sont à gauche de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
-					"C'est l'intervalle $]-\\infty\\,;\\,{{a}}{{if:s==1|]|[}}$."
+					"C'est l'intervalle $\\left]-\\infty\\,;\\,{{a}}\\right{{if:s==1|]|[}}$."
 				]
 			},
 			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
@@ -126,7 +126,7 @@
 				"steps": [
 					"${{a}}{{if:s==1|\\leqslant|<}} x$ veut dire $x{{if:s==1|\\geqslant|>}} {{a}}$.",
 					"Les réels qui conviennent sont à droite de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
-					"C'est l'intervalle ${{if:s==1|[|]}}{{a}}\\,;\\,+\\infty[$."
+					"C'est l'intervalle $\\left{{if:s==1|[|]}}{{a}}\\,;\\,+\\infty\\right[$."
 				]
 			},
 			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
@@ -166,7 +166,7 @@
 				"steps": [
 					"${{a}}{{if:s==1|\\geqslant|>}} x$ veut dire $x{{if:s==1|\\leqslant|<}} {{a}}$.",
 					"Les réels qui conviennent sont à gauche de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
-					"C'est l'intervalle $]-\\infty\\,;\\,{{a}}{{if:s==1|]|[}}$."
+					"C'est l'intervalle $\\left]-\\infty\\,;\\,{{a}}\\right{{if:s==1|]|[}}$."
 				]
 			},
 			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"

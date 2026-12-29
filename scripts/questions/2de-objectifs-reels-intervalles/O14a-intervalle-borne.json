@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Représente sur la droite graduée l'intervalle ${{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}{{if:sb==1|]|[}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: {{if:sa==1|[|]}}{{a}}, {{b}}{{if:sb==1|]|[}}\n```",
+			"statement": "Représente sur la droite graduée l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: {{if:sa==1|[|]}}{{a}}, {{b}}{{if:sb==1|]|[}}\n```",
 			"variables": [
 				{
 					"name": "a0",
@@ -45,7 +45,7 @@
 			"correction": {
 				"steps": [
 					"${{a}}$ est {{if:sa==1|compris|exclu}}, ${{b}}$ est {{if:sb==1|compris|exclu}}.",
-					"On obtient l'intervalle ${{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}{{if:sb==1|]|[}}$ : tous les réels entre ${{a}}$ et ${{b}}$."
+					"On obtient l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$ : tous les réels entre ${{a}}$ et ${{b}}$."
 				]
 			},
 			"hint": "Place chaque borne, puis choisis le sens de son crochet : vers l'intérieur si elle est comprise, vers l'extérieur sinon."
@@ -82,7 +82,7 @@
 			"correction": {
 				"steps": [
 					"${{a}}$ est {{if:sa==1|compris|exclu}}, ${{b}}$ est {{if:sb==1|compris|exclu}}.",
-					"On obtient l'intervalle ${{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}{{if:sb==1|]|[}}$ : tous les réels entre ${{a}}$ et ${{b}}$."
+					"On obtient l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$ : tous les réels entre ${{a}}$ et ${{b}}$."
 				]
 			},
 			"hint": "Place chaque borne, puis choisis le sens de son crochet : vers l'intérieur si elle est comprise, vers l'extérieur sinon."

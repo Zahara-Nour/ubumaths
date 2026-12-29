@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-- **État** : liste (28 objectifs, 5 groupes) et paquets des 5 groupes **validés** par David le 2026-12-29. Aucun modèle écrit.
-- **Prochaine action** : étape 3, écrire les 74 modèles neufs, un dossier par groupe
-  (`scripts/questions/2de-objectifs-reels-<groupe>/O<n><lettre>-<sujet>.json`), puis ajouter les coups de pouce aux 24 modèles
-  publiés listés à l'étape 2 et corriger la v3 de `22b0a9d6`.
-- **En attente de David** : rien.
+- **État** : liste (28 objectifs, 5 groupes) et paquets **validés** par David le 2026-12-29. Étape 3 : les 74 modèles neufs sont
+  écrits et vérifiés, la migration des coups de pouce des 24 publiés est écrite (PR de contenu).
+- **Prochaine action** : après le merge, passer la migration de contenu, donner à David les commandes de création des 74
+  brouillons, puis commiter les ids et faire la migration de rangement ; relecture dans `/dev/modeles` ; ensuite étape 4.
+- **En attente de David** : création des 74 brouillons (après le merge), relecture, publication.
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -200,3 +200,15 @@ facile), `d6a810f4` (|x + a| selon le signe, hors programme), `37b3a637`.
 
 Un coup de pouce à ajouter : `22b0a9d6`. Sa v3 est à corriger : elle annonce des mesures à trois chiffres significatifs, mais 3,5 h
 et 4,5 h n'en ont que deux ; et 70 et 90 devraient s'écrire 70,0 et 90,0.
+
+## Étape 3 : les modèles (écrits le 2026-12-29)
+
+- Dossiers `scripts/questions/2de-objectifs-reels-<groupe>/` : ensembles (10), nombres (15), intervalles (18), valeur-absolue
+  (16), encadrer-arrondir (15). Générateurs : `docs/wip/questions/objectifs-2de-reels-*.py` (relancer garde les `id` ; passer
+  ensuite prettier).
+- Publiés : `scripts/questions/2de-objectifs-reels-publies/` (24), coup de pouce ajouté à chaque variation, et v3 de
+  `22b0a9d6` corrigée ; migration `20261229222256_questions_2de_objectifs_reels_publies_contenu.sql`.
+- Vérifié : specs 74/74, simulation de création contre la prod sans refus, test d'intégration de la migration.
+- Vu à l'écran (format iPhone, base locale) : l'énoncé et la correction de chaque variation des 74 modèles, un tirage chacune.
+  **Pas vu** : la saisie au doigt, les coups de pouce ouverts, les 24 publiés avec leur coup de pouce.
+- Paquet : O23a (centre et rayon) va dans « M'entraîner » seulement ; « Me tester » de l'objectif 23 = O23b et O23c.

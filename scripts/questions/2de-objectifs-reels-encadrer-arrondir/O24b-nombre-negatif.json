@@ -22,7 +22,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On donne $-\\sqrt{ {{N}} }=-{{eval:floor((sqrt(N))*10^5)/10^5;d}}\\ldots$. Donne son encadrement décimal à $10^{-{{n}} }$ près.\n\n$?<-\\sqrt{ {{N}} }<?$",
+			"statement": "On donne $-\\sqrt{ {{N}} }=-{{eval:floor((sqrt(N))*10^5)/10^5;d}}\\ldots$ Donne son encadrement décimal à $10^{-{{n}} }$ près.\n\n$?<-\\sqrt{ {{N}} }<?$",
 			"variables": [
 				{
 					"name": "N",
@@ -75,7 +75,7 @@
 			"hint": "L'écart entre les deux bornes est la précision demandée. Garde le bon nombre de chiffres après la virgule, puis cherche le décimal suivant."
 		},
 		{
-			"statement": "On donne $-\\pi=-{{eval:floor((\\pi)*10^5)/10^5;d}}\\ldots$. Donne son encadrement décimal à $10^{-{{n}} }$ près.\n\n$?<-\\pi<?$",
+			"statement": "On donne $-\\pi=-{{eval:floor((\\pi)*10^5)/10^5;d}}\\ldots$ Donne son encadrement décimal à $10^{-{{n}} }$ près.\n\n$?<-\\pi<?$",
 			"variables": [
 				{
 					"name": "n",
@@ -124,7 +124,7 @@
 			"hint": "L'écart entre les deux bornes est la précision demandée. Garde le bon nombre de chiffres après la virgule, puis cherche le décimal suivant."
 		},
 		{
-			"statement": "On donne $-\\dfrac{ {{p}} }{ {{q}} }=-{{eval:floor(((p)/(q))*10^5)/10^5;d}}\\ldots$. Donne son encadrement décimal à $10^{-{{n}} }$ près.\n\n$?<-\\dfrac{ {{p}} }{ {{q}} }<?$",
+			"statement": "On donne $-\\dfrac{ {{p}} }{ {{q}} }=-{{eval:floor(((p)/(q))*10^5)/10^5;d}}\\ldots$ Donne son encadrement décimal à $10^{-{{n}} }$ près.\n\n$?<-\\dfrac{ {{p}} }{ {{q}} }<?$",
 			"variables": [
 				{
 					"name": "q",

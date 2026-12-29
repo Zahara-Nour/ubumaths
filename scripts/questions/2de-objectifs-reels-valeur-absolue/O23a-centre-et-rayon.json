@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "L'intervalle $[{{eval:(a)-(r)}}\\,;\\,{{eval:(a)+(r)}}]$ a pour centre $?$ et pour rayon $?$.",
+			"statement": "L'intervalle $\\left[{{eval:(a)-(r)}}\\,;\\,{{eval:(a)+(r)}}\\right]$ a pour centre $?$ et pour rayon $?$.",
 			"variables": [
 				{
 					"name": "a",

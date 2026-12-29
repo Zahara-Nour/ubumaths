@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère le nombre $x=\\dfrac{ {{a}} }{ {{q}} }+\\dfrac{ {{b}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"statement": "Soit $x=\\dfrac{ {{a}} }{ {{q}} }+\\dfrac{ {{b}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -70,7 +70,7 @@
 			"hint": "Calcule d'abord $x$, puis regarde le résultat, pas les nombres de départ."
 		},
 		{
-			"statement": "On considère le nombre $x=\\sqrt{ {{k}} }\\times\\sqrt{ {{k}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"statement": "Soit $x=\\sqrt{ {{k}} }\\times\\sqrt{ {{k}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
 			"variables": [
 				{
 					"name": "k",
@@ -114,7 +114,7 @@
 			"hint": "Calcule d'abord $x$, puis regarde le résultat, pas les nombres de départ."
 		},
 		{
-			"statement": "On considère le nombre $x=\\dfrac{ {{a}} }{ {{q}} }-\\dfrac{ {{b}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"statement": "Soit $x=\\dfrac{ {{a}} }{ {{q}} }-\\dfrac{ {{b}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -170,7 +170,7 @@
 			"hint": "Calcule d'abord $x$, puis regarde le résultat, pas les nombres de départ."
 		},
 		{
-			"statement": "On considère le nombre $x=\\dfrac{ {{a}} }{ {{q}} }+\\dfrac{ {{b}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"statement": "Soit $x=\\dfrac{ {{a}} }{ {{q}} }+\\dfrac{ {{b}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
 			"variables": [
 				{
 					"name": "q",

@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère les intervalles $I=]-\\infty;{{b}}]$ et $J=]{{a}};+\\infty[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"statement": "On considère les intervalles $I=\\left]-\\infty\\,;\\,{{b}}\\right]$ et $J=\\left]{{a}}\\,;\\,+\\infty\\right[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -66,14 +66,14 @@
 			],
 			"correction": {
 				"steps": [
-					"Partie commune : $I\\cap J=]{{a}};{{b}}]$.",
+					"Partie commune : $I\\cap J=\\left]{{a}}\\,;\\,{{b}}\\right]$.",
 					"Tous les réels sont dans l'un ou dans l'autre : $I\\cup J=\\mathbb{R}$."
 				]
 			},
 			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."
 		},
 		{
-			"statement": "On considère les intervalles $I=]-\\infty;{{a}}[$ et $J=[{{b}};+\\infty[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"statement": "On considère les intervalles $I=\\left]-\\infty\\,;\\,{{a}}\\right[$ et $J=\\left[{{b}}\\,;\\,+\\infty\\right[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -124,13 +124,13 @@
 			"correction": {
 				"steps": [
 					"Aucun réel n'est dans les deux intervalles : $I\\cap J=\\varnothing$.",
-					"Les deux morceaux ne se touchent pas : $I\\cup J=]-\\infty;{{a}}[\\cup[{{b}};+\\infty[$."
+					"Les deux morceaux ne se touchent pas : $I\\cup J=\\left]-\\infty\\,;\\,{{a}}\\right[\\cup \\left[{{b}}\\,;\\,+\\infty\\right[$."
 				]
 			},
 			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."
 		},
 		{
-			"statement": "On considère les intervalles $I=[{{a}};+\\infty[$ et $J=]{{b}};+\\infty[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"statement": "On considère les intervalles $I=\\left[{{a}}\\,;\\,+\\infty\\right[$ et $J=\\left]{{b}}\\,;\\,+\\infty\\right[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -175,8 +175,8 @@
 			],
 			"correction": {
 				"steps": [
-					"$J$ est inclus dans $I$ : $I\\cap J=J=]{{b}};+\\infty[$.",
-					"Pour la même raison, $I\\cup J=I=[{{a}};+\\infty[$."
+					"$J$ est inclus dans $I$ : $I\\cap J=J=\\left]{{b}}\\,;\\,+\\infty\\right[$.",
+					"Pour la même raison, $I\\cup J=I=\\left[{{a}}\\,;\\,+\\infty\\right[$."
 				]
 			},
 			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."

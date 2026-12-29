@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "L'intervalle $[{{eval:(a)-(r)}}\\,;\\,{{eval:(a)+(r)}}]$ est l'ensemble des réels $x$ tels que $\\lvert x-a\\rvert\\leqslant r$, avec $a=?$ et $r=?$.",
+			"statement": "L'intervalle $\\left[{{eval:(a)-(r)}}\\,;\\,{{eval:(a)+(r)}}\\right]$ est l'ensemble des réels $x$ tels que $\\lvert x-a\\rvert\\leqslant r$, avec $a=?$ et $r=?$.",
 			"variables": [
 				{
 					"name": "a",
@@ -62,7 +62,7 @@
 			"hint": "Le centre est le milieu des deux bornes ; le rayon est la distance du centre à une borne."
 		},
 		{
-			"statement": "L'intervalle $[{{eval:(a)-(r)}}\\,;\\,{{eval:(a)+(r)}}]$ est l'ensemble des réels $x$ tels que $\\lvert x-a\\rvert\\leqslant r$, avec $a=?$ et $r=?$.",
+			"statement": "L'intervalle $\\left[{{eval:(a)-(r)}}\\,;\\,{{eval:(a)+(r)}}\\right]$ est l'ensemble des réels $x$ tels que $\\lvert x-a\\rvert\\leqslant r$, avec $a=?$ et $r=?$.",
 			"variables": [
 				{
 					"name": "c",

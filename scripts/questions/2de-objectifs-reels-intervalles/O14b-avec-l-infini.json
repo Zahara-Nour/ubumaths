@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Représente sur la droite graduée l'intervalle ${{if:s==1|[|]}}{{a}}\\,;\\,+\\infty[$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: {{if:s==1|[|]}}{{a}}, +inf[\n```",
+			"statement": "Représente sur la droite graduée l'intervalle $\\left{{if:s==1|[|]}}{{a}}\\,;\\,+\\infty\\right[$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: {{if:s==1|[|]}}{{a}}, +inf[\n```",
 			"variables": [
 				{
 					"name": "a0",
@@ -39,7 +39,7 @@
 			"hint": "Place la borne, choisis le sens de son crochet, puis cherche de quel côté se trouvent les réels qui conviennent."
 		},
 		{
-			"statement": "Représente sur la droite graduée l'intervalle $]-\\infty\\,;\\,{{a}}{{if:s==1|]|[}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: ]-inf, {{a}}{{if:s==1|]|[}}\n```",
+			"statement": "Représente sur la droite graduée l'intervalle $\\left]-\\infty\\,;\\,{{a}}\\right{{if:s==1|]|[}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: ]-inf, {{a}}{{if:s==1|]|[}}\n```",
 			"variables": [
 				{
 					"name": "a0",

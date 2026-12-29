@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère le nombre $x={{if:s==1|-}}\\dfrac{ {{p}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"statement": "Soit $x={{if:s==1|-}}\\dfrac{ {{p}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
 			"variables": [
 				{
 					"name": "s",
@@ -66,7 +66,7 @@
 			"hint": "Simplifie d'abord la fraction. Est-ce un entier ? Sinon, regarde les facteurs premiers du dénominateur."
 		},
 		{
-			"statement": "On considère le nombre $x={{if:s==1|-}}\\dfrac{ {{p}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"statement": "Soit $x={{if:s==1|-}}\\dfrac{ {{p}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
 			"variables": [
 				{
 					"name": "s",
@@ -118,7 +118,7 @@
 			"hint": "Simplifie d'abord la fraction. Est-ce un entier ? Sinon, regarde les facteurs premiers du dénominateur."
 		},
 		{
-			"statement": "On considère le nombre $x=-\\dfrac{ {{p}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
+			"statement": "Soit $x=-\\dfrac{ {{p}} }{ {{q}} }$.\n\nLe plus petit ensemble de nombres qui contient $x$ est :\n\n```choix\nmelanger: non\n- $\\mathbb{N}$\n- $\\mathbb{Z}$\n- $𝔻$\n- $\\mathbb{Q}$\n- $\\mathbb{R}$\n```",
 			"variables": [
 				{
 					"name": "k",

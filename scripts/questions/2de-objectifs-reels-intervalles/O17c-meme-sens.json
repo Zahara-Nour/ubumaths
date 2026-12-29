@@ -57,7 +57,7 @@
 			"correction": {
 				"steps": [
 					"Pour vérifier les deux, il faut être supérieur ou égal au plus grand des deux nombres, ${{b}}$.",
-					"$S=[{{b}};+\\infty[$."
+					"$S=\\left[{{b}}\\,;\\,+\\infty\\right[$."
 				]
 			},
 			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
@@ -99,7 +99,7 @@
 			"correction": {
 				"steps": [
 					"Il suffit d'être supérieur ou égal au plus petit des deux nombres, ${{a}}$.",
-					"$S=[{{a}};+\\infty[$."
+					"$S=\\left[{{a}}\\,;\\,+\\infty\\right[$."
 				]
 			},
 			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
@@ -141,7 +141,7 @@
 			"correction": {
 				"steps": [
 					"Pour vérifier les deux, il faut être plus petit que le plus petit des deux nombres, ${{a}}$.",
-					"$S=]-\\infty;{{a}}[$."
+					"$S=\\left]-\\infty\\,;\\,{{a}}\\right[$."
 				]
 			},
 			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
@@ -183,7 +183,7 @@
 			"correction": {
 				"steps": [
 					"Il suffit d'être plus petit que le plus grand des deux nombres, ${{b}}$.",
-					"$S=]-\\infty;{{b}}[$."
+					"$S=\\left]-\\infty\\,;\\,{{b}}\\right[$."
 				]
 			},
 			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."

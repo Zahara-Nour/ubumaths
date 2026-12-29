@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $[{{a}}\\,;\\,{{b}}[$.\n\n```choix\nplusieurs: oui\n- ${{a}}$\n- ${{b}}$\n- ${{eval:b-1}}{,}99$\n- ${{b}}{,}01$\n- ${{eval:a-1}}{,}9$\n```",
+			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $\\left[{{a}}\\,;\\,{{b}}\\right[$.\n\n```choix\nplusieurs: oui\n- ${{a}}$\n- ${{b}}$\n- ${{eval:b-1}}{,}99$\n- ${{b}}{,}01$\n- ${{eval:a-1}}{,}9$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -61,7 +61,7 @@
 			"hint": "Compare chaque nombre aux deux bornes, puis regarde le sens des crochets quand il est égal à l'une d'elles."
 		},
 		{
-			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $]-{{b}}\\,;\\,-{{a}}]$.\n\n```choix\nplusieurs: oui\n- $-{{a}}$\n- $-{{b}}$\n- $-{{a}}{,}01$\n- $-{{eval:a-1}}{,}9$\n- $-{{b}}{,}1$\n```",
+			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $\\left]-{{b}}\\,;\\,-{{a}}\\right]$.\n\n```choix\nplusieurs: oui\n- $-{{a}}$\n- $-{{b}}$\n- $-{{a}}{,}01$\n- $-{{eval:a-1}}{,}9$\n- $-{{b}}{,}1$\n```",
 			"variables": [
 				{
 					"name": "a",
@@ -108,7 +108,7 @@
 			"hint": "Compare chaque nombre aux deux bornes, puis regarde le sens des crochets quand il est égal à l'une d'elles."
 		},
 		{
-			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $]-{{a}}\\,;\\,{{b}}]$.\n\n```choix\nplusieurs: oui\n- $0$\n- ${{b}}$\n- $-{{a}}$\n- $-{{a}}{,}5$\n- ${{b}}{,}1$\n```",
+			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $\\left]-{{a}}\\,;\\,{{b}}\\right]$.\n\n```choix\nplusieurs: oui\n- $0$\n- ${{b}}$\n- $-{{a}}$\n- $-{{a}}{,}5$\n- ${{b}}{,}1$\n```",
 			"variables": [
 				{
 					"name": "a",

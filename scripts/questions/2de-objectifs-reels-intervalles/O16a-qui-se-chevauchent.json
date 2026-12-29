@@ -21,7 +21,7 @@
 	},
 	"variations": [
 		{
-			"statement": "On considère les intervalles $I=[{{a}};{{c}}]$ et $J=]{{b}};{{d}}[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"statement": "On considère les intervalles $I=\\left[{{a}}\\,;\\,{{c}}\\right]$ et $J=\\left]{{b}}\\,;\\,{{d}}\\right[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -87,14 +87,14 @@
 			],
 			"correction": {
 				"steps": [
-					"Partie commune : $I\\cap J=]{{b}};{{c}}]$.",
-					"Tout ce qui est couvert : $I\\cup J=[{{a}};{{d}}[$."
+					"Partie commune : $I\\cap J=\\left]{{b}}\\,;\\,{{c}}\\right]$.",
+					"Tout ce qui est couvert : $I\\cup J=\\left[{{a}}\\,;\\,{{d}}\\right[$."
 				]
 			},
 			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."
 		},
 		{
-			"statement": "On considère les intervalles $I=]{{b}};{{d}}]$ et $J=[{{a}};{{c}}[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
+			"statement": "On considère les intervalles $I=\\left]{{b}}\\,;\\,{{d}}\\right]$ et $J=\\left[{{a}}\\,;\\,{{c}}\\right[$. Écris chaque résultat sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$I\\cap J=?$\n\n$I\\cup J=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -160,8 +160,8 @@
 			],
 			"correction": {
 				"steps": [
-					"Partie commune : $I\\cap J=]{{b}};{{c}}[$.",
-					"Tout ce qui est couvert : $I\\cup J=[{{a}};{{d}}]$."
+					"Partie commune : $I\\cap J=\\left]{{b}}\\,;\\,{{c}}\\right[$.",
+					"Tout ce qui est couvert : $I\\cup J=\\left[{{a}}\\,;\\,{{d}}\\right]$."
 				]
 			},
 			"hint": "Représente les deux intervalles sur une même droite. L'intersection est la partie commune ; la réunion, tout ce qui est couvert."

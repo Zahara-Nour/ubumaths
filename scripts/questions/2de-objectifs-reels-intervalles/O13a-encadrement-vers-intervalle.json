@@ -64,7 +64,7 @@
 			"correction": {
 				"steps": [
 					"${{a}}$ est {{if:sa==1|compris|exclu}} et ${{b}}$ est {{if:sb==1|compris|exclu}}.",
-					"C'est l'intervalle ${{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}{{if:sb==1|]|[}}$."
+					"C'est l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$."
 				]
 			},
 			"hint": "Une borne comprise (inégalité large) a un crochet tourné vers l'intérieur de l'intervalle ; une borne exclue, vers l'extérieur."
@@ -120,7 +120,7 @@
 			"correction": {
 				"steps": [
 					"On lit l'encadrement dans l'autre sens : ${{a}}{{if:sa==1|\\leqslant|<}} x{{if:sb==1|\\leqslant|<}} {{b}}$.",
-					"C'est l'intervalle ${{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}{{if:sb==1|]|[}}$."
+					"C'est l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$."
 				]
 			},
 			"hint": "Écris d'abord l'encadrement dans l'autre sens, du plus petit nombre au plus grand."

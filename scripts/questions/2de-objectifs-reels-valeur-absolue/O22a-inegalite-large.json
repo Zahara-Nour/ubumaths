@@ -52,7 +52,7 @@
 			"correction": {
 				"steps": [
 					"$\\lvert x-{{a}}\\rvert$ est la distance entre $x$ et ${{a}}$ : elle est d'au plus ${{r}}$.",
-					"$x$ est entre ${{a}}-{{r}}$ et ${{a}}+{{r}}$, bornes comprises : $[{{eval:a-r}}\\,;\\,{{eval:a+r}}]$."
+					"$x$ est entre ${{a}}-{{r}}$ et ${{a}}+{{r}}$, bornes comprises : $\\left[{{eval:a-r}}\\,;\\,{{eval:a+r}}\\right]$."
 				]
 			},
 			"hint": "Lis l'inéquation comme une distance : $x$ est à moins d'une certaine distance de quel nombre ?"

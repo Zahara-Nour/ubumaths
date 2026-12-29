@@ -18,11 +18,11 @@
 			"variables": [
 				{
 					"name": "p",
-					"expression": "2|3"
+					"expression": "2"
 				},
 				{
 					"name": "q",
-					"expression": "5|7"
+					"expression": "5|7|11|13"
 				},
 				{
 					"name": "c",
@@ -74,39 +74,39 @@
 			"variables": [
 				{
 					"name": "q",
-					"expression": "3|5|7"
+					"expression": "3|5|7|11"
 				},
 				{
-					"name": "a",
+					"name": "r",
 					"expression": "eval:2*(q)"
 				},
 				{
-					"name": "b",
-					"expression": "eval:4*(q)"
+					"name": "c",
+					"expression": "eval:(q)*(q)"
 				},
 				{
 					"name": "n",
-					"expression": "eval:8*(q)"
+					"expression": "eval:2*(c)"
 				}
 			],
 			"conditions": [],
 			"blanks": [
 				{
-					"expectedAnswer": "\\{ 1;2;4;8;{{q}};{{a}};{{b}};{{n}} \\}",
+					"expectedAnswer": "\\{ 1;2;{{q}};{{r}};{{c}};{{n}} \\}",
 					"answerKind": "intervalles",
 					"expectedErrors": [
 						{
-							"answer": "\\{ 1;2;4;8;{{q}};{{a}};{{b}} \\}",
+							"answer": "\\{ 1;2;{{q}};{{r}};{{c}} \\}",
 							"label": "Le nombre lui-même oublié",
 							"message": "Un nombre est toujours un diviseur de lui-même."
 						},
 						{
-							"answer": "\\{ 2;4;8;{{q}};{{a}};{{b}};{{n}} \\}",
+							"answer": "\\{ 2;{{q}};{{r}};{{c}};{{n}} \\}",
 							"label": "1 oublié",
 							"message": "1 divise tous les entiers."
 						},
 						{
-							"answer": "\\{ 2;4;8;{{q}};{{a}};{{b}} \\}",
+							"answer": "\\{ 2;{{q}};{{r}};{{c}} \\}",
 							"label": "1 et le nombre oubliés",
 							"message": "Il manque deux diviseurs, ceux que tout entier possède."
 						}
@@ -115,8 +115,8 @@
 			],
 			"correction": {
 				"steps": [
-					"${{n}}=1\\times{{n}}=2\\times{{b}}=4\\times{{a}}=8\\times{{q}}$.",
-					"$D=\\{ 1;2;4;8;{{q}};{{a}};{{b}};{{n}} \\}$."
+					"${{n}}=1\\times{{n}}=2\\times{{c}}={{q}}\\times{{r}}$.",
+					"$D=\\{ 1;2;{{q}};{{r}};{{c}};{{n}} \\}$."
 				]
 			},
 			"hint": "Cherche les diviseurs deux par deux : chaque produit égal au nombre en donne deux. N'oublie pas le premier et le dernier."
@@ -127,13 +127,13 @@
 			"description": "juste",
 			"variationIndex": 0,
 			"variables": {
-				"p": "3",
+				"p": "2",
 				"q": "5",
-				"c": "9",
-				"r": "15",
-				"n": "45"
+				"c": "4",
+				"r": "10",
+				"n": "20"
 			},
-			"answers": ["\\{1;3;9;5;15;45\\}"],
+			"answers": ["\\{1;2;4;5;10;20\\}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -142,13 +142,13 @@
 			"description": "Le nombre lui-même oublié",
 			"variationIndex": 0,
 			"variables": {
-				"p": "3",
+				"p": "2",
 				"q": "5",
-				"c": "9",
-				"r": "15",
-				"n": "45"
+				"c": "4",
+				"r": "10",
+				"n": "20"
 			},
-			"answers": ["\\{1;3;9;5;15\\}"],
+			"answers": ["\\{1;2;4;5;10\\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Un nombre est toujours un diviseur de lui-même."
@@ -158,13 +158,13 @@
 			"description": "1 oublié",
 			"variationIndex": 0,
 			"variables": {
-				"p": "3",
+				"p": "2",
 				"q": "5",
-				"c": "9",
-				"r": "15",
-				"n": "45"
+				"c": "4",
+				"r": "10",
+				"n": "20"
 			},
-			"answers": ["\\{3;9;5;15;45\\}"],
+			"answers": ["\\{2;4;5;10;20\\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "1 divise tous les entiers."
@@ -174,13 +174,13 @@
 			"description": "1 et le nombre oubliés",
 			"variationIndex": 0,
 			"variables": {
-				"p": "3",
+				"p": "2",
 				"q": "5",
-				"c": "9",
-				"r": "15",
-				"n": "45"
+				"c": "4",
+				"r": "10",
+				"n": "20"
 			},
-			"answers": ["\\{3;9;5;15\\}"],
+			"answers": ["\\{2;4;5;10\\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Il manque deux diviseurs, ceux que tout entier possède."
@@ -190,12 +190,12 @@
 			"description": "juste",
 			"variationIndex": 1,
 			"variables": {
-				"q": "3",
-				"a": "6",
-				"b": "12",
-				"n": "24"
+				"q": "5",
+				"r": "10",
+				"c": "25",
+				"n": "50"
 			},
-			"answers": ["\\{1;2;4;8;3;6;12;24\\}"],
+			"answers": ["\\{1;2;5;10;25;50\\}"],
 			"expected": {
 				"status": "correct"
 			}
@@ -204,12 +204,12 @@
 			"description": "Le nombre lui-même oublié",
 			"variationIndex": 1,
 			"variables": {
-				"q": "3",
-				"a": "6",
-				"b": "12",
-				"n": "24"
+				"q": "5",
+				"r": "10",
+				"c": "25",
+				"n": "50"
 			},
-			"answers": ["\\{1;2;4;8;3;6;12\\}"],
+			"answers": ["\\{1;2;5;10;25\\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Un nombre est toujours un diviseur de lui-même."
@@ -219,12 +219,12 @@
 			"description": "1 oublié",
 			"variationIndex": 1,
 			"variables": {
-				"q": "3",
-				"a": "6",
-				"b": "12",
-				"n": "24"
+				"q": "5",
+				"r": "10",
+				"c": "25",
+				"n": "50"
 			},
-			"answers": ["\\{2;4;8;3;6;12;24\\}"],
+			"answers": ["\\{2;5;10;25;50\\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "1 divise tous les entiers."
@@ -234,12 +234,12 @@
 			"description": "1 et le nombre oubliés",
 			"variationIndex": 1,
 			"variables": {
-				"q": "3",
-				"a": "6",
-				"b": "12",
-				"n": "24"
+				"q": "5",
+				"r": "10",
+				"c": "25",
+				"n": "50"
 			},
-			"answers": ["\\{2;4;8;3;6;12\\}"],
+			"answers": ["\\{2;5;10;25\\}"],
 			"expected": {
 				"status": "incorrect",
 				"expectedErrorMessage": "Il manque deux diviseurs, ceux que tout entier possède."

@@ -62,7 +62,7 @@
 			"correction": {
 				"steps": [
 					"Les réels plus petits que ${{a}}$ conviennent, et ceux supérieurs ou égaux à ${{b}}$ aussi.",
-					"$S=]-\\infty;{{a}}[\\cup[{{b}};+\\infty[$."
+					"$S=\\left]-\\infty\\,;\\,{{a}}\\right[\\cup \\left[{{b}}\\,;\\,+\\infty\\right[$."
 				]
 			},
 			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."

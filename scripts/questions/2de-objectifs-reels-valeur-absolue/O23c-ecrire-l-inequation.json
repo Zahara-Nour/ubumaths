@@ -24,7 +24,7 @@
 	},
 	"variations": [
 		{
-			"statement": "L'intervalle $[{{eval:-(c)-(r)}}\\,;\\,{{eval:(r)-(c)}}]$ est l'ensemble des solutions d'une inéquation de la forme $\\lvert x-a\\rvert\\leqslant r$. Écris cette inéquation.\n\n$?$",
+			"statement": "L'intervalle $\\left[{{eval:-(c)-(r)}}\\,;\\,{{eval:(r)-(c)}}\\right]$ est l'ensemble des solutions d'une inéquation de la forme $\\lvert x-a\\rvert\\leqslant r$. Écris cette inéquation.\n\n$?$",
 			"variables": [
 				{
 					"name": "c",
@@ -62,7 +62,7 @@
 			"hint": "Le centre est le milieu des deux bornes ; le rayon est la distance du centre à une borne."
 		},
 		{
-			"statement": "L'intervalle $[{{lo}}\\,;\\,{{hi}}]$ est l'ensemble des solutions d'une inéquation de la forme $\\lvert x-a\\rvert\\leqslant r$. Écris cette inéquation.\n\n$?$",
+			"statement": "L'intervalle $\\left[{{lo}}\\,;\\,{{hi}}\\right]$ est l'ensemble des solutions d'une inéquation de la forme $\\lvert x-a\\rvert\\leqslant r$. Écris cette inéquation.\n\n$?$",
 			"variables": [
 				{
 					"name": "lo",
