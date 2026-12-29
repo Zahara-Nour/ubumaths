@@ -10,10 +10,10 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étapes 1 et 2 validées par David le 2026-12-29 ; étape 3, les 34 modèles sont écrits, testés et vus à l'écran.
-- **Prochaine action** : après la création des brouillons par David : commiter les `id`, générer la migration de rangement,
-  une seule PR (fichiers et migration), `db:migrate`, puis donner les adresses de relecture.
-- **En attente de David** : créer les 34 brouillons en prod (commande à lui donner, chemin absolu du worktree).
+- **État** : étapes 1 et 2 validées ; étape 3, les 34 modèles sont en brouillon en prod (créés par David le 2026-12-29).
+- **Prochaine action** : PR (fichiers, `id`, migration de rangement `20261229155937`), merge, `db:migrate`, puis donner à David
+  les adresses de relecture dans `/dev/modeles`.
+- **En attente de David** : la relecture des 34 modèles, une fois rangés.
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : `ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre`.

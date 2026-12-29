@@ -1,0 +1,313 @@
+{
+	"migration": "supabase/migrations/20261229155937_questions_1gen_objectifs_second_degre_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "240455d9-0e58-4609-a0c3-ec7a21d8bc7e",
+			"title": "Sens de la parabole : cas 1",
+			"fichier": "1gen-objectifs-second-degre-parabole/O1a-sens-termes-en-desordre.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-022"]
+		},
+		{
+			"id": "b764a91a-743e-4c45-853f-329b40e3bad6",
+			"title": "Sens de la parabole : cas 2",
+			"fichier": "1gen-objectifs-second-degre-parabole/O1b-sens-facteur-u-moins-x.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-022"]
+		},
+		{
+			"id": "ac8afcbc-c94f-450b-8012-05cd95182b93",
+			"title": "Choisir la parabole qui représente une fonction : cas 1",
+			"fichier": "1gen-objectifs-second-degre-parabole/O2a-courbe-ax2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-024"]
+		},
+		{
+			"id": "a82c847b-6fa9-43f7-906b-e16d19026589",
+			"title": "Choisir la parabole qui représente une fonction : cas 2",
+			"fichier": "1gen-objectifs-second-degre-parabole/O2b-courbe-ax2-plus-c.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-024"]
+		},
+		{
+			"id": "94b11c09-f19e-48f3-a33b-4babc26148ad",
+			"title": "Choisir une démarche pour l'axe de symétrie : cas 1",
+			"fichier": "1gen-objectifs-second-degre-parabole/O3a-demarche-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-052"]
+		},
+		{
+			"id": "1288af16-a91a-4c5c-9ad0-9365461098db",
+			"title": "Choisir une démarche pour l'axe de symétrie : cas 2",
+			"fichier": "1gen-objectifs-second-degre-parabole/O3b-demarche-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-052"]
+		},
+		{
+			"id": "d9e42852-1383-45ad-bb97-319f15491dc2",
+			"title": "Choisir une démarche pour l'axe de symétrie : cas 3",
+			"fichier": "1gen-objectifs-second-degre-parabole/O3c-demarche-3.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-052"]
+		},
+		{
+			"id": "1d91b515-d328-47ea-988f-34481168d733",
+			"title": "Trouver l'axe de symétrie avec deux points de même ordonnée",
+			"fichier": "1gen-objectifs-second-degre-parabole/O4a-axe-deux-points.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-052"]
+		},
+		{
+			"id": "f94235bf-d5b9-476e-a863-87f99cb74420",
+			"title": "Trouver l'axe de symétrie d'une parabole : cas 1",
+			"fichier": "1gen-objectifs-second-degre-parabole/O4b-axe-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-052"]
+		},
+		{
+			"id": "ad7f1235-b76a-4884-806e-47022681071e",
+			"title": "Trouver l'axe de symétrie d'une parabole : cas 2",
+			"fichier": "1gen-objectifs-second-degre-parabole/O4c-axe-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-052"]
+		},
+		{
+			"id": "50f0a2b6-585f-4940-8d8b-6b102b67c77d",
+			"title": "Trouver l'axe de symétrie d'une parabole : cas 3",
+			"fichier": "1gen-objectifs-second-degre-parabole/O4d-axe-3.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-052"]
+		},
+		{
+			"id": "4c1aa194-5e28-4d6d-9f5d-8305a40310ec",
+			"title": "Calculer les coordonnées du sommet : cas 1",
+			"fichier": "1gen-objectifs-second-degre-parabole/O5a-sommet-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-053"]
+		},
+		{
+			"id": "473a70b3-a03d-4477-b6af-2582ab897ac5",
+			"title": "Calculer les coordonnées du sommet : cas 2",
+			"fichier": "1gen-objectifs-second-degre-parabole/O5b-sommet-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-053"]
+		},
+		{
+			"id": "b685b0fe-8354-4b39-9a24-e0a09e8cc867",
+			"title": "Lire le maximum ou le minimum sur une parabole",
+			"fichier": "1gen-objectifs-second-degre-variations/O6a-extremum-lu.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-025"]
+		},
+		{
+			"id": "cfc9655e-eaf7-4144-b74a-cf7a2baf4989",
+			"title": "Trouver le maximum ou le minimum pas à pas",
+			"fichier": "1gen-objectifs-second-degre-variations/O7a-extremum-pas-a-pas.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-025"]
+		},
+		{
+			"id": "1c4c935e-515d-4c72-9d0a-6d39f3f34787",
+			"title": "Calculer le maximum ou le minimum d'une fonction du second degré : cas 1",
+			"fichier": "1gen-objectifs-second-degre-variations/O7b-extremum-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-025"]
+		},
+		{
+			"id": "b660aa23-a2ee-43d1-8543-59ab6c0beb2d",
+			"title": "Calculer le maximum ou le minimum d'une fonction du second degré : cas 2",
+			"fichier": "1gen-objectifs-second-degre-variations/O7c-extremum-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-025"]
+		},
+		{
+			"id": "c02c9e55-8cbd-45a4-aeb4-0837120c18a0",
+			"title": "Calculer le maximum ou le minimum d'une fonction du second degré : cas 3",
+			"fichier": "1gen-objectifs-second-degre-variations/O7d-extremum-3.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-025"]
+		},
+		{
+			"id": "f1bd43e7-e7db-4826-ab95-d40c8053b8ad",
+			"title": "Dresser un tableau de variations pas à pas",
+			"fichier": "1gen-objectifs-second-degre-variations/O8a-variations-pas-a-pas.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-054"]
+		},
+		{
+			"id": "70f56b26-34b4-43ef-a114-43ebed399582",
+			"title": "Dresser le tableau de variations : cas 1",
+			"fichier": "1gen-objectifs-second-degre-variations/O8b-variations-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-054"]
+		},
+		{
+			"id": "39f1fec6-f3f3-4d3b-8954-bcb91d90ccfa",
+			"title": "Dresser le tableau de variations : cas 2",
+			"fichier": "1gen-objectifs-second-degre-variations/O8c-variations-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-054"]
+		},
+		{
+			"id": "fcb56a08-9ccc-416e-8acd-10329f2a8a4b",
+			"title": "Maximum et minimum sur un intervalle, tableau donné",
+			"fichier": "1gen-objectifs-second-degre-variations/O9a-intervalle-tableau-donne.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-054"]
+		},
+		{
+			"id": "e2804bba-df2b-4df4-9655-bae1159706b5",
+			"title": "Calculer le maximum et le minimum sur un intervalle : cas 1",
+			"fichier": "1gen-objectifs-second-degre-variations/O9b-intervalle-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-054"]
+		},
+		{
+			"id": "16395ce2-63e8-4577-af38-89be82375cdf",
+			"title": "Calculer le maximum et le minimum sur un intervalle : cas 2",
+			"fichier": "1gen-objectifs-second-degre-variations/O9c-intervalle-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-054"]
+		},
+		{
+			"id": "9ce67f40-7355-4c63-acc4-0b56d26ba646",
+			"title": "Résoudre une inéquation du second degré pas à pas",
+			"fichier": "1gen-objectifs-second-degre-signe/O15a-inequation-pas-a-pas.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-055"]
+		},
+		{
+			"id": "c0a63b2e-847b-4dc9-85d6-d6fa193014b6",
+			"title": "Résoudre une inéquation sous forme factorisée : cas 1",
+			"fichier": "1gen-objectifs-second-degre-signe/O15b-inequation-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-055"]
+		},
+		{
+			"id": "fe16cc60-69d1-40ee-b678-ef7a4e8beefe",
+			"title": "Résoudre une inéquation sous forme factorisée : cas 2",
+			"fichier": "1gen-objectifs-second-degre-signe/O15c-inequation-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-055"]
+		},
+		{
+			"id": "80cfe062-ce53-472c-b995-f326ba1217c1",
+			"title": "Résoudre une inéquation sous forme factorisée : cas 3",
+			"fichier": "1gen-objectifs-second-degre-signe/O15d-inequation-3.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-055"]
+		},
+		{
+			"id": "bd4de4ec-4978-4b16-a8c5-7fd2f7ed0ef7",
+			"title": "Trouver le maximum d'une grandeur : cas 1",
+			"fichier": "1gen-objectifs-second-degre-problemes/O17a-maximum-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-053"]
+		},
+		{
+			"id": "fa3b8f23-02de-46a4-bb32-88e9dd4ab2fa",
+			"title": "Trouver le maximum d'une grandeur : cas 2",
+			"fichier": "1gen-objectifs-second-degre-problemes/O17b-maximum-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-053"]
+		},
+		{
+			"id": "54f72ac8-57b4-4ed0-9ac3-019a616d9ff9",
+			"title": "Trouver quand une grandeur est positive : cas 1",
+			"fichier": "1gen-objectifs-second-degre-problemes/O18a-positive-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-027"]
+		},
+		{
+			"id": "50758b9d-14d3-4ba3-9eb4-911fbba6ce6f",
+			"title": "Trouver quand une grandeur est positive : cas 2",
+			"fichier": "1gen-objectifs-second-degre-problemes/O18b-positive-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "signe",
+			"points": ["1GEN-027"]
+		},
+		{
+			"id": "f4224cb0-4e75-4925-97a4-8fae78c30ae0",
+			"title": "Calculer sur une arche ou un pont : cas 1",
+			"fichier": "1gen-objectifs-second-degre-problemes/O19a-largeur-hauteur-1.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-024"]
+		},
+		{
+			"id": "290f9dcd-605e-4811-bd58-07ea9e25d1e5",
+			"title": "Calculer sur une arche ou un pont : cas 2",
+			"fichier": "1gen-objectifs-second-degre-problemes/O19b-largeur-hauteur-2.json",
+			"branche": "Fonctions",
+			"notion": "Second degré",
+			"sousNotion": "parabole",
+			"points": ["1GEN-024"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
