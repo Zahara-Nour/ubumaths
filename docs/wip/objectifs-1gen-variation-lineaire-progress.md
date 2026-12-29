@@ -9,9 +9,13 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 3 ; 25 modèles neufs écrits (`scripts/questions/1gen-objectifs-lineaire-{suites,affines,modeliser}/`),
-  specs et sondes vertes. Rien d'écrit en prod.
-- **Prochaine action** : captures en base locale, PR des fichiers, puis brouillons créés par David.
-- **En attente de David** : rien.
+  specs vertes, chaque variation vue au format iPhone (question et correction), simulation en prod verte, branche poussée.
+- **Prochaine action** : après la création des brouillons, commiter les `id`, écrire la migration de rangement
+  (`migration-rangement.ts`), ouvrir **une** PR (modèles + migration), puis relecture dans `/dev/modeles`.
+- **En attente de David** : lancer la création des 25 brouillons (`create-questions.ts --publier`, trois dossiers).
+- **À inscrire au registre des écarts** (registre pris par une autre session le 2026-12-29) : `sonde-courbes.ts` ne lit que
+  les avertissements du parseur ; « termes hors de la fenêtre » vient du dessin (`courbe-scene.ts`), l'élève le voit, la
+  sonde dit « 0 problème ».
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
