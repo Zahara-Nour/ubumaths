@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > courbe",
+		"point": "1SPE-296"
+	},
+	"title": "Reconnaître une courbe avec une exponentielle : cas 1",
+	"description": "De l'expression à la courbe, quatre courbes au choix.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La courbe de la fonction $f$ définie sur $\\mathbb{R}$ par $f(t)=\\mathrm{e}^{ {{if:k==1||{{k}}}}t }$ est :\n\n````choix\n- ```courbe\n  x: -3 ; 3\n  y: -3 ; 5\n  grille: 1 ; 1\n  f(x) = exp({{k}}*x)   bleu\n  taille: petite\n  description: Courbe croissante, située au-dessus de l'axe des abscisses, qui passe par le point (0 ; 1).\n  ```\n- ```courbe\n  x: -3 ; 3\n  y: -3 ; 5\n  grille: 1 ; 1\n  f(x) = exp(-{{k}}*x)   bleu\n  taille: petite\n  description: Courbe décroissante, située au-dessus de l'axe des abscisses, qui passe par le point (0 ; 1).\n  ```\n- ```courbe\n  x: -3 ; 3\n  y: -3 ; 5\n  grille: 1 ; 1\n  f(x) = -exp({{k}}*x)   bleu\n  taille: petite\n  description: Courbe décroissante, située au-dessous de l'axe des abscisses, qui passe par le point (0 ; -1).\n  ```\n- ```courbe\n  x: -3 ; 3\n  y: -3 ; 5\n  grille: 1 ; 1\n  f(x) = exp({{k}}*x)+1   bleu\n  taille: petite\n  description: Courbe croissante, située au-dessus de l'axe des abscisses, qui passe par le point (0 ; 2).\n  ```\n````",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de l'exposant",
+							"message": "Le nombre devant $t$ est positif : la courbe est croissante."
+						},
+						{
+							"answer": "2",
+							"label": "Sous l'axe",
+							"message": "Une exponentielle est toujours positive : la courbe est au-dessus de l'axe des abscisses."
+						},
+						{
+							"answer": "3",
+							"label": "Image de 0",
+							"message": "$f(0)=\\mathrm{e}^{0}=1$ : la courbe passe par le point $(0\\,;1)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=\\mathrm{e}^{0}=1$ : la courbe passe par le point $(0\\,;1)$.",
+					"Le nombre devant $t$ est positif : la fonction est strictement croissante."
+				]
+			},
+			"hint": "Où passe la courbe pour $t=0$ ? Monte-t-elle ou descend-elle ?"
+		},
+		{
+			"statement": "La courbe de la fonction $f$ définie sur $\\mathbb{R}$ par $f(t)=\\mathrm{e}^{ -{{if:k==1||{{k}}}}t }$ est :\n\n````choix\n- ```courbe\n  x: -3 ; 3\n  y: -3 ; 5\n  grille: 1 ; 1\n  f(x) = exp(-{{k}}*x)   bleu\n  taille: petite\n  description: Courbe décroissante, située au-dessus de l'axe des abscisses, qui passe par le point (0 ; 1).\n  ```\n- ```courbe\n  x: -3 ; 3\n  y: -3 ; 5\n  grille: 1 ; 1\n  f(x) = exp({{k}}*x)   bleu\n  taille: petite\n  description: Courbe croissante, située au-dessus de l'axe des abscisses, qui passe par le point (0 ; 1).\n  ```\n- ```courbe\n  x: -3 ; 3\n  y: -3 ; 5\n  grille: 1 ; 1\n  f(x) = -exp(-{{k}}*x)   bleu\n  taille: petite\n  description: Courbe croissante, située au-dessous de l'axe des abscisses, qui passe par le point (0 ; -1).\n  ```\n- ```courbe\n  x: -3 ; 3\n  y: -3 ; 5\n  grille: 1 ; 1\n  f(x) = exp(-{{k}}*x)+1   bleu\n  taille: petite\n  description: Courbe décroissante, située au-dessus de l'axe des abscisses, qui passe par le point (0 ; 2).\n  ```\n````",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe de l'exposant",
+							"message": "Le nombre devant $t$ est négatif : la courbe est décroissante."
+						},
+						{
+							"answer": "2",
+							"label": "Sous l'axe",
+							"message": "Une exponentielle est toujours positive : la courbe est au-dessus de l'axe des abscisses."
+						},
+						{
+							"answer": "3",
+							"label": "Image de 0",
+							"message": "$f(0)=\\mathrm{e}^{0}=1$ : la courbe passe par le point $(0\\,;1)$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)=\\mathrm{e}^{0}=1$ : la courbe passe par le point $(0\\,;1)$.",
+					"Le nombre devant $t$ est négatif : la fonction est strictement décroissante."
+				]
+			},
+			"hint": "Où passe la courbe pour $t=0$ ? Monte-t-elle ou descend-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant $t$ est positif : la courbe est croissante."
+			}
+		},
+		{
+			"description": "Sous l'axe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours positive : la courbe est au-dessus de l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Image de 0",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=\\mathrm{e}^{0}=1$ : la courbe passe par le point $(0\\,;1)$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre devant $t$ est négatif : la courbe est décroissante."
+			}
+		},
+		{
+			"description": "Sous l'axe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une exponentielle est toujours positive : la courbe est au-dessus de l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Image de 0",
+			"variationIndex": 1,
+			"variables": {
+				"k": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f(0)=\\mathrm{e}^{0}=1$ : la courbe passe par le point $(0\\,;1)$."
+			}
+		}
+	]
+}

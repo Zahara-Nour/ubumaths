@@ -1,0 +1,139 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-292"
+	},
+	"title": "Dresser un tableau de variations avec une exponentielle : cas 3",
+	"description": "Une exponentielle multipliée par un nombre, plus un nombre.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{c}}\\mathrm{e}^{ {{k}}x }{{d;+}}$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: ?{{if:c*k>0|+|-}}\n\nvariation: f(x)\n  -inf: , {{if:c*k>0|bottom|top}}\n  +inf: , {{if:c*k>0|top|bottom}}\n  -inf,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:c*k}}\\mathrm{e}^{ {{k}}x }$ et $\\mathrm{e}^{ {{k}}x }>0$.",
+					"$f'(x)$ est {{if:c*k>0|strictement positif : $f$ est strictement croissante|strictement négatif : $f$ est strictement décroissante}} sur $\\mathbb{R}$.",
+					"```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: {{if:c*k>0|+|-}}\n\nvariation: f(x)\n  -inf: , {{if:c*k>0|bottom|top}}\n  +inf: , {{if:c*k>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive $f$ : le signe de $f'(x)$ dépend-il de $x$ ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{d}}{{c;+}}\\mathrm{e}^{ {{b}}-x }$.\n\nÉtudie le signe de $f'(x)$, puis complète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: ?{{if:-c>0|+|-}}\n\nvariation: f(x)\n  -inf: , {{if:-c>0|bottom|top}}\n  +inf: , {{if:-c>0|top|bottom}}\n  -inf,+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f'(x)={{eval:-c}}\\mathrm{e}^{ {{b}}-x }$ et $\\mathrm{e}^{ {{b}}-x }>0$.",
+					"$f'(x)$ est {{if:-c>0|strictement positif : $f$ est strictement croissante|strictement négatif : $f$ est strictement décroissante}} sur $\\mathbb{R}$.",
+					"```variation\nvariable: x\ndomain: -inf, +inf\n\nsign: f'(x)\n  -inf,+inf: {{if:-c>0|+|-}}\n\nvariation: f(x)\n  -inf: , {{if:-c>0|bottom|top}}\n  +inf: , {{if:-c>0|top|bottom}}\n```"
+				]
+			},
+			"hint": "Dérive $f$ : le signe de $f'(x)$ dépend-il de $x$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"k": "-2",
+				"d": "1"
+			},
+			"answers": ["+", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"c": "-3",
+				"k": "-2",
+				"d": "1"
+			},
+			"answers": ["-", "↘"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"b": "3",
+				"d": "5"
+			},
+			"answers": ["-", "↘"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2",
+				"b": "3",
+				"d": "5"
+			},
+			"answers": ["+", "↗"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

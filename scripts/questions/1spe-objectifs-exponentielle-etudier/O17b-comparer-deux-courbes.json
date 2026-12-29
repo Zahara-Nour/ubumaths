@@ -1,0 +1,185 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > courbe",
+		"point": "1SPE-407"
+	},
+	"title": "Reconnaître une courbe avec une exponentielle : cas 2",
+	"description": "Deux courbes de même sens : laquelle a le plus grand k ?",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Les courbes $\\mathcal{C}_1$ (en bleu) et $\\mathcal{C}_2$ (en rouge) représentent les fonctions $t\\mapsto\\mathrm{e}^{ k_1t }$ et $t\\mapsto\\mathrm{e}^{ k_2t }$, avec $k_1>0$ et $k_2>0$.\n\n```courbe\nx: -3 ; 3\ny: -1 ; 5\ngrille: 1 ; 1\nf(x) = exp({{if:p==0|{{h}}|{{g}}}}*x)   bleu   nom=C_1\ng(x) = exp({{if:p==0|{{g}}|{{h}}}}*x)   rouge   nom=C_2\ntaille: moyenne\ndescription: Deux courbes croissantes qui passent par le point (0 ; 1), l'une plus pentue que l'autre.\n```\n\nOn a :\n\n```choix\nmelanger: non\n- $k_1>k_2$\n- $k_1<k_2$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				},
+				{
+					"name": "g",
+					"expression": "0.5|0.6"
+				},
+				{
+					"name": "h",
+					"expression": "1.2|1.5|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p}}",
+							"label": "Ordre inversé",
+							"message": "Compare les deux courbes à droite de l'axe des ordonnées : la plus haute a le plus grand exposant."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de conclusion",
+							"message": "Pour $t=1$, compare les deux ordonnées : l'exponentielle est strictement croissante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $t=1$, les ordonnées sont $\\mathrm{e}^{ k_1 }$ et $\\mathrm{e}^{ k_2 }$. La courbe {{if:p==0|bleue|rouge}} est la plus haute.",
+					"L'exponentielle est strictement croissante, donc $k_{{if:p==0|1|2}}$ est le plus grand."
+				]
+			},
+			"hint": "Compare les ordonnées des deux courbes pour $t=1$."
+		},
+		{
+			"statement": "Les courbes $\\mathcal{C}_1$ (en bleu) et $\\mathcal{C}_2$ (en rouge) représentent les fonctions $t\\mapsto\\mathrm{e}^{ -k_1t }$ et $t\\mapsto\\mathrm{e}^{ -k_2t }$, avec $k_1>0$ et $k_2>0$.\n\n```courbe\nx: -3 ; 3\ny: -1 ; 5\ngrille: 1 ; 1\nf(x) = exp(-{{if:p==0|{{h}}|{{g}}}}*x)   bleu   nom=C_1\ng(x) = exp(-{{if:p==0|{{g}}|{{h}}}}*x)   rouge   nom=C_2\ntaille: moyenne\ndescription: Deux courbes décroissantes qui passent par le point (0 ; 1), l'une plus pentue que l'autre.\n```\n\nOn a :\n\n```choix\nmelanger: non\n- $k_1>k_2$\n- $k_1<k_2$\n- on ne peut pas savoir\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "0|1"
+				},
+				{
+					"name": "g",
+					"expression": "0.5|0.6"
+				},
+				{
+					"name": "h",
+					"expression": "1.2|1.5|2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-p}}",
+							"label": "Ordre inversé",
+							"message": "Compare les deux courbes à droite de l'axe des ordonnées : la plus basse a l'exposant le plus petit, donc le plus grand $k$."
+						},
+						{
+							"answer": "2",
+							"label": "Pas de conclusion",
+							"message": "Pour $t=1$, compare les deux ordonnées : l'exponentielle est strictement croissante."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $t=1$, les ordonnées sont $\\mathrm{e}^{ -k_1 }$ et $\\mathrm{e}^{ -k_2 }$. La courbe {{if:p==0|bleue|rouge}} est la plus basse.",
+					"L'exponentielle est strictement croissante : $-k_{{if:p==0|1|2}}$ est le plus petit, donc $k_{{if:p==0|1|2}}$ est le plus grand."
+				]
+			},
+			"hint": "Compare les ordonnées des deux courbes pour $t=1$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"g": "0.5",
+				"h": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"g": "0.5",
+				"h": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux courbes à droite de l'axe des ordonnées : la plus haute a le plus grand exposant."
+			}
+		},
+		{
+			"description": "Pas de conclusion",
+			"variationIndex": 0,
+			"variables": {
+				"p": "0",
+				"g": "0.5",
+				"h": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $t = 1$, compare les deux ordonnées : l'exponentielle est strictement croissante."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"g": "0.5",
+				"h": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"g": "0.5",
+				"h": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compare les deux courbes à droite de l'axe des ordonnées : la plus basse a l'exposant le plus petit, donc le plus grand $k$."
+			}
+		},
+		{
+			"description": "Pas de conclusion",
+			"variationIndex": 1,
+			"variables": {
+				"p": "1",
+				"g": "0.5",
+				"h": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $t = 1$, compare les deux ordonnées : l'exponentielle est strictement croissante."
+			}
+		}
+	]
+}

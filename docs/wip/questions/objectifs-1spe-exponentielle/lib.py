@@ -143,3 +143,23 @@ VIDE='\\emptyset'
 def eq(f,vs,blank,steps,h,dr,cond=()): return V('$$'+f+'$$\n\n$S=?$',vs,[blank],steps,h,dr,cond)
 def pe(c): return '{{if:%s==1|%s|{{if:%s==0|1|%s}}}}'%(c,e,c,ex('{{%s}}'%c if re.fullmatch(r'\w+',c) else '{{eval:%s}}'%c))
 def Io(a,b): return ']'+a+';'+b+'['
+# --- tableaux de variations, repris du logarithme ---
+C20="Étudie le signe de $f'(x)$, puis complète le tableau de variations de $f$."
+def tb1(z,v,s,g=None,d=None,deb="-inf",fin='+inf'):
+    "extremum en z ; f' du signe de s APRES z ; g, d = limites (sinon rien)"
+    var=[]
+    if g: var.append(deb+': ?'+g+', '+tb(s))
+    var.append(z+': ?'+v+', '+bt(s))
+    if d: var.append(fin+': ?'+d+', '+tb(s))
+    var+=[deb+','+z+': ?flèche',z+','+fin+': ?flèche']
+    return tab(deb+', ?'+z+', '+fin,[("f'(x)",[deb+','+z+': ?'+s_('-(%s)'%s),z+': z',z+','+fin+': ?'+s_(s)])],var)
+def T_(f,z,v,s,ez_,ev,vs,d,j,st,h,cond=(),lims=None,dom=SR,deb="-inf",fin='+inf'):
+    "j = (z, v, s>0 ?) du tirage ; lims = ((g,errs,juste),(d,errs,juste))"
+    a,b=('-','+') if j[2]>0 else ('+','-'); u,w=(DN,UP) if j[2]>0 else (UP,DN)
+    if lims:
+        (g,eg,jg),(dd,ed,jd)=lims
+        bl=[E(*ez_),E0,E0,E(*eg),E0,E(*ev),E0,E(*ed)]; js=[j[0],a,b,jg,u,j[1],w,jd]
+    else: g=dd=None; bl=[E(*ez_),E0,E0,E0,E(*ev),E0]; js=[j[0],a,b,u,j[1],w]
+    return soitT(f,dom,C20,tb1(z,v,s,g,dd,deb,fin),bl,{**X,**vs},d,js,st,h,cond)
+def cb(expr,desc,ind='',t='petite',x='-4 ; 6',y='-5 ; 5'): return ('```courbe\nx: %s\ny: %s\ngrille: 1 ; 1\nf(x) = %s   bleu\ntaille: %s\ndescription: %s\n```'%(x,y,expr,t,desc)).replace('\n','\n'+ind)
+def ch4(l): return '````choix\n'+'\n'.join('- '+cb(a,b,'  ') for a,b in l)+'\n````'

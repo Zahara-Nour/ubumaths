@@ -1,0 +1,373 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Dérivation > variations et extremums",
+		"point": "1SPE-292"
+	},
+	"title": "Établir une inégalité avec une exponentielle",
+	"description": "Minimum de la différence des deux membres.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut démontrer que, pour tout réel $x$, $\\mathrm{e}^{ x{{eval:-a;+}} }\\geqslant x{{b;+}}$.\n\nPour cela, on étudie la différence $g(x)$ entre le membre de gauche et le membre de droite. Sur $\\mathbb{R}$, $g$ atteint son minimum en $x=?$ et ce minimum est égal à $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5;±"
+				},
+				{
+					"name": "u",
+					"expression": "0..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:1-a-u"
+				}
+			],
+			"conditions": ["b != 0", "u != 1", "a != -1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-a}}",
+							"label": "Signe",
+							"message": "L'exposant $x{{eval:-a;+}}$ est nul pour $x={{a}}$."
+						},
+						{
+							"answer": "{{eval:a+1}}",
+							"label": "Exposant égal à 1",
+							"message": "$g'(x)=0$ donne $\\mathrm{e}^{ x{{eval:-a;+}} }=1$ : l'exposant est nul."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{u}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Membre de gauche",
+							"message": "C'est la valeur du membre de gauche : calcule la différence des deux membres."
+						},
+						{
+							"answer": "{{eval:1-a+b}}",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout le membre de droite : ${{b}}$ change de signe aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g(x)=\\mathrm{e}^{ x{{eval:-a;+}} }-x{{eval:-b;+}}$, donc $g'(x)=\\mathrm{e}^{ x{{eval:-a;+}} }-1$.",
+					"$g'(x)$ est négatif avant ${{a}}$, positif après : le minimum est $g({{a}})=1{{eval:-a;+}}{{eval:-b;+}}={{u}}$.",
+					"Ce minimum est positif : $g(x)\\geqslant0$ pour tout réel $x$, ce qui démontre l'inégalité."
+				]
+			},
+			"hint": "Pose $g(x)$ égal au membre de gauche moins le membre de droite, puis dérive $g$ : où $g'(x)$ s'annule-t-elle ?"
+		},
+		{
+			"statement": "On veut démontrer que, pour tout réel $x$, $\\mathrm{e}^{ {{k}}x }\\geqslant {{k}}x{{b;+}}$.\n\nPour cela, on étudie la différence $g(x)$ entre le membre de gauche et le membre de droite. Sur $\\mathbb{R}$, $g$ atteint son minimum en $x=?$ et ce minimum est égal à $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..5;±"
+				},
+				{
+					"name": "b",
+					"expression": "-6..-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Exposant égal à 1",
+							"message": "$g'(x)=0$ donne $\\mathrm{e}^{ {{k}}x }=1$ : l'exposant est nul, donc $x=0$."
+						},
+						{
+							"answer": "{{eval:1/k}}",
+							"label": "Exposant égal à 1",
+							"message": "$1=\\mathrm{e}^{0}$ : l'exposant ${{k}}x$ est nul, pas égal à $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:1-b}}",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Membre de gauche",
+							"message": "C'est la valeur du membre de gauche : calcule la différence des deux membres."
+						},
+						{
+							"answer": "{{eval:1+b}}",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout le membre de droite : ${{b}}$ change de signe aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g(x)=\\mathrm{e}^{ {{k}}x }{{eval:-k;+}}x{{eval:-b;+}}$, donc $g'(x)={{k}}\\mathrm{e}^{ {{k}}x }{{eval:-k;+}}={{k}}\\left(\\mathrm{e}^{ {{k}}x }-1\\right)$.",
+					"$g'(x)$ est négatif avant $0$, positif après : le minimum est $g(0)=1{{eval:-b;+}}={{eval:1-b}}$.",
+					"Ce minimum est positif : $g(x)\\geqslant0$ pour tout réel $x$, ce qui démontre l'inégalité."
+				]
+			},
+			"hint": "Pose $g(x)$ égal au membre de gauche moins le membre de droite, puis dérive $g$ : où $g'(x)$ s'annule-t-elle ?"
+		},
+		{
+			"statement": "On veut démontrer que, pour tout réel $x$, $\\mathrm{e}^{ x }\\geqslant \\mathrm{e}x{{eval:-b;+}}$.\n\nPour cela, on étudie la différence $g(x)$ entre le membre de gauche et le membre de droite. Sur $\\mathbb{R}$, $g$ atteint son minimum en $x=?$ et ce minimum est égal à $?$.",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Exposant nul",
+							"message": "$g'(x)=0$ donne $\\mathrm{e}^{ x }=\\mathrm{e}$, donc $x=1$."
+						},
+						{
+							"answer": "\\mathrm{e}",
+							"label": "Exponentielle oubliée",
+							"message": "$\\mathrm{e}^{ x }=\\mathrm{e}$ donne $x=1$, pas $x=\\mathrm{e}$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{b}}",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}",
+							"label": "Membre de gauche",
+							"message": "C'est la valeur du membre de gauche : calcule la différence des deux membres."
+						},
+						{
+							"answer": "{{eval:-b}}",
+							"label": "Parenthèses oubliées",
+							"message": "On soustrait tout le membre de droite : $-{{b}}$ change de signe aussi."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$g(x)=\\mathrm{e}^{ x }-\\mathrm{e}x+{{b}}$, donc $g'(x)=\\mathrm{e}^{ x }-\\mathrm{e}$, nul pour $x=1$.",
+					"$g'(x)$ est négatif avant $1$, positif après : le minimum est $g(1)=\\mathrm{e}-\\mathrm{e}+{{b}}={{b}}$.",
+					"Ce minimum est positif : $g(x)\\geqslant0$ pour tout réel $x$, ce qui démontre l'inégalité."
+				]
+			},
+			"hint": "Pose $g(x)$ égal au membre de gauche moins le membre de droite, puis dérive $g$ : où $g'(x)$ s'annule-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"b": "-4"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"b": "-4"
+			},
+			"answers": ["-2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant $x - 2$ est nul pour $x = 2$."
+			}
+		},
+		{
+			"description": "Exposant égal à 1 (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"b": "-4"
+			},
+			"answers": ["3", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g'\\left( x \\right) = 0$ donne $\\mathrm{e}^{ x-2 }=1$ : l'exposant est nul."
+			}
+		},
+		{
+			"description": "Membre de gauche (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"b": "-4"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du membre de gauche : calcule la différence des deux membres."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"u": "3",
+				"b": "-4"
+			},
+			"answers": ["2", "-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout le membre de droite : $-4$ change de signe aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant égal à 1 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g'\\left( x \\right) = 0$ donne $\\mathrm{e}^{ 2x }=1$ : l'exposant est nul, donc $x = 0$."
+			}
+		},
+		{
+			"description": "Exposant égal à 1 (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["\\frac{1}{2}", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1=\\mathrm{e}^{0}$ : l'exposant $2 x$ est nul, pas égal à $1$."
+			}
+		},
+		{
+			"description": "Membre de gauche (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du membre de gauche : calcule la différence des deux membres."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"b": "-3"
+			},
+			"answers": ["0", "-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout le membre de droite : $-3$ change de signe aussi."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Exposant nul (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["0", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g'\\left( x \\right) = 0$ donne $\\mathrm{e}^{ x }=\\mathrm{e}$, donc $x = 1$."
+			}
+		},
+		{
+			"description": "Exponentielle oubliée (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["\\mathrm{e}", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ x }=\\mathrm{e}$ donne $x = 1$, pas $x=\\mathrm{e}$."
+			}
+		},
+		{
+			"description": "Membre de gauche (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["1", "\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du membre de gauche : calcule la différence des deux membres."
+			}
+		},
+		{
+			"description": "Parenthèses oubliées (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"b": "4"
+			},
+			"answers": ["1", "-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On soustrait tout le membre de droite : $-4$ change de signe aussi."
+			}
+		}
+	]
+}

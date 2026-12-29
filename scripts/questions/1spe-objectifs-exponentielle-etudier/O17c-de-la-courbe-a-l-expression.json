@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction exponentielle > courbe",
+		"point": "1SPE-296"
+	},
+	"title": "Reconnaître une courbe avec une exponentielle : cas 3",
+	"description": "De la courbe à l'expression, quatre expressions au choix.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 6\ngrille: 1 ; 1\nf(x) = -exp(x)   bleu\ntaille: moyenne\ndescription: Courbe décroissante, au-dessous de l'axe des abscisses, qui passe par le point (0 ; -1).\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $-\\mathrm{e}^{ x }$\n- $\\mathrm{e}^{ -x }$\n- $-\\mathrm{e}^{ -x }$\n- $\\mathrm{e}^{ x }-2$\n```",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Moins dans l'exposant",
+							"message": "$\\mathrm{e}^{ -x }$ est toujours positif : ici, la courbe est au-dessous de l'axe des abscisses."
+						},
+						{
+							"answer": "2",
+							"label": "Sens de variation",
+							"message": "$-\\mathrm{e}^{ -x }$ est croissante : ici, la courbe descend."
+						},
+						{
+							"answer": "3",
+							"label": "Sens de variation",
+							"message": "$\\mathrm{e}^{ x }-2$ est croissante : ici, la courbe descend."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe est au-dessous de l'axe des abscisses et passe par $(0\\,;-1)$.",
+					"Elle descend, alors que celle de l'exponentielle monte : $f(x)=-\\mathrm{e}^{ x }$."
+				]
+			},
+			"hint": "Lis l'ordonnée du point d'abscisse $0$, puis regarde de quelle droite horizontale la courbe s'approche."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 6\ngrille: 1 ; 1\nf(x) = exp(x){{b;+}}   bleu\ntaille: moyenne\ndescription: Courbe croissante qui passe par le point (0 ; {{eval:b+1}}) et s'approche de la droite d'équation y = {{b}}.\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $\\mathrm{e}^{ x }{{b;+}}$\n- $\\mathrm{e}^{ x }{{eval:-b;+}}$\n- $\\mathrm{e}^{ x{{b;+}} }$\n- $\\mathrm{e}^{ -x }{{b;+}}$\n```",
+			"variables": [
+				{
+					"name": "b",
+					"expression": "2|3|-2|-3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Signe",
+							"message": "Pour $x=0$, $\\mathrm{e}^{ x }{{eval:-b;+}}$ vaut ${{eval:1-b}}$ : ce n'est pas l'ordonnée lue."
+						},
+						{
+							"answer": "2",
+							"label": "Nombre dans l'exposant",
+							"message": "${{b}}$ est ajouté à l'exponentielle : la courbe se déplace verticalement, et elle s'approche de la droite d'équation $y={{b}}$."
+						},
+						{
+							"answer": "3",
+							"label": "Sens de variation",
+							"message": "$\\mathrm{e}^{ -x }{{b;+}}$ est décroissante : ici, la courbe monte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe passe par $(0\\,;{{eval:b+1}})$ et ${{eval:b+1}}=\\mathrm{e}^{0}{{b;+}}$.",
+					"Elle s'approche de la droite d'équation $y={{b}}$ à gauche : $f(x)=\\mathrm{e}^{ x }{{b;+}}$."
+				]
+			},
+			"hint": "Lis l'ordonnée du point d'abscisse $0$, puis regarde de quelle droite horizontale la courbe s'approche."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$.\n\n```courbe\nx: -4 ; 4\ny: -5 ; 6\ngrille: 1 ; 1\nf(x) = exp(x{{eval:-c;+}})   bleu\ntaille: moyenne\ndescription: Courbe croissante, au-dessus de l'axe des abscisses, qui passe par le point ({{c}} ; 1).\n```\n\nL'expression de $f(x)$ est :\n\n```choix\n- $\\mathrm{e}^{ x{{eval:-c;+}} }$\n- $\\mathrm{e}^{ x{{c;+}} }$\n- $\\mathrm{e}^{ x }{{eval:-c;+}}$\n- $\\mathrm{e}^{ -x{{c;+}} }$\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "2|3|-1|-2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens du décalage",
+							"message": "L'exposant est nul pour $x={{c}}$ : la courbe passe par $({{c}}\\,;1)$."
+						},
+						{
+							"answer": "2",
+							"label": "Décalage vertical",
+							"message": "La courbe s'approche de l'axe des abscisses : rien n'est ajouté à l'exponentielle."
+						},
+						{
+							"answer": "3",
+							"label": "Sens de variation",
+							"message": "$\\mathrm{e}^{ -x{{c;+}} }$ est décroissante : ici, la courbe monte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La courbe passe par $({{c}}\\,;1)$ : l'exposant est nul pour $x={{c}}$.",
+					"Elle s'approche de l'axe des abscisses à gauche : $f(x)=\\mathrm{e}^{ x{{eval:-c;+}} }$."
+				]
+			},
+			"hint": "Lis l'ordonnée du point d'abscisse $0$, puis regarde de quelle droite horizontale la courbe s'approche."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moins dans l'exposant",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ -x }$ est toujours positif : ici, la courbe est au-dessous de l'axe des abscisses."
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-\\mathrm{e}^{ -x }$ est croissante : ici, la courbe descend."
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 0,
+			"variables": {
+				"z": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ x }-2$ est croissante : ici, la courbe descend."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $x = 0$, $\\mathrm{e}^{ x }+2$ vaut $3$ : ce n'est pas l'ordonnée lue."
+			}
+		},
+		{
+			"description": "Nombre dans l'exposant",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$-2$ est ajouté à l'exponentielle : la courbe se déplace verticalement, et elle s'approche de la droite d'équation $y = -2$."
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 1,
+			"variables": {
+				"b": "-2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ -x }-2$ est décroissante : ici, la courbe monte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens du décalage",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'exposant est nul pour $x = 2$ : la courbe passe par $(2\\,;1)$."
+			}
+		},
+		{
+			"description": "Décalage vertical",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La courbe s'approche de l'axe des abscisses : rien n'est ajouté à l'exponentielle."
+			}
+		},
+		{
+			"description": "Sens de variation",
+			"variationIndex": 2,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^{ -x+2 }$ est décroissante : ici, la courbe monte."
+			}
+		}
+	]
+}
