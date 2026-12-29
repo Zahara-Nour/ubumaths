@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étape 0 finie (relevé en prod) ; étape 1 : liste de 30 objectifs en 7 groupes **proposée, pas validée**.
-- **Prochaine action** : après l'accord de David, étape 2, les paquets groupe par groupe.
-- **En attente de David** : la validation de la liste.
+- **État** : étape 1 finie : liste de 30 objectifs en 7 groupes **validée par David le 2026-12-29**. Étape 2 en cours.
+- **Prochaine action** : étape 2, les paquets, un groupe par message ; groupe 1 d'abord.
+- **En attente de David** : la validation des paquets, groupe par groupe.
 - **Pièges** : `5426cead`, `bed58c24`, `e05203b0`, `61d0571e`, `24fd6a10`, `f98164b1` sont aussi de 1re spé : créer à
   côté, jamais découper sur place. Les algorithmes sur les multiples sont des approfondissements : pas d'objectif.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-multiples-et-diviseurs`, `feat/objectifs-2de-multiples-et-diviseurs`.
@@ -26,7 +26,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
   1 Problèmes, 2 Bilans.
 - 21 points du programme : 19 attendus, 2 approfondissements (2-241 et 2-242, algorithmes sur les multiples).
 
-## Liste des objectifs (proposée le 2026-12-29, à valider)
+## Liste des objectifs (validée par David le 2026-12-29)
 
 **Multiples et diviseurs**
 
@@ -98,3 +98,27 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 | 2-241, 2-242 algorithmes (approfondissement) | aucun : jamais un objectif ; la série d'algorithmes reste |
 
 L'implication (2-213), l'équivalence (2-409, 2-410) et l'absurde (2-217) sont reliés à d'autres chapitres de 2de.
+
+## Les deux paquets de chaque objectif (étape 2)
+
+**Multiples et diviseurs : proposé le 2026-12-29, à valider.** 8 modèles à créer.
+
+1. Multiple ou diviseur
+   - M'entraîner : `faf57d3b` (5e), `9c69a637` (CM2), `c05f73ee` (5e, choisir la démarche), et les deux modèles neufs.
+   - Me tester, à créer : cocher les multiples d'un nombre à deux chiffres (un intrus est un diviseur) ; cocher les
+     diviseurs d'un nombre (un intrus est un multiple).
+2. Division euclidienne
+   - M'entraîner : `c04b78f8` (6e), et les deux modèles neufs.
+   - Me tester, à créer : écrire l'égalité en entier, n = b × q + r ; donner quotient et reste à partir d'une égalité
+     juste dont le « reste » est trop grand (87 = 6 × 13 + 9).
+3. Critères de divisibilité
+   - M'entraîner : `e81493f7` (5e), `f7d51551` (3e), `943033bf`.
+   - Me tester, à créer : cocher parmi 2, 3, 4, 5, 9 (tous les profils) ; cocher tous les chiffres qui rendent un nombre
+     divisible par 3 ou par 9.
+4. Tous les diviseurs
+   - M'entraîner : `8cf8128d` et `815f1426` (5e), `5e6ce5a3` (le nombre de diviseurs est donné).
+   - Me tester, à créer, sans dire combien il y en a (case ensemble, `answerKind: intervalles`) : nombre ordinaire ;
+     carré parfait (la paire de deux nombres égaux).
+
+Sans le niveau 2de : `faf57d3b`, `c05f73ee`, `e81493f7`, `8cf8128d`, `815f1426` (5e), `c04b78f8` (6e), `9c69a637` (CM2),
+`f7d51551` (3e). `fa65910d` et `2be2c495` mélangent plusieurs objectifs : dans aucun paquet du groupe, ils restent au Bilan.
