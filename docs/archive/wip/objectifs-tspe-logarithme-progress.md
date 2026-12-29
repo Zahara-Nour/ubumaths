@@ -1,27 +1,20 @@
 ---
 title: Objectifs du chapitre « Logarithme » (Tle spé)
 date: 2026-12-28
-status: en cours, étape 5 (objectifs écrits, accord de David sur le retrait des séries)
+status: terminé le 2026-12-29 ; 27 objectifs en base, 71 modèles neufs, 13 séries retirées
 ---
 
 # Objectifs du chapitre « Ramener l'immense à l'échelle humaine : la fonction logarithme » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : 71 modèles neufs publiés et 27 objectifs écrits en prod le 2026-12-29 (PR #4802), vérifiés en base : 5 groupes, ordre,
-  section « Les exercices », 0 modèle non publié, « conformes ».
-- **Prochaine action** : après l'accord, David lance, depuis le dépôt principal,
-  `pnpm tsx scripts/objectifs/retirer-series-remplacees.ts --fichier scripts/objectifs/chapitres/T_SPE-logarithme.json --publier` ;
-  vérifier (20 séries restent), puis étape 6 (aperçu, `objectifs-lots.md`, archiver ce journal).
-- **En attente de David** : son accord sur le retrait des 13 séries (10 « Applications », 3 « Problèmes »). Simulation verte ;
-  aucune n'est rattachée ailleurs ni donnée à des élèves.
+- **État** : terminé. 71 modèles neufs publiés (PR #4794), 27 objectifs écrits (PR #4802), 13 séries retirées, 20 restent, vérifié en
+  base le 2026-12-29. Modèle de chapitre en brouillon, aucune classe liée.
+- **Pas vu** : l'aperçu du chapitre à l'écran ; aucune réponse tapée dans les 71 modèles, vus en photo seulement.
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-logarithme`), ne pas les modifier
-  sur place ; `ln` est le seul logarithme du programme de Tle spé (le logarithme décimal est en Tle technologique).
-- **Outils** : `docs/wip/questions/objectifs-tspe-logarithme/` ; un modèle se corrige dans `gN.py`, jamais dans le JSON
-  ⚠️ `gN.py` efface les `id` : les remettre.
-- **Worktree** : aucun, retiré au merge.
+  sur place. Un modèle neuf se corrige dans `gN.py` (`docs/wip/questions/objectifs-tspe-logarithme/`), qui efface les `id` : les remettre.
 
-Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-28)
 

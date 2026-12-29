@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 10 faits ; en cours : tspe-logarithme, tspe-produit-scalaire, tspe-binomiale
+status: 111 chapitres, 11 faits ; en cours : tspe-produit-scalaire, tspe-binomiale
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -40,7 +40,7 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `tspe-vecteurs-de-l-espace`         | T_SPE  | Se repérer et se déplacer dans l'espace : les vecteurs                                             | fait (#4790, 2026-12-28)                     | `T_SPE-vecteurs-de-l-espace` · `504c0704`             |
 | `tspe-convexite`                    | T_SPE  | Décrire la courbure d'une courbe : la convexité                                                    | fait (#4786, 2026-12-28)                     | `T_SPE-convexite` · `05e90f1f`                        |
 | `tspe-continuite`                   | T_SPE  | Parcourir sans rupture : la continuité                                                             | fait (#4787, 2026-12-28)                     | `T_SPE-continuite` · `361aad6a`                       |
-| `tspe-logarithme`                   | T_SPE  | Ramener l'immense à l'échelle humaine : la fonction logarithme                                     | objectifs-tspe-logarithme (2026-12-28)       | `T_SPE-logarithme` · `2012a7dd`                       |
+| `tspe-logarithme`                   | T_SPE  | Ramener l'immense à l'échelle humaine : la fonction logarithme                                     | fait (#4802, 2026-12-29)                     | `T_SPE-logarithme` · `2012a7dd`                       |
 | `tspe-produit-scalaire`             | T_SPE  | Mesurer l'espace : le produit scalaire                                                             | objectifs-tspe-produit-scalaire (2026-12-28) | `T_SPE-produit-scalaire` · `88ac2990`                 |
 | `tspe-binomiale`                    | T_SPE  | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                | objectifs-tspe-binomiale (2026-12-28)        | `T_SPE-binomiale` · `9af1f828`                        |
 | `tspe-equations-espace`             | T_SPE  | De la figure aux calculs : représenter les objets de l'espace par des équations                    |                                              | `T_SPE-equations-espace` · `fa1c9ed9`                 |
