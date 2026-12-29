@@ -1,0 +1,38 @@
+[
+	{
+		"id": "e6fdd60a-3994-4b52-b84e-946d2d081428",
+		"titre": "Term Spé · Somme et linéarité · Applications"
+	},
+	{
+		"id": "0023557e-c128-4575-86a2-d73cef57469b",
+		"titre": "Term Spé · Variance d'une somme · Applications"
+	},
+	{
+		"id": "737df1d0-2638-40ec-afd4-1544a47f6df6",
+		"titre": "Term Spé · Variance d'une somme · Problèmes"
+	},
+	{
+		"id": "260a9da0-3eee-4d6d-a30a-2a8531f6c39f",
+		"titre": "Term Spé · Espérance et variance de la loi binomiale · Applications"
+	},
+	{
+		"id": "e65186e1-1478-4e16-b52b-4fda9bc67a99",
+		"titre": "Term Spé · Espérance et variance de la loi binomiale · Problèmes"
+	},
+	{
+		"id": "d183a3f7-3561-48a1-9640-023e12f43783",
+		"titre": "Term Spé · Échantillons · Applications"
+	},
+	{
+		"id": "89191485-5f34-4c6c-85e9-6ef42fff28d5",
+		"titre": "Term Spé · Inégalité de Bienaymé-Tchebychev · Applications"
+	},
+	{
+		"id": "7b1e1714-51f1-4666-9a30-efd563baed13",
+		"titre": "Term Spé · Inégalité de concentration · Applications"
+	},
+	{
+		"id": "a0a59e2f-99ba-4d72-979d-42ecc64bd68f",
+		"titre": "Term Spé · Inégalité de concentration · Problèmes"
+	}
+]

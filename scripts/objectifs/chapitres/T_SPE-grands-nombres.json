@@ -1,0 +1,643 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Dompter le hasard à grande échelle : la loi des grands nombres",
+		"id": "ca3db65f-d553-4971-af74-0c343696abc3"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "e6fdd60a-3994-4b52-b84e-946d2d081428",
+			"titre": "Term Spé · Somme et linéarité · Applications"
+		},
+		{
+			"id": "0023557e-c128-4575-86a2-d73cef57469b",
+			"titre": "Term Spé · Variance d'une somme · Applications"
+		},
+		{
+			"id": "737df1d0-2638-40ec-afd4-1544a47f6df6",
+			"titre": "Term Spé · Variance d'une somme · Problèmes"
+		},
+		{
+			"id": "260a9da0-3eee-4d6d-a30a-2a8531f6c39f",
+			"titre": "Term Spé · Espérance et variance de la loi binomiale · Applications"
+		},
+		{
+			"id": "e65186e1-1478-4e16-b52b-4fda9bc67a99",
+			"titre": "Term Spé · Espérance et variance de la loi binomiale · Problèmes"
+		},
+		{
+			"id": "d183a3f7-3561-48a1-9640-023e12f43783",
+			"titre": "Term Spé · Échantillons · Applications"
+		},
+		{
+			"id": "89191485-5f34-4c6c-85e9-6ef42fff28d5",
+			"titre": "Term Spé · Inégalité de Bienaymé-Tchebychev · Applications"
+		},
+		{
+			"id": "7b1e1714-51f1-4666-9a30-efd563baed13",
+			"titre": "Term Spé · Inégalité de concentration · Applications"
+		},
+		{
+			"id": "a0a59e2f-99ba-4d72-979d-42ecc64bd68f",
+			"titre": "Term Spé · Inégalité de concentration · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Trouver les valeurs que peut prendre la somme de deux variables aléatoires",
+			"group_name": "Somme de deux variables aléatoires",
+			"entrainer": [
+				{
+					"templateId": "c413489d-a61f-44b4-b58b-fd23b31fb460",
+					"modele": "Loi de la somme de deux variables"
+				},
+				{
+					"templateId": "4643b941-8993-44c9-bf40-703bfba02bb8",
+					"modele": "Valeurs possibles d'une variable aléatoire : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "16fd97eb-d6f6-400b-8d42-5a1f28665ef7",
+					"modele": "Trouver les valeurs possibles d'une somme"
+				}
+			]
+		},
+		{
+			"content": "Calculer la probabilité que la somme de deux variables aléatoires indépendantes prenne une valeur donnée",
+			"group_name": "Somme de deux variables aléatoires",
+			"entrainer": [
+				{
+					"templateId": "c413489d-a61f-44b4-b58b-fd23b31fb460",
+					"modele": "Loi de la somme de deux variables"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6f480adc-6962-4abd-a7fe-464e66765d6b",
+					"modele": "Calculer la probabilité d'une valeur de la somme : cas 1"
+				},
+				{
+					"templateId": "d5bb690c-df05-4ea6-a543-eb1cc9c6b355",
+					"modele": "Calculer la probabilité d'une valeur de la somme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance de X + Y ou de aX + bY",
+			"group_name": "Somme de deux variables aléatoires",
+			"entrainer": [
+				{
+					"templateId": "7974722d-6328-4388-a4fd-418cc0e25600",
+					"modele": "Espérance de aX + bY : linéarité"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a27d5e94-14f3-43d7-808d-b4465b91bf4b",
+					"modele": "Calculer l'espérance d'une somme : cas 1"
+				},
+				{
+					"templateId": "70efec41-bdaa-41dd-8499-4fa4318fc6b8",
+					"modele": "Calculer l'espérance d'une somme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la variance et l'écart type de aX + b",
+			"group_name": "Somme de deux variables aléatoires",
+			"entrainer": [
+				{
+					"templateId": "32bf80ae-9321-48cd-aa5a-12eeb6fbb9aa",
+					"modele": "Variance de aX + b : V(aX) = a²V(X)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f308de8d-3700-4a62-af9f-01fd95c9dd34",
+					"modele": "Calculer la dispersion de aX + b : cas 1"
+				},
+				{
+					"templateId": "b396853e-a585-4381-9ee4-311d364c9b02",
+					"modele": "Calculer la dispersion de aX + b : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la variance et l'écart type d'une somme de deux variables aléatoires indépendantes",
+			"group_name": "Somme de deux variables aléatoires",
+			"entrainer": [
+				{
+					"templateId": "71cb8ab7-664a-45f6-83b0-6b0739ebb5a1",
+					"modele": "Somme de variables aléatoires indépendantes : variance"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "af9a9c31-d92f-4a19-825e-362525ccb5b4",
+					"modele": "Calculer la dispersion d'une somme : cas 1"
+				},
+				{
+					"templateId": "a8194dce-4c49-489d-9f44-36be88f8c17a",
+					"modele": "Calculer la dispersion d'une somme : cas 2"
+				},
+				{
+					"templateId": "07ebecd5-56fa-482c-92af-2e4f6d721164",
+					"modele": "Calculer la dispersion d'une somme : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Choisir la propriété à utiliser pour l'espérance ou la variance d'une somme",
+			"group_name": "Somme de deux variables aléatoires",
+			"entrainer": [
+				{
+					"templateId": "02e88f5b-6e4f-4084-bf07-e936805275dc",
+					"modele": "Méthode : quelle propriété pour l'espérance ou la variance d'une somme ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "f2030223-09cd-4ca2-9a1c-dd13561d996d",
+					"modele": "Choisir la propriété à utiliser : cas 1"
+				},
+				{
+					"templateId": "439eac6f-44db-421d-abab-a9f2a5acab5f",
+					"modele": "Choisir la propriété à utiliser : cas 2"
+				},
+				{
+					"templateId": "f26e767a-9814-4c8b-b03c-45ff16268645",
+					"modele": "Choisir la propriété à utiliser : cas 3"
+				},
+				{
+					"templateId": "7b9b90f8-ee63-4918-a334-44fddcb63c6d",
+					"modele": "Choisir la propriété à utiliser : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Écrire une variable aléatoire comme somme de variables plus simples",
+			"group_name": "Décomposer une variable aléatoire en somme",
+			"entrainer": [
+				{
+					"templateId": "0b838c09-20c9-4eb0-a427-09bdd10ce650",
+					"modele": "Écrire une variable comme somme : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7ff63995-da0f-4066-b1a7-8d6052e2d7b3",
+					"modele": "Écrire une variable comme somme : cas 1"
+				},
+				{
+					"templateId": "e29772ef-95dc-408e-bf3c-268b0ac3a062",
+					"modele": "Écrire une variable comme somme : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance d'une variable aléatoire qui est une somme de plusieurs autres",
+			"group_name": "Décomposer une variable aléatoire en somme",
+			"entrainer": [
+				{
+					"templateId": "29941737-9216-44e9-87c9-e06578d65c11",
+					"modele": "Calculer l'espérance d'un total : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d38380bf-702e-488f-baf4-6f85361e16da",
+					"modele": "Calculer l'espérance d'un total : cas 1"
+				},
+				{
+					"templateId": "20207c06-7385-4cdf-a84c-5dadd952a30e",
+					"modele": "Calculer l'espérance d'un total : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la variance d'une variable aléatoire qui est une somme de plusieurs variables indépendantes",
+			"group_name": "Décomposer une variable aléatoire en somme",
+			"entrainer": [
+				{
+					"templateId": "42e3aa11-60a9-440e-947a-7ad8b4d4c9be",
+					"modele": "Calculer la variance d'un total : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4328f4da-b247-4fc0-8dea-299c007a290b",
+					"modele": "Calculer la variance d'un total : cas 1"
+				},
+				{
+					"templateId": "28131727-6e95-4110-af56-7230758bb827",
+					"modele": "Calculer la variance d'un total : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème sur un total : gain de plusieurs parties, durée de plusieurs trajets",
+			"group_name": "Décomposer une variable aléatoire en somme",
+			"entrainer": [
+				{
+					"templateId": "067236d7-ead2-47da-a120-703d0dfd8c25",
+					"modele": "Problème : espérance et écart type d'un total de variables indépendantes"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a7696708-11ac-4b7c-b791-79079fa1843a",
+					"modele": "Résoudre un problème sur un total : cas 1"
+				},
+				{
+					"templateId": "acf64cd3-3b7b-45c9-ab8b-78fbd4c3ab9e",
+					"modele": "Résoudre un problème sur un total : cas 2"
+				},
+				{
+					"templateId": "52eb19a7-512b-4bac-8eba-bd6d58ac5052",
+					"modele": "Résoudre un problème sur un total : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance, la variance et l'écart type d'une variable de Bernoulli",
+			"group_name": "Espérance et variance de la loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "4ccf75c2-eae2-4d85-8045-50bdf26add73",
+					"modele": "Espérance d'une loi de Bernoulli"
+				},
+				{
+					"templateId": "1043c29e-4d7c-4128-a5d8-f35ec390900e",
+					"modele": "Loi de Bernoulli : variance"
+				},
+				{
+					"templateId": "a5fd6528-d325-4d65-8416-44861d3b6142",
+					"modele": "Écart type d'une loi de Bernoulli"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c5973dfb-e527-4a0a-9437-4af7fea15ffa",
+					"modele": "Calculer l'espérance et l'écart type d'une variable de Bernoulli"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance d'une variable qui suit une loi binomiale",
+			"group_name": "Espérance et variance de la loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "dbee4649-3ab6-49f0-8a5e-5814ce15ba43",
+					"modele": "Loi binomiale : espérance"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9872d46f-336d-4f7d-9b07-eae4f8adf107",
+					"modele": "Calculer l'espérance d'une loi binomiale : cas 1"
+				},
+				{
+					"templateId": "26989834-873b-486b-bef0-2a1eb3aef8ea",
+					"modele": "Calculer l'espérance d'une loi binomiale : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la variance et l'écart type d'une variable qui suit une loi binomiale",
+			"group_name": "Espérance et variance de la loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "38001c3f-f4e9-46ec-beb7-0d2a373f54d4",
+					"modele": "Loi binomiale : variance et écart type"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "ef73a1a9-dbc2-4543-9260-c44609902584",
+					"modele": "Calculer la dispersion d'une loi binomiale : cas 1"
+				},
+				{
+					"templateId": "19c6f263-f0e2-4d5e-95fb-5430c7f9fc65",
+					"modele": "Calculer la dispersion d'une loi binomiale : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Retrouver n et p à partir de l'espérance et de la variance d'une loi binomiale",
+			"group_name": "Espérance et variance de la loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "607f3c78-3c31-4d79-b690-9ff41c732e02",
+					"modele": "Retrouver les paramètres d'une loi binomiale : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cb675067-19e8-4a19-824a-56b0aad7eed3",
+					"modele": "Retrouver les paramètres d'une loi binomiale : cas 1"
+				},
+				{
+					"templateId": "2c72166f-33c7-4176-97d2-51990abd78d3",
+					"modele": "Retrouver les paramètres d'une loi binomiale : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance et l'écart type d'un gain ou d'un coût qui dépend d'une loi binomiale",
+			"group_name": "Espérance et variance de la loi binomiale",
+			"entrainer": [
+				{
+					"templateId": "6f6edeac-c87f-448d-b06e-71638a28141f",
+					"modele": "Problème : loi binomiale et transformation affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8cae3351-206c-4b70-888b-2265f02f79e5",
+					"modele": "Résoudre un problème avec une transformation de X : cas 1"
+				},
+				{
+					"templateId": "c92aab78-d08b-4290-98c9-3c3a052383cc",
+					"modele": "Résoudre un problème avec une transformation de X : cas 2"
+				},
+				{
+					"templateId": "f8219ebf-ecd2-4b8b-bc20-a09ebc36f54b",
+					"modele": "Résoudre un problème avec une transformation de X : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer l'espérance de la somme et de la moyenne d'un échantillon",
+			"group_name": "Somme et moyenne d'un échantillon",
+			"entrainer": [
+				{
+					"templateId": "de8fa591-56a6-4766-8799-0cb72b9f0073",
+					"modele": "Échantillon de taille n : espérance de Sₙ"
+				},
+				{
+					"templateId": "c702ec8b-1f7f-4c65-8652-237e7899a087",
+					"modele": "Calculer l'espérance d'une moyenne d'échantillon : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "784404e6-d9ba-448f-b1f0-b373d4b46ada",
+					"modele": "Calculer l'espérance d'une somme et d'une moyenne d'échantillon"
+				}
+			]
+		},
+		{
+			"content": "Calculer la variance et l'écart type de la somme d'un échantillon",
+			"group_name": "Somme et moyenne d'un échantillon",
+			"entrainer": [
+				{
+					"templateId": "2a1103e3-f0b9-49ed-b42e-e50634abd853",
+					"modele": "Calculer la dispersion d'une somme d'échantillon : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "72e811b9-a591-40b1-93ca-70f5b118352c",
+					"modele": "Calculer la dispersion d'une somme d'échantillon : cas 1"
+				},
+				{
+					"templateId": "01e8e026-535c-49b5-8b46-3e222663dbd6",
+					"modele": "Calculer la dispersion d'une somme d'échantillon : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la variance et l'écart type de la moyenne d'un échantillon",
+			"group_name": "Somme et moyenne d'un échantillon",
+			"entrainer": [
+				{
+					"templateId": "7f77d0aa-9c35-43c1-bd1b-8b4cc30c9edf",
+					"modele": "Calculer la dispersion d'une moyenne d'échantillon : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b1db58f1-59ac-49f8-85e1-6e80a963ee97",
+					"modele": "Calculer la dispersion d'une moyenne d'échantillon : cas 1"
+				},
+				{
+					"templateId": "bee1ad27-9fac-4f35-9eeb-be61ea5666ff",
+					"modele": "Calculer la dispersion d'une moyenne d'échantillon : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver la taille d'échantillon qui donne à la moyenne un écart type assez petit",
+			"group_name": "Somme et moyenne d'un échantillon",
+			"entrainer": [
+				{
+					"templateId": "f4b7e852-1ca1-40f6-87f3-b1983d69ea36",
+					"modele": "Trouver une taille d'échantillon à partir de l'écart type : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "cb5f6228-4217-4cdf-b70d-785ccafa083e",
+					"modele": "Trouver une taille d'échantillon à partir de l'écart type : cas 1"
+				},
+				{
+					"templateId": "50ac7b62-12fc-41a6-92fe-980dca9c7c9d",
+					"modele": "Trouver une taille d'échantillon à partir de l'écart type : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Traduire « X est entre 40 et 60 » par une inégalité sur l'écart entre X et son espérance",
+			"group_name": "Inégalité de Bienaymé-Tchebychev",
+			"entrainer": [
+				{
+					"templateId": "118421c0-3c32-47e0-9168-2c152942c703",
+					"modele": "Traduire un encadrement par un écart à l'espérance : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d25b0a63-f3b3-4e9c-80fa-53674496e571",
+					"modele": "Traduire un encadrement par un écart à l'espérance : cas 1"
+				},
+				{
+					"templateId": "c81cddbb-c1e9-4f28-af43-80cc15aa50f0",
+					"modele": "Traduire un encadrement par un écart à l'espérance : cas 2"
+				},
+				{
+					"templateId": "dcdc27a9-cfa1-4972-a82b-3df8dd0aedff",
+					"modele": "Traduire un encadrement par un écart à l'espérance : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Majorer la probabilité que X s'éloigne de son espérance",
+			"group_name": "Inégalité de Bienaymé-Tchebychev",
+			"entrainer": [
+				{
+					"templateId": "b78d7536-340c-4c1d-8e45-4ff38395289f",
+					"modele": "Majorer la probabilité d'un écart à l'espérance : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "696e09b2-9b3c-45fa-9d9c-a0d52944a99d",
+					"modele": "Majorer la probabilité d'un écart à l'espérance : cas 1"
+				},
+				{
+					"templateId": "a64b90ba-c2dc-47b8-93cf-b81dd2fabd85",
+					"modele": "Majorer la probabilité d'un écart à l'espérance : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Minorer la probabilité que X soit dans un intervalle centré sur son espérance",
+			"group_name": "Inégalité de Bienaymé-Tchebychev",
+			"entrainer": [
+				{
+					"templateId": "77faa187-7404-424f-a5d5-3408aedf6312",
+					"modele": "Minorer la probabilité d'un intervalle centré : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a2c1079c-3baa-4f0c-93ec-c4d813e7fa9e",
+					"modele": "Minorer la probabilité d'un intervalle centré"
+				}
+			]
+		},
+		{
+			"content": "Majorer la probabilité d'un écart quand il faut d'abord calculer l'espérance et la variance",
+			"group_name": "Inégalité de Bienaymé-Tchebychev",
+			"entrainer": [
+				{
+					"templateId": "724bb80d-3445-4aaa-b427-f62e1d4da4ba",
+					"modele": "Majorer la probabilité d'un écart après avoir calculé la variance : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "d755326c-4ff0-4801-a64b-c0631c082ca1",
+					"modele": "Majorer la probabilité d'un écart après avoir calculé la variance : cas 1"
+				},
+				{
+					"templateId": "9e612c6d-eade-4a89-a21d-e28d8794a8a4",
+					"modele": "Majorer la probabilité d'un écart après avoir calculé la variance : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Majorer la probabilité que la moyenne d'un échantillon s'éloigne de l'espérance",
+			"group_name": "Moyenne d'un échantillon et loi des grands nombres",
+			"entrainer": [
+				{
+					"templateId": "95f73515-63c1-45e2-9b99-242335d8ad03",
+					"modele": "Inégalité de concentration : majorant"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "002c72d5-1450-4f79-93d9-9f91455a1a99",
+					"modele": "Majorer la probabilité qu'une moyenne s'écarte de l'espérance : cas 1"
+				},
+				{
+					"templateId": "a10c3994-1f0a-4b97-ba8b-88d24e8ea564",
+					"modele": "Majorer la probabilité qu'une moyenne s'écarte de l'espérance : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la démarche : une seule variable, une moyenne, ou une taille d'échantillon à trouver",
+			"group_name": "Moyenne d'un échantillon et loi des grands nombres",
+			"entrainer": [
+				{
+					"templateId": "b5fdf7c5-23ed-411e-9f83-8b6668b9f0be",
+					"modele": "Méthode : Bienaymé-Tchebychev ou concentration, quelle démarche ?"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "906ec68a-66d3-4516-b696-6347288d126b",
+					"modele": "Choisir la démarche pour un écart à l'espérance : cas 1"
+				},
+				{
+					"templateId": "512a6712-73b7-4e3a-9b9f-44c1693fa41d",
+					"modele": "Choisir la démarche pour un écart à l'espérance : cas 2"
+				},
+				{
+					"templateId": "f12ec390-d0f5-4e51-ac35-b42bca58e86a",
+					"modele": "Choisir la démarche pour un écart à l'espérance : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la taille d'échantillon qui garantit une précision et un risque donnés",
+			"group_name": "Moyenne d'un échantillon et loi des grands nombres",
+			"entrainer": [
+				{
+					"templateId": "91db0034-86d4-49bf-b190-0884db19e9b7",
+					"modele": "Inégalité de concentration : taille d'échantillon"
+				},
+				{
+					"templateId": "5d1fe092-e5db-40aa-9d1a-b2101a1453c9",
+					"modele": "Problème : taille d'échantillon en contexte"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "877753fd-2d8d-46ad-b02e-74b1286a0528",
+					"modele": "Trouver une taille d'échantillon pour une précision et un risque donnés : cas 1"
+				},
+				{
+					"templateId": "8b112c77-35ec-47f6-ab28-602d2f2a1153",
+					"modele": "Trouver une taille d'échantillon pour une précision et un risque donnés : cas 2"
+				},
+				{
+					"templateId": "367199fa-ff92-4e72-8507-bb958fd0a60b",
+					"modele": "Trouver une taille d'échantillon pour une précision et un risque donnés : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver la précision garantie par une taille d'échantillon et un risque donnés",
+			"group_name": "Moyenne d'un échantillon et loi des grands nombres",
+			"entrainer": [
+				{
+					"templateId": "b12be190-02dc-443a-8b08-d280dda38786",
+					"modele": "Trouver la précision garantie par une taille d'échantillon : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "723d9072-2532-4495-8a47-a1c15942d090",
+					"modele": "Trouver la précision garantie par une taille d'échantillon"
+				}
+			]
+		},
+		{
+			"content": "Dire ce que la loi des grands nombres permet d'affirmer, ou non, dans une situation concrète",
+			"group_name": "Moyenne d'un échantillon et loi des grands nombres",
+			"entrainer": [
+				{
+					"templateId": "b3315740-3320-4df7-bec7-acb257d2f5f8",
+					"modele": "Juger une affirmation sur un grand nombre d'épreuves : entrainement"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4ccd8f2b-2eb4-48bc-b922-b692f1eca083",
+					"modele": "Juger une affirmation sur un grand nombre d'épreuves : cas 1"
+				},
+				{
+					"templateId": "58c9e524-e224-4217-95a4-60ea0be45d32",
+					"modele": "Juger une affirmation sur un grand nombre d'épreuves : cas 2"
+				},
+				{
+					"templateId": "e973759e-a71b-4847-8e88-7180a8f75da8",
+					"modele": "Juger une affirmation sur un grand nombre d'épreuves : cas 3"
+				}
+			]
+		}
+	]
+}

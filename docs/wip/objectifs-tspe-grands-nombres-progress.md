@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étapes 1 et 2 finies ; étape 3 : les 74 brouillons sont en prod, rangés et tagués (#4813, #4817, migration appliquée le 2026-12-29).
-- **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger, simuler la publication, puis étape 4 (fichier des objectifs).
-- **En attente de David** : la relecture des 74 brouillons (adresses en fin de journal).
+- **État** : étape 3 : les 74 modèles validés par David le 2026-12-29 (aucun commentaire en base), publication simulée 74/74 ; étape 4 : fichier `scripts/objectifs/chapitres/T_SPE-grands-nombres.json` généré, 28 objectifs, seuls refus « pas publié ».
+- **Prochaine action** : après la publication, simuler `creer-objectifs-chapitre` (0 refus attendu), David l'écrit, vérifier en base ; puis étape 5 (9 séries à retirer, liste dans `seriesRemplacees`).
+- **En attente de David** : publier les 74 modèles (`publier-lot --publier`, six dossiers).
 - **Pièges** : `1043c29e`, `38001c3f` et `dbee4649` servent aussi en Terminale complémentaire ; `4ccf75c2` et `a5fd6528`
   n'ont pas le niveau `T_SPE`. Ne pas les modifier sur place.
 - **Worktree** : aucun (retiré au merge) ; en rouvrir un pour les corrections ou l'étape 4.
