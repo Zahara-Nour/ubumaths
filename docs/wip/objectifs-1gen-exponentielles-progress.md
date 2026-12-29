@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 2 ; liste de 19 objectifs validée, paquets des groupes 1 à 3 validés. Rien d'écrit en prod.
-- **Prochaine action** : proposer les paquets, groupe par groupe.
-- **En attente de David** : valider les paquets du groupe 4 (modéliser une évolution continue).
+- **État** : étape 3 ; liste de 19 objectifs et paquets des 4 groupes validés. Rien d'écrit en prod.
+- **Prochaine action** : écrire les 33 modèles, un dossier `scripts/questions/1gen-objectifs-exponentielles-<groupe>/` par groupe.
+- **En attente de David** : rien.
 - **Pièges** : x ⩾ 0 seulement (BO) : ni exposant négatif, ni logarithme (les modèles `T_TECHNO` seuls sont sur ℝ ou avec
   log). Suites géométriques, seuil par le calcul : lot voisin `1gen-geometriques`. Notation u(n) avant u_n.
 - **Worktree** : `../ubumaths-wt-objectifs-1gen-exponentielles`, branche `feat/objectifs-1gen-exponentielles`.
@@ -144,7 +144,7 @@ Tous les modèles repris ont déjà `1_GEN`. Écartés : `f6805041`, `069c1a53` 
 Sans `1_GEN` : `84f9823c` (1re spé, sur une suite géométrique, déjà pris par `1gen-geometriques`). Écartés : `a8aab24a`,
 `7c728b46` (1re spé).
 
-**Modéliser une évolution continue : proposé le 2026-12-29, à valider.** 8 modèles à créer (33 en tout).
+**Modéliser une évolution continue : validé par David le 2026-12-29 (exposant t/8 compris).** 8 modèles à créer (33 en tout).
 
 15. Suite géométrique ou fonction exponentielle
     - M'entraîner : `bfbe4db5`, `6c83bcee`, et le modèle neuf.
