@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-29._
+_Mis à jour le 2026-12-29, après #4839._
 
-- **État** : phase 0 validée par David le 2026-12-29 ; migration, code, tests et doc écrits ; revues sans point bloquant ; 14 vérifications à l'écran vertes (Chrome, `mathoux-palotin-ecran`).
-- **Prochaine action** : merger la PR sur CI verte, puis `db:migrate` depuis `main` (4 conditions, lister les migrations en attente avant), barrer V439, archiver ce journal.
-- **En attente de David** : rien avant le `deploy:prod`, qui doit venir après `db:migrate` (sans la fonction en base, la Chatterie est indisponible).
+- **État** : #4839 mergée. Migration `20261229155013` PAS encore en prod.
+- **Prochaine action** : au oui de David, relister les migrations en attente, `pnpm db:migrate --include-all`, vérifier la fonction en prod, barrer V439, archiver ce journal.
+- **En attente de David** : son oui pour pousser aussi `20261229155937` (session `objectifs-1gen-second-degre`, #4838). ⚠️ Pas de `deploy:prod` avant la migration : la Chatterie serait indisponible.
 - **Pièges** : la vue du prof partage `computeCollection` ; ses badges passent par un autre calcul. Le filtre « publié » doit être dans la fonction : la RLS laisse le prof lire les brouillons. PostgREST tronque à 1 000 lignes.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-fin-de-serie-mathoux`, `fix/ecarts-fin-de-serie-mathoux`.
+- **Worktree / branche** : aucun (retirés au merge).
 
 ## Mesures (journaux de prod, 2026-12-29)
 
