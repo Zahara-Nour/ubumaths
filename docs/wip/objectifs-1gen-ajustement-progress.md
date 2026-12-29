@@ -9,7 +9,7 @@ status: liste validée, paquets en cours
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 29 objectifs validée par David le 2026-12-29.
-- **Prochaine action** : après validation des paquets du groupe C, proposer ceux du groupe D.
+- **Prochaine action** : après validation des paquets du groupe D, proposer ceux du groupe E.
 - **En attente de David** : validation 2, groupe par groupe.
 - **Pièges** : presque tous les modèles du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO`, et dans les
   séries de ce chapitre : ne pas les découper sur place.
@@ -132,7 +132,7 @@ existants servent aussi en 2de : aucun ne se découpe, les 3 nouveaux se créent
 Un coup de pouce à ajouter : `d64946e4`, `62105594`, `ba16b4f4`, `ed96107e`. `grades` sans `1_GEN` : ces quatre et
 `89c00d7b` (2de). Dans aucun paquet : `bb9b2cc5` (Cours).
 
-**C. Les diagrammes : proposé le 2026-12-29, en attente de David.** 7 à créer. `9bedbaf4` et `9852d62c` mélangent
+**C. Les diagrammes : validé par David le 2026-12-29**, coups de pouce compris. 7 à créer. `9bedbaf4` et `9852d62c` mélangent
 plusieurs types de questions et servent aussi en 2de ou en 1re spé : ils ne se découpent pas.
 
 10. Calculer un effectif ou un pourcentage à partir d'un diagramme
@@ -151,3 +151,23 @@ plusieurs types de questions et servent aussi en 2de ou en 1re spé : ils ne se 
 
 Un coup de pouce à ajouter : `9bedbaf4`, `86e43598` (v1, v2), `9852d62c` (v1, v2). `grades` sans `1_GEN` : `86e43598`
 (5e), `9852d62c` (1re spé, 1re techno). Dans aucun paquet : `593cb70b` (5e, lire une fraction sur un disque).
+
+**D. Le nuage de points : proposé le 2026-12-29, en attente de David.** 5 à créer. Les modèles existants servent aussi en
+`T_COMP` et `1_TECHNO` : aucun ne se découpe.
+
+14. Représenter des données par un nuage de points
+    - M'entraîner et me tester : `f3cb0c7a` (un seul type de question).
+15. Lire une information sur un nuage de points
+    - M'entraîner et me tester, **2 à créer** : lire une valeur, dans un sens ou dans l'autre ; compter les points qui
+      vérifient une condition (« combien d'élèves ont eu au moins 12 ? »).
+16. Dire si une quantité a tendance à augmenter ou à diminuer
+    - M'entraîner et me tester, **1 à créer**, en contexte, trois cas : augmente, diminue, aucune tendance.
+17. Décider si on peut ajuster un nuage par une droite
+    - M'entraîner et me tester, **1 à créer**, trois cas et trois choix : points proches d'une droite ; points qui
+      dessinent une courbe ; points dispersés.
+18. Déterminer les coordonnées du point moyen
+    - M'entraîner : `1c65d58e` et le modèle neuf ci-dessous, avec indice.
+    - Me tester : données en tableau, `1c65d58e` ; **1 à créer** : données à lire sur le nuage.
+
+Un coup de pouce à ajouter : `f3cb0c7a`, `1c65d58e`. Dans aucun paquet : `7461bb44` (mélange les n° 15, 16 et 17, sans
+le cas « points dispersés »), `4f328c8c` (sa v2, trouver b, relève du n° 23).
