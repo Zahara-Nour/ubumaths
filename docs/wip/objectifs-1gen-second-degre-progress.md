@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 19 objectifs validée par David le 2026-12-29 ; étape 2 (paquets) commencée.
-- **Prochaine action** : proposer les paquets du groupe « La parabole », puis les trois autres.
-- **En attente de David** : rien pour l'instant.
+- **Prochaine action** : après validation des paquets de « La parabole », proposer ceux de « Variations, maximum et minimum ».
+- **En attente de David** : valider les paquets de « La parabole » (13 modèles à créer).
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : `ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre`.
@@ -72,3 +72,29 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](ob
 | 17 à 19   | situations du BO  |
 
 N° 9 et 13 vont un peu plus loin que la lettre du programme, mais les séries du chapitre les travaillent déjà.
+
+## Étape 2 : les paquets
+
+(v0 = première variation.) Les modèles rangés en 1re spé ne se prennent que si leur correction n'utilise ni −b/2a, ni
+discriminant, ni forme canonique. Écartés pour cela : `d11efc55` (−b/2a), `56b1803f` (−b/2a et forme canonique).
+
+**La parabole : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+
+1. Sens de la parabole
+   - M'entraîner : `129067e4`.
+   - Me tester, **2 à créer** : forme développée aux termes dans le désordre (5 + 3x − 2x²) ; forme factorisée avec un
+     facteur u − x, où le signe écrit devant trompe.
+2. Associer une parabole à son expression
+   - M'entraîner : `7efa9e79`.
+   - Me tester : `9ce5a432` (forme factorisée → courbe) et `a022bfd1` (courbe → expression), rangés en 1re spé ;
+     **2 à créer** : ax² (l'ouverture), ax² + c.
+3. Choisir une démarche pour l'axe
+   - M'entraîner : `8f3ef970`, `266baf84`.
+   - Me tester, **3 à créer**, mêmes quatre choix partout : ax² + c ; forme factorisée ; forme développée.
+4. Trouver l'axe
+   - M'entraîner : `f81b8735`, `f95f05a0` ; **1 à créer** : deux points de la parabole de même ordonnée.
+   - Me tester, **3 à créer**, sans dire la méthode : ax² + c ; forme factorisée ; forme développée.
+5. Coordonnées du sommet
+   - M'entraîner : `493adeb4`, `f95f05a0`, `36a36831` (lire le sommet, rangé en 1re spé).
+   - Me tester : `4811709b` (forme factorisée, rangé en 1re spé, corrigé par le milieu des racines) ; **2 à créer** :
+     ax² + c ; forme développée, corrigée en résolvant f(x) = c.
