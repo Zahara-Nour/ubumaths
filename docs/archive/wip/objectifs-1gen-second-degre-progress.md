@@ -1,27 +1,19 @@
 ---
 title: Objectifs de « Trouver un sommet : les fonctions du second degré » (1re générale)
 date: 2026-12-29
-status: en cours
+status: terminé
 ---
 
 # Objectifs du chapitre « Trouver un sommet : les fonctions du second degré » (1re générale)
 
-## Reprendre ici
+## Bilan
 
-_Mis à jour le 2026-12-29._
+Terminé le 2026-12-29. 19 objectifs et 71 modèles en prod, dont 34 neufs (#4838, #4847) ; 8 séries en double retirées (#4850) ;
+trois séries gardées retouchées pour ne plus tirer de question corrigée hors programme (#4853), jugées sur les variations
+réellement tirées. Reste au registre : V440 (une question de méthode cite le discriminant). Jamais fait à l'écran : taper une
+réponse, ouvrir les coups de pouce, regarder l'aperçu du chapitre.
 
-- **État** : 19 objectifs en prod (#4847), 8 séries en double retirées en prod (#4850), tout le 2026-12-29. Décision de David
-  le même jour sur les questions hors programme des séries gardées (variations réellement tirées) : Bilan « La parabole »,
-  2 questions remplacées et 2 variations écartées ; « Vrai ou Faux » retiré du Cours « Racines » et du Bilan « Racines et signe ».
-- **Prochaine action** : après le merge de la PR « retouche », David lance `creer-series-chapitre.ts --retoucher … --publier` ;
-  vérifier en base les séries `eab98147…`, `59af6454…`, `aaeb7f45…` (ids entiers dans le fichier) ; puis étape 6 (aperçu,
-  `objectifs-lots.md`, archivage de ce journal).
-- **En attente de David** : cette commande.
-- **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
-  tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre-retouche` (retirés au merge).
-
-Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
+Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](../../wip/objectifs-chapitre-progress.md).
 
 ## Relevé en prod (2026-12-29)
 
