@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie (35 objectifs, validés par David le 2026-12-29) ; étape 2 en cours.
-- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances validé, Racines carrées ensuite.
+- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances et Racines carrées validés, Fractions et quotients ensuite.
 - **En attente de David** : la validation des paquets, un groupe par message.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs.
@@ -123,7 +123,7 @@ n'est découpé sur place, les « Me tester » sont des modèles neufs, à côt�
 
 Dans aucun paquet : `fab2680b` (mêle trois objectifs), `2158a2fc` (déjà couvert par `17f3dfcd`), `62694d9b` (énigmes).
 
-**Racines carrées : PROPOSÉ, à valider.** 16 modèles à créer.
+**Racines carrées : validé par David le 2026-12-29.** 16 modèles à créer.
 
 8. La racine carrée existe-t-elle
    - M'entraîner : `516273a4`.
