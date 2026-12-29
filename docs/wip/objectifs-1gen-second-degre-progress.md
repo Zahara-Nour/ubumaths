@@ -10,14 +10,16 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étapes 1 à 4 finies ; 19 objectifs écrits en prod et contrôlés (2026-12-29, PR #4847). Étape 5 : retrait des 8
-  séries en double (6 Applications, 2 Problèmes) accepté par David le 2026-12-29, inscrit dans les deux fichiers.
-- **Prochaine action** : David lance `retirer-series-remplacees.ts --publier` ; vérifier en base ; question des Bilans (questions
-  corrigées hors programme) ; puis étape 6 (aperçu, `objectifs-lots.md`, archivage de ce journal).
-- **En attente de David** : la commande de retrait, puis sa décision sur les Bilans.
+- **État** : 19 objectifs en prod (#4847), 8 séries en double retirées en prod (#4850), tout le 2026-12-29. Décision de David
+  le même jour sur les questions hors programme des séries gardées (variations réellement tirées) : Bilan « La parabole »,
+  2 questions remplacées et 2 variations écartées ; « Vrai ou Faux » retiré du Cours « Racines » et du Bilan « Racines et signe ».
+- **Prochaine action** : après le merge de la PR « retouche », David lance `creer-series-chapitre.ts --retoucher … --publier` ;
+  vérifier en base les séries `eab98147…`, `59af6454…`, `aaeb7f45…` (ids entiers dans le fichier) ; puis étape 6 (aperçu,
+  `objectifs-lots.md`, archivage de ce journal).
+- **En attente de David** : cette commande.
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
-- **Worktree / branche** : aucun (retirés après #4838) ; prochaine PR → nouveau worktree.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre-retouche` (retirés au merge).
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
 
