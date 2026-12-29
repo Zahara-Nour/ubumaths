@@ -140,48 +140,6 @@
 			]
 		},
 		{
-			"id": "578b3d86-8034-445a-ae04-64e18df386b1",
-			"title": "1ère Spé · Propriétés algébriques · Applications",
-			"series_type": "applications",
-			"notion": "propriétés algébriques",
-			"notion_node_id": "44206987-801c-459c-bae7-648c7b9a2d84",
-			"group_name": "Propriétés algébriques",
-			"part_name": "Définition et propriétés",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Produit d'exponentielles",
-					"templateId": "e6b429b4-e6b4-41a1-b25b-57b66c989ce4",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Quotient d'exponentielles",
-					"templateId": "6137a555-a62d-4382-b509-4a6f7cbd346b",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Puissance et inverse d'une exponentielle",
-					"templateId": "bd45ed7f-0e09-4777-9f66-1b932cd087d0",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Simplifier une expression exponentielle",
-					"templateId": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Développer avec des exponentielles",
-					"templateId": "a540eb67-7d12-41b0-bf6d-988548b96683",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "e8f8d41c-758e-4a04-ac64-3671f3309ebc",
 			"title": "1ère Spé · Propriétés algébriques · Démonstrations",
 			"series_type": "proofs",
@@ -368,66 +326,6 @@
 			]
 		},
 		{
-			"id": "eb01850d-c0e4-474a-a7be-2c7c18a2c407",
-			"title": "1ère Spé · Signe et variations · Applications",
-			"series_type": "applications",
-			"notion": "Fonction exponentielle",
-			"notion_node_id": "ea762fa7-0f08-4ac2-a885-e328dd3d2da1",
-			"group_name": "Signe et variations",
-			"part_name": "Étude et modélisation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre une équation du type eᵘ = eᶜ",
-					"templateId": "6fe11613-789b-43c1-a38b-0d72bcb0d44e",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre une équation du type eᵘ = eᵛ",
-					"templateId": "7179a3b5-580a-4696-a22e-cd5f89c32c29",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre e^(ax+b) = 1",
-					"templateId": "e572933c-bf5c-42fb-a3e5-412f53531acf",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre une inéquation du type eᵘ < eᶜ",
-					"templateId": "6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre une inéquation du type eᵘ ≤ eᵛ",
-					"templateId": "d73d7929-fd39-4234-963c-80038c22f5a3",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Équations particulières avec l'exponentielle",
-					"templateId": "9a4592bf-5e79-4a4a-bb1a-698a715a4a34",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Équation produit nul avec une exponentielle",
-					"templateId": "a90f018e-74cd-43df-b584-c174c95c5878",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Inéquation produit avec une exponentielle",
-					"templateId": "b72f757b-0113-4908-aa08-c6db1018412a",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "1be6ad70-c511-4cbd-99e7-a713b1026cfc",
 			"title": "1ère Spé · Signe et variations · Démonstrations",
 			"series_type": "proofs",
@@ -470,42 +368,6 @@
 				{
 					"modele": "Carte : courbes de t ↦ e^(kt) et t ↦ e^(−kt)",
 					"templateId": "88373d01-f769-45fc-aa36-0c7949d9619c",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "fd8ebcdc-d65a-4664-b3ce-1d5c92e36d5b",
-			"title": "1ère Spé · Courbe · Applications",
-			"series_type": "applications",
-			"notion": "courbe",
-			"notion_node_id": "1695224c-39c5-46cb-9727-c53d04d364ee",
-			"group_name": "Courbe",
-			"part_name": "Étude et modélisation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Courbe de t ↦ e^(kt)",
-					"templateId": "a2852ea5-ce64-4010-805b-d00874605510",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Courbe de t ↦ e^(−kt)",
-					"templateId": "5a132ffc-86bd-4db2-9e06-954e49da0da3",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Reconnaître la courbe d'une fonction exponentielle",
-					"templateId": "f40e8a4a-bddc-43aa-8c2c-ccf7cb5d4ae6",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Tangente à la courbe de exp en 0",
-					"templateId": "9765d776-cc70-4472-95e9-1c0d05396584",
 					"quantity": 1,
 					"delay": 0
 				}
@@ -686,78 +548,6 @@
 			]
 		},
 		{
-			"id": "49df4616-059d-4d62-b507-8951737be152",
-			"title": "1ère Spé · Dérivée · Applications",
-			"series_type": "applications",
-			"notion": "dérivée",
-			"notion_node_id": "c7ec7e0c-9204-4371-8e51-c42cc5f2d160",
-			"group_name": "Dérivée",
-			"part_name": "Étude et modélisation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Dériver une exponentielle de fonction affine",
-					"templateId": "227f2c9c-3494-412d-bf88-e9b2c48c01a6",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Dériver une somme d'exponentielle et de polynôme",
-					"templateId": "cffdd283-49ee-4292-b8ca-b6096b8b1ae2",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Dériver un produit de fonction affine et d'exponentielle",
-					"templateId": "496f958d-4733-45a2-be3c-243dc9f7dd66",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Dériver un produit avec une exponentielle",
-					"templateId": "2f0add65-4ac6-4f63-87a6-fc8ba0e6bce6",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Dériver un quotient avec une exponentielle",
-					"templateId": "4c5c5839-73e4-4966-b40d-9ff2f77be5ce",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Tangente à la courbe de exp en un point",
-					"templateId": "15d3aaa0-5eef-4c08-a38c-5b5c8d5ed6e1",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Intervalle où f est croissante, f′ de la forme (ax + b)eˣ",
-					"templateId": "9a04eb9f-18f7-413e-97b7-7ce41a899747",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Sens de variation d'une fonction exponentielle de paramètre k",
-					"templateId": "c7b5130d-15f7-4b80-b678-34c3c13dff40",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Tableau de variations d'une fonction avec exponentielle",
-					"templateId": "f61ddbbb-d952-4b9b-9f1e-28335a508b32",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Extremum de x ↦ (x + a)eˣ",
-					"templateId": "a86fc757-1639-4b22-84bd-af5abcf2b9e0",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "44fd1427-5d64-4989-847c-7efb17a48c39",
 			"title": "1ère Spé · Méthode d'Euler · Algorithmes",
 			"series_type": "algorithms",
@@ -836,78 +626,6 @@
 				{
 					"modele": "Méthode : évolution à taux fixe, suite géométrique, étapes",
 					"templateId": "6473806d-671a-4a3b-a226-dc5315c96340",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "107b3222-237b-46c6-a934-7f2a31c96b96",
-			"title": "1ère Spé · Croissance et décroissance exponentielles · Applications",
-			"series_type": "applications",
-			"notion": "croissance et décroissance exponentielles",
-			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
-			"group_name": "Croissance et décroissance exponentielles",
-			"part_name": "Étude et modélisation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Suite géométrique de raison exponentielle",
-					"templateId": "ca8f40c2-bcb9-4f1d-8647-53e84a04ed79",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Évolution exponentielle et suite géométrique",
-					"templateId": "22141fa4-f1b9-43d8-88c2-ff2637d0a8a1",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Décroissance exponentielle",
-					"templateId": "245b4eb1-11fc-497a-b4cd-0a8934719d2c",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Reconnaître une évolution exponentielle",
-					"templateId": "6c83bcee-0c52-4879-bc80-355d0af6ad7f",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Ordre de grandeur d'une évolution exponentielle",
-					"templateId": "33098914-4128-4c9d-8ef8-36b2eef5c61e",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "61926b15-154d-436b-b6b8-a4877d12798f",
-			"title": "1ère Spé · Croissance et décroissance exponentielles · Problèmes",
-			"series_type": "problems",
-			"notion": "croissance et décroissance exponentielles",
-			"notion_node_id": "9e567f65-f137-4506-b044-d4fff7be5d9d",
-			"group_name": "Croissance et décroissance exponentielles",
-			"part_name": "Étude et modélisation",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Problème : décroissance radioactive m0 e^(−kt)",
-					"templateId": "5eba6a4c-34ea-4e27-a2f3-2c025037ba31",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : capital à intérêts composés et modèle continu",
-					"templateId": "5b1133d4-c6e3-41a3-818e-249830e4c9b0",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : concentration d'un médicament C0 e^(−kt)",
-					"templateId": "05c03d0f-40a3-4bca-ac25-db9464631327",
 					"quantity": 2,
 					"delay": 0
 				}

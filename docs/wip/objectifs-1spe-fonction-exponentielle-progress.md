@@ -1,7 +1,7 @@
 ---
 title: Objectifs du chapitre « Fonction exponentielle » (1re spé)
 date: 2026-12-29
-status: en cours, étape 3 (62 brouillons rangés, à relire par David)
+status: en cours, étapes 4 et 5 (objectifs à écrire, séries à retirer)
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène explosif : la fonction exponentielle » (1re spé)
@@ -10,21 +10,20 @@ status: en cours, étape 3 (62 brouillons rangés, à relire par David)
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étapes 1 et 2 validées ; étape 3, **62 modèles en brouillon en prod**, rangés et tagués (#4819, migration
-  `20261229114449` appliquée et vérifiée le 2026-12-29).
-- **Prochaine action** : après la relecture, corrections éventuelles, puis simulation de `publier-lot` ; David publie. Ensuite
-  étape 4 : fichier `scripts/objectifs/chapitres/1_SPE-fonction-exponentielle.json`, dans une branche neuve.
-- **En attente de David** : la relecture dans `/dev/modeles?statut=draft&noeud=1_SPE~<nœud>` : propriétés algébriques (13)
-  `44206987-801c-459c-bae7-648c7b9a2d84`, variations (19) `c65b77e2-5643-4dc4-9494-03dde1351033`, dérivée (12)
-  `c7ec7e0c-9204-4371-8e51-c42cc5f2d160`, courbe (3) `1695224c-39c5-46cb-9727-c53d04d364ee`, croissance (15)
-  `9e567f65-f137-4506-b044-d4fff7be5d9d`.
+- **État** : 62 modèles créés, rangés (#4819), relus et **publiés le 2026-12-29**. Fichier des 25 objectifs prêt, simulation
+  sans refus. **Retrait des 6 séries en double accepté par David le 2026-12-29** (5 Applications, « Croissance et décroissance
+  exponentielles · Problèmes ») ; ôtées aussi de `scripts/series/chapitres/1_SPE-fonction-exponentielle.json` (17 restent).
+- **Prochaine action** : vérifier en base après les deux écritures (25 objectifs, 5 groupes, une section, 0 modèle non publié,
+  17 séries), puis étape 6 : `objectifs-lots.md`, archivage de ce journal, message final.
+- **En attente de David** : après le merge, lancer `creer-objectifs-chapitre.ts --publier`, puis
+  `retirer-series-remplacees.ts --publier`.
 - **Rangement** : équations, inéquations et extremums sous « Fonction exponentielle > variations », tangentes sous « dérivée »
   (le point du programme n'est pas sur les nœuds de « Dérivation » ni sur « équations et inéquations »).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Générateurs** : `docs/wip/questions/objectifs-1spe-exponentielle/g1.py` à `g5.py` réécrivent les fichiers **sans** `id` :
   ne plus les relancer après la création des brouillons.
-- **Worktree / branche** : aucun ; celui de #4819 est retiré.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle-objectifs`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 

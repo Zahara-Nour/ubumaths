@@ -1,0 +1,719 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Modéliser un phénomène explosif : la fonction exponentielle",
+		"id": "e1405a47-2aeb-46a5-891f-9cdf6a6a209c"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [
+		{
+			"id": "578b3d86-8034-445a-ae04-64e18df386b1",
+			"titre": "1ère Spé · Propriétés algébriques · Applications"
+		},
+		{
+			"id": "eb01850d-c0e4-474a-a7be-2c7c18a2c407",
+			"titre": "1ère Spé · Signe et variations · Applications"
+		},
+		{
+			"id": "fd8ebcdc-d65a-4664-b3ce-1d5c92e36d5b",
+			"titre": "1ère Spé · Courbe · Applications"
+		},
+		{
+			"id": "49df4616-059d-4d62-b507-8951737be152",
+			"titre": "1ère Spé · Dérivée · Applications"
+		},
+		{
+			"id": "107b3222-237b-46c6-a934-7f2a31c96b96",
+			"titre": "1ère Spé · Croissance et décroissance exponentielles · Applications"
+		},
+		{
+			"id": "61926b15-154d-436b-b6b8-a4877d12798f",
+			"titre": "1ère Spé · Croissance et décroissance exponentielles · Problèmes"
+		}
+	],
+	"objectifs": [
+		{
+			"content": "Écrire une expression sous la forme d'une seule exponentielle",
+			"group_name": "Calculer avec l'exponentielle",
+			"entrainer": [
+				{
+					"templateId": "a2b4c1dc-7d1d-4771-89c0-53f11113f9be",
+					"modele": "Méthode : quelle propriété pour écrire sous la forme e^…"
+				},
+				{
+					"templateId": "e6b429b4-e6b4-41a1-b25b-57b66c989ce4",
+					"modele": "Produit d'exponentielles"
+				},
+				{
+					"templateId": "6137a555-a62d-4382-b509-4a6f7cbd346b",
+					"modele": "Quotient d'exponentielles"
+				},
+				{
+					"templateId": "bd45ed7f-0e09-4777-9f66-1b932cd087d0",
+					"modele": "Puissance et inverse d'une exponentielle"
+				},
+				{
+					"templateId": "05b7d9fe-8917-4278-8c73-39fff898fc4a",
+					"modele": "Méthode : simplifier un quotient d'exponentielles, étapes"
+				},
+				{
+					"templateId": "a4272b10-cb61-42d1-8127-6c0224fc1d9b",
+					"modele": "Simplifier une expression exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "61802d4f-0ba2-462f-9ad6-5c46dd0abb69",
+					"modele": "Écrire une seule exponentielle : cas 1"
+				},
+				{
+					"templateId": "7185ed6f-3f53-4f06-bc40-1b7820a7fe76",
+					"modele": "Écrire une seule exponentielle : cas 2"
+				},
+				{
+					"templateId": "9c7f5c0c-88fe-409b-89e6-0156ca127247",
+					"modele": "Écrire une seule exponentielle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Développer une expression qui contient des exponentielles",
+			"group_name": "Calculer avec l'exponentielle",
+			"entrainer": [
+				{
+					"templateId": "1bad8cdb-00ad-426a-adbc-8f9e6720e57a",
+					"modele": "Méthode : développer (e^x + a)²"
+				},
+				{
+					"templateId": "a540eb67-7d12-41b0-bf6d-988548b96683",
+					"modele": "Développer avec des exponentielles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7173d4eb-f362-4490-b1b9-bc7fdff0ccc1",
+					"modele": "Développer avec des exponentielles : cas 1"
+				},
+				{
+					"templateId": "c2a0465d-75e7-4046-b5de-330eede4c05c",
+					"modele": "Développer avec des exponentielles : cas 2"
+				},
+				{
+					"templateId": "52263566-ba7b-4ec2-b8f9-b837931f45ea",
+					"modele": "Développer avec des exponentielles : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Factoriser une expression qui contient des exponentielles",
+			"group_name": "Calculer avec l'exponentielle",
+			"entrainer": [
+				{
+					"templateId": "4aa1e48c-2f70-46f7-a730-0005284e982a",
+					"modele": "Compléter une factorisation avec des exponentielles"
+				},
+				{
+					"templateId": "bb542f66-c872-4dc1-a291-5e4ee4856082",
+					"modele": "Factoriser avec des exponentielles : cas 1"
+				},
+				{
+					"templateId": "3da27026-f448-43d6-aa38-fe9482811156",
+					"modele": "Factoriser avec des exponentielles : cas 2"
+				},
+				{
+					"templateId": "9dfb7859-b370-41b1-a07e-95782d678413",
+					"modele": "Factoriser avec des exponentielles : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bb542f66-c872-4dc1-a291-5e4ee4856082",
+					"modele": "Factoriser avec des exponentielles : cas 1"
+				},
+				{
+					"templateId": "3da27026-f448-43d6-aa38-fe9482811156",
+					"modele": "Factoriser avec des exponentielles : cas 2"
+				},
+				{
+					"templateId": "9dfb7859-b370-41b1-a07e-95782d678413",
+					"modele": "Factoriser avec des exponentielles : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux expressions qui contiennent des exponentielles sont égales",
+			"group_name": "Calculer avec l'exponentielle",
+			"entrainer": [
+				{
+					"templateId": "60bd15bb-67a7-4a54-b25e-94744d921b26",
+					"modele": "Vrai ou faux : propriétés algébriques de l'exponentielle"
+				},
+				{
+					"templateId": "023fc2b4-dc0d-4bd4-92f5-a915db4e305b",
+					"modele": "Juger une égalité avec des exponentielles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "23913418-0bbc-4b87-bc93-6196d8ff6c24",
+					"modele": "Cocher les expressions égales : cas 1"
+				},
+				{
+					"templateId": "031bab02-93fa-44eb-87b1-d99f0f9928b9",
+					"modele": "Cocher les expressions égales : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Comparer deux exponentielles",
+			"group_name": "Équations, inéquations et signe",
+			"entrainer": [
+				{
+					"templateId": "d4c6df76-e982-4ab1-8b24-41332f61caed",
+					"modele": "Vrai ou faux : comparer deux exponentielles"
+				},
+				{
+					"templateId": "04fe23c1-4160-45bd-91cf-5b55c2f950ff",
+					"modele": "Comparer deux nombres écrits avec des exponentielles"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5f2bf5ea-0553-4444-ba65-b536b4edbb5f",
+					"modele": "Comparer des exponentielles : cas 1"
+				},
+				{
+					"templateId": "8c18576f-bf5a-48dd-ac1d-24693c740cd1",
+					"modele": "Comparer des exponentielles : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une équation qui contient des exponentielles",
+			"group_name": "Équations, inéquations et signe",
+			"entrainer": [
+				{
+					"templateId": "6fe11613-789b-43c1-a38b-0d72bcb0d44e",
+					"modele": "Résoudre une équation du type eᵘ = eᶜ"
+				},
+				{
+					"templateId": "7179a3b5-580a-4696-a22e-cd5f89c32c29",
+					"modele": "Résoudre une équation du type eᵘ = eᵛ"
+				},
+				{
+					"templateId": "e572933c-bf5c-42fb-a3e5-412f53531acf",
+					"modele": "Résoudre e^(ax+b) = 1"
+				},
+				{
+					"templateId": "9a4592bf-5e79-4a4a-bb1a-698a715a4a34",
+					"modele": "Équations particulières avec l'exponentielle"
+				},
+				{
+					"templateId": "a90f018e-74cd-43df-b584-c174c95c5878",
+					"modele": "Équation produit nul avec une exponentielle"
+				},
+				{
+					"templateId": "37d08368-655d-4c8f-bdc6-bfef82f86737",
+					"modele": "Résoudre une équation exponentielle après transformation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8e1dc5b2-8d83-4f29-b75e-3a37cffaa0bc",
+					"modele": "Résoudre une équation avec des exponentielles : cas 1"
+				},
+				{
+					"templateId": "8f80ad89-e3ed-447c-86db-eade1a291c2e",
+					"modele": "Résoudre une équation avec des exponentielles : cas 2"
+				},
+				{
+					"templateId": "83227a2e-3cf2-49b8-89ca-13b8c9f51d0c",
+					"modele": "Résoudre une équation avec des exponentielles : cas 3"
+				},
+				{
+					"templateId": "5d63e503-0d2d-4939-951c-51eaa1961094",
+					"modele": "Résoudre une équation avec des exponentielles : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Résoudre une inéquation qui contient des exponentielles",
+			"group_name": "Équations, inéquations et signe",
+			"entrainer": [
+				{
+					"templateId": "6a5e58da-8015-4d0d-9a1f-6c8e8d9cae4d",
+					"modele": "Résoudre une inéquation du type eᵘ < eᶜ"
+				},
+				{
+					"templateId": "d73d7929-fd39-4234-963c-80038c22f5a3",
+					"modele": "Résoudre une inéquation du type eᵘ ≤ eᵛ"
+				},
+				{
+					"templateId": "b72f757b-0113-4908-aa08-c6db1018412a",
+					"modele": "Inéquation produit avec une exponentielle"
+				},
+				{
+					"templateId": "038b23bb-8213-461f-bab4-92dce61bed35",
+					"modele": "Résoudre une inéquation exponentielle après transformation"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "eddda353-cdb2-4627-80f7-fd6c926d30ae",
+					"modele": "Résoudre une inéquation avec des exponentielles : cas 1"
+				},
+				{
+					"templateId": "446314a5-74be-4406-b5ab-83884250a7ed",
+					"modele": "Résoudre une inéquation avec des exponentielles : cas 2"
+				},
+				{
+					"templateId": "6868caaa-7e2b-47ae-8cbb-17915d513323",
+					"modele": "Résoudre une inéquation avec des exponentielles : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Étudier le signe d'une expression qui contient une exponentielle",
+			"group_name": "Équations, inéquations et signe",
+			"entrainer": [
+				{
+					"templateId": "68166a11-b481-44cc-b881-07252a6fb98f",
+					"modele": "Signe de l'exponentielle"
+				},
+				{
+					"templateId": "6fc3554f-241d-44ee-9454-b4c4b8694566",
+					"modele": "Méthode : signe de f'(x) = (ax + b)e^(kx)"
+				},
+				{
+					"templateId": "b72f757b-0113-4908-aa08-c6db1018412a",
+					"modele": "Inéquation produit avec une exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7a21fc52-e31e-412e-9471-be29f1cece20",
+					"modele": "Étudier le signe d'une expression avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "45cb8c2f-22da-4a25-81e7-517283b1dd7a",
+					"modele": "Étudier le signe d'une expression avec une exponentielle : cas 2"
+				},
+				{
+					"templateId": "77435187-e41c-4ea8-91b7-7507cc0e4005",
+					"modele": "Étudier le signe d'une expression avec une exponentielle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Dériver une fonction de la forme e^(ax + b)",
+			"group_name": "Dériver",
+			"entrainer": [
+				{
+					"templateId": "ce9ffeb7-6c68-446a-9501-7781b690c23c",
+					"modele": "Vrai ou faux : dériver une exponentielle"
+				},
+				{
+					"templateId": "227f2c9c-3494-412d-bf88-e9b2c48c01a6",
+					"modele": "Dériver une exponentielle de fonction affine"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "16a4b9eb-4f28-4391-99f5-5347aeb343ef",
+					"modele": "Dériver une fonction de la forme k e^(ax + b)"
+				}
+			]
+		},
+		{
+			"content": "Dériver une somme qui contient une exponentielle",
+			"group_name": "Dériver",
+			"entrainer": [
+				{
+					"templateId": "cffdd283-49ee-4292-b8ca-b6096b8b1ae2",
+					"modele": "Dériver une somme d'exponentielle et de polynôme"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "818f8206-e8f5-4be9-8c69-7f6bbe81cb61",
+					"modele": "Dériver une somme avec une exponentielle"
+				}
+			]
+		},
+		{
+			"content": "Dériver un produit qui contient une exponentielle",
+			"group_name": "Dériver",
+			"entrainer": [
+				{
+					"templateId": "496f958d-4733-45a2-be3c-243dc9f7dd66",
+					"modele": "Dériver un produit de fonction affine et d'exponentielle"
+				},
+				{
+					"templateId": "2f0add65-4ac6-4f63-87a6-fc8ba0e6bce6",
+					"modele": "Dériver un produit avec une exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4d5d5ae2-a694-4acd-abcf-5e50cd9a7174",
+					"modele": "Dériver un produit avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "a4037296-54da-4ba5-9e0f-6c4fc5c299b3",
+					"modele": "Dériver un produit avec une exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dériver un quotient qui contient une exponentielle",
+			"group_name": "Dériver",
+			"entrainer": [
+				{
+					"templateId": "4c5c5839-73e4-4966-b40d-9ff2f77be5ce",
+					"modele": "Dériver un quotient avec une exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "503f838c-8440-4d7f-953b-6c4ae4f59606",
+					"modele": "Dériver un quotient avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "a231a21d-644d-44da-8fc6-8eec0b568630",
+					"modele": "Dériver un quotient avec une exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir la formule adaptée pour dériver une fonction qui contient une exponentielle",
+			"group_name": "Dériver",
+			"entrainer": [
+				{
+					"templateId": "602c9bb6-c90e-4f38-a759-353486bd8081",
+					"modele": "Méthode : quelle formule pour dériver une fonction avec exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "30d3356b-e4d4-4912-af40-f55f2934600e",
+					"modele": "Choisir la formule pour dériver avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "c0c37dd0-855e-48e5-a530-7c98f623a4fa",
+					"modele": "Choisir la formule pour dériver avec une exponentielle : cas 2"
+				},
+				{
+					"templateId": "c7d60c67-6c72-4d85-9765-bc998b4b9490",
+					"modele": "Choisir la formule pour dériver avec une exponentielle : cas 3"
+				},
+				{
+					"templateId": "39020d41-d8bd-40d5-b82f-68daa3ec23c0",
+					"modele": "Choisir la formule pour dériver avec une exponentielle : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'équation d'une tangente à la courbe d'une fonction qui contient une exponentielle",
+			"group_name": "Dériver",
+			"entrainer": [
+				{
+					"templateId": "9765d776-cc70-4472-95e9-1c0d05396584",
+					"modele": "Tangente à la courbe de exp en 0"
+				},
+				{
+					"templateId": "15d3aaa0-5eef-4c08-a38c-5b5c8d5ed6e1",
+					"modele": "Tangente à la courbe de exp en un point"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8c3cdf0d-054b-492f-914a-6d8e5728b0bd",
+					"modele": "Trouver l'équation d'une tangente avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "38d724d6-710d-491f-85af-9ed12d52b5d9",
+					"modele": "Trouver l'équation d'une tangente avec une exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dresser le tableau de variations d'une fonction qui contient une exponentielle",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "c7b5130d-15f7-4b80-b678-34c3c13dff40",
+					"modele": "Sens de variation d'une fonction exponentielle de paramètre k"
+				},
+				{
+					"templateId": "9a04eb9f-18f7-413e-97b7-7ce41a899747",
+					"modele": "Intervalle où f est croissante, f′ de la forme (ax + b)eˣ"
+				},
+				{
+					"templateId": "7697d86b-0d08-403d-bce2-b4bebff6beea",
+					"modele": "Méthode : variations de (ax + b)e^x, étapes"
+				},
+				{
+					"templateId": "f61ddbbb-d952-4b9b-9f1e-28335a508b32",
+					"modele": "Tableau de variations d'une fonction avec exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "4b6db4c8-01ca-4a6c-8a1f-d081bbf426f1",
+					"modele": "Dresser un tableau de variations avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "ea047286-0961-4cb2-8a1e-5c57fd29b086",
+					"modele": "Dresser un tableau de variations avec une exponentielle : cas 2"
+				},
+				{
+					"templateId": "999394c8-dc33-4f82-ba84-90b2fe7498ac",
+					"modele": "Dresser un tableau de variations avec une exponentielle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver le maximum ou le minimum d'une fonction qui contient une exponentielle",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "a86fc757-1639-4b22-84bd-af5abcf2b9e0",
+					"modele": "Extremum de x ↦ (x + a)eˣ"
+				},
+				{
+					"templateId": "c404a5ac-51f1-4ad8-9c45-a4c126b988be",
+					"modele": "Méthode : maximum et minimum sur un intervalle fermé"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "6a1795ff-76e9-4bdd-a129-40658383c681",
+					"modele": "Trouver un extremum avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "098b7f45-2681-4c4b-a377-b42ffb08190c",
+					"modele": "Trouver un extremum avec une exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Reconnaître la courbe d'une fonction qui contient une exponentielle",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "a2852ea5-ce64-4010-805b-d00874605510",
+					"modele": "Courbe de t ↦ e^(kt)"
+				},
+				{
+					"templateId": "5a132ffc-86bd-4db2-9e06-954e49da0da3",
+					"modele": "Courbe de t ↦ e^(−kt)"
+				},
+				{
+					"templateId": "f40e8a4a-bddc-43aa-8c2c-ccf7cb5d4ae6",
+					"modele": "Reconnaître la courbe d'une fonction exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "79434cf6-66c4-437f-8181-f5b52602129d",
+					"modele": "Reconnaître une courbe avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "27e5fed1-028b-4e75-9ae7-f9fa584d4101",
+					"modele": "Reconnaître une courbe avec une exponentielle : cas 2"
+				},
+				{
+					"templateId": "9c90d69a-f8ef-4cad-904b-6e80a15905df",
+					"modele": "Reconnaître une courbe avec une exponentielle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Établir une inégalité à l'aide des variations d'une fonction qui contient une exponentielle",
+			"group_name": "Étudier une fonction",
+			"entrainer": [
+				{
+					"templateId": "4a1eb1ac-782e-4332-b9fa-6e9ca1c11de5",
+					"modele": "Méthode : établir une inégalité par les variations"
+				},
+				{
+					"templateId": "3fa3af6c-e50f-42ff-88a9-85ca0d913cef",
+					"modele": "Établir une inégalité par les variations"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b0364d0d-c3f2-43e1-a978-0d4380b8f561",
+					"modele": "Établir une inégalité avec une exponentielle"
+				}
+			]
+		},
+		{
+			"content": "Trouver le premier terme et la raison d'une suite géométrique écrite avec une exponentielle",
+			"group_name": "Croissance et décroissance exponentielles",
+			"entrainer": [
+				{
+					"templateId": "11b3ff17-832d-4790-964e-75980f3df9a3",
+					"modele": "Cours : la suite (e^(kn)) est géométrique"
+				},
+				{
+					"templateId": "ca8f40c2-bcb9-4f1d-8647-53e84a04ed79",
+					"modele": "Suite géométrique de raison exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e5506496-1847-44a8-bf4f-df634e7aac2c",
+					"modele": "Reconnaître une suite géométrique écrite avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "9d60f20e-a70b-4364-9a2c-30f7999123ac",
+					"modele": "Reconnaître une suite géométrique écrite avec une exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Choisir le bon modèle pour une évolution : linéaire ou exponentielle, suite ou fonction",
+			"group_name": "Croissance et décroissance exponentielles",
+			"entrainer": [
+				{
+					"templateId": "8135e1b0-3715-4ab4-830a-78805db36624",
+					"modele": "Méthode : suite géométrique ou fonction exponentielle ?"
+				},
+				{
+					"templateId": "6c83bcee-0c52-4879-bc80-355d0af6ad7f",
+					"modele": "Reconnaître une évolution exponentielle"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "bd8e6693-7d00-43a2-a566-6168edfd6aa0",
+					"modele": "Associer une situation à son modèle d'évolution"
+				}
+			]
+		},
+		{
+			"content": "Écrire la fonction exponentielle qui modélise une situation",
+			"group_name": "Croissance et décroissance exponentielles",
+			"entrainer": [
+				{
+					"templateId": "73da0dc4-73f1-4859-b047-9819065fe68e",
+					"modele": "Cours : croissance ou décroissance exponentielle selon k"
+				},
+				{
+					"templateId": "675d4c51-6671-468e-8767-ef5291797534",
+					"modele": "Écrire une fonction exponentielle : trouver C puis k"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "099fc458-3648-4f10-8d5a-6d64999667e4",
+					"modele": "Écrire la fonction exponentielle d'une situation : cas 1"
+				},
+				{
+					"templateId": "49e1984a-56a5-4741-b3dd-c091fdc90495",
+					"modele": "Écrire la fonction exponentielle d'une situation : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer une valeur dans une évolution exponentielle",
+			"group_name": "Croissance et décroissance exponentielles",
+			"entrainer": [
+				{
+					"templateId": "245b4eb1-11fc-497a-b4cd-0a8934719d2c",
+					"modele": "Décroissance exponentielle"
+				},
+				{
+					"templateId": "5b1133d4-c6e3-41a3-818e-249830e4c9b0",
+					"modele": "Problème : capital à intérêts composés et modèle continu"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b7657b8b-cc8a-4c00-be02-5ea97ae074f9",
+					"modele": "Calculer une valeur dans une évolution exponentielle : cas 1"
+				},
+				{
+					"templateId": "a62e7465-191d-4e1e-b00c-3dbf31b411ce",
+					"modele": "Calculer une valeur dans une évolution exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver de quel pourcentage évolue une grandeur modélisée par une exponentielle",
+			"group_name": "Croissance et décroissance exponentielles",
+			"entrainer": [
+				{
+					"templateId": "23ba48a4-c115-4a7d-85e9-4e5330e0aca3",
+					"modele": "Méthode : facteur multiplicatif sur une durée"
+				},
+				{
+					"templateId": "22141fa4-f1b9-43d8-88c2-ff2637d0a8a1",
+					"modele": "Évolution exponentielle et suite géométrique"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a8aab24a-7d48-40d7-ab78-d15dfbfbae4a",
+					"modele": "Trouver le pourcentage d'une évolution exponentielle : cas 1"
+				},
+				{
+					"templateId": "7c728b46-9d2b-4941-8a26-45ee4adc9022",
+					"modele": "Trouver le pourcentage d'une évolution exponentielle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver à la calculatrice au bout de combien de temps une évolution exponentielle dépasse un seuil",
+			"group_name": "Croissance et décroissance exponentielles",
+			"entrainer": [
+				{
+					"templateId": "5eba6a4c-34ea-4e27-a2f3-2c025037ba31",
+					"modele": "Problème : décroissance radioactive m0 e^(−kt)"
+				},
+				{
+					"templateId": "05c03d0f-40a3-4bca-ac25-db9464631327",
+					"modele": "Problème : concentration d'un médicament C0 e^(−kt)"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "19af84ac-7446-4182-8ab8-a298bab6bf55",
+					"modele": "Trouver une durée à la calculatrice : cas 1"
+				},
+				{
+					"templateId": "b3fe9058-1785-4f33-9ee1-7393457599b6",
+					"modele": "Trouver une durée à la calculatrice : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Résoudre un problème concret avec une fonction qui contient une exponentielle",
+			"group_name": "Croissance et décroissance exponentielles",
+			"entrainer": [
+				{
+					"templateId": "5024fa0e-72a2-4233-b8cc-7f32a6884c0c",
+					"modele": "Étudier une concentration pas à pas"
+				},
+				{
+					"templateId": "5dc2bfdd-369b-4249-bbeb-885f1eef2f23",
+					"modele": "Résoudre un problème avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "7d10cfd1-0078-4364-894a-e325732843d5",
+					"modele": "Résoudre un problème avec une exponentielle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "5dc2bfdd-369b-4249-bbeb-885f1eef2f23",
+					"modele": "Résoudre un problème avec une exponentielle : cas 1"
+				},
+				{
+					"templateId": "7d10cfd1-0078-4364-894a-e325732843d5",
+					"modele": "Résoudre un problème avec une exponentielle : cas 2"
+				}
+			]
+		}
+	]
+}
