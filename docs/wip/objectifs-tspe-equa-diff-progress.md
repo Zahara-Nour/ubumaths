@@ -8,15 +8,16 @@ status: étape 3, écriture des modèles
 
 ## Reprendre ici
 
-- **État** : les 61 modèles sont en brouillon en prod, rangés et reliés à leur point (#4804, #4805, migration appliquée le
-  2026-12-29, vérifiée : 61 rangés, 61 tags). Publication simulée sans l'écrire.
-- **Prochaine action** : lire les verdicts de David (`question_template_reviews`), corriger, puis lui donner la commande de
-  publication ; ensuite étape 4 (générer `scripts/objectifs/chapitres/T_SPE-equa-diff.json`) dans un worktree neuf.
-- **En attente de David** : la relecture, <https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~aa4502ec-8825-4779-aaad-9911829c204f>
-  (61 brouillons, aucun autre mêlé).
+- **État** : les 61 modèles sont validés par David et publiés en prod (2026-12-29). Fichier
+  `scripts/objectifs/chapitres/T_SPE-equa-diff.json` généré (27 objectifs, 98 modèles, 61 neufs tous utilisés), simulé sans refus.
+- **Prochaine action** : après l'accord sur les séries, mettre la liste validée dans `series.json`, régénérer par
+  `gen-objectifs.mts`, ôter ces séries de `scripts/series/chapitres/T_SPE-equa-diff.json`, simuler `creer-series-chapitre.ts`,
+  PR, merge ; puis donner à David l'écriture des objectifs et le retrait des séries (`--publier`).
+- **En attente de David** : validation 4, retirer les 8 séries « Applications » et « Modéliser une évolution · Problèmes »
+  (tous leurs modèles sont dans un objectif et dans un Bilan).
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-equa-diff`), ne pas les modifier
   sur place ; 15 modèles du chapitre n'ont que le niveau `T_COMP`, le dire en les prenant.
-- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, branches mergées, worktree retiré : en rouvrir un.
+- **Worktree / branche** : `../ubumaths-wt-objectifs-tspe-equa-diff`, `feat/objectifs-tspe-equa-diff-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.md](objectifs-chapitre-progress.md).
 
