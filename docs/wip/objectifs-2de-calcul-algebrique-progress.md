@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1 finie (35 objectifs, validés par David le 2026-12-29) ; étape 2 en cours.
-- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances et Racines carrées validés, Fractions et quotients ensuite.
+- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances, Racines carrées, Fractions et quotients validés ; Développer et factoriser ensuite.
 - **En attente de David** : la validation des paquets, un groupe par message.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
   jamais des objectifs.
@@ -149,7 +149,7 @@ Dans aucun paquet : `fab2680b` (mêle trois objectifs), `2158a2fc` (déjà couve
 
 Dans aucun paquet : `9408c663` (carte de cours), `efd6bdb4` (démonstration).
 
-**Fractions et quotients : PROPOSÉ, à valider.** 16 modèles à créer.
+**Fractions et quotients : validé par David le 2026-12-29.** 16 modèles à créer.
 
 15. Additionner et soustraire
     - M'entraîner : `aece0612`.
