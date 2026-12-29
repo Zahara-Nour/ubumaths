@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets des groupes 1 et 2 validés, ceux du groupe 3 proposés ; ensuite le groupe 4 (étape 2).
-- **En attente de David** : la validation des paquets du groupe 3, « Propriétés de l'intégrale ».
+- **Prochaine action** : paquets des groupes 1 à 3 validés, ceux du groupe 4 proposés ; ensuite le groupe 5 (étape 2).
+- **En attente de David** : la validation des paquets du groupe 4, « Intégrer un produit ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -160,7 +160,7 @@ demandée partout.
 Tle spé. Tous repris tels quels. `b52c53d8` mêle les formes (v0 et v5 : polynômes, v2 : a/x, v1, v3, v4 et v6 : composées) : il ne
 sert qu'à l'objectif 8. Développer un produit avant d'intégrer est déjà testé au chapitre des équations différentielles.
 
-**Propriétés de l'intégrale : proposé le 2026-12-29, à valider.** 7 modèles à créer, 25 en tout.
+**Propriétés de l'intégrale : validé par David le 2026-12-29.** 7 modèles à créer, 25 en tout.
 
 9. Calculer l'intégrale d'une somme de fonctions à partir d'intégrales connues
    - M'entraîner : `e68152f7`.
@@ -181,3 +181,24 @@ sert qu'à l'objectif 8. Développer un produit avant d'intégrer est déjà tes
 
 `3b396d9c`, `95ee8348` et `5e702745` servent aussi à des séries de Tle complémentaires : repris tels quels. Écarté : `a497be81`,
 questions de cours. x en borne du bas, comme ∫ de x à 3, n'est pas testé : le programme ne cite que ∫ de a à x.
+
+**Intégrer un produit : proposé le 2026-12-29, à valider.** 8 modèles à créer, 33 en tout.
+
+13. Choisir entre une primitive directe et une intégration par parties
+    - M'entraîner : les deux modèles neufs de « Me tester », avec le coup de pouce.
+    - Me tester, à créer, même consigne et mêmes trois choix (reconnaître une forme composée ; développer, puis intégrer chaque
+      terme ; intégrer par parties) : l'intégration par parties convient, comme xeˣ, x cos x ou x ln x ; une primitive directe
+      convient, comme xe^(x²), (ln x)/x ou x(x² + 1).
+14. Choisir u et v′ pour une intégration par parties
+    - M'entraîner : `1bd91c5b` (sa v4 est un cas sans intégration par parties).
+    - Me tester, à créer : polynôme fois eˣ, cos x ou sin x (l'erreur : dériver l'exponentielle) ; fonction qui contient ln x,
+      ln x seul compris (l'erreur : u = 1 et v′ = ln x).
+15. Calculer l'intégrale d'un produit comme xeˣ ou x cos x
+    - M'entraîner : `fc2ea212` (v0, v3, v4, v5).
+    - Me tester, à créer, sans nommer la méthode : (ax + b)e^(kx) ; (ax + b) cos x ou (ax + b) sin x.
+16. Calculer l'intégrale d'une fonction qui contient ln x
+    - M'entraîner : `fc2ea212` (v1, v2, v6).
+    - Me tester, à créer, sans nommer la méthode : ln x seul, ou k ln x ; xⁿ ln x.
+
+`1bd91c5b` et `fc2ea212` n'ont que la Tle spé ; repris tels quels. Un modèle se prend entier : `fc2ea212` sert donc à
+l'entraînement de 15 et de 16, avec les deux familles mêlées. Écarté : `b4554528`, questions de cours sur la formule.
