@@ -8,9 +8,9 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : liste de 28 objectifs validée.
-- **Prochaine action** : étape 2, les paquets groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe 5 (orthogonalité, projetés, distances).
+- **État** : liste (28 objectifs) et paquets validés, 56 modèles à écrire.
+- **Prochaine action** : étape 3, générateurs `docs/wip/questions/objectifs-tspe-equations-<groupe>.py`.
+- **En attente de David** : rien.
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
@@ -187,7 +187,7 @@ déjà le sien.
 `35c6fad0` et `3bace561` mêlent deux objectifs, sans être découpés. `6af86b6c` (diagonale d'un cube) reste dans la série
 Problèmes.
 
-**Orthogonalité, projetés et distances : proposé le 2026-12-29, à valider.** 11 modèles à créer.
+**Orthogonalité, projetés et distances : validé par David le 2026-12-29.** 11 modèles à créer.
 
 21. Deux droites orthogonales ou non
     - M'entraîner : `dcabc409`, partagé avec le chapitre du produit scalaire, pris tel quel.
