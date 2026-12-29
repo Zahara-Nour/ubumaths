@@ -1,7 +1,7 @@
 ---
 title: Objectifs de « Prévoir à partir de données » (1re générale, ajustement affine)
 date: 2026-12-29
-status: 40 brouillons rangés en prod, relecture de David en cours
+status: 40 brouillons rangés en prod, validés par David, à publier
 ---
 
 # Chantier `objectifs-1gen-ajustement`
@@ -18,12 +18,13 @@ status: 40 brouillons rangés en prod, relecture de David en cours
 - **Relecture (validation 3)**, brouillons seuls : [tableaux et diagrammes, 15](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~6924738e-9806-4033-98a9-44a4b9ff2a78) ·
   [formules de tableur et type de diagramme, 3](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~d5f49f81-c74a-4e91-a2ec-405f6962c296) ·
   [nuage, droite, prévoir, 22](https://www.chiph.re/dev/modeles?statut=draft&noeud=1_GEN~492d0ee4-d488-4a34-877d-6c569bbd881d). Verdicts : table `question_template_reviews`.
-- **Prochaine action** : lire les verdicts, corriger, simuler `publier-lot` par lot, David publie ; puis simuler le
-  fichier des objectifs.
+- **Validé** : David a validé les 40 brouillons le 2026-12-29 (message, aucun verdict en base) ; `publier-lot` simulé sur
+  les six dossiers, 40 passent.
+- **Prochaine action** : David publie les six lots ; vérifier en base, simuler le fichier des objectifs (0 refus), PR.
 - **Déjà prêt** : `scripts/objectifs/chapitres/1_GEN-ajustement.json` (29 objectifs, simulé : seuls refus, les 40 brouillons).
 - **À demander à la validation 4** : le fichier retire les 8 séries « Applications ». Les 2 séries « Problèmes » (Comparer
   deux groupes ; Interpoler, extrapoler) ne contiennent que des modèles repris par les objectifs : les retirer aussi ?
-- **En attente de David** : sa relecture des 40 brouillons.
+- **En attente de David** : `publier-lot --publier` sur les six dossiers.
 - **Pièges** : les ids des modèles neufs sont ceux de la PROD ; les copies de la base locale n'ont servi qu'aux photos.
   Presque tous les modèles publiés du nuage et de l'ajustement servent aussi en `T_COMP` ou `1_TECHNO` : ne pas les
   découper. Refaire les fichiers : `docs/wip/questions/objectifs-1gen-ajustement-*.py` (garde l'`id`).
