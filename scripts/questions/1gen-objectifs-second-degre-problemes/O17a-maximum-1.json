@@ -1,0 +1,296 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-053"
+	},
+	"title": "Trouver le maximum d'une grandeur : cas 1",
+	"description": "Expression factorisée.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un musée est ouvert de ${{u}}$ h à ${{w}}$ h. Le nombre de visiteurs présents à l'heure $t$ est modélisé par $N(t)=-{{a}}(t-{{u}})(t-{{w}})$, pour $t\\in\\left[{{u}}\\,;{{w}}\\right]$.\n\nIl y a le plus de visiteurs à $?$ h ; ils sont alors $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..8"
+				},
+				{
+					"name": "u",
+					"expression": "8..10"
+				},
+				{
+					"name": "l",
+					"expression": "3..5"
+				},
+				{
+					"name": "w",
+					"expression": "eval:u+2*l"
+				},
+				{
+					"name": "h",
+					"expression": "eval:u+l"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{l}}",
+							"label": "Demi-durée",
+							"message": "C'est la moitié de la durée d'ouverture : ajoute l'heure d'ouverture."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Racine",
+							"message": "À cette heure, le musée ferme : il n'y a plus de visiteurs."
+						},
+						{
+							"answer": "{{eval:u+w}}",
+							"label": "Division par 2 oubliée",
+							"message": "Tu as additionné les racines sans diviser par $2$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:a*l^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l^2}}",
+							"label": "Coefficient oublié",
+							"message": "Tu as oublié le nombre placé devant les parenthèses."
+						},
+						{
+							"answer": "{{eval:-a*l^2}}",
+							"label": "Signe",
+							"message": "Un nombre de visiteurs est positif : vérifie les signes du produit."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$N(t)=0$ pour $t={{u}}$ ou $t={{w}}$. La parabole est tournée vers le bas : le maximum est atteint au milieu, $t=\\dfrac{ {{u}}+{{w}} }{2}={{h}}$.",
+					"$N({{h}})=-{{a}}\\times{{l}}\\times(-{{l}})={{eval:a*l^2}}$ visiteurs."
+				]
+			},
+			"hint": "Quand n'y a-t-il aucun visiteur ? Le maximum est au milieu de ces deux heures."
+		},
+		{
+			"statement": "Avec ${{eval:4*c}}$ m de clôture, on entoure un terrain rectangulaire. Si un côté mesure $x$ mètres, l'aire du terrain, en $\\unit{m^2}$, est $A(x)=x({{eval:2*c}}-x)$, pour $x\\in\\left[0\\,;{{eval:2*c}}\\right]$.\n\nL'aire est maximale pour $x=?$ ; elle vaut alors $?~\\unit{m^2}$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*c}}",
+							"label": "Racine",
+							"message": "Pour cette valeur, l'aire est nulle : le maximum est au milieu des racines."
+						},
+						{
+							"answer": "0",
+							"label": "Racine nulle",
+							"message": "Pour cette valeur, l'aire est nulle : le maximum est au milieu des racines."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:c^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*c^2}}",
+							"label": "Parenthèse mal calculée",
+							"message": "Remplace aussi $x$ dans la parenthèse."
+						},
+						{
+							"answer": "0",
+							"label": "Aire nulle",
+							"message": "Une aire maximale n'est pas nulle : calcule l'image du milieu des racines."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$A(x)=0$ pour $x=0$ ou $x={{eval:2*c}}$. La parabole est tournée vers le bas : le maximum est atteint au milieu, $x={{c}}$.",
+					"$A({{c}})={{c}}\\times({{eval:2*c}}-{{c}})={{eval:c^2}}$ : l'aire maximale est ${{eval:c^2}}~\\unit{m^2}$, le terrain est alors un carré."
+				]
+			},
+			"hint": "Pour quelles valeurs de $x$ l'aire est-elle nulle ? Le maximum est au milieu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "9",
+				"l": "5",
+				"w": "19",
+				"h": "14"
+			},
+			"answers": ["14", "100"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Demi-durée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "9",
+				"l": "5",
+				"w": "19",
+				"h": "14"
+			},
+			"answers": ["5", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la durée d'ouverture : ajoute l'heure d'ouverture."
+			}
+		},
+		{
+			"description": "Racine",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "9",
+				"l": "5",
+				"w": "19",
+				"h": "14"
+			},
+			"answers": ["19", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "À cette heure, le musée ferme : il n'y a plus de visiteurs."
+			}
+		},
+		{
+			"description": "Division par 2 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "9",
+				"l": "5",
+				"w": "19",
+				"h": "14"
+			},
+			"answers": ["28", "100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les racines sans diviser par $2$."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "9",
+				"l": "5",
+				"w": "19",
+				"h": "14"
+			},
+			"answers": ["14", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le nombre placé devant les parenthèses."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "4",
+				"u": "9",
+				"l": "5",
+				"w": "19",
+				"h": "14"
+			},
+			"answers": ["14", "-100"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre de visiteurs est positif : vérifie les signes du produit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["7", "49"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["14", "49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette valeur, l'aire est nulle : le maximum est au milieu des racines."
+			}
+		},
+		{
+			"description": "Racine nulle",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["0", "49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour cette valeur, l'aire est nulle : le maximum est au milieu des racines."
+			}
+		},
+		{
+			"description": "Parenthèse mal calculée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["7", "98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Remplace aussi $x$ dans la parenthèse."
+			}
+		},
+		{
+			"description": "Aire nulle",
+			"variationIndex": 1,
+			"variables": {
+				"c": "7"
+			},
+			"answers": ["7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une aire maximale n'est pas nulle : calcule l'image du milieu des racines."
+			}
+		}
+	]
+}

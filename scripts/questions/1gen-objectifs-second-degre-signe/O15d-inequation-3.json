@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > signe",
+		"point": "1GEN-055"
+	},
+	"title": "Résoudre une inéquation sous forme factorisée : cas 3",
+	"description": "Facteur u − x.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "${{if:k==1||{{if:k==-1|-|{{k}}}}}}({{u}}-x)(x{{eval:v;+}})>0$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "v",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "eval:-v"
+				},
+				{
+					"name": "s",
+					"expression": "eval:u"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-k"
+				}
+			],
+			"conditions": ["u != v"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|]{{r}};{{s}}[|]-\\infty;{{r}}[\\cup]{{s}};+\\infty[}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|]-\\infty;{{r}}[\\cup]{{s}};+\\infty[|]{{r}};{{s}}[}}",
+							"label": "Signe du coefficient",
+							"message": "Développe le terme en $x^2$ : le $-x$ de la première parenthèse change le signe."
+						},
+						{
+							"answer": "{{if:k>0|[{{r}};{{s}}]|]-\\infty;{{r}}]\\cup[{{s}};+\\infty[}}",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : les racines ne sont pas solutions."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $P(x)$ le membre de gauche. En développant, le terme en $x^2$ est ${{if:a==1||{{if:a==-1|-|{{a}}}}}}x^2$. Les racines sont ${{r}}$ et ${{s}}$. Le coefficient de $x^2$ est {{if:a>0|positif|négatif}} : $P(x)$ est {{if:a>0|positif|négatif}} à l'extérieur des racines, {{if:a>0|négatif|positif}} entre elles.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, {{s}}, +inf\n\nsign: P(x)\n  -inf,{{r}}: {{if:a>0|+|-}}\n  {{r}}: z\n  {{r}},{{s}}: {{if:a>0|-|+}}\n  {{s}}: z\n  {{s}},+inf: {{if:a>0|+|-}}\n```",
+					"L'inégalité est stricte : les racines ne sont pas solutions. On lit les solutions dans le tableau : $S={{if:k>0|]{{r}};{{s}}[|]-\\infty;{{r}}[\\cup]{{s}};+\\infty[}}$."
+				]
+			},
+			"hint": "Cherche les racines, puis dresse le tableau de signes."
+		},
+		{
+			"statement": "${{if:k==1||{{if:k==-1|-|{{k}}}}}}({{u}}-x)(x{{eval:v;+}})\\leqslant0$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "u",
+					"expression": "1..6"
+				},
+				{
+					"name": "v",
+					"expression": "1..6"
+				},
+				{
+					"name": "r",
+					"expression": "eval:-v"
+				},
+				{
+					"name": "s",
+					"expression": "eval:u"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-k"
+				}
+			],
+			"conditions": ["u != v"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:k>0|]-\\infty;{{r}}]\\cup[{{s}};+\\infty[|[{{r}};{{s}}]}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:k>0|[{{r}};{{s}}]|]-\\infty;{{r}}]\\cup[{{s}};+\\infty[}}",
+							"label": "Signe du coefficient",
+							"message": "Développe le terme en $x^2$ : le $-x$ de la première parenthèse change le signe."
+						},
+						{
+							"answer": "{{if:k>0|]-\\infty;{{r}}[\\cup]{{s}};+\\infty[|]{{r}};{{s}}[}}",
+							"label": "Crochets",
+							"message": "L'inégalité est large : les racines sont solutions."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $P(x)$ le membre de gauche. En développant, le terme en $x^2$ est ${{if:a==1||{{if:a==-1|-|{{a}}}}}}x^2$. Les racines sont ${{r}}$ et ${{s}}$. Le coefficient de $x^2$ est {{if:a>0|positif|négatif}} : $P(x)$ est {{if:a>0|positif|négatif}} à l'extérieur des racines, {{if:a>0|négatif|positif}} entre elles.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, {{s}}, +inf\n\nsign: P(x)\n  -inf,{{r}}: {{if:a>0|+|-}}\n  {{r}}: z\n  {{r}},{{s}}: {{if:a>0|-|+}}\n  {{s}}: z\n  {{s}},+inf: {{if:a>0|+|-}}\n```",
+					"L'inégalité est large : les racines sont solutions. On lit les solutions dans le tableau : $S={{if:k>0|]-\\infty;{{r}}]\\cup[{{s}};+\\infty[|[{{r}};{{s}}]}}$."
+				]
+			},
+			"hint": "Cherche les racines, puis dresse le tableau de signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"u": "3",
+				"v": "1",
+				"r": "-1",
+				"s": "3",
+				"a": "-2"
+			},
+			"answers": ["]-1;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du coefficient",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"u": "3",
+				"v": "1",
+				"r": "-1",
+				"s": "3",
+				"a": "-2"
+			},
+			"answers": ["]-\\infty;-1[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe le terme en $x^2$ : le $-x$ de la première parenthèse change le signe."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"u": "3",
+				"v": "1",
+				"r": "-1",
+				"s": "3",
+				"a": "-2"
+			},
+			"answers": ["[-1;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les racines ne sont pas solutions."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"u": "3",
+				"v": "1",
+				"r": "-1",
+				"s": "3",
+				"a": "-2"
+			},
+			"answers": ["]-\\infty;-1]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du coefficient",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"u": "3",
+				"v": "1",
+				"r": "-1",
+				"s": "3",
+				"a": "-2"
+			},
+			"answers": ["[-1;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Développe le terme en $x^2$ : le $-x$ de la première parenthèse change le signe."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"u": "3",
+				"v": "1",
+				"r": "-1",
+				"s": "3",
+				"a": "-2"
+			},
+			"answers": ["]-\\infty;-1[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est large : les racines sont solutions."
+			}
+		}
+	]
+}

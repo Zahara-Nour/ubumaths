@@ -1,0 +1,228 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > signe",
+		"point": "1GEN-055"
+	},
+	"title": "Résoudre une inéquation sous forme factorisée : cas 1",
+	"description": "Solutions à l'extérieur, inégalité stricte.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "${{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})>0$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "-6..5"
+				},
+				{
+					"name": "s",
+					"expression": "-5..6"
+				}
+			],
+			"conditions": ["r < s", "r != 0", "s != 0", "r != -s"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{r}}[\\cup]{{s}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};{{s}}[",
+							"label": "Mauvaise zone",
+							"message": "L'expression est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]\\cup[{{s}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : les racines ne sont pas solutions."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-s}}[\\cup]{{eval:-r}};+\\infty[",
+							"label": "Signe des racines",
+							"message": "Attention au signe des racines : cherche ce qui annule chaque parenthèse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $P(x)$ le membre de gauche. Les racines sont ${{r}}$ et ${{s}}$. Le coefficient de $x^2$ est {{if:a>0|positif|négatif}} : $P(x)$ est {{if:a>0|positif|négatif}} à l'extérieur des racines, {{if:a>0|négatif|positif}} entre elles.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, {{s}}, +inf\n\nsign: P(x)\n  -inf,{{r}}: {{if:a>0|+|-}}\n  {{r}}: z\n  {{r}},{{s}}: {{if:a>0|-|+}}\n  {{s}}: z\n  {{s}},+inf: {{if:a>0|+|-}}\n```",
+					"L'inégalité est stricte : les racines ne sont pas solutions. $S=\\left]-\\infty\\,;{{r}}\\right[\\cup\\left]{{s}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Cherche les racines, puis dresse le tableau de signes."
+		},
+		{
+			"statement": "${{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})<0$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..-1"
+				},
+				{
+					"name": "r",
+					"expression": "-6..5"
+				},
+				{
+					"name": "s",
+					"expression": "-5..6"
+				}
+			],
+			"conditions": ["r < s", "r != 0", "s != 0", "r != -s"],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{r}}[\\cup]{{s}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "]{{r}};{{s}}[",
+							"label": "Mauvaise zone",
+							"message": "L'expression est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+						},
+						{
+							"answer": "]-\\infty;{{r}}]\\cup[{{s}};+\\infty[",
+							"label": "Crochets",
+							"message": "L'inégalité est stricte : les racines ne sont pas solutions."
+						},
+						{
+							"answer": "]-\\infty;{{eval:-s}}[\\cup]{{eval:-r}};+\\infty[",
+							"label": "Signe des racines",
+							"message": "Attention au signe des racines : cherche ce qui annule chaque parenthèse."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $P(x)$ le membre de gauche. Les racines sont ${{r}}$ et ${{s}}$. Le coefficient de $x^2$ est {{if:a>0|positif|négatif}} : $P(x)$ est {{if:a>0|positif|négatif}} à l'extérieur des racines, {{if:a>0|négatif|positif}} entre elles.",
+					"```variation\nvariable: x\ndomain: -inf, {{r}}, {{s}}, +inf\n\nsign: P(x)\n  -inf,{{r}}: {{if:a>0|+|-}}\n  {{r}}: z\n  {{r}},{{s}}: {{if:a>0|-|+}}\n  {{s}}: z\n  {{s}},+inf: {{if:a>0|+|-}}\n```",
+					"L'inégalité est stricte : les racines ne sont pas solutions. $S=\\left]-\\infty\\,;{{r}}\\right[\\cup\\left]{{s}}\\,;+\\infty\\right[$."
+				]
+			},
+			"hint": "Cherche les racines, puis dresse le tableau de signes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3"
+			},
+			"answers": ["]-\\infty;-1[\\cup]3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise zone",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3"
+			},
+			"answers": ["]-1;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'expression est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3"
+			},
+			"answers": ["]-\\infty;-1]\\cup[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les racines ne sont pas solutions."
+			}
+		},
+		{
+			"description": "Signe des racines",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "-1",
+				"s": "3"
+			},
+			"answers": ["]-\\infty;-3[\\cup]1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe des racines : cherche ce qui annule chaque parenthèse."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"r": "-4",
+				"s": "1"
+			},
+			"answers": ["]-\\infty;-4[\\cup]1;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise zone",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"r": "-4",
+				"s": "1"
+			},
+			"answers": ["]-4;1["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'expression est du signe du coefficient de $x^2$ à l'extérieur des racines, du signe contraire entre elles."
+			}
+		},
+		{
+			"description": "Crochets",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"r": "-4",
+				"s": "1"
+			},
+			"answers": ["]-\\infty;-4]\\cup[1;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les racines ne sont pas solutions."
+			}
+		},
+		{
+			"description": "Signe des racines",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"r": "-4",
+				"s": "1"
+			},
+			"answers": ["]-\\infty;-1[\\cup]4;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe des racines : cherche ce qui annule chaque parenthèse."
+			}
+		}
+	]
+}

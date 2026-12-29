@@ -1,0 +1,117 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-022"
+	},
+	"title": "Sens de la parabole : cas 2",
+	"description": "Forme factorisée, avec un facteur u − x.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche les fonctions dont la parabole est tournée vers le haut.\n\n```choix\nplusieurs: oui\n- $f(x)={{a}}({{u}}-x)(x+{{v}})$\n- $g(x)=-{{b}}({{v}}-x)(x-{{w}})$\n- $h(x)=-{{a}}(x-{{u}})(x+{{w}})$\n- $k(x)={{b}}(x+{{u}})(x-{{v}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "u",
+					"expression": "1..9"
+				},
+				{
+					"name": "v",
+					"expression": "1..9"
+				},
+				{
+					"name": "w",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["u != v", "v != w", "u != w"],
+			"blanks": [
+				{
+					"expectedAnswer": "1;3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Signe écrit devant",
+							"message": "Pour $f$, développe le terme en $x^2$ : le $-x$ de la première parenthèse change le signe."
+						},
+						{
+							"answer": "2",
+							"label": "Signe devant oublié",
+							"message": "Pour $h$, n'oublie pas le signe placé devant les parenthèses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On cherche le coefficient de $x^2$ dans chaque produit développé.",
+					"$f$ : ${{a}}\\times(-x)\\times x=-{{a}}x^2$, vers le bas. $g$ : $-{{b}}\\times(-x)\\times x={{b}}x^2$, vers le haut.",
+					"$h$ : $-{{a}}\\times x\\times x=-{{a}}x^2$, vers le bas. $k$ : ${{b}}\\times x\\times x={{b}}x^2$, vers le haut."
+				]
+			},
+			"hint": "Quel serait le terme en $x^2$ si tu développais ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"u": "4",
+				"v": "1",
+				"w": "5"
+			},
+			"answers": ["1;3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe écrit devant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"u": "4",
+				"v": "1",
+				"w": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $f$, développe le terme en $x^2$ : le $-x$ de la première parenthèse change le signe."
+			}
+		},
+		{
+			"description": "Signe devant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"u": "4",
+				"v": "1",
+				"w": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour $h$, n'oublie pas le signe placé devant les parenthèses."
+			}
+		}
+	]
+}

@@ -1,0 +1,186 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-024"
+	},
+	"title": "Calculer sur une arche ou un pont : cas 1",
+	"description": "Forme factorisée : largeur et hauteur.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La voûte d'un tunnel est modélisée, en mètres, par la parabole de $f(x)=-\\dfrac{1}{ {{q}} }(x+{{u}})(x-{{w}})$. L'axe des abscisses représente le sol.\n\nAu sol, le tunnel mesure $?$ m de large. Sa hauteur maximale est de $?$ m.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2|4"
+				},
+				{
+					"name": "l",
+					"expression": "4|6|8"
+				},
+				{
+					"name": "m",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "u",
+					"expression": "eval:l-m"
+				},
+				{
+					"name": "w",
+					"expression": "eval:l+m"
+				}
+			],
+			"conditions": ["l^2 <= 18*q", "w - u != l"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*l}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:w-u}}",
+							"label": "Signe de la racine",
+							"message": "La première parenthèse s'annule pour une valeur négative de $x$ : la largeur est l'écart entre les racines."
+						},
+						{
+							"answer": "{{w}}",
+							"label": "Une seule racine",
+							"message": "Le tunnel commence avant $0$ : la largeur est l'écart entre les deux racines."
+						},
+						{
+							"answer": "{{l}}",
+							"label": "Demi-largeur",
+							"message": "C'est la moitié de la largeur : prends l'écart entre les deux racines."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:l^2/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:l^2}}",
+							"label": "Coefficient oublié",
+							"message": "Tu as oublié la fraction placée devant les parenthèses."
+						},
+						{
+							"answer": "{{eval:u*w/q}}",
+							"label": "Hauteur en 0",
+							"message": "C'est la hauteur en $0$ : le sommet est au milieu des racines."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(x)=0$ pour $x=-{{u}}$ ou $x={{w}}$. Largeur : ${{w}}-(-{{u}})={{eval:2*l}}$ m.",
+					"Le sommet est au milieu, $x={{m}}$. $f({{m}})=-\\dfrac{1}{ {{q}} }\\times{{l}}\\times(-{{l}})={{eval:l^2/q}}$ m."
+				]
+			},
+			"hint": "Au sol, la hauteur est nulle. Le point le plus haut est au milieu."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"l": "4",
+				"m": "1",
+				"u": "3",
+				"w": "5"
+			},
+			"answers": ["8", "8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la racine",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"l": "4",
+				"m": "1",
+				"u": "3",
+				"w": "5"
+			},
+			"answers": ["2", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La première parenthèse s'annule pour une valeur négative de $x$ : la largeur est l'écart entre les racines."
+			}
+		},
+		{
+			"description": "Une seule racine",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"l": "4",
+				"m": "1",
+				"u": "3",
+				"w": "5"
+			},
+			"answers": ["5", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le tunnel commence avant $0$ : la largeur est l'écart entre les deux racines."
+			}
+		},
+		{
+			"description": "Demi-largeur",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"l": "4",
+				"m": "1",
+				"u": "3",
+				"w": "5"
+			},
+			"answers": ["4", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la largeur : prends l'écart entre les deux racines."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"l": "4",
+				"m": "1",
+				"u": "3",
+				"w": "5"
+			},
+			"answers": ["8", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la fraction placée devant les parenthèses."
+			}
+		},
+		{
+			"description": "Hauteur en 0",
+			"variationIndex": 0,
+			"variables": {
+				"q": "2",
+				"l": "4",
+				"m": "1",
+				"u": "3",
+				"w": "5"
+			},
+			"answers": ["8", "7.5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la hauteur en $0$ : le sommet est au milieu des racines."
+			}
+		}
+	]
+}

@@ -1,0 +1,131 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-025"
+	},
+	"title": "Lire le maximum ou le minimum sur une parabole",
+	"description": "Nature, valeur, et où il est atteint.",
+	"grades": ["1_GEN"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "```courbe\nx: -6 ; 6\ny: -7 ; 7\ngrille: 1 ; 1\nf(x) = {{a}}*(x-({{h}}))^2+({{k}})   bleu\ntaille: moyenne\ndescription: Parabole tournée vers {{if:a>0|le haut|le bas}}, dont le sommet a des coordonnées entières.\n```\n\nLa fonction $f$ représentée par cette parabole admet :\n\n```choix\nmelanger: non\n- un minimum\n- un maximum\n```\n\nIl est égal à $?$ et il est atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1|-1"
+				},
+				{
+					"name": "h",
+					"expression": "-4..4"
+				},
+				{
+					"name": "k",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["h != k", "a*k <= 3"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|1|0}}",
+							"label": "Nature inversée",
+							"message": "Le sommet est-il le point le plus haut ou le plus bas de la courbe ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{h}}",
+							"label": "Coordonnées échangées",
+							"message": "C'est une abscisse : la valeur de $f$ se lit sur l'axe des ordonnées."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Coordonnées échangées",
+							"message": "C'est une ordonnée : la valeur de $x$ se lit sur l'axe des abscisses."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le sommet $({{h}}\\,;{{k}})$ est le point le plus {{if:a>0|bas|haut}} de la courbe.",
+					"$f$ a donc un {{if:a>0|minimum|maximum}}, égal à ${{k}}$, atteint en $x={{h}}$."
+				]
+			},
+			"hint": "Regarde le sommet de la parabole."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"h": "2",
+				"k": "4"
+			},
+			"answers": ["1", "4", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nature inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"h": "2",
+				"k": "4"
+			},
+			"answers": ["0", "4", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le sommet est-il le point le plus haut ou le plus bas de la courbe ?"
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"h": "2",
+				"k": "4"
+			},
+			"answers": ["1", "2", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une abscisse : la valeur de $f$ se lit sur l'axe des ordonnées."
+			}
+		},
+		{
+			"description": "Coordonnées échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"h": "2",
+				"k": "4"
+			},
+			"answers": ["1", "4", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une ordonnée : la valeur de $x$ se lit sur l'axe des abscisses."
+			}
+		}
+	]
+}

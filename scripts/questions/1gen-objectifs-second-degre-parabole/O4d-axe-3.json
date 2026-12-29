@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-052"
+	},
+	"title": "Trouver l'axe de symétrie d'une parabole : cas 3",
+	"description": "Forme développée.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La parabole qui représente la fonction $f(x)={{eval:a*x^2+b*x+c}}$ a pour axe de symétrie la droite d'équation $x=?$.",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "h",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*a*h"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c-a*h^2"
+				}
+			],
+			"conditions": ["k != 0", "h != k", "c != h", "c != -h", "c != 2*h", "c != -k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*h}}",
+							"label": "Milieu oublié",
+							"message": "C'est l'autre nombre qui a la même image que $0$ : l'axe passe par le milieu de $0$ et de ce nombre."
+						},
+						{
+							"answer": "{{eval:-h}}",
+							"label": "Signe",
+							"message": "Attention au signe en résolvant l'équation du premier degré."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Terme constant",
+							"message": "C'est l'image de $0$ : on demande la valeur de $x$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{c}}$. On résout $f(x)={{c}}$ : ${{eval:a*x^2+b*x}}=0$, soit $x({{eval:a*x+b}})=0$, donc $x=0$ ou $x={{eval:2*h}}$.",
+					"Les points d'abscisses $0$ et ${{eval:2*h}}$ ont la même ordonnée : l'axe passe par leur milieu, $x={{h}}$."
+				]
+			},
+			"hint": "Cherche deux points de la parabole qui ont la même ordonnée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Milieu oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre nombre qui a la même image que $0$ : l'axe passe par le milieu de $0$ et de ce nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe en résolvant l'équation du premier degré."
+			}
+		},
+		{
+			"description": "Terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de $0$ : on demande la valeur de $x$."
+			}
+		}
+	]
+}

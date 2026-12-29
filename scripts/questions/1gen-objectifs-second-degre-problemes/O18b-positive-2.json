@@ -1,0 +1,254 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > signe",
+		"point": "1GEN-027"
+	},
+	"title": "Trouver quand une grandeur est positive : cas 2",
+	"description": "Une racine négative, hors de l'intervalle d'étude.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On vide un bassin. Le volume d'eau, en $\\unit{m^3}$, au bout de $t$ heures est modélisé par $V(t)=-{{k}}(t+{{u}})(t-{{w}})$, pour $t\\in\\left[0\\,;10\\right]$.\n\nIl reste de l'eau dans le bassin, $V(t)>0$, pour $t$ dans l'ensemble $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				},
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{w}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-{{u}};{{w}}[",
+							"label": "Hors de l'intervalle d'étude",
+							"message": "Garde seulement les valeurs de l'intervalle d'étude."
+						},
+						{
+							"answer": "]{{w}};10]",
+							"label": "Mauvaise zone",
+							"message": "Le coefficient de $t^2$ est négatif : l'expression est positive entre les racines."
+						},
+						{
+							"answer": "]0;{{w}}[",
+							"label": "0 exclu",
+							"message": "En $0$, la grandeur n'est pas nulle : $0$ est une solution."
+						},
+						{
+							"answer": "[0;{{w}}]",
+							"label": "Racine incluse",
+							"message": "L'inégalité est stricte : la racine n'est pas une solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'expression s'annule pour $t=-{{u}}$ ou $t={{w}}$. Le coefficient de $t^2$ est négatif : elle est positive entre ces racines.",
+					"$-{{u}}$ n'est pas dans $\\left[0\\,;10\\right]$ : on part de $0$. $S=\\left[0\\,;{{w}}\\right[$. Le bassin est vide au bout de ${{w}}$ h."
+				]
+			},
+			"hint": "Cherche les racines, puis garde seulement ce qui est dans l'intervalle d'étude."
+		},
+		{
+			"statement": "Un objet est lancé vers le haut depuis le bord d'une falaise. Sa hauteur au-dessus de la mer, en mètres, au bout de $t$ secondes est modélisée par $h(t)=-5(t+{{u}})(t-{{w}})$, pour $t\\in\\left[0\\,;10\\right]$.\n\nL'objet est au-dessus de la mer, $h(t)>0$, pour $t$ dans l'ensemble $S=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "5..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{w}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-{{u}};{{w}}[",
+							"label": "Hors de l'intervalle d'étude",
+							"message": "Garde seulement les valeurs de l'intervalle d'étude."
+						},
+						{
+							"answer": "]{{w}};10]",
+							"label": "Mauvaise zone",
+							"message": "Le coefficient de $t^2$ est négatif : l'expression est positive entre les racines."
+						},
+						{
+							"answer": "]0;{{w}}[",
+							"label": "0 exclu",
+							"message": "En $0$, la grandeur n'est pas nulle : $0$ est une solution."
+						},
+						{
+							"answer": "[0;{{w}}]",
+							"label": "Racine incluse",
+							"message": "L'inégalité est stricte : la racine n'est pas une solution."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'expression s'annule pour $t=-{{u}}$ ou $t={{w}}$. Le coefficient de $t^2$ est négatif : elle est positive entre ces racines.",
+					"$-{{u}}$ n'est pas dans $\\left[0\\,;10\\right]$ : on part de $0$. $S=\\left[0\\,;{{w}}\\right[$. L'objet touche l'eau au bout de ${{w}}$ s."
+				]
+			},
+			"hint": "Cherche les racines, puis garde seulement ce qui est dans l'intervalle d'étude."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "2",
+				"w": "7"
+			},
+			"answers": ["[0;7["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de l'intervalle d'étude",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "2",
+				"w": "7"
+			},
+			"answers": ["]-2;7["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde seulement les valeurs de l'intervalle d'étude."
+			}
+		},
+		{
+			"description": "Mauvaise zone",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "2",
+				"w": "7"
+			},
+			"answers": ["]7;10]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t^2$ est négatif : l'expression est positive entre les racines."
+			}
+		},
+		{
+			"description": "0 exclu",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "2",
+				"w": "7"
+			},
+			"answers": ["]0;7["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $0$, la grandeur n'est pas nulle : $0$ est une solution."
+			}
+		},
+		{
+			"description": "Racine incluse",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "2",
+				"w": "7"
+			},
+			"answers": ["[0;7]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : la racine n'est pas une solution."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"w": "6"
+			},
+			"answers": ["[0;6["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Hors de l'intervalle d'étude",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"w": "6"
+			},
+			"answers": ["]-1;6["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde seulement les valeurs de l'intervalle d'étude."
+			}
+		},
+		{
+			"description": "Mauvaise zone",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"w": "6"
+			},
+			"answers": ["]6;10]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t^2$ est négatif : l'expression est positive entre les racines."
+			}
+		},
+		{
+			"description": "0 exclu",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"w": "6"
+			},
+			"answers": ["]0;6["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En $0$, la grandeur n'est pas nulle : $0$ est une solution."
+			}
+		},
+		{
+			"description": "Racine incluse",
+			"variationIndex": 1,
+			"variables": {
+				"u": "1",
+				"w": "6"
+			},
+			"answers": ["[0;6]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : la racine n'est pas une solution."
+			}
+		}
+	]
+}

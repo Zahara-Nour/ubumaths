@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-025"
+	},
+	"title": "Calculer le maximum ou le minimum d'une fonction du second degré : cas 2",
+	"description": "Forme factorisée.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f(x)={{if:a==1||{{if:a==-1|-|{{a}}}}}}(x{{eval:-r;+}})(x{{eval:-s;+}})$ admet :\n\n```choix\nmelanger: non\n- un minimum\n- un maximum\n```\n\nIl est égal à $?$ et il est atteint en $x=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3;±"
+				},
+				{
+					"name": "h",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "d",
+					"expression": "1..4"
+				},
+				{
+					"name": "r",
+					"expression": "eval:h-d"
+				},
+				{
+					"name": "s",
+					"expression": "eval:h+d"
+				},
+				{
+					"name": "k",
+					"expression": "eval:-a*d^2"
+				}
+			],
+			"conditions": ["r != 0", "s != 0", "h != k", "d != 2*h", "r*s != d^2", "r*s != -d^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:a>0|0|1}}",
+					"expectedErrors": [
+						{
+							"answer": "{{if:a>0|1|0}}",
+							"label": "Nature inversée",
+							"message": "Regarde le signe du coefficient de $x^2$ : la parabole est-elle tournée vers le haut ou vers le bas ?"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-k}}",
+							"label": "Signe",
+							"message": "Vérifie le produit : les signes, et le nombre placé devant les parenthèses."
+						},
+						{
+							"answer": "{{if:(a-1)*(a+1)!=0|{{eval:-d^2}}|{{eval:-k}}}}",
+							"label": "Coefficient oublié",
+							"message": "Vérifie le produit : les signes, et le nombre placé devant les parenthèses."
+						},
+						{
+							"answer": "{{eval:a*r*s}}",
+							"label": "Image de 0",
+							"message": "Tu as donné l'image de $0$ : il faut l'image de l'abscisse du sommet."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-h}}",
+							"label": "Signe",
+							"message": "Attention au signe : relis les racines dans les parenthèses."
+						},
+						{
+							"answer": "{{eval:2*h}}",
+							"label": "Division par 2 oubliée",
+							"message": "Tu as additionné les racines sans diviser par $2$ : l'axe passe par leur milieu."
+						},
+						{
+							"answer": "{{if:(d-h)*(d+h)!=0|{{d}}|{{eval:2*h}}}}",
+							"label": "Demi-écart",
+							"message": "Tu as pris la moitié de l'écart entre les racines : l'axe passe par leur milieu."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le coefficient de $x^2$ est {{if:a>0|positif : la parabole est tournée vers le haut, $f$ a un minimum|négatif : la parabole est tournée vers le bas, $f$ a un maximum}}.",
+					"$f(x)=0$ pour $x={{r}}$ ou $x={{s}}$. L'axe passe par le milieu des racines : $x=\\dfrac{ {{r}}{{eval:s;+}} }{2}={{h}}$.",
+					"Au sommet : $f({{h}})={{if:a==1||{{if:a==-1|-|{{a}}\\times}}}}{{eval:h-r}}\\times{{eval:h-s;()}}={{k}}$."
+				]
+			},
+			"hint": "Le maximum ou le minimum est l'ordonnée du sommet de la parabole."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"d": "3",
+				"r": "-2",
+				"s": "4",
+				"k": "-18"
+			},
+			"answers": ["0", "-18", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Nature inversée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"d": "3",
+				"r": "-2",
+				"s": "4",
+				"k": "-18"
+			},
+			"answers": ["1", "-18", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du coefficient de $x^2$ : la parabole est-elle tournée vers le haut ou vers le bas ?"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"d": "3",
+				"r": "-2",
+				"s": "4",
+				"k": "-18"
+			},
+			"answers": ["0", "18", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le produit : les signes, et le nombre placé devant les parenthèses."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"d": "3",
+				"r": "-2",
+				"s": "4",
+				"k": "-18"
+			},
+			"answers": ["0", "-9", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le produit : les signes, et le nombre placé devant les parenthèses."
+			}
+		},
+		{
+			"description": "Image de 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"d": "3",
+				"r": "-2",
+				"s": "4",
+				"k": "-18"
+			},
+			"answers": ["0", "-16", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'image de $0$ : il faut l'image de l'abscisse du sommet."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"d": "3",
+				"r": "-2",
+				"s": "4",
+				"k": "-18"
+			},
+			"answers": ["0", "-18", "-1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe : relis les racines dans les parenthèses."
+			}
+		},
+		{
+			"description": "Division par 2 oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"d": "3",
+				"r": "-2",
+				"s": "4",
+				"k": "-18"
+			},
+			"answers": ["0", "-18", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les racines sans diviser par $2$ : l'axe passe par leur milieu."
+			}
+		},
+		{
+			"description": "Demi-écart",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "1",
+				"d": "3",
+				"r": "-2",
+				"s": "4",
+				"k": "-18"
+			},
+			"answers": ["0", "-18", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la moitié de l'écart entre les racines : l'axe passe par leur milieu."
+			}
+		}
+	]
+}

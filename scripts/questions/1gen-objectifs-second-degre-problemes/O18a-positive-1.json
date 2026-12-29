@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > signe",
+		"point": "1GEN-027"
+	},
+	"title": "Trouver quand une grandeur est positive : cas 1",
+	"description": "Deux racines dans l'intervalle d'étude.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une association vend ses billets de spectacle $x$ euros, avec $x\\in\\left[0\\,;20\\right]$. Son gain, en euros, est $G(x)=-{{k}}(x-{{u}})(x-{{w}})$.\n\nL'association gagne de l'argent, $G(x)>0$, pour $x$ dans l'ensemble $S=?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "u",
+					"expression": "2..7"
+				},
+				{
+					"name": "w",
+					"expression": "10..18"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]{{u}};{{w}}[",
+					"expectedErrors": [
+						{
+							"answer": "[0;{{u}}[\\cup]{{w}};20]",
+							"label": "Mauvaise zone",
+							"message": "Le coefficient de $x^2$ est négatif : le gain est positif entre les racines."
+						},
+						{
+							"answer": "[{{u}};{{w}}]",
+							"label": "Racines incluses",
+							"message": "L'inégalité est stricte : les racines ne sont pas solutions."
+						},
+						{
+							"answer": "]{{u}};20]",
+							"label": "Seconde racine oubliée",
+							"message": "Le gain s'annule une seconde fois : cherche les deux racines."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G(x)=0$ pour $x={{u}}$ ou $x={{w}}$. Le coefficient de $x^2$ est négatif : $G(x)$ est positif entre les racines.",
+					"Les deux racines sont dans $\\left[0\\,;20\\right]$ : $S=\\left]{{u}}\\,;{{w}}\\right[$."
+				]
+			},
+			"hint": "Cherche les racines, puis le signe du coefficient de $x^2$."
+		},
+		{
+			"statement": "Une nuit d'hiver, la température en degrés, $t$ heures après minuit, est modélisée par $T(t)=(t-{{u}})(t-{{w}})$, pour $t\\in\\left[0\\,;8\\right]$.\n\nLa température est positive, $T(t)>0$, pour $t$ dans l'ensemble $S=?$.",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..3"
+				},
+				{
+					"name": "w",
+					"expression": "5..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[0;{{u}}[\\cup]{{w}};8]",
+					"expectedErrors": [
+						{
+							"answer": "]{{u}};{{w}}[",
+							"label": "Mauvaise zone",
+							"message": "Le coefficient de $t^2$ est positif : la température est négative entre les racines."
+						},
+						{
+							"answer": "]-\\infty;{{u}}[\\cup]{{w}};+\\infty[",
+							"label": "Hors de l'intervalle d'étude",
+							"message": "Garde seulement les valeurs de l'intervalle d'étude."
+						},
+						{
+							"answer": "[0;{{u}}]\\cup[{{w}};8]",
+							"label": "Racines incluses",
+							"message": "L'inégalité est stricte : les racines ne sont pas solutions."
+						}
+					],
+					"answerKind": "intervalles"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$T(t)=0$ pour $t={{u}}$ ou $t={{w}}$. Le coefficient de $t^2$ est positif : $T(t)$ est positif à l'extérieur des racines.",
+					"Dans l'intervalle $\\left[0\\,;8\\right]$ : $S=\\left[0\\,;{{u}}\\right[\\cup\\left]{{w}}\\,;8\\right]$."
+				]
+			},
+			"hint": "Cherche les racines, puis le signe du coefficient de $t^2$. Reste dans l'intervalle d'étude."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"w": "12"
+			},
+			"answers": ["]4;12["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise zone",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"w": "12"
+			},
+			"answers": ["[0;4[\\cup]12;20]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $x^2$ est négatif : le gain est positif entre les racines."
+			}
+		},
+		{
+			"description": "Racines incluses",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"w": "12"
+			},
+			"answers": ["[4;12]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les racines ne sont pas solutions."
+			}
+		},
+		{
+			"description": "Seconde racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3",
+				"u": "4",
+				"w": "12"
+			},
+			"answers": ["]4;20]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le gain s'annule une seconde fois : cherche les deux racines."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "6"
+			},
+			"answers": ["[0;2[\\cup]6;8]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise zone",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "6"
+			},
+			"answers": ["]2;6["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $t^2$ est positif : la température est négative entre les racines."
+			}
+		},
+		{
+			"description": "Hors de l'intervalle d'étude",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "6"
+			},
+			"answers": ["]-\\infty;2[\\cup]6;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Garde seulement les valeurs de l'intervalle d'étude."
+			}
+		},
+		{
+			"description": "Racines incluses",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "6"
+			},
+			"answers": ["[0;2]\\cup[6;8]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'inégalité est stricte : les racines ne sont pas solutions."
+			}
+		}
+	]
+}

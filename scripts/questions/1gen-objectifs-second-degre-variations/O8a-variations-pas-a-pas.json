@@ -1,0 +1,267 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-054"
+	},
+	"title": "Dresser un tableau de variations pas à pas",
+	"description": "Résoudre f(x) = f(0), puis le tableau.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par $f(x)={{eval:a*x^2+b*x+c}}$.\n\nLes solutions de l'équation $f(x)={{c}}$ sont $0$ et $?$.\n\nComplète le tableau de variations de $f$.\n\n```variation\nvariable: x\ndomain: -inf, ?{{h}}, +inf\n\nvariation: f(x)\n  {{h}}: ?{{k}}, {{if:a>0|bottom|top}}\n  -inf,{{h}}: ?flèche\n  {{h}},+inf: ?flèche\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "x|x"
+				},
+				{
+					"name": "a",
+					"expression": "1..2;±"
+				},
+				{
+					"name": "h",
+					"expression": "1..4;±"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "b",
+					"expression": "eval:-2*a*h"
+				},
+				{
+					"name": "k",
+					"expression": "eval:c-a*h^2"
+				}
+			],
+			"conditions": ["k != 0", "h != k", "c != h", "c != -h", "c != 2*h", "c != -k"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-2*h}}",
+							"label": "Signe",
+							"message": "Attention au signe en résolvant l'équation du premier degré."
+						},
+						{
+							"answer": "{{h}}",
+							"label": "Axe",
+							"message": "C'est l'axe de symétrie : on demande d'abord la seconde solution."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*h}}",
+							"label": "Milieu oublié",
+							"message": "C'est l'autre nombre qui a la même image que $0$ : l'axe passe par le milieu de $0$ et de ce nombre."
+						},
+						{
+							"answer": "{{eval:-h}}",
+							"label": "Signe",
+							"message": "Attention au signe en résolvant l'équation du premier degré."
+						},
+						{
+							"answer": "{{c}}",
+							"label": "Terme constant",
+							"message": "C'est l'image de $0$ : on demande la valeur de $x$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": ""
+				},
+				{
+					"expectedAnswer": "",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Image de 0",
+							"message": "Tu as donné l'image de $0$ : il faut l'image de l'abscisse du sommet."
+						},
+						{
+							"answer": "{{eval:c+a*h^2}}",
+							"label": "Terme en x oublié",
+							"message": "Calcule l'image avec les trois termes : tu as oublié celui en $x$."
+						},
+						{
+							"answer": "{{eval:-k}}",
+							"label": "Signe",
+							"message": "Attention au signe en calculant l'image."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": ""
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{c}}$. On résout $f(x)={{c}}$ : ${{eval:a*x^2+b*x}}=0$, soit $x({{eval:a*x+b}})=0$, donc $x=0$ ou $x={{eval:2*h}}$.",
+					"Les points d'abscisses $0$ et ${{eval:2*h}}$ ont la même ordonnée : l'axe passe par leur milieu, $x={{h}}$.",
+					"$f({{h}})={{eval:a*h^2}}{{eval:b*h;+}}{{eval:c;+}}={{k}}$. Le coefficient de $x^2$ est {{if:a>0|positif : $f$ est décroissante puis croissante|négatif : $f$ est croissante puis décroissante}}.",
+					"```variation\nvariable: x\ndomain: -inf, {{h}}, +inf\n\nvariation: f(x)\n  {{h}}: {{k}}, {{if:a>0|bottom|top}}\n```"
+				]
+			},
+			"hint": "Dans l'équation $f(x)={{c}}$, le terme constant disparaît : mets $x$ en facteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["6", "3", "↘", "-13", "↗"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["-6", "3", "↘", "-13", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe en résolvant l'équation du premier degré."
+			}
+		},
+		{
+			"description": "Axe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["3", "3", "↘", "-13", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'axe de symétrie : on demande d'abord la seconde solution."
+			}
+		},
+		{
+			"description": "Milieu oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["6", "6", "↘", "-13", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'autre nombre qui a la même image que $0$ : l'axe passe par le milieu de $0$ et de ce nombre."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["6", "-3", "↘", "-13", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe en résolvant l'équation du premier degré."
+			}
+		},
+		{
+			"description": "Terme constant",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["6", "5", "↘", "-13", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'image de $0$ : on demande la valeur de $x$."
+			}
+		},
+		{
+			"description": "Image de 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["6", "3", "↘", "5", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'image de $0$ : il faut l'image de l'abscisse du sommet."
+			}
+		},
+		{
+			"description": "Terme en x oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["6", "3", "↘", "23", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Calcule l'image avec les trois termes : tu as oublié celui en $x$."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"h": "3",
+				"c": "5",
+				"b": "-12",
+				"k": "-13"
+			},
+			"answers": ["6", "3", "↘", "13", "↗"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Attention au signe en calculant l'image."
+			}
+		}
+	]
+}

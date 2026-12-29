@@ -1,0 +1,157 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Second degré > parabole",
+		"point": "1GEN-024"
+	},
+	"title": "Calculer sur une arche ou un pont : cas 2",
+	"description": "ax² + c : hauteurs au milieu et à une distance donnée.",
+	"grades": ["1_GEN"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le câble d'un pont suspendu est modélisé, en mètres, par la parabole de $f(x)=\\dfrac{x^2}{100}+{{c}}$, où $f(x)$ est la hauteur du câble au-dessus de la route. Le milieu du pont est en $x=0$, et ses deux pylônes, placés de façon symétrique, sont à ${{eval:20*q}}$ m l'un de l'autre.\n\nAu milieu du pont, le câble est à $?$ m de la route. En haut d'un pylône, il est à $?$ m de la route.",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "3..6"
+				},
+				{
+					"name": "c",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Sommet en 0",
+							"message": "Au milieu du pont, il reste le terme constant."
+						},
+						{
+							"answer": "100",
+							"label": "Dénominateur",
+							"message": "C'est le dénominateur de la fraction : calcule plutôt l'image de $0$."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "{{eval:q^2+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:4*q^2+c}}",
+							"label": "Distance non partagée",
+							"message": "C'est la distance entre les deux pylônes : chacun est deux fois plus près du milieu."
+						},
+						{
+							"answer": "{{eval:q^2}}",
+							"label": "Terme constant oublié",
+							"message": "Tu as oublié d'ajouter le terme constant."
+						},
+						{
+							"answer": "{{eval:20*q+c}}",
+							"label": "Double au lieu du carré",
+							"message": "La distance est élevée au carré, pas multipliée par $2$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f(0)={{c}}$ : au milieu, le câble est à ${{c}}$ m de la route.",
+					"Chaque pylône est à ${{eval:20*q}}\\div2={{eval:10*q}}$ m du milieu.",
+					"$f({{eval:10*q}})=\\dfrac{ {{eval:10*q}}^2}{100}+{{c}}={{eval:q^2}}+{{c}}={{eval:q^2+c}}$ m."
+				]
+			},
+			"hint": "Quelle est l'abscisse d'un pylône, si le milieu du pont est en $0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"c": "5"
+			},
+			"answers": ["5", "21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sommet en 0",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"c": "5"
+			},
+			"answers": ["0", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au milieu du pont, il reste le terme constant."
+			}
+		},
+		{
+			"description": "Dénominateur",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"c": "5"
+			},
+			"answers": ["100", "21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le dénominateur de la fraction : calcule plutôt l'image de $0$."
+			}
+		},
+		{
+			"description": "Distance non partagée",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"c": "5"
+			},
+			"answers": ["5", "69"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance entre les deux pylônes : chacun est deux fois plus près du milieu."
+			}
+		},
+		{
+			"description": "Terme constant oublié",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"c": "5"
+			},
+			"answers": ["5", "16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié d'ajouter le terme constant."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"q": "4",
+				"c": "5"
+			},
+			"answers": ["5", "85"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance est élevée au carré, pas multipliée par $2$."
+			}
+		}
+	]
+}
