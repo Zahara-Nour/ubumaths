@@ -8,16 +8,16 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : étape 3 ; les 28 modèles neufs sont écrits (`scripts/questions/1gen-objectifs-geometriques-suites/`, 16, et
-  `…-modeliser/`, 12), PR de contenu ouverte. Rien d'écrit en prod.
-- **Prochaine action** : PR mergée → nouveau worktree, David crée les brouillons en prod (`create-questions --publier`, chemin
-  absolu du worktree), commiter les ids, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : le lancement de la création des brouillons, dès la PR mergée.
+- **État** : étape 3 ; les 28 modèles neufs sont écrits et mergés (#4840). Rien d'écrit en prod.
+- **Prochaine action** : brouillons créés → commiter les ids écrits dans les fichiers, migration de rangement
+  (`migration-rangement.ts`), `security-auditor`, merge, `db:migrate`, puis relecture dans `/dev/modeles`.
+- **En attente de David** : lancer `create-questions --publier` sur les deux dossiers (simulation verte), avec le chemin
+  absolu de ce worktree.
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
   et taux moyen : lot voisin `1gen-exponentielles`.
-- **Worktree** : `../ubumaths-wt-objectifs-1gen-geometriques`, branche `feat/objectifs-1gen-geometriques`.
+- **Worktree** : `../ubumaths-wt-objectifs-1gen-geometriques`, branche `feat/objectifs-1gen-geometriques-brouillons`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarits les plus proches :
 [suites (1re spé)](../archive/wip/objectifs-1spe-suites-progress.md) et le lot `1gen-variation-lineaire`.
