@@ -11,8 +11,8 @@ status: en cours, étape 2 (paquets)
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 25 objectifs **validée** le 2026-12-29 ; étape 2 (paquets) en cours.
-- **Prochaine action** : après cette validation, paquets du groupe « Dériver ».
-- **En attente de David** : valider les paquets du groupe « Équations, inéquations et signe » (étape 2).
+- **Prochaine action** : après cette validation, paquets du groupe « Étudier une fonction ».
+- **En attente de David** : valider les paquets du groupe « Dériver » (étape 2).
 - **Pièges** : cinq modèles du calcul algébrique (`e6b429b4`, `6137a555`, `bd45ed7f`, `a4272b10`, `a540eb67`) servent
   aussi à la Terminale complémentaire : ne pas les modifier sur place.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-1spe-fonction-exponentielle`, `feat/objectifs-1spe-fonction-exponentielle`.
@@ -113,7 +113,7 @@ vN = variation N, à partir de v0. « Tiré de » = modèle neuf à côté ; l'o
    - Me tester, à créer, « Coche toutes les expressions égales à A » : A = e^(kx), pièges e^(x²) et eˣ + eˣ ; A = e^(−kx),
      pièges −e^(kx) et e^(1/x).
 
-**Équations, inéquations et signe : proposé le 2026-12-29, à valider.** 13 modèles à créer.
+**Équations, inéquations et signe : validé par David le 2026-12-29**, reprise de `37d08368` et `038b23bb` comprise. 13 modèles à créer.
 
 5. Comparer deux exponentielles
    - M'entraîner : `d4c6df76`, et un modèle à créer, avec coup de pouce : comparer deux nombres.
@@ -134,3 +134,27 @@ vN = variation N, à partir de v0. « Tiré de » = modèle neuf à côté ; l'o
      comme −2e^(−3x) (choix).
 
 Niveaux : `37d08368` et `038b23bb` (regrouper avant de résoudre) n'ont que le niveau Tle complémentaires.
+
+**Dériver : proposé le 2026-12-29, à valider.** 12 modèles à créer.
+
+9. Forme e^(ax + b)
+   - M'entraîner : `ce9ffeb7`, `227f2c9c`.
+   - Me tester, un seul modèle à créer : k e^(ax + b), a positif, négatif ou −1, même erreur possible (a oublié) (tiré de v0,
+     v1 de `227f2c9c`).
+10. Somme
+    - M'entraîner : `cffdd283`.
+    - Me tester, un seul modèle à créer : polynôme et k e^(ax) (tiré de v3 de `227f2c9c` et de `cffdd283`).
+11. Produit
+    - M'entraîner : `496f958d`, `2f0add65`.
+    - Me tester, à créer, sans donner la forme du résultat : affine × e^(kx) ; trinôme × eˣ (tirés de v1, v0 de `2f0add65`).
+12. Quotient
+    - M'entraîner : `4c5c5839`.
+    - Me tester, à créer : eˣ au numérateur (tiré de v0, v2) ; eˣ au dénominateur (tiré de v1, v3).
+13. Choisir la formule
+    - M'entraîner : `602c9bb6`.
+    - Me tester, 4 à créer, mêmes quatre choix partout, plusieurs formes chacun : somme (dont le piège (x² + eˣ)/3), produit,
+      quotient, forme k e^(ax + b) (dont le piège e^(2x)/5).
+14. Équation d'une tangente
+    - M'entraîner : `9765d776`, `15d3aaa0`.
+    - Me tester, à créer, « y = ? » seul : courbe de exp au point d'abscisse a (tiré de v2 de `15d3aaa0`) ; (ax + b)e^(kx) au
+      point d'abscisse 0 (tiré de v3).
