@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « Sinus et cosinus » (Tle spé)
 date: 2026-12-29
-status: étape 1, liste proposée, à valider par David
+status: étape 2, liste validée, paquets du groupe 1 à valider
 ---
 
 # Objectifs du chapitre « Modéliser un phénomène périodique : sinus et cosinus » (Tle spé)
 
 ## Reprendre ici
 
-- **État** : relevé fait, liste de 25 objectifs proposée (étape 1). Aucun modèle écrit.
-- **Prochaine action** : après validation de la liste, proposer les paquets du groupe « Courbes, parité et période ».
-- **En attente de David** : valider la liste ci-dessous.
+- **État** : liste de 25 objectifs validée (2026-12-29) ; paquets du groupe 1 proposés (étape 2). Aucun modèle écrit.
+- **Prochaine action** : après validation du groupe 1, proposer les paquets de « Résoudre une équation ou une inéquation ».
+- **En attente de David** : valider les paquets du groupe « Courbes, parité et période ».
 - **Pièges** : `f52b93c4` mélange cos, sin, racine et puissance (seules v2 et v3 sont du chapitre) ; `fe0dd759` (tangente) est
   un approfondissement, jamais un objectif.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-trigo`, branche `feat/objectifs-tspe-trigo`.
@@ -24,7 +24,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
   `fe5096cf` est celui de la 1re spé (lot `1spe-trigonometrie`).
 - Six sections, dont « Les exercices » (`8c0e57d1`).
 
-## Étape 1 : la liste (proposée le 2026-12-29, PAS encore validée)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Courbes, parité et période**
 
@@ -85,3 +85,44 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
   pour les couvrir : 7, 11, 14, 17, 20, 25.
 - 20 vient du chapitre « convexité », qui a laissé les fonctions avec cos et sin à celui-ci.
 - Les limites avec cos ou sin sont déjà l'objectif 17 de « limites de fonctions » : pas reprises.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**. Les modèles neufs de « Me tester » servent aussi à
+« M'entraîner » dans tout ce groupe, et portent un coup de pouce.
+
+**Courbes, parité et période : proposé le 2026-12-29, PAS encore validé.** 17 modèles à créer.
+
+1. Du cercle à la courbe
+   - M'entraîner : `96b90f36`.
+   - Me tester, à créer : choisir la figure, courbe de sinus, réels négatifs compris (tiré de v0) ; même chose, courbe de
+     cosinus (tiré de v1) ; écrire les coordonnées du point de la courbe, le réel étant à lire sur le cercle.
+2. Reconnaître la courbe
+   - M'entraîner : `7b4b149a`.
+   - Me tester, à créer : courbe donnée, a cos x + k ou a sin x + k (tiré de v2, v3, v4) ; courbe donnée, cos(ax) ou décalage
+     horizontal (tiré de v5) ; expression donnée, quatre courbes proposées.
+3. Parité par le calcul
+   - M'entraîner : `7eec7032`, `4c4d43dc`.
+   - Me tester, à créer, les trois réponses possibles dans chacun : somme (tiré de v3, v6, v7 de `7eec7032`, v0, v1, v3 de
+     `4c4d43dc`) ; produit ou quotient (tiré de v4, v5 de `7eec7032`, v2, v4 de `4c4d43dc`).
+4. Parité sur la courbe
+   - M'entraîner : `18855802`.
+   - Me tester, à créer : un modèle, trois réponses possibles, autres courbes.
+5. Période sur la courbe
+   - M'entraîner : `5072030d`.
+   - Me tester, à créer : courbe en vagues régulières, axe gradué en π ou en nombres (tiré de v0 à v3) ; motif à plusieurs
+     bosses, où deux sommets voisins ne donnent pas la période.
+6. Période par le calcul
+   - M'entraîner : `7df468d6`.
+   - Me tester, à créer : coefficient entier, comme sin(3x + 1) (tiré de v0, v1) ; coefficient fractionnaire ou avec π, comme
+     cos(x/3) ou sin(πx/6) (tiré de v2, v3).
+7. Autres valeurs par parité et période (aucun modèle publié)
+   - M'entraîner, à créer : pas à pas.
+   - Me tester, à créer : valeur par la période seule ; valeur par la parité et la période ; courbe donnée sur une partie de la
+     période, choisir la courbe complète.
+
+Écartés : `8afc09bc` (question de cours), `68db64b0` et `f96d3e43` (lecture d'une image ou d'un extremum ; le second est à
+revoir pour les objectifs 19 et 23). Tous les modèles repris sont de Tle spé et ne servent qu'aux séries de ce chapitre.
+
+Coups de pouce : aucun des modèles publiés de ce groupe n'en a. Dans tout le chapitre, seuls `3633f315`, `1fd789e2`,
+`139d80f0` et deux variations de `f52b93c4` en ont. À proposer à David en fin d'étape 2.
