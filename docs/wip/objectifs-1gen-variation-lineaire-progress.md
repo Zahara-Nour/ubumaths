@@ -9,8 +9,8 @@ status: en cours
 ## Reprendre ici
 
 - **État** : étape 2 ; liste de 21 objectifs validée. Rien d'écrit en prod.
-- **Prochaine action** : les paquets de « Modéliser une évolution linéaire », puis écrire les modèles.
-- **En attente de David** : rien.
+- **Prochaine action** : écrire les modèles neufs (25 si le groupe 3 est validé tel quel), un dossier par groupe.
+- **En attente de David** : valider les paquets du groupe « Modéliser une évolution linéaire ».
 - **Pièges** : beaucoup de modèles sont partagés avec la 1re spé, la 2de et la 3e : rien ne se découpe sur place.
   Des modèles des séries n'ont pas `1_GEN` dans leurs niveaux (`98c3f740`, `89594aa7`, `05edc72b`, `51a8db37`,
   `7c0ee046`, `ddb2bf4e`) : le dire en proposant les paquets. L'ajustement affine est le lot voisin `1gen-ajustement`.
@@ -129,3 +129,34 @@ Niveaux : `61e2ac1f`, `f63408c5`, `d2943133`, `86db3cc4`, `2e6b5733` (déjà dan
 
 Sans `1_GEN` : `912d267f`, `ddb2bf4e`, `7c0ee046` (2de), `3b107d4d`, `51a8db37`, `bd86ee42` (3e), `f5585668`, `baffdda7`,
 `43dfabd8`.
+
+**Modéliser une évolution linéaire : proposé le 2026-12-29, à valider.** 9 modèles à créer. Les suites géométriques viennent
+plus tard dans l'année : aucun modèle retenu ne demande de les connaître.
+
+15. Dire si une évolution est linéaire
+    - M'entraîner : `f328edd9`, `ea0131d3`.
+    - Me tester, à créer : cocher parmi des situations (dont une hausse en pourcentage) ; cocher parmi des relevés (dont un
+      à pas irrégulier).
+16. Suite arithmétique ou fonction affine
+    - M'entraîner : `73f42371`, `7e52c74a`.
+    - Me tester, à créer : associer quatre situations au modèle qui convient.
+17. Traduire une situation
+    - M'entraîner : `2d014bcb`, `98c3f740`, `0a331b42`, `fe19c664`.
+    - Me tester : `d571ea93` (formule), `7873a333` (rang 1) ; à créer : relation de récurrence ; fonction affine donnée
+      par deux relevés.
+18. Motif
+    - M'entraîner : `9cbe0e49`, `212e9bf5`.
+    - Me tester, à créer : motifs du BO (forme de T, carré bordé).
+19. Intérêts simples : `103cf8d9`, dans les deux paquets.
+20. Seuil
+    - M'entraîner : `b81374bd`, `eb9517ed`, `c7708047`, `f745bb2a`.
+    - Me tester : `f745bb2a` (discret, entier à arrondir) ; à créer : continu (instant exact) ; lu sur un graphique.
+21. Deux évolutions égales
+    - M'entraîner : `691d31b1`, `c741448b`.
+    - Me tester : `c741448b` (offre et demande) ; à créer : deux situations (tarifs, réservoirs).
+
+Dans aucun paquet : `45da9678` (pourcentage puis ajout), `c90fa022`, `bb7ea1ae`, `54a012bf` (suites géométriques),
+`89594aa7` et `05edc72b` (motifs en triangle ou en carré, avec n²). Ils restent dans les Bilans, Cours ou Méthodes, sauf
+`89594aa7`, qui n'est que dans « Reconnaître et modéliser · Problèmes ».
+
+Sans `1_GEN` : `2d014bcb`, `691d31b1` (2de), `98c3f740`, `d571ea93`, `7873a333`, `9cbe0e49`, `212e9bf5` (1re spé).
