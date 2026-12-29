@@ -4,7 +4,7 @@
 
 - **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **validée** le 2026-12-29.
 - **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; les deux premiers sont validés, le suivant est « Droite graduée et intervalles ».
-- **En attente de David** : rien pour l'instant.
+- **En attente de David** : valider les paquets du groupe « Droite graduée et intervalles » (étape 2 ci-dessous).
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -119,5 +119,35 @@ Un coup de pouce à ajouter : les 7 modèles publiés ci-dessus n'en ont aucun. 
 
 Un coup de pouce à ajouter : `da94a049`, `d7392618`, `b6ece43a`, `30585711`, `d9a627e4`.
 
-Sans coup de pouce non plus, groupes suivants : `219c9470`, `6c3ee9e6`, `1e9a534f`, `55341e85`, `f4a12cab`, `22b0a9d6`,
-`d540f96e`, `939153b6`, `8c31675a`, `98eee50d`.
+**Droite graduée et intervalles : proposé le 2026-12-29, à valider.** 18 modèles à créer.
+
+11. Lire l'abscisse d'un point
+    - M'entraîner : `a692569a`.
+    - Me tester, à créer, nombres négatifs compris : graduation en dixièmes ; en tiers, quarts ou cinquièmes (réponse en
+      fraction) ; graduation fine entre deux décimaux.
+12. Placer un nombre
+    - M'entraîner : `3b0a04c0`.
+    - Me tester, à créer : un décimal négatif ; une fraction, positive ou négative.
+13. Inégalité et intervalle
+    - M'entraîner : `b720edd7`.
+    - Me tester, à créer : encadrement → intervalle ; une seule inégalité → intervalle avec l'infini ; intervalle →
+      inégalité.
+14. Représenter un intervalle
+    - M'entraîner : `2069ac7e` (sa v5 représente |x − a| ⩽ r, vu au groupe suivant).
+    - Me tester, à créer : intervalle borné ; intervalle avec l'infini.
+15. Appartenir à un intervalle
+    - M'entraîner : `98eee50d`, `c6634cf8`.
+    - Me tester, à créer, cocher les nombres de l'intervalle : entiers et décimaux, bornes comprises ; fractions, racines
+      carrées et π.
+16. Réunion et intersection
+    - M'entraîner : `8c31675a` (sa v3 porte sur le complémentaire).
+    - Me tester, à créer, les deux demandées ensemble : intervalles qui se chevauchent ; intervalles disjoints ou l'un
+      dans l'autre ; intervalles avec l'infini.
+17. « Et », « ou »
+    - M'entraîner : `219c9470`, `1e9a534f`, `6c3ee9e6`, `55341e85`.
+    - Me tester, à créer, même énoncé : « et », sens contraires ; « ou », sens contraires ; deux inégalités de même sens.
+
+Un coup de pouce à ajouter : `8c31675a`, `98eee50d`, `219c9470`, `1e9a534f`, `6c3ee9e6`, `55341e85`.
+
+Sans coup de pouce non plus, groupes suivants : `f4a12cab`, `22b0a9d6`, `d540f96e`, `939153b6`. Modèles publiés de la même
+notion, dans aucune série : `6ece66a6`, `226e5b3b`, `d6a810f4`, `62b99aa7` (valeur absolue, à regarder au groupe 4).
