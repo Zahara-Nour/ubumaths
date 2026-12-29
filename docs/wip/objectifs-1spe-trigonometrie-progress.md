@@ -1,16 +1,16 @@
 ---
 title: Objectifs du chapitre « La trigonométrie » (1re spé)
 date: 2026-12-29
-status: étape 1, liste des objectifs proposée, à valider
+status: étape 2, liste validée, paquets à proposer groupe par groupe
 ---
 
 # Objectifs du chapitre « Prolonger la notion d'angle : la trigonométrie » (1re spé)
 
 ## Reprendre ici
 
-- **État** : relevé en prod fait ; liste de 18 objectifs en trois groupes proposée le 2026-12-29.
-- **Prochaine action** : après la validation de la liste, étape 2 : les deux paquets du premier groupe.
-- **En attente de David** : la validation de la liste.
+- **État** : relevé en prod fait ; liste de 18 objectifs en trois groupes validée le 2026-12-29.
+- **Prochaine action** : étape 2, les deux paquets du groupe « Radians et cercle trigonométrique ».
+- **En attente de David** : rien.
 - **Pièges** : les équations cos x = a sont en Terminale (`tspe-trigo`), pas ici ; `9a57f548`, `dbd5debf`, `1044ba78`,
   `1e018c93`, `57c73be1` (série de préparation) sont de 3e.
 - **Worktree** : `../ubumaths-wt-objectifs-1spe-trigonometrie`, branche `feat/objectifs-1spe-trigonometrie`.
@@ -23,7 +23,7 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
   classe liée, 18 séries, aucun objectif, aucun document, 11 points du programme (10 attendus, 1 approfondissement).
 - Six sections, dont « Les exercices » (`21e1c65c`).
 
-## Étape 1 : la liste (proposée le 2026-12-29, PAS ENCORE VALIDÉE)
+## Étape 1 : la liste (validée par David le 2026-12-29, telle quelle)
 
 **Radians et cercle trigonométrique**
 
