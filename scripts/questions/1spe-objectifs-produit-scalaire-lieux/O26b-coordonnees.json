@@ -1,0 +1,479 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire",
+		"point": "1SPE-436"
+	},
+	"title": "Calculer le travail d'une force : cas 2",
+	"description": "Force et trajet donnés par leurs coordonnées.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif.\n\nDans un repère orthonormé d'unité $1~\\unit{m}$, la force, en newtons, est $\\vec{F}\\begin{pmatrix}30\\\\10\\end{pmatrix}$, et le trajet va de $A(1\\,;2)$ à $B(9\\,;4)$.\n\n$W=?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "260",
+					"expectedErrors": [
+						{
+							"answer": "-260",
+							"label": "Signe",
+							"message": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+						},
+						{
+							"answer": "220",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "310",
+							"label": "Point au lieu du vecteur",
+							"message": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}8\\\\2\\end{pmatrix}$.",
+					"$W=30\\times8+10\\times2=\\textcolor{{{color:primary.0}}}{ 260 }~\\unit{J}$.",
+					"Ce travail est **moteur**."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur du trajet, puis le produit scalaire."
+		},
+		{
+			"statement": "Le travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif.\n\nDans un repère orthonormé d'unité $1~\\unit{m}$, la force, en newtons, est $\\vec{F}\\begin{pmatrix}0\\\\-50\\end{pmatrix}$, et le trajet va de $A(2\\,;1)$ à $B(6\\,;5)$.\n\n$W=?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-200",
+					"expectedErrors": [
+						{
+							"answer": "200",
+							"label": "Signe",
+							"message": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+						},
+						{
+							"answer": "-250",
+							"label": "Point au lieu du vecteur",
+							"message": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}4\\\\4\\end{pmatrix}$.",
+					"$W=0\\times4+(-50)\\times4=\\textcolor{{{color:primary.0}}}{ -200 }~\\unit{J}$.",
+					"Ce travail est **résistant**."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur du trajet, puis le produit scalaire."
+		},
+		{
+			"statement": "Le travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif.\n\nDans un repère orthonormé d'unité $1~\\unit{m}$, la force, en newtons, est $\\vec{F}\\begin{pmatrix}-20\\\\15\\end{pmatrix}$, et le trajet va de $A(0\\,;3)$ à $B(10\\,;5)$.\n\n$W=?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-170",
+					"expectedErrors": [
+						{
+							"answer": "170",
+							"label": "Signe",
+							"message": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+						},
+						{
+							"answer": "-230",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-125",
+							"label": "Point au lieu du vecteur",
+							"message": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}10\\\\2\\end{pmatrix}$.",
+					"$W=-20\\times10+15\\times2=\\textcolor{{{color:primary.0}}}{ -170 }~\\unit{J}$.",
+					"Ce travail est **résistant**."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur du trajet, puis le produit scalaire."
+		},
+		{
+			"statement": "Le travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif.\n\nDans un repère orthonormé d'unité $1~\\unit{m}$, la force, en newtons, est $\\vec{F}\\begin{pmatrix}40\\\\-25\\end{pmatrix}$, et le trajet va de $A(3\\,;6)$ à $B(8\\,;2)$.\n\n$W=?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "300",
+					"expectedErrors": [
+						{
+							"answer": "-300",
+							"label": "Signe",
+							"message": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+						},
+						{
+							"answer": "100",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "270",
+							"label": "Point au lieu du vecteur",
+							"message": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}5\\\\-4\\end{pmatrix}$.",
+					"$W=40\\times5+(-25)\\times(-4)=\\textcolor{{{color:primary.0}}}{ 300 }~\\unit{J}$.",
+					"Ce travail est **moteur**."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur du trajet, puis le produit scalaire."
+		},
+		{
+			"statement": "Le travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif.\n\nDans un repère orthonormé d'unité $1~\\unit{m}$, la force, en newtons, est $\\vec{F}\\begin{pmatrix}12\\\\35\\end{pmatrix}$, et le trajet va de $A(-4\\,;7)$ à $B(6\\,;1)$.\n\n$W=?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-90",
+					"expectedErrors": [
+						{
+							"answer": "90",
+							"label": "Signe",
+							"message": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+						},
+						{
+							"answer": "330",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "107",
+							"label": "Point au lieu du vecteur",
+							"message": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\begin{pmatrix}10\\\\-6\\end{pmatrix}$.",
+					"$W=12\\times10+35\\times(-6)=\\textcolor{{{color:primary.0}}}{ -90 }~\\unit{J}$.",
+					"Ce travail est **résistant**."
+				]
+			},
+			"hint": "Calcule d'abord les coordonnées du vecteur du trajet, puis le produit scalaire."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["260", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-260", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["220", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Point au lieu du vecteur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["310", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["260", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-200", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["200", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Point au lieu du vecteur",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-250", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-200", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-170", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["170", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-230", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Point au lieu du vecteur",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-125", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-170", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["300", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-300", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["100", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Point au lieu du vecteur",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["270", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["300", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-90", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["90", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le trajet va de $A$ à $B$ : arrivée moins départ."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["330", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Point au lieu du vecteur",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["107", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Utilise les coordonnées du vecteur du trajet, pas celles du point d'arrivée."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-90", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		}
+	]
+}

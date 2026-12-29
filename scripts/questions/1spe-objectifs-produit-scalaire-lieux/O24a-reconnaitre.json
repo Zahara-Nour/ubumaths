@@ -1,0 +1,457 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > lieux de points",
+		"point": "1SPE-317"
+	},
+	"title": "Trouver l'ensemble des points M tels que MA·MB = 0 : cas 1",
+	"description": "Reconnaître l'ensemble parmi quatre, toujours les mêmes.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$A$ et $B$ sont deux points distincts. L'ensemble des points $M$ du plan tels que $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$ est :\n\n```choix\nmelanger: non\n- le cercle de diamètre $[AB]$\n- le cercle de centre $A$ passant par $B$\n- la médiatrice de $[AB]$\n- la perpendiculaire à $(AB)$ passant par $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Cercle de centre A",
+							"message": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Médiatrice",
+							"message": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+						},
+						{
+							"answer": "3",
+							"label": "Perpendiculaire",
+							"message": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit scalaire est nul quand $M$ est en $A$, en $B$, ou quand l'angle en $M$ est droit.",
+					"C'est **le cercle de diamètre $[AB]$**."
+				]
+			},
+			"hint": "Que dit cette condition : un angle droit, et en quel point, ou une égalité de longueurs ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points distincts. L'ensemble des points $M$ du plan tels que $\\overrightarrow{AM}\\cdot\\overrightarrow{BM}=0$ est :\n\n```choix\nmelanger: non\n- le cercle de diamètre $[AB]$\n- le cercle de centre $A$ passant par $B$\n- la médiatrice de $[AB]$\n- la perpendiculaire à $(AB)$ passant par $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Cercle de centre A",
+							"message": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Médiatrice",
+							"message": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+						},
+						{
+							"answer": "3",
+							"label": "Perpendiculaire",
+							"message": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit scalaire est nul quand $M$ est en $A$, en $B$, ou quand l'angle en $M$ est droit.",
+					"C'est **le cercle de diamètre $[AB]$**."
+				]
+			},
+			"hint": "Que dit cette condition : un angle droit, et en quel point, ou une égalité de longueurs ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points distincts. L'ensemble des points $M$ du plan tels que $\\overrightarrow{AM}\\cdot\\overrightarrow{AB}=0$ est :\n\n```choix\nmelanger: non\n- le cercle de diamètre $[AB]$\n- le cercle de centre $A$ passant par $B$\n- la médiatrice de $[AB]$\n- la perpendiculaire à $(AB)$ passant par $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cercle de diamètre [AB]",
+							"message": "Ce cercle est l'ensemble des points d'où l'on voit le segment sous un angle droit, avec ses deux extrémités."
+						},
+						{
+							"answer": "1",
+							"label": "Cercle de centre A",
+							"message": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Médiatrice",
+							"message": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le produit scalaire est nul quand $M$ est en $A$ ou quand $(AM)$ est perpendiculaire à $(AB)$.",
+					"C'est **la perpendiculaire à $(AB)$ passant par $A$**."
+				]
+			},
+			"hint": "Que dit cette condition : un angle droit, et en quel point, ou une égalité de longueurs ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points distincts. L'ensemble des points $M$ du plan tels que $MA=MB$ est :\n\n```choix\nmelanger: non\n- le cercle de diamètre $[AB]$\n- le cercle de centre $A$ passant par $B$\n- la médiatrice de $[AB]$\n- la perpendiculaire à $(AB)$ passant par $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cercle de diamètre [AB]",
+							"message": "Ce cercle est l'ensemble des points d'où l'on voit le segment sous un angle droit, avec ses deux extrémités."
+						},
+						{
+							"answer": "1",
+							"label": "Cercle de centre A",
+							"message": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+						},
+						{
+							"answer": "3",
+							"label": "Perpendiculaire",
+							"message": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points à égale distance de $A$ et de $B$ forment une droite.",
+					"C'est **la médiatrice de $[AB]$**."
+				]
+			},
+			"hint": "Que dit cette condition : un angle droit, et en quel point, ou une égalité de longueurs ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points distincts. L'ensemble des points $M$ du plan tels que $MA=AB$ est :\n\n```choix\nmelanger: non\n- le cercle de diamètre $[AB]$\n- le cercle de centre $A$ passant par $B$\n- la médiatrice de $[AB]$\n- la perpendiculaire à $(AB)$ passant par $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Cercle de diamètre [AB]",
+							"message": "Ce cercle est l'ensemble des points d'où l'on voit le segment sous un angle droit, avec ses deux extrémités."
+						},
+						{
+							"answer": "2",
+							"label": "Médiatrice",
+							"message": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+						},
+						{
+							"answer": "3",
+							"label": "Perpendiculaire",
+							"message": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance de $M$ à $A$ est fixe, égale à $AB$.",
+					"C'est **le cercle de centre $A$ passant par $B$**."
+				]
+			},
+			"hint": "Que dit cette condition : un angle droit, et en quel point, ou une égalité de longueurs ?"
+		},
+		{
+			"statement": "$A$ et $B$ sont deux points distincts. L'ensemble des points $M$ du plan tels que $MI=\\dfrac{AB}{2}$, où $I$ est le milieu de $[AB]$, est :\n\n```choix\nmelanger: non\n- le cercle de diamètre $[AB]$\n- le cercle de centre $A$ passant par $B$\n- la médiatrice de $[AB]$\n- la perpendiculaire à $(AB)$ passant par $A$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Cercle de centre A",
+							"message": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+						},
+						{
+							"answer": "2",
+							"label": "Médiatrice",
+							"message": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+						},
+						{
+							"answer": "3",
+							"label": "Perpendiculaire",
+							"message": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La distance de $M$ à $I$ est fixe, égale à la moitié de $AB$.",
+					"C'est **le cercle de diamètre $[AB]$**."
+				]
+			},
+			"hint": "Que dit cette condition : un angle droit, et en quel point, ou une égalité de longueurs ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle de centre A",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+			}
+		},
+		{
+			"description": "Perpendiculaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle de centre A",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+			}
+		},
+		{
+			"description": "Perpendiculaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AB]",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle est l'ensemble des points d'où l'on voit le segment sous un angle droit, avec ses deux extrémités."
+			}
+		},
+		{
+			"description": "Cercle de centre A",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AB]",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle est l'ensemble des points d'où l'on voit le segment sous un angle droit, avec ses deux extrémités."
+			}
+		},
+		{
+			"description": "Cercle de centre A",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+			}
+		},
+		{
+			"description": "Perpendiculaire",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle de diamètre [AB]",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle est l'ensemble des points d'où l'on voit le segment sous un angle droit, avec ses deux extrémités."
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+			}
+		},
+		{
+			"description": "Perpendiculaire",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cercle de centre A",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce cercle est l'ensemble des points à une distance fixe de $A$."
+			}
+		},
+		{
+			"description": "Médiatrice",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La médiatrice est l'ensemble des points à égale distance des deux extrémités."
+			}
+		},
+		{
+			"description": "Perpendiculaire",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Sur cette droite, c'est l'angle en $A$ qui est droit."
+			}
+		}
+	]
+}

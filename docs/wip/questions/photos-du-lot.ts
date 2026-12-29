@@ -72,7 +72,9 @@ const debordements = (page: Page) =>
 		const r: string[] = [];
 		for (const e of document.querySelectorAll<HTMLElement>('[role="tabpanel"] *')) {
 			const b = e.getBoundingClientRect();
-			if (b.width && b.right > innerWidth + 1 && !e.closest('svg') && !e.closest('.sr-only'))
+			// Une formule est coupée au bord de la carte avant de sortir de l'écran
+			const bord = String(e.className).includes('math') ? innerWidth - 12 : innerWidth + 1;
+			if (b.width && b.right > bord && !e.closest('svg') && !e.closest('.sr-only'))
 				r.push(`${e.tagName}.${String(e.className).slice(0, 30)} ${Math.round(b.right)}`);
 		}
 		return r.slice(0, 2);
@@ -95,6 +97,8 @@ async function travailler(page: Page): Promise<void> {
 		if (await fermer.count()) await fermer.click({ timeout: 1000 }).catch(() => undefined);
 		await page.getByRole('tab', { name: 'Contrôle blanc' }).click();
 		await page.waitForTimeout(500);
+		// Figures chargées à la demande : la première photo d'une page montrait un cadre gris
+		await page.locator('.figure-chargement').first().waitFor({ state: 'detached' });
 		courante.deborde.push(...(await debordements(page)));
 		courante.images.push((await cadre.screenshot()).toString('base64'));
 		await page.getByRole('tab', { name: 'En classe' }).click();

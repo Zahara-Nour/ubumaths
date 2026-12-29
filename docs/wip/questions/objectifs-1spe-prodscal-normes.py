@@ -53,7 +53,7 @@ V7C = [
             [f'${vec("BC")}={vec("BA")}+{vec("AC")}$.', f'${ps("BA", "BC")}=BA^2+{ps("BA", "AC")}={{{{a}}}}^2-{{{{p}}}}$, car ${vec("BA")}=-{vec("AB")}$.'], ABP, []),
     chasles(MIL, [T_ABC, 'segment(A, I)', 'marque_segment(B, I, traits=2)', 'marque_segment(I, C, traits=2)'], P_AC[:-1] + ', et $I$ est le milieu de $[BC]$.', 'Triangle ABC ; I est le milieu du côté BC.', 'AB', 'AI', '(a^2+p)/2',
             [('a^2+p', 'Moitié oubliée', f'${vec("AB")}+{vec("AC")}$ est le double de ${vec("AI")}$.'), CARRE('(a+p)/2')],
-            [f'$I$ est le milieu de $[BC]$ : ${vec("AI")}=\\dfrac{{1}}{{2}}\\left({vec("AB")}+{vec("AC")}\\right)$.', f'${ps("AB", "AI")}=\\dfrac{{1}}{{2}}\\left(AB^2+{ps("AB", "AC")}\\right)=\\dfrac{{1}}{{2}}\\left({{{{a}}}}^2+{{{{p}}}}\\right)$.'], ABP, ['mod(a+p, 2) == 0']),
+            [f'$I$ est le milieu de $[BC]$ : ${vec("AI")}=\\dfrac{{1}}{{2}}\\left({vec("AB")}+{vec("AC")}\\right)$.', f'${ps("AB", "AI")}=\\dfrac{{1}}{{2}}\\left(AB^2+{ps("AB", "AC")}\\right)$.', f'${ps("AB", "AI")}=\\dfrac{{1}}{{2}}\\left({{{{a}}}}^2+{{{{p}}}}\\right)$.'], ABP, ['mod(a+p, 2) == 0']),
     chasles(PARA, [T_ABCD, 'segment(A, C)'], P_AD, 'Parallélogramme ABCD et sa diagonale AC.', 'AB', 'AC', 'a^2+p', [CARRE('a+p'), ('p-a^2', 'Signe', 'Vérifie les signes dans la relation de Chasles.')],
             [f'${vec("AC")}={vec("AB")}+{vec("BC")}={vec("AB")}+{vec("AD")}$.', f'${ps("AB", "AC")}=AB^2+{ps("AB", "AD")}={{{{a}}}}^2+{{{{p}}}}$.'], ABP, []),
     chasles(PARA, [T_ABCD, 'segment(B, D)'], P_AD, 'Parallélogramme ABCD et sa diagonale BD.', 'CD', 'BD', 'a^2-p', [SIGNE('p-a^2'), ('a^2+p', 'Un seul signe changé', f'Écris chaque vecteur avec ${vec("AB")}$ et ${vec("AD")}$, sans oublier les signes.')],

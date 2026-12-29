@@ -1,0 +1,514 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > lieux de points",
+		"point": "1SPE-317"
+	},
+	"title": "Calculer MA·MB avec le milieu de [AB] : cas 1",
+	"description": "On donne MI et AB ; résultat positif, négatif ou nul.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=5$, et $AB=6$.\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "16",
+					"expectedErrors": [
+						{
+							"answer": "-11",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+						},
+						{
+							"answer": "34",
+							"label": "Signe",
+							"message": "Le produit d'une somme par une différence donne une différence de carrés."
+						},
+						{
+							"answer": "-16",
+							"label": "Ordre inversé",
+							"message": "Vérifie dans quel ordre tu retranches les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}-\\overrightarrow{IA}$, donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$.",
+					"$IA=\\dfrac{AB}{2}=3$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=5^2-3^2=\\textcolor{{{color:primary.0}}}{ 16 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=2$, et $AB=10$.\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-21",
+					"expectedErrors": [
+						{
+							"answer": "-96",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+						},
+						{
+							"answer": "29",
+							"label": "Signe",
+							"message": "Le produit d'une somme par une différence donne une différence de carrés."
+						},
+						{
+							"answer": "21",
+							"label": "Ordre inversé",
+							"message": "Vérifie dans quel ordre tu retranches les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}-\\overrightarrow{IA}$, donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$.",
+					"$IA=\\dfrac{AB}{2}=5$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=2^2-5^2=\\textcolor{{{color:primary.0}}}{ -21 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=4$, et $AB=8$.\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-48",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+						},
+						{
+							"answer": "32",
+							"label": "Signe",
+							"message": "Le produit d'une somme par une différence donne une différence de carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}-\\overrightarrow{IA}$, donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$.",
+					"$IA=\\dfrac{AB}{2}=4$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=4^2-4^2=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=3$, et $AB=4$.\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "-7",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+						},
+						{
+							"answer": "13",
+							"label": "Signe",
+							"message": "Le produit d'une somme par une différence donne une différence de carrés."
+						},
+						{
+							"answer": "-5",
+							"label": "Ordre inversé",
+							"message": "Vérifie dans quel ordre tu retranches les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}-\\overrightarrow{IA}$, donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$.",
+					"$IA=\\dfrac{AB}{2}=2$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=3^2-2^2=\\textcolor{{{color:primary.0}}}{ 5 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=1$, et $AB=6$.\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-8",
+					"expectedErrors": [
+						{
+							"answer": "-35",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+						},
+						{
+							"answer": "10",
+							"label": "Signe",
+							"message": "Le produit d'une somme par une différence donne une différence de carrés."
+						},
+						{
+							"answer": "8",
+							"label": "Ordre inversé",
+							"message": "Vérifie dans quel ordre tu retranches les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}-\\overrightarrow{IA}$, donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$.",
+					"$IA=\\dfrac{AB}{2}=3$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=1^2-3^2=\\textcolor{{{color:primary.0}}}{ -8 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=6$, et $AB=12$.\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-108",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+						},
+						{
+							"answer": "72",
+							"label": "Signe",
+							"message": "Le produit d'une somme par une différence donne une différence de carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}-\\overrightarrow{IA}$, donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$.",
+					"$IA=\\dfrac{AB}{2}=6$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=6^2-6^2=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		},
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=2$, et $AB=3$.\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{7}{4}",
+					"expectedErrors": [
+						{
+							"answer": "-5",
+							"label": "AB au lieu de IA",
+							"message": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+						},
+						{
+							"answer": "\\dfrac{25}{4}",
+							"label": "Signe",
+							"message": "Le produit d'une somme par une différence donne une différence de carrés."
+						},
+						{
+							"answer": "-\\dfrac{7}{4}",
+							"label": "Ordre inversé",
+							"message": "Vérifie dans quel ordre tu retranches les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{MA}=\\overrightarrow{MI}+\\overrightarrow{IA}$ et $\\overrightarrow{MB}=\\overrightarrow{MI}-\\overrightarrow{IA}$, donc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$.",
+					"$IA=\\dfrac{AB}{2}=\\dfrac{3}{2}$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=2^2-\\left(\\dfrac{3}{2}\\right)^2=\\textcolor{{{color:primary.0}}}{ \\dfrac{7}{4} }$."
+				]
+			},
+			"hint": "Avec $I$ milieu de $[AB]$, décompose $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ en passant par $I$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["16"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["34"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit d'une somme par une différence donne une différence de carrés."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie dans quel ordre tu retranches les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-21"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit d'une somme par une différence donne une différence de carrés."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie dans quel ordre tu retranches les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit d'une somme par une différence donne une différence de carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["13"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit d'une somme par une différence donne une différence de carrés."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie dans quel ordre tu retranches les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit d'une somme par une différence donne une différence de carrés."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie dans quel ordre tu retranches les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["-108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["72"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit d'une somme par une différence donne une différence de carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["\\dfrac{7}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "AB au lieu de IA",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la moitié de la longueur du segment qui intervient, pas le segment entier."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["\\dfrac{25}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit d'une somme par une différence donne une différence de carrés."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["-\\dfrac{7}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie dans quel ordre tu retranches les deux carrés."
+			}
+		}
+	]
+}

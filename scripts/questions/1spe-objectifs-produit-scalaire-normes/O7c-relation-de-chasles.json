@@ -129,7 +129,8 @@
 			"correction": {
 				"steps": [
 					"$I$ est le milieu de $[BC]$ : $\\overrightarrow{AI}=\\dfrac{1}{2}\\left(\\overrightarrow{AB}+\\overrightarrow{AC}\\right)$.",
-					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AI}=\\dfrac{1}{2}\\left(AB^2+\\overrightarrow{AB}\\cdot\\overrightarrow{AC}\\right)=\\dfrac{1}{2}\\left({{a}}^2+{{p}}\\right)$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AI}=\\dfrac{1}{2}\\left(AB^2+\\overrightarrow{AB}\\cdot\\overrightarrow{AC}\\right)$.",
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AI}=\\dfrac{1}{2}\\left({{a}}^2+{{p}}\\right)$.",
 					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AI}=\\textcolor{{{color:primary.0}}}{ {{eval:(a^2+p)/2}} }$."
 				]
 			},

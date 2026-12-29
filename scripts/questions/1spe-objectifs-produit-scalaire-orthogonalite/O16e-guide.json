@@ -1,0 +1,800 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-318"
+	},
+	"title": "Dire si un triangle est rectangle avec des produits scalaires : pas à pas",
+	"description": "Guidé : un produit scalaire par sommet, puis la conclusion.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;1)$, $B(2\\,;4)$ et $C(3\\,;-1)$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=?$\n\n$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=?$\n\nDonc le triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-13",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "13",
+					"expectedErrors": [
+						{
+							"answer": "-17",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-13",
+							"label": "Signe",
+							"message": "Vérifie les signes de chaque produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "13",
+					"expectedErrors": [
+						{
+							"answer": "-7",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-13",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=2\\times3+3\\times(-2)=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-2\\times1+(-3)\\times(-5)=\\textcolor{{{color:primary.0}}}{ 13 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=-3\\times(-1)+2\\times5=\\textcolor{{{color:primary.0}}}{ 13 }$.",
+					"L'angle en $A$ est droit.",
+					"Donc le triangle $ABC$ est **rectangle en $A$**."
+				]
+			},
+			"hint": "Calcule les coordonnées des vecteurs, puis cherche un produit scalaire nul : ses deux vecteurs partent du sommet de l'angle droit."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;5)$, $B(2\\,;2)$ et $C(5\\,;3)$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=?$\n\n$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=?$\n\nDonc le triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-10",
+							"label": "Signe",
+							"message": "Vérifie les signes de chaque produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-6",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-10",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "14",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-10",
+							"label": "Signe",
+							"message": "Vérifie les signes de chaque produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=1\\times4+(-3)\\times(-2)=\\textcolor{{{color:primary.0}}}{ 10 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-1\\times3+3\\times1=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=-4\\times(-3)+2\\times(-1)=\\textcolor{{{color:primary.0}}}{ 10 }$.",
+					"L'angle en $B$ est droit.",
+					"Donc le triangle $ABC$ est **rectangle en $B$**."
+				]
+			},
+			"hint": "Calcule les coordonnées des vecteurs, puis cherche un produit scalaire nul : ses deux vecteurs partent du sommet de l'angle droit."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-1\\,;0)$, $B(3\\,;2)$ et $C(1\\,;5)$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=?$\n\n$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=?$\n\nDonc le triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "18",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "16",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						},
+						{
+							"answer": "-18",
+							"label": "Signe",
+							"message": "Vérifie les signes de chaque produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "14",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-16",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						},
+						{
+							"answer": "-2",
+							"label": "Signe",
+							"message": "Vérifie les signes de chaque produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "11",
+					"expectedErrors": [
+						{
+							"answer": "-19",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "16",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						},
+						{
+							"answer": "-11",
+							"label": "Signe",
+							"message": "Vérifie les signes de chaque produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						},
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						},
+						{
+							"answer": "2",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=4\\times2+2\\times5=\\textcolor{{{color:primary.0}}}{ 18 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-4\\times(-2)+(-2)\\times3=\\textcolor{{{color:primary.0}}}{ 2 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=-2\\times2+(-5)\\times(-3)=\\textcolor{{{color:primary.0}}}{ 11 }$.",
+					"Aucun de ces produits scalaires n'est nul.",
+					"Donc le triangle $ABC$ est **non rectangle**."
+				]
+			},
+			"hint": "Calcule les coordonnées des vecteurs, puis cherche un produit scalaire nul : ses deux vecteurs partent du sommet de l'angle droit."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(4\\,;0)$, $B(0\\,;2)$ et $C(1\\,;-1)$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=?$\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=?$\n\n$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=?$\n\nDonc le triangle $ABC$ est :\n\n```choix\nmelanger: non\n- rectangle en $A$\n- rectangle en $B$\n- rectangle en $C$\n- non rectangle\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "14",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-10",
+							"label": "Signe",
+							"message": "Vérifie les signes de chaque produit."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "10",
+					"expectedErrors": [
+						{
+							"answer": "-2",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "-10",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "-6",
+							"label": "Produits soustraits",
+							"message": "Les deux produits s'ajoutent."
+						},
+						{
+							"answer": "10",
+							"label": "Déterminant",
+							"message": "Tu as calculé le déterminant, qui sert à la colinéarité."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						},
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						},
+						{
+							"answer": "3",
+							"label": "Conclusion",
+							"message": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-4\\times(-3)+2\\times(-1)=\\textcolor{{{color:primary.0}}}{ 10 }$.",
+					"$\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=4\\times1+(-2)\\times(-3)=\\textcolor{{{color:primary.0}}}{ 10 }$.",
+					"$\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=3\\times(-1)+1\\times3=\\textcolor{{{color:primary.0}}}{ 0 }$.",
+					"L'angle en $C$ est droit.",
+					"Donc le triangle $ABC$ est **rectangle en $C$**."
+				]
+			},
+			"hint": "Calcule les coordonnées des vecteurs, puis cherche un produit scalaire nul : ses deux vecteurs partent du sommet de l'angle droit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "13", "13", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12", "13", "13", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-13", "13", "13", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-17", "13", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "-13", "13", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes de chaque produit."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "13", "-7", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "13", "-13", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "13", "13", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "13", "13", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "13", "13", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "0", "10", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-2", "0", "10", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-10", "0", "10", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes de chaque produit."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "-6", "10", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "-10", "10", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "0", "14", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "0", "-10", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes de chaque produit."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "0", "10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "0", "10", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["10", "0", "10", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "2", "11", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-2", "2", "11", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["16", "2", "11", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-18", "2", "11", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes de chaque produit."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "14", "11", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "-16", "11", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "-2", "11", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes de chaque produit."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "2", "-19", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "2", "16", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "2", "-11", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes de chaque produit."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "2", "11", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "2", "11", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["18", "2", "11", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "10", "0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["14", "10", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-10", "10", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes de chaque produit."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "-2", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "-10", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "Produits soustraits",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "10", "-6", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux produits s'ajoutent."
+			}
+		},
+		{
+			"description": "Déterminant",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "10", "10", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé le déterminant, qui sert à la colinéarité."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "10", "0", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "10", "0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["10", "10", "0", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis tes trois résultats : l'angle droit est au sommet dont le produit scalaire est nul, s'il y en a un."
+			}
+		}
+	]
+}

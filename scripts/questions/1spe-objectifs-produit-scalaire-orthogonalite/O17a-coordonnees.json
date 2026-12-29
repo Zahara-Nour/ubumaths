@@ -1,0 +1,139 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > propriétés",
+		"point": "1SPE-318"
+	},
+	"title": "Ranger la démonstration d'une orthogonalité dans le plan : cas 1",
+	"description": "Droites perpendiculaires, avec des coordonnées.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"options": {
+		"intent": "method"
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;2)$, $B(4\\,;4)$, $C(0\\,;5)$ et $D(2\\,;2)$. On veut démontrer que les droites $(AB)$ et $(CD)$ sont perpendiculaires. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On calcule les coordonnées des vecteurs : $\\overrightarrow{AB}\\begin{pmatrix}3\\\\2\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}2\\\\-3\\end{pmatrix}$.\n- On calcule le produit scalaire avec ces coordonnées : $3\\times2+2\\times(-3)$.\n- Ce calcul donne zéro : $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=0$.\n- Le produit scalaire est nul, donc les deux vecteurs sont orthogonaux.\n- Ces vecteurs dirigent $(AB)$ et $(CD)$ : les droites sont perpendiculaires.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Pour un produit scalaire en coordonnées, il faut d'abord les coordonnées des deux vecteurs.",
+					"Il est nul : les vecteurs sont orthogonaux, puis les droites sont perpendiculaires."
+				]
+			},
+			"hint": "Commence par ce qu'il faut pour calculer un produit scalaire, et finis par la phrase qui conclut."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(-2\\,;3)$, $B(2\\,;1)$, $C(1\\,;-1)$ et $D(3\\,;3)$. On veut démontrer que les droites $(AB)$ et $(CD)$ sont perpendiculaires. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On calcule les coordonnées des vecteurs : $\\overrightarrow{AB}\\begin{pmatrix}4\\\\-2\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}2\\\\4\\end{pmatrix}$.\n- On calcule le produit scalaire avec ces coordonnées : $4\\times2+(-2)\\times4$.\n- Ce calcul donne zéro : $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=0$.\n- Le produit scalaire est nul, donc les deux vecteurs sont orthogonaux.\n- Ces vecteurs dirigent $(AB)$ et $(CD)$ : les droites sont perpendiculaires.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Pour un produit scalaire en coordonnées, il faut d'abord les coordonnées des deux vecteurs.",
+					"Il est nul : les vecteurs sont orthogonaux, puis les droites sont perpendiculaires."
+				]
+			},
+			"hint": "Commence par ce qu'il faut pour calculer un produit scalaire, et finis par la phrase qui conclut."
+		},
+		{
+			"statement": "Dans un repère orthonormé, on considère les points $A(0\\,;-1)$, $B(5\\,;1)$, $C(3\\,;4)$ et $D(5\\,;-1)$. On veut démontrer que les droites $(AB)$ et $(CD)$ sont perpendiculaires. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- On calcule les coordonnées des vecteurs : $\\overrightarrow{AB}\\begin{pmatrix}5\\\\2\\end{pmatrix}$ et $\\overrightarrow{CD}\\begin{pmatrix}2\\\\-5\\end{pmatrix}$.\n- On calcule le produit scalaire avec ces coordonnées : $5\\times2+2\\times(-5)$.\n- Ce calcul donne zéro : $\\overrightarrow{AB}\\cdot\\overrightarrow{CD}=0$.\n- Le produit scalaire est nul, donc les deux vecteurs sont orthogonaux.\n- Ces vecteurs dirigent $(AB)$ et $(CD)$ : les droites sont perpendiculaires.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Pour un produit scalaire en coordonnées, il faut d'abord les coordonnées des deux vecteurs.",
+					"Il est nul : les vecteurs sont orthogonaux, puis les droites sont perpendiculaires."
+				]
+			},
+			"hint": "Commence par ce qu'il faut pour calculer un produit scalaire, et finis par la phrase qui conclut."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "1", "2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deux étapes échangées",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["4", "0", "2", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1", "2", "3", "4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

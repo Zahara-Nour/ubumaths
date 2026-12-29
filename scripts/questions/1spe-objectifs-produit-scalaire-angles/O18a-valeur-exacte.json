@@ -1,0 +1,619 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > angles et longueurs",
+		"point": "1SPE-316"
+	},
+	"title": "Calculer une longueur dans un triangle quelconque : cas 1",
+	"description": "Angle remarquable, aigu ou obtus ; valeur exacte.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans le triangle $ABC$, $AB=5$, $AC=8$ et $\\widehat{BAC}=60^\\circ$. Donne la valeur exacte.\n\n$BC=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "7",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{129}",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+						},
+						{
+							"answer": "\\sqrt{89}",
+							"label": "Pythagore",
+							"message": "Ce triangle n'est pas rectangle : il manque le double produit."
+						},
+						{
+							"answer": "49",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne $BC$.",
+					"$\\cos 60^\\circ=\\dfrac{1}{2}$, donc $BC^2=25+64-40=49$.",
+					"$BC=\\textcolor{{{color:primary.0}}}{ 7 }$."
+				]
+			},
+			"hint": "Deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne le troisième côté."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AB=3$, $BC=5$ et $\\widehat{ABC}=120^\\circ$. Donne la valeur exacte.\n\n$AC=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "7",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{19}",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+						},
+						{
+							"answer": "\\sqrt{34}",
+							"label": "Pythagore",
+							"message": "Ce triangle n'est pas rectangle : il manque le double produit."
+						},
+						{
+							"answer": "49",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne $AC$.",
+					"$\\cos 120^\\circ=-\\dfrac{1}{2}$, donc $AC^2=9+25+15=49$.",
+					"$AC=\\textcolor{{{color:primary.0}}}{ 7 }$."
+				]
+			},
+			"hint": "Deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne le troisième côté."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AC=4$, $BC=6$ et $\\widehat{ACB}=60^\\circ$. Donne la valeur exacte.\n\n$AB=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{7}",
+					"expectedErrors": [
+						{
+							"answer": "2\\sqrt{19}",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+						},
+						{
+							"answer": "2\\sqrt{13}",
+							"label": "Pythagore",
+							"message": "Ce triangle n'est pas rectangle : il manque le double produit."
+						},
+						{
+							"answer": "28",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne $AB$.",
+					"$\\cos 60^\\circ=\\dfrac{1}{2}$, donc $AB^2=16+36-24=28$.",
+					"$AB=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{7} }$."
+				]
+			},
+			"hint": "Deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne le troisième côté."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AB=\\sqrt{2}$, $AC=3$ et $\\widehat{BAC}=45^\\circ$. Donne la valeur exacte.\n\n$BC=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{5}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{17}",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+						},
+						{
+							"answer": "\\sqrt{11}",
+							"label": "Pythagore",
+							"message": "Ce triangle n'est pas rectangle : il manque le double produit."
+						},
+						{
+							"answer": "5",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne $BC$.",
+					"$\\cos 45^\\circ=\\dfrac{\\sqrt{2}}{2}$, donc $BC^2=2+9-6=5$.",
+					"$BC=\\textcolor{{{color:primary.0}}}{ \\sqrt{5} }$."
+				]
+			},
+			"hint": "Deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne le troisième côté."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AB=2\\sqrt{2}$, $BC=3$ et $\\widehat{ABC}=135^\\circ$. Donne la valeur exacte.\n\n$AC=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{29}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{5}",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+						},
+						{
+							"answer": "\\sqrt{17}",
+							"label": "Pythagore",
+							"message": "Ce triangle n'est pas rectangle : il manque le double produit."
+						},
+						{
+							"answer": "29",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne $AC$.",
+					"$\\cos 135^\\circ=-\\dfrac{\\sqrt{2}}{2}$, donc $AC^2=8+9+12=29$.",
+					"$AC=\\textcolor{{{color:primary.0}}}{ \\sqrt{29} }$."
+				]
+			},
+			"hint": "Deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne le troisième côté."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AC=\\sqrt{3}$, $BC=4$ et $\\widehat{ACB}=30^\\circ$. Donne la valeur exacte.\n\n$AB=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{7}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{31}",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+						},
+						{
+							"answer": "\\sqrt{19}",
+							"label": "Pythagore",
+							"message": "Ce triangle n'est pas rectangle : il manque le double produit."
+						},
+						{
+							"answer": "7",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne $AB$.",
+					"$\\cos 30^\\circ=\\dfrac{\\sqrt{3}}{2}$, donc $AB^2=3+16-12=7$.",
+					"$AB=\\textcolor{{{color:primary.0}}}{ \\sqrt{7} }$."
+				]
+			},
+			"hint": "Deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne le troisième côté."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AB=2\\sqrt{3}$, $AC=3$ et $\\widehat{BAC}=150^\\circ$. Donne la valeur exacte.\n\n$BC=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{39}",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{3}",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+						},
+						{
+							"answer": "\\sqrt{21}",
+							"label": "Pythagore",
+							"message": "Ce triangle n'est pas rectangle : il manque le double produit."
+						},
+						{
+							"answer": "39",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne $BC$.",
+					"$\\cos 150^\\circ=-\\dfrac{\\sqrt{3}}{2}$, donc $BC^2=12+9+18=39$.",
+					"$BC=\\textcolor{{{color:primary.0}}}{ \\sqrt{39} }$."
+				]
+			},
+			"hint": "Deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne le troisième côté."
+		},
+		{
+			"statement": "Dans le triangle $ABC$, $AB=2$, $BC=6$ et $\\widehat{ABC}=120^\\circ$. Donne la valeur exacte.\n\n$AC=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2\\sqrt{13}",
+					"expectedErrors": [
+						{
+							"answer": "2\\sqrt{7}",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+						},
+						{
+							"answer": "2\\sqrt{10}",
+							"label": "Pythagore",
+							"message": "Ce triangle n'est pas rectangle : il manque le double produit."
+						},
+						{
+							"answer": "52",
+							"label": "Racine oubliée",
+							"message": "C'est le carré de la longueur : prends la racine carrée."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne $AC$.",
+					"$\\cos 120^\\circ=-\\dfrac{1}{2}$, donc $AC^2=4+36+12=52$.",
+					"$AC=\\textcolor{{{color:primary.0}}}{ 2\\sqrt{13} }$."
+				]
+			},
+			"hint": "Deux côtés et l'angle qu'ils forment : la formule d'Al-Kashi donne le troisième côté."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{129}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["\\sqrt{89}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce triangle n'est pas rectangle : il manque le double produit."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{19}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["\\sqrt{34}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce triangle n'est pas rectangle : il manque le double produit."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["49"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\sqrt{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\sqrt{19}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2\\sqrt{13}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce triangle n'est pas rectangle : il manque le double produit."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{17}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\sqrt{11}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce triangle n'est pas rectangle : il manque le double produit."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{29}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["\\sqrt{17}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce triangle n'est pas rectangle : il manque le double produit."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["29"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\sqrt{7}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\sqrt{31}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["\\sqrt{19}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce triangle n'est pas rectangle : il manque le double produit."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["\\sqrt{39}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["\\sqrt{21}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce triangle n'est pas rectangle : il manque le double produit."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 6,
+			"variables": {},
+			"answers": ["39"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["2\\sqrt{13}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["2\\sqrt{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit : attention au signe du cosinus."
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["2\\sqrt{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce triangle n'est pas rectangle : il manque le double produit."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 7,
+			"variables": {},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le carré de la longueur : prends la racine carrée."
+			}
+		}
+	]
+}

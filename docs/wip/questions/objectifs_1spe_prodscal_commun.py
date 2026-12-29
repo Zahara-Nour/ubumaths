@@ -235,8 +235,12 @@ def liste(points):
     return ', '.join(t[:-1]) + ' et ' + t[-1]
 
 
-def oui_non(enonce, case_calcul, question, oui, juste, etapes, hint, messages=None):
-    """Un calcul à écrire, puis une conclusion à choisir : `oui` = (phrase vraie, phrase fausse)."""
-    m = messages or ('Conclusion inversée', 'Relis ton produit scalaire : que dit-il quand il est nul ? Et quand il ne l\'est pas ?')
-    k = 0 if juste else 1
-    return variation(f'{enonce}\n\n{question}\n\n{choix(oui, melanger=False)}', [], [case_calcul, case(str(k), [err(str(1 - k), *m)])], [*etapes, f'**{oui[k][0].upper() + oui[k][1:]}**.'], hint)
+def oui_non(enonce, calculs, sujet, options, juste, etapes, hint, message, variables=(), conditions=None):
+    """Un ou plusieurs calculs à écrire, puis une conclusion à choisir (« Donc … sont : »), mêmes choix dans le même ordre."""
+    autres = [err(str(i), 'Conclusion', message) for i in range(len(options)) if i != juste]
+    return variation(f'{enonce}\n\n{sujet} :\n\n{choix(options, melanger=False)}', list(variables), [*calculs, case(str(juste), autres)],
+                     [*etapes, f'{sujet} **{options[juste]}**.'], hint, conditions)
+
+
+def angle(abc):
+    return f'\\widehat{{{abc}}}'

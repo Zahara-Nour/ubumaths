@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;2)$ et $B(4\\,;6)$.\n\n$\\|\\overrightarrow{AB}\\|=?$ (valeur exacte)",
+			"statement": "Dans un repère orthonormé, on considère les points $A(1\\,;2)$ et $B(4\\,;6)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{AB}\\|=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -44,7 +44,7 @@
 			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
 		},
 		{
-			"statement": "Dans un repère orthonormé, on considère les points $A(-2\\,;3)$ et $B(1\\,;-1)$.\n\n$\\|\\overrightarrow{AB}\\|=?$ (valeur exacte)",
+			"statement": "Dans un repère orthonormé, on considère les points $A(-2\\,;3)$ et $B(1\\,;-1)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{AB}\\|=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -74,7 +74,7 @@
 			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
 		},
 		{
-			"statement": "Dans un repère orthonormé, on considère les points $C(3\\,;-1)$ et $D(-1\\,;1)$.\n\n$\\|\\overrightarrow{CD}\\|=?$ (valeur exacte)",
+			"statement": "Dans un repère orthonormé, on considère les points $C(3\\,;-1)$ et $D(-1\\,;1)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{CD}\\|=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -104,7 +104,7 @@
 			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
 		},
 		{
-			"statement": "Dans un repère orthonormé, on considère les points $A(-4\\,;-2)$ et $B(-1\\,;4)$.\n\n$\\|\\overrightarrow{AB}\\|=?$ (valeur exacte)",
+			"statement": "Dans un repère orthonormé, on considère les points $A(-4\\,;-2)$ et $B(-1\\,;4)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{AB}\\|=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -134,7 +134,7 @@
 			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
 		},
 		{
-			"statement": "Dans un repère orthonormé, on considère les points $E(0\\,;5)$ et $F(-5\\,;-2)$.\n\n$\\|\\overrightarrow{EF}\\|=?$ (valeur exacte)",
+			"statement": "Dans un repère orthonormé, on considère les points $E(0\\,;5)$ et $F(-5\\,;-2)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{EF}\\|=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [
@@ -164,7 +164,7 @@
 			"hint": "Calcule d'abord les coordonnées du vecteur : arrivée moins départ."
 		},
 		{
-			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;-3)$ et $B(-3\\,;2)$.\n\n$\\|\\overrightarrow{AB}\\|=?$ (valeur exacte)",
+			"statement": "Dans un repère orthonormé, on considère les points $A(2\\,;-3)$ et $B(-3\\,;2)$. Donne la valeur exacte.\n\n$\\|\\overrightarrow{AB}\\|=?$",
 			"variables": [],
 			"conditions": [],
 			"blanks": [

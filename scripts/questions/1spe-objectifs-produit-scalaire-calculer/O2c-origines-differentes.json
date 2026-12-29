@@ -14,7 +14,7 @@
 	},
 	"variations": [
 		{
-			"statement": "$ABC$ est un triangle tel que $AB={{a}}$, $BC={{b}}$ et $\\widehat{ABC}=60^\\circ$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=?$ (valeur exacte)",
+			"statement": "$ABC$ est un triangle tel que $AB={{a}}$, $BC={{b}}$ et $\\widehat{ABC}=60^\\circ$. Donne la valeur exacte.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -52,7 +52,7 @@
 			"hint": "Les deux vecteurs partent-ils du même point ? Retourne ceux qu'il faut : chaque retournement change le signe."
 		},
 		{
-			"statement": "$ABC$ est un triangle tel que $AB={{a}}$, $AC={{b}}$ et $\\widehat{BAC}=45^\\circ$.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CA}=?$ (valeur exacte)",
+			"statement": "$ABC$ est un triangle tel que $AB={{a}}$, $AC={{b}}$ et $\\widehat{BAC}=45^\\circ$. Donne la valeur exacte.\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{CA}=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -90,7 +90,7 @@
 			"hint": "Les deux vecteurs partent-ils du même point ? Retourne ceux qu'il faut : chaque retournement change le signe."
 		},
 		{
-			"statement": "$ABC$ est un triangle tel que $BC={{a}}$, $AC={{b}}$ et $\\widehat{BCA}=120^\\circ$.\n\n$\\overrightarrow{BC}\\cdot\\overrightarrow{CA}=?$ (valeur exacte)",
+			"statement": "$ABC$ est un triangle tel que $BC={{a}}$, $AC={{b}}$ et $\\widehat{BCA}=120^\\circ$. Donne la valeur exacte.\n\n$\\overrightarrow{BC}\\cdot\\overrightarrow{CA}=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -128,7 +128,7 @@
 			"hint": "Les deux vecteurs partent-ils du même point ? Retourne ceux qu'il faut : chaque retournement change le signe."
 		},
 		{
-			"statement": "$ABC$ est un triangle tel que $AB={{a}}$, $AC={{b}}$ et $\\widehat{BAC}=135^\\circ$.\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{CA}=?$ (valeur exacte)",
+			"statement": "$ABC$ est un triangle tel que $AB={{a}}$, $AC={{b}}$ et $\\widehat{BAC}=135^\\circ$. Donne la valeur exacte.\n\n$\\overrightarrow{BA}\\cdot\\overrightarrow{CA}=?$",
 			"variables": [
 				{
 					"name": "a",
@@ -166,7 +166,7 @@
 			"hint": "Les deux vecteurs partent-ils du même point ? Retourne ceux qu'il faut : chaque retournement change le signe."
 		},
 		{
-			"statement": "$ABC$ est un triangle tel que $BC={{a}}$, $AB={{b}}$ et $\\widehat{CBA}=30^\\circ$.\n\n$\\overrightarrow{CB}\\cdot\\overrightarrow{AB}=?$ (valeur exacte)",
+			"statement": "$ABC$ est un triangle tel que $BC={{a}}$, $AB={{b}}$ et $\\widehat{CBA}=30^\\circ$. Donne la valeur exacte.\n\n$\\overrightarrow{CB}\\cdot\\overrightarrow{AB}=?$",
 			"variables": [
 				{
 					"name": "a",

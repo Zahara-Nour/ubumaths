@@ -148,7 +148,7 @@ def origines2(pq, rs, s, t):
     q = signe * COS[t][0]
     juste, oppose = (e(('-' if k < 0 else '') + 'a*b/2') + fin for k in (q, -q))
     moins = '-' if signe < 0 else ''
-    return variation(f'$ABC$ est un triangle tel que ${ecrit_(s + x)}={{{{a}}}}$, ${ecrit_(s + y)}={{{{b}}}}$ et $\\widehat{{{x}{s}{y}}}={t}^\\circ$.\n\n${ps(pq, rs)}=?$ (valeur exacte)', [var('a', '3|5|7|9'), var('b', '4|6|8')],
+    return variation(f'$ABC$ est un triangle tel que ${ecrit_(s + x)}={{{{a}}}}$, ${ecrit_(s + y)}={{{{b}}}}$ et $\\widehat{{{x}{s}{y}}}={t}^\\circ$. Donne la valeur exacte.\n\n${ps(pq, rs)}=?$', [var('a', '3|5|7|9'), var('b', '4|6|8')],
                      [case(juste, [err(oppose, 'Angle du triangle pris tel quel' if signe < 0 else 'Signe', 'Fais partir les deux vecteurs du même point avant de lire l\'angle.'),
                                    err(e(('-' if q < 0 else '') + 'a*b'), 'Cosinus oublié', 'Il manque la valeur du cosinus de l\'angle.')])],
                      [f'${ps(pq, rs)}={moins}{ps(s + x, s + y)}$ : les deux vecteurs partent maintenant de ${s}$.', f'${ps(pq, rs)}={moins}{{{{a}}}}\\times{{{{b}}}}\\times{cos_tex(t)}={COULEUR % juste}$.'],

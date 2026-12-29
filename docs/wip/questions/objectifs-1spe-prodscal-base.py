@@ -93,7 +93,7 @@ def norme_points(a, b, noms='AB'):
     a, b = tuple(map(F, a)), tuple(map(F, b))
     u = moins(b, a)
     n = tuple(x + y for x, y in zip(a, b))
-    return variation(f'{REP}{liste(dict(zip(noms, (a, b))))}.\n\n${norme(vec(noms))}=?$ (valeur exacte)', [],
+    return variation(f'{REP}{liste(dict(zip(noms, (a, b))))}. Donne la valeur exacte.\n\n${norme(vec(noms))}=?$', [],
                      [reponse(racine(carre(u)), *erreurs11(u)[:1], (racine(carre(n)), 'Coordonnées des points ajoutées', 'Les coordonnées d\'un vecteur sont des différences : arrivée moins départ.'))],
                      [f'{co(vec(noms), u)}.', f'${norme(vec(noms))}=\\sqrt{{{carres(u)}}}={suite_racine(carre(u))}$.'], 'Calcule d\'abord les coordonnées du vecteur : arrivée moins départ.')
 

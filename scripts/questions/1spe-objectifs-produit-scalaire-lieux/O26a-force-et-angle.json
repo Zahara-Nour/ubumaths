@@ -1,0 +1,479 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire",
+		"point": "1SPE-436"
+	},
+	"title": "Calculer le travail d'une force : cas 1",
+	"description": "Force, trajet et angle ; travail moteur ou résistant.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 100,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On tire une luge sur $40~\\unit{m}$ avec une corde. La force vaut $80~\\unit{N}$ et fait un angle de $60^\\circ$ avec le sens du trajet.\n\nLe travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif.\n\n$W= ?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1600",
+					"expectedErrors": [
+						{
+							"answer": "3200",
+							"label": "Cosinus oublié",
+							"message": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "-1600",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus de l'angle."
+						},
+						{
+							"answer": "2771",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire utilise le cosinus de l'angle."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$W=F\\times AB\\times\\cos 60^\\circ$.",
+					"$W=80\\times 40\\times \\dfrac{1}{2}= \\textcolor{{{color:primary.0}}}{ 1600 }~\\unit{J}$.",
+					"Ce travail est **moteur**."
+				]
+			},
+			"hint": "Le travail est un produit scalaire : force, longueur du trajet et cosinus de l'angle."
+		},
+		{
+			"statement": "Un vent freine un cycliste sur $200~\\unit{m}$. La force du vent vaut $15~\\unit{N}$ et fait un angle de $120^\\circ$ avec le sens du trajet.\n\nLe travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif.\n\n$W= ?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1500",
+					"expectedErrors": [
+						{
+							"answer": "3000",
+							"label": "Cosinus oublié",
+							"message": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "1500",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus de l'angle."
+						},
+						{
+							"answer": "2598",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire utilise le cosinus de l'angle."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$W=F\\times AB\\times\\cos 120^\\circ$.",
+					"$W=15\\times 200\\times \\left(-\\dfrac{1}{2}\\right)= \\textcolor{{{color:primary.0}}}{ -1500 }~\\unit{J}$.",
+					"Ce travail est **résistant**."
+				]
+			},
+			"hint": "Le travail est un produit scalaire : force, longueur du trajet et cosinus de l'angle."
+		},
+		{
+			"statement": "Une caisse glisse sur $6~\\unit{m}$. Le frottement vaut $50~\\unit{N}$ et fait un angle de $180^\\circ$ avec le sens du trajet.\n\nLe travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif.\n\n$W= ?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-300",
+					"expectedErrors": [
+						{
+							"answer": "300",
+							"label": "Cosinus oublié",
+							"message": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "0",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire utilise le cosinus de l'angle."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$W=F\\times AB\\times\\cos 180^\\circ$.",
+					"$W=50\\times 6\\times (-1)= \\textcolor{{{color:primary.0}}}{ -300 }~\\unit{J}$.",
+					"Ce travail est **résistant**."
+				]
+			},
+			"hint": "Le travail est un produit scalaire : force, longueur du trajet et cosinus de l'angle."
+		},
+		{
+			"statement": "Un remorqueur tire un bateau sur $60~\\unit{m}$. La force vaut $95~\\unit{N}$ et fait un angle de $25^\\circ$ avec le sens du trajet.\n\nLe travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif. Arrondis à l'unité.\n\n$W\\approx ?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5166",
+					"expectedErrors": [
+						{
+							"answer": "5700",
+							"label": "Cosinus oublié",
+							"message": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "-5166",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus de l'angle."
+						},
+						{
+							"answer": "2409",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire utilise le cosinus de l'angle."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$W=F\\times AB\\times\\cos 25^\\circ$.",
+					"$W=95\\times 60\\times \\cos 25^\\circ\\approx \\textcolor{{{color:primary.0}}}{ 5166 }~\\unit{J}$.",
+					"Ce travail est **moteur**."
+				]
+			},
+			"hint": "Le travail est un produit scalaire : force, longueur du trajet et cosinus de l'angle."
+		},
+		{
+			"statement": "Un courant ralentit une nageuse sur $50~\\unit{m}$. La force du courant vaut $30~\\unit{N}$ et fait un angle de $140^\\circ$ avec le sens du trajet.\n\nLe travail d'une force constante $\\vec{F}$ sur un trajet rectiligne de $A$ à $B$ est $W=\\vec{F}\\cdot\\overrightarrow{AB}$, en joules. Un travail est moteur s'il est positif, résistant s'il est négatif. Arrondis à l'unité.\n\n$W\\approx ?~\\unit{J}$\n\nCe travail est :\n\n```choix\nmelanger: non\n- moteur\n- résistant\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-1149",
+					"expectedErrors": [
+						{
+							"answer": "1500",
+							"label": "Cosinus oublié",
+							"message": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+						},
+						{
+							"answer": "1149",
+							"label": "Signe",
+							"message": "Vérifie le signe du cosinus de l'angle."
+						},
+						{
+							"answer": "964",
+							"label": "Sinus au lieu du cosinus",
+							"message": "Le produit scalaire utilise le cosinus de l'angle."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Conclusion",
+							"message": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$W=F\\times AB\\times\\cos 140^\\circ$.",
+					"$W=30\\times 50\\times \\cos 140^\\circ\\approx \\textcolor{{{color:primary.0}}}{ -1149 }~\\unit{J}$.",
+					"Ce travail est **résistant**."
+				]
+			},
+			"hint": "Le travail est un produit scalaire : force, longueur du trajet et cosinus de l'angle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1600", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3200", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["-1600", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2771", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire utilise le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1600", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1500", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3000", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1500", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2598", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire utilise le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["-1500", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-300", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["300", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire utilise le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["-300", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["5166", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["5700", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["-5166", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2409", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire utilise le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["5166", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1149", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Cosinus oublié",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1500", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Seule la part de la force dans la direction du trajet travaille : il manque le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1149", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Sinus au lieu du cosinus",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["964", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit scalaire utilise le cosinus de l'angle."
+			}
+		},
+		{
+			"description": "Conclusion",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["-1149", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le signe du travail : positif, il est moteur ; négatif, il est résistant."
+			}
+		}
+	]
+}

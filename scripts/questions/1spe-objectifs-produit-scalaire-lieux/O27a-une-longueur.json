@@ -1,0 +1,315 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire",
+		"point": "1SPE-436"
+	},
+	"title": "Résoudre un problème concret avec la formule d'Al-Kashi : cas 1",
+	"description": "Trouver une longueur.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 150,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour mesurer la largeur $AB$ d'un étang, on se place en $C$. On mesure $CA=120~\\unit{m}$, $CB=90~\\unit{m}$ et $\\widehat{ACB}=72^\\circ$. Quelle est la largeur de l'étang ? Arrondis au mètre.\n\n$?~\\unit{m}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "126",
+					"expectedErrors": [
+						{
+							"answer": "150",
+							"label": "Pythagore",
+							"message": "Rien ne dit que l'angle est droit : utilise la formule d'Al-Kashi."
+						},
+						{
+							"answer": "171",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit."
+						},
+						{
+							"answer": "208",
+							"label": "Calculatrice en radians",
+							"message": "Vérifie que ta calculatrice est réglée en degrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi, avec $d$ la distance cherchée : $d^2=120^2+90^2-2\\times 120\\times 90\\times\\cos 72^\\circ$.",
+					"La calculatrice donne $d\\approx \\textcolor{{{color:primary.0}}}{ 126 }~\\unit{m}$."
+				]
+			},
+			"hint": "Fais un schéma : deux côtés et l'angle qu'ils forment sont connus."
+		},
+		{
+			"statement": "Deux bateaux quittent le même port, en ligne droite. Leurs routes forment un angle de $110^\\circ$. Le premier a parcouru $14~\\unit{km}$, le second $9~\\unit{km}$. Quelle distance les sépare ? Arrondis au kilomètre.\n\n$?~\\unit{km}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "19",
+					"expectedErrors": [
+						{
+							"answer": "17",
+							"label": "Pythagore",
+							"message": "Rien ne dit que l'angle est droit : utilise la formule d'Al-Kashi."
+						},
+						{
+							"answer": "14",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit."
+						},
+						{
+							"answer": "23",
+							"label": "Calculatrice en radians",
+							"message": "Vérifie que ta calculatrice est réglée en degrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi, avec $d$ la distance cherchée : $d^2=14^2+9^2-2\\times 14\\times 9\\times\\cos 110^\\circ$.",
+					"La calculatrice donne $d\\approx \\textcolor{{{color:primary.0}}}{ 19 }~\\unit{km}$."
+				]
+			},
+			"hint": "Fais un schéma : deux côtés et l'angle qu'ils forment sont connus."
+		},
+		{
+			"statement": "Les aiguilles d'une horloge mesurent $60~\\unit{cm}$ et $90~\\unit{cm}$. À $4$ heures, elles forment un angle de $120^\\circ$. Quelle distance sépare leurs pointes ? Arrondis au centimètre.\n\n$?~\\unit{cm}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "131",
+					"expectedErrors": [
+						{
+							"answer": "108",
+							"label": "Pythagore",
+							"message": "Rien ne dit que l'angle est droit : utilise la formule d'Al-Kashi."
+						},
+						{
+							"answer": "79",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit."
+						},
+						{
+							"answer": "54",
+							"label": "Calculatrice en radians",
+							"message": "Vérifie que ta calculatrice est réglée en degrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi, avec $d$ la distance cherchée : $d^2=60^2+90^2-2\\times 60\\times 90\\times\\cos 120^\\circ$.",
+					"La calculatrice donne $d\\approx \\textcolor{{{color:primary.0}}}{ 131 }~\\unit{cm}$."
+				]
+			},
+			"hint": "Fais un schéma : deux côtés et l'angle qu'ils forment sont connus."
+		},
+		{
+			"statement": "Deux tunnels droits partent du même puits et forment un angle de $35^\\circ$. Ils mesurent $250~\\unit{m}$ et $400~\\unit{m}$. Quelle distance sépare leurs extrémités ? Arrondis au mètre.\n\n$?~\\unit{m}$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "242",
+					"expectedErrors": [
+						{
+							"answer": "472",
+							"label": "Pythagore",
+							"message": "Rien ne dit que l'angle est droit : utilise la formule d'Al-Kashi."
+						},
+						{
+							"answer": "622",
+							"label": "Signe",
+							"message": "La formule d'Al-Kashi retranche le double produit."
+						},
+						{
+							"answer": "635",
+							"label": "Calculatrice en radians",
+							"message": "Vérifie que ta calculatrice est réglée en degrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi, avec $d$ la distance cherchée : $d^2=250^2+400^2-2\\times 250\\times 400\\times\\cos 35^\\circ$.",
+					"La calculatrice donne $d\\approx \\textcolor{{{color:primary.0}}}{ 242 }~\\unit{m}$."
+				]
+			},
+			"hint": "Fais un schéma : deux côtés et l'angle qu'ils forment sont connus."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["126"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["150"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que l'angle est droit : utilise la formule d'Al-Kashi."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["171"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["208"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que ta calculatrice est réglée en degrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["19"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que l'angle est droit : utilise la formule d'Al-Kashi."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que ta calculatrice est réglée en degrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["131"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["108"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que l'angle est droit : utilise la formule d'Al-Kashi."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["79"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que ta calculatrice est réglée en degrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["242"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pythagore",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["472"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Rien ne dit que l'angle est droit : utilise la formule d'Al-Kashi."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["622"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule d'Al-Kashi retranche le double produit."
+			}
+		},
+		{
+			"description": "Calculatrice en radians",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["635"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie que ta calculatrice est réglée en degrés."
+			}
+		}
+	]
+}

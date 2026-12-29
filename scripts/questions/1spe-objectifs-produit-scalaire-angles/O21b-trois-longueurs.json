@@ -1,0 +1,475 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > angles et longueurs",
+		"point": "1SPE-320"
+	},
+	"title": "Calculer l'aire d'un triangle avec un produit scalaire : cas 2",
+	"description": "Avec les trois longueurs.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$ABC$ est un triangle tel que $AB=5$, $AC=6$ et $BC=7$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "6\\sqrt{6}",
+					"expectedErrors": [
+						{
+							"answer": "12\\sqrt{6}",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "3",
+							"label": "Cosinus au lieu du sinus",
+							"message": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+						},
+						{
+							"answer": "15",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi : $\\cos \\widehat{BAC}=\\dfrac{5^2+6^2-7^2}{2\\times 5\\times 6}=\\dfrac{1}{5}$.",
+					"$\\sin^2 \\widehat{BAC}=1-\\cos^2 \\widehat{BAC}=\\dfrac{24}{25}$, donc $\\sin \\widehat{BAC}=\\dfrac{2\\sqrt{6}}{5}$.",
+					"La hauteur issue de $C$ mesure $AC\\times\\sin \\widehat{BAC}$.",
+					"L'aire vaut $\\dfrac{1}{2}\\times 5\\times 6\\times \\dfrac{2\\sqrt{6}}{5}=\\textcolor{{{color:primary.0}}}{ 6\\sqrt{6} }$."
+				]
+			},
+			"hint": "La formule d'Al-Kashi donne le cosinus d'un angle ; déduis-en son sinus, puis une hauteur."
+		},
+		{
+			"statement": "$ABC$ est un triangle tel que $AB=13$, $AC=14$ et $BC=15$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "84",
+					"expectedErrors": [
+						{
+							"answer": "168",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "35",
+							"label": "Cosinus au lieu du sinus",
+							"message": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+						},
+						{
+							"answer": "91",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi : $\\cos \\widehat{BAC}=\\dfrac{13^2+14^2-15^2}{2\\times 13\\times 14}=\\dfrac{5}{13}$.",
+					"$\\sin^2 \\widehat{BAC}=1-\\cos^2 \\widehat{BAC}=\\dfrac{144}{169}$, donc $\\sin \\widehat{BAC}=\\dfrac{12}{13}$.",
+					"La hauteur issue de $C$ mesure $AC\\times\\sin \\widehat{BAC}$.",
+					"L'aire vaut $\\dfrac{1}{2}\\times 13\\times 14\\times \\dfrac{12}{13}=\\textcolor{{{color:primary.0}}}{ 84 }$."
+				]
+			},
+			"hint": "La formule d'Al-Kashi donne le cosinus d'un angle ; déduis-en son sinus, puis une hauteur."
+		},
+		{
+			"statement": "$ABC$ est un triangle tel que $AB=5$, $AC=7$ et $BC=8$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "10\\sqrt{3}",
+					"expectedErrors": [
+						{
+							"answer": "20\\sqrt{3}",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "\\dfrac{5}{2}",
+							"label": "Cosinus au lieu du sinus",
+							"message": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+						},
+						{
+							"answer": "\\dfrac{35}{2}",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi : $\\cos \\widehat{BAC}=\\dfrac{5^2+7^2-8^2}{2\\times 5\\times 7}=\\dfrac{1}{7}$.",
+					"$\\sin^2 \\widehat{BAC}=1-\\cos^2 \\widehat{BAC}=\\dfrac{48}{49}$, donc $\\sin \\widehat{BAC}=\\dfrac{4\\sqrt{3}}{7}$.",
+					"La hauteur issue de $C$ mesure $AC\\times\\sin \\widehat{BAC}$.",
+					"L'aire vaut $\\dfrac{1}{2}\\times 5\\times 7\\times \\dfrac{4\\sqrt{3}}{7}=\\textcolor{{{color:primary.0}}}{ 10\\sqrt{3} }$."
+				]
+			},
+			"hint": "La formule d'Al-Kashi donne le cosinus d'un angle ; déduis-en son sinus, puis une hauteur."
+		},
+		{
+			"statement": "$ABC$ est un triangle tel que $AB=3$, $AC=5$ et $BC=7$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{15\\sqrt{3}}{4}",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{15\\sqrt{3}}{2}",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "\\dfrac{15}{4}",
+							"label": "Cosinus au lieu du sinus",
+							"message": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+						},
+						{
+							"answer": "\\dfrac{15}{2}",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi : $\\cos \\widehat{BAC}=\\dfrac{3^2+5^2-7^2}{2\\times 3\\times 5}=-\\dfrac{1}{2}$.",
+					"$\\sin^2 \\widehat{BAC}=1-\\cos^2 \\widehat{BAC}=\\dfrac{3}{4}$, donc $\\sin \\widehat{BAC}=\\dfrac{\\sqrt{3}}{2}$.",
+					"La hauteur issue de $C$ mesure $AC\\times\\sin \\widehat{BAC}$.",
+					"L'aire vaut $\\dfrac{1}{2}\\times 3\\times 5\\times \\dfrac{\\sqrt{3}}{2}=\\textcolor{{{color:primary.0}}}{ \\dfrac{15\\sqrt{3}}{4} }$."
+				]
+			},
+			"hint": "La formule d'Al-Kashi donne le cosinus d'un angle ; déduis-en son sinus, puis une hauteur."
+		},
+		{
+			"statement": "$ABC$ est un triangle tel que $AB=8$, $AC=7$ et $BC=9$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "12\\sqrt{5}",
+					"expectedErrors": [
+						{
+							"answer": "24\\sqrt{5}",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "8",
+							"label": "Cosinus au lieu du sinus",
+							"message": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+						},
+						{
+							"answer": "28",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi : $\\cos \\widehat{BAC}=\\dfrac{8^2+7^2-9^2}{2\\times 8\\times 7}=\\dfrac{2}{7}$.",
+					"$\\sin^2 \\widehat{BAC}=1-\\cos^2 \\widehat{BAC}=\\dfrac{45}{49}$, donc $\\sin \\widehat{BAC}=\\dfrac{3\\sqrt{5}}{7}$.",
+					"La hauteur issue de $C$ mesure $AC\\times\\sin \\widehat{BAC}$.",
+					"L'aire vaut $\\dfrac{1}{2}\\times 8\\times 7\\times \\dfrac{3\\sqrt{5}}{7}=\\textcolor{{{color:primary.0}}}{ 12\\sqrt{5} }$."
+				]
+			},
+			"hint": "La formule d'Al-Kashi donne le cosinus d'un angle ; déduis-en son sinus, puis une hauteur."
+		},
+		{
+			"statement": "$ABC$ est un triangle tel que $AB=4$, $AC=5$ et $BC=7$. Donne la valeur exacte.\n\nL'aire du triangle $ABC$ est $?$.",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4\\sqrt{6}",
+					"expectedErrors": [
+						{
+							"answer": "8\\sqrt{6}",
+							"label": "Moitié oubliée",
+							"message": "L'aire d'un triangle est la moitié de base fois hauteur."
+						},
+						{
+							"answer": "2",
+							"label": "Cosinus au lieu du sinus",
+							"message": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+						},
+						{
+							"answer": "10",
+							"label": "Triangle cru rectangle",
+							"message": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Al-Kashi : $\\cos \\widehat{BAC}=\\dfrac{4^2+5^2-7^2}{2\\times 4\\times 5}=-\\dfrac{1}{5}$.",
+					"$\\sin^2 \\widehat{BAC}=1-\\cos^2 \\widehat{BAC}=\\dfrac{24}{25}$, donc $\\sin \\widehat{BAC}=\\dfrac{2\\sqrt{6}}{5}$.",
+					"La hauteur issue de $C$ mesure $AC\\times\\sin \\widehat{BAC}$.",
+					"L'aire vaut $\\dfrac{1}{2}\\times 4\\times 5\\times \\dfrac{2\\sqrt{6}}{5}=\\textcolor{{{color:primary.0}}}{ 4\\sqrt{6} }$."
+				]
+			},
+			"hint": "La formule d'Al-Kashi donne le cosinus d'un angle ; déduis-en son sinus, puis une hauteur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["6\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["12\\sqrt{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Cosinus au lieu du sinus",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["84"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["168"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Cosinus au lieu du sinus",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["91"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["10\\sqrt{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["20\\sqrt{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Cosinus au lieu du sinus",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{5}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["\\dfrac{35}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{15\\sqrt{3}}{4}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{15\\sqrt{3}}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Cosinus au lieu du sinus",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{15}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["\\dfrac{15}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["12\\sqrt{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["24\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Cosinus au lieu du sinus",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["4\\sqrt{6}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Moitié oubliée",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["8\\sqrt{6}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'aire d'un triangle est la moitié de base fois hauteur."
+			}
+		},
+		{
+			"description": "Cosinus au lieu du sinus",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La hauteur issue de $C$ se calcule avec le sinus de l'angle en $A$."
+			}
+		},
+		{
+			"description": "Triangle cru rectangle",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le triangle n'est pas rectangle en $A$ : cherche d'abord l'angle."
+			}
+		}
+	]
+}

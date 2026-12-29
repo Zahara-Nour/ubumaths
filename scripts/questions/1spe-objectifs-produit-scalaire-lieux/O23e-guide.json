@@ -1,0 +1,496 @@
+{
+	"rangement": {
+		"noeud": "Géométrie > Produit scalaire > lieux de points",
+		"point": "1SPE-317"
+	},
+	"title": "Calculer MA·MB avec le milieu de [AB] : pas à pas",
+	"description": "Guidé : IA, les deux carrés, puis le produit scalaire.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 75,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=7$, et $AB=10$.\n\n$IA=?$\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$\n\n$MI^2=?$\n\n$IA^2=?$\n\nDonc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Segment entier",
+							"message": "Le point $I$ est au milieu : prends la moitié."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "49",
+					"expectedErrors": [
+						{
+							"answer": "14",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "24",
+					"expectedErrors": [
+						{
+							"answer": "74",
+							"label": "Signe",
+							"message": "Les deux carrés se retranchent."
+						},
+						{
+							"answer": "-24",
+							"label": "Ordre inversé",
+							"message": "Vérifie dans quel ordre tu retranches les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[AB]$ : $IA=\\textcolor{{{color:primary.0}}}{ 5 }$.",
+					"$MI^2=\\textcolor{{{color:primary.0}}}{ 49 }$ et $IA^2=\\textcolor{{{color:primary.0}}}{ 25 }$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=49-25=\\textcolor{{{color:primary.0}}}{ 24 }$."
+				]
+			},
+			"hint": "La formule vient de la relation de Chasles, en passant par $I$. Remplace chaque longueur par sa valeur."
+		},
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=3$, et $AB=8$.\n\n$IA=?$\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$\n\n$MI^2=?$\n\n$IA^2=?$\n\nDonc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Segment entier",
+							"message": "Le point $I$ est au milieu : prends la moitié."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "9",
+					"expectedErrors": [
+						{
+							"answer": "6",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "16",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "-7",
+					"expectedErrors": [
+						{
+							"answer": "25",
+							"label": "Signe",
+							"message": "Les deux carrés se retranchent."
+						},
+						{
+							"answer": "7",
+							"label": "Ordre inversé",
+							"message": "Vérifie dans quel ordre tu retranches les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[AB]$ : $IA=\\textcolor{{{color:primary.0}}}{ 4 }$.",
+					"$MI^2=\\textcolor{{{color:primary.0}}}{ 9 }$ et $IA^2=\\textcolor{{{color:primary.0}}}{ 16 }$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=9-16=\\textcolor{{{color:primary.0}}}{ -7 }$."
+				]
+			},
+			"hint": "La formule vient de la relation de Chasles, en passant par $I$. Remplace chaque longueur par sa valeur."
+		},
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=5$, et $AB=10$.\n\n$IA=?$\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$\n\n$MI^2=?$\n\n$IA^2=?$\n\nDonc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "5",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Segment entier",
+							"message": "Le point $I$ est au milieu : prends la moitié."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "25",
+					"expectedErrors": [
+						{
+							"answer": "10",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "50",
+							"label": "Signe",
+							"message": "Les deux carrés se retranchent."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[AB]$ : $IA=\\textcolor{{{color:primary.0}}}{ 5 }$.",
+					"$MI^2=\\textcolor{{{color:primary.0}}}{ 25 }$ et $IA^2=\\textcolor{{{color:primary.0}}}{ 25 }$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=25-25=\\textcolor{{{color:primary.0}}}{ 0 }$."
+				]
+			},
+			"hint": "La formule vient de la relation de Chasles, en passant par $I$. Remplace chaque longueur par sa valeur."
+		},
+		{
+			"statement": "$I$ est le milieu de $[AB]$. $M$ est un point tel que $MI=6$, et $AB=8$.\n\n$IA=?$\n\n$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2-IA^2$\n\n$MI^2=?$\n\n$IA^2=?$\n\nDonc $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=?$",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "4",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Segment entier",
+							"message": "Le point $I$ est au milieu : prends la moitié."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "36",
+					"expectedErrors": [
+						{
+							"answer": "12",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "16",
+					"expectedErrors": [
+						{
+							"answer": "8",
+							"label": "Double au lieu du carré",
+							"message": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+						}
+					],
+					"acceptDecimal": true
+				},
+				{
+					"expectedAnswer": "20",
+					"expectedErrors": [
+						{
+							"answer": "52",
+							"label": "Signe",
+							"message": "Les deux carrés se retranchent."
+						},
+						{
+							"answer": "-20",
+							"label": "Ordre inversé",
+							"message": "Vérifie dans quel ordre tu retranches les deux carrés."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"$I$ est le milieu de $[AB]$ : $IA=\\textcolor{{{color:primary.0}}}{ 4 }$.",
+					"$MI^2=\\textcolor{{{color:primary.0}}}{ 36 }$ et $IA^2=\\textcolor{{{color:primary.0}}}{ 16 }$.",
+					"$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=36-16=\\textcolor{{{color:primary.0}}}{ 20 }$."
+				]
+			},
+			"hint": "La formule vient de la relation de Chasles, en passant par $I$. Remplace chaque longueur par sa valeur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "49", "25", "24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["10", "49", "25", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point $I$ est au milieu : prends la moitié."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "14", "25", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "49", "10", "24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "49", "25", "74"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux carrés se retranchent."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["5", "49", "25", "-24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie dans quel ordre tu retranches les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "9", "16", "-7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["8", "9", "16", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point $I$ est au milieu : prends la moitié."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "6", "16", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "9", "8", "-7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "9", "16", "25"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux carrés se retranchent."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["4", "9", "16", "7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie dans quel ordre tu retranches les deux carrés."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5", "25", "25", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["10", "25", "25", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point $I$ est au milieu : prends la moitié."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5", "10", "25", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5", "25", "10", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["5", "25", "25", "50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux carrés se retranchent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "36", "16", "20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Segment entier",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["8", "36", "16", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le point $I$ est au milieu : prends la moitié."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "12", "16", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "36", "8", "20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le carré d'un nombre est ce nombre multiplié par lui-même."
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "36", "16", "52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux carrés se retranchent."
+			}
+		},
+		{
+			"description": "Ordre inversé",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["4", "36", "16", "-20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie dans quel ordre tu retranches les deux carrés."
+			}
+		}
+	]
+}
