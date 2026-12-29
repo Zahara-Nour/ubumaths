@@ -1,0 +1,598 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Prolonger la notion d'angle : la trigonométrie",
+		"id": "fe5096cf-8370-41c8-bb80-0e95e7dbdb06"
+	},
+	"section": "Les exercices",
+	"seriesRemplacees": [],
+	"objectifs": [
+		{
+			"content": "Convertir un angle de degrés en radians ou de radians en degrés",
+			"group_name": "Radians et cercle trigonométrique",
+			"entrainer": [
+				{
+					"templateId": "3d760445-d81e-4245-a9b2-4af2015153f8",
+					"modele": "Méthode : convertir entre degrés et radians"
+				},
+				{
+					"templateId": "4b3c1d88-c064-45da-8976-820dff5be28e",
+					"modele": "Convertir des degrés en radians"
+				},
+				{
+					"templateId": "7507c749-c42d-476b-a566-0564e53e2879",
+					"modele": "Convertir entre degrés et radians : cas 1"
+				},
+				{
+					"templateId": "729b7c7c-3812-4b65-a4a3-7a554290cbc4",
+					"modele": "Convertir entre degrés et radians : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "7507c749-c42d-476b-a566-0564e53e2879",
+					"modele": "Convertir entre degrés et radians : cas 1"
+				},
+				{
+					"templateId": "729b7c7c-3812-4b65-a4a3-7a554290cbc4",
+					"modele": "Convertir entre degrés et radians : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la longueur d'un arc de cercle",
+			"group_name": "Radians et cercle trigonométrique",
+			"entrainer": [
+				{
+					"templateId": "70d5c443-415e-4f93-8e4a-b8f1dea108d3",
+					"modele": "Méthode : longueur d'un arc dont l'angle est en degrés"
+				},
+				{
+					"templateId": "ac9b1868-c019-42c3-a5fe-4b2952cce654",
+					"modele": "Longueur d'un arc du cercle trigonométrique"
+				},
+				{
+					"templateId": "e28f7613-6ff4-4cdd-b88c-ece9dadf4548",
+					"modele": "Calculer la longueur d'un arc de cercle : cas 1"
+				},
+				{
+					"templateId": "60e688f5-1f13-4f59-b6c2-60c251f5d923",
+					"modele": "Calculer la longueur d'un arc de cercle : cas 2"
+				},
+				{
+					"templateId": "05564fa6-8728-4da1-a17a-5c436e3477c6",
+					"modele": "Calculer la longueur d'un arc de cercle : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e28f7613-6ff4-4cdd-b88c-ece9dadf4548",
+					"modele": "Calculer la longueur d'un arc de cercle : cas 1"
+				},
+				{
+					"templateId": "60e688f5-1f13-4f59-b6c2-60c251f5d923",
+					"modele": "Calculer la longueur d'un arc de cercle : cas 2"
+				},
+				{
+					"templateId": "05564fa6-8728-4da1-a17a-5c436e3477c6",
+					"modele": "Calculer la longueur d'un arc de cercle : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Trouver l'angle ou le rayon à partir de la longueur d'un arc",
+			"group_name": "Radians et cercle trigonométrique",
+			"entrainer": [
+				{
+					"templateId": "b2bab592-c269-4869-b4df-5cadd34d1a82",
+					"modele": "Trouver l'angle ou le rayon à partir de la longueur d'un arc : cas 1"
+				},
+				{
+					"templateId": "47555d6e-779a-453d-8ca5-64484268bda7",
+					"modele": "Trouver l'angle ou le rayon à partir de la longueur d'un arc : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "b2bab592-c269-4869-b4df-5cadd34d1a82",
+					"modele": "Trouver l'angle ou le rayon à partir de la longueur d'un arc : cas 1"
+				},
+				{
+					"templateId": "47555d6e-779a-453d-8ca5-64484268bda7",
+					"modele": "Trouver l'angle ou le rayon à partir de la longueur d'un arc : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Placer sur le cercle trigonométrique le point associé à un réel",
+			"group_name": "Radians et cercle trigonométrique",
+			"entrainer": [
+				{
+					"templateId": "09f75312-b670-4157-a915-e57926a097c4",
+					"modele": "Méthode : placer l'image d'un réel sur le cercle"
+				},
+				{
+					"templateId": "558c31a7-cbf0-4f7f-b282-2ada6a64c9f3",
+					"modele": "Placer un point sur le cercle trigonométrique"
+				},
+				{
+					"templateId": "25569ded-7270-470b-b834-3f4ac4f76efe",
+					"modele": "Placer sur le cercle le point associé à un réel : cas 1"
+				},
+				{
+					"templateId": "f19b04e0-0474-4bc9-8dce-fb80e77eebb1",
+					"modele": "Placer sur le cercle le point associé à un réel : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "25569ded-7270-470b-b834-3f4ac4f76efe",
+					"modele": "Placer sur le cercle le point associé à un réel : cas 1"
+				},
+				{
+					"templateId": "f19b04e0-0474-4bc9-8dce-fb80e77eebb1",
+					"modele": "Placer sur le cercle le point associé à un réel : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire le réel associé à un point du cercle trigonométrique",
+			"group_name": "Radians et cercle trigonométrique",
+			"entrainer": [
+				{
+					"templateId": "aad6c700-242c-40a4-bd13-f24b016a8a59",
+					"modele": "Lire le réel associé à un point du cercle"
+				},
+				{
+					"templateId": "791c2671-1ae9-451f-8e9a-da70582ec95a",
+					"modele": "Lire le réel associé à un point du cercle : cas 1"
+				},
+				{
+					"templateId": "2308ef46-575e-4f6f-8840-a2117cf568ca",
+					"modele": "Lire le réel associé à un point du cercle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "791c2671-1ae9-451f-8e9a-da70582ec95a",
+					"modele": "Lire le réel associé à un point du cercle : cas 1"
+				},
+				{
+					"templateId": "2308ef46-575e-4f6f-8840-a2117cf568ca",
+					"modele": "Lire le réel associé à un point du cercle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Dire si deux réels sont associés au même point du cercle",
+			"group_name": "Radians et cercle trigonométrique",
+			"entrainer": [
+				{
+					"templateId": "523dd21b-6410-4b47-832b-05cbf36522e7",
+					"modele": "Méthode : deux réels ont-ils la même image ?"
+				},
+				{
+					"templateId": "8018a5a1-996e-4693-bc48-badf1ff413f3",
+					"modele": "Dire si deux réels sont associés au même point : cas 1"
+				},
+				{
+					"templateId": "3131c34c-0651-4a08-8088-aab81c2fc502",
+					"modele": "Dire si deux réels sont associés au même point : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "8018a5a1-996e-4693-bc48-badf1ff413f3",
+					"modele": "Dire si deux réels sont associés au même point : cas 1"
+				},
+				{
+					"templateId": "3131c34c-0651-4a08-8088-aab81c2fc502",
+					"modele": "Dire si deux réels sont associés au même point : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le réel de ]−π ; π] ou de [0 ; 2π[ associé au même point qu'un réel donné",
+			"group_name": "Radians et cercle trigonométrique",
+			"entrainer": [
+				{
+					"templateId": "f7194c9d-5056-4444-8a66-78205d1dde32",
+					"modele": "Ramener un réel dans ]−π ; π]"
+				},
+				{
+					"templateId": "6a461989-66f1-457d-9673-969e869b7dd5",
+					"modele": "Ramener un réel dans [0 ; 2π["
+				},
+				{
+					"templateId": "1e8cd60e-be28-40e3-a8cf-29553a00e057",
+					"modele": "Ramener un réel dans un intervalle : cas 1"
+				},
+				{
+					"templateId": "7e017939-7d96-436d-b615-9ca178f67bc7",
+					"modele": "Ramener un réel dans un intervalle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "1e8cd60e-be28-40e3-a8cf-29553a00e057",
+					"modele": "Ramener un réel dans un intervalle : cas 1"
+				},
+				{
+					"templateId": "7e017939-7d96-436d-b615-9ca178f67bc7",
+					"modele": "Ramener un réel dans un intervalle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Lire une valeur approchée du cosinus et du sinus d'un réel sur le cercle trigonométrique",
+			"group_name": "Cosinus et sinus d'un réel",
+			"entrainer": [
+				{
+					"templateId": "64eff843-ffba-4790-95ba-2f3137d2b6cf",
+					"modele": "Lire un cosinus et un sinus sur le cercle : cas 1"
+				},
+				{
+					"templateId": "5e9591f6-baaa-4ec5-8be9-b20d208a5569",
+					"modele": "Lire un cosinus et un sinus sur le cercle : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "64eff843-ffba-4790-95ba-2f3137d2b6cf",
+					"modele": "Lire un cosinus et un sinus sur le cercle : cas 1"
+				},
+				{
+					"templateId": "5e9591f6-baaa-4ec5-8be9-b20d208a5569",
+					"modele": "Lire un cosinus et un sinus sur le cercle : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver le signe du cosinus et du sinus d'un réel",
+			"group_name": "Cosinus et sinus d'un réel",
+			"entrainer": [
+				{
+					"templateId": "2985f0c7-3b70-44af-b349-cd781fb108d0",
+					"modele": "Cours : signes du cosinus et du sinus"
+				},
+				{
+					"templateId": "e07a8faa-f49a-4552-8a2e-3654a521d1e0",
+					"modele": "Trouver le signe du cosinus et du sinus : cas 1"
+				},
+				{
+					"templateId": "37278264-89c6-4bb7-9593-f3b217a3a849",
+					"modele": "Trouver le signe du cosinus et du sinus : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "e07a8faa-f49a-4552-8a2e-3654a521d1e0",
+					"modele": "Trouver le signe du cosinus et du sinus : cas 1"
+				},
+				{
+					"templateId": "37278264-89c6-4bb7-9593-f3b217a3a849",
+					"modele": "Trouver le signe du cosinus et du sinus : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Donner la valeur exacte du cosinus et du sinus d'un réel comme 5π/6 ou −π/4",
+			"group_name": "Cosinus et sinus d'un réel",
+			"entrainer": [
+				{
+					"templateId": "5a89b292-e311-40fb-9115-e6572d031e40",
+					"modele": "Cosinus et sinus des angles remarquables"
+				},
+				{
+					"templateId": "14e2512c-10be-449d-a312-df201a670de6",
+					"modele": "Méthode : quel réel remarquable, quelle symétrie ?"
+				},
+				{
+					"templateId": "84885d6f-ee4c-43c0-91e7-a5ce78d05ec4",
+					"modele": "Méthode : cosinus et sinus d'un angle associé"
+				},
+				{
+					"templateId": "679a2e3e-d034-4c9f-8c8f-5e0b6f545d1a",
+					"modele": "Cosinus et sinus d'angles associés"
+				},
+				{
+					"templateId": "9d4805ab-29c4-4c22-a863-913400e1083d",
+					"modele": "Donner la valeur exacte de cos x et sin x : cas 1"
+				},
+				{
+					"templateId": "9a1d60c6-d528-42e5-9e38-2e1840a0254e",
+					"modele": "Donner la valeur exacte de cos x et sin x : cas 2"
+				},
+				{
+					"templateId": "59718e94-b974-4f78-92cc-b979a4c6b3be",
+					"modele": "Donner la valeur exacte de cos x et sin x : cas 3"
+				},
+				{
+					"templateId": "2d36ae9a-9869-4554-919d-44c1f3fd6267",
+					"modele": "Donner la valeur exacte de cos x et sin x : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "9d4805ab-29c4-4c22-a863-913400e1083d",
+					"modele": "Donner la valeur exacte de cos x et sin x : cas 1"
+				},
+				{
+					"templateId": "9a1d60c6-d528-42e5-9e38-2e1840a0254e",
+					"modele": "Donner la valeur exacte de cos x et sin x : cas 2"
+				},
+				{
+					"templateId": "59718e94-b974-4f78-92cc-b979a4c6b3be",
+					"modele": "Donner la valeur exacte de cos x et sin x : cas 3"
+				},
+				{
+					"templateId": "2d36ae9a-9869-4554-919d-44c1f3fd6267",
+					"modele": "Donner la valeur exacte de cos x et sin x : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Donner la valeur exacte du cosinus et du sinus d'un réel plus grand qu'un tour, comme 17π/6 ou −7π",
+			"group_name": "Cosinus et sinus d'un réel",
+			"entrainer": [
+				{
+					"templateId": "9e1f0575-389f-4a2a-a8cb-cc0f90f84f2e",
+					"modele": "Cosinus et sinus des multiples de π/2"
+				},
+				{
+					"templateId": "679a2e3e-d034-4c9f-8c8f-5e0b6f545d1a",
+					"modele": "Cosinus et sinus d'angles associés"
+				},
+				{
+					"templateId": "456502ce-1802-4acd-8ab0-b47d3563ad9a",
+					"modele": "Donner cos x et sin x pour un réel de plus d'un tour : cas 1"
+				},
+				{
+					"templateId": "415732bc-8d7b-427f-a4a4-b886a44a707b",
+					"modele": "Donner cos x et sin x pour un réel de plus d'un tour : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "456502ce-1802-4acd-8ab0-b47d3563ad9a",
+					"modele": "Donner cos x et sin x pour un réel de plus d'un tour : cas 1"
+				},
+				{
+					"templateId": "415732bc-8d7b-427f-a4a4-b886a44a707b",
+					"modele": "Donner cos x et sin x pour un réel de plus d'un tour : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver cos(−x), cos(π − x), sin(π + x)… quand on connaît cos x et sin x",
+			"group_name": "Cosinus et sinus d'un réel",
+			"entrainer": [
+				{
+					"templateId": "b4dd83ff-6705-47f3-9c6f-b84874d9b669",
+					"modele": "Cours : angles associés et symétries du cercle"
+				},
+				{
+					"templateId": "a7330bce-376f-4e03-baa8-ae5ecc9b5d08",
+					"modele": "Trouver le cosinus et le sinus d'un réel associé à x : cas 1"
+				},
+				{
+					"templateId": "e539bd3c-0874-456a-81dc-3fb8844e4868",
+					"modele": "Trouver le cosinus et le sinus d'un réel associé à x : cas 2"
+				},
+				{
+					"templateId": "02713cef-aefb-4192-88eb-8f3ddc0e60e9",
+					"modele": "Trouver le cosinus et le sinus d'un réel associé à x : cas 3"
+				},
+				{
+					"templateId": "96903018-036e-4a6d-becd-4d8cee79d317",
+					"modele": "Trouver le cosinus et le sinus d'un réel associé à x : cas 4"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "a7330bce-376f-4e03-baa8-ae5ecc9b5d08",
+					"modele": "Trouver le cosinus et le sinus d'un réel associé à x : cas 1"
+				},
+				{
+					"templateId": "e539bd3c-0874-456a-81dc-3fb8844e4868",
+					"modele": "Trouver le cosinus et le sinus d'un réel associé à x : cas 2"
+				},
+				{
+					"templateId": "02713cef-aefb-4192-88eb-8f3ddc0e60e9",
+					"modele": "Trouver le cosinus et le sinus d'un réel associé à x : cas 3"
+				},
+				{
+					"templateId": "96903018-036e-4a6d-becd-4d8cee79d317",
+					"modele": "Trouver le cosinus et le sinus d'un réel associé à x : cas 4"
+				}
+			]
+		},
+		{
+			"content": "Calculer cos x quand on connaît sin x, ou sin x quand on connaît cos x",
+			"group_name": "Cosinus et sinus d'un réel",
+			"entrainer": [
+				{
+					"templateId": "ee4e2ac6-c683-47ec-91bd-524409ef241e",
+					"modele": "Calculer cos x connaissant sin x"
+				},
+				{
+					"templateId": "7dba5a1d-305e-4cdf-aa9a-a07acfc1b4af",
+					"modele": "Calculer sin x connaissant cos x"
+				},
+				{
+					"templateId": "61117acd-2321-4703-beb4-14031ecfa692",
+					"modele": "Calculer cos x ou sin x quand on connaît l'autre : cas 1"
+				},
+				{
+					"templateId": "8d62c5b1-d05f-4153-948c-84f002ff8f72",
+					"modele": "Calculer cos x ou sin x quand on connaît l'autre : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "61117acd-2321-4703-beb4-14031ecfa692",
+					"modele": "Calculer cos x ou sin x quand on connaît l'autre : cas 1"
+				},
+				{
+					"templateId": "8d62c5b1-d05f-4153-948c-84f002ff8f72",
+					"modele": "Calculer cos x ou sin x quand on connaît l'autre : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver un réel dont on connaît le cosinus et le sinus",
+			"group_name": "Cosinus et sinus d'un réel",
+			"entrainer": [
+				{
+					"templateId": "c6160445-80e6-4e75-b09c-cad559191396",
+					"modele": "Trouver un réel dont on connaît le cosinus et le sinus : cas 1"
+				},
+				{
+					"templateId": "dd6b8ec6-11b7-457d-9539-33d293837472",
+					"modele": "Trouver un réel dont on connaît le cosinus et le sinus : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c6160445-80e6-4e75-b09c-cad559191396",
+					"modele": "Trouver un réel dont on connaît le cosinus et le sinus : cas 1"
+				},
+				{
+					"templateId": "dd6b8ec6-11b7-457d-9539-33d293837472",
+					"modele": "Trouver un réel dont on connaît le cosinus et le sinus : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la distance parcourue par un point qui tourne",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "eb4f8168-8a02-4df0-9cc2-b97a1affd4ad",
+					"modele": "Problème : la roue de vélo"
+				},
+				{
+					"templateId": "34e9cd14-6a71-4723-853d-a36e3e031e90",
+					"modele": "Problème : les aiguilles d'une horloge"
+				},
+				{
+					"templateId": "b13ea56f-fed7-42a6-a222-a17cd8ba740f",
+					"modele": "Problème : distance le long d'un méridien"
+				},
+				{
+					"templateId": "3cbd6298-0e87-4695-9f17-862624f52906",
+					"modele": "Calculer la distance parcourue par un point qui tourne : cas 1"
+				},
+				{
+					"templateId": "d329f644-18fb-47e3-8e59-063ff5661c7b",
+					"modele": "Calculer la distance parcourue par un point qui tourne : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "3cbd6298-0e87-4695-9f17-862624f52906",
+					"modele": "Calculer la distance parcourue par un point qui tourne : cas 1"
+				},
+				{
+					"templateId": "d329f644-18fb-47e3-8e59-063ff5661c7b",
+					"modele": "Calculer la distance parcourue par un point qui tourne : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Trouver de quel angle ou de combien de tours un objet a tourné",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "eb4f8168-8a02-4df0-9cc2-b97a1affd4ad",
+					"modele": "Problème : la roue de vélo"
+				},
+				{
+					"templateId": "34e9cd14-6a71-4723-853d-a36e3e031e90",
+					"modele": "Problème : les aiguilles d'une horloge"
+				},
+				{
+					"templateId": "b13ea56f-fed7-42a6-a222-a17cd8ba740f",
+					"modele": "Problème : distance le long d'un méridien"
+				},
+				{
+					"templateId": "54ee3139-d94b-4069-8f16-b1627da0ee36",
+					"modele": "Trouver de combien un objet a tourné : cas 1"
+				},
+				{
+					"templateId": "dcab60a3-af96-4c61-ada2-f20718f16b16",
+					"modele": "Trouver de combien un objet a tourné : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "54ee3139-d94b-4069-8f16-b1627da0ee36",
+					"modele": "Trouver de combien un objet a tourné : cas 1"
+				},
+				{
+					"templateId": "dcab60a3-af96-4c61-ada2-f20718f16b16",
+					"modele": "Trouver de combien un objet a tourné : cas 2"
+				}
+			]
+		},
+		{
+			"content": "Calculer la hauteur ou la position d'un point qui tourne sur un cercle",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "1fd789e2-ce84-454d-81ee-8744c66662d5",
+					"modele": "Problème : la hauteur d'une nacelle de grande roue"
+				},
+				{
+					"templateId": "213d495f-522c-430e-a668-acc36bd404d1",
+					"modele": "Trouver la hauteur ou la position d'un point qui tourne : cas 1"
+				},
+				{
+					"templateId": "edcf74ae-b445-431d-8ed7-92bd35f76ed8",
+					"modele": "Trouver la hauteur ou la position d'un point qui tourne : cas 2"
+				},
+				{
+					"templateId": "233b3cba-54e0-43c6-833f-6108e2df1676",
+					"modele": "Trouver la hauteur ou la position d'un point qui tourne : cas 3"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "213d495f-522c-430e-a668-acc36bd404d1",
+					"modele": "Trouver la hauteur ou la position d'un point qui tourne : cas 1"
+				},
+				{
+					"templateId": "edcf74ae-b445-431d-8ed7-92bd35f76ed8",
+					"modele": "Trouver la hauteur ou la position d'un point qui tourne : cas 2"
+				},
+				{
+					"templateId": "233b3cba-54e0-43c6-833f-6108e2df1676",
+					"modele": "Trouver la hauteur ou la position d'un point qui tourne : cas 3"
+				}
+			]
+		},
+		{
+			"content": "Calculer une longueur exacte dans un triangle rectangle dont un angle est donné en radians",
+			"group_name": "Résoudre un problème",
+			"entrainer": [
+				{
+					"templateId": "c3b9ba7d-bb53-492b-b687-903959c9bf42",
+					"modele": "Calculer une longueur exacte avec un angle en radians : cas 1"
+				},
+				{
+					"templateId": "c71ed097-178d-473b-b1d2-380916e1dd00",
+					"modele": "Calculer une longueur exacte avec un angle en radians : cas 2"
+				}
+			],
+			"tester": [
+				{
+					"templateId": "c3b9ba7d-bb53-492b-b687-903959c9bf42",
+					"modele": "Calculer une longueur exacte avec un angle en radians : cas 1"
+				},
+				{
+					"templateId": "c71ed097-178d-473b-b1d2-380916e1dd00",
+					"modele": "Calculer une longueur exacte avec un angle en radians : cas 2"
+				}
+			]
+		}
+	]
+}
