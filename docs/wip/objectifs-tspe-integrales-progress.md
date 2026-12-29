@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : paquets des groupes 1 à 5 validés, ceux du groupe 6 proposés ; ensuite le groupe 7, le dernier (étape 2).
-- **En attente de David** : la validation des paquets du groupe 6, « Calculer une aire ».
+- **Prochaine action** : paquets des groupes 1 à 6 validés, ceux du groupe 7 proposés ; ensuite écrire les 60 modèles (étape 3).
+- **En attente de David** : la validation des paquets du groupe 7, « Valeur moyenne et problèmes ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -237,7 +237,7 @@ l'entraînement de 15 et de 16, avec les deux familles mêlées. Écarté : `b45
 plusieurs objectifs : ils servent à l'entraînement de chacun. Écartés : `caa5cd6f` (valeur exacte ou estimation : aucun objectif de
 la liste ne le demande) et `a4fab858` (encadrement de Hₙ : approfondissement).
 
-**Calculer une aire : proposé le 2026-12-29, à valider.** 7 modèles à créer, 53 en tout.
+**Calculer une aire : validé par David le 2026-12-29**, reprise de `2bab4895` et `2c643669` comprise. 7 modèles à créer, 53 en tout.
 
 24. Écrire une aire à l'aide d'intégrales
     - M'entraîner : `2bab4895`.
@@ -257,3 +257,29 @@ la liste ne le demande) et `a4fab858` (encadrement de Hₙ : approfondissement).
 
 `2bab4895` et `2c643669` n'ont que le niveau Tle complémentaires (déjà dans des séries du chapitre) ; `164edf6b` a les deux. Tous
 repris tels quels.
+
+**Valeur moyenne et problèmes : proposé le 2026-12-29, à valider.** 7 modèles à créer, 60 en tout.
+
+28. Calculer la valeur moyenne d'une fonction
+    - M'entraîner : `76843d15`.
+    - Me tester, à créer : borne du bas non nulle (les erreurs : oublier de diviser par b − a, diviser par b, prendre la moyenne
+      de f(a) et f(b)).
+29. Estimer graphiquement une valeur moyenne
+    - M'entraîner : `b9d542d5`.
+    - Me tester, à créer, quatre valeurs proposées : courbe et quadrillage (les erreurs : donner l'intégrale, prendre le milieu
+      entre le minimum et le maximum).
+30. Encadrer une valeur moyenne
+    - M'entraîner : `7a0b795c` (f croissante seulement) ; et le modèle neuf « non monotone ».
+    - Me tester, à créer : f monotone donnée par son expression, décroissante comprise ; f non monotone, donnée par sa courbe ou
+      ses variations (l'erreur : prendre f(a) et f(b)).
+31. Calculer une grandeur à l'aide d'une intégrale dans une situation concrète
+    - M'entraîner : `f26151ff`, `ef513335`.
+    - Me tester, à créer, sans donner l'intégrale à écrire : quantité accumulée, comme une distance à partir d'une vitesse ;
+      quantité finale à partir d'une quantité initiale et d'une vitesse de variation (l'erreur : oublier la quantité initiale).
+32. Calculer une grandeur moyenne dans une situation concrète
+    - M'entraîner : `298e2335`, `ef513335`.
+    - Me tester, à créer : température, concentration ou vitesse moyenne entre deux instants, le premier non nul.
+
+`ef513335` n'a que le niveau Tle complémentaires (déjà dans une série du chapitre) ; il mêle grandeurs (v0, v2, v4) et moyennes
+(v1, v3), donc il sert à 31 et à 32. Les autres ont les deux niveaux. Tous repris tels quels. Écartés : `c537dba8` et `3e7d47c6`,
+questions de cours.
