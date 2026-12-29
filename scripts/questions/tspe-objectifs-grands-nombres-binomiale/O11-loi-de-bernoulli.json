@@ -1,0 +1,296 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-522"
+	},
+	"title": "Calculer l'espérance et l'écart type d'une variable de Bernoulli",
+	"description": "Situation concrète ; le pourcentage porte parfois sur le contraire.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un lycée, ${{t}}~\\%$ des élèves sont demi-pensionnaires. On choisit un élève au hasard. $X$ vaut $1$ s'il est demi-pensionnaire, et $0$ sinon.\n\nArrondis l'écart type au centième.\n\n$E(X)=?$, $V(X)=?$ et $\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "55..88"
+				}
+			],
+			"conditions": ["floor(100*(sqrt((t)*(100-t)/10000))) != 100*(sqrt((t)*(100-t)/10000))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(t)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100-t)/100}}",
+							"label": "Contraire",
+							"message": "Tu as pris la probabilité du contraire : relis quand $X$ vaut $1$."
+						},
+						{
+							"answer": "{{eval:t}}",
+							"label": "Pourcentage",
+							"message": "L'espérance est ici une probabilité, comprise entre $0$ et $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(t)*(100-t)/10000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(t)^2/10000}}",
+							"label": "p au carré",
+							"message": "La variance est $p(1-p)$, pas $p^2$."
+						},
+						{
+							"answer": "{{eval:(100-t)/100}}",
+							"label": "p oublié",
+							"message": "Multiplie aussi par $p$ : la variance est $p(1-p)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:sqrt((t)*(100-t)/10000);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((t)*(100-t)/10000))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ suit la loi de Bernoulli de paramètre $p={{eval:t/100;d}}$.",
+					"$E(X)=p={{eval:(t)/100;d}}$ et $V(X)=p(1-p)={{eval:(t)/100;d}}\\times{{eval:(100-t)/100;d}}={{eval:(t)*(100-t)/10000;d}}$.",
+					"$\\sigma(X)=\\sqrt{ {{eval:(t)*(100-t)/10000;d}} }\\approx{{eval:sqrt((t)*(100-t)/10000);a2}}$."
+				]
+			},
+			"hint": "Quand $X$ vaut-elle $1$ ? Avec quelle probabilité ?"
+		},
+		{
+			"statement": "Une machine fabrique ${{t}}~\\%$ de pièces **défectueuses**. On prélève une pièce au hasard. $X$ vaut $1$ si la pièce est sans défaut, et $0$ sinon.\n\nArrondis l'écart type au centième.\n\n$E(X)=?$, $V(X)=?$ et $\\sigma(X)=?$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "3..20"
+				}
+			],
+			"conditions": ["floor(100*(sqrt((100-t)*(t)/10000))) != 100*(sqrt((100-t)*(t)/10000))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(100-t)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(t)/100}}",
+							"label": "Contraire",
+							"message": "Tu as pris la probabilité du contraire : relis quand $X$ vaut $1$."
+						},
+						{
+							"answer": "{{eval:100-t}}",
+							"label": "Pourcentage",
+							"message": "L'espérance est ici une probabilité, comprise entre $0$ et $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:(100-t)*(t)/10000;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(100-t)^2/10000}}",
+							"label": "p au carré",
+							"message": "La variance est $p(1-p)$, pas $p^2$."
+						},
+						{
+							"answer": "{{eval:(t)/100}}",
+							"label": "p oublié",
+							"message": "Multiplie aussi par $p$ : la variance est $p(1-p)$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:sqrt((100-t)*(t)/10000);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*((100-t)*(t)/10000))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X=1$ quand la pièce est sans défaut : $p=1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"$E(X)=p={{eval:(100-t)/100;d}}$ et $V(X)=p(1-p)={{eval:(100-t)/100;d}}\\times{{eval:(t)/100;d}}={{eval:(100-t)*(t)/10000;d}}$.",
+					"$\\sigma(X)=\\sqrt{ {{eval:(100-t)*(t)/10000;d}} }\\approx{{eval:sqrt((100-t)*(t)/10000);a2}}$."
+				]
+			},
+			"hint": "Quand $X$ vaut-elle $1$ ? Avec quelle probabilité ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "79"
+			},
+			"answers": ["0{,}79", "0{,}1659", "0{,}41"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "79"
+			},
+			"answers": ["\\frac{21}{100}", "0{,}1659", "0{,}41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la probabilité du contraire : relis quand $X$ vaut $1$."
+			}
+		},
+		{
+			"description": "Pourcentage (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "79"
+			},
+			"answers": ["79", "0{,}1659", "0{,}41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'espérance est ici une probabilité, comprise entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "p au carré (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "79"
+			},
+			"answers": ["0{,}79", "\\frac{6241}{10000}", "0{,}41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est $p \\left( 1 - p \\right)$, pas $p^2$."
+			}
+		},
+		{
+			"description": "p oublié (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "79"
+			},
+			"answers": ["0{,}79", "\\frac{21}{100}", "0{,}41"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi par $p$ : la variance est $p \\left( 1 - p \\right)$."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 3)",
+			"variationIndex": 0,
+			"variables": {
+				"t": "79"
+			},
+			"answers": ["0{,}79", "0{,}1659", "0{,}17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0{,}95", "0{,}0475", "0{,}22"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["\\frac{1}{20}", "0{,}0475", "0{,}22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris la probabilité du contraire : relis quand $X$ vaut $1$."
+			}
+		},
+		{
+			"description": "Pourcentage (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["95", "0{,}0475", "0{,}22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'espérance est ici une probabilité, comprise entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "p au carré (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0{,}95", "\\frac{361}{400}", "0{,}22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est $p \\left( 1 - p \\right)$, pas $p^2$."
+			}
+		},
+		{
+			"description": "p oublié (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0{,}95", "\\frac{1}{20}", "0{,}22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Multiplie aussi par $p$ : la variance est $p \\left( 1 - p \\right)$."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 3)",
+			"variationIndex": 1,
+			"variables": {
+				"t": "5"
+			},
+			"answers": ["0{,}95", "0{,}0475", "0{,}05"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'écart type est sa racine carrée."
+			}
+		}
+	]
+}

@@ -1,0 +1,296 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire",
+		"point": "TSPE-479"
+	},
+	"title": "Calculer l'aire entre une courbe et l'axe des abscisses : cas 2",
+	"description": "Unités des axes différentes de 1 cm.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un repère orthogonal, l'unité est ${{u}}$ cm sur l'axe des abscisses et ${{w}}$ cm sur l'axe des ordonnées. On considère le domaine compris entre la courbe de la fonction $f$ définie par $f(x)={{eval:3*k}}x^2+{{c}}$, l'axe des abscisses et les droites d'équations $x=0$ et $x={{b}}$.\n\nAire du domaine (valeur exacte) : $?$ cm²",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["u*w != 1", "u != w", "u*w != u+w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*w*(k*b^3+c*b)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1*(k*b^3+c*b)}}",
+							"label": "Unités d'aire",
+							"message": "C'est l'aire en unités d'aire. Une unité d'aire ne mesure pas $1$ cm² ici."
+						},
+						{
+							"answer": "{{eval:(u+w)*(k*b^3+c*b)}}",
+							"label": "Unités ajoutées",
+							"message": "Une unité d'aire est un rectangle : son aire est le produit des deux unités, pas leur somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est positive sur cet intervalle : l'aire est $\\displaystyle\\int_{ 0 }^{ {{b}} }f(x)\\,\\mathrm{d}x={{eval:1*(k*b^3+c*b)}}$ unités d'aire.",
+					"Une unité d'aire mesure ${{u}}\\times{{w}}={{eval:u*w}}$ cm². L'aire du domaine est ${{eval:u*w*(k*b^3+c*b)}}$ cm²."
+				]
+			},
+			"hint": "Calcule l'aire en unités d'aire. Combien de cm² vaut le rectangle dont les côtés sont les unités des deux axes ?"
+		},
+		{
+			"statement": "Dans un repère orthogonal, l'unité est ${{u}}$ cm sur l'axe des abscisses et ${{w}}$ cm sur l'axe des ordonnées. On considère le domaine compris entre la courbe de la fonction $f$ définie par $f(x)=\\dfrac{ {{k}} }{ x }$, l'axe des abscisses et les droites d'équations $x=1$ et $x={{n}}$.\n\nAire du domaine (valeur exacte) : $?$ cm²",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["u*w != 1", "u != w", "u*w != u+w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*w*k}}\\ln({{n}})",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1*k}}\\ln({{n}})",
+							"label": "Unités d'aire",
+							"message": "C'est l'aire en unités d'aire. Une unité d'aire ne mesure pas $1$ cm² ici."
+						},
+						{
+							"answer": "{{eval:(u+w)*k}}\\ln({{n}})",
+							"label": "Unités ajoutées",
+							"message": "Une unité d'aire est un rectangle : son aire est le produit des deux unités, pas leur somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est positive sur cet intervalle : l'aire est $\\displaystyle\\int_{ 1 }^{ {{n}} }f(x)\\,\\mathrm{d}x={{eval:1*k}}\\ln({{n}})$ unités d'aire.",
+					"Une unité d'aire mesure ${{u}}\\times{{w}}={{eval:u*w}}$ cm². L'aire du domaine est ${{eval:u*w*k}}\\ln({{n}})$ cm²."
+				]
+			},
+			"hint": "Calcule l'aire en unités d'aire. Combien de cm² vaut le rectangle dont les côtés sont les unités des deux axes ?"
+		},
+		{
+			"statement": "Dans un repère orthogonal, l'unité est ${{u}}$ cm sur l'axe des abscisses et ${{w}}$ cm sur l'axe des ordonnées. On considère le domaine compris entre la courbe de la fonction $f$ définie par $f(x)={{k}}\\mathrm{e}^{ x }$, l'axe des abscisses et les droites d'équations $x=0$ et $x={{n}}$.\n\nAire du domaine (valeur exacte) : $?$ cm²",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..4"
+				},
+				{
+					"name": "w",
+					"expression": "1..5"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "n",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["u*w != 1", "u != w", "u*w != u+w"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u*w*k}}\\left({{if:n==1|\\mathrm{e}|{{if:n==0|1|\\mathrm{e}^{ {{n}} }}}}}-1\\right)",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1*k}}\\left({{if:n==1|\\mathrm{e}|{{if:n==0|1|\\mathrm{e}^{ {{n}} }}}}}-1\\right)",
+							"label": "Unités d'aire",
+							"message": "C'est l'aire en unités d'aire. Une unité d'aire ne mesure pas $1$ cm² ici."
+						},
+						{
+							"answer": "{{eval:(u+w)*k}}\\left({{if:n==1|\\mathrm{e}|{{if:n==0|1|\\mathrm{e}^{ {{n}} }}}}}-1\\right)",
+							"label": "Unités ajoutées",
+							"message": "Une unité d'aire est un rectangle : son aire est le produit des deux unités, pas leur somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est positive sur cet intervalle : l'aire est $\\displaystyle\\int_{ 0 }^{ {{n}} }f(x)\\,\\mathrm{d}x={{eval:1*k}}\\left({{if:n==1|\\mathrm{e}|{{if:n==0|1|\\mathrm{e}^{ {{n}} }}}}}-1\\right)$ unités d'aire.",
+					"Une unité d'aire mesure ${{u}}\\times{{w}}={{eval:u*w}}$ cm². L'aire du domaine est ${{eval:u*w*k}}\\left({{if:n==1|\\mathrm{e}|{{if:n==0|1|\\mathrm{e}^{ {{n}} }}}}}-1\\right)$ cm²."
+				]
+			},
+			"hint": "Calcule l'aire en unités d'aire. Combien de cm² vaut le rectangle dont les côtés sont les unités des deux axes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "3",
+				"k": "1",
+				"c": "2",
+				"b": "2"
+			},
+			"answers": ["72"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unités d'aire",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "3",
+				"k": "1",
+				"c": "2",
+				"b": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire en unités d'aire. Une unité d'aire ne mesure pas $1$ cm² ici."
+			}
+		},
+		{
+			"description": "Unités ajoutées",
+			"variationIndex": 0,
+			"variables": {
+				"u": "2",
+				"w": "3",
+				"k": "1",
+				"c": "2",
+				"b": "2"
+			},
+			"answers": ["60"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une unité d'aire est un rectangle : son aire est le produit des deux unités, pas leur somme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["6\\ln(2)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unités d'aire",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["3\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire en unités d'aire. Une unité d'aire ne mesure pas $1$ cm² ici."
+			}
+		},
+		{
+			"description": "Unités ajoutées",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"w": "1",
+				"k": "3",
+				"n": "2"
+			},
+			"answers": ["9\\ln(2)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une unité d'aire est un rectangle : son aire est le produit des deux unités, pas leur somme."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"w": "2",
+				"k": "2",
+				"n": "1"
+			},
+			"answers": ["12\\left(\\mathrm{e}-1\\right)"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Unités d'aire",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"w": "2",
+				"k": "2",
+				"n": "1"
+			},
+			"answers": ["2\\left(\\mathrm{e}-1\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'aire en unités d'aire. Une unité d'aire ne mesure pas $1$ cm² ici."
+			}
+		},
+		{
+			"description": "Unités ajoutées",
+			"variationIndex": 2,
+			"variables": {
+				"u": "3",
+				"w": "2",
+				"k": "2",
+				"n": "1"
+			},
+			"answers": ["10\\left(\\mathrm{e}-1\\right)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une unité d'aire est un rectangle : son aire est le produit des deux unités, pas leur somme."
+			}
+		}
+	]
+}

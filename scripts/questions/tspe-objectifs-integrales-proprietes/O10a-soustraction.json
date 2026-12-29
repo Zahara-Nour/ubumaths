@@ -1,0 +1,250 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > relation de Chasles",
+		"point": "TSPE-482"
+	},
+	"title": "Calculer une intégrale à partir d'autres intervalles : cas 1",
+	"description": "L'intégrale sur le grand intervalle est connue.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$f$ est une fonction continue sur $\\mathbb{R}$, avec $\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{r}}$ et $\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{p}}$.\n\n$\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "b",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["p != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r-p}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+p}}",
+							"label": "Addition",
+							"message": "Tu as additionné. Ici, on connaît l'intégrale sur tout l'intervalle : on retranche ce qui est en trop."
+						},
+						{
+							"answer": "{{eval:p-r}}",
+							"label": "Différence à l'envers",
+							"message": "C'est l'intégrale sur le petit intervalle qui se retranche de celle sur le grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$ est la somme $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$.",
+					"${{r}}=\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x{{p;+}}$, donc $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{r}}{{eval:-p;+}}={{eval:r-p}}$."
+				]
+			},
+			"hint": "Relation de Chasles : $\\displaystyle\\int_{ a }^{ c }f(x)\\,\\mathrm{d}x=\\displaystyle\\int_{ a }^{ b }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ b }^{ c }f(x)\\,\\mathrm{d}x$. Écris-la avec les bornes de l'énoncé."
+		},
+		{
+			"statement": "$f$ est une fonction continue sur $\\mathbb{R}$, avec $\\displaystyle\\int_{ {{a}} }^{ {{d}} }f(x)\\,\\mathrm{d}x={{r}}$, $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x={{p}}$ et $\\displaystyle\\int_{ {{c}} }^{ {{d}} }f(x)\\,\\mathrm{d}x={{q}}$.\n\n$\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-4..-1"
+				},
+				{
+					"name": "b",
+					"expression": "0..2"
+				},
+				{
+					"name": "c",
+					"expression": "3..6"
+				},
+				{
+					"name": "p",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "r",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "d",
+					"expression": "7..9"
+				},
+				{
+					"name": "q",
+					"expression": "1..9;±"
+				}
+			],
+			"conditions": ["r-p-q != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r-p-q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:r+p+q}}",
+							"label": "Addition",
+							"message": "Tu as additionné. Ici, on connaît l'intégrale sur tout l'intervalle : on retranche ce qui est en trop."
+						},
+						{
+							"answer": "{{eval:r-p}}",
+							"label": "Un morceau oublié",
+							"message": "L'intervalle total est formé de trois morceaux : il faut en retrancher deux."
+						},
+						{
+							"answer": "{{eval:p+q-r}}",
+							"label": "Différence à l'envers",
+							"message": "C'est l'intégrale sur le petit intervalle qui se retranche de celle sur le grand."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Relation de Chasles : $\\displaystyle\\int_{ {{a}} }^{ {{d}} }f(x)\\,\\mathrm{d}x$ est la somme $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ {{c}} }^{ {{d}} }f(x)\\,\\mathrm{d}x$.",
+					"$\\displaystyle\\int_{ {{b}} }^{ {{c}} }f(x)\\,\\mathrm{d}x={{r}}{{eval:-p;+}}{{eval:-q;+}}={{eval:r-p-q}}$."
+				]
+			},
+			"hint": "Relation de Chasles : $\\displaystyle\\int_{ a }^{ c }f(x)\\,\\mathrm{d}x=\\displaystyle\\int_{ a }^{ b }f(x)\\,\\mathrm{d}x+\\displaystyle\\int_{ b }^{ c }f(x)\\,\\mathrm{d}x$. Écris-la avec les bornes de l'énoncé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"c": "5",
+				"p": "4",
+				"r": "1"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"c": "5",
+				"p": "4",
+				"r": "1"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné. Ici, on connaît l'intégrale sur tout l'intervalle : on retranche ce qui est en trop."
+			}
+		},
+		{
+			"description": "Différence à l'envers",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-1",
+				"b": "2",
+				"c": "5",
+				"p": "4",
+				"r": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale sur le petit intervalle qui se retranche de celle sur le grand."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"c": "4",
+				"d": "7",
+				"p": "3",
+				"q": "-2",
+				"r": "6"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Addition",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"c": "4",
+				"d": "7",
+				"p": "3",
+				"q": "-2",
+				"r": "6"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné. Ici, on connaît l'intégrale sur tout l'intervalle : on retranche ce qui est en trop."
+			}
+		},
+		{
+			"description": "Un morceau oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"c": "4",
+				"d": "7",
+				"p": "3",
+				"q": "-2",
+				"r": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'intervalle total est formé de trois morceaux : il faut en retrancher deux."
+			}
+		},
+		{
+			"description": "Différence à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "1",
+				"c": "4",
+				"d": "7",
+				"p": "3",
+				"q": "-2",
+				"r": "6"
+			},
+			"answers": ["-5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale sur le petit intervalle qui se retranche de celle sur le grand."
+			}
+		}
+	]
+}

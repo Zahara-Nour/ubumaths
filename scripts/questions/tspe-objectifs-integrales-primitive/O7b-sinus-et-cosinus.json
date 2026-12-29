@@ -1,0 +1,286 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > par une primitive",
+		"point": "TSPE-487"
+	},
+	"title": "Calculer une intégrale avec eˣ, sin x ou cos x : cas 2",
+	"description": "Somme avec sin x et cos x, borne du bas 0.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{2} }\\left({{a}}\\cos x{{b;+}}\\sin x\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a != b", "a != -b", "b != 2*a"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a+b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a-b}}",
+							"label": "Signe de la primitive de sin",
+							"message": "La dérivée de $\\cos$ est $-\\sin$ : une primitive de $\\sin$ est $-\\cos$."
+						},
+						{
+							"answer": "{{a}}",
+							"label": "cos 0 = 0",
+							"message": "$\\cos 0=1$ : la valeur de la primitive en $0$ n'est pas nulle."
+						},
+						{
+							"answer": "{{eval:b-a}}",
+							"label": "Fonction au lieu de sa primitive",
+							"message": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{a}}\\sin x{{eval:-b;+}}\\cos x$.",
+					"L'intégrale est $\\left[{{a}}\\sin x{{eval:-b;+}}\\cos x\\right]_{ 0 }^{ \\frac{\\pi}{2} }$.",
+					"Elle vaut ${{a}}-{{if:-b<0|\\left({{eval:-b}}\\right)|{{eval:-b}}}}$, c'est-à-dire ${{eval:a+b}}$."
+				]
+			},
+			"hint": "$\\sin$ a pour dérivée $\\cos$, et $\\cos$ a pour dérivée $-\\sin$ : attention au signe de la primitive de $\\sin$. Et combien vaut $\\cos 0$ ?"
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ \\pi }\\left({{a}}\\cos x{{b;+}}\\sin x\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a != b", "a != -b", "2*a != -b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*b}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-2*b}}",
+							"label": "Signe de la primitive de sin",
+							"message": "La dérivée de $\\cos$ est $-\\sin$ : une primitive de $\\sin$ est $-\\cos$."
+						},
+						{
+							"answer": "{{b}}",
+							"label": "cos 0 = 0",
+							"message": "$\\cos 0=1$ : la valeur de la primitive en $0$ n'est pas nulle."
+						},
+						{
+							"answer": "{{eval:-2*a}}",
+							"label": "Fonction au lieu de sa primitive",
+							"message": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{a}}\\sin x{{eval:-b;+}}\\cos x$.",
+					"L'intégrale est $\\left[{{a}}\\sin x{{eval:-b;+}}\\cos x\\right]_{ 0 }^{ \\pi }$.",
+					"Elle vaut ${{b}}-{{if:-b<0|\\left({{eval:-b}}\\right)|{{eval:-b}}}}$, c'est-à-dire ${{eval:2*b}}$."
+				]
+			},
+			"hint": "$\\sin$ a pour dérivée $\\cos$, et $\\cos$ a pour dérivée $-\\sin$ : attention au signe de la primitive de $\\sin$. Et combien vaut $\\cos 0$ ?"
+		},
+		{
+			"statement": "$\\displaystyle\\int_{ 0 }^{ \\frac{\\pi}{3} }\\left({{a}}\\cos x{{b;+}}\\sin x\\right)\\,\\mathrm{d}x=?$ (valeur exacte)",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				}
+			],
+			"conditions": ["a != b", "a != -b", "mod(a*b,2) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{a}}\\sqrt3{{b;+}} }{ 2 }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{ {{a}}\\sqrt3{{eval:-b;+}} }{ 2 }",
+							"label": "cos 0 ou signe",
+							"message": "Vérifie deux choses : une primitive de $\\sin$ est $-\\cos$, et $\\cos 0=1$."
+						},
+						{
+							"answer": "\\dfrac{ {{b}}\\sqrt3{{eval:-a;+}} }{ 2 }",
+							"label": "Fonction au lieu de sa primitive",
+							"message": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une primitive de la fonction est $x\\mapsto {{a}}\\sin x{{eval:-b;+}}\\cos x$.",
+					"L'intégrale est $\\left[{{a}}\\sin x{{eval:-b;+}}\\cos x\\right]_{ 0 }^{ \\frac{\\pi}{3} }$.",
+					"Elle vaut $\\left(\\dfrac{ {{a}}\\sqrt3 }{2}{{eval:-b/2;+}}\\right)-{{if:-b<0|\\left({{eval:-b}}\\right)|{{eval:-b}}}}$, c'est-à-dire $\\dfrac{ {{a}}\\sqrt3{{b;+}} }{ 2 }$."
+				]
+			},
+			"hint": "$\\sin$ a pour dérivée $\\cos$, et $\\cos$ a pour dérivée $-\\sin$ : attention au signe de la primitive de $\\sin$. Et combien vaut $\\cos 0$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la primitive de sin",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos$ est $-\\sin$ : une primitive de $\\sin$ est $-\\cos$."
+			}
+		},
+		{
+			"description": "cos 0 = 0",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos 0=1$ : la valeur de la primitive en $0$ n'est pas nulle."
+			}
+		},
+		{
+			"description": "Fonction au lieu de sa primitive",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe de la primitive de sin",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La dérivée de $\\cos$ est $-\\sin$ : une primitive de $\\sin$ est $-\\cos$."
+			}
+		},
+		{
+			"description": "cos 0 = 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\cos 0=1$ : la valeur de la primitive en $0$ n'est pas nulle."
+			}
+		},
+		{
+			"description": "Fonction au lieu de sa primitive",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["-6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 3\\sqrt3+5 }{ 2 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "cos 0 ou signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 3\\sqrt3-5 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie deux choses : une primitive de $\\sin$ est $-\\cos$, et $\\cos 0=1$."
+			}
+		},
+		{
+			"description": "Fonction au lieu de sa primitive",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "5"
+			},
+			"answers": ["\\dfrac{ 5\\sqrt3-3 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les valeurs de la fonction, pas celles d'une primitive."
+			}
+		}
+	]
+}

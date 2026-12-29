@@ -1,7 +1,7 @@
 ---
 title: Objectifs des chapitres — un chapitre par session
 date: 2026-12-27
-status: 111 chapitres, 14 faits
+status: 111 chapitres, 16 faits
 ---
 
 # Objectifs des chapitres : lots pour des sessions en parallèle
@@ -32,8 +32,8 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `1spe-quantifier-le-hasard`         | 1_SPE  | Quantifier le hasard : les probabilités                                                            | fait (#4758, 2026-12-28)                           | `1_SPE-quantifier-le-hasard` · `c7546180` · 2 classes |
 | `1spe-trigonometrie`                | 1_SPE  | Prolonger la notion d'angle : la trigonométrie                                                     | objectifs-1spe-trigonometrie (2026-12-29)          | `1_SPE-trigonometrie` · `fe5096cf`                    |
 | `1spe-fonction-exponentielle`       | 1_SPE  | Modéliser un phénomène explosif : la fonction exponentielle                                        | objectifs-1spe-fonction-exponentielle (2026-12-29) | `1_SPE-fonction-exponentielle` · `e1405a47`           |
-| `1spe-produit-scalaire`             | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              |                                                    | `1_SPE-produit-scalaire` · `62cbc583`                 |
-| `1spe-geometrie-reperee`            | 1_SPE  | Calculer pour démontrer : la géométrie repérée                                                     |                                                    | `1_SPE-geometrie-reperee` · `aa4c302c`                |
+| `1spe-produit-scalaire`             | 1_SPE  | Calculer angles et longueurs dans tout triangle : le produit scalaire                              | objectifs-1spe-produit-scalaire (2026-12-29)       | `1_SPE-produit-scalaire` · `62cbc583`                 |
+| `1spe-geometrie-reperee`            | 1_SPE  | Calculer pour démontrer : la géométrie repérée                                                     | objectifs-1spe-geometrie-reperee (2026-12-29)      | `1_SPE-geometrie-reperee` · `aa4c302c`                |
 | `tspe-suites`                       | T_SPE  | Prouver pas à pas, prédire à l'infini : récurrence et limites de suites                            | fait (#4775, 2026-12-28)                           | `T_SPE-suites` · `fa176f0d`                           |
 | `tspe-denombrement`                 | T_SPE  | Compter sans tout énumérer : le dénombrement                                                       | fait (#4776, 2026-12-28)                           | `T_SPE-denombrement` · `7fdfdb25`                     |
 | `tspe-limites-de-fonctions`         | T_SPE  | Décrire le comportement aux bords : les limites de fonctions                                       | fait (#4772, 2026-12-28)                           | `T_SPE-limites-de-fonctions` · `d3215410`             |
@@ -43,8 +43,8 @@ skill `/objectifs-chapitre`. **Dans un niveau, l'ordre du tableau est l'ordre de
 | `tspe-logarithme`                   | T_SPE  | Ramener l'immense à l'échelle humaine : la fonction logarithme                                     | fait (#4802, 2026-12-29)                           | `T_SPE-logarithme` · `2012a7dd`                       |
 | `tspe-produit-scalaire`             | T_SPE  | Mesurer l'espace : le produit scalaire                                                             | fait (#4800, 2026-12-29)                           | `T_SPE-produit-scalaire` · `88ac2990`                 |
 | `tspe-binomiale`                    | T_SPE  | Prévoir le nombre de succès sur plusieurs essais : la loi binomiale                                | fait (#4801, 2026-12-29)                           | `T_SPE-binomiale` · `9af1f828`                        |
-| `tspe-equations-espace`             | T_SPE  | De la figure aux calculs : représenter les objets de l'espace par des équations                    | objectifs-tspe-equations-espace (2026-12-29)       | `T_SPE-equations-espace` · `fa1c9ed9`                 |
-| `tspe-trigo`                        | T_SPE  | Modéliser un phénomène périodique : sinus et cosinus                                               | objectifs-tspe-trigo (2026-12-29)                  | `T_SPE-trigo` · `f5d83082`                            |
+| `tspe-equations-espace`             | T_SPE  | De la figure aux calculs : représenter les objets de l'espace par des équations                    | fait (#4810, 2026-12-29)                           | `T_SPE-equations-espace` · `fa1c9ed9`                 |
+| `tspe-trigo`                        | T_SPE  | Modéliser un phénomène périodique : sinus et cosinus                                               | fait (#4812, 2026-12-29)                           | `T_SPE-trigo` · `f5d83082`                            |
 | `tspe-equa-diff`                    | T_SPE  | Trouver une fonction à partir de sa vitesse de variation : les équations différentielles           | fait (#4808, 2026-12-29)                           | `T_SPE-equa-diff` · `31099b4b`                        |
 | `tspe-integrales`                   | T_SPE  | Mesurer une aire, mesurer une variation : le calcul intégral                                       | objectifs-tspe-integrales (2026-12-29)             | `T_SPE-integrales` · `4ecf0a50`                       |
 | `tspe-grands-nombres`               | T_SPE  | Dompter le hasard à grande échelle : la loi des grands nombres                                     | objectifs-tspe-grands-nombres (2026-12-29)         | `T_SPE-grands-nombres` · `ca3db65f`                   |

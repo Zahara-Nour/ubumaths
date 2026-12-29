@@ -1,0 +1,343 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > positivité et inégalités",
+		"point": "TSPE-489"
+	},
+	"title": "Majorer ou minorer une intégrale : cas 2",
+	"description": "Encadrement d'un facteur donné.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout $x$ de $\\left[0\\,;1\\right]$, $1\\leqslant \\mathrm{e}^{ x }\\leqslant \\mathrm{e}$. À l'aide de cet encadrement, on obtient :\n\n$?\\leqslant \\displaystyle\\int_{ 0 }^{ 1 }x^{ {{n}} }\\mathrm{e}^{ x }\\,\\mathrm{d}x\\leqslant ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ 1 }{ {{eval:n+1}} }",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Facteur seul",
+							"message": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ {{n}} }",
+							"label": "Primitive",
+							"message": "Vérifie l'intégrale de $x^{ {{n}} }$ entre $0$ et $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\dfrac{ \\mathrm{e} }{ {{eval:n+1}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}",
+							"label": "Facteur seul",
+							"message": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+						},
+						{
+							"answer": "\\dfrac{ \\mathrm{e} }{ {{n}} }",
+							"label": "Primitive",
+							"message": "Vérifie l'intégrale de $x^{ {{n}} }$ entre $0$ et $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^{ {{n}} }\\geqslant0$ sur $\\left[0\\,;1\\right]$ : en multipliant, $x^{ {{n}} }\\leqslant x^{ {{n}} }\\mathrm{e}^{ x }\\leqslant \\mathrm{e}x^{ {{n}} }$.",
+					"$\\displaystyle\\int_{ 0 }^{ 1 }x^{ {{n}} }\\,\\mathrm{d}x=\\dfrac{1}{ {{eval:n+1}} }$, donc $\\dfrac{ 1 }{ {{eval:n+1}} }\\leqslant \\displaystyle\\int_{ 0 }^{ 1 }x^{ {{n}} }\\mathrm{e}^{ x }\\,\\mathrm{d}x\\leqslant \\dfrac{ \\mathrm{e} }{ {{eval:n+1}} }$."
+				]
+			},
+			"hint": "Pour faire apparaître la fonction à intégrer, par quoi faut-il multiplier l'encadrement ? Tu pourras ensuite intégrer."
+		},
+		{
+			"statement": "Pour tout $x$ de $\\left[0\\,;1\\right]$, $\\dfrac{1}{2}\\leqslant\\dfrac{1}{1+x}\\leqslant1$. À l'aide de cet encadrement, on obtient :\n\n$?\\leqslant \\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ x^{ {{n}} } }{ 1+x }\\,\\mathrm{d}x\\leqslant ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ 1 }{ {{eval:2*(n+1)}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\dfrac{1}{2}",
+							"label": "Facteur seul",
+							"message": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ {{eval:2*n}} }",
+							"label": "Primitive",
+							"message": "Vérifie l'intégrale de $x^{ {{n}} }$ entre $0$ et $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\dfrac{ 1 }{ {{eval:n+1}} }",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Facteur seul",
+							"message": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ {{n}} }",
+							"label": "Primitive",
+							"message": "Vérifie l'intégrale de $x^{ {{n}} }$ entre $0$ et $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^{ {{n}} }\\geqslant0$ sur $\\left[0\\,;1\\right]$ : en multipliant, $\\dfrac{1}{2}x^{ {{n}} }\\leqslant\\dfrac{ x^{ {{n}} } }{ 1+x }\\leqslant x^{ {{n}} }$.",
+					"$\\displaystyle\\int_{ 0 }^{ 1 }x^{ {{n}} }\\,\\mathrm{d}x=\\dfrac{1}{ {{eval:n+1}} }$, donc $\\dfrac{ 1 }{ {{eval:2*(n+1)}} }\\leqslant \\displaystyle\\int_{ 0 }^{ 1 }\\dfrac{ x^{ {{n}} } }{ 1+x }\\,\\mathrm{d}x\\leqslant \\dfrac{ 1 }{ {{eval:n+1}} }$."
+				]
+			},
+			"hint": "Pour faire apparaître la fonction à intégrer, par quoi faut-il multiplier l'encadrement ? Tu pourras ensuite intégrer."
+		},
+		{
+			"statement": "Pour tout $x$ de $\\left[0\\,;1\\right]$, $\\mathrm{e}^{ -1 }\\leqslant \\mathrm{e}^{ -x }\\leqslant1$. À l'aide de cet encadrement, on obtient :\n\n$?\\leqslant \\displaystyle\\int_{ 0 }^{ 1 }x^{ {{n}} }\\mathrm{e}^{ -x }\\,\\mathrm{d}x\\leqslant ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ \\mathrm{e}^{ -1 } }{ {{eval:n+1}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ -1 }",
+							"label": "Facteur seul",
+							"message": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+						},
+						{
+							"answer": "\\dfrac{ \\mathrm{e}^{ -1 } }{ {{n}} }",
+							"label": "Primitive",
+							"message": "Vérifie l'intégrale de $x^{ {{n}} }$ entre $0$ et $1$."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\dfrac{ 1 }{ {{eval:n+1}} }",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Facteur seul",
+							"message": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+						},
+						{
+							"answer": "\\dfrac{ 1 }{ {{n}} }",
+							"label": "Primitive",
+							"message": "Vérifie l'intégrale de $x^{ {{n}} }$ entre $0$ et $1$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^{ {{n}} }\\geqslant0$ sur $\\left[0\\,;1\\right]$ : en multipliant, $\\mathrm{e}^{ -1 }x^{ {{n}} }\\leqslant x^{ {{n}} }\\mathrm{e}^{ -x }\\leqslant x^{ {{n}} }$.",
+					"$\\displaystyle\\int_{ 0 }^{ 1 }x^{ {{n}} }\\,\\mathrm{d}x=\\dfrac{1}{ {{eval:n+1}} }$, donc $\\dfrac{ \\mathrm{e}^{ -1 } }{ {{eval:n+1}} }\\leqslant \\displaystyle\\int_{ 0 }^{ 1 }x^{ {{n}} }\\mathrm{e}^{ -x }\\,\\mathrm{d}x\\leqslant \\dfrac{ 1 }{ {{eval:n+1}} }$."
+				]
+			},
+			"hint": "Pour faire apparaître la fonction à intégrer, par quoi faut-il multiplier l'encadrement ? Tu pourras ensuite intégrer."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["\\dfrac{ 1 }{ 4 }", "\\dfrac{ \\mathrm{e} }{ 4 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur seul (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1", "\\dfrac{ \\mathrm{e} }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+			}
+		},
+		{
+			"description": "Primitive (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["\\dfrac{ 1 }{ 3 }", "\\dfrac{ \\mathrm{e} }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'intégrale de $x^3$ entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "Facteur seul (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["\\dfrac{ 1 }{ 4 }", "\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+			}
+		},
+		{
+			"description": "Primitive (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["\\dfrac{ 1 }{ 4 }", "\\dfrac{ \\mathrm{e} }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'intégrale de $x^3$ entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\dfrac{ 1 }{ 6 }", "\\dfrac{ 1 }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur seul (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\dfrac{1}{2}", "\\dfrac{ 1 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+			}
+		},
+		{
+			"description": "Primitive (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\dfrac{ 1 }{ 4 }", "\\dfrac{ 1 }{ 3 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'intégrale de $x^2$ entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "Facteur seul (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\dfrac{ 1 }{ 6 }", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+			}
+		},
+		{
+			"description": "Primitive (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2"
+			},
+			"answers": ["\\dfrac{ 1 }{ 6 }", "\\dfrac{ 1 }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'intégrale de $x^2$ entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ -1 } }{ 5 }", "\\dfrac{ 1 }{ 5 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Facteur seul (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\mathrm{e}^{ -1 }", "\\dfrac{ 1 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+			}
+		},
+		{
+			"description": "Primitive (case 1)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ -1 } }{ 4 }", "\\dfrac{ 1 }{ 5 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'intégrale de $x^4$ entre $0$ et $1$."
+			}
+		},
+		{
+			"description": "Facteur seul (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ -1 } }{ 5 }", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'encadrement du facteur. Il faut d'abord le multiplier par l'autre facteur, puis intégrer."
+			}
+		},
+		{
+			"description": "Primitive (case 2)",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ -1 } }{ 5 }", "\\dfrac{ 1 }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie l'intégrale de $x^4$ entre $0$ et $1$."
+			}
+		}
+	]
+}

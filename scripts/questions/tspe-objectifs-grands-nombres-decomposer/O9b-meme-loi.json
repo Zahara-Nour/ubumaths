@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-527"
+	},
+	"title": "Calculer la variance d'un total : cas 1",
+	"description": "Variables indépendantes de même loi.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "À chaque partie d'un jeu, on gagne ${{a}}$ € ou on perd ${{a}}$ €, avec la même probabilité. Les parties sont indépendantes. $T$ est le gain total après ${{n}}$ parties.\n\n$V(T)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "5..20"
+				}
+			],
+			"conditions": ["(a^2) != (n*a)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*a^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2}}",
+							"label": "Une seule épreuve",
+							"message": "C'est la variance pour une seule épreuve."
+						},
+						{
+							"answer": "{{eval:n^2*a^2}}",
+							"label": "n au carré",
+							"message": "Les variances s'ajoutent : on multiplie par ${{n}}$, pas par ${{n}}^2$."
+						},
+						{
+							"answer": "{{eval:n*a}}",
+							"label": "Carré oublié",
+							"message": "La variance est la moyenne des **carrés** des écarts à l'espérance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une partie, l'espérance est $0$ et la variance est $\\dfrac{ {{a}}^2+(-{{a}})^2 }{ 2 }={{eval:a^2}}$.",
+					"Les parties sont indépendantes, les variances s'ajoutent : $V(T)={{n}}\\times{{eval:a^2}}={{eval:n*a^2}}$."
+				]
+			},
+			"hint": "Écris le total comme une somme de variables indépendantes, puis calcule la variance d'un seul terme."
+		},
+		{
+			"statement": "Une standardiste prend ${{n}}$ appels. Leurs durées, en minutes, sont indépendantes et ont toutes pour écart type ${{eval:s/10;d}}$. $T$ est la durée totale.\n\n$V(T)=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "5|8|12|15|20|25"
+				},
+				{
+					"name": "n",
+					"expression": "10|20|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*s^2/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n^2*s^2/100}}",
+							"label": "n au carré",
+							"message": "Les variances s'ajoutent : on multiplie par ${{n}}$, pas par ${{n}}^2$."
+						},
+						{
+							"answer": "{{eval:n*s/10}}",
+							"label": "Écart type au lieu de la variance",
+							"message": "${{eval:s/10;d}}$ est un écart type : mets-le au carré."
+						},
+						{
+							"answer": "{{eval:s^2/100}}",
+							"label": "Une seule épreuve",
+							"message": "C'est la variance pour une seule épreuve."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un appel a pour variance ${{eval:s/10;d}}^2={{eval:s^2/100;d}}$.",
+					"Les durées sont indépendantes, les variances s'ajoutent : $V(T)={{n}}\\times{{eval:s^2/100;d}}={{eval:n*s^2/100;d}}$."
+				]
+			},
+			"hint": "Écris le total comme une somme de variables indépendantes, puis calcule la variance d'un seul terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "9"
+			},
+			"answers": ["81"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "9"
+			},
+			"answers": ["9"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance pour une seule épreuve."
+			}
+		},
+		{
+			"description": "n au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "9"
+			},
+			"answers": ["729"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les variances s'ajoutent : on multiplie par $9$, pas par $9^2$."
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"n": "9"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance est la moyenne des **carrés** des écarts à l'espérance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "15",
+				"n": "20"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n au carré",
+			"variationIndex": 1,
+			"variables": {
+				"s": "15",
+				"n": "20"
+			},
+			"answers": ["900"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les variances s'ajoutent : on multiplie par $20$, pas par $20^2$."
+			}
+		},
+		{
+			"description": "Écart type au lieu de la variance",
+			"variationIndex": 1,
+			"variables": {
+				"s": "15",
+				"n": "20"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$1.5$ est un écart type : mets-le au carré."
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 1,
+			"variables": {
+				"s": "15",
+				"n": "20"
+			},
+			"answers": ["\\frac{9}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance pour une seule épreuve."
+			}
+		}
+	]
+}

@@ -1,0 +1,254 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-519"
+	},
+	"title": "Calculer l'espérance d'une somme : cas 1",
+	"description": "E(X) et E(Y) sont données, un coefficient est parfois négatif.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Deux variables aléatoires $X$ et $Y$ vérifient $E(X)={{u}}$ et $E(Y)={{w}}$.\n\n$E({{a}}X{{b;+}}Y)=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "w",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..6;±"
+				}
+			],
+			"conditions": ["(u+w) != (a*u-b*w)", "(u+w) != (a^2*u+b^2*w)", "(a*u-b*w) != (a^2*u+b^2*w)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*u+b*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+w}}",
+							"label": "Coefficients oubliés",
+							"message": "Chaque coefficient multiplie l'espérance de sa variable."
+						},
+						{
+							"answer": "{{eval:a*u-b*w}}",
+							"label": "Erreur de signe",
+							"message": "Vérifie le signe du second terme."
+						},
+						{
+							"answer": "{{eval:a^2*u+b^2*w}}",
+							"label": "Coefficients au carré",
+							"message": "Les coefficients se mettent au carré pour une variance, pas pour une espérance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par linéarité, $E({{a}}X{{b;+}}Y)={{a}}E(X){{b;+}}E(Y)$.",
+					"L'espérance cherchée est ${{a}}\\times{{u;()}}{{b;+}}\\times{{w;()}}={{eval:a*u+b*w}}$."
+				]
+			},
+			"hint": "L'espérance est linéaire : que devient-elle pour une somme, et quand on multiplie par un nombre ?"
+		},
+		{
+			"statement": "Deux variables aléatoires $X$ et $Y$ vérifient $E(X)={{eval:u/10;d}}$ et $E(Y)={{eval:w/10;d}}$. On pose $Z={{a}}X-{{b}}Y+{{c}}$.\n\n$E(Z)=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "11..79"
+				},
+				{
+					"name": "w",
+					"expression": "11..79"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["u != w", "((a*u-b*w)/10) != ((u-w)/10+c)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*u-b*w)/10+c;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a*u-b*w)/10}}",
+							"label": "Constante oubliée",
+							"message": "L'espérance de la constante est cette constante : ne l'oublie pas."
+						},
+						{
+							"answer": "{{eval:(a*u+b*w)/10+c}}",
+							"label": "Erreur de signe",
+							"message": "Le coefficient de $Y$ est négatif."
+						},
+						{
+							"answer": "{{eval:(u-w)/10+c}}",
+							"label": "Coefficients oubliés",
+							"message": "Chaque coefficient multiplie l'espérance de sa variable."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par linéarité, $E(Z)={{a}}E(X)-{{b}}E(Y)+{{c}}$.",
+					"$E(Z)={{a}}\\times{{eval:u/10;d}}-{{b}}\\times{{eval:w/10;d}}+{{c}}={{eval:(a*u-b*w)/10+c;d}}$."
+				]
+			},
+			"hint": "L'espérance est linéaire. Que vaut l'espérance d'une constante ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"w": "6",
+				"a": "6",
+				"b": "-2"
+			},
+			"answers": ["-24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"w": "6",
+				"a": "6",
+				"b": "-2"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque coefficient multiplie l'espérance de sa variable."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"w": "6",
+				"a": "6",
+				"b": "-2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe du second terme."
+			}
+		},
+		{
+			"description": "Coefficients au carré",
+			"variationIndex": 0,
+			"variables": {
+				"u": "-2",
+				"w": "6",
+				"a": "6",
+				"b": "-2"
+			},
+			"answers": ["-48"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les coefficients se mettent au carré pour une variance, pas pour une espérance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "63",
+				"w": "29",
+				"a": "5",
+				"b": "2",
+				"c": "9"
+			},
+			"answers": ["34{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Constante oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"u": "63",
+				"w": "29",
+				"a": "5",
+				"b": "2",
+				"c": "9"
+			},
+			"answers": ["\\frac{257}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'espérance de la constante est cette constante : ne l'oublie pas."
+			}
+		},
+		{
+			"description": "Erreur de signe",
+			"variationIndex": 1,
+			"variables": {
+				"u": "63",
+				"w": "29",
+				"a": "5",
+				"b": "2",
+				"c": "9"
+			},
+			"answers": ["\\frac{463}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le coefficient de $Y$ est négatif."
+			}
+		},
+		{
+			"description": "Coefficients oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"u": "63",
+				"w": "29",
+				"a": "5",
+				"b": "2",
+				"c": "9"
+			},
+			"answers": ["\\frac{62}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque coefficient multiplie l'espérance de sa variable."
+			}
+		}
+	]
+}

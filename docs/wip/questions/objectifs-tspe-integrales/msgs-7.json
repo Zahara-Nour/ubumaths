@@ -1,0 +1,5 @@
+{
+	"On divise par la largeur de l'intervalle, $b-a$, pas par $b$.": "On divise par la largeur de l'intervalle, $b - a$, pas par $b$.",
+	"C'est la distance parcourue depuis $t=0$ : retranche celle d'avant $t=2$.": "C'est la distance parcourue depuis $t = 0$ : retranche celle d'avant $t = 2$.",
+	"C'est le volume écoulé depuis $t=0$ : retranche celui d'avant $t=1$.": "C'est le volume écoulé depuis $t = 0$ : retranche celui d'avant $t = 1$."
+}

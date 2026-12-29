@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-622"
+	},
+	"title": "Trouver une taille d'échantillon à partir de l'écart type : cas 2",
+	"description": "Par combien multiplier la taille.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un laboratoire fait plusieurs mesures indépendantes et prend leur moyenne.\n\nPour diviser par ${{k}}$ l'écart type de cette moyenne, il faut multiplier le nombre de mesures par $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Même nombre",
+							"message": "L'écart type est divisé par $\\sqrt{n}$ : multiplier $n$ par ${{k}}$ ne le divise que par $\\sqrt{ {{k}} }$."
+						},
+						{
+							"answer": "{{eval:2*k}}",
+							"label": "Double au lieu du carré",
+							"message": "Il faut le carré de ${{k}}$, pas son double."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sigma(M)=\\dfrac{ \\sigma }{ \\sqrt{n} }$ : pour diviser $\\sigma(M)$ par ${{k}}$, on multiplie $\\sqrt{n}$ par ${{k}}$.",
+					"On multiplie donc $n$ par ${{k}}^2={{eval:k^2}}$."
+				]
+			},
+			"hint": "$\\sigma(M)=\\dfrac{ \\sigma }{ \\sqrt{n} }$ : comment $n$ doit-il changer ?"
+		},
+		{
+			"statement": "La moyenne d'un échantillon de taille ${{n}}$ a pour écart type ${{eval:k*s/10;d}}$.\n\nPour que la moyenne d'un échantillon de la même loi ait pour écart type ${{eval:s/10;d}}$, il faut une taille égale à $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|20|30|50"
+				},
+				{
+					"name": "k",
+					"expression": "2..5"
+				},
+				{
+					"name": "s",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*k}}",
+							"label": "Pas de carré",
+							"message": "L'écart type est divisé par $\\sqrt{n}$ : il faut multiplier la taille par ${{k}}^2$."
+						},
+						{
+							"answer": "{{eval:n/k}}",
+							"label": "Taille divisée",
+							"message": "Un échantillon plus petit donne un écart type plus grand."
+						},
+						{
+							"answer": "{{eval:k^2}}",
+							"label": "Facteur seul",
+							"message": "C'est le nombre par lequel multiplier la taille ${{n}}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'écart type doit être divisé par $\\dfrac{ {{eval:k*s/10;d}} }{ {{eval:s/10;d}} }={{k}}$.",
+					"Il est divisé par $\\sqrt{n}$ : on multiplie la taille par ${{k}}^2={{eval:k^2}}$, soit ${{n}}\\times{{eval:k^2}}={{eval:n*k^2}}$."
+				]
+			},
+			"hint": "Par combien faut-il diviser l'écart type ? Et donc multiplier la taille ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même nombre",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart type est divisé par $\\sqrt{n}$ : multiplier $n$ par $6$ ne le divise que par $\\sqrt{6}$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 0,
+			"variables": {
+				"k": "6"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut le carré de $6$, pas son double."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"k": "4",
+				"s": "9"
+			},
+			"answers": ["800"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Pas de carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"k": "4",
+				"s": "9"
+			},
+			"answers": ["200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart type est divisé par $\\sqrt{n}$ : il faut multiplier la taille par $4^2$."
+			}
+		},
+		{
+			"description": "Taille divisée",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"k": "4",
+				"s": "9"
+			},
+			"answers": ["\\frac{25}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un échantillon plus petit donne un écart type plus grand."
+			}
+		},
+		{
+			"description": "Facteur seul",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"k": "4",
+				"s": "9"
+			},
+			"answers": ["16"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre par lequel multiplier la taille $50$."
+			}
+		}
+	]
+}

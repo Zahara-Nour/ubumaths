@@ -1,0 +1,7 @@
+{
+	"La dérivée de $2x$ est $2$ : le facteur $x$ est en trop, ce n'est pas la forme $u'\\mathrm{e}^u$.": "La dérivée de $2 x$ est $2$ : le facteur $x$ est en trop, ce n'est pas la forme $u'\\mathrm{e}^u$.",
+	"À l'intérieur de $\\cos$, il n'y a que $x$, de dérivée $1$ : le facteur $x+2$ est en trop.": "À l'intérieur de $\\cos$, il n'y a que $x$, de dérivée $1$ : le facteur $x + 2$ est en trop.",
+	"La dérivée de $\\ln x$ est $\\dfrac{1}{x}$, et le facteur est $x^{ 2 }$ : ce n'est pas la forme $u'u$.": "La dérivée de $\\ln x$ est $\\dfrac{1}{x}$, et le facteur est $x^2$ : ce n'est pas la forme $u' u$.",
+	"Vérifie : le produit $u(x)v'(x)$ doit être égal à la fonction à intégrer.": "Vérifie : le produit $u\\left( x \\right) v'\\left( x \\right)$ doit être égal à la fonction à intégrer.",
+	"Vérifie : le produit $u(x)v'(x)$ doit être égal à la fonction à intégrer. Ici, il vaut $\\dfrac{\\ln x}{x}$.": "Vérifie : le produit $u\\left( x \\right) v'\\left( x \\right)$ doit être égal à la fonction à intégrer. Ici, il vaut $\\dfrac{\\ln x}{x}$."
+}

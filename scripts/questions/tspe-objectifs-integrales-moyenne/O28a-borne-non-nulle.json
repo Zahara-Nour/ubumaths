@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Valeur moyenne",
+		"point": "TSPE-483"
+	},
+	"title": "Calculer la valeur moyenne d'une fonction : cas 1",
+	"description": "Borne du bas non nulle.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 105,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)={{eval:3*k}}x^2{{c;+}}$.\n\nLa valeur moyenne de $f$ sur $\\left[{{a}}\\,;{{b}}\\right]$ est $?$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2"
+				},
+				{
+					"name": "c",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "a",
+					"expression": "-2..3"
+				},
+				{
+					"name": "b",
+					"expression": "1..5"
+				}
+			],
+			"conditions": ["a != 0", "b-a >= 2", "k*(a^2+a*b+b^2)+c != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k*(a^2+a*b+b^2)+c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(b-a)*(k*(a^2+a*b+b^2)+c)}}",
+							"label": "Intégrale",
+							"message": "C'est l'intégrale : il reste à diviser par la largeur de l'intervalle."
+						},
+						{
+							"answer": "{{eval:(b-a)*(k*(a^2+a*b+b^2)+c)/b}}",
+							"label": "Divisé par b",
+							"message": "On divise par la largeur de l'intervalle, $b-a$, pas par $b$."
+						},
+						{
+							"answer": "{{eval:3*k*(a^2+b^2)/2+c}}",
+							"label": "Moyenne des bornes",
+							"message": "La valeur moyenne n'est pas la moyenne des valeurs aux deux bornes : toutes les valeurs prises entre elles comptent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x=\\left[{{if:k==1||{{if:k==-1|-|{{k}}}}}}x^3{{if:c>0|+|-}}{{if:abs(c)==1||{{eval:abs(c)}}}}x\\right]_{ {{a}} }^{ {{b}} }={{eval:(b-a)*(k*(a^2+a*b+b^2)+c)}}$.",
+					"On divise par ${{b}}-{{a;()}}={{eval:b-a}}$ : la valeur moyenne est ${{eval:k*(a^2+a*b+b^2)+c}}$."
+				]
+			},
+			"hint": "Calcule d'abord l'intégrale de $f$ entre les deux bornes. Par quoi faut-il ensuite la diviser ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)=\\dfrac{ {{k}} }{ x }$.\n\nLa valeur moyenne de $f$ sur $\\left[1\\,;{{n}}\\right]$ est $?$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..9"
+				},
+				{
+					"name": "n",
+					"expression": "3..7"
+				}
+			],
+			"conditions": ["gcd(k,n-1) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ {{k}}\\ln({{n}}) }{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}\\ln({{n}})",
+							"label": "Intégrale",
+							"message": "C'est l'intégrale : il reste à diviser par la largeur de l'intervalle."
+						},
+						{
+							"answer": "\\dfrac{ {{k}}\\ln({{n}}) }{ {{n}} }",
+							"label": "Divisé par b",
+							"message": "On divise par la largeur de l'intervalle, $b-a$, pas par $b$."
+						},
+						{
+							"answer": "{{eval:(k+k/n)/2}}",
+							"label": "Moyenne des bornes",
+							"message": "La valeur moyenne n'est pas la moyenne des valeurs aux deux bornes : toutes les valeurs prises entre elles comptent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ 1 }^{ {{n}} }f(x)\\,\\mathrm{d}x=\\left[{{k}}\\ln x\\right]_{ 1 }^{ {{n}} }={{k}}\\ln({{n}})$.",
+					"On divise par ${{n}}-1={{eval:n-1}}$ : la valeur moyenne est $\\dfrac{ {{k}}\\ln({{n}}) }{ {{eval:n-1}} }$."
+				]
+			},
+			"hint": "Calcule d'abord l'intégrale de $f$ entre les deux bornes. Par quoi faut-il ensuite la diviser ?"
+		},
+		{
+			"statement": "Soit $f$ la fonction définie par $f(x)=\\mathrm{e}^{ x }$.\n\nLa valeur moyenne de $f$ sur $\\left[1\\,;{{n}}\\right]$ est $?$ (valeur exacte).",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\dfrac{ \\mathrm{e}^{ {{n}} }-\\mathrm{e} }{ {{eval:n-1}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\mathrm{e}^{ {{n}} }-\\mathrm{e}",
+							"label": "Intégrale",
+							"message": "C'est l'intégrale : il reste à diviser par la largeur de l'intervalle."
+						},
+						{
+							"answer": "\\dfrac{ \\mathrm{e}^{ {{n}} }-\\mathrm{e} }{ {{n}} }",
+							"label": "Divisé par b",
+							"message": "On divise par la largeur de l'intervalle, $b-a$, pas par $b$."
+						},
+						{
+							"answer": "\\dfrac{ \\mathrm{e}^{ {{n}} }+\\mathrm{e} }{ 2 }",
+							"label": "Moyenne des bornes",
+							"message": "La valeur moyenne n'est pas la moyenne des valeurs aux deux bornes : toutes les valeurs prises entre elles comptent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\displaystyle\\int_{ 1 }^{ {{n}} }f(x)\\,\\mathrm{d}x=\\left[\\mathrm{e}^{ x }\\right]_{ 1 }^{ {{n}} }=\\mathrm{e}^{ {{n}} }-\\mathrm{e}$.",
+					"On divise par ${{n}}-1={{eval:n-1}}$ : la valeur moyenne est $\\dfrac{ \\mathrm{e}^{ {{n}} }-\\mathrm{e} }{ {{eval:n-1}} }$."
+				]
+			},
+			"hint": "Calcule d'abord l'intégrale de $f$ entre les deux bornes. Par quoi faut-il ensuite la diviser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"c": "2",
+				"a": "1",
+				"b": "3"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"c": "2",
+				"a": "1",
+				"b": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale : il reste à diviser par la largeur de l'intervalle."
+			}
+		},
+		{
+			"description": "Divisé par b",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"c": "2",
+				"a": "1",
+				"b": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par la largeur de l'intervalle, $b - a$, pas par $b$."
+			}
+		},
+		{
+			"description": "Moyenne des bornes",
+			"variationIndex": 0,
+			"variables": {
+				"k": "1",
+				"c": "2",
+				"a": "1",
+				"b": "3"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur moyenne n'est pas la moyenne des valeurs aux deux bornes : toutes les valeurs prises entre elles comptent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"n": "4"
+			},
+			"answers": ["\\dfrac{ 2\\ln(4) }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"n": "4"
+			},
+			"answers": ["2\\ln(4)"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale : il reste à diviser par la largeur de l'intervalle."
+			}
+		},
+		{
+			"description": "Divisé par b",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"n": "4"
+			},
+			"answers": ["\\dfrac{ 2\\ln(4) }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par la largeur de l'intervalle, $b - a$, pas par $b$."
+			}
+		},
+		{
+			"description": "Moyenne des bornes",
+			"variationIndex": 1,
+			"variables": {
+				"k": "2",
+				"n": "4"
+			},
+			"answers": ["\\frac{5}{4}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur moyenne n'est pas la moyenne des valeurs aux deux bornes : toutes les valeurs prises entre elles comptent."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ 4 }-\\mathrm{e} }{ 3 }"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\mathrm{e}^{ 4 }-\\mathrm{e}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'intégrale : il reste à diviser par la largeur de l'intervalle."
+			}
+		},
+		{
+			"description": "Divisé par b",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ 4 }-\\mathrm{e} }{ 4 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par la largeur de l'intervalle, $b - a$, pas par $b$."
+			}
+		},
+		{
+			"description": "Moyenne des bornes",
+			"variationIndex": 2,
+			"variables": {
+				"n": "4"
+			},
+			"answers": ["\\dfrac{ \\mathrm{e}^{ 4 }+\\mathrm{e} }{ 2 }"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La valeur moyenne n'est pas la moyenne des valeurs aux deux bornes : toutes les valeurs prises entre elles comptent."
+			}
+		}
+	]
+}

@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Loi binomiale > espérance et variance",
+		"point": "TSPE-522"
+	},
+	"title": "Calculer l'espérance d'une loi binomiale : cas 2",
+	"description": "Situation concrète, n et p à trouver.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un questionnaire compte ${{n}}$ questions. Pour chacune, ${{q}}$ réponses sont proposées, dont une seule est juste. Sami répond au hasard à toutes les questions.\n\nEn moyenne, il peut espérer $?$ bonnes réponses.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "12|20|24|30|40|60"
+				},
+				{
+					"name": "q",
+					"expression": "3..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n/q}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*(1)*(q-(1))/q^2}}",
+							"label": "Variance",
+							"message": "C'est la variance : l'espérance est $np$."
+						},
+						{
+							"answer": "{{eval:n*(q-(1))/q}}",
+							"label": "Échecs comptés",
+							"message": "C'est le nombre moyen d'échecs : l'espérance est $np$."
+						},
+						{
+							"answer": "{{eval:(1)/q}}",
+							"label": "n oublié",
+							"message": "C'est l'espérance pour une seule épreuve : il y en a $n$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de bonnes réponses suit la loi $\\mathcal{B}\\left({{n}}\\,;\\dfrac{ 1 }{ {{q}} }\\right)$.",
+					"Son espérance est ${{n}}\\times\\dfrac{ 1 }{ {{q}} }={{eval:n/q}}$."
+				]
+			},
+			"hint": "Quel est le succès, et combien y a-t-il d'épreuves ?"
+		},
+		{
+			"statement": "Parmi les graines d'un lot, ${{t}}~\\%$ **ne germent pas**. On en sème ${{n}}$, qui germent indépendamment les unes des autres.\n\nEn moyenne, $?$ graines germent.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "50|100|150|200|300"
+				},
+				{
+					"name": "t",
+					"expression": "4..30"
+				}
+			],
+			"conditions": ["n != 100"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(100-t)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*t/100}}",
+							"label": "Contraire",
+							"message": "C'est le nombre moyen de graines qui ne germent pas."
+						},
+						{
+							"answer": "{{eval:(100-t)/100}}",
+							"label": "n oublié",
+							"message": "C'est la probabilité qu'une graine germe : il y en a ${{n}}$."
+						},
+						{
+							"answer": "{{eval:n-t}}",
+							"label": "Pourcentage retranché",
+							"message": "${{t}}~\\%$ ne veut pas dire ${{t}}$ graines."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une graine germe avec la probabilité $1-{{eval:t/100;d}}={{eval:1-t/100;d}}$.",
+					"Le nombre de graines qui germent suit la loi $\\mathcal{B}({{n}}\\,;{{eval:1-t/100;d}})$ : son espérance est ${{n}}\\times{{eval:1-t/100;d}}={{eval:n*(100-t)/100;d}}$."
+				]
+			},
+			"hint": "Quelle est la probabilité qu'une graine germe ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"q": "3"
+			},
+			"answers": ["\\frac{20}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variance",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"q": "3"
+			},
+			"answers": ["\\frac{40}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance : l'espérance est $n p$."
+			}
+		},
+		{
+			"description": "Échecs comptés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"q": "3"
+			},
+			"answers": ["\\frac{40}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen d'échecs : l'espérance est $n p$."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "20",
+				"q": "3"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance pour une seule épreuve : il y en a $n$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"t": "30"
+			},
+			"answers": ["35"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"t": "30"
+			},
+			"answers": ["15"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre moyen de graines qui ne germent pas."
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"t": "30"
+			},
+			"answers": ["\\frac{7}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité qu'une graine germe : il y en a $50$."
+			}
+		},
+		{
+			"description": "Pourcentage retranché",
+			"variationIndex": 1,
+			"variables": {
+				"n": "50",
+				"t": "30"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$30~\\%$ ne veut pas dire $30$ graines."
+			}
+		}
+	]
+}

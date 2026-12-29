@@ -1,0 +1,142 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-531"
+	},
+	"title": "Choisir la démarche pour un écart à l'espérance : cas 2",
+	"description": "Moyenne d'un échantillon de taille connue.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La masse d'un pain, en grammes, a pour espérance $250$ et pour variance $16$. On pèse $40$ pains, de façon indépendante. On veut majorer la probabilité que la moyenne de leurs masses s'écarte de $250$ d'au moins $2$ grammes.\n\nQuelle démarche choisis-tu ?\n\n```choix\n- Appliquer l'inégalité de Bienaymé-Tchebychev à une seule variable\n- Appliquer l'inégalité de concentration, avec la valeur de $n$ donnée\n- Écrire l'inégalité de concentration, puis résoudre une inéquation d'inconnue $n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Il s'agit d'une moyenne, pas d'une seule variable."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "La taille de l'échantillon est donnée : on n'a pas à la chercher."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On étudie la moyenne de $40$ masses indépendantes : la taille de l'échantillon est connue.",
+					"On remplace dans l'inégalité de concentration."
+				]
+			},
+			"hint": "S'agit-il d'une seule variable ou d'une moyenne ? La taille de l'échantillon est-elle connue ?"
+		},
+		{
+			"statement": "Une piscine mesure la durée de visite de $200$ personnes, de façon indépendante. L'espérance et la variance d'une durée sont connues. On veut majorer la probabilité que la durée moyenne mesurée s'écarte de l'espérance d'au moins $5$ minutes.\n\nQuelle démarche choisis-tu ?\n\n```choix\n- Appliquer l'inégalité de Bienaymé-Tchebychev à une seule variable\n- Appliquer l'inégalité de concentration, avec la valeur de $n$ donnée\n- Écrire l'inégalité de concentration, puis résoudre une inéquation d'inconnue $n$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Mauvais choix",
+							"message": "Il s'agit d'une moyenne, pas d'une seule variable."
+						},
+						{
+							"answer": "2",
+							"label": "Mauvais choix",
+							"message": "La taille de l'échantillon est donnée : on n'a pas à la chercher."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On étudie la moyenne de $200$ durées indépendantes : la taille de l'échantillon est connue.",
+					"On remplace dans l'inégalité de concentration."
+				]
+			},
+			"hint": "S'agit-il d'une seule variable ou d'une moyenne ? La taille de l'échantillon est-elle connue ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il s'agit d'une moyenne, pas d'une seule variable."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La taille de l'échantillon est donnée : on n'a pas à la chercher."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il s'agit d'une moyenne, pas d'une seule variable."
+			}
+		},
+		{
+			"description": "Mauvais choix",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La taille de l'échantillon est donnée : on n'a pas à la chercher."
+			}
+		}
+	]
+}

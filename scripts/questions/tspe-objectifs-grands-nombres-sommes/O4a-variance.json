@@ -1,0 +1,230 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-521"
+	},
+	"title": "Calculer la dispersion de aX + b : cas 1",
+	"description": "Variance de aX + b.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ a pour variance ${{eval:v/10;d}}$. On pose $Y={{a}}X{{b;+}}$.\n\n$V(Y)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6;±"
+				},
+				{
+					"name": "b",
+					"expression": "2..9;±"
+				},
+				{
+					"name": "v",
+					"expression": "11..39"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2*v/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*v/10}}",
+							"label": "Coefficient non mis au carré",
+							"message": "Pour une variance, le coefficient se met au carré."
+						},
+						{
+							"answer": "{{eval:a^2*v/10+b}}",
+							"label": "Constante ajoutée",
+							"message": "Ajouter une constante décale les valeurs sans changer leur dispersion."
+						},
+						{
+							"answer": "{{eval:a*v/10+b}}",
+							"label": "Calcul d'une espérance",
+							"message": "C'est la règle de l'espérance, pas celle de la variance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(aX+b)=a^2V(X)$.",
+					"$V(Y)={{a;()}}^2\\times{{eval:v/10;d}}={{eval:a^2*v/10;d}}$."
+				]
+			},
+			"hint": "Ajouter une constante change-t-il la dispersion ? Et multiplier par un nombre ?"
+		},
+		{
+			"statement": "À un jeu, le nombre $X$ de cibles touchées a pour variance ${{eval:v/10;d}}$. On paie ${{b}}$ € pour jouer et chaque cible touchée rapporte ${{a}}$ €. On note $G$ le gain, mise déduite.\n\n$V(G)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "2..9"
+				},
+				{
+					"name": "v",
+					"expression": "6..29"
+				}
+			],
+			"conditions": ["(a*v/10) != (a^2*v/10-b)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2*v/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*v/10}}",
+							"label": "Coefficient non mis au carré",
+							"message": "Pour une variance, le coefficient se met au carré."
+						},
+						{
+							"answer": "{{eval:a^2*v/10-b}}",
+							"label": "Mise retranchée",
+							"message": "La mise décale tous les gains : elle ne change pas la dispersion."
+						},
+						{
+							"answer": "{{eval:a*v/10-b}}",
+							"label": "Calcul d'une espérance",
+							"message": "C'est la règle de l'espérance, pas celle de la variance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G={{a}}X-{{b}}$ et $V(aX+b)=a^2V(X)$.",
+					"$V(G)={{a}}^2\\times{{eval:v/10;d}}={{eval:a^2*v/10;d}}$."
+				]
+			},
+			"hint": "Écris d'abord $G$ en fonction de $X$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "8",
+				"v": "24"
+			},
+			"answers": ["21{,}6"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "8",
+				"v": "24"
+			},
+			"answers": ["-\\frac{36}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une variance, le coefficient se met au carré."
+			}
+		},
+		{
+			"description": "Constante ajoutée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "8",
+				"v": "24"
+			},
+			"answers": ["\\frac{148}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter une constante décale les valeurs sans changer leur dispersion."
+			}
+		},
+		{
+			"description": "Calcul d'une espérance",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-3",
+				"b": "8",
+				"v": "24"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la règle de l'espérance, pas celle de la variance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"v": "29"
+			},
+			"answers": ["26{,}1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient non mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"v": "29"
+			},
+			"answers": ["\\frac{87}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une variance, le coefficient se met au carré."
+			}
+		},
+		{
+			"description": "Mise retranchée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"v": "29"
+			},
+			"answers": ["\\frac{191}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La mise décale tous les gains : elle ne change pas la dispersion."
+			}
+		},
+		{
+			"description": "Calcul d'une espérance",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"v": "29"
+			},
+			"answers": ["\\frac{17}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la règle de l'espérance, pas celle de la variance."
+			}
+		}
+	]
+}

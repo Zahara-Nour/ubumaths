@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-622"
+	},
+	"title": "Calculer la dispersion d'une somme d'échantillon : entrainement",
+	"description": "Variance, puis écart type.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$(X_1, \\ldots, X_{ {{n}} })$ est un échantillon de taille ${{n}}$ d'une loi de variance ${{v}}$. On pose $S=X_1+\\cdots+X_{ {{n}} }$.\n\n$V(S)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10..40"
+				},
+				{
+					"name": "v",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(v);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:v}}",
+							"label": "Une seule variable",
+							"message": "C'est la variance d'une seule variable."
+						},
+						{
+							"answer": "{{eval:n^2*v}}",
+							"label": "n au carré",
+							"message": "Les ${{n}}$ variables sont indépendantes : les variances s'ajoutent, on multiplie par ${{n}}$ et pas par ${{n}}^2$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les variables sont indépendantes, les variances s'ajoutent : $V(S)={{n}}\\times{{eval:v;d}}={{eval:n*(v);d}}$."
+				]
+			},
+			"hint": "Les variances s'ajoutent : commence par $V(S)$."
+		},
+		{
+			"statement": "$(X_1, \\ldots, X_{ {{n}} })$ est un échantillon de taille ${{n}}$ d'une loi d'écart type ${{s}}$. On pose $S=X_1+\\cdots+X_{ {{n}} }$.\n\n$\\sigma(S)=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..7"
+				},
+				{
+					"name": "n",
+					"expression": "{{if:c==0|4|{{if:c==1|9|{{if:c==2|16|{{if:c==3|25|{{if:c==4|36|{{if:c==5|49|{{if:c==6|64|100}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "r",
+					"expression": "{{if:c==0|2|{{if:c==1|3|{{if:c==2|4|{{if:c==3|5|{{if:c==4|6|{{if:c==5|7|{{if:c==6|8|10}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "s",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:r*s}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:n*s}}",
+							"label": "Multiplié par n",
+							"message": "Ce ne sont pas les écarts types qui s'ajoutent : $\\sigma(S)=\\sqrt{ {{n}} }\\times{{s}}$."
+						},
+						{
+							"answer": "{{eval:n*s^2}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance de $S$ : l'écart type est sa racine carrée."
+						},
+						{
+							"answer": "{{eval:s}}",
+							"label": "Une seule variable",
+							"message": "C'est l'écart type d'une seule variable."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les variables sont indépendantes, les variances s'ajoutent : $V(S)={{n}}\\times{{s}}^2={{eval:n*s^2}}$.",
+					"$\\sigma(S)=\\sqrt{ {{n}} }\\times{{s}}={{r}}\\times{{s}}={{eval:r*s}}$."
+				]
+			},
+			"hint": "Les variances s'ajoutent : commence par $V(S)$."
+		},
+		{
+			"statement": "$(X_1, \\ldots, X_{ {{n}} })$ est un échantillon de taille ${{n}}$ d'une loi de variance ${{v}}$. On pose $S=X_1+\\cdots+X_{ {{n}} }$.\n\nArrondis au centième.\n\n$\\sigma(S)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "10|12|15|20|30|50"
+				},
+				{
+					"name": "v",
+					"expression": "2|3|5|6|7|8"
+				}
+			],
+			"conditions": ["floor(100*(sqrt(n*v))) != 100*(sqrt(n*v))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:sqrt(n*v);a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(n*v))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance de $S$ : l'écart type est sa racine carrée."
+						},
+						{
+							"answer": "{{eval:round(100*(n*sqrt(v)))/100}}",
+							"label": "Écarts types ajoutés",
+							"message": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+						},
+						{
+							"answer": "{{eval:round(100*(sqrt(v)))/100}}",
+							"label": "Une seule variable",
+							"message": "C'est l'écart type d'une seule variable."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les variables sont indépendantes, les variances s'ajoutent : $V(S)={{n}}\\times{{v}}={{eval:n*v}}$.",
+					"$\\sigma(S)=\\sqrt{ {{eval:n*v}} }\\approx{{eval:sqrt(n*v);a2}}$."
+				]
+			},
+			"hint": "Les variances s'ajoutent : commence par $V(S)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "28",
+				"v": "4"
+			},
+			"answers": ["112"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule variable",
+			"variationIndex": 0,
+			"variables": {
+				"n": "28",
+				"v": "4"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance d'une seule variable."
+			}
+		},
+		{
+			"description": "n au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "28",
+				"v": "4"
+			},
+			"answers": ["3136"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $28$ variables sont indépendantes : les variances s'ajoutent, on multiplie par $28$ et pas par $28^2$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"s": "2"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Multiplié par n",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"s": "2"
+			},
+			"answers": ["98"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce ne sont pas les écarts types qui s'ajoutent : $\\sigma(S)=\\sqrt{ 49 }\\times2$."
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"s": "2"
+			},
+			"answers": ["196"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de $S$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Une seule variable",
+			"variationIndex": 1,
+			"variables": {
+				"c": "5",
+				"s": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type d'une seule variable."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12",
+				"v": "8"
+			},
+			"answers": ["9{,}80"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12",
+				"v": "8"
+			},
+			"answers": ["96{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance de $S$ : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "Écarts types ajoutés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12",
+				"v": "8"
+			},
+			"answers": ["33{,}94"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+			}
+		},
+		{
+			"description": "Une seule variable",
+			"variationIndex": 2,
+			"variables": {
+				"n": "12",
+				"v": "8"
+			},
+			"answers": ["2{,}83"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'écart type d'une seule variable."
+			}
+		}
+	]
+}

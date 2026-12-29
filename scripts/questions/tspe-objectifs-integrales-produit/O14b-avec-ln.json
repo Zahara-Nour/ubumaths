@@ -1,0 +1,247 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > intégration par parties",
+		"point": "TSPE-488"
+	},
+	"title": "Choisir u et v′ pour une intégration par parties : cas 2",
+	"description": "Fonction qui contient ln x.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_{ 1 }^{ {{n}} }\\ln x\\,\\mathrm{d}x$ par une intégration par parties.\n\nQue pose-t-on ?\n\n```choix\n- $u(x)=\\ln x$ et $v'(x)=1$\n- $u(x)=1$ et $v'(x)=\\ln x$\n- $u(x)=\\ln x$ et $v'(x)=\\dfrac{1}{x}$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "v′ = ln x",
+							"message": "Il faudrait une primitive de $\\ln$ : c'est justement ce qu'on ne connaît pas encore."
+						},
+						{
+							"answer": "2",
+							"label": "Produit faux",
+							"message": "Vérifie : le produit $u(x)v'(x)$ doit être égal à la fonction à intégrer. Ici, il vaut $\\dfrac{\\ln x}{x}$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On écrit $\\ln x=\\ln x\\times1$.",
+					"En dérivant $\\ln x$, on obtient $\\dfrac{1}{x}$, et une primitive de $1$ est $x$ : leur produit est $1$, facile à intégrer."
+				]
+			},
+			"hint": "Choisis pour $u$ la fonction qui se simplifie quand on la dérive, et pour $v'$ une fonction dont on connaît une primitive."
+		},
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_{ 1 }^{ {{m}} }x^{ {{n}} }\\ln x\\,\\mathrm{d}x$ par une intégration par parties.\n\nQue pose-t-on ?\n\n```choix\n- $u(x)=\\ln x$ et $v'(x)=x^{ {{n}} }$\n- $u(x)=x^{ {{n}} }$ et $v'(x)=\\ln x$\n- $u(x)=x^{ {{n}} }\\ln x$ et $v'(x)=1$\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2..6"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "v′ = ln x",
+							"message": "Il faudrait une primitive de $\\ln$ : c'est justement ce qu'on ne connaît pas encore."
+						},
+						{
+							"answer": "2",
+							"label": "Tout dans u",
+							"message": "Le produit est bon, mais la dérivée de $x^{ {{n}} }\\ln x$ contient encore $\\ln x$ : on n'a rien simplifié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En dérivant $\\ln x$, on obtient $\\dfrac{1}{x}$ : le logarithme disparaît.",
+					"On connaît une primitive de $x\\mapsto x^{ {{n}} }$ : c'est $x\\mapsto\\dfrac{x^{ {{eval:n+1}} }}{ {{eval:n+1}} }$."
+				]
+			},
+			"hint": "Choisis pour $u$ la fonction qui se simplifie quand on la dérive, et pour $v'$ une fonction dont on connaît une primitive."
+		},
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_{ 1 }^{ {{m}} }\\left({{a}}x{{b;+}}\\right)\\ln x\\,\\mathrm{d}x$ par une intégration par parties.\n\nQue pose-t-on ?\n\n```choix\n- $u(x)=\\ln x$ et $v'(x)={{a}}x{{b;+}}$\n- $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\ln x$\n- $u(x)=\\ln x$ et $v'(x)=\\left({{a}}x{{b;+}}\\right)\\ln x$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "v′ = ln x",
+							"message": "Il faudrait une primitive de $\\ln$ : c'est justement ce qu'on ne connaît pas encore."
+						},
+						{
+							"answer": "2",
+							"label": "Produit faux",
+							"message": "Vérifie : le produit $u(x)v'(x)$ doit être égal à la fonction à intégrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En dérivant $\\ln x$, on obtient $\\dfrac{1}{x}$ : le logarithme disparaît.",
+					"On connaît une primitive du polynôme ${{a}}x{{b;+}}$."
+				]
+			},
+			"hint": "Choisis pour $u$ la fonction qui se simplifie quand on la dérive, et pour $v'$ une fonction dont on connaît une primitive."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v′ = ln x",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait une primitive de $\\ln$ : c'est justement ce qu'on ne connaît pas encore."
+			}
+		},
+		{
+			"description": "Produit faux",
+			"variationIndex": 0,
+			"variables": {
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : le produit $u\\left( x \\right) v'\\left( x \\right)$ doit être égal à la fonction à intégrer. Ici, il vaut $\\dfrac{\\ln x}{x}$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v′ = ln x",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait une primitive de $\\ln$ : c'est justement ce qu'on ne connaît pas encore."
+			}
+		},
+		{
+			"description": "Tout dans u",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le produit est bon, mais la dérivée de $x^{ 2 }\\ln x$ contient encore $\\ln x$ : on n'a rien simplifié."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "v′ = ln x",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faudrait une primitive de $\\ln$ : c'est justement ce qu'on ne connaît pas encore."
+			}
+		},
+		{
+			"description": "Produit faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : le produit $u\\left( x \\right) v'\\left( x \\right)$ doit être égal à la fonction à intégrer."
+			}
+		}
+	]
+}

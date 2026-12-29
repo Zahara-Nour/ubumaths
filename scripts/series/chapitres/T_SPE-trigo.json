@@ -32,42 +32,6 @@
 			]
 		},
 		{
-			"id": "47479c88-f3b6-44e3-a0fc-9ad6bc3467c2",
-			"title": "Term Spé · Courbes et cercle trigonométrique · Applications",
-			"series_type": "applications",
-			"notion": "Fonctions trigonométriques",
-			"notion_node_id": "26ca7245-f68b-423b-a1e3-ba8f10edb5f4",
-			"group_name": "Courbes et cercle trigonométrique",
-			"part_name": "Les fonctions sinus et cosinus",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Lier la courbe de sinus ou cosinus et le cercle",
-					"templateId": "96b90f36-da1d-4d77-be73-ede6ee6420ed",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Reconnaître la courbe d'une fonction trigonométrique",
-					"templateId": "7b4b149a-5a82-4aca-8b7f-7ef48d0ffd48",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Lire une image sur une courbe",
-					"templateId": "68db64b0-95a8-4173-9bae-1125a1e36ea3",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Lire un maximum ou un minimum sur une courbe",
-					"templateId": "f96d3e43-ada2-48e5-a6a8-dc2482a4b650",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "a460141d-d25c-4a59-b529-b34588459439",
 			"title": "Term Spé · Parité et périodicité · Cours",
 			"series_type": "course",
@@ -123,49 +87,6 @@
 			]
 		},
 		{
-			"id": "bebd92f9-809f-4e8b-bbc0-d8fa442146f1",
-			"title": "Term Spé · Parité et périodicité · Applications",
-			"series_type": "applications",
-			"notion": "parité et périodicité",
-			"notion_node_id": "731d1b43-43de-4d7b-985e-36aa00a2be4d",
-			"group_name": "Parité et périodicité",
-			"part_name": "Les fonctions sinus et cosinus",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Parité des fonctions cosinus et sinus",
-					"templateId": "7eec7032-a49c-4662-a2af-73c9ef8f2f98",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [2, 3, 4, 5, 6, 7]
-				},
-				{
-					"modele": "Parité d'une fonction trigonométrique : calculer f(−x)",
-					"templateId": "4c4d43dc-966d-4661-be5c-85272a3d73cf",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Lire la parité sur la courbe d'une fonction trigonométrique",
-					"templateId": "18855802-b8e9-4fff-bfa8-256cc4d50c31",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Lire la période sur la courbe d'une fonction trigonométrique",
-					"templateId": "5072030d-8036-4621-a92b-75df54d371f9",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Période de x ↦ cos(ax + b) et x ↦ sin(ax + b)",
-					"templateId": "7df468d6-647c-4b59-9a6c-026a2279fd86",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "77c289b6-0103-4a14-9f20-4722345059d4",
 			"title": "Term Spé · Dérivées et variations · Cours",
 			"series_type": "course",
@@ -203,43 +124,6 @@
 					"modele": "Méthode : étudier une fonction trigonométrique, quelle démarche ?",
 					"templateId": "0a20accf-94bd-4879-aac9-c612df28147a",
 					"quantity": 3,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "92908ac9-262c-4699-b005-b2c2bfe8fa85",
-			"title": "Term Spé · Dérivées et variations · Applications",
-			"series_type": "applications",
-			"notion": "dérivées et variations",
-			"notion_node_id": "e11a0649-391b-4a93-8f27-f352f071f6cd",
-			"group_name": "Dérivées et variations",
-			"part_name": "Les fonctions sinus et cosinus",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Variations de cos et sin entre −π et π",
-					"templateId": "77b5e06d-1040-49ca-b8a4-f524ab0448ac",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Dériver une fonction construite avec cos et sin",
-					"templateId": "0a2d3681-eb19-43db-89e9-762c406d9db4",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Dérivée d'une composée : √u, uⁿ, cos u, sin u",
-					"templateId": "f52b93c4-ba45-4bb1-8d4f-e9f34f413f65",
-					"quantity": 2,
-					"delay": 0,
-					"variations": [2, 3]
-				},
-				{
-					"modele": "Étudier les variations d'une fonction avec cos ou sin",
-					"templateId": "7026a36a-dc96-4d46-8c39-950220a60f82",
-					"quantity": 2,
 					"delay": 0
 				}
 			]
@@ -433,54 +317,6 @@
 			]
 		},
 		{
-			"id": "f3577bb5-623e-431d-9215-c3dc5e904182",
-			"title": "Term Spé · Équations · Applications",
-			"series_type": "applications",
-			"notion": "équations",
-			"notion_node_id": "17ebe7a5-b2e6-4a69-939c-fde0f48bd788",
-			"group_name": "Équations",
-			"part_name": "Équations, inéquations et problèmes",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre cos x = a sur un tour (valeurs remarquables)",
-					"templateId": "fece187e-691f-488b-84c6-d37c84173066",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre sin x = a sur un tour (valeurs remarquables)",
-					"templateId": "afd9b3ff-c4ee-4061-ab99-7589aa1dc045",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Équations trigonométriques sans solution",
-					"templateId": "99c772c0-3a0c-4f63-b01e-a7da4de812c4",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre cos x = a ou sin x = a dans ℝ",
-					"templateId": "4314e62e-6357-4374-856d-69dd36883851",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Reconnaître une équation sur le cercle trigonométrique",
-					"templateId": "32696595-493b-4d81-bee2-d611e1abf84f",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre cos(2x) = a ou sin(2x) = a sur un intervalle",
-					"templateId": "42f091c1-35f2-47e4-8fb3-e38c1bbf0dfd",
-					"quantity": 1,
-					"delay": 0
-				}
-			]
-		},
-		{
 			"id": "596aeef9-3bb9-4622-a8e0-a4070db4128e",
 			"title": "Term Spé · Inéquations · Méthodes",
 			"series_type": "methods",
@@ -494,72 +330,6 @@
 					"modele": "Méthode : résoudre une inéquation trigonométrique sur le cercle",
 					"templateId": "00b50ada-9be6-4bf6-b816-2ddde0e1db5b",
 					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "76d80a0b-790f-4c20-93ec-d2ac80d3b3c2",
-			"title": "Term Spé · Inéquations · Applications",
-			"series_type": "applications",
-			"notion": "inéquations",
-			"notion_node_id": "66bba873-56d3-4301-a38d-dcdcf1f2a03f",
-			"group_name": "Inéquations",
-			"part_name": "Équations, inéquations et problèmes",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Résoudre cos x ⩽ a ou sin x ⩾ a entre −π et π (bornes comprises)",
-					"templateId": "9c7fb7cf-42b3-462e-9a8b-4c4cd8f37278",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre cos x ≥ a ou cos x < a sur un tour",
-					"templateId": "463f483e-51e1-49f9-a347-2e33bdef954a",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Résoudre sin x > a sur un tour",
-					"templateId": "fccd570b-6e51-4fef-88f9-fa7e61a5c673",
-					"quantity": 2,
-					"delay": 0
-				},
-				{
-					"modele": "Reconnaître une inéquation sur le cercle trigonométrique",
-					"templateId": "7d552757-61db-493a-a846-7d2cdc0ec631",
-					"quantity": 2,
-					"delay": 0
-				}
-			]
-		},
-		{
-			"id": "6b0d0d16-6b92-4b45-ad6a-229d21e88ed9",
-			"title": "Term Spé · Étudier une fonction trigonométrique · Problèmes",
-			"series_type": "problems",
-			"notion": "dérivées et variations",
-			"notion_node_id": "e11a0649-391b-4a93-8f27-f352f071f6cd",
-			"group_name": "Étudier une fonction trigonométrique",
-			"part_name": "Équations, inéquations et problèmes",
-			"form": "typing",
-			"items": [
-				{
-					"modele": "Optimum d'une fonction avec cos ou sin",
-					"templateId": "cac2d6ed-c215-4e58-aaeb-1b314476f41d",
-					"quantity": 3,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : trapèze d'aire maximale dans un demi-cercle",
-					"templateId": "3633f315-c671-4648-8539-c8cfe32ed385",
-					"quantity": 1,
-					"delay": 0
-				},
-				{
-					"modele": "Problème : modéliser un phénomène périodique",
-					"templateId": "139d80f0-18e5-463d-8cfd-11aa698162d1",
-					"quantity": 1,
 					"delay": 0
 				}
 			]

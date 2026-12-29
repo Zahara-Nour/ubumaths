@@ -1,0 +1,244 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > inégalité de concentration",
+		"point": "TSPE-531"
+	},
+	"title": "Majorer la probabilité qu'une moyenne s'écarte de l'espérance : cas 1",
+	"description": "La variance est donnée.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$M$ est la moyenne d'un échantillon de taille ${{n}}$ d'une loi d'espérance ${{m}}$ et de variance ${{v}}$.\n\nD'après l'inégalité de concentration :\n\n$P\\left(\\left|M-{{m}}\\right|\\geqslant{{eval:k/10;d}}\\right)\\leqslant?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "100|200|400|500"
+				},
+				{
+					"name": "m",
+					"expression": "5..30"
+				},
+				{
+					"name": "v",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "5|10|20"
+				}
+			],
+			"conditions": ["100*v < n*k^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(v)/(n*(k/10)^2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v)/(k/10)^2}}",
+							"label": "n oublié",
+							"message": "C'est le majorant pour une seule variable : la moyenne en réunit $n$."
+						},
+						{
+							"answer": "{{eval:(v)/(n*(k/10))}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise par le **carré** de $\\delta$."
+						},
+						{
+							"answer": "{{eval:1-(v)/(n*(k/10)^2)}}",
+							"label": "Probabilité du contraire",
+							"message": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici $n={{n}}$ et $\\delta={{eval:k/10;d}}$. Le majorant est $\\dfrac{ V }{ n\\delta^2 }=\\dfrac{ {{eval:v;d}} }{ {{n}}\\times{{eval:k/10;d}}^2 }={{eval:(v)/(n*(k/10)^2);d}}$."
+				]
+			},
+			"hint": "Quelle est la variance d'une seule variable ? Par quoi faut-il la diviser ?"
+		},
+		{
+			"statement": "Une machine remplit des sachets. La masse d'un sachet, en grammes, a pour espérance ${{m}}$ et pour variance ${{v}}$. On prélève ${{n}}$ sachets, de façon indépendante. $M$ est la moyenne de leurs masses.\n\nD'après l'inégalité de concentration :\n\n$P\\left(\\left|M-{{m}}\\right|\\geqslant{{k}}\\right)\\leqslant?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "20|40|50|100"
+				},
+				{
+					"name": "m",
+					"expression": "150|200|250|500"
+				},
+				{
+					"name": "v",
+					"expression": "4..20"
+				},
+				{
+					"name": "k",
+					"expression": "1|2|4|5"
+				}
+			],
+			"conditions": ["v < n*k^2", "((v)/(n*(k))) != (1-(v)/(n*(k)^2))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(v)/(n*(k)^2);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(v)/(k)^2}}",
+							"label": "n oublié",
+							"message": "C'est le majorant pour une seule variable : la moyenne en réunit $n$."
+						},
+						{
+							"answer": "{{eval:(v)/(n*(k))}}",
+							"label": "Écart non mis au carré",
+							"message": "On divise par le **carré** de $\\delta$."
+						},
+						{
+							"answer": "{{eval:1-(v)/(n*(k)^2)}}",
+							"label": "Probabilité du contraire",
+							"message": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ici $n={{n}}$ et $\\delta={{eval:k;d}}$. Le majorant est $\\dfrac{ V }{ n\\delta^2 }=\\dfrac{ {{eval:v;d}} }{ {{n}}\\times{{eval:k;d}}^2 }={{eval:(v)/(n*(k)^2);d}}$."
+				]
+			},
+			"hint": "Quelle est la variance d'une seule variable ? Par quoi faut-il la diviser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "500",
+				"m": "16",
+				"v": "1",
+				"k": "5"
+			},
+			"answers": ["0{,}008"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "500",
+				"m": "16",
+				"v": "1",
+				"k": "5"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le majorant pour une seule variable : la moyenne en réunit $n$."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"n": "500",
+				"m": "16",
+				"v": "1",
+				"k": "5"
+			},
+			"answers": ["\\frac{1}{250}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le **carré** de $\\delta$."
+			}
+		},
+		{
+			"description": "Probabilité du contraire",
+			"variationIndex": 0,
+			"variables": {
+				"n": "500",
+				"m": "16",
+				"v": "1",
+				"k": "5"
+			},
+			"answers": ["\\frac{124}{125}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20",
+				"m": "150",
+				"v": "19",
+				"k": "5"
+			},
+			"answers": ["0{,}038"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "n oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20",
+				"m": "150",
+				"v": "19",
+				"k": "5"
+			},
+			"answers": ["\\frac{19}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le majorant pour une seule variable : la moyenne en réunit $n$."
+			}
+		},
+		{
+			"description": "Écart non mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20",
+				"m": "150",
+				"v": "19",
+				"k": "5"
+			},
+			"answers": ["\\frac{19}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On divise par le **carré** de $\\delta$."
+			}
+		},
+		{
+			"description": "Probabilité du contraire",
+			"variationIndex": 1,
+			"variables": {
+				"n": "20",
+				"m": "150",
+				"v": "19",
+				"k": "5"
+			},
+			"answers": ["\\frac{481}{500}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre concerne la probabilité d'être proche de l'espérance."
+			}
+		}
+	]
+}

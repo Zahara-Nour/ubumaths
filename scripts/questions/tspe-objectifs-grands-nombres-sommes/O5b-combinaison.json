@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-527"
+	},
+	"title": "Calculer la dispersion d'une somme : cas 2",
+	"description": "Variance de aX + bY.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Deux variables aléatoires **indépendantes** $X$ et $Y$ vérifient $V(X)={{u}}$ et $V(Y)={{w}}$.\n\n$V({{a}}X+{{b}}Y)=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "2..9"
+				},
+				{
+					"name": "w",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2*u+b^2*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*u+b*w}}",
+							"label": "Coefficients non mis au carré",
+							"message": "Pour une variance, chaque coefficient se met au carré."
+						},
+						{
+							"answer": "{{eval:u+w}}",
+							"label": "Coefficients oubliés",
+							"message": "Chaque coefficient compte, et il se met au carré."
+						},
+						{
+							"answer": "{{eval:(a+b)^2*(u+w)}}",
+							"label": "Coefficients ajoutés",
+							"message": "Chaque coefficient ne multiplie que la variance de sa variable."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par indépendance, $V({{a}}X+{{b}}Y)=V({{a}}X)+V({{b}}Y)$.",
+					"De plus, $V({{a}}X)={{a}}^2V(X)$ et $V({{b}}Y)={{b}}^2V(Y)$.",
+					"$V({{a}}X+{{b}}Y)={{eval:a^2}}\\times{{u}}+{{eval:b^2}}\\times{{w}}={{eval:a^2*u+b^2*w}}$."
+				]
+			},
+			"hint": "Calcule séparément $V({{a}}X)$ et $V({{b}}Y)$."
+		},
+		{
+			"statement": "Deux variables aléatoires **indépendantes** $X$ et $Y$ vérifient $V(X)={{u}}$ et $V(Y)={{w}}$.\n\n$V({{a}}X-{{b}}Y)=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "4..9"
+				},
+				{
+					"name": "w",
+					"expression": "2..6"
+				},
+				{
+					"name": "a",
+					"expression": "3..5"
+				},
+				{
+					"name": "b",
+					"expression": "2..3"
+				}
+			],
+			"conditions": ["(a^2*u-b^2*w) != (a*u-b*w)", "(a^2*u-b^2*w) != (a*u+b*w)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2*u+b^2*w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a^2*u-b^2*w}}",
+							"label": "Variances soustraites",
+							"message": "Même pour une différence, les variances s'ajoutent."
+						},
+						{
+							"answer": "{{eval:a*u-b*w}}",
+							"label": "Calcul d'une espérance",
+							"message": "C'est la règle de l'espérance, pas celle de la variance."
+						},
+						{
+							"answer": "{{eval:a*u+b*w}}",
+							"label": "Coefficients non mis au carré",
+							"message": "Pour une variance, chaque coefficient se met au carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par indépendance, $V({{a}}X-{{b}}Y)=V({{a}}X)+V(-{{b}}Y)$.",
+					"De plus, $V({{a}}X)={{a}}^2V(X)$ et $V(-{{b}}Y)=(-{{b}})^2V(Y)$.",
+					"$V({{a}}X-{{b}}Y)={{eval:a^2}}\\times{{u}}+{{eval:b^2}}\\times{{w}}={{eval:a^2*u+b^2*w}}$."
+				]
+			},
+			"hint": "Calcule séparément $V({{a}}X)$ et $V(-{{b}}Y)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "9",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["63"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficients non mis au carré",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "9",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["27"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une variance, chaque coefficient se met au carré."
+			}
+		},
+		{
+			"description": "Coefficients oubliés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "9",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque coefficient compte, et il se met au carré."
+			}
+		},
+		{
+			"description": "Coefficients ajoutés",
+			"variationIndex": 0,
+			"variables": {
+				"u": "3",
+				"w": "9",
+				"a": "3",
+				"b": "2"
+			},
+			"answers": ["300"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque coefficient ne multiplie que la variance de sa variable."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"w": "4",
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["136"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variances soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"w": "4",
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["64"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Même pour une différence, les variances s'ajoutent."
+			}
+		},
+		{
+			"description": "Calcul d'une espérance",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"w": "4",
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la règle de l'espérance, pas celle de la variance."
+			}
+		},
+		{
+			"description": "Coefficients non mis au carré",
+			"variationIndex": 1,
+			"variables": {
+				"u": "4",
+				"w": "4",
+				"a": "5",
+				"b": "3"
+			},
+			"answers": ["32"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pour une variance, chaque coefficient se met au carré."
+			}
+		}
+	]
+}

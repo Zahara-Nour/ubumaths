@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-526"
+	},
+	"title": "Calculer l'espérance d'un total : cas 1",
+	"description": "Variables de même loi : calculer d'abord l'espérance d'une seule.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance ${{n}}$ dés équilibrés à six faces. $S$ est la somme des numéros obtenus.\n\n$E(S)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:7*n/2;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:7/2}}",
+							"label": "Une seule épreuve",
+							"message": "C'est l'espérance pour une seule épreuve."
+						},
+						{
+							"answer": "{{eval:21*n}}",
+							"label": "Moyenne oubliée",
+							"message": "Divise la somme des faces par $6$ : tu cherches une moyenne."
+						},
+						{
+							"answer": "{{eval:3*n}}",
+							"label": "Espérance fausse",
+							"message": "L'espérance d'un dé est la moyenne de ses six faces, et ce n'est pas $3$."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour un seul dé, l'espérance est $\\dfrac{ 1+2+3+4+5+6 }{ 6 }=3{,}5$.",
+					"$S$ est la somme de ${{n}}$ variables d'espérance $3{,}5$ : $E(S)={{n}}\\times3{,}5={{eval:7*n/2;d}}$."
+				]
+			},
+			"hint": "Écris le total comme une somme, puis calcule l'espérance d'un seul terme."
+		},
+		{
+			"statement": "À un jeu, une partie rapporte $5$ points avec la probabilité ${{eval:b/10;d}}$, $2$ points avec la probabilité ${{eval:a/10;d}}$, et rien sinon. Tom joue ${{n}}$ parties. $T$ est son nombre total de points.\n\n$E(T)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				},
+				{
+					"name": "n",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(2*a+5*b)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(2*a+5*b)/10}}",
+							"label": "Une seule épreuve",
+							"message": "C'est l'espérance pour une seule épreuve."
+						},
+						{
+							"answer": "{{eval:7*n/3}}",
+							"label": "Valeurs équiprobables",
+							"message": "Les trois résultats n'ont pas la même probabilité : pondère chaque valeur."
+						},
+						{
+							"answer": "{{eval:7*n}}",
+							"label": "Probabilités oubliées",
+							"message": "Pondère chaque nombre de points par sa probabilité."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour une partie, l'espérance est $5\\times{{eval:b/10;d}}+2\\times{{eval:a/10;d}}={{eval:(2*a+5*b)/10;d}}$.",
+					"$T$ est la somme des points de ${{n}}$ parties : $E(T)={{n}}\\times{{eval:(2*a+5*b)/10;d}}={{eval:n*(2*a+5*b)/10;d}}$."
+				]
+			},
+			"hint": "Écris le total comme une somme, puis calcule l'espérance d'un seul terme."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["42"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["\\frac{7}{2}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance pour une seule épreuve."
+			}
+		},
+		{
+			"description": "Moyenne oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["252"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Divise la somme des faces par $6$ : tu cherches une moyenne."
+			}
+		},
+		{
+			"description": "Espérance fausse",
+			"variationIndex": 0,
+			"variables": {
+				"n": "12"
+			},
+			"answers": ["36"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'espérance d'un dé est la moyenne de ses six faces, et ce n'est pas $3$."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"n": "17"
+			},
+			"answers": ["27{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule épreuve",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"n": "17"
+			},
+			"answers": ["\\frac{8}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'espérance pour une seule épreuve."
+			}
+		},
+		{
+			"description": "Valeurs équiprobables",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"n": "17"
+			},
+			"answers": ["\\frac{119}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les trois résultats n'ont pas la même probabilité : pondère chaque valeur."
+			}
+		},
+		{
+			"description": "Probabilités oubliées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "2",
+				"n": "17"
+			},
+			"answers": ["119"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pondère chaque nombre de points par sa probabilité."
+			}
+		}
+	]
+}

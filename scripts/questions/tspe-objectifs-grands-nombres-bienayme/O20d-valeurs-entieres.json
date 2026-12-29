@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > Bienaymé-Tchebychev",
+		"point": "TSPE-530"
+	},
+	"title": "Traduire un encadrement par un écart à l'espérance : cas 3",
+	"description": "X à valeurs entières, bornes comprises.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 75,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$ a pour espérance ${{m}}$. $X$ ne prend que des valeurs entières.\n\nQuelle probabilité est égale à $P({{eval:m-h+1}}\\leqslant X\\leqslant{{eval:m+h-1}})$ ?\n\n```choix\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:h}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:h-1}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:2*h-2}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|\\geqslant {{eval:h}}\\right)$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "30..80"
+				},
+				{
+					"name": "h",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Borne exclue",
+							"message": "Avec cette écriture, ${{eval:m+h-1}}$ n'est plus possible : l'écart y vaut exactement ${{eval:h-1}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Largeur au lieu de la distance",
+							"message": "${{eval:2*h-2}}$ est la distance entre les deux bornes : prends la distance de ${{m}}$ à une borne."
+						},
+						{
+							"answer": "3",
+							"label": "Contraire",
+							"message": "Cette écriture dit que $X$ est loin de ${{m}}$ : c'est le contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ est un entier : ${{eval:m-h+1}}\\leqslant X\\leqslant{{eval:m+h-1}}$ veut dire ${{eval:m-h}}<X<{{eval:m+h}}$.",
+					"${{eval:m-h}}$ et ${{eval:m+h}}$ sont à la distance ${{h}}$ de ${{m}}$ : $\\left|X-{{m}}\\right|<{{eval:h}}$."
+				]
+			},
+			"hint": "À quelle distance de ${{m}}$ se trouvent les deux bornes ? $X$ est un entier : écris l'encadrement avec des inégalités strictes."
+		},
+		{
+			"statement": "On lance ${{eval:2*m}}$ fois une pièce équilibrée. Le nombre $X$ de « pile » a pour espérance ${{m}}$.\n\nQuelle probabilité est égale à $P({{eval:m-h+1}}\\leqslant X\\leqslant{{eval:m+h-1}})$ ?\n\n```choix\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:h}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:h-1}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|<{{eval:2*h-2}}\\right)$\n- $P\\left(\\left|X-{{m}}\\right|\\geqslant {{eval:h}}\\right)$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "50|60|80"
+				},
+				{
+					"name": "h",
+					"expression": "5..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Borne exclue",
+							"message": "Avec cette écriture, ${{eval:m+h-1}}$ n'est plus possible : l'écart y vaut exactement ${{eval:h-1}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Largeur au lieu de la distance",
+							"message": "${{eval:2*h-2}}$ est la distance entre les deux bornes : prends la distance de ${{m}}$ à une borne."
+						},
+						{
+							"answer": "3",
+							"label": "Contraire",
+							"message": "Cette écriture dit que $X$ est loin de ${{m}}$ : c'est le contraire."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ est un entier : ${{eval:m-h+1}}\\leqslant X\\leqslant{{eval:m+h-1}}$ veut dire ${{eval:m-h}}<X<{{eval:m+h}}$.",
+					"${{eval:m-h}}$ et ${{eval:m+h}}$ sont à la distance ${{h}}$ de ${{m}}$ : $\\left|X-{{m}}\\right|<{{eval:h}}$."
+				]
+			},
+			"hint": "À quelle distance de ${{m}}$ se trouvent les deux bornes ? $X$ est un entier : écris l'encadrement avec des inégalités strictes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "56",
+				"h": "10"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne exclue",
+			"variationIndex": 0,
+			"variables": {
+				"m": "56",
+				"h": "10"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette écriture, $65$ n'est plus possible : l'écart y vaut exactement $9$."
+			}
+		},
+		{
+			"description": "Largeur au lieu de la distance",
+			"variationIndex": 0,
+			"variables": {
+				"m": "56",
+				"h": "10"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$18$ est la distance entre les deux bornes : prends la distance de $56$ à une borne."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 0,
+			"variables": {
+				"m": "56",
+				"h": "10"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture dit que $X$ est loin de $56$ : c'est le contraire."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "60",
+				"h": "13"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne exclue",
+			"variationIndex": 1,
+			"variables": {
+				"m": "60",
+				"h": "13"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec cette écriture, $72$ n'est plus possible : l'écart y vaut exactement $12$."
+			}
+		},
+		{
+			"description": "Largeur au lieu de la distance",
+			"variationIndex": 1,
+			"variables": {
+				"m": "60",
+				"h": "13"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$24$ est la distance entre les deux bornes : prends la distance de $60$ à une borne."
+			}
+		},
+		{
+			"description": "Contraire",
+			"variationIndex": 1,
+			"variables": {
+				"m": "60",
+				"h": "13"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette écriture dit que $X$ est loin de $60$ : c'est le contraire."
+			}
+		}
+	]
+}

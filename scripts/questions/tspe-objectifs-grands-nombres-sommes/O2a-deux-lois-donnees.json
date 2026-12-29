@@ -1,0 +1,246 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-518"
+	},
+	"title": "Calculer la probabilité d'une valeur de la somme : cas 1",
+	"description": "Les deux lois sont données par des tableaux.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Deux variables aléatoires **indépendantes** $X$ et $Y$ suivent les lois données par ces tableaux.\n\n| $x$ | $0$ | $1$ | $2$ |\n|---|---|---|---|\n| $P(X=x)$ | ${{eval:a/10;d}}$ | ${{eval:b/10;d}}$ | ${{eval:(10-a-b)/10;d}}$ |\n\n| $y$ | $0$ | $1$ | $2$ |\n|---|---|---|---|\n| $P(Y=y)$ | ${{eval:c/10;d}}$ | ${{eval:g/10;d}}$ | ${{eval:(10-c-g)/10;d}}$ |\n\n$P(X+Y=2)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..7"
+				},
+				{
+					"name": "g",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["a+b <= 9", "c+g <= 9"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*(10-c-g)+b*g+(10-a-b)*c)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b*g/100}}",
+							"label": "Un seul couple",
+							"message": "Un autre couple de valeurs donne la même somme : ajoute sa probabilité."
+						},
+						{
+							"answer": "{{eval:(a*(10-c-g)+b*g)/100}}",
+							"label": "Un couple oublié",
+							"message": "Un autre couple de valeurs donne la même somme : ajoute sa probabilité."
+						},
+						{
+							"answer": "{{eval:2}}",
+							"label": "Probabilités additionnées",
+							"message": "Les variables sont indépendantes : la probabilité d'un couple est un produit, pas une somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois couples de valeurs donnent $2$ : $(0\\,;2)$, $(1\\,;1)$ et $(2\\,;0)$.",
+					"Les variables sont indépendantes : la probabilité est ${{eval:a/10;d}}\\times{{eval:(10-c-g)/10;d}}+{{eval:b/10;d}}\\times{{eval:g/10;d}}+{{eval:(10-a-b)/10;d}}\\times{{eval:c/10;d}}={{eval:(a*(10-c-g)+b*g+(10-a-b)*c)/100;d}}$."
+				]
+			},
+			"hint": "Quels couples de valeurs de $X$ et de $Y$ donnent cette somme ?"
+		},
+		{
+			"statement": "Deux variables aléatoires **indépendantes** $X$ et $Y$ suivent les lois données par ces tableaux.\n\n| $x$ | $1$ | $2$ | $3$ |\n|---|---|---|---|\n| $P(X=x)$ | ${{eval:a/10;d}}$ | ${{eval:b/10;d}}$ | ${{eval:(10-a-b)/10;d}}$ |\n\n| $y$ | $0$ | $1$ | $2$ |\n|---|---|---|---|\n| $P(Y=y)$ | ${{eval:c/10;d}}$ | ${{eval:g/10;d}}$ | ${{eval:(10-c-g)/10;d}}$ |\n\n$P(X+Y=2)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				},
+				{
+					"name": "c",
+					"expression": "1..7"
+				},
+				{
+					"name": "g",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["a+b <= 9", "c+g <= 9", "(a*g/100) != (b*c/100)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(a*g+b*c)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*g/100}}",
+							"label": "Un couple oublié",
+							"message": "Un autre couple de valeurs donne la même somme : ajoute sa probabilité."
+						},
+						{
+							"answer": "{{eval:b*c/100}}",
+							"label": "Un couple oublié",
+							"message": "Un autre couple de valeurs donne la même somme : ajoute sa probabilité."
+						},
+						{
+							"answer": "{{eval:(a+g+b+c)/10}}",
+							"label": "Probabilités additionnées",
+							"message": "Les variables sont indépendantes : la probabilité d'un couple est un produit, pas une somme."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Deux couples de valeurs donnent $2$ : $(1\\,;1)$ et $(2\\,;0)$.",
+					"Les variables sont indépendantes : la probabilité est ${{eval:a/10;d}}\\times{{eval:g/10;d}}+{{eval:b/10;d}}\\times{{eval:c/10;d}}={{eval:(a*g+b*c)/100;d}}$."
+				]
+			},
+			"hint": "Quels couples de valeurs de $X$ et de $Y$ donnent cette somme ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "7",
+				"g": "2"
+			},
+			"answers": ["0{,}47"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul couple",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "7",
+				"g": "2"
+			},
+			"answers": ["\\frac{1}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre couple de valeurs donne la même somme : ajoute sa probabilité."
+			}
+		},
+		{
+			"description": "Un couple oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "7",
+				"g": "2"
+			},
+			"answers": ["\\frac{1}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre couple de valeurs donne la même somme : ajoute sa probabilité."
+			}
+		},
+		{
+			"description": "Probabilités additionnées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"b": "1",
+				"c": "7",
+				"g": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les variables sont indépendantes : la probabilité d'un couple est un produit, pas une somme."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6",
+				"c": "3",
+				"g": "1"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un couple oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6",
+				"c": "3",
+				"g": "1"
+			},
+			"answers": ["\\frac{1}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre couple de valeurs donne la même somme : ajoute sa probabilité."
+			}
+		},
+		{
+			"description": "Un couple oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6",
+				"c": "3",
+				"g": "1"
+			},
+			"answers": ["\\frac{9}{50}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un autre couple de valeurs donne la même somme : ajoute sa probabilité."
+			}
+		},
+		{
+			"description": "Probabilités additionnées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "6",
+				"c": "3",
+				"g": "1"
+			},
+			"answers": ["\\frac{6}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les variables sont indépendantes : la probabilité d'un couple est un produit, pas une somme."
+			}
+		}
+	]
+}

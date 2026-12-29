@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > échantillons",
+		"point": "TSPE-622"
+	},
+	"title": "Trouver une taille d'échantillon à partir de l'écart type : entrainement",
+	"description": "Plus petite taille, puis effet d'une taille plus grande.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$M$ est la moyenne d'un échantillon de taille $n$ d'une loi d'écart type ${{s}}$.\n\nLe plus petit entier $n$ tel que $\\sigma(M)\\leqslant{{eval:l/10;d}}$ est $?$.",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..9"
+				},
+				{
+					"name": "l",
+					"expression": "3|6|7|9"
+				}
+			],
+			"conditions": ["floor(100*s^2/l^2) != 100*s^2/l^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:-floor(-(100*s^2/l^2))}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-floor(-(10*s/l))}}",
+							"label": "Carré oublié",
+							"message": "L'écart type est divisé par $\\sqrt{n}$, pas par $n$ : il reste à élever au carré."
+						},
+						{
+							"answer": "{{eval:floor(100*s^2/l^2)}}",
+							"label": "Arrondi par défaut",
+							"message": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+						},
+						{
+							"answer": "{{eval:-floor(-(10*s^2/l))}}",
+							"label": "Seul un des deux est au carré",
+							"message": "Mets aussi ${{eval:l/10;d}}$ au carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On veut $\\dfrac{ {{s}} }{ \\sqrt{n} }\\leqslant{{eval:l/10;d}}$.",
+					"Cela revient à $\\sqrt{n}\\geqslant\\dfrac{ {{s}} }{ {{eval:l/10;d}} }$.",
+					"Donc $n\\geqslant\\left(\\dfrac{ {{s}} }{ {{eval:l/10;d}} }\\right)^2$, avec $\\left(\\dfrac{ {{s}} }{ {{eval:l/10;d}} }\\right)^2{{if:floor(100*s^2/l^2)==100*s^2/l^2|=|\\approx}}{{eval:round(10*100*s^2/l^2)/10;d}}$.",
+					"Le plus petit entier qui convient est ${{eval:-floor(-(100*s^2/l^2))}}$."
+				]
+			},
+			"hint": "Écris $\\sigma(M)$ avec $n$, puis passe au carré."
+		},
+		{
+			"statement": "$M$ est la moyenne d'un échantillon de taille $n$ d'une loi d'écart type $\\sigma$.\n\nPour diviser $\\sigma(M)$ par ${{k}}$, il faut multiplier $n$ par $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k^2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}",
+							"label": "Même nombre",
+							"message": "L'écart type est divisé par $\\sqrt{n}$ : multiplier $n$ par ${{k}}$ ne le divise que par $\\sqrt{ {{k}} }$."
+						},
+						{
+							"answer": "{{eval:2*k}}",
+							"label": "Double au lieu du carré",
+							"message": "Il faut le carré de ${{k}}$, pas son double."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sigma(M)=\\dfrac{ \\sigma }{ \\sqrt{n} }$ : pour diviser $\\sigma(M)$ par ${{k}}$, on multiplie $\\sqrt{n}$ par ${{k}}$.",
+					"On multiplie donc $n$ par ${{k}}^2={{eval:k^2}}$."
+				]
+			},
+			"hint": "$\\sigma(M)=\\dfrac{ \\sigma }{ \\sqrt{n} }$ : comment $n$ doit-il changer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["45"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart type est divisé par $\\sqrt{n}$, pas par $n$ : il reste à élever au carré."
+			}
+		},
+		{
+			"description": "Arrondi par défaut",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["44"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Cette valeur est trop petite : arrondis à l'entier supérieur."
+			}
+		},
+		{
+			"description": "Seul un des deux est au carré",
+			"variationIndex": 0,
+			"variables": {
+				"s": "2",
+				"l": "3"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Mets aussi $0.3$ au carré."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["49"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Même nombre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'écart type est divisé par $\\sqrt{n}$ : multiplier $n$ par $7$ ne le divise que par $\\sqrt{7}$."
+			}
+		},
+		{
+			"description": "Double au lieu du carré",
+			"variationIndex": 1,
+			"variables": {
+				"k": "7"
+			},
+			"answers": ["14"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut le carré de $7$, pas son double."
+			}
+		}
+	]
+}

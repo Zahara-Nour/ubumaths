@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-525"
+	},
+	"title": "Écrire une variable comme somme : cas 2",
+	"description": "Un total dont une partie a un coefficient ou une part fixe.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "On lance un dé, de numéro $D$, puis une pièce. $P$ vaut $1$ si la pièce tombe sur « pile », et $0$ sinon. Le score $S$ est le numéro du dé, plus ${{a}}$ points si la pièce tombe sur « pile ».\n\nQuelle écriture est juste ?\n\n```choix\n- $S=D+{{a}}P$\n- $S=D+P$\n- $S={{a}}(D+P)$\n- $S={{a}}DP$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Coefficient oublié",
+							"message": "$P$ vaut $1$ sur « pile », mais « pile » rapporte ${{a}}$ points."
+						},
+						{
+							"answer": "2",
+							"label": "Coefficient sur les deux",
+							"message": "Les ${{a}}$ points ne concernent que la pièce."
+						},
+						{
+							"answer": "3",
+							"label": "Produit",
+							"message": "Avec ce produit, « face » donnerait un score nul."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La pièce apporte ${{a}}$ points quand $P=1$ et $0$ point quand $P=0$ : c'est ${{a}}P$.",
+					"$S=D+{{a}}P$."
+				]
+			},
+			"hint": "Que vaut chaque terme pour une seule épreuve ? Comment les rassembler ?"
+		},
+		{
+			"statement": "Pour jouer, on paie ${{m}}$ € une seule fois, puis on lance un dé trois fois. $X_k$ vaut $1$ si le $k$-ième lancer donne « $6$ », et $0$ sinon. Chaque « $6$ » rapporte ${{a}}$ €. $G$ est le gain, mise déduite.\n\nQuelle écriture est juste ?\n\n```choix\n- $G={{a}}(X_1+X_2+X_3)-{{m}}$\n- $G={{a}}(X_1+X_2+X_3-{{m}})$\n- $G={{a}}(X_1+X_2+X_3)-{{eval:3*m}}$\n- $G=X_1+X_2+X_3-{{m}}$\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				},
+				{
+					"name": "a",
+					"expression": "6..10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Mise multipliée",
+							"message": "La mise n'est pas multipliée par ${{a}}$."
+						},
+						{
+							"answer": "2",
+							"label": "Mise comptée trois fois",
+							"message": "La mise se paie une seule fois, pas à chaque lancer."
+						},
+						{
+							"answer": "3",
+							"label": "Coefficient oublié",
+							"message": "Chaque « $6$ » rapporte ${{a}}$ €, pas $1$ €."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X_1+X_2+X_3$ est le nombre de « $6$ » : il rapporte ${{a}}(X_1+X_2+X_3)$ euros.",
+					"On retire la mise une fois : $G={{a}}(X_1+X_2+X_3)-{{m}}$."
+				]
+			},
+			"hint": "Que vaut chaque terme pour une seule épreuve ? Comment les rassembler ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$P$ vaut $1$ sur « pile », mais « pile » rapporte $6$ points."
+			}
+		},
+		{
+			"description": "Coefficient sur les deux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les $6$ points ne concernent que la pièce."
+			}
+		},
+		{
+			"description": "Produit",
+			"variationIndex": 0,
+			"variables": {
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec ce produit, « face » donnerait un score nul."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mise multipliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La mise n'est pas multipliée par $6$."
+			}
+		},
+		{
+			"description": "Mise comptée trois fois",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La mise se paie une seule fois, pas à chaque lancer."
+			}
+		},
+		{
+			"description": "Coefficient oublié",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"a": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque « $6$ » rapporte $6$ €, pas $1$ €."
+			}
+		}
+	]
+}

@@ -1,0 +1,306 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-408"
+	},
+	"title": "Calculer la distance parcourue par un point qui tourne : cas 2",
+	"description": "Angle donné, en degrés ou en radians.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Un portail de ${{R}}$ cm de large s'ouvre en tournant de ${{d}}^\\circ$ autour de ses gonds. Son bout parcourt environ $?~\\unit{cm}$ (arrondis au centimètre).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "100|120|150|180|200"
+				},
+				{
+					"name": "d",
+					"expression": "70|80|90|100|110|120"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R*d*\\pi/180;a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*d}}",
+							"label": "Angle laissé en degrés",
+							"message": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+						},
+						{
+							"answer": "{{eval:R*d/180;a0}}",
+							"label": "π oublié",
+							"message": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+						},
+						{
+							"answer": "{{eval:R*d*\\pi/90;a0}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "On multiplie l'angle par le rayon, pas par le diamètre."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En radians, l'angle mesure ${{eval:d*\\pi/180}}$ rad.",
+					"La longueur de l'arc est $R\\times\\theta={{R}}\\times{{eval:d*\\pi/180}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:R*d*\\pi/180;a0}} }$ cm."
+				]
+			},
+			"hint": "Convertis l'angle en radians, puis multiplie par le rayon."
+		},
+		{
+			"statement": "Un essuie-glace mesure ${{R}}$ cm et balaie un angle de ${{d}}^\\circ$. À chaque passage, son extrémité parcourt environ $?~\\unit{cm}$ (arrondis au centimètre).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "40|45|50|55|60"
+				},
+				{
+					"name": "d",
+					"expression": "95|100|105|110|115|120|130"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R*d*\\pi/180;a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:R*d}}",
+							"label": "Angle laissé en degrés",
+							"message": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+						},
+						{
+							"answer": "{{eval:R*d/180;a0}}",
+							"label": "π oublié",
+							"message": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+						},
+						{
+							"answer": "{{eval:R*d*\\pi/90;a0}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "On multiplie l'angle par le rayon, pas par le diamètre."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En radians, l'angle mesure ${{eval:d*\\pi/180}}$ rad.",
+					"La longueur de l'arc est $R\\times\\theta={{R}}\\times{{eval:d*\\pi/180}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:R*d*\\pi/180;a0}} }$ cm."
+				]
+			},
+			"hint": "Convertis l'angle en radians, puis multiplie par le rayon."
+		},
+		{
+			"statement": "Le fil d'un pendule mesure ${{R}}$ cm. D'un côté à l'autre, le pendule tourne de ${{eval:t/10;d}}$ rad. À chaque passage, la boule parcourt un arc de $?~\\unit{cm}$.",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "50|60|80|90|100|120"
+				},
+				{
+					"name": "t",
+					"expression": "2|3|4|5|6|7|8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R*t/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:10*R/t}}",
+							"label": "Division",
+							"message": "On multiplie le rayon par l'angle en radians."
+						},
+						{
+							"answer": "{{eval:R*t*\\pi/10}}",
+							"label": "π en trop",
+							"message": "L'angle est déjà en radians : il n'y a pas de $\\pi$ à ajouter."
+						},
+						{
+							"answer": "{{eval:R*t/5;d}}",
+							"label": "Diamètre au lieu du rayon",
+							"message": "On multiplie l'angle par le rayon, pas par le diamètre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La longueur de l'arc est $R\\times\\theta$, et l'angle est déjà en radians.",
+					"${{R}}\\times{{eval:t/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:R*t/10;d}} }$ cm."
+				]
+			},
+			"hint": "L'angle est déjà en radians. Quelle longueur d'arc intercepte-t-il ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "150",
+				"d": "80"
+			},
+			"answers": ["209"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle laissé en degrés",
+			"variationIndex": 0,
+			"variables": {
+				"R": "150",
+				"d": "80"
+			},
+			"answers": ["12000"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 0,
+			"variables": {
+				"R": "150",
+				"d": "80"
+			},
+			"answers": ["67"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 0,
+			"variables": {
+				"R": "150",
+				"d": "80"
+			},
+			"answers": ["419"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie l'angle par le rayon, pas par le diamètre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "50",
+				"d": "110"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Angle laissé en degrés",
+			"variationIndex": 1,
+			"variables": {
+				"R": "50",
+				"d": "110"
+			},
+			"answers": ["5500"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La formule $R\\times\\theta$ demande un angle en radians : convertis d'abord les degrés."
+			}
+		},
+		{
+			"description": "π oublié",
+			"variationIndex": 1,
+			"variables": {
+				"R": "50",
+				"d": "110"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "N'oublie pas $\\pi$ : $180^\\circ$ correspondent à $\\pi$ radians."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 1,
+			"variables": {
+				"R": "50",
+				"d": "110"
+			},
+			"answers": ["192"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie l'angle par le rayon, pas par le diamètre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"R": "80",
+				"t": "6"
+			},
+			"answers": ["48"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Division",
+			"variationIndex": 2,
+			"variables": {
+				"R": "80",
+				"t": "6"
+			},
+			"answers": ["\\frac{400}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie le rayon par l'angle en radians."
+			}
+		},
+		{
+			"description": "π en trop",
+			"variationIndex": 2,
+			"variables": {
+				"R": "80",
+				"t": "6"
+			},
+			"answers": ["48\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'angle est déjà en radians : il n'y a pas de $\\pi$ à ajouter."
+			}
+		},
+		{
+			"description": "Diamètre au lieu du rayon",
+			"variationIndex": 2,
+			"variables": {
+				"R": "80",
+				"t": "6"
+			},
+			"answers": ["96"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On multiplie l'angle par le rayon, pas par le diamètre."
+			}
+		}
+	]
+}

@@ -1,0 +1,7 @@
+{
+	"La variance d'une épreuve de Bernoulli est $p(1-p)$, pas $p$.": "La variance d'une épreuve de Bernoulli est $p \\left( 1 - p \\right)$, pas $p$.",
+	"Divise aussi par le risque $0{,}1$.": "Divise aussi par le risque $0.1$.",
+	"Divise aussi par le risque $0{,}02$.": "Divise aussi par le risque $0.02$.",
+	"$0{,}95$ est la probabilité d'être **proche** : le risque est $1-0{,}95$.": "$0.95$ est la probabilité d'être **proche** : le risque est $1 - 0.95$.",
+	"Le risque $0{,}01$ doit intervenir dans le calcul.": "Le risque $0.01$ doit intervenir dans le calcul."
+}

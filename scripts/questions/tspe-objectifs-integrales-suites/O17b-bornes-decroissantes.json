@@ -1,0 +1,261 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > positivité et inégalités",
+		"point": "TSPE-481"
+	},
+	"title": "Comparer deux intégrales : cas 2",
+	"description": "Bornes dans l'ordre décroissant.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On pose $I=\\displaystyle\\int_{ {{if:s>0|1|{{n}}}} }^{ {{if:s>0|0|1}} }x^{ {{p}} }\\,\\mathrm{d}x$ et $J=\\displaystyle\\int_{ {{if:s>0|1|{{n}}}} }^{ {{if:s>0|0|1}} }x^{ {{q}} }\\,\\mathrm{d}x$.\n\nQuelle phrase est vraie ?\n\n```choix\n- $I{{if:s*(q-p)>0|<|>}}J$\n- $I{{if:s*(q-p)>0|>|<}}J$\n- $I=J$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "p",
+					"expression": "2..6"
+				},
+				{
+					"name": "q",
+					"expression": "2..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["p != q"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Les bornes sont dans l'ordre décroissant : l'inégalité entre les intégrales est dans l'autre sens que celle entre les fonctions."
+						},
+						{
+							"answer": "2",
+							"label": "Égales",
+							"message": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s>0|Pour $x$ entre $0$ et $1$|Pour $x$ entre $1$ et ${{n}}$}}, $x^{ {{p}} }{{if:s*(p-q)>0|\\leqslant |\\geqslant }}x^{ {{q}} }$.",
+					"Les bornes sont dans l'ordre décroissant : l'ordre est inversé, donc $I{{if:s*(q-p)>0|<|>}}J$."
+				]
+			},
+			"hint": "Compare d'abord les deux fonctions entre les bornes. Regarde ensuite dans quel ordre sont les bornes."
+		},
+		{
+			"statement": "On pose $I=\\displaystyle\\int_{ {{if:s>0|1|{{n}}}} }^{ {{if:s>0|0|1}} }\\sqrt x\\,\\mathrm{d}x$ et $J=\\displaystyle\\int_{ {{if:s>0|1|{{n}}}} }^{ {{if:s>0|0|1}} }x\\,\\mathrm{d}x$.\n\nQuelle phrase est vraie ?\n\n```choix\n- $I{{if:s>0|<|>}}J$\n- $I{{if:s>0|>|<}}J$\n- $I=J$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "n",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Les bornes sont dans l'ordre décroissant : l'inégalité entre les intégrales est dans l'autre sens que celle entre les fonctions."
+						},
+						{
+							"answer": "2",
+							"label": "Égales",
+							"message": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{if:s>0|Pour $x$ entre $0$ et $1$|Pour $x$ entre $1$ et ${{n}}$}}, $\\sqrt x{{if:s>0|\\geqslant |\\leqslant }}x$.",
+					"Les bornes sont dans l'ordre décroissant : l'ordre est inversé, donc $I{{if:s>0|<|>}}J$."
+				]
+			},
+			"hint": "Compare d'abord les deux fonctions entre les bornes. Regarde ensuite dans quel ordre sont les bornes."
+		},
+		{
+			"statement": "On pose $I=\\displaystyle\\int_{ {{b}} }^{ {{a}} }\\dfrac{1}{1+x^2}\\,\\mathrm{d}x$ et $J=\\displaystyle\\int_{ {{b}} }^{ {{a}} }1\\,\\mathrm{d}x$.\n\nQuelle phrase est vraie ?\n\n```choix\n- $I{{if:-1>0|<|>}}J$\n- $I{{if:-1>0|>|<}}J$\n- $I=J$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-3..1"
+				},
+				{
+					"name": "b",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Sens contraire",
+							"message": "Les bornes sont dans l'ordre décroissant : l'inégalité entre les intégrales est dans l'autre sens que celle entre les fonctions."
+						},
+						{
+							"answer": "2",
+							"label": "Égales",
+							"message": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$1+x^2\\geqslant1$ pour tout $x$, donc $\\dfrac{1}{1+x^2}\\leqslant1$.",
+					"Les bornes sont dans l'ordre décroissant : l'ordre est inversé, donc $I>J$."
+				]
+			},
+			"hint": "Compare d'abord les deux fonctions entre les bornes. Regarde ensuite dans quel ordre sont les bornes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "2",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "2",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes sont dans l'ordre décroissant : l'inégalité entre les intégrales est dans l'autre sens que celle entre les fonctions."
+			}
+		},
+		{
+			"description": "Égales",
+			"variationIndex": 0,
+			"variables": {
+				"s": "1",
+				"p": "2",
+				"q": "3",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"n": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"n": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes sont dans l'ordre décroissant : l'inégalité entre les intégrales est dans l'autre sens que celle entre les fonctions."
+			}
+		},
+		{
+			"description": "Égales",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"n": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Sens contraire",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les bornes sont dans l'ordre décroissant : l'inégalité entre les intégrales est dans l'autre sens que celle entre les fonctions."
+			}
+		},
+		{
+			"description": "Égales",
+			"variationIndex": 2,
+			"variables": {
+				"a": "0",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux fonctions n'ont la même valeur qu'en un ou deux points de l'intervalle : les intégrales sont différentes."
+			}
+		}
+	]
+}

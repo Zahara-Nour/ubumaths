@@ -1,0 +1,214 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-527"
+	},
+	"title": "Calculer la dispersion d'une somme : cas 1",
+	"description": "Variance de X − Y.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Deux variables aléatoires **indépendantes** $X$ et $Y$ vérifient $V(X)={{u}}$ et $V(Y)={{w}}$.\n\n$V(X-Y)=?$",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "8..30"
+				},
+				{
+					"name": "w",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:u+w}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u-w}}",
+							"label": "Variances soustraites",
+							"message": "Même pour une différence, les variances s'ajoutent."
+						},
+						{
+							"answer": "{{eval:u*w}}",
+							"label": "Variances multipliées",
+							"message": "Les variances s'ajoutent, elles ne se multiplient pas."
+						},
+						{
+							"answer": "{{eval:u^2+w^2}}",
+							"label": "Variances au carré",
+							"message": "${{u}}$ et ${{w}}$ sont déjà des variances : ne les mets pas au carré."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$X$ et $Y$ sont indépendantes : $V(X-Y)=V(X)+(-1)^2V(Y)$.",
+					"$V(X-Y)={{u}}+{{w}}={{eval:u+w}}$."
+				]
+			},
+			"hint": "Écris $X-Y$ comme $X+(-1)\\times Y$."
+		},
+		{
+			"statement": "Deux amies courent un $100$ m, indépendamment l'une de l'autre. Les écarts types de leurs temps $X$ et $Y$, en secondes, sont ${{eval:s/10;d}}$ et ${{eval:t/10;d}}$. On note $D=X-Y$ l'écart entre leurs temps.\n\n$V(D)=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "5..9"
+				},
+				{
+					"name": "t",
+					"expression": "2..4"
+				}
+			],
+			"conditions": ["((s^2-t^2)/100) != ((s-t)/10)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(s^2+t^2)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(s^2-t^2)/100}}",
+							"label": "Variances soustraites",
+							"message": "Même pour une différence, les variances s'ajoutent."
+						},
+						{
+							"answer": "{{eval:(s+t)/10}}",
+							"label": "Écarts types ajoutés",
+							"message": "Ce sont les variances qui s'ajoutent : mets les écarts types au carré."
+						},
+						{
+							"answer": "{{eval:(s-t)/10}}",
+							"label": "Écarts types soustraits",
+							"message": "Passe par les variances, qui s'ajoutent."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les temps sont indépendants : $V(D)=V(X)+(-1)^2V(Y)$, c'est-à-dire $V(X)+V(Y)$.",
+					"$V(D)={{eval:s/10;d}}^2+{{eval:t/10;d}}^2={{eval:(s^2+t^2)/100;d}}$."
+				]
+			},
+			"hint": "Calcule d'abord les deux variances. Une différence est aussi une somme : $X+(-1)\\times Y$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"u": "8",
+				"w": "5"
+			},
+			"answers": ["13"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variances soustraites",
+			"variationIndex": 0,
+			"variables": {
+				"u": "8",
+				"w": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Même pour une différence, les variances s'ajoutent."
+			}
+		},
+		{
+			"description": "Variances multipliées",
+			"variationIndex": 0,
+			"variables": {
+				"u": "8",
+				"w": "5"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les variances s'ajoutent, elles ne se multiplient pas."
+			}
+		},
+		{
+			"description": "Variances au carré",
+			"variationIndex": 0,
+			"variables": {
+				"u": "8",
+				"w": "5"
+			},
+			"answers": ["89"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$8$ et $5$ sont déjà des variances : ne les mets pas au carré."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "8",
+				"t": "4"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Variances soustraites",
+			"variationIndex": 1,
+			"variables": {
+				"s": "8",
+				"t": "4"
+			},
+			"answers": ["\\frac{12}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Même pour une différence, les variances s'ajoutent."
+			}
+		},
+		{
+			"description": "Écarts types ajoutés",
+			"variationIndex": 1,
+			"variables": {
+				"s": "8",
+				"t": "4"
+			},
+			"answers": ["\\frac{6}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les variances qui s'ajoutent : mets les écarts types au carré."
+			}
+		},
+		{
+			"description": "Écarts types soustraits",
+			"variationIndex": 1,
+			"variables": {
+				"s": "8",
+				"t": "4"
+			},
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Passe par les variances, qui s'ajoutent."
+			}
+		}
+	]
+}

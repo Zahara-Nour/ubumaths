@@ -1,0 +1,263 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Intégrale et aire",
+		"point": "TSPE-475"
+	},
+	"title": "Écrire une aire avec des intégrales : cas 1",
+	"description": "Courbe et axe des abscisses, f change de signe.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue sur $\\left[{{a}}\\,;{{b}}\\right]$.\n\n```courbe\nx: {{eval:a-1}} ; {{eval:b+1}}\ny: -6 ; 6\ngrille: 1 ; 1\nf(x) = {{s}}*(x-({{c}}))*(x+8-({{c}}))/4 sur [{{a}} ; {{b}}]   bleu   nom=C_f\naire: f ; {{a}} ; {{b}}\ntaille: moyenne\ndescription: Courbe {{if:s>0|en dessous puis au-dessus|au-dessus puis en dessous}} de l'axe des abscisses, qu'elle coupe en x = {{c}}, domaine colorié entre la courbe et l'axe.\n```\n\nQuelle expression donne l'aire du domaine colorié, en unités d'aire ?\n\n```choix\n- ${{if:s>0|-|}}\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$ ${{if:s>0|+|-}}\\displaystyle\\int_{ {{c}} }^{ {{b}} }f(x)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x$\n- ${{if:s>0||-}}\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$ ${{if:s>0|-|+}}\\displaystyle\\int_{ {{c}} }^{ {{b}} }f(x)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "c",
+					"expression": "-2..3"
+				},
+				{
+					"name": "L",
+					"expression": "2|3"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c-L"
+				},
+				{
+					"name": "b",
+					"expression": "eval:c+2"
+				}
+			],
+			"conditions": ["a != 0", "c != 0", "b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Intégrale seule",
+							"message": "C'est une intégrale, pas une aire : ce qui est en dessous de l'axe des abscisses se retranche au lieu de s'ajouter."
+						},
+						{
+							"answer": "2",
+							"label": "Signes échangés",
+							"message": "Vérifie les signes : cette expression est négative, et une aire est positive."
+						},
+						{
+							"answer": "3",
+							"label": "Un morceau oublié",
+							"message": "Le domaine colorié a deux morceaux : il en manque un."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"De ${{a}}$ à ${{c}}$, $f$ est {{if:s>0|négative : l'aire est l'opposé de l'intégrale|positive : l'aire est l'intégrale}}.",
+					"De ${{c}}$ à ${{b}}$, $f$ est {{if:s>0|positive : l'aire est l'intégrale|négative : l'aire est l'opposé de l'intégrale}}. On ajoute les deux aires."
+				]
+			},
+			"hint": "Une aire est positive. Découpe là où la courbe coupe l'axe, et regarde de quel côté elle se trouve à chaque fois."
+		},
+		{
+			"statement": "Voici la courbe d'une fonction $f$ continue sur $\\left[{{a}}\\,;{{b}}\\right]$.\n\n```courbe\nx: {{eval:a-1}} ; {{eval:b+1}}\ny: -5 ; 5\ngrille: 1 ; 1\nf(x) = {{s}}*(x-({{c}}))*(x-({{d}})) sur [{{a}} ; {{b}}]   bleu   nom=C_f\naire: f ; {{a}} ; {{b}}\ntaille: moyenne\ndescription: Parabole qui coupe l'axe des abscisses en x = {{c}} et en x = {{d}}, {{if:s>0|en dessous|au-dessus}} de l'axe entre ces deux points, domaine colorié entre la courbe et l'axe.\n```\n\nQuelle expression donne l'aire du domaine colorié, en unités d'aire ?\n\n```choix\n- ${{if:s>0||-}}\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$ ${{if:s>0|-|+}}\\displaystyle\\int_{ {{c}} }^{ {{d}} }f(x)\\,\\mathrm{d}x$ ${{if:s>0|+|-}}\\displaystyle\\int_{ {{d}} }^{ {{b}} }f(x)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{a}} }^{ {{b}} }f(x)\\,\\mathrm{d}x$\n- ${{if:s>0|-|}}\\displaystyle\\int_{ {{a}} }^{ {{c}} }f(x)\\,\\mathrm{d}x$ ${{if:s>0|+|-}}\\displaystyle\\int_{ {{c}} }^{ {{d}} }f(x)\\,\\mathrm{d}x$ ${{if:s>0|-|+}}\\displaystyle\\int_{ {{d}} }^{ {{b}} }f(x)\\,\\mathrm{d}x$\n- $\\displaystyle\\int_{ {{c}} }^{ {{d}} }f(x)\\,\\mathrm{d}x$\n```",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "1|-1"
+				},
+				{
+					"name": "c",
+					"expression": "-3..2"
+				},
+				{
+					"name": "L",
+					"expression": "2|3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:c+L"
+				},
+				{
+					"name": "a",
+					"expression": "eval:c-1"
+				},
+				{
+					"name": "b",
+					"expression": "eval:c+L+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Intégrale seule",
+							"message": "C'est une intégrale, pas une aire : ce qui est en dessous de l'axe des abscisses se retranche au lieu de s'ajouter."
+						},
+						{
+							"answer": "2",
+							"label": "Signes échangés",
+							"message": "Vérifie les signes : cette expression est négative, et une aire est positive."
+						},
+						{
+							"answer": "3",
+							"label": "Morceaux oubliés",
+							"message": "Le domaine colorié a trois morceaux : il en manque deux."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre ${{c}}$ et ${{d}}$, $f$ est {{if:s>0|négative|positive}} ; ailleurs, elle est {{if:s>0|positive|négative}}.",
+					"L'aire est l'intégrale là où $f$ est positive, son opposé là où $f$ est négative. On ajoute les trois aires."
+				]
+			},
+			"hint": "Une aire est positive. Découpe là où la courbe coupe l'axe, et regarde de quel côté elle se trouve à chaque fois."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"c": "1",
+				"L": "3",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale seule",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"c": "1",
+				"L": "3",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une intégrale, pas une aire : ce qui est en dessous de l'axe des abscisses se retranche au lieu de s'ajouter."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"c": "1",
+				"L": "3",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : cette expression est négative, et une aire est positive."
+			}
+		},
+		{
+			"description": "Un morceau oublié",
+			"variationIndex": 0,
+			"variables": {
+				"s": "-1",
+				"c": "1",
+				"L": "3",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le domaine colorié a deux morceaux : il en manque un."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-1",
+				"L": "3",
+				"d": "2",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intégrale seule",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-1",
+				"L": "3",
+				"d": "2",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une intégrale, pas une aire : ce qui est en dessous de l'axe des abscisses se retranche au lieu de s'ajouter."
+			}
+		},
+		{
+			"description": "Signes échangés",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-1",
+				"L": "3",
+				"d": "2",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie les signes : cette expression est négative, et une aire est positive."
+			}
+		},
+		{
+			"description": "Morceaux oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"s": "1",
+				"c": "-1",
+				"L": "3",
+				"d": "2",
+				"a": "-2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le domaine colorié a trois morceaux : il en manque deux."
+			}
+		}
+	]
+}

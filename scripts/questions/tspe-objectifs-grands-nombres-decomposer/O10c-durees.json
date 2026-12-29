@@ -1,0 +1,324 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Sommes et concentration > espérance et variance d'une somme",
+		"point": "TSPE-527"
+	},
+	"title": "Résoudre un problème sur un total : cas 3",
+	"description": "Durée totale de plusieurs allers et retours, ou de plusieurs fabrications.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Chaque jour, Inès fait un aller et un retour. La durée d'un aller, en minutes, a pour espérance ${{u}}$ et pour écart type ${{s}}$. Celle d'un retour a pour espérance ${{w}}$ et pour écart type ${{t}}$. Toutes les durées sont indépendantes. $W$ est la durée totale sur ${{n}}$ jours.\n\nArrondis l'écart type au centième.\n\n$E(W)=?$ et $\\sigma(W)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..12"
+				},
+				{
+					"name": "u",
+					"expression": "15..25"
+				},
+				{
+					"name": "w",
+					"expression": "26..40"
+				},
+				{
+					"name": "s",
+					"expression": "2..4"
+				},
+				{
+					"name": "t",
+					"expression": "3..6"
+				}
+			],
+			"conditions": ["floor(100*(sqrt(n*(s^2+t^2)))) != 100*(sqrt(n*(s^2+t^2)))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(u+w);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+w}}",
+							"label": "Un seul jour",
+							"message": "C'est la durée moyenne pour un seul jour."
+						},
+						{
+							"answer": "{{eval:n*u+w}}",
+							"label": "Seconde durée comptée une fois",
+							"message": "La seconde durée revient aussi ${{n}}$ fois."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:sqrt(n*(s^2+t^2));a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(n*(s+t)))/100}}",
+							"label": "Écarts types ajoutés",
+							"message": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+						},
+						{
+							"answer": "{{eval:round(100*(n*(s^2+t^2)))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance du total : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le total réunit ${{n}}$ fois chaque durée : $E(W)={{n}}\\times({{u}}+{{w}})={{eval:n*(u+w)}}$.",
+					"Toutes les durées sont indépendantes : $V(W)={{n}}\\times({{s}}^2+{{t}}^2)={{eval:n*(s^2+t^2)}}$.",
+					"$\\sigma(W)=\\sqrt{ {{eval:n*(s^2+t^2)}} }\\approx{{eval:sqrt(n*(s^2+t^2));a2}}$."
+				]
+			},
+			"hint": "Espérance : linéarité. Écart type : ajoute d'abord les variances."
+		},
+		{
+			"statement": "Un menuisier fabrique ${{n}}$ chaises. Pour une chaise, la découpe dure en moyenne ${{u}}$ minutes, avec un écart type de ${{s}}$ ; le montage dure en moyenne ${{w}}$ minutes, avec un écart type de ${{t}}$. Toutes les durées sont indépendantes. $D$ est la durée totale, en minutes.\n\nArrondis l'écart type au centième.\n\n$E(D)=?$ et $\\sigma(D)=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4..12"
+				},
+				{
+					"name": "u",
+					"expression": "30..45"
+				},
+				{
+					"name": "w",
+					"expression": "50..70"
+				},
+				{
+					"name": "s",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "4..8"
+				}
+			],
+			"conditions": ["floor(100*(sqrt(n*(s^2+t^2)))) != 100*(sqrt(n*(s^2+t^2)))"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:n*(u+w);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:u+w}}",
+							"label": "Une seule chaise",
+							"message": "C'est la durée moyenne pour une seule chaise."
+						},
+						{
+							"answer": "{{eval:n*u+w}}",
+							"label": "Seconde durée comptée une fois",
+							"message": "La seconde durée revient aussi ${{n}}$ fois."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{eval:sqrt(n*(s^2+t^2));a2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(100*(n*(s+t)))/100}}",
+							"label": "Écarts types ajoutés",
+							"message": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+						},
+						{
+							"answer": "{{eval:round(100*(n*(s^2+t^2)))/100}}",
+							"label": "Racine oubliée",
+							"message": "C'est la variance du total : l'écart type est sa racine carrée."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 2
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le total réunit ${{n}}$ fois chaque durée : $E(D)={{n}}\\times({{u}}+{{w}})={{eval:n*(u+w)}}$.",
+					"Toutes les durées sont indépendantes : $V(D)={{n}}\\times({{s}}^2+{{t}}^2)={{eval:n*(s^2+t^2)}}$.",
+					"$\\sigma(D)=\\sqrt{ {{eval:n*(s^2+t^2)}} }\\approx{{eval:sqrt(n*(s^2+t^2));a2}}$."
+				]
+			},
+			"hint": "Espérance : linéarité. Écart type : ajoute d'abord les variances."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "réponse juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"u": "24",
+				"w": "39",
+				"s": "3",
+				"t": "3"
+			},
+			"answers": ["567", "12{,}73"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul jour (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"u": "24",
+				"w": "39",
+				"s": "3",
+				"t": "3"
+			},
+			"answers": ["63", "12{,}73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la durée moyenne pour un seul jour."
+			}
+		},
+		{
+			"description": "Seconde durée comptée une fois (case 1)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"u": "24",
+				"w": "39",
+				"s": "3",
+				"t": "3"
+			},
+			"answers": ["255", "12{,}73"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde durée revient aussi $9$ fois."
+			}
+		},
+		{
+			"description": "Écarts types ajoutés (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"u": "24",
+				"w": "39",
+				"s": "3",
+				"t": "3"
+			},
+			"answers": ["567", "54{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 0,
+			"variables": {
+				"n": "9",
+				"u": "24",
+				"w": "39",
+				"s": "3",
+				"t": "3"
+			},
+			"answers": ["567", "162{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance du total : l'écart type est sa racine carrée."
+			}
+		},
+		{
+			"description": "réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"u": "39",
+				"w": "50",
+				"s": "4",
+				"t": "4"
+			},
+			"answers": ["623", "14{,}97"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une seule chaise (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"u": "39",
+				"w": "50",
+				"s": "4",
+				"t": "4"
+			},
+			"answers": ["89", "14{,}97"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la durée moyenne pour une seule chaise."
+			}
+		},
+		{
+			"description": "Seconde durée comptée une fois (case 1)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"u": "39",
+				"w": "50",
+				"s": "4",
+				"t": "4"
+			},
+			"answers": ["323", "14{,}97"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La seconde durée revient aussi $7$ fois."
+			}
+		},
+		{
+			"description": "Écarts types ajoutés (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"u": "39",
+				"w": "50",
+				"s": "4",
+				"t": "4"
+			},
+			"answers": ["623", "56{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les variances qui s'ajoutent, pas les écarts types."
+			}
+		},
+		{
+			"description": "Racine oubliée (case 2)",
+			"variationIndex": 1,
+			"variables": {
+				"n": "7",
+				"u": "39",
+				"w": "50",
+				"s": "4",
+				"t": "4"
+			},
+			"answers": ["623", "224{,}00"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la variance du total : l'écart type est sa racine carrée."
+			}
+		}
+	]
+}

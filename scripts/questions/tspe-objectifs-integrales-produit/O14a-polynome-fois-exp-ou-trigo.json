@@ -1,0 +1,185 @@
+{
+	"rangement": {
+		"noeud": "Intégration > Calcul d'intégrales > intégration par parties",
+		"point": "TSPE-488"
+	},
+	"title": "Choisir u et v′ pour une intégration par parties : cas 1",
+	"description": "Polynôme fois eˣ, cos x ou sin x.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 45,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_{ 0 }^{ 1 }\\left({{eval:a}}x{{b;+}}\\right)\\mathrm{e}^{ {{k}}x }\\,\\mathrm{d}x$ par une intégration par parties.\n\nQue pose-t-on ?\n\n```choix\n- $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\mathrm{e}^{ {{k}}x }$\n- $u(x)=\\mathrm{e}^{ {{k}}x }$ et $v'(x)={{a}}x{{b;+}}$\n- $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\left({{eval:a}}x{{b;+}}\\right)\\mathrm{e}^{ {{k}}x }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "k",
+					"expression": "2..4;±"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "u et v′ inversés",
+							"message": "Ce choix est permis, mais il complique : en prenant une primitive du polynôme, son degré augmente."
+						},
+						{
+							"answer": "2",
+							"label": "Produit faux",
+							"message": "Vérifie : le produit $u(x)v'(x)$ doit être égal à la fonction à intégrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En dérivant ${{a}}x{{b;+}}$, on obtient la constante ${{a}}$ : le polynôme disparaît.",
+					"On connaît une primitive de $x\\mapsto\\mathrm{e}^{ {{k}}x }$ : c'est $x\\mapsto\\dfrac{1}{ {{k}} }\\mathrm{e}^{ {{k}}x }$."
+				]
+			},
+			"hint": "Choisis pour $u$ la fonction qui se simplifie quand on la dérive, et pour $v'$ une fonction dont on connaît une primitive."
+		},
+		{
+			"statement": "On veut calculer $\\displaystyle\\int_{ 0 }^{ \\pi }\\left({{eval:a}}x{{b;+}}\\right){{if:s>0|\\cos x|\\sin x}}\\,\\mathrm{d}x$ par une intégration par parties.\n\nQue pose-t-on ?\n\n```choix\n- $u(x)={{a}}x{{b;+}}$ et $v'(x)={{if:s>0|\\cos x|\\sin x}}$\n- $u(x)={{if:s>0|\\cos x|\\sin x}}$ et $v'(x)={{a}}x{{b;+}}$\n- $u(x)={{a}}x{{b;+}}$ et $v'(x)=\\left({{eval:a}}x{{b;+}}\\right){{if:s>0|\\cos x|\\sin x}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..5"
+				},
+				{
+					"name": "b",
+					"expression": "1..9;±"
+				},
+				{
+					"name": "s",
+					"expression": "1|-1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "u et v′ inversés",
+							"message": "Ce choix est permis, mais il complique : en prenant une primitive du polynôme, son degré augmente."
+						},
+						{
+							"answer": "2",
+							"label": "Produit faux",
+							"message": "Vérifie : le produit $u(x)v'(x)$ doit être égal à la fonction à intégrer."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En dérivant ${{a}}x{{b;+}}$, on obtient la constante ${{a}}$ : le polynôme disparaît.",
+					"On connaît une primitive de ${{if:s>0|\\cos|\\sin}}$ : c'est ${{if:s>0|\\sin|-\\cos}}$."
+				]
+			},
+			"hint": "Choisis pour $u$ la fonction qui se simplifie quand on la dérive, et pour $v'$ une fonction dont on connaît une primitive."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u et v′ inversés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce choix est permis, mais il complique : en prenant une primitive du polynôme, son degré augmente."
+			}
+		},
+		{
+			"description": "Produit faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "1",
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : le produit $u\\left( x \\right) v'\\left( x \\right)$ doit être égal à la fonction à intégrer."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "u et v′ inversés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce choix est permis, mais il complique : en prenant une primitive du polynôme, son degré augmente."
+			}
+		},
+		{
+			"description": "Produit faux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "-1",
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie : le produit $u\\left( x \\right) v'\\left( x \\right)$ doit être égal à la fonction à intégrer."
+			}
+		}
+	]
+}

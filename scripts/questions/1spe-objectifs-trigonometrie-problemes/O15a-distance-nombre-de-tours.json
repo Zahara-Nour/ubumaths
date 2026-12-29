@@ -1,0 +1,310 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cercle et radians",
+		"point": "1SPE-408"
+	},
+	"title": "Calculer la distance parcourue par un point qui tourne : cas 1",
+	"description": "Nombre de tours ou fraction de tour donnés.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 75,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "Sur un manège, un cheval de bois tourne à ${{R}}$ m de l'axe. En ${{n}}$ tours, il parcourt environ $?~\\unit{m}$ (arrondis au mètre).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "3..8"
+				},
+				{
+					"name": "n",
+					"expression": "5|6|8|10|12|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*\\pi*R*n;a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:\\pi*R*n;a0}}",
+							"label": "Un tour = πR",
+							"message": "La longueur d'un tour est $2\\pi R$, pas $\\pi R$."
+						},
+						{
+							"answer": "{{eval:R*n;a0}}",
+							"label": "Rayon à la place du tour",
+							"message": "En un tour, le point parcourt toute la longueur du cercle, $2\\pi R$, pas le rayon."
+						},
+						{
+							"answer": "{{eval:\\pi*(R)^2*n;a0}}",
+							"label": "Aire du disque",
+							"message": "$\\pi R^2$ est l'aire du disque : ici, il faut la longueur du cercle, $2\\pi R$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En un tour, il parcourt la longueur du cercle : $2\\pi\\times{{R}}={{eval:2*R}}\\pi$ m.",
+					"En ${{n}}$ tours : ${{n}}\\times{{eval:2*R}}\\pi={{eval:2*R*n}}\\pi\\approx\\textcolor{{{color:primary.0}}}{ {{eval:2*\\pi*R*n;a0}} }$ m."
+				]
+			},
+			"hint": "Quelle distance le point parcourt-il en un tour ?"
+		},
+		{
+			"statement": "La pale d'une éolienne mesure ${{R}}$ m. Quand l'éolienne fait {{if:n==1|un quart de tour|{{if:n==2|un demi-tour|trois quarts de tour}}}}, le bout de la pale parcourt environ $?~\\unit{m}$ (arrondis au mètre).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "30|35|40|45|50|55|60"
+				},
+				{
+					"name": "n",
+					"expression": "1|2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*\\pi*R*(n/4);a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:\\pi*R*(n/4);a0}}",
+							"label": "Un tour = πR",
+							"message": "La longueur d'un tour est $2\\pi R$, pas $\\pi R$."
+						},
+						{
+							"answer": "{{eval:R*(n/4);a0}}",
+							"label": "Rayon à la place du tour",
+							"message": "En un tour, le point parcourt toute la longueur du cercle, $2\\pi R$, pas le rayon."
+						},
+						{
+							"answer": "{{eval:\\pi*(R)^2*(n/4);a0}}",
+							"label": "Aire du disque",
+							"message": "$\\pi R^2$ est l'aire du disque : ici, il faut la longueur du cercle, $2\\pi R$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En un tour, il parcourt $2\\pi\\times{{R}}={{eval:2*R}}\\pi$ m.",
+					"Ici : ${{eval:n/4}}\\times{{eval:2*R}}\\pi={{eval:R*n*\\pi/2}}\\approx\\textcolor{{{color:primary.0}}}{ {{eval:\\pi*R*n/2;a0}} }$ m."
+				]
+			},
+			"hint": "Quelle distance le point parcourt-il en un tour ?"
+		},
+		{
+			"statement": "Un disque de rayon ${{R}}$ cm fait ${{n}}$ tours par minute. En une minute, un point du bord parcourt environ $?~\\unit{cm}$ (arrondis au centimètre).",
+			"variables": [
+				{
+					"name": "R",
+					"expression": "9|12|15"
+				},
+				{
+					"name": "n",
+					"expression": "33|45|78"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*\\pi*R*n;a0}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:\\pi*R*n;a0}}",
+							"label": "Un tour = πR",
+							"message": "La longueur d'un tour est $2\\pi R$, pas $\\pi R$."
+						},
+						{
+							"answer": "{{eval:R*n;a0}}",
+							"label": "Rayon à la place du tour",
+							"message": "En un tour, le point parcourt toute la longueur du cercle, $2\\pi R$, pas le rayon."
+						},
+						{
+							"answer": "{{eval:\\pi*(R)^2*n;a0}}",
+							"label": "Aire du disque",
+							"message": "$\\pi R^2$ est l'aire du disque : ici, il faut la longueur du cercle, $2\\pi R$."
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"En un tour, le point parcourt $2\\pi\\times{{R}}={{eval:2*R}}\\pi$ cm.",
+					"En ${{n}}$ tours : ${{n}}\\times{{eval:2*R}}\\pi={{eval:2*R*n}}\\pi\\approx\\textcolor{{{color:primary.0}}}{ {{eval:2*\\pi*R*n;a0}} }$ cm."
+				]
+			},
+			"hint": "Quelle distance le point parcourt-il en un tour ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"R": "4",
+				"n": "10"
+			},
+			"answers": ["251"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour = πR",
+			"variationIndex": 0,
+			"variables": {
+				"R": "4",
+				"n": "10"
+			},
+			"answers": ["126"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur d'un tour est $2 \\pi R$, pas $\\pi R$."
+			}
+		},
+		{
+			"description": "Rayon à la place du tour",
+			"variationIndex": 0,
+			"variables": {
+				"R": "4",
+				"n": "10"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En un tour, le point parcourt toute la longueur du cercle, $2 \\pi R$, pas le rayon."
+			}
+		},
+		{
+			"description": "Aire du disque",
+			"variationIndex": 0,
+			"variables": {
+				"R": "4",
+				"n": "10"
+			},
+			"answers": ["503"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi R^2$ est l'aire du disque : ici, il faut la longueur du cercle, $2 \\pi R$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"R": "40",
+				"n": "3"
+			},
+			"answers": ["188"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour = πR",
+			"variationIndex": 1,
+			"variables": {
+				"R": "40",
+				"n": "3"
+			},
+			"answers": ["94"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur d'un tour est $2 \\pi R$, pas $\\pi R$."
+			}
+		},
+		{
+			"description": "Rayon à la place du tour",
+			"variationIndex": 1,
+			"variables": {
+				"R": "40",
+				"n": "3"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En un tour, le point parcourt toute la longueur du cercle, $2 \\pi R$, pas le rayon."
+			}
+		},
+		{
+			"description": "Aire du disque",
+			"variationIndex": 1,
+			"variables": {
+				"R": "40",
+				"n": "3"
+			},
+			"answers": ["3770"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi R^2$ est l'aire du disque : ici, il faut la longueur du cercle, $2 \\pi R$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"R": "15",
+				"n": "33"
+			},
+			"answers": ["3110"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un tour = πR",
+			"variationIndex": 2,
+			"variables": {
+				"R": "15",
+				"n": "33"
+			},
+			"answers": ["1555"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La longueur d'un tour est $2 \\pi R$, pas $\\pi R$."
+			}
+		},
+		{
+			"description": "Rayon à la place du tour",
+			"variationIndex": 2,
+			"variables": {
+				"R": "15",
+				"n": "33"
+			},
+			"answers": ["495"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "En un tour, le point parcourt toute la longueur du cercle, $2 \\pi R$, pas le rayon."
+			}
+		},
+		{
+			"description": "Aire du disque",
+			"variationIndex": 2,
+			"variables": {
+				"R": "15",
+				"n": "33"
+			},
+			"answers": ["23326"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\pi R^2$ est l'aire du disque : ici, il faut la longueur du cercle, $2 \\pi R$."
+			}
+		}
+	]
+}

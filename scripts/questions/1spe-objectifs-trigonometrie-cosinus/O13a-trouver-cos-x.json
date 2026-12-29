@@ -1,0 +1,263 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonctions trigonométriques > cosinus et sinus d'un réel",
+		"point": "1SPE-305"
+	},
+	"title": "Calculer cos x ou sin x quand on connaît l'autre : cas 1",
+	"description": "Trouver cos x.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"variations": [
+		{
+			"statement": "On sait que $\\sin x={{eval:z*a/b}}$ et que $x\\in{{if:k==1|\\left[0\\,;\\dfrac{\\pi}{2}\\right]}}{{if:k==2|\\left[\\dfrac{\\pi}{2}\\,;\\pi\\right]}}{{if:k==3|\\left[\\pi\\,;\\dfrac{3\\pi}{2}\\right]}}{{if:k==4|\\left[-\\dfrac{\\pi}{2}\\,;0\\right]}}$.\n\nLa valeur exacte de $\\cos x$ est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2|3|4"
+				},
+				{
+					"name": "b",
+					"expression": "5|13|17|25"
+				},
+				{
+					"name": "a",
+					"expression": "1..b!cd(b)"
+				},
+				{
+					"name": "s",
+					"expression": "eval:1-2*mod(floor(k/2),2)"
+				},
+				{
+					"name": "z",
+					"expression": "eval:1-2*floor((k-1)/2)"
+				}
+			],
+			"conditions": ["round(sqrt(b^2-a^2))^2=b^2-a^2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*sqrt(1-(a/b)^2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-s*sqrt(1-(a/b)^2)}}",
+							"label": "Mauvais signe",
+							"message": "Vérifie le signe : dans quel quart de cercle se trouve le point associé à $x$ ?"
+						},
+						{
+							"answer": "{{eval:s*(1-(a/b)^2)}}",
+							"label": "Racine oubliée",
+							"message": "C'est la valeur de $\\cos^2x$ : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:s*(b-a)/b}}",
+							"label": "Sans les carrés",
+							"message": "Ce sont les carrés qui s'ajoutent : $\\cos^2x+\\sin^2x=1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $\\cos^2x+\\sin^2x=1$, donc $\\cos^2x=1-\\sin^2x$.",
+					"$\\cos^2x=1-\\left({{eval:z*a/b}}\\right)^2={{eval:1-(a/b)^2}}$.",
+					"Donc $\\cos x={{eval:sqrt(1-(a/b)^2)}}$ ou $\\cos x={{eval:-sqrt(1-(a/b)^2)}}$.",
+					"Comme $x\\in{{if:k==1|\\left[0\\,;\\dfrac{\\pi}{2}\\right]}}{{if:k==2|\\left[\\dfrac{\\pi}{2}\\,;\\pi\\right]}}{{if:k==3|\\left[\\pi\\,;\\dfrac{3\\pi}{2}\\right]}}{{if:k==4|\\left[-\\dfrac{\\pi}{2}\\,;0\\right]}}$, $\\cos x{{if:s>0|\\geqslant|\\leqslant}}0$ : $\\cos x=\\textcolor{{{color:primary.0}}}{ {{eval:s*sqrt(1-(a/b)^2)}} }$."
+				]
+			},
+			"hint": "Pour tout réel $x$, $\\cos^2x+\\sin^2x=1$. Le signe se lit sur le quart de cercle où se trouve le point."
+		},
+		{
+			"statement": "On sait que $\\sin x={{eval:z*a/b}}$ et que $x\\in{{if:k==1|\\left[0\\,;\\dfrac{\\pi}{2}\\right]}}{{if:k==2|\\left[\\dfrac{\\pi}{2}\\,;\\pi\\right]}}{{if:k==3|\\left[\\pi\\,;\\dfrac{3\\pi}{2}\\right]}}{{if:k==4|\\left[-\\dfrac{\\pi}{2}\\,;0\\right]}}$.\n\nLa valeur exacte de $\\cos x$ est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1|2|3|4"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..b!cd(b)"
+				},
+				{
+					"name": "s",
+					"expression": "eval:1-2*mod(floor(k/2),2)"
+				},
+				{
+					"name": "z",
+					"expression": "eval:1-2*floor((k-1)/2)"
+				}
+			],
+			"conditions": [
+				"mod(b^2-a^2,4)!=0",
+				"mod(b^2-a^2,9)!=0",
+				"mod(b^2-a^2,25)!=0",
+				"mod(b^2-a^2,49)!=0"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s*sqrt(1-(a/b)^2)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-s*sqrt(1-(a/b)^2)}}",
+							"label": "Mauvais signe",
+							"message": "Vérifie le signe : dans quel quart de cercle se trouve le point associé à $x$ ?"
+						},
+						{
+							"answer": "{{eval:s*(1-(a/b)^2)}}",
+							"label": "Racine oubliée",
+							"message": "C'est la valeur de $\\cos^2x$ : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:s*(b-a)/b}}",
+							"label": "Sans les carrés",
+							"message": "Ce sont les carrés qui s'ajoutent : $\\cos^2x+\\sin^2x=1$."
+						}
+					],
+					"acceptDecimal": true
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout réel $x$, $\\cos^2x+\\sin^2x=1$, donc $\\cos^2x=1-\\sin^2x$.",
+					"$\\cos^2x=1-\\left({{eval:z*a/b}}\\right)^2={{eval:1-(a/b)^2}}$.",
+					"Donc $\\cos x={{eval:sqrt(1-(a/b)^2)}}$ ou $\\cos x={{eval:-sqrt(1-(a/b)^2)}}$.",
+					"Comme $x\\in{{if:k==1|\\left[0\\,;\\dfrac{\\pi}{2}\\right]}}{{if:k==2|\\left[\\dfrac{\\pi}{2}\\,;\\pi\\right]}}{{if:k==3|\\left[\\pi\\,;\\dfrac{3\\pi}{2}\\right]}}{{if:k==4|\\left[-\\dfrac{\\pi}{2}\\,;0\\right]}}$, $\\cos x{{if:s>0|\\geqslant|\\leqslant}}0$ : $\\cos x=\\textcolor{{{color:primary.0}}}{ {{eval:s*sqrt(1-(a/b)^2)}} }$."
+				]
+			},
+			"hint": "Pour tout réel $x$, $\\cos^2x+\\sin^2x=1$. Le signe se lit sur le quart de cercle où se trouve le point."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "5",
+				"a": "3",
+				"s": "-1",
+				"z": "1"
+			},
+			"answers": ["-\\frac{4}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais signe",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "5",
+				"a": "3",
+				"s": "-1",
+				"z": "1"
+			},
+			"answers": ["\\frac{4}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans quel quart de cercle se trouve le point associé à $x$ ?"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "5",
+				"a": "3",
+				"s": "-1",
+				"z": "1"
+			},
+			"answers": ["-\\frac{16}{25}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $\\cos^2x$ : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Sans les carrés",
+			"variationIndex": 0,
+			"variables": {
+				"k": "2",
+				"b": "5",
+				"a": "3",
+				"s": "-1",
+				"z": "1"
+			},
+			"answers": ["-\\frac{2}{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les carrés qui s'ajoutent : $\\cos^2x+\\sin^2x=1$."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "3",
+				"a": "2",
+				"s": "1",
+				"z": "-1"
+			},
+			"answers": ["\\frac{\\sqrt{5}}{3}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais signe",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "3",
+				"a": "2",
+				"s": "1",
+				"z": "-1"
+			},
+			"answers": ["-\\frac{\\sqrt{5}}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : dans quel quart de cercle se trouve le point associé à $x$ ?"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "3",
+				"a": "2",
+				"s": "1",
+				"z": "-1"
+			},
+			"answers": ["\\frac{5}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur de $\\cos^2x$ : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Sans les carrés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"b": "3",
+				"a": "2",
+				"s": "1",
+				"z": "-1"
+			},
+			"answers": ["\\frac{1}{3}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce sont les carrés qui s'ajoutent : $\\cos^2x+\\sin^2x=1$."
+			}
+		}
+	]
+}
