@@ -1,0 +1,301 @@
+{
+	"id": "d540f96e-6656-434f-bdbd-72347a2232a9",
+	"title": "Calculer la valeur d'une valeur absolue",
+	"description": "Nombres variés",
+	"grades": ["2"],
+	"level": 5,
+	"delay": 20,
+	"status": "published",
+	"shared": {
+		"variables": [
+			{
+				"name": "a",
+				"expression": "1..9"
+			},
+			{
+				"name": "b",
+				"expression": "2..9!cd(a)"
+			},
+			{
+				"name": "c",
+				"expression": "2|3|5|7"
+			},
+			{
+				"name": "d",
+				"expression": "digits:1.1"
+			}
+		],
+		"conditions": ["mod(d*10, 10)!=0"]
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(a/b)}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression1}}$$",
+			"variables": [
+				{
+					"name": "expression1",
+					"expression": "abs(a/b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Valeur absolue.** La valeur absolue d’un nombre est sa distance à zéro : $|a| = a$ si $a \\geq 0$, et $|a| = -a$ (son opposé) si $a < 0$.",
+					"$\\textcolor{{{color:primary.0}}}{\\dfrac{{{a}}}{{{b}}}}$ est positif : sa valeur absolue est lui-même.",
+					"$$\\begin{align} {\\left| \\textcolor{{{color:primary.0}}}{\\dfrac{{{a}}}{{{b}}}} \\right|} &= {{solution}} \\end{align}$$"
+				]
+			},
+			"hint": "La valeur absolue d'un nombre est sa distance à $0$ : elle n'est jamais négative."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(-a/b)}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression2}}$$",
+			"variables": [
+				{
+					"name": "expression2",
+					"expression": "abs(-a/b)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Valeur absolue.** La valeur absolue d’un nombre est sa distance à zéro : $|a| = a$ si $a \\geq 0$, et $|a| = -a$ (son opposé) si $a < 0$.",
+					"$\\textcolor{{{color:primary.0}}}{-\\dfrac{{{a}}}{{{b}}}}$ est négatif : sa valeur absolue est son opposé, $\\dfrac{{{a}}}{{{b}}}$.",
+					"$$\\begin{align} {\\left| \\textcolor{{{color:primary.0}}}{-\\dfrac{{{a}}}{{{b}}}} \\right|} &= {{solution}} \\end{align}$$"
+				]
+			},
+			"hint": "La valeur absolue d'un nombre est sa distance à $0$ : elle n'est jamais négative."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(sqrt(c))}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression3}}$$",
+			"variables": [
+				{
+					"name": "expression3",
+					"expression": "abs(sqrt(c))"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Valeur absolue.** La valeur absolue d’un nombre est sa distance à zéro : $|a| = a$ si $a \\geq 0$, et $|a| = -a$ (son opposé) si $a < 0$.",
+					"$\\textcolor{{{color:primary.0}}}{\\sqrt{{{c}}}}$ est positif : sa valeur absolue est lui-même.",
+					"$$\\begin{align} {\\left| \\textcolor{{{color:primary.0}}}{\\sqrt{{{c}}}} \\right|} &= {{solution}} \\end{align}$$"
+				]
+			},
+			"hint": "La valeur absolue d'un nombre est sa distance à $0$ : elle n'est jamais négative."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(-sqrt(c))}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression4}}$$",
+			"variables": [
+				{
+					"name": "expression4",
+					"expression": "abs(-sqrt(c))"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Valeur absolue.** La valeur absolue d’un nombre est sa distance à zéro : $|a| = a$ si $a \\geq 0$, et $|a| = -a$ (son opposé) si $a < 0$.",
+					"$\\textcolor{{{color:primary.0}}}{-\\sqrt{{{c}}}}$ est négatif : sa valeur absolue est son opposé, $\\sqrt{{{c}}}$.",
+					"$$\\begin{align} {\\left| \\textcolor{{{color:primary.0}}}{-\\sqrt{{{c}}}} \\right|} &= {{solution}} \\end{align}$$"
+				]
+			},
+			"hint": "La valeur absolue d'un nombre est sa distance à $0$ : elle n'est jamais négative."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(d);d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression5}}$$",
+			"variables": [
+				{
+					"name": "expression5",
+					"expression": "abs(d)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Valeur absolue.** La valeur absolue d’un nombre est sa distance à zéro : $|a| = a$ si $a \\geq 0$, et $|a| = -a$ (son opposé) si $a < 0$.",
+					"$\\textcolor{{{color:primary.0}}}{{{d}}}$ est positif : sa valeur absolue est lui-même.",
+					"$$\\begin{align} {\\left| \\textcolor{{{color:primary.0}}}{{{d}}} \\right|} &= {{solution}} \\end{align}$$"
+				]
+			},
+			"hint": "La valeur absolue d'un nombre est sa distance à $0$ : elle n'est jamais négative."
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:abs(-d);d}}"
+				}
+			],
+			"statement": "Calcule.\n\n$${{expression6}}$$",
+			"variables": [
+				{
+					"name": "expression6",
+					"expression": "abs(-d)"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Valeur absolue.** La valeur absolue d’un nombre est sa distance à zéro : $|a| = a$ si $a \\geq 0$, et $|a| = -a$ (son opposé) si $a < 0$.",
+					"$\\textcolor{{{color:primary.0}}}{-{{d}}}$ est négatif : sa valeur absolue est son opposé, ${{d}}$.",
+					"$$\\begin{align} {\\left| \\textcolor{{{color:primary.0}}}{-{{d}}} \\right|} &= {{solution}} \\end{align}$$"
+				]
+			},
+			"hint": "La valeur absolue d'un nombre est sa distance à $0$ : elle n'est jamais négative."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["\\frac{7}{9}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "4.6"
+			},
+			"description": "|7/9|",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{7}{9}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "4.6"
+			},
+			"description": "|-7/9|",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["-\\frac{7}{9}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "2",
+				"d": "4.6"
+			},
+			"description": "|-7/9| : signe gardé refusé",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "5",
+				"d": "4.6"
+			},
+			"description": "|sqrt5|",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\sqrt{5}"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "5",
+				"d": "4.6"
+			},
+			"description": "|-sqrt5|",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["-\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "5",
+				"d": "4.6"
+			},
+			"description": "|-sqrt5| : -sqrt5 refusé",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["4{,}6"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "5",
+				"d": "4.6"
+			},
+			"description": "|4,6|",
+			"variationIndex": 4
+		},
+		{
+			"answers": ["4{,}6"],
+			"expected": {
+				"status": "correct",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "5",
+				"d": "4.6"
+			},
+			"description": "|-4,6|",
+			"variationIndex": 5
+		},
+		{
+			"answers": ["-4{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"constraintViolations": []
+			},
+			"variables": {
+				"a": "7",
+				"b": "9",
+				"c": "5",
+				"d": "4.6"
+			},
+			"description": "|-4,6| : -4,6 refusé",
+			"variationIndex": 5
+		}
+	]
+}

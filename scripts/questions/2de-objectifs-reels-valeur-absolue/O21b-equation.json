@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	},
+	"title": "Trouver les nombres situés à une distance donnée d'un nombre : cas 2",
+	"description": "Question posée par une équation.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"exerciseInstruction": "Résous.",
+	"variations": [
+		{
+			"statement": "$$\\lvert x+{{a}}\\rvert={{r}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{{{eval:-(a)-(r)}};{{eval:-(a)+(r)}}\\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{{{eval:-(a)+(r)}}\\}",
+							"label": "Un seul nombre",
+							"message": "Il y a deux nombres à cette distance : un de chaque côté."
+						},
+						{
+							"answer": "\\{{{eval:-(a)-(r)}}\\}",
+							"label": "Un seul nombre, à gauche",
+							"message": "Il y a deux nombres à cette distance : un de chaque côté."
+						},
+						{
+							"answer": "\\{{{eval:-(-(a))-(r)}};{{eval:-(-(a))+(r)}}\\}",
+							"label": "Signe du nombre",
+							"message": "Tu es parti du nombre opposé : vérifie le signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert x+{{a}}\\rvert=\\lvert x-(-{{a}})\\rvert$ : $x$ est à une distance ${{r}}$ de $-{{a}}$.",
+					"$x=-{{a}}-{{r}}={{eval:-a-r}}$ ou $x=-{{a}}+{{r}}={{eval:r-a}}$ : $S=\\{ {{eval:-a-r}};{{eval:r-a}} \\}$."
+				]
+			},
+			"hint": "Lis l'équation comme une distance : $x$ est à une distance donnée de quel nombre ?"
+		},
+		{
+			"statement": "$$\\lvert x-{{a}}\\rvert={{r}}$$\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..9"
+				}
+			],
+			"conditions": ["a != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{{{eval:(a)-(r)}};{{eval:(a)+(r)}}\\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{{{eval:(a)+(r)}}\\}",
+							"label": "Un seul nombre",
+							"message": "Il y a deux nombres à cette distance : un de chaque côté."
+						},
+						{
+							"answer": "\\{{{eval:(a)-(r)}}\\}",
+							"label": "Un seul nombre, à gauche",
+							"message": "Il y a deux nombres à cette distance : un de chaque côté."
+						},
+						{
+							"answer": "\\{{{eval:-((a))-(r)}};{{eval:-((a))+(r)}}\\}",
+							"label": "Signe du nombre",
+							"message": "Tu es parti du nombre opposé : vérifie le signe."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert x-{{a}}\\rvert$ est la distance entre $x$ et ${{a}}$ : elle vaut ${{r}}$.",
+					"$x={{a}}-{{r}}={{eval:a-r}}$ ou $x={{a}}+{{r}}={{eval:a+r}}$ : $S=\\{ {{eval:a-r}};{{eval:a+r}} \\}$."
+				]
+			},
+			"hint": "Lis l'équation comme une distance : $x$ est à une distance donnée de quel nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["\\{-8;2\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux nombres à cette distance : un de chaque côté."
+			}
+		},
+		{
+			"description": "Un seul nombre, à gauche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["\\{-8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux nombres à cette distance : un de chaque côté."
+			}
+		},
+		{
+			"description": "Signe du nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["\\{-2;8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du nombre opposé : vérifie le signe."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["\\{-2;8\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un seul nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["\\{8\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux nombres à cette distance : un de chaque côté."
+			}
+		},
+		{
+			"description": "Un seul nombre, à gauche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["\\{-2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux nombres à cette distance : un de chaque côté."
+			}
+		},
+		{
+			"description": "Signe du nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"r": "5"
+			},
+			"answers": ["\\{-8;2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es parti du nombre opposé : vérifie le signe."
+			}
+		}
+	]
+}

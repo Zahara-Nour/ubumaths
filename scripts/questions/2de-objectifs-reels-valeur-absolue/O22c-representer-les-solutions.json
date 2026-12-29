@@ -1,0 +1,133 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	},
+	"title": "Résoudre une inéquation avec une valeur absolue : cas 3",
+	"description": "Représenter les solutions sur une droite graduée.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Représente sur la droite graduée l'ensemble des réels $x$ tels que $\\lvert x-{{a}}\\rvert\\leqslant {{r}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: [{{eval:(a)-(r)}}, {{eval:(a)+(r)}}]\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a + r <= 5"],
+			"correction": {
+				"steps": [
+					"$\\lvert x-{{a}}\\rvert$ est la distance entre $x$ et ${{a}}$ : elle est d'au plus ${{r}}$.",
+					"On va de ${{a}}-{{r}}={{eval:a-r}}$ à ${{a}}+{{r}}={{eval:a+r}}$, bornes comprises."
+				]
+			},
+			"hint": "Lis l'inéquation comme une distance : $x$ est à moins d'une certaine distance de quel nombre ?"
+		},
+		{
+			"statement": "Représente sur la droite graduée l'ensemble des réels $x$ tels que $\\lvert x+{{a}}\\rvert<{{r}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: ]{{eval:-(a)-(r)}}, {{eval:(r)-(a)}}[\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "r",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a + r <= 5"],
+			"correction": {
+				"steps": [
+					"$\\lvert x+{{a}}\\rvert$ est la distance entre $x$ et $-{{a}}$ : elle est strictement inférieure à ${{r}}$.",
+					"On va de $-{{a}}-{{r}}={{eval:-a-r}}$ à $-{{a}}+{{r}}={{eval:r-a}}$, bornes exclues."
+				]
+			},
+			"hint": "Lis l'inéquation comme une distance : $x$ est à moins d'une certaine distance de quel nombre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "2"
+			},
+			"answers": ["[-1 ; 3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "crochets",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "2"
+			},
+			"answers": ["]-1 ; 3["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "centre opposé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"r": "2"
+			},
+			"answers": ["[-3 ; 1]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"r": "2"
+			},
+			"answers": ["]-3 ; 1["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "crochets",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"r": "2"
+			},
+			"answers": ["[-3 ; 1]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "centre opposé",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"r": "2"
+			},
+			"answers": ["]-1 ; 3["],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

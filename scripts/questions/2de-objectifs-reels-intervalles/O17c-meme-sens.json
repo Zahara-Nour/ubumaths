@@ -1,0 +1,358 @@
+{
+	"rangement": {
+		"noeud": "Logique > Proposition mathématique > et, ou, non",
+		"point": "2-210"
+	},
+	"title": "Traduire « et », « ou » par un ensemble de réels : cas 3",
+	"description": "Deux inégalités de même sens.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"answerKind": "intervalles"
+		}
+	},
+	"variations": [
+		{
+			"statement": "Donne l'ensemble des réels $x$ tels que « $x\\geqslant {{a}}$ et $x\\geqslant {{b}}$ ». Écris-le sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{b}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[{{a}};+\\infty[",
+							"label": "« ou » au lieu de « et »",
+							"message": "Avec « et », les deux inégalités doivent être vraies en même temps."
+						},
+						{
+							"answer": "[{{a}};{{b}}]",
+							"label": "Entre les bornes",
+							"message": "Les deux inégalités sont dans le même sens : il n'y a pas de borne à droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour vérifier les deux, il faut être supérieur ou égal au plus grand des deux nombres, ${{b}}$.",
+					"$S=\\left[{{b}}\\,;\\,+\\infty\\right[$."
+				]
+			},
+			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
+		},
+		{
+			"statement": "Donne l'ensemble des réels $x$ tels que « $x\\geqslant {{b}}$ ou $x\\geqslant {{a}}$ ». Écris-le sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "[{{a}};+\\infty[",
+					"expectedErrors": [
+						{
+							"answer": "[{{b}};+\\infty[",
+							"label": "« et » au lieu de « ou »",
+							"message": "Avec « ou », il suffit qu'une des deux inégalités soit vraie."
+						},
+						{
+							"answer": "[{{a}};{{b}}]",
+							"label": "Entre les bornes",
+							"message": "Les deux inégalités sont dans le même sens : il n'y a pas de borne à droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il suffit d'être supérieur ou égal au plus petit des deux nombres, ${{a}}$.",
+					"$S=\\left[{{a}}\\,;\\,+\\infty\\right[$."
+				]
+			},
+			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
+		},
+		{
+			"statement": "Donne l'ensemble des réels $x$ tels que « $x<{{b}}$ et $x<{{a}}$ ». Écris-le sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{a}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{b}}[",
+							"label": "« ou » au lieu de « et »",
+							"message": "Avec « et », les deux inégalités doivent être vraies en même temps."
+						},
+						{
+							"answer": "]{{a}};{{b}}[",
+							"label": "Entre les bornes",
+							"message": "Les deux inégalités sont dans le même sens : il n'y a pas de borne à gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour vérifier les deux, il faut être plus petit que le plus petit des deux nombres, ${{a}}$.",
+					"$S=\\left]-\\infty\\,;\\,{{a}}\\right[$."
+				]
+			},
+			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
+		},
+		{
+			"statement": "Donne l'ensemble des réels $x$ tels que « $x<{{a}}$ ou $x<{{b}}$ ». Écris-le sous la forme d'un intervalle ou d'une réunion d'intervalles ; l'ensemble vide s'écrit $\\varnothing$.\n\n$S=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "p",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(p)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "]-\\infty;{{b}}[",
+					"expectedErrors": [
+						{
+							"answer": "]-\\infty;{{a}}[",
+							"label": "« et » au lieu de « ou »",
+							"message": "Avec « ou », il suffit qu'une des deux inégalités soit vraie."
+						},
+						{
+							"answer": "]{{a}};{{b}}[",
+							"label": "Entre les bornes",
+							"message": "Les deux inégalités sont dans le même sens : il n'y a pas de borne à gauche."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il suffit d'être plus petit que le plus grand des deux nombres, ${{b}}$.",
+					"$S=\\left]-\\infty\\,;\\,{{b}}\\right[$."
+				]
+			},
+			"hint": "Avec « et », les deux inégalités doivent être vraies en même temps ; avec « ou », une seule suffit."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« ou » au lieu de « et »",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[-2;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec « et », les deux inégalités doivent être vraies en même temps."
+			}
+		},
+		{
+			"description": "Entre les bornes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux inégalités sont dans le même sens : il n'y a pas de borne à droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[-2;+\\infty["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[3;+\\infty["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec « ou », il suffit qu'une des deux inégalités soit vraie."
+			}
+		},
+		{
+			"description": "Entre les bornes",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["[-2;3]"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux inégalités sont dans le même sens : il n'y a pas de borne à droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-\\infty;-2["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« ou » au lieu de « et »",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec « et », les deux inégalités doivent être vraies en même temps."
+			}
+		},
+		{
+			"description": "Entre les bornes",
+			"variationIndex": 2,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux inégalités sont dans le même sens : il n'y a pas de borne à gauche."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-\\infty;3["],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "« et » au lieu de « ou »",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-\\infty;-2["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Avec « ou », il suffit qu'une des deux inégalités soit vraie."
+			}
+		},
+		{
+			"description": "Entre les bornes",
+			"variationIndex": 3,
+			"variables": {
+				"a": "-2",
+				"p": "5",
+				"b": "3"
+			},
+			"answers": ["]-2;3["],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux inégalités sont dans le même sens : il n'y a pas de borne à gauche."
+			}
+		}
+	]
+}

@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > appartenance et inclusion",
+		"point": "2-403"
+	},
+	"title": "Choisir le bon symbole entre ∈, ∉, ⊂ et ⊄ : cas 3",
+	"description": "Deux ensembles de nombres.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Complète par $\\in$, $\\notin$, $\\subset$ ou $\\not\\subset$.\n\n$${{if:t==0|\\mathbb{N}|{{if:t==1|\\mathbb{Z}|{{if:t==2|𝔻|{{if:t==3|\\mathbb{Q}|\\mathbb{N}}}}}}}}}\\;\\ldots\\;{{if:t==0|\\mathbb{Z}|{{if:t==1|𝔻|{{if:t==2|\\mathbb{Q}|{{if:t==3|\\mathbb{R}|𝔻}}}}}}}}$$\n\n```choix\nmelanger: non\n- $\\in$\n- $\\notin$\n- $\\subset$\n- $\\not\\subset$\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "∈ entre deux ensembles",
+							"message": "Les deux sont des ensembles : ce symbole relie un nombre à un ensemble."
+						},
+						{
+							"answer": "1",
+							"label": "∉ entre deux ensembles",
+							"message": "Les deux sont des ensembles : ce symbole relie un nombre à un ensemble."
+						},
+						{
+							"answer": "3",
+							"label": "Inclusion non vue",
+							"message": "Tous les nombres de l'ensemble de gauche sont aussi dans celui de droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathbb{N}\\subset\\mathbb{Z}\\subset𝔻\\subset\\mathbb{Q}\\subset\\mathbb{R}$ : chaque ensemble est inclus dans les suivants.",
+					"Donc ${{if:t==0|\\mathbb{N}|{{if:t==1|\\mathbb{Z}|{{if:t==2|𝔻|{{if:t==3|\\mathbb{Q}|\\mathbb{N}}}}}}}}}\\subset{{if:t==0|\\mathbb{Z}|{{if:t==1|𝔻|{{if:t==2|\\mathbb{Q}|{{if:t==3|\\mathbb{R}|𝔻}}}}}}}}$."
+				]
+			},
+			"hint": "Range les ensembles de nombres du plus petit au plus grand, puis regarde lequel contient l'autre."
+		},
+		{
+			"statement": "Complète par $\\in$, $\\notin$, $\\subset$ ou $\\not\\subset$.\n\n$${{if:t==0|\\mathbb{Z}|{{if:t==1|𝔻|{{if:t==2|\\mathbb{Q}|{{if:t==3|\\mathbb{R}|𝔻}}}}}}}}\\;\\ldots\\;{{if:t==0|\\mathbb{N}|{{if:t==1|\\mathbb{Z}|{{if:t==2|𝔻|{{if:t==3|\\mathbb{Q}|\\mathbb{N}}}}}}}}}$$\n\n```choix\nmelanger: non\n- $\\in$\n- $\\notin$\n- $\\subset$\n- $\\not\\subset$\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "3",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "∈ entre deux ensembles",
+							"message": "Les deux sont des ensembles : ce symbole relie un nombre à un ensemble."
+						},
+						{
+							"answer": "1",
+							"label": "∉ entre deux ensembles",
+							"message": "Les deux sont des ensembles : ce symbole relie un nombre à un ensemble."
+						},
+						{
+							"answer": "2",
+							"label": "Inclusion à l'envers",
+							"message": "C'est l'inverse : l'ensemble de gauche contient des nombres qui ne sont pas à droite."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\mathbb{N}\\subset\\mathbb{Z}\\subset𝔻\\subset\\mathbb{Q}\\subset\\mathbb{R}$ : l'ensemble de gauche est le plus grand des deux.",
+					"{{if:t==0|Par exemple, $-1$|{{if:t==1|Par exemple, $0{,}5$|{{if:t==2|Par exemple, $\\dfrac{1}{3}$|{{if:t==3|Par exemple, $\\sqrt{2}$|Par exemple, $0{,}5$}}}}}}}} est dans l'ensemble de gauche, pas dans celui de droite : ${{if:t==0|\\mathbb{Z}|{{if:t==1|𝔻|{{if:t==2|\\mathbb{Q}|{{if:t==3|\\mathbb{R}|𝔻}}}}}}}}\\not\\subset{{if:t==0|\\mathbb{N}|{{if:t==1|\\mathbb{Z}|{{if:t==2|𝔻|{{if:t==3|\\mathbb{Q}|\\mathbb{N}}}}}}}}}$."
+				]
+			},
+			"hint": "Range les ensembles de nombres du plus petit au plus grand, puis regarde lequel contient l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "∈ entre deux ensembles",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux sont des ensembles : ce symbole relie un nombre à un ensemble."
+			}
+		},
+		{
+			"description": "∉ entre deux ensembles",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux sont des ensembles : ce symbole relie un nombre à un ensemble."
+			}
+		},
+		{
+			"description": "Inclusion non vue",
+			"variationIndex": 0,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tous les nombres de l'ensemble de gauche sont aussi dans celui de droite."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "∈ entre deux ensembles",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux sont des ensembles : ce symbole relie un nombre à un ensemble."
+			}
+		},
+		{
+			"description": "∉ entre deux ensembles",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux sont des ensembles : ce symbole relie un nombre à un ensemble."
+			}
+		},
+		{
+			"description": "Inclusion à l'envers",
+			"variationIndex": 1,
+			"variables": {
+				"t": "0"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est l'inverse : l'ensemble de gauche contient des nombres qui ne sont pas à droite."
+			}
+		}
+	]
+}

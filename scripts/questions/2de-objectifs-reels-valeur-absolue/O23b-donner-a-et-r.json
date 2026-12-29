@@ -1,0 +1,225 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	},
+	"title": "Écrire un intervalle à l'aide d'une valeur absolue : cas 1",
+	"description": "Donner a et r.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'intervalle $\\left[{{eval:(a)-(r)}}\\,;\\,{{eval:(a)+(r)}}\\right]$ est l'ensemble des réels $x$ tels que $\\lvert x-a\\rvert\\leqslant r$, avec $a=?$ et $r=?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..6"
+				},
+				{
+					"name": "r",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["a > 0", "a != r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}",
+							"label": "Signe du centre",
+							"message": "Vérifie le signe : le centre est dans l'intervalle, à égale distance des deux bornes."
+						},
+						{
+							"answer": "{{eval:(a)+(r)}}",
+							"label": "Borne au lieu du centre",
+							"message": "Tu as donné une borne : on cherche le milieu."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(r)}}",
+							"label": "Longueur au lieu du rayon",
+							"message": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a$ est le centre de l'intervalle, le milieu des bornes : $a={{a}}$.",
+					"$r$ est la distance du centre à une borne : $r={{r}}$."
+				]
+			},
+			"hint": "Le centre est le milieu des deux bornes ; le rayon est la distance du centre à une borne."
+		},
+		{
+			"statement": "L'intervalle $\\left[{{eval:(a)-(r)}}\\,;\\,{{eval:(a)+(r)}}\\right]$ est l'ensemble des réels $x$ tels que $\\lvert x-a\\rvert\\leqslant r$, avec $a=?$ et $r=?$.",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..6"
+				},
+				{
+					"name": "a",
+					"expression": "eval:-(c)"
+				},
+				{
+					"name": "r",
+					"expression": "2..7"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"label": "Signe du centre",
+							"message": "Vérifie le signe : le centre est dans l'intervalle, à égale distance des deux bornes."
+						},
+						{
+							"answer": "{{eval:(a)+(r)}}",
+							"label": "Borne au lieu du centre",
+							"message": "Tu as donné une borne : on cherche le milieu."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(r)}}",
+							"label": "Longueur au lieu du rayon",
+							"message": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$a$ est le centre de l'intervalle, le milieu des bornes : $a={{a}}$.",
+					"$r$ est la distance du centre à une borne : $r={{r}}$."
+				]
+			},
+			"hint": "Le centre est le milieu des deux bornes ; le rayon est la distance du centre à une borne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du centre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["-2", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le centre est dans l'intervalle, à égale distance des deux bornes."
+			}
+		},
+		{
+			"description": "Borne au lieu du centre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne : on cherche le milieu."
+			}
+		},
+		{
+			"description": "Longueur au lieu du rayon",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"a": "-1",
+				"r": "4"
+			},
+			"answers": ["-1", "4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe du centre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"a": "-1",
+				"r": "4"
+			},
+			"answers": ["1", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe : le centre est dans l'intervalle, à égale distance des deux bornes."
+			}
+		},
+		{
+			"description": "Borne au lieu du centre",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"a": "-1",
+				"r": "4"
+			},
+			"answers": ["3", "4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne : on cherche le milieu."
+			}
+		},
+		{
+			"description": "Longueur au lieu du rayon",
+			"variationIndex": 1,
+			"variables": {
+				"c": "1",
+				"a": "-1",
+				"r": "4"
+			},
+			"answers": ["-1", "8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+			}
+		}
+	]
+}

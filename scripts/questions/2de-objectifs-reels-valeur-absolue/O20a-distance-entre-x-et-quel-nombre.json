@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > définition et distance",
+		"point": "2-245"
+	},
+	"title": "Lire une valeur absolue comme une distance : cas 1",
+	"description": "Trouver le nombre à partir de la valeur absolue.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Pour tout réel $x$, $\\lvert x-{{a}}\\rvert$ est la distance entre $x$ et le nombre $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}",
+							"label": "Signe",
+							"message": "Relis le signe entre x et le nombre : c'est déjà une soustraction."
+						},
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "La distance entre x et zéro s'écrit sans rien ajouter ni retrancher."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": ["$\\lvert x-a\\rvert$ est la distance entre $x$ et $a$.", "Ici, $a={{a}}$."]
+			},
+			"hint": "La distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$ : fais apparaître une soustraction."
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\lvert x+{{a}}\\rvert$ est la distance entre $x$ et le nombre $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{a}}",
+							"label": "Signe",
+							"message": "Une distance est une différence : écris l'addition comme la soustraction d'un nombre négatif."
+						},
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "La distance entre x et zéro s'écrit sans rien ajouter ni retrancher."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert x+{{a}}\\rvert=\\lvert x-(-{{a}})\\rvert$.",
+					"C'est la distance entre $x$ et $-{{a}}$."
+				]
+			},
+			"hint": "La distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$ : fais apparaître une soustraction."
+		},
+		{
+			"statement": "Pour tout réel $x$, $\\lvert {{a}}-x\\rvert$ est la distance entre $x$ et le nombre $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "-{{a}}",
+							"label": "Signe",
+							"message": "L'ordre de la soustraction ne change pas la distance."
+						},
+						{
+							"answer": "0",
+							"label": "Zéro",
+							"message": "La distance entre x et zéro s'écrit sans rien ajouter ni retrancher."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\lvert {{a}}-x\\rvert=\\lvert x-{{a}}\\rvert$.",
+					"C'est la distance entre $x$ et ${{a}}$."
+				]
+			},
+			"hint": "La distance entre $x$ et $a$ s'écrit $\\lvert x-a\\rvert$ : fais apparaître une soustraction."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Relis le signe entre x et le nombre : c'est déjà une soustraction."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance entre x et zéro s'écrit sans rien ajouter ni retrancher."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une distance est une différence : écris l'addition comme la soustraction d'un nombre négatif."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance entre x et zéro s'écrit sans rien ajouter ni retrancher."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["-3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'ordre de la soustraction ne change pas la distance."
+			}
+		},
+		{
+			"description": "Zéro",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La distance entre x et zéro s'écrit sans rien ajouter ni retrancher."
+			}
+		}
+	]
+}

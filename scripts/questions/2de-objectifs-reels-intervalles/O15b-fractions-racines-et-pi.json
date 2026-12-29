@@ -1,0 +1,283 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > intervalles",
+		"point": "2-252"
+	},
+	"title": "Dire si un nombre appartient à un intervalle : cas 2",
+	"description": "Fractions, racines carrées et π.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $\\left[1{,}4\\,;\\,1{,}5\\right[$.\n\n```choix\nplusieurs: oui\n- $\\sqrt{2}$\n- $\\dfrac{10}{7}$\n- $\\dfrac{3}{2}$\n- $\\dfrac{4}{3}$\n- $\\sqrt{3}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Borne exclue cochée",
+							"message": "Ce nombre est égal à une borne, et cette borne est exclue."
+						},
+						{
+							"answer": "3",
+							"label": "Trop petit",
+							"message": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+						},
+						{
+							"answer": "4",
+							"label": "Trop grand",
+							"message": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\sqrt{2}\\approx1{,}414$ et $\\dfrac{10}{7}\\approx1{,}429$ : ils sont dans l'intervalle.",
+					"$\\dfrac{3}{2}=1{,}5$, borne exclue ; $\\dfrac{4}{3}\\approx1{,}33$ et $\\sqrt{3}\\approx1{,}73$ sont à l'extérieur."
+				]
+			},
+			"hint": "Écris une valeur approchée de chaque nombre, puis compare-la aux deux bornes."
+		},
+		{
+			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $\\left]3\\,;\\,3{,}2\\right]$.\n\n```choix\nplusieurs: oui\n- $\\pi$\n- $\\sqrt{10}$\n- $\\dfrac{16}{5}$\n- $\\sqrt{9}$\n- $\\dfrac{10}{3}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "Borne exclue cochée",
+							"message": "Ce nombre est égal à une borne, et cette borne est exclue."
+						},
+						{
+							"answer": "4",
+							"label": "Trop grand",
+							"message": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\pi\\approx3{,}14$, $\\sqrt{10}\\approx3{,}16$ et $\\dfrac{16}{5}=3{,}2$, borne comprise : ils sont dans l'intervalle.",
+					"$\\sqrt{9}=3$, borne exclue ; $\\dfrac{10}{3}\\approx3{,}33$ est trop grand."
+				]
+			},
+			"hint": "Écris une valeur approchée de chaque nombre, puis compare-la aux deux bornes."
+		},
+		{
+			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $\\left[-2\\,;\\,-1\\right]$.\n\n```choix\nplusieurs: oui\n- $-\\sqrt{2}$\n- $-\\dfrac{5}{4}$\n- $-\\sqrt{5}$\n- $-\\dfrac{2}{3}$\n- $-\\dfrac{7}{3}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1",
+					"expectedErrors": [
+						{
+							"answer": "2",
+							"label": "Trop petit",
+							"message": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+						},
+						{
+							"answer": "4",
+							"label": "Trop petit",
+							"message": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$-\\sqrt{2}\\approx-1{,}41$ et $-\\dfrac{5}{4}=-1{,}25$ : ils sont dans l'intervalle.",
+					"$-\\sqrt{5}\\approx-2{,}24$ et $-\\dfrac{7}{3}\\approx-2{,}33$ sont trop petits.",
+					"$-\\dfrac{2}{3}\\approx-0{,}67$ est trop grand."
+				]
+			},
+			"hint": "Écris une valeur approchée de chaque nombre, puis compare-la aux deux bornes."
+		},
+		{
+			"statement": "Coche tous les nombres qui appartiennent à l'intervalle $\\left[0\\,;\\,\\dfrac{1}{3}\\right]$.\n\n```choix\nplusieurs: oui\n- $\\dfrac{1}{3}$\n- $0{,}33$\n- $\\dfrac{2}{7}$\n- $0{,}34$\n- $\\dfrac{2}{5}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2",
+					"expectedErrors": [
+						{
+							"answer": "3",
+							"label": "0,34 coché",
+							"message": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+						},
+						{
+							"answer": "4",
+							"label": "2/5 coché",
+							"message": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La borne $\\dfrac{1}{3}\\approx0{,}3333$ est comprise.",
+					"$0{,}33$ et $\\dfrac{2}{7}\\approx0{,}286$ sont plus petits : ils sont dans l'intervalle.",
+					"$0{,}34$ et $\\dfrac{2}{5}=0{,}4$ sont trop grands."
+				]
+			},
+			"hint": "Écris une valeur approchée de chaque nombre, puis compare-la aux deux bornes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne exclue cochée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est égal à une borne, et cette borne est exclue."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne exclue cochée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est égal à une borne, et cette borne est exclue."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0;1;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0,34 coché",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+			}
+		},
+		{
+			"description": "2/5 coché",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ce nombre est à l'extérieur de l'intervalle : compare-le aux deux bornes."
+			}
+		}
+	]
+}

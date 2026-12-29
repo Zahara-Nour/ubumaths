@@ -1,0 +1,300 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > nombres irrationnels",
+		"point": "2-422"
+	},
+	"title": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle : cas 2",
+	"description": "Côté d'un carré d'aire donnée.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un carré a pour aire ${{n}}$ cm².\n\nLa longueur exacte de son côté, en cm, est $?$.\n\nCette longueur est un nombre :\n\n```choix\nmelanger: non\n- rationnel\n- irrationnel\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|5|6|7|10|11|13|14|15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{n}} }{4}",
+							"label": "Aire divisée par 4",
+							"message": "Tu as divisé par 4, comme pour un périmètre : ici, c'est l'aire qui est donnée."
+						},
+						{
+							"answer": "\\frac{ {{n}} }{2}",
+							"label": "Aire divisée par 2",
+							"message": "Prendre la racine carrée, ce n'est pas diviser par deux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nature du nombre",
+							"message": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté $c$ vérifie $c^2={{n}}$ : il mesure $\\sqrt{ {{n}} }$ cm.",
+					"${{n}}$ n'est pas le carré d'un entier : $\\sqrt{ {{n}} }$ est irrationnel."
+				]
+			},
+			"hint": "Quel nombre positif, multiplié par lui-même, donne cette aire ? S'écrit-il sans racine carrée ?"
+		},
+		{
+			"statement": "Un carré a pour aire ${{n}}$ cm².\n\nLa longueur exacte de son côté, en cm, est $?$.\n\nCette longueur est un nombre :\n\n```choix\nmelanger: non\n- rationnel\n- irrationnel\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "5..12"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(k)^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{n}} }{4}",
+							"label": "Aire divisée par 4",
+							"message": "Tu as divisé par 4, comme pour un périmètre : ici, c'est l'aire qui est donnée."
+						},
+						{
+							"answer": "\\frac{ {{n}} }{2}",
+							"label": "Aire divisée par 2",
+							"message": "Prendre la racine carrée, ce n'est pas diviser par deux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nature du nombre",
+							"message": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le côté $c$ vérifie $c^2={{n}}$ : il mesure $\\sqrt{ {{n}} }={{k}}$ cm.",
+					"${{k}}$ est un entier, donc un nombre rationnel."
+				]
+			},
+			"hint": "Quel nombre positif, multiplié par lui-même, donne cette aire ? S'écrit-il sans racine carrée ?"
+		},
+		{
+			"statement": "Un carré a pour aire ${{eval:t*t/100;d}}$ cm².\n\nLa longueur exacte de son côté, en cm, est $?$.\n\nCette longueur est un nombre :\n\n```choix\nmelanger: non\n- rationnel\n- irrationnel\n```",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "11|12|13|15|25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:t/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t*t/400;d}}",
+							"label": "Aire divisée par 4",
+							"message": "Tu as divisé par 4, comme pour un périmètre : ici, c'est l'aire qui est donnée."
+						},
+						{
+							"answer": "{{eval:t*t/200;d}}",
+							"label": "Aire divisée par 2",
+							"message": "Prendre la racine carrée, ce n'est pas diviser par deux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nature du nombre",
+							"message": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:t/10;d}}^2={{eval:t*t/100;d}}$ : le côté mesure ${{eval:t/10;d}}$ cm.",
+					"${{eval:t/10;d}}=\\dfrac{ {{t}} }{10}$ est un quotient de deux entiers : c'est un nombre rationnel."
+				]
+			},
+			"hint": "Quel nombre positif, multiplié par lui-même, donne cette aire ? S'écrit-il sans racine carrée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["\\sqrt{6}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire divisée par 4",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["\\frac{6}{4}", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 4, comme pour un périmètre : ici, c'est l'aire qui est donnée."
+			}
+		},
+		{
+			"description": "Aire divisée par 2",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée, ce n'est pas diviser par deux."
+			}
+		},
+		{
+			"description": "Nature du nombre",
+			"variationIndex": 0,
+			"variables": {
+				"n": "6"
+			},
+			"answers": ["\\sqrt{6}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"n": "36"
+			},
+			"answers": ["6", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire divisée par 4",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"n": "36"
+			},
+			"answers": ["9", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 4, comme pour un périmètre : ici, c'est l'aire qui est donnée."
+			}
+		},
+		{
+			"description": "Aire divisée par 2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"n": "36"
+			},
+			"answers": ["18", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée, ce n'est pas diviser par deux."
+			}
+		},
+		{
+			"description": "Nature du nombre",
+			"variationIndex": 1,
+			"variables": {
+				"k": "6",
+				"n": "36"
+			},
+			"answers": ["6", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"t": "12"
+			},
+			"answers": ["1.2", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Aire divisée par 4",
+			"variationIndex": 2,
+			"variables": {
+				"t": "12"
+			},
+			"answers": ["0.36", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par 4, comme pour un périmètre : ici, c'est l'aire qui est donnée."
+			}
+		},
+		{
+			"description": "Aire divisée par 2",
+			"variationIndex": 2,
+			"variables": {
+				"t": "12"
+			},
+			"answers": ["0.72", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Prendre la racine carrée, ce n'est pas diviser par deux."
+			}
+		},
+		{
+			"description": "Nature du nombre",
+			"variationIndex": 2,
+			"variables": {
+				"t": "12"
+			},
+			"answers": ["1.2", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+			}
+		}
+	]
+}

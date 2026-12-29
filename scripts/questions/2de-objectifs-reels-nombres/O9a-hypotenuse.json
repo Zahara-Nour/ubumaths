@@ -1,0 +1,356 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > nombres irrationnels",
+		"point": "2-422"
+	},
+	"title": "Donner la valeur exacte d'une longueur et dire si elle est rationnelle ou irrationnelle : cas 1",
+	"description": "Hypoténuse d'un triangle rectangle.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Dans un triangle rectangle, les côtés de l'angle droit mesurent ${{a}}$ cm et ${{b}}$ cm.\n\nLa longueur exacte de l'hypoténuse, en cm, est $?$.\n\nCette longueur est un nombre :\n\n```choix\nmelanger: non\n- rationnel\n- irrationnel\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1"
+				},
+				{
+					"name": "b",
+					"expression": "2|3|4|5|6"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(a)^2+(b)^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Racine oubliée",
+							"message": "Tu as donné le carré de la longueur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:(a)+(b)}}",
+							"label": "Côtés additionnés",
+							"message": "On n'additionne pas les longueurs : on additionne leurs carrés."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nature du nombre",
+							"message": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après le théorème de Pythagore, le carré de l'hypoténuse vaut ${{a}}^2+{{b}}^2={{n}}$ : elle mesure $\\sqrt{ {{n}} }$ cm.",
+					"${{n}}$ n'est pas le carré d'un entier : $\\sqrt{ {{n}} }$ est irrationnel."
+				]
+			},
+			"hint": "Utilise le théorème de Pythagore. Le nombre sous la racine est-il le carré d'un entier ?"
+		},
+		{
+			"statement": "Dans un triangle rectangle, les côtés de l'angle droit mesurent ${{a}}$ cm et ${{b}}$ cm.\n\nLa longueur exacte de l'hypoténuse, en cm, est $?$.\n\nCette longueur est un nombre :\n\n```choix\nmelanger: non\n- rationnel\n- irrationnel\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2"
+				},
+				{
+					"name": "b",
+					"expression": "3|5|7"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(a)^2+(b)^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Racine oubliée",
+							"message": "Tu as donné le carré de la longueur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:(a)+(b)}}",
+							"label": "Côtés additionnés",
+							"message": "On n'additionne pas les longueurs : on additionne leurs carrés."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Nature du nombre",
+							"message": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après le théorème de Pythagore, le carré de l'hypoténuse vaut ${{a}}^2+{{b}}^2={{n}}$ : elle mesure $\\sqrt{ {{n}} }$ cm.",
+					"${{n}}$ n'est pas le carré d'un entier : $\\sqrt{ {{n}} }$ est irrationnel."
+				]
+			},
+			"hint": "Utilise le théorème de Pythagore. Le nombre sous la racine est-il le carré d'un entier ?"
+		},
+		{
+			"statement": "Dans un triangle rectangle, les côtés de l'angle droit mesurent ${{a}}$ cm et ${{b}}$ cm.\n\nLa longueur exacte de l'hypoténuse, en cm, est $?$.\n\nCette longueur est un nombre :\n\n```choix\nmelanger: non\n- rationnel\n- irrationnel\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..4"
+				},
+				{
+					"name": "a",
+					"expression": "eval:3*(k)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:4*(k)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:5*(k)"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(c)^2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{c}}",
+					"expectedErrors": [
+						{
+							"answer": "{{n}}",
+							"label": "Racine oubliée",
+							"message": "Tu as donné le carré de la longueur : il reste à prendre la racine carrée."
+						},
+						{
+							"answer": "{{eval:(a)+(b)}}",
+							"label": "Côtés additionnés",
+							"message": "On n'additionne pas les longueurs : on additionne leurs carrés."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Nature du nombre",
+							"message": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"D'après le théorème de Pythagore, le carré de l'hypoténuse vaut ${{a}}^2+{{b}}^2={{n}}$ : elle mesure $\\sqrt{ {{n}} }={{c}}$ cm.",
+					"${{c}}$ est un entier, donc un nombre rationnel."
+				]
+			},
+			"hint": "Utilise le théorème de Pythagore. Le nombre sous la racine est-il le carré d'un entier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"n": "5"
+			},
+			"answers": ["\\sqrt{5}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"n": "5"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Côtés additionnés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"n": "5"
+			},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les longueurs : on additionne leurs carrés."
+			}
+		},
+		{
+			"description": "Nature du nombre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "2",
+				"n": "5"
+			},
+			"answers": ["\\sqrt{5}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "13"
+			},
+			"answers": ["\\sqrt{13}", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "13"
+			},
+			"answers": ["13", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Côtés additionnés",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "13"
+			},
+			"answers": ["5", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les longueurs : on additionne leurs carrés."
+			}
+		},
+		{
+			"description": "Nature du nombre",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"n": "13"
+			},
+			"answers": ["\\sqrt{13}", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "6",
+				"b": "8",
+				"c": "10",
+				"n": "100"
+			},
+			"answers": ["10", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Racine oubliée",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "6",
+				"b": "8",
+				"c": "10",
+				"n": "100"
+			},
+			"answers": ["100", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le carré de la longueur : il reste à prendre la racine carrée."
+			}
+		},
+		{
+			"description": "Côtés additionnés",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "6",
+				"b": "8",
+				"c": "10",
+				"n": "100"
+			},
+			"answers": ["14", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On n'additionne pas les longueurs : on additionne leurs carrés."
+			}
+		},
+		{
+			"description": "Nature du nombre",
+			"variationIndex": 2,
+			"variables": {
+				"k": "2",
+				"a": "6",
+				"b": "8",
+				"c": "10",
+				"n": "100"
+			},
+			"answers": ["10", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un nombre rationnel s'écrit comme quotient de deux entiers. Est-ce le cas ici ?"
+			}
+		}
+	]
+}

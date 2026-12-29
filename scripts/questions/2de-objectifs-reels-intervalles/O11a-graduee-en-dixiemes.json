@@ -1,0 +1,210 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > ℕ, ℤ, 𝔻, ℚ, ℝ",
+		"point": "2-249"
+	},
+	"title": "Lire l'abscisse d'un point sur une droite graduée : cas 1",
+	"description": "Droite graduée en dixièmes, nombres négatifs compris.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Lis l'abscisse du point $A$.\n\n```line\nstart: -{{n}}\nend: {{eval:2-(n)}}\nstep: 1/10\nmajor: 10\npoints: A={{eval:(k)-10*(n)}}/10\n```\n\n$A=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "1..4"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["k != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(k)/10-(n);d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:-(n)-(k)/10}}",
+							"label": "Compté vers la gauche",
+							"message": "Tu as compté vers la gauche : les nombres augmentent vers la droite."
+						},
+						{
+							"answer": "{{eval:1-(n)-(k)/10}}",
+							"label": "Compté depuis le nombre de droite",
+							"message": "Pars du nombre écrit à gauche du point et compte vers la droite."
+						},
+						{
+							"answer": "{{eval:(k)-(n)}}",
+							"label": "Graduation lue 1",
+							"message": "Regarde en combien de parts est partagé l'écart entre deux nombres écrits : une graduation n'a pas cette valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre deux entiers, la droite est partagée en $10$ : une graduation vaut $0{,}1$.",
+					"$A$ est à ${{k}}$ graduation{{if:k>1|s}} à droite de $-{{n}}$ : $A=-{{n}}+{{eval:k/10;d}}={{eval:(k)/10-(n);d}}$."
+				]
+			},
+			"hint": "Cherche d'abord la valeur d'une graduation : en combien de parts est partagé l'écart entre deux nombres écrits ?"
+		},
+		{
+			"statement": "Lis l'abscisse du point $A$.\n\n```line\nstart: {{n}}\nend: {{eval:(n)+2}}\nstep: 1/10\nmajor: 10\npoints: A={{eval:10*(n)+10+(k)}}/10\n```\n\n$A=?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "0..5"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n)+1+(k)/10;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n)+(k)/10}}",
+							"label": "Mauvais entier de départ",
+							"message": "Pars de l'entier écrit juste à gauche du point."
+						},
+						{
+							"answer": "{{eval:(n)+1+((k)+1)/10}}",
+							"label": "Trait de départ compté",
+							"message": "On compte les intervalles entre les traits, pas les traits : le trait de départ ne compte pas."
+						},
+						{
+							"answer": "{{eval:(n)+1+(k)}}",
+							"label": "Graduation lue 1",
+							"message": "Regarde en combien de parts est partagé l'écart entre deux nombres écrits : une graduation n'a pas cette valeur."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Entre deux entiers, la droite est partagée en $10$ : une graduation vaut $0{,}1$.",
+					"$A$ est à ${{k}}$ graduation{{if:k>1|s}} à droite de ${{eval:n+1}}$ : $A={{eval:n+1}}+{{eval:k/10;d}}={{eval:(n)+1+(k)/10;d}}$."
+				]
+			},
+			"hint": "Cherche d'abord la valeur d'une graduation : en combien de parts est partagé l'écart entre deux nombres écrits ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["-1.3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Compté vers la gauche",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["-2.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté vers la gauche : les nombres augmentent vers la droite."
+			}
+		},
+		{
+			"description": "Compté depuis le nombre de droite",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["-1.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pars du nombre écrit à gauche du point et compte vers la droite."
+			}
+		},
+		{
+			"description": "Graduation lue 1",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde en combien de parts est partagé l'écart entre deux nombres écrits : une graduation n'a pas cette valeur."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["3.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais entier de départ",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["2.7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pars de l'entier écrit juste à gauche du point."
+			}
+		},
+		{
+			"description": "Trait de départ compté",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["3.8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On compte les intervalles entre les traits, pas les traits : le trait de départ ne compte pas."
+			}
+		},
+		{
+			"description": "Graduation lue 1",
+			"variationIndex": 1,
+			"variables": {
+				"n": "2",
+				"k": "7"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde en combien de parts est partagé l'écart entre deux nombres écrits : une graduation n'a pas cette valeur."
+			}
+		}
+	]
+}

@@ -1,0 +1,301 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Opérations sur les ensembles",
+		"point": "2-405"
+	},
+	"title": "Trouver la réunion et l'intersection de deux ensembles : cas 1",
+	"description": "Ensembles donnés par leur liste.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On considère les ensembles $A=\\{ {{a}};{{b}};{{d}};{{g}} \\}$ et $B=\\{ {{b}};{{c}};{{d}};{{f}};{{h}} \\}$.\n\nÉcris chaque ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$).\n\n$A\\cap B=?$\n\n$A\\cup B=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+2"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(a)+3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a)+5"
+				},
+				{
+					"name": "f",
+					"expression": "eval:(a)+7"
+				},
+				{
+					"name": "g",
+					"expression": "eval:(a)+8"
+				},
+				{
+					"name": "h",
+					"expression": "eval:(a)+10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{b}};{{d}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{a}};{{b}};{{c}};{{d}};{{f}};{{g}};{{h}} \\}",
+							"label": "Réunion au lieu d'intersection",
+							"message": "Tu as donné la réunion : l'intersection ne garde que les éléments communs."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\{ {{a}};{{b}};{{c}};{{d}};{{f}};{{g}};{{h}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{b}};{{d}} \\}",
+							"label": "Intersection au lieu de réunion",
+							"message": "Tu as donné l'intersection : la réunion prend tous les éléments des deux ensembles."
+						},
+						{
+							"answer": "\\{ {{a}};{{c}};{{f}};{{g}};{{h}} \\}",
+							"label": "Éléments communs retirés",
+							"message": "Les éléments communs font aussi partie de la réunion."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Éléments communs à $A$ et $B$ : $A\\cap B=\\{ {{b}};{{d}} \\}$.",
+					"Tous les éléments, écrits une seule fois : $A\\cup B=\\{ {{a}};{{b}};{{c}};{{d}};{{f}};{{g}};{{h}} \\}$."
+				]
+			},
+			"hint": "L'intersection garde les éléments qui sont dans les deux ensembles ; la réunion, ceux qui sont dans l'un ou dans l'autre."
+		},
+		{
+			"statement": "On considère les ensembles $A=\\{ {{a}};{{c}};{{d}};{{f}};{{h}} \\}$ et $B=\\{ {{b}};{{d}};{{g}} \\}$.\n\nÉcris chaque ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$).\n\n$A\\cup B=?$\n\n$A\\cap B=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..4"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+2"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(a)+3"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a)+5"
+				},
+				{
+					"name": "f",
+					"expression": "eval:(a)+7"
+				},
+				{
+					"name": "g",
+					"expression": "eval:(a)+8"
+				},
+				{
+					"name": "h",
+					"expression": "eval:(a)+10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{a}};{{b}};{{c}};{{d}};{{f}};{{g}};{{h}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{d}} \\}",
+							"label": "Intersection au lieu de réunion",
+							"message": "Tu as donné l'intersection : la réunion prend tous les éléments des deux ensembles."
+						},
+						{
+							"answer": "\\{ {{a}};{{b}};{{c}};{{f}};{{g}};{{h}} \\}",
+							"label": "Élément commun retiré",
+							"message": "L'élément commun fait aussi partie de la réunion."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "\\{ {{d}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{a}};{{b}};{{c}};{{d}};{{f}};{{g}};{{h}} \\}",
+							"label": "Réunion au lieu d'intersection",
+							"message": "Tu as donné la réunion : l'intersection ne garde que les éléments communs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les éléments, écrits une seule fois : $A\\cup B=\\{ {{a}};{{b}};{{c}};{{d}};{{f}};{{g}};{{h}} \\}$.",
+					"Un seul élément commun : $A\\cap B=\\{ {{d}} \\}$."
+				]
+			},
+			"hint": "L'intersection garde les éléments qui sont dans les deux ensembles ; la réunion, ceux qui sont dans l'un ou dans l'autre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"d": "6",
+				"f": "8",
+				"g": "9",
+				"h": "11"
+			},
+			"answers": ["\\{3;6\\}", "\\{1;3;4;6;8;9;11\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réunion au lieu d'intersection",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"d": "6",
+				"f": "8",
+				"g": "9",
+				"h": "11"
+			},
+			"answers": ["\\{1;3;4;6;8;9;11\\}", "\\{1;3;4;6;8;9;11\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la réunion : l'intersection ne garde que les éléments communs."
+			}
+		},
+		{
+			"description": "Intersection au lieu de réunion",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"d": "6",
+				"f": "8",
+				"g": "9",
+				"h": "11"
+			},
+			"answers": ["\\{3;6\\}", "\\{3;6\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'intersection : la réunion prend tous les éléments des deux ensembles."
+			}
+		},
+		{
+			"description": "Éléments communs retirés",
+			"variationIndex": 0,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"d": "6",
+				"f": "8",
+				"g": "9",
+				"h": "11"
+			},
+			"answers": ["\\{3;6\\}", "\\{1;4;8;9;11\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les éléments communs font aussi partie de la réunion."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"d": "6",
+				"f": "8",
+				"g": "9",
+				"h": "11"
+			},
+			"answers": ["\\{1;3;4;6;8;9;11\\}", "\\{6\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Intersection au lieu de réunion",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"d": "6",
+				"f": "8",
+				"g": "9",
+				"h": "11"
+			},
+			"answers": ["\\{6\\}", "\\{6\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné l'intersection : la réunion prend tous les éléments des deux ensembles."
+			}
+		},
+		{
+			"description": "Élément commun retiré",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"d": "6",
+				"f": "8",
+				"g": "9",
+				"h": "11"
+			},
+			"answers": ["\\{1;3;4;8;9;11\\}", "\\{6\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "L'élément commun fait aussi partie de la réunion."
+			}
+		},
+		{
+			"description": "Réunion au lieu d'intersection",
+			"variationIndex": 1,
+			"variables": {
+				"a": "1",
+				"b": "3",
+				"c": "4",
+				"d": "6",
+				"f": "8",
+				"g": "9",
+				"h": "11"
+			},
+			"answers": ["\\{1;3;4;6;8;9;11\\}", "\\{1;3;4;6;8;9;11\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la réunion : l'intersection ne garde que les éléments communs."
+			}
+		}
+	]
+}

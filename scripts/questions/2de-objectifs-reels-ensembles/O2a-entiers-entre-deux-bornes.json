@@ -1,0 +1,257 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > appartenance et inclusion",
+		"point": "2-201"
+	},
+	"title": "Écrire la liste des éléments d'un ensemble : cas 1",
+	"description": "Entiers relatifs entre deux bornes, l'une comprise, l'autre exclue.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $E$ l'ensemble des entiers relatifs $n$ tels que ${{a}}\\leqslant n<{{f}}$.\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$).\n\n$E=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(a)+2"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a)+3"
+				},
+				{
+					"name": "f",
+					"expression": "eval:(a)+4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{a}};{{b}};{{c}};{{d}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{a}};{{b}};{{c}};{{d}};{{f}} \\}",
+							"label": "Borne exclue comptée",
+							"message": "La borne de droite est exclue : l'inégalité est stricte."
+						},
+						{
+							"answer": "\\{ {{b}};{{c}};{{d}} \\}",
+							"label": "Borne comprise oubliée",
+							"message": "La borne de gauche est comprise : l'inégalité est large."
+						},
+						{
+							"answer": "\\{ {{b}};{{c}};{{d}};{{f}} \\}",
+							"label": "Bornes échangées",
+							"message": "Tu as échangé les deux bornes : regarde laquelle des deux inégalités est stricte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est compris (inégalité large), ${{f}}$ est exclu (inégalité stricte).",
+					"$E=\\{ {{a}};{{b}};{{c}};{{d}} \\}$."
+				]
+			},
+			"hint": "Regarde chaque inégalité : large, la borne est comprise ; stricte, elle est exclue."
+		},
+		{
+			"statement": "On note $E$ l'ensemble des entiers relatifs $n$ tels que ${{a}}<n\\leqslant {{f}}$.\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$).\n\n$E=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..-1"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(a)+2"
+				},
+				{
+					"name": "d",
+					"expression": "eval:(a)+3"
+				},
+				{
+					"name": "f",
+					"expression": "eval:(a)+4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{b}};{{c}};{{d}};{{f}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{a}};{{b}};{{c}};{{d}};{{f}} \\}",
+							"label": "Borne exclue comptée",
+							"message": "La borne de gauche est exclue : l'inégalité est stricte."
+						},
+						{
+							"answer": "\\{ {{b}};{{c}};{{d}} \\}",
+							"label": "Borne comprise oubliée",
+							"message": "La borne de droite est comprise : l'inégalité est large."
+						},
+						{
+							"answer": "\\{ {{a}};{{b}};{{c}};{{d}} \\}",
+							"label": "Bornes échangées",
+							"message": "Tu as échangé les deux bornes : regarde laquelle des deux inégalités est stricte."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est exclu (inégalité stricte), ${{f}}$ est compris (inégalité large).",
+					"$E=\\{ {{b}};{{c}};{{d}};{{f}} \\}$."
+				]
+			},
+			"hint": "Regarde chaque inégalité : large, la borne est comprise ; stricte, elle est exclue."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "-1",
+				"c": "0",
+				"d": "1",
+				"f": "2"
+			},
+			"answers": ["\\{-2;-1;0;1\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne exclue comptée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "-1",
+				"c": "0",
+				"d": "1",
+				"f": "2"
+			},
+			"answers": ["\\{-2;-1;0;1;2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de droite est exclue : l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "Borne comprise oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "-1",
+				"c": "0",
+				"d": "1",
+				"f": "2"
+			},
+			"answers": ["\\{-1;0;1\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche est comprise : l'inégalité est large."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"b": "-1",
+				"c": "0",
+				"d": "1",
+				"f": "2"
+			},
+			"answers": ["\\{-1;0;1;2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux bornes : regarde laquelle des deux inégalités est stricte."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "-1",
+				"c": "0",
+				"d": "1",
+				"f": "2"
+			},
+			"answers": ["\\{-1;0;1;2\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne exclue comptée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "-1",
+				"c": "0",
+				"d": "1",
+				"f": "2"
+			},
+			"answers": ["\\{-2;-1;0;1;2\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de gauche est exclue : l'inégalité est stricte."
+			}
+		},
+		{
+			"description": "Borne comprise oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "-1",
+				"c": "0",
+				"d": "1",
+				"f": "2"
+			},
+			"answers": ["\\{-1;0;1\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La borne de droite est comprise : l'inégalité est large."
+			}
+		},
+		{
+			"description": "Bornes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "-2",
+				"b": "-1",
+				"c": "0",
+				"d": "1",
+				"f": "2"
+			},
+			"answers": ["\\{-2;-1;0;1\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé les deux bornes : regarde laquelle des deux inégalités est stricte."
+			}
+		}
+	]
+}

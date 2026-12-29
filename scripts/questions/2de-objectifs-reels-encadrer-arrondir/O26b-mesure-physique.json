@@ -1,0 +1,195 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Donner un résultat avec le bon nombre de chiffres significatifs : cas 2",
+	"description": "Grandeur physique calculée à partir de deux mesures.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Une cycliste parcourt ${{if:m==0|23{,}6|{{if:m==1|31{,}7|{{if:m==2|48{,}5|{{if:m==3|56{,}3|37{,}9}}}}}}}}$ km en ${{if:m==0|1{,}3|{{if:m==1|1{,}4|{{if:m==2|2{,}1|{{if:m==3|2{,}4|1{,}6}}}}}}}}$ h.\n\nSa vitesse moyenne, arrondie au nombre de chiffres significatifs adapté, est $?$ km/h.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|18|{{if:m==1|23|{{if:m==2|23|{{if:m==3|23|24}}}}}}}}",
+					"precision": {
+						"type": "significant",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|31|{{if:m==1|44|{{if:m==2|100|{{if:m==3|140|61}}}}}}}}",
+							"label": "Mauvaise opération",
+							"message": "Tu as multiplié : relis l'unité demandée, elle indique une division."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise la distance par la durée : environ ${{if:m==0|18{,}2|{{if:m==1|22{,}6|{{if:m==2|23{,}1|{{if:m==3|23{,}5|23{,}7}}}}}}}}$ km/h.",
+					"La mesure la moins précise a deux chiffres significatifs : $v\\approx {{if:m==0|18|{{if:m==1|23|{{if:m==2|23|{{if:m==3|23|24}}}}}}}}$."
+				]
+			},
+			"hint": "Compte les chiffres significatifs de chaque mesure : le résultat en garde autant que la mesure la moins précise."
+		},
+		{
+			"statement": "Un robinet remplit un seau de ${{if:m==0|12{,}5|{{if:m==1|10{,}4|{{if:m==2|11{,}8|14{,}6}}}}}}$ L en ${{if:m==0|1{,}7|{{if:m==1|2{,}3|{{if:m==2|1{,}4|2{,}6}}}}}}$ min.\n\nSon débit, arrondi au nombre de chiffres significatifs adapté, est $?$ L/min.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|7.4|{{if:m==1|4.5|{{if:m==2|8.4|5.6}}}}}}",
+					"precision": {
+						"type": "significant",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|21|{{if:m==1|24|{{if:m==2|17|38}}}}}}",
+							"label": "Mauvaise opération",
+							"message": "Tu as multiplié : relis l'unité demandée, elle indique une division."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise le volume par la durée : environ ${{if:m==0|7{,}35|{{if:m==1|4{,}52|{{if:m==2|8{,}43|5{,}62}}}}}}$ L/min.",
+					"La mesure la moins précise a deux chiffres significatifs : $D\\approx {{if:m==0|7{,}4|{{if:m==1|4{,}5|{{if:m==2|8{,}4|5{,}6}}}}}}$."
+				]
+			},
+			"hint": "Compte les chiffres significatifs de chaque mesure : le résultat en garde autant que la mesure la moins précise."
+		},
+		{
+			"statement": "Un objet a une masse de ${{if:m==0|24{,}3|{{if:m==1|61{,}5|{{if:m==2|35{,}6|{{if:m==3|18{,}4|52{,}9}}}}}}}}$ g et un volume de ${{if:m==0|8{,}9|{{if:m==1|7{,}8|{{if:m==2|4{,}7|{{if:m==3|6{,}7|6{,}1}}}}}}}}$ cm³.\n\nSa masse volumique, arrondie au nombre de chiffres significatifs adapté, est $?$ g/cm³.",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "0..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:m==0|2.7|{{if:m==1|7.9|{{if:m==2|7.6|{{if:m==3|2.7|8.7}}}}}}}}",
+					"precision": {
+						"type": "significant",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{if:m==0|220|{{if:m==1|480|{{if:m==2|170|{{if:m==3|120|320}}}}}}}}",
+							"label": "Mauvaise opération",
+							"message": "Tu as multiplié : relis l'unité demandée, elle indique une division."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On divise la masse par le volume : environ ${{if:m==0|2{,}73|{{if:m==1|7{,}88|{{if:m==2|7{,}57|{{if:m==3|2{,}75|8{,}67}}}}}}}}$ g/cm³.",
+					"La mesure la moins précise a deux chiffres significatifs : $\\rho\\approx {{if:m==0|2{,}7|{{if:m==1|7{,}9|{{if:m==2|7{,}6|{{if:m==3|2{,}7|8{,}7}}}}}}}}$."
+				]
+			},
+			"hint": "Compte les chiffres significatifs de chaque mesure : le résultat en garde autant que la mesure la moins précise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["18"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 0,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["31"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : relis l'unité demandée, elle indique une division."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["7.4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 1,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["21"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : relis l'unité demandée, elle indique une division."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["2.7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvaise opération",
+			"variationIndex": 2,
+			"variables": {
+				"m": "0"
+			},
+			"answers": ["220"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : relis l'unité demandée, elle indique une division."
+			}
+		}
+	]
+}

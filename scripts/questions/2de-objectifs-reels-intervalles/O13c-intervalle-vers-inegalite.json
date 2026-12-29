@@ -1,0 +1,325 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > intervalles",
+		"point": "2-407"
+	},
+	"title": "Passer d'une inégalité à un intervalle, et inversement : cas 3",
+	"description": "Un intervalle à traduire par une inégalité.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Le réel $x$ appartient à l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$ quand :\n\n```choix\nmelanger: non\n- ${{a}}\\leqslant x\\leqslant {{b}}$\n- ${{a}}\\leqslant x<{{b}}$\n- ${{a}}<x\\leqslant {{b}}$\n- ${{a}}<x<{{b}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..5"
+				},
+				{
+					"name": "l",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(l)"
+				},
+				{
+					"name": "sa",
+					"expression": "0|1"
+				},
+				{
+					"name": "sb",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:2*(1-(sa))+1-(sb)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(sa)+1-(sb)}}",
+							"label": "Borne de gauche",
+							"message": "Regarde le crochet de gauche : tourné vers l'intérieur, la borne est comprise."
+						},
+						{
+							"answer": "{{eval:2*(1-(sa))+(sb)}}",
+							"label": "Borne de droite",
+							"message": "Regarde le crochet de droite : tourné vers l'intérieur, la borne est comprise."
+						},
+						{
+							"answer": "{{eval:2*(sa)+(sb)}}",
+							"label": "Deux bornes",
+							"message": "Tu as échangé crochet ouvert et crochet fermé aux deux bornes."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un crochet tourné vers l'intérieur : borne comprise, inégalité large. Tourné vers l'extérieur : borne exclue, inégalité stricte.",
+					"${{a}}$ est {{if:sa==1|compris|exclu}} et ${{b}}$ est {{if:sb==1|compris|exclu}} : ${{a}}{{if:sa==1|\\leqslant|<}} x{{if:sb==1|\\leqslant|<}} {{b}}$."
+				]
+			},
+			"hint": "Une borne comprise (inégalité large) a un crochet tourné vers l'intérieur de l'intervalle ; une borne exclue, vers l'extérieur."
+		},
+		{
+			"statement": "Le réel $x$ appartient à l'intervalle $\\left{{if:s==1|[|]}}{{a}}\\,;\\,+\\infty\\right[$ quand :\n\n```choix\nmelanger: non\n- $x\\geqslant {{a}}$\n- $x>{{a}}$\n- $x\\leqslant {{a}}$\n- $x<{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-(s)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{s}}",
+							"label": "Borne",
+							"message": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+						},
+						{
+							"answer": "{{eval:3-(s)}}",
+							"label": "Mauvais côté",
+							"message": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+						},
+						{
+							"answer": "{{eval:2+(s)}}",
+							"label": "Côté et borne",
+							"message": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle est à droite de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
+					"$x{{if:s==1|\\geqslant|>}} {{a}}$."
+				]
+			},
+			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
+		},
+		{
+			"statement": "Le réel $x$ appartient à l'intervalle $\\left]-\\infty\\,;\\,{{a}}\\right{{if:s==1|]|[}}$ quand :\n\n```choix\nmelanger: non\n- $x\\geqslant {{a}}$\n- $x>{{a}}$\n- $x\\leqslant {{a}}$\n- $x<{{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-9..9"
+				},
+				{
+					"name": "s",
+					"expression": "0|1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:3-(s)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2+(s)}}",
+							"label": "Borne",
+							"message": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+						},
+						{
+							"answer": "{{eval:1-(s)}}",
+							"label": "Mauvais côté",
+							"message": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+						},
+						{
+							"answer": "{{s}}",
+							"label": "Côté et borne",
+							"message": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'intervalle est à gauche de ${{a}}$, qui est {{if:s==1|compris|exclu}}.",
+					"$x{{if:s==1|\\leqslant|<}} {{a}}$."
+				]
+			},
+			"hint": "Les réels qui conviennent sont-ils à gauche ou à droite de ce nombre ? Ce nombre est-il compris ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"l": "7",
+				"b": "5",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne de gauche",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"l": "7",
+				"b": "5",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le crochet de gauche : tourné vers l'intérieur, la borne est comprise."
+			}
+		},
+		{
+			"description": "Borne de droite",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"l": "7",
+				"b": "5",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le crochet de droite : tourné vers l'intérieur, la borne est comprise."
+			}
+		},
+		{
+			"description": "Deux bornes",
+			"variationIndex": 0,
+			"variables": {
+				"a": "-2",
+				"l": "7",
+				"b": "5",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as échangé crochet ouvert et crochet fermé aux deux bornes."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+			}
+		},
+		{
+			"description": "Côté et borne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde si le nombre écrit est compris : cela décide du sens du crochet."
+			}
+		},
+		{
+			"description": "Mauvais côté",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+			}
+		},
+		{
+			"description": "Côté et borne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"s": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu es du mauvais côté : cherche si les réels qui conviennent sont plus grands ou plus petits que ce nombre."
+			}
+		}
+	]
+}

@@ -1,0 +1,304 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Opérations sur les ensembles",
+		"point": "2-202"
+	},
+	"title": "Reconnaître un ensemble vide : cas 2",
+	"description": "Écrire un ensemble qui peut être vide.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $E$ l'ensemble des entiers relatifs $n$ tels que ${{a}}<n<{{b}}$.\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$) ; l'ensemble vide s'écrit $\\varnothing$.\n\n$E=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{a}};{{b}} \\}",
+							"label": "Bornes comptées",
+							"message": "Les deux inégalités sont strictes : les bornes ne conviennent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ et ${{b}}$ sont deux entiers qui se suivent, et ils sont exclus.",
+					"Aucun entier ne convient : $E=\\varnothing$."
+				]
+			},
+			"hint": "Cherche les éléments un par un. S'il n'y en a aucun, l'ensemble est vide."
+		},
+		{
+			"statement": "On note $E$ l'ensemble des entiers relatifs $n$ tels que ${{a}}<n<{{c}}$.\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$) ; l'ensemble vide s'écrit $\\varnothing$.\n\n$E=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+1"
+				},
+				{
+					"name": "c",
+					"expression": "eval:(a)+2"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{b}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Vide à tort",
+							"message": "Un entier convient : cherche entre les deux bornes."
+						},
+						{
+							"answer": "\\{ {{a}};{{b}};{{c}} \\}",
+							"label": "Bornes comptées",
+							"message": "Les deux inégalités sont strictes : les bornes ne conviennent pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ et ${{c}}$ sont exclus ; entre les deux, il y a ${{b}}$.",
+					"$E=\\{ {{b}} \\}$ : cet ensemble a un élément, il n'est pas vide."
+				]
+			},
+			"hint": "Cherche les éléments un par un. S'il n'y en a aucun, l'ensemble est vide."
+		},
+		{
+			"statement": "On note $E$ l'ensemble des entiers relatifs $n$ tels que ${{a}}\\leqslant n<{{b}}$.\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$) ; l'ensemble vide s'écrit $\\varnothing$.\n\n$E=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..8"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+1"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ {{a}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\varnothing",
+							"label": "Vide à tort",
+							"message": "Une des deux inégalités est large : une borne convient."
+						},
+						{
+							"answer": "\\{ {{a}};{{b}} \\}",
+							"label": "Borne exclue comptée",
+							"message": "Une des deux inégalités est stricte : cette borne ne convient pas."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{a}}$ est compris, ${{b}}$ est exclu, et aucun entier n'est entre les deux.",
+					"$E=\\{ {{a}} \\}$ : cet ensemble a un élément, il n'est pas vide."
+				]
+			},
+			"hint": "Cherche les éléments un par un. S'il n'y en a aucun, l'ensemble est vide."
+		},
+		{
+			"statement": "On note $A$ l'ensemble des diviseurs positifs de ${{n}}$ et $B$ l'ensemble des entiers pairs compris entre $1$ et $10$.\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$) ; l'ensemble vide s'écrit $\\varnothing$.\n\n$A\\cap B=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "3|5"
+				},
+				{
+					"name": "q",
+					"expression": "7|11|13"
+				},
+				{
+					"name": "n",
+					"expression": "eval:(p)*(q)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\varnothing",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{0\\}",
+							"label": "{0} au lieu de l'ensemble vide",
+							"message": "Ton ensemble a un élément, le nombre 0 : il n'est pas vide."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les diviseurs positifs de ${{n}}$ sont $1$, ${{p}}$, ${{q}}$ et ${{n}}$ : ils sont tous impairs.",
+					"Aucun élément commun : $A\\cap B=\\varnothing$."
+				]
+			},
+			"hint": "Cherche les éléments un par un. S'il n'y en a aucun, l'ensemble est vide."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bornes comptées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\{2;3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux inégalités sont strictes : les bornes ne conviennent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["\\{3\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vide à tort",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un entier convient : cherche entre les deux bornes."
+			}
+		},
+		{
+			"description": "Bornes comptées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "3",
+				"c": "4"
+			},
+			"answers": ["\\{2;3;4\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les deux inégalités sont strictes : les bornes ne conviennent pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\{2\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Vide à tort",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des deux inégalités est large : une borne convient."
+			}
+		},
+		{
+			"description": "Borne exclue comptée",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "3"
+			},
+			"answers": ["\\{2;3\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une des deux inégalités est stricte : cette borne ne convient pas."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "7",
+				"n": "21"
+			},
+			"answers": ["\\varnothing"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "{0} au lieu de l'ensemble vide",
+			"variationIndex": 3,
+			"variables": {
+				"p": "3",
+				"q": "7",
+				"n": "21"
+			},
+			"answers": ["\\{0\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton ensemble a un élément, le nombre 0 : il n'est pas vide."
+			}
+		}
+	]
+}

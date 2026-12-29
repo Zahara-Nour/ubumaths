@@ -1,0 +1,118 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > équations et inéquations",
+		"point": "2-246"
+	},
+	"title": "Trouver le centre et le rayon d'un intervalle",
+	"description": "Le milieu des bornes, puis la distance du centre à une borne.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "L'intervalle $\\left[{{eval:(a)-(r)}}\\,;\\,{{eval:(a)+(r)}}\\right]$ a pour centre $?$ et pour rayon $?$.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-6..6"
+				},
+				{
+					"name": "r",
+					"expression": "2..7"
+				}
+			],
+			"conditions": ["a != 0", "a != r", "a != -r"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a)+(r)}}",
+							"label": "Borne au lieu du centre",
+							"message": "Tu as donné une borne : on cherche le milieu."
+						},
+						{
+							"answer": "{{eval:2*(a)}}",
+							"label": "Somme non divisée par 2",
+							"message": "Tu as additionné les bornes : il reste à diviser par deux."
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{r}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2*(r)}}",
+							"label": "Longueur au lieu du rayon",
+							"message": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Centre : $\\dfrac{ {{eval:a-r}}+{{if:a+r<0|({{eval:a+r}})|{{eval:a+r}}}} }{2}={{a}}$.",
+					"Rayon : ${{eval:a+r}}-{{if:a<0|({{a}})|{{a}}}}={{r}}$."
+				]
+			},
+			"hint": "Le centre est le milieu des deux bornes ; le rayon est la distance du centre à une borne."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["2", "3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Borne au lieu du centre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["5", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné une borne : on cherche le milieu."
+			}
+		},
+		{
+			"description": "Somme non divisée par 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["4", "3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les bornes : il reste à diviser par deux."
+			}
+		},
+		{
+			"description": "Longueur au lieu du rayon",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["2", "6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la longueur de l'intervalle : le rayon en est la moitié."
+			}
+		}
+	]
+}

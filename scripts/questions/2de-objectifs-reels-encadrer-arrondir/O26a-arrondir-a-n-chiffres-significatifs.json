@@ -1,0 +1,289 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-254"
+	},
+	"title": "Donner un résultat avec le bon nombre de chiffres significatifs : cas 1",
+	"description": "Arrondir un nombre à n chiffres significatifs.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"options": {
+		"constraints": {
+			"zeros": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		},
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Arrondis ${{eval:(1000*(u)+(g))/10^(6);d}}$ à ${{n}}$ chiffres significatifs.\n\n${{eval:(1000*(u)+(g))/10^(6);d}}\\approx ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2"
+				},
+				{
+					"name": "u",
+					"expression": "12..98"
+				},
+				{
+					"name": "g",
+					"expression": "10..990"
+				},
+				{
+					"name": "h",
+					"expression": "eval:floor((g)/500)"
+				}
+			],
+			"conditions": ["mod(u,10) != 9", "mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((u)+(h))*1000/10^(6);d}}",
+					"precision": {
+						"type": "significant",
+						"digits": 2
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u)+1-(h))*1000/10^(6);d}}",
+							"label": "Mauvais sens",
+							"message": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+						},
+						{
+							"answer": "{{eval:floor(((u)+(h))/10+0.5)*10000/10^(6);d}}",
+							"label": "Zéros comptés",
+							"message": "Les zéros du début ne sont pas des chiffres significatifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les zéros écrits au début ne comptent pas.",
+					"On garde ${{n}}$ chiffres significatifs, en regardant le suivant : ${{eval:(1000*(u)+(g))/10^(6);d}}\\approx {{eval:((u)+(h))*1000/10^(6);d}}$."
+				]
+			},
+			"hint": "Le premier chiffre significatif est le premier chiffre différent de $0$ en partant de la gauche."
+		},
+		{
+			"statement": "Arrondis ${{eval:(1000*(u)+(g))/10^(5);d}}$ à ${{n}}$ chiffres significatifs.\n\n${{eval:(1000*(u)+(g))/10^(5);d}}\\approx ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3"
+				},
+				{
+					"name": "u",
+					"expression": "112..988"
+				},
+				{
+					"name": "g",
+					"expression": "10..990"
+				},
+				{
+					"name": "h",
+					"expression": "eval:floor((g)/500)"
+				}
+			],
+			"conditions": ["mod(u,10) != 9", "mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((u)+(h))*1000/10^(5);d}}",
+					"precision": {
+						"type": "significant",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u)+1-(h))*1000/10^(5);d}}",
+							"label": "Mauvais sens",
+							"message": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Tous les chiffres comptent ici, en partant de la gauche.",
+					"On garde ${{n}}$ chiffres significatifs, en regardant le suivant : ${{eval:(1000*(u)+(g))/10^(5);d}}\\approx {{eval:((u)+(h))*1000/10^(5);d}}$."
+				]
+			},
+			"hint": "Le premier chiffre significatif est le premier chiffre différent de $0$ en partant de la gauche."
+		},
+		{
+			"statement": "Arrondis ${{eval:(1000*(u)+(g))/10^(7);d}}$ à ${{n}}$ chiffres significatifs.\n\n${{eval:(1000*(u)+(g))/10^(7);d}}\\approx ?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "3"
+				},
+				{
+					"name": "u",
+					"expression": "112..988"
+				},
+				{
+					"name": "g",
+					"expression": "10..990"
+				},
+				{
+					"name": "h",
+					"expression": "eval:floor((g)/500)"
+				}
+			],
+			"conditions": ["mod(u,10) != 9", "mod(u,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:((u)+(h))*1000/10^(7);d}}",
+					"precision": {
+						"type": "significant",
+						"digits": 3
+					},
+					"expectedErrors": [
+						{
+							"answer": "{{eval:((u)+1-(h))*1000/10^(7);d}}",
+							"label": "Mauvais sens",
+							"message": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+						},
+						{
+							"answer": "{{eval:floor(((u)+(h))/10+0.5)*10000/10^(7);d}}",
+							"label": "Zéros comptés",
+							"message": "Les zéros du début ne sont pas des chiffres significatifs."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les zéros écrits au début ne comptent pas.",
+					"On garde ${{n}}$ chiffres significatifs, en regardant le suivant : ${{eval:(1000*(u)+(g))/10^(7);d}}\\approx {{eval:((u)+(h))*1000/10^(7);d}}$."
+				]
+			},
+			"hint": "Le premier chiffre significatif est le premier chiffre différent de $0$ en partant de la gauche."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"u": "34",
+				"g": "560",
+				"h": "1"
+			},
+			"answers": ["0.035"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"u": "34",
+				"g": "560",
+				"h": "1"
+			},
+			"answers": ["0.034"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+			}
+		},
+		{
+			"description": "Zéros comptés",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"u": "34",
+				"g": "560",
+				"h": "1"
+			},
+			"answers": ["0.04"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les zéros du début ne sont pas des chiffres significatifs."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"u": "456",
+				"g": "730",
+				"h": "1"
+			},
+			"answers": ["4.57"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 1,
+			"variables": {
+				"n": "3",
+				"u": "456",
+				"g": "730",
+				"h": "1"
+			},
+			"answers": ["4.56"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"u": "235",
+				"g": "470",
+				"h": "0"
+			},
+			"answers": ["0.0235"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Mauvais sens",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"u": "235",
+				"g": "470",
+				"h": "0"
+			},
+			"answers": ["0.0236"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Regarde le chiffre qui suit le rang demandé : à partir de cinq, on arrondit au-dessus ; sinon, on garde."
+			}
+		},
+		{
+			"description": "Zéros comptés",
+			"variationIndex": 2,
+			"variables": {
+				"n": "3",
+				"u": "235",
+				"g": "470",
+				"h": "0"
+			},
+			"answers": ["0.024"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les zéros du début ne sont pas des chiffres significatifs."
+			}
+		}
+	]
+}

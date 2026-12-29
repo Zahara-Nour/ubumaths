@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-503"
+	},
+	"title": "Dire si un résultat est vraisemblable : cas 1",
+	"description": "Trouver le calcul dont le résultat est faux.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Un seul de ces résultats est faux. Lequel ?\n\n```choix\n- $4{,}{{a}}\\times 0{,}5{{b}}={{eval:(40+(a))*(50+(b))/100;d}}$\n- $2{,}{{b}}\\times 31={{eval:(20+(b))*31/10;d}}$\n- $0{,}{{a}}\\times 52={{eval:(a)*52/10;d}}$\n- $19\\times 3{,}{{b}}={{eval:19*(30+(b))/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2|3|4|6|7|8"
+				},
+				{
+					"name": "b",
+					"expression": "1..4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le premier facteur est proche de $4$ ou $5$, le second de $0{,}5$ : le produit est proche de $2$, pas de $20$.",
+					"Le résultat juste est ${{eval:(40+(a))*(50+(b))/1000;d}}$. Les trois autres ont le bon ordre de grandeur."
+				]
+			},
+			"hint": "Calcule de tête un ordre de grandeur de chaque résultat, et compare."
+		},
+		{
+			"statement": "Un seul de ces résultats est faux. Lequel ?\n\n```choix\n- $\\dfrac{ {{eval:24*(a)}} }{ 0{,}{{a}} }=24$\n- $\\dfrac{ {{eval:12*(b)}} }{ {{b}} }=12$\n- $\\dfrac{ {{eval:31*(b)/10;d}} }{ {{b}} }=3{,}1$\n- $\\dfrac{ {{a}} }{ 0{,}1 }={{eval:10*(a)}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				},
+				{
+					"name": "b",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0",
+					"expectedErrors": [
+						{
+							"answer": "1",
+							"label": "Choix 2",
+							"message": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+						},
+						{
+							"answer": "2",
+							"label": "Choix 3",
+							"message": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+						},
+						{
+							"answer": "3",
+							"label": "Choix 4",
+							"message": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Diviser par un nombre plus petit que $1$ donne un résultat plus grand que le nombre de départ : $24$ est impossible.",
+					"Le résultat juste est $240$. Les trois autres ont le bon ordre de grandeur."
+				]
+			},
+			"hint": "Calcule de tête un ordre de grandeur de chaque résultat, et compare."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "8",
+				"b": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Choix 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+			}
+		},
+		{
+			"description": "Choix 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+			}
+		},
+		{
+			"description": "Choix 4",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie avec un ordre de grandeur : ce résultat-là convient."
+			}
+		}
+	]
+}

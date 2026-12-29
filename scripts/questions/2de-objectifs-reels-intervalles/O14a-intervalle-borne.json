@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > intervalles",
+		"point": "2-251"
+	},
+	"title": "Représenter un intervalle sur une droite graduée : cas 1",
+	"description": "Intervalle borné.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Représente sur la droite graduée l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: {{if:sa==1|[|]}}{{a}}, {{b}}{{if:sb==1|]|[}}\n```",
+			"variables": [
+				{
+					"name": "a0",
+					"expression": "0..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(a0)-5"
+				},
+				{
+					"name": "l",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(l)"
+				},
+				{
+					"name": "sa",
+					"expression": "0|1"
+				},
+				{
+					"name": "sb",
+					"expression": "0|1"
+				}
+			],
+			"conditions": ["b <= 5"],
+			"correction": {
+				"steps": [
+					"${{a}}$ est {{if:sa==1|compris|exclu}}, ${{b}}$ est {{if:sb==1|compris|exclu}}.",
+					"On obtient l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$ : tous les réels entre ${{a}}$ et ${{b}}$."
+				]
+			},
+			"hint": "Place chaque borne, puis choisis le sens de son crochet : vers l'intérieur si elle est comprise, vers l'extérieur sinon."
+		},
+		{
+			"statement": "Représente sur la droite graduée l'ensemble des réels $x$ tels que ${{a}}{{if:sa==1|\\leqslant|<}} x{{if:sb==1|\\leqslant|<}} {{b}}$.\n\n```line\nstart: -6\nend: 6\nstep: 1\nrepresenter: {{if:sa==1|[|]}}{{a}}, {{b}}{{if:sb==1|]|[}}\n```",
+			"variables": [
+				{
+					"name": "a0",
+					"expression": "0..7"
+				},
+				{
+					"name": "a",
+					"expression": "eval:(a0)-5"
+				},
+				{
+					"name": "l",
+					"expression": "2..6"
+				},
+				{
+					"name": "b",
+					"expression": "eval:(a)+(l)"
+				},
+				{
+					"name": "sa",
+					"expression": "0|1"
+				},
+				{
+					"name": "sb",
+					"expression": "0|1"
+				}
+			],
+			"conditions": ["b <= 5"],
+			"correction": {
+				"steps": [
+					"${{a}}$ est {{if:sa==1|compris|exclu}}, ${{b}}$ est {{if:sb==1|compris|exclu}}.",
+					"On obtient l'intervalle $\\left{{if:sa==1|[|]}}{{a}}\\,;\\,{{b}}\\right{{if:sb==1|]|[}}$ : tous les réels entre ${{a}}$ et ${{b}}$."
+				]
+			},
+			"hint": "Place chaque borne, puis choisis le sens de son crochet : vers l'intérieur si elle est comprise, vers l'extérieur sinon."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "4",
+				"a": "-1",
+				"l": "4",
+				"b": "3",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["]-1 ; 3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "crochets inversés",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "4",
+				"a": "-1",
+				"l": "4",
+				"b": "3",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["[-1 ; 3["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un crochet faux",
+			"variationIndex": 0,
+			"variables": {
+				"a0": "4",
+				"a": "-1",
+				"l": "4",
+				"b": "3",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["[-1 ; 3]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "4",
+				"a": "-1",
+				"l": "4",
+				"b": "3",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["]-1 ; 3]"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "crochets inversés",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "4",
+				"a": "-1",
+				"l": "4",
+				"b": "3",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["[-1 ; 3["],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "un crochet faux",
+			"variationIndex": 1,
+			"variables": {
+				"a0": "4",
+				"a": "-1",
+				"l": "4",
+				"b": "3",
+				"sa": "0",
+				"sb": "1"
+			},
+			"answers": ["[-1 ; 3]"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

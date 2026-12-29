@@ -1,0 +1,249 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > appartenance et inclusion",
+		"point": "2-201"
+	},
+	"title": "Écrire la liste des éléments d'un ensemble : cas 3",
+	"description": "Multiples d'un entier inférieurs à un nombre.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "On note $M$ l'ensemble des entiers naturels multiples de ${{k}}$ et strictement inférieurs à ${{m}}$.\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$).\n\n$M=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:2*(k)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:3*(k)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:4*(k)"
+				},
+				{
+					"name": "m",
+					"expression": "eval:5*(k)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0;{{k}};{{a}};{{b}};{{c}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{k}};{{a}};{{b}};{{c}} \\}",
+							"label": "0 oublié",
+							"message": "0 est un multiple de tous les entiers."
+						},
+						{
+							"answer": "\\{ 0;{{k}};{{a}};{{b}};{{c}};{{m}} \\}",
+							"label": "Borne comptée",
+							"message": "On veut les multiples strictement inférieurs au nombre donné : lui-même ne convient pas."
+						},
+						{
+							"answer": "\\{ {{k}};{{a}};{{b}};{{c}};{{m}} \\}",
+							"label": "0 oublié et borne comptée",
+							"message": "Vérifie le premier et le dernier élément de ta liste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0\\times{{k}}=0$, puis ${{k}}$, ${{a}}$, ${{b}}$, ${{c}}$ ; le suivant, ${{m}}$, n'est pas strictement inférieur à ${{m}}$.",
+					"$M=\\{ 0;{{k}};{{a}};{{b}};{{c}} \\}$."
+				]
+			},
+			"hint": "Les multiples s'obtiennent en multipliant par 0, 1, 2, 3… Arrête-toi à la borne, en regardant si elle est comprise."
+		},
+		{
+			"statement": "On note $M$ l'ensemble des entiers naturels multiples de ${{k}}$ et inférieurs ou égaux à ${{c}}$.\n\nÉcris cet ensemble entre accolades, en séparant les éléments par des points-virgules (par exemple $\\{1;3;5\\}$).\n\n$M=?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "3..9"
+				},
+				{
+					"name": "a",
+					"expression": "eval:2*(k)"
+				},
+				{
+					"name": "b",
+					"expression": "eval:3*(k)"
+				},
+				{
+					"name": "c",
+					"expression": "eval:4*(k)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\{ 0;{{k}};{{a}};{{b}};{{c}} \\}",
+					"answerKind": "intervalles",
+					"expectedErrors": [
+						{
+							"answer": "\\{ {{k}};{{a}};{{b}};{{c}} \\}",
+							"label": "0 oublié",
+							"message": "0 est un multiple de tous les entiers."
+						},
+						{
+							"answer": "\\{ 0;{{k}};{{a}};{{b}} \\}",
+							"label": "Borne oubliée",
+							"message": "Le nombre donné convient aussi : on veut les multiples inférieurs ou égaux."
+						},
+						{
+							"answer": "\\{ {{k}};{{a}};{{b}} \\}",
+							"label": "0 et borne oubliés",
+							"message": "Vérifie le premier et le dernier élément de ta liste."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$0\\times{{k}}=0$, puis ${{k}}$, ${{a}}$, ${{b}}$ et ${{c}}$, qui est compris.",
+					"$M=\\{ 0;{{k}};{{a}};{{b}};{{c}} \\}$."
+				]
+			},
+			"hint": "Les multiples s'obtiennent en multipliant par 0, 1, 2, 3… Arrête-toi à la borne, en regardant si elle est comprise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "8",
+				"b": "12",
+				"c": "16",
+				"m": "20"
+			},
+			"answers": ["\\{0;4;8;12;16\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 oublié",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "8",
+				"b": "12",
+				"c": "16",
+				"m": "20"
+			},
+			"answers": ["\\{4;8;12;16\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 est un multiple de tous les entiers."
+			}
+		},
+		{
+			"description": "Borne comptée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "8",
+				"b": "12",
+				"c": "16",
+				"m": "20"
+			},
+			"answers": ["\\{0;4;8;12;16;20\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On veut les multiples strictement inférieurs au nombre donné : lui-même ne convient pas."
+			}
+		},
+		{
+			"description": "0 oublié et borne comptée",
+			"variationIndex": 0,
+			"variables": {
+				"k": "4",
+				"a": "8",
+				"b": "12",
+				"c": "16",
+				"m": "20"
+			},
+			"answers": ["\\{4;8;12;16;20\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le premier et le dernier élément de ta liste."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "8",
+				"b": "12",
+				"c": "16"
+			},
+			"answers": ["\\{0;4;8;12;16\\}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0 oublié",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "8",
+				"b": "12",
+				"c": "16"
+			},
+			"answers": ["\\{4;8;12;16\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "0 est un multiple de tous les entiers."
+			}
+		},
+		{
+			"description": "Borne oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "8",
+				"b": "12",
+				"c": "16"
+			},
+			"answers": ["\\{0;4;8;12\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le nombre donné convient aussi : on veut les multiples inférieurs ou égaux."
+			}
+		},
+		{
+			"description": "0 et borne oubliés",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4",
+				"a": "8",
+				"b": "12",
+				"c": "16"
+			},
+			"answers": ["\\{4;8;12\\}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le premier et le dernier élément de ta liste."
+			}
+		}
+	]
+}

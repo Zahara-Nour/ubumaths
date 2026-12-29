@@ -1,0 +1,457 @@
+{
+	"rangement": {
+		"noeud": "Nombres et calculs > Décimaux : numération > arrondis et ordres de grandeur",
+		"point": "2-503"
+	},
+	"title": "Dire si un résultat est vraisemblable : cas 2",
+	"description": "Choisir la valeur vraisemblable d'une grandeur.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La hauteur d'une porte est environ :\n\n```choix\nmelanger: non\n- $0{,}02~\\unit{m}$\n- $0{,}2~\\unit{m}$\n- $2~\\unit{m}$\n- $20~\\unit{m}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Beaucoup trop petit",
+							"message": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "1",
+							"label": "Trop petit",
+							"message": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une porte est un peu plus haute qu'une personne.",
+					"Sa hauteur est environ $2$ m."
+				]
+			},
+			"hint": "Compare avec une grandeur que tu connais bien, comme ta taille, ta masse ou une distance de tous les jours."
+		},
+		{
+			"statement": "La masse d'une voiture est environ :\n\n```choix\nmelanger: non\n- $12~\\unit{kg}$\n- $120~\\unit{kg}$\n- $1\\,200~\\unit{kg}$\n- $12\\,000~\\unit{kg}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Beaucoup trop petit",
+							"message": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "1",
+							"label": "Trop petit",
+							"message": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une voiture est bien plus lourde qu'une personne, et moins qu'un camion chargé.",
+					"Sa masse est environ $1\\,200$ kg."
+				]
+			},
+			"hint": "Compare avec une grandeur que tu connais bien, comme ta taille, ta masse ou une distance de tous les jours."
+		},
+		{
+			"statement": "La vitesse d'une personne qui marche est environ :\n\n```choix\nmelanger: non\n- $0{,}05~\\unit{km/h}$\n- $0{,}5~\\unit{km/h}$\n- $5~\\unit{km/h}$\n- $50~\\unit{km/h}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Beaucoup trop petit",
+							"message": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "1",
+							"label": "Trop petit",
+							"message": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En une heure, on parcourt quelques kilomètres à pied.",
+					"La vitesse est environ $5$ km/h."
+				]
+			},
+			"hint": "Compare avec une grandeur que tu connais bien, comme ta taille, ta masse ou une distance de tous les jours."
+		},
+		{
+			"statement": "La distance de Paris à Marseille est environ :\n\n```choix\nmelanger: non\n- $8~\\unit{km}$\n- $80~\\unit{km}$\n- $800~\\unit{km}$\n- $8\\,000~\\unit{km}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Beaucoup trop petit",
+							"message": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "1",
+							"label": "Trop petit",
+							"message": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En train à grande vitesse, il faut environ trois heures, à près de $300$ km/h.",
+					"La distance est environ $800$ km."
+				]
+			},
+			"hint": "Compare avec une grandeur que tu connais bien, comme ta taille, ta masse ou une distance de tous les jours."
+		},
+		{
+			"statement": "La contenance d'un verre d'eau est environ :\n\n```choix\nmelanger: non\n- $0{,}2~\\unit{cL}$\n- $2~\\unit{cL}$\n- $20~\\unit{cL}$\n- $200~\\unit{cL}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Beaucoup trop petit",
+							"message": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "1",
+							"label": "Trop petit",
+							"message": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une bouteille de $1$ L, soit $100$ cL, remplit environ cinq verres.",
+					"La contenance est environ $20$ cL."
+				]
+			},
+			"hint": "Compare avec une grandeur que tu connais bien, comme ta taille, ta masse ou une distance de tous les jours."
+		},
+		{
+			"statement": "L'épaisseur d'une feuille de papier est environ :\n\n```choix\nmelanger: non\n- $0{,}001~\\unit{mm}$\n- $0{,}01~\\unit{mm}$\n- $0{,}1~\\unit{mm}$\n- $1~\\unit{mm}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "2",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"label": "Beaucoup trop petit",
+							"message": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "1",
+							"label": "Trop petit",
+							"message": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+						},
+						{
+							"answer": "3",
+							"label": "Trop grand",
+							"message": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un paquet de $500$ feuilles mesure environ $5$ cm, soit $50$ mm.",
+					"$50\\div500=0{,}1$ : une feuille a une épaisseur d'environ $0{,}1$ mm."
+				]
+			},
+			"hint": "Compare avec une grandeur que tu connais bien, comme ta taille, ta masse ou une distance de tous les jours."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Beaucoup trop petit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Beaucoup trop petit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Beaucoup trop petit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Beaucoup trop petit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Beaucoup trop petit",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Beaucoup trop petit",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est beaucoup trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop petit",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop petit : compare avec un objet ou une situation que tu connais."
+			}
+		},
+		{
+			"description": "Trop grand",
+			"variationIndex": 5,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est trop grand : compare avec un objet ou une situation que tu connais."
+			}
+		}
+	]
+}

@@ -1,0 +1,309 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Fonction valeur absolue > définition et distance",
+		"point": "2-245"
+	},
+	"title": "Calculer une valeur absolue : cas 2",
+	"description": "Une racine carrée ou π entre les barres ; valeur exacte.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La valeur exacte de $\\lvert \\sqrt{ {{n}} }-{{k}}\\rvert$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "2|3|5|6|7"
+				},
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["k*k > n"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}-\\sqrt{ {{n}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\sqrt{ {{n}} }-{{k}}",
+							"label": "Signe non étudié",
+							"message": "Ton résultat est négatif : une valeur absolue ne l'est jamais."
+						},
+						{
+							"answer": "\\sqrt{ {{n}} }+{{k}}",
+							"label": "Moins changé en plus",
+							"message": "On ne change pas le moins en plus au milieu : on prend l'opposé de toute la différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}<{{eval:k^2}}$, donc $\\sqrt{ {{n}} }<{{k}}$ : la différence est négative.",
+					"On prend son opposé : ${{k}}-\\sqrt{ {{n}} }$."
+				]
+			},
+			"hint": "Cherche le signe de la différence à l'aide d'une valeur approchée. Si elle est négative, prends son opposé."
+		},
+		{
+			"statement": "La valeur exacte de $\\lvert {{k}}-\\sqrt{ {{n}} }\\rvert$ est $?$.",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "5|6|7|10|11|13"
+				},
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": ["k*k < n"],
+			"blanks": [
+				{
+					"expectedAnswer": "\\sqrt{ {{n}} }-{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}-\\sqrt{ {{n}} }",
+							"label": "Signe non étudié",
+							"message": "Ton résultat est négatif : une valeur absolue ne l'est jamais."
+						},
+						{
+							"answer": "\\sqrt{ {{n}} }+{{k}}",
+							"label": "Moins changé en plus",
+							"message": "On ne change pas le moins en plus au milieu : on prend l'opposé de toute la différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{n}}>{{eval:k^2}}$, donc $\\sqrt{ {{n}} }>{{k}}$ : la différence est négative.",
+					"On prend son opposé : $\\sqrt{ {{n}} }-{{k}}$."
+				]
+			},
+			"hint": "Cherche le signe de la différence à l'aide d'une valeur approchée. Si elle est négative, prends son opposé."
+		},
+		{
+			"statement": "La valeur exacte de $\\lvert \\pi-{{k}}\\rvert$ est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{k}}-\\pi",
+					"expectedErrors": [
+						{
+							"answer": "\\pi-{{k}}",
+							"label": "Signe non étudié",
+							"message": "Ton résultat est négatif : une valeur absolue ne l'est jamais."
+						},
+						{
+							"answer": "\\pi+{{k}}",
+							"label": "Moins changé en plus",
+							"message": "On ne change pas le moins en plus au milieu : on prend l'opposé de toute la différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\pi\\approx3{,}14$, donc $\\pi<{{k}}$ : la différence est négative.",
+					"On prend son opposé : ${{k}}-\\pi$."
+				]
+			},
+			"hint": "Cherche le signe de la différence à l'aide d'une valeur approchée. Si elle est négative, prends son opposé."
+		},
+		{
+			"statement": "La valeur exacte de $\\lvert {{k}}-\\pi\\rvert$ est $?$.",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\pi-{{k}}",
+					"expectedErrors": [
+						{
+							"answer": "{{k}}-\\pi",
+							"label": "Signe non étudié",
+							"message": "Ton résultat est négatif : une valeur absolue ne l'est jamais."
+						},
+						{
+							"answer": "\\pi+{{k}}",
+							"label": "Moins changé en plus",
+							"message": "On ne change pas le moins en plus au milieu : on prend l'opposé de toute la différence."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\pi\\approx3{,}14$, donc $\\pi>{{k}}$ : la différence est négative.",
+					"On prend son opposé : $\\pi-{{k}}$."
+				]
+			},
+			"hint": "Cherche le signe de la différence à l'aide d'une valeur approchée. Si elle est négative, prends son opposé."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "2"
+			},
+			"answers": ["2-\\sqrt{2}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe non étudié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "2"
+			},
+			"answers": ["\\sqrt{2}-2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est négatif : une valeur absolue ne l'est jamais."
+			}
+		},
+		{
+			"description": "Moins changé en plus",
+			"variationIndex": 0,
+			"variables": {
+				"n": "2",
+				"k": "2"
+			},
+			"answers": ["\\sqrt{2}+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne change pas le moins en plus au milieu : on prend l'opposé de toute la différence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"k": "2"
+			},
+			"answers": ["\\sqrt{5}-2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe non étudié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"k": "2"
+			},
+			"answers": ["2-\\sqrt{5}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est négatif : une valeur absolue ne l'est jamais."
+			}
+		},
+		{
+			"description": "Moins changé en plus",
+			"variationIndex": 1,
+			"variables": {
+				"n": "5",
+				"k": "2"
+			},
+			"answers": ["\\sqrt{5}+2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne change pas le moins en plus au milieu : on prend l'opposé de toute la différence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["4-\\pi"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe non étudié",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\pi-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est négatif : une valeur absolue ne l'est jamais."
+			}
+		},
+		{
+			"description": "Moins changé en plus",
+			"variationIndex": 2,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["\\pi+4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne change pas le moins en plus au milieu : on prend l'opposé de toute la différence."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\pi-3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Signe non étudié",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3-\\pi"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton résultat est négatif : une valeur absolue ne l'est jamais."
+			}
+		},
+		{
+			"description": "Moins changé en plus",
+			"variationIndex": 3,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["\\pi+3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "On ne change pas le moins en plus au milieu : on prend l'opposé de toute la différence."
+			}
+		}
+	]
+}

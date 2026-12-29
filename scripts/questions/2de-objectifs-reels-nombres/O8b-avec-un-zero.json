@@ -1,0 +1,205 @@
+{
+	"rangement": {
+		"noeud": "Ensembles > Ensembles de nombres > ℕ, ℤ, 𝔻, ℚ, ℝ",
+		"point": "2-248"
+	},
+	"title": "Écrire un nombre décimal sous la forme d'une fraction irréductible : cas 2",
+	"description": "Deux ou trois chiffres après la virgule, avec un zéro.",
+	"grades": ["2"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "Écris $0{,}0{{c}}{{d}}$ sous la forme d'une fraction irréductible.\n\n$0{,}0{{c}}{{d}}=?$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2|4|5|6|8"
+				},
+				{
+					"name": "n",
+					"expression": "eval:10*(c)+(d)"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(n,1000)"
+				},
+				{
+					"name": "p",
+					"expression": "eval:(n)/(g)"
+				},
+				{
+					"name": "q",
+					"expression": "eval:1000/(g)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{p}} }{ {{q}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{n}} }{100}",
+							"label": "Zéro oublié",
+							"message": "Compte tous les chiffres après la virgule, le zéro compris."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a trois chiffres après la virgule, ce sont des millièmes : $0{,}0{{c}}{{d}}=\\dfrac{ {{n}} }{1000}$.",
+					"On simplifie par ${{g}}$ : $\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Lis le nombre : combien de dixièmes, de centièmes ou de millièmes ? Écris la fraction, puis simplifie-la."
+		},
+		{
+			"statement": "Écris ${{a}}{,}0{{d}}$ sous la forme d'une fraction irréductible.\n\n${{a}}{,}0{{d}}=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "d",
+					"expression": "2|4|5|6|8"
+				},
+				{
+					"name": "n",
+					"expression": "eval:100*(a)+(d)"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(n,100)"
+				},
+				{
+					"name": "p",
+					"expression": "eval:(n)/(g)"
+				},
+				{
+					"name": "q",
+					"expression": "eval:100/(g)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{p}} }{ {{q}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:10*(a)+(d)}} }{10}",
+							"label": "Zéro oublié",
+							"message": "Compte tous les chiffres après la virgule, le zéro compris."
+						},
+						{
+							"answer": "\\frac{ {{d}} }{100}",
+							"label": "Partie entière oubliée",
+							"message": "Tu as gardé seulement les chiffres après la virgule."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il y a deux chiffres après la virgule, ce sont des centièmes : ${{a}}{,}0{{d}}=\\dfrac{ {{n}} }{100}$.",
+					"On simplifie par ${{g}}$ : $\\dfrac{ {{p}} }{ {{q}} }$."
+				]
+			},
+			"hint": "Lis le nombre : combien de dixièmes, de centièmes ou de millièmes ? Écris la fraction, puis simplifie-la."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "juste",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7",
+				"d": "5",
+				"n": "75",
+				"g": "25",
+				"p": "3",
+				"q": "40"
+			},
+			"answers": ["\\frac{3}{40}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 0,
+			"variables": {
+				"c": "7",
+				"d": "5",
+				"n": "75",
+				"g": "25",
+				"p": "3",
+				"q": "40"
+			},
+			"answers": ["\\frac{75}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte tous les chiffres après la virgule, le zéro compris."
+			}
+		},
+		{
+			"description": "juste",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "4",
+				"n": "304",
+				"g": "4",
+				"p": "76",
+				"q": "25"
+			},
+			"answers": ["\\frac{76}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Zéro oublié",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "4",
+				"n": "304",
+				"g": "4",
+				"p": "76",
+				"q": "25"
+			},
+			"answers": ["\\frac{34}{10}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Compte tous les chiffres après la virgule, le zéro compris."
+			}
+		},
+		{
+			"description": "Partie entière oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"d": "4",
+				"n": "304",
+				"g": "4",
+				"p": "76",
+				"q": "25"
+			},
+			"answers": ["\\frac{4}{100}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as gardé seulement les chiffres après la virgule."
+			}
+		}
+	]
+}
