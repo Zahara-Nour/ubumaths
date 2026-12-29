@@ -10,11 +10,15 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étape 1 finie (35 objectifs, validés par David le 2026-12-29) ; étape 2 en cours.
-- **Prochaine action** : étape 2, paquets groupe par groupe ; Puissances, Racines carrées, Fractions et quotients, Développer et factoriser, Formules validés ; Python proposé, dernier groupe. Puis étape 3 (modèles à écrire).
-- **En attente de David** : la validation des paquets, un groupe par message.
+- **État** : étapes 1 et 2 finies : 35 objectifs et leurs paquets, six groupes, tous validés par David le 2026-12-29.
+  Aucun modèle écrit.
+- **Prochaine action** : étape 3, écrire les 96 modèles neufs, un dossier par groupe
+  (`scripts/questions/2de-objectifs-calcul-algebrique-<groupe>/`, fichiers `O<n><lettre>-<sujet>.json`), Puissances (21)
+  d'abord ; lire avant `docs/pratiques/couvrir-un-niveau.md` § 5 à 8 et `enonces-redaction.md`.
+- **En attente de David** : rien.
 - **Pièges** : `(a + b + c)²`, `(a + b)³` et la première puissance qui dépasse un seuil sont des approfondissements :
-  jamais des objectifs.
+  jamais des objectifs. Aucun modèle publié ne se découpe ni ne se modifie. Le modèle neuf « quotient de deux racines »
+  (n° 9) va dans les deux paquets. `bfbd40fc` (n° 31) est classé en 3e seulement : pris avec l'accord de David.
 - **Worktree / branche** : `../ubumaths-wt-objectifs-2de-calcul-algebrique`, `feat/objectifs-2de-calcul-algebrique`.
 
 Démarche : skill `/objectifs-chapitre`. Pilote : [second degré de 1re spé](objectifs-chapitre-progress.md).
@@ -222,7 +226,7 @@ sur (a + b + c)²).
 
 Dans aucun paquet : `304f7238` (somme d'inverses, au-delà des « cas simples » du programme).
 
-**Variables en Python : PROPOSÉ, à valider.** 10 modèles à créer (96 en tout pour le chapitre).
+**Variables en Python : validé par David le 2026-12-29.** 10 modèles à créer (96 en tout pour le chapitre).
 
 32. Type d'une variable
     - M'entraîner : `b7785962`, `b3db9b3c`.
