@@ -148,3 +148,28 @@ Dans aucun paquet : `fab2680b` (mêle trois objectifs), `2158a2fc` (déjà couve
     - Me tester, à créer : 6/√3, avec simplification ; 5/(2√3). 1/(√5 − 2) reste dans « M'entraîner » seulement.
 
 Dans aucun paquet : `9408c663` (carte de cours), `efd6bdb4` (démonstration).
+
+**Fractions et quotients : PROPOSÉ, à valider.** 16 modèles à créer.
+
+15. Additionner et soustraire
+    - M'entraîner : `aece0612`.
+    - Me tester, à créer : 5/6 − 3/4 ; 2 − 5/7 (un entier et une fraction).
+16. Multiplier et diviser
+    - M'entraîner : `3e4a8f6c`, `7b4a0268`.
+    - Me tester, à créer : produit à simplifier (14/15 × 25/21) ; quotient de deux fractions ; quotient avec un entier
+      (3/4 ÷ 5, 6 ÷ 2/5).
+17. Priorités
+    - M'entraîner : `a5f9a809`.
+    - Me tester, à créer : 1/2 − 3/4 × 2/5 ; (1/2 + 1/3) ÷ 5/4 ; fraction à étages.
+18. Deux écritures d'un même quotient
+    - M'entraîner : `36a37542`, `29b31405`.
+    - Me tester, à créer, « Coche les écritures égales à … » : 3x/4 ; −x/5 (place du signe) ; quotient à étages.
+19. Un seul quotient
+    - M'entraîner : `f3665dda`, `d7064d62`, `33d8874a`.
+    - Me tester, à créer : 3 + 2/(x + 1) ; 3/x − 2/(x + 1) ; (2/x) ÷ (6/x²).
+20. Problème avec des fractions
+    - M'entraîner : `502e4f97`, `46b95c39`.
+    - Me tester, à créer, dans d'autres situations : deux parts du même tout ; une part de ce qui reste.
+
+Dans aucun paquet : `3614ae45` (carte de cours) ; `9882dc64` (entier + fraction plus petite que 1, encadrement : c'est
+l'objet du chapitre « nombres réels »).
