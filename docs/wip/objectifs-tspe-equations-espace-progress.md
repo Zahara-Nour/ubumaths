@@ -10,7 +10,7 @@ status: en cours
 
 - **État** : liste de 28 objectifs validée.
 - **Prochaine action** : étape 2, les paquets groupe par groupe.
-- **En attente de David** : la validation des paquets du groupe 2 (plans).
+- **En attente de David** : la validation des paquets du groupe 3 (systèmes).
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
@@ -111,7 +111,7 @@ servent qu'en Tle spé, dans ce chapitre.
 `33be404b` a deux variations sur cinq qui relèvent de l'objectif 2 ; il n'est pas découpé. `0003deae` (vecteur directeur
 de (AB)) n'est dans aucun paquet. `bc200726` attend l'objectif 10.
 
-**Plans et équations cartésiennes : proposé le 2026-12-29, à valider.** 15 modèles à créer.
+**Plans et équations cartésiennes : validé par David le 2026-12-29.** 15 modèles à créer.
 
 5. Donner un vecteur normal
    - M'entraîner : `91c7b083`.
@@ -138,3 +138,22 @@ de (AB)) n'est dans aucun paquet. `bc200726` attend l'objectif 10.
 
 `d192da3e` n'est dans aucun paquet : deux de ses huit variations sont des approfondissements (trouver un vecteur normal) et
 servent à « Pour aller plus loin ». `8767110f` : partagé avec le chapitre du produit scalaire.
+
+**Systèmes d'équations : proposé le 2026-12-29, à valider.** 9 modèles à créer. Aucun modèle guidé neuf : chaque objectif a
+déjà le sien.
+
+11. Écrire le système qui traduit un problème
+    - M'entraîner : `12effd34`.
+    - Me tester, à créer, même question partout (« Quel système traduit ce problème ? ») : coordonnées d'un vecteur dans une
+      base ; point d'un plan défini par trois points ; intersection de deux droites, avec deux paramètres différents.
+12. Trois vecteurs, base ou non
+    - M'entraîner : `68b13d33`.
+    - Me tester, à créer : un modèle à trois choix (une base ; non, deux des vecteurs sont colinéaires ; non, ils sont
+      coplanaires sans que deux soient colinéaires).
+13. Coordonnées d'un vecteur dans une base
+    - M'entraîner : `0027cea7`.
+    - Me tester, à créer : système qui se résout de proche en proche ; système où il faut combiner deux équations.
+14. Interpréter les solutions d'un système
+    - M'entraîner : `833cf1f1`.
+    - Me tester, à créer, même question partout (« Que peut-on en déduire ? ») : une droite et un plan ; deux droites ; deux
+      plans. Les solutions sont données, l'élève ne les cherche pas.
