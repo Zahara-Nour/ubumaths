@@ -8,13 +8,13 @@ status: en cours
 
 ## Reprendre ici
 
-- **État** : 56 brouillons en prod, rangés et tagués (#4803, #4806 ; migration appliquée le 2026-12-29).
-- **Prochaine action** : après la relecture, simuler `publier-lot.ts` sur les cinq dossiers, puis David publie.
-- **En attente de David** : relire les 56 brouillons (adresses en fin de journal).
+- **État** : 56 brouillons relus et validés par David (2026-12-29) ; fichier des 28 objectifs écrit.
+- **Prochaine action** : modèles publiés → simuler `creer-objectifs-chapitre.ts` (0 refus attendu), David l'écrit, puis retrait des 6 séries.
+- **En attente de David** : publier les cinq lots (`publier-lot.ts --publier`), puis écrire les objectifs.
 - **Pièges** : l'intersection de deux plans, le vecteur orthogonal à deux vecteurs et les sphères sont des
   approfondissements, jamais des objectifs. `dcabc409`, `8767110f`, `4f056eb3`, `aaa16821`, `d6eebe08` servent aussi au
   chapitre du produit scalaire : ne pas les découper sur place.
-- **Worktree** : à recréer pour l'étape 4 (le précédent a été retiré au merge de #4806).
+- **Worktree** : `../ubumaths-wt-objectifs-tspe-equations-espace`, branche `feat/objectifs-tspe-equations-espace-fichier`.
 
 Démarche : skill `/objectifs-chapitre`. Gabarit le plus proche :
 [produit scalaire](../archive/wip/objectifs-tspe-produit-scalaire-progress.md).
@@ -240,3 +240,9 @@ Rangement : migration `20261229100731`. Points corrigés avant la PR : objectif 
 - `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~8f7d9107-69f8-42ab-bfaa-db1f65e8b5dd` (Espace, 32)
 - `https://www.chiph.re/dev/modeles?statut=draft&noeud=T_SPE~77bce7c1-9774-44f8-a188-e497a50632d7` (Orthogonalité et
   distances dans l'espace, 24)
+
+## Étape 4 : le fichier des objectifs
+
+`scripts/objectifs/chapitres/T_SPE-equations-espace.json` : 28 objectifs, 79 modèles (56 neufs, tous utilisés, et 23
+repris), section « Les exercices ». Les 6 séries « Applications » sont dans `seriesRemplacees` et ôtées de
+`scripts/series/chapitres/T_SPE-equations-espace.json` (16 séries restent).
