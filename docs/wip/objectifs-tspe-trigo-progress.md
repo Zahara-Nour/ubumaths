@@ -10,7 +10,7 @@ status: étape 3, liste et paquets validés, 60 modèles à écrire
 
 - **État** : 25 objectifs et quatre groupes de paquets validés (2026-12-29) ; les 60 modèles neufs sont en prod, en
   brouillon (ids commités). Migration de rangement `20261229100738` écrite, audit sans finding bloquant.
-- **Prochaine action** : test d'intégration du rangement vert → PR → merge → `db:migrate` → vérifier en prod, puis donner
+- **Prochaine action** : rangement prouvé (5 tests d'intégration verts) : PR → merge → `db:migrate` → vérifier en prod, puis donner
   à David les adresses de relecture `/dev/modeles`.
 - **En attente de David** : la relecture, une fois les modèles rangés. À lui dire alors : l'objectif 9 est écrit en phrase
   à trou (« Les solutions de l'équation … sont les réels x = … + 2kπ et x = … + 2kπ »), car la garde de rédaction refuse
