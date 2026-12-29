@@ -109,6 +109,10 @@ Un lot = un chapitre = une session. [`objectifs-lots.md`](../../../docs/wip/obje
 - « Résous dans ℝ » est refusé par la garde de rédaction : écrire « Les solutions de l'équation … sont les réels x = … + 2kπ et
   x = … + 2kπ » (sinus et cosinus de Tle spé).
 - Point isolé d'une courbe : deux morceaux ouverts et `points: A(a ; y)` ; l'intervalle `[a ; a]` est refusé.
+- Bloc `trig` : `angles` s'affiche tel quel (« 8π/12 », « π/1 ») : donner des fractions réduites. Deux égalités à
+  fractions sur une même ligne se chevauchent sur téléphone : une étape par égalité.
+- Réponse d'au moins 6 chiffres sans espace jugée mal écrite (`unoptimal_form`) : garder des résultats plus petits. Al-Kashi
+  sur une seule ligne est coupé à droite sur téléphone : dire l'étape en phrase.
 - Réponse à arrondir : finir l'`eval` par `;a3` (3 décimales), sinon la bonne réponse montrée à l'élève est la fraction exacte.
 - `rangement` : le point doit être sur le nœud choisi ou sur sa notion, sinon tout le lot est refusé (tangente avec exponentielle :
   « dérivée », pas « Dérivation > tangente »). Test de la migration : `-t <horodatage>` seul ; le nom entier saute tout, code 0.
