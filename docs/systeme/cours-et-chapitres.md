@@ -857,6 +857,12 @@ après la garde de publication.
   Postgres). Le dialogue « Créer depuis un modèle » de la page Cours **grise** ces modèles,
   statut dans le libellé (`src/lib/utils/template-select-items.ts`).
 
+- **Choix du modèle par niveau** : ce dialogue s'ouvre sur le **niveau de la classe** et ne liste
+  que ses modèles, dans l'ordre de leur création (celui de l'année). Un choix « Niveau » donne les
+  autres niveaux qui ont un modèle, ou « Tous les niveaux » (regroupés, niveau devant le titre).
+  Classe sans niveau, ou niveau sans modèle : « Tous les niveaux ». Un modèle sans niveau n'est que
+  là. `listAllChapterTemplates` lit **toutes** les pages : une page de 100 en cachait.
+
 - **Pages** (onglet « Templates » du hub Contenu) :
   `src/routes/(protected)/dashboard/teacher/contenu/templates/` — liste (`listChapterTemplates`,
   filtres validés par `listTemplatesQuerySchema`, valeurs par défaut si invalides), `new/`

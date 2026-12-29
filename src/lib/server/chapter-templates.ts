@@ -492,7 +492,9 @@ export async function listChapterTemplates(
 						? 'instantiation_count'
 						: 'title';
 
-		dbQuery = dbQuery.order(sortColumn, { ascending: sortDir === 'asc' });
+		// L'identifiant départage les ex æquo : sans lui, un modèle pourrait
+		// revenir sur deux pages, et un autre sur aucune.
+		dbQuery = dbQuery.order(sortColumn, { ascending: sortDir === 'asc' }).order('id');
 
 		// Pagination
 		const page = query.page ?? 1;
@@ -551,6 +553,33 @@ export async function listChapterTemplates(
 	} catch (err) {
 		logger.error('[listChapterTemplates] Unexpected error:', err);
 		return { data: [], error: err as Error, count: 0 };
+	}
+}
+
+/**
+ * Tous les modèles du professeur, dans l'ordre de leur création (celui de
+ * l'année, pour les chapitres d'un niveau). Lit page par page : une seule page
+ * tronquait la liste en silence. Une page en panne rend une erreur, jamais une
+ * liste amputée.
+ */
+export async function listAllChapterTemplates(
+	userId: string,
+	supabase: SupabaseClient<Database>
+): Promise<ListResult<TemplateSummary>> {
+	const limit = 100;
+	const all: TemplateSummary[] = [];
+
+	for (let page = 1; ; page++) {
+		const { data, error, count } = await listChapterTemplates(
+			{ page, limit, grades: undefined, sortBy: 'createdAt', sortDir: 'asc' },
+			userId,
+			supabase
+		);
+		if (error) return { data: [], error, count: 0 };
+		all.push(...data);
+		if (data.length < limit || all.length >= count) {
+			return { data: all, error: null, count: all.length };
+		}
 	}
 }
 

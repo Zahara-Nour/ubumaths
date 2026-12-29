@@ -51,7 +51,13 @@
 	} from '@lucide/svelte';
 	import type { PageData, ActionData } from './$types';
 	import type { TemplateSummary } from '#lib/types/chapter-templates.ts';
-	import { templateSelectItems } from '#lib/utils/template-select-items.ts';
+	import {
+		ALL_GRADES,
+		defaultTemplateGrade,
+		filterTemplatesByGrade,
+		templateGradeItems,
+		templateSelectItems
+	} from '#lib/utils/template-select-items.ts';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
 
 	interface Props {
@@ -94,6 +100,8 @@
 	let createIsVisible = $state(false);
 
 	// Template form states
+	/** Niveau des modèles proposés : celui de la classe, que le prof peut changer. */
+	let templateGrade = $derived<string>(defaultTemplateGrade(data.templates, data.classData.grade));
 	let selectedTemplateId = $state('');
 	let templateTitle = $state('');
 	let templateIsVisible = $state(false);
@@ -125,7 +133,13 @@
 	]);
 
 	// Template items for MySelect
-	let templateItems = $derived(templateSelectItems(data.templates));
+	let gradeItems = $derived(templateGradeItems(data.templates));
+	let templateItems = $derived(
+		templateSelectItems(
+			filterTemplatesByGrade(data.templates, templateGrade),
+			templateGrade === ALL_GRADES
+		)
+	);
 
 	// Handle form results
 	$effect(() => {
@@ -638,6 +652,19 @@
 			}}
 			class="space-y-4"
 		>
+			<!-- Niveau : sans lui, la liste mélangeait les chapitres de toutes les années -->
+			<div class="space-y-2">
+				<Label for="template-grade">Niveau</Label>
+				<MySelect
+					id="template-grade"
+					type="single"
+					bind:value={templateGrade}
+					items={gradeItems}
+					onValueChange={() => (selectedTemplateId = '')}
+					triggerAriaLabel="Niveau : {gradeItems.find((i) => i.value === templateGrade)?.label}"
+				/>
+			</div>
+
 			<!-- Template selection -->
 			<div class="space-y-2">
 				<Label for="template-select">Modèle *</Label>
