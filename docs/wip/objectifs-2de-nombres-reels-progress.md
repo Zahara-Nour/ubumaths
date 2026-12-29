@@ -3,8 +3,8 @@
 ## Reprendre ici
 
 - **État** : relevé en prod fait ; liste de 28 objectifs en 5 groupes **validée** le 2026-12-29.
-- **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; les trois premiers sont validés, le suivant est « Valeur absolue et distance ».
-- **En attente de David** : valider les paquets du groupe « Valeur absolue et distance » (étape 2 ci-dessous).
+- **Prochaine action** : les deux paquets, groupe par groupe (étape 2) ; les quatre premiers sont validés, le dernier est « Encadrer, arrondir, estimer ». Puis l'étape 3, les modèles.
+- **En attente de David** : valider les paquets du groupe « Encadrer, arrondir, estimer » (étape 2 ci-dessous).
 - **Pièges** : le BO limite la valeur absolue à la distance et aux intervalles de centre donné, « toute autre
   utilisation est hors programme ».
 - **Worktree** : `../ubumaths-wt-objectifs-2de-nombres-reels`, branche `feat/objectifs-2de-nombres-reels`.
@@ -149,7 +149,7 @@ Un coup de pouce à ajouter : `da94a049`, `d7392618`, `b6ece43a`, `30585711`, `d
 
 Un coup de pouce à ajouter : `8c31675a`, `98eee50d`, `219c9470`, `1e9a534f`, `6c3ee9e6`, `55341e85`.
 
-**Valeur absolue et distance : proposé le 2026-12-29, à valider.** 16 modèles à créer.
+**Valeur absolue et distance : validé par David le 2026-12-29**, coups de pouce compris. 16 modèles à créer.
 
 18. Distance entre deux nombres
     - M'entraîner : `a0018475`.
@@ -174,5 +174,26 @@ Un coup de pouce à ajouter : `8c31675a`, `98eee50d`, `219c9470`, `1e9a534f`, `6
 Un coup de pouce à ajouter : `d540f96e`, `6ece66a6`, `939153b6`, `62b99aa7`, `f4a12cab`. Dans aucun paquet : `226e5b3b` (trop
 facile), `d6a810f4` (|x + a| selon le signe, hors programme), `37b3a637`.
 
-Groupe 5, à regarder : `22b0a9d6` sans coup de pouce, et sa v3 est fausse : « mesures à trois chiffres significatifs », mais les
-durées 3,5 h et 4,5 h n'en ont que deux ; les réponses 110, 70 et 90 n'en montrent pas trois. À corriger.
+**Encadrer, arrondir, estimer : proposé le 2026-12-29, à valider.** 15 modèles à créer (74 en tout).
+
+24. Encadrer par deux décimaux
+    - M'entraîner : `c99ae1e8`, `7d411132`.
+    - Me tester, à créer : amplitude 10⁻ⁿ, nombre positif ; nombre négatif ; √n entre deux entiers consécutifs.
+25. Arrondir
+    - M'entraîner : `10a51999`.
+    - Me tester, à créer : un décimal, au rang demandé ; un arrondi avec retenue (2,996 au centième) ; une racine carrée ou un
+      quotient, à la calculatrice.
+26. Chiffres significatifs
+    - M'entraîner : `22a0b1d5`, `abdbdf17`, `da2446fe`, `22b0a9d6` (v3 à corriger d'abord).
+    - Me tester, à créer : arrondir à un nombre donné de chiffres significatifs ; résultat d'une mesure physique ; longueur ou
+      aire en géométrie.
+27. Ordre de grandeur
+    - M'entraîner : `76fad8ba`, `9f01ca57`.
+    - Me tester, à créer : produit ; quotient ; nombres écrits avec des puissances de 10.
+28. Vraisemblable ou non
+    - M'entraîner : `ca1a1201`, `c1efaedb`, `5f2ba24a`.
+    - Me tester, à créer, un choix parmi quatre : le calcul dont le résultat affiché est faux ; la valeur vraisemblable d'une
+      grandeur ; le résultat impossible (probabilité, moyenne, longueur).
+
+Un coup de pouce à ajouter : `22b0a9d6`. Sa v3 est à corriger : elle annonce des mesures à trois chiffres significatifs, mais 3,5 h
+et 4,5 h n'en ont que deux ; et 70 et 90 devraient s'écrire 70,0 et 90,0.
