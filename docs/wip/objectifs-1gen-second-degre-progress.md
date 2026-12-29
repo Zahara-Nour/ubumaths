@@ -11,8 +11,8 @@ status: en cours
 _Mis à jour le 2026-12-29._
 
 - **État** : étape 1, liste de 19 objectifs validée par David le 2026-12-29 ; étape 2 (paquets) commencée.
-- **Prochaine action** : paquets de « La parabole » validés ; proposer ceux de « Variations, maximum et minimum ».
-- **En attente de David** : rien pour l'instant.
+- **Prochaine action** : après validation des paquets de « Variations, maximum et minimum », proposer ceux de « Racines et signe ».
+- **En attente de David** : valider les paquets de « Variations, maximum et minimum » (11 modèles à créer).
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : `ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre`.
@@ -98,3 +98,22 @@ discriminant, ni forme canonique. Écartés pour cela : `d11efc55` (−b/2a), `5
    - M'entraîner : `493adeb4`, `f95f05a0`, `36a36831` (lire le sommet, rangé en 1re spé).
    - Me tester : `4811709b` (forme factorisée, rangé en 1re spé, corrigé par le milieu des racines) ; **2 à créer** :
      ax² + c ; forme développée, corrigée en résolvant f(x) = c.
+
+**Variations, maximum et minimum : proposé le 2026-12-29, à valider.** 11 modèles à créer. Écartés, corrigés par −b/2a
+ou par la dérivée : `1acb6d47`, `0113c53d`, `f900ea05`, `abfd598a`, `75f3e718` ; forme canonique : `bad55d02`, `280940f3`.
+
+6. Lire le maximum ou le minimum sur une parabole
+   - M'entraîner : `39154ac5` (rangé en 2de ; une variation sur trois montre une autre courbe qu'une parabole).
+   - Me tester, **1 à créer** : maximum ou minimum, sa valeur, où il est atteint.
+7. Trouver le maximum ou le minimum
+   - M'entraîner, **1 à créer** : pas à pas depuis la forme factorisée (racines, milieu, image, maximum ou minimum).
+   - Me tester, **3 à créer** : ax² + c ; forme factorisée ; forme développée.
+8. Tableau de variations
+   - M'entraîner : `e539088a` ; **1 à créer** : forme développée, en résolvant d'abord f(x) = c.
+   - Me tester, **2 à créer** : forme factorisée ; forme développée.
+9. Maximum et minimum sur un intervalle
+   - M'entraîner, **1 à créer** : tableau de variations donné.
+   - Me tester, **2 à créer**, depuis la forme factorisée : sommet dans l'intervalle ; sommet hors de l'intervalle.
+
+**À traiter à l'étape 5** : le Bilan « La parabole » pose aussi `1acb6d47`, `0113c53d` et `f900ea05`, dont la correction
+est hors programme en 1re générale.
