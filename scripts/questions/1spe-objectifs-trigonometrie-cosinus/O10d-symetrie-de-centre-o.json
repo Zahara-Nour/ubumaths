@@ -58,7 +58,7 @@
 			"correction": {
 				"steps": [
 					"Le point associé à ${{eval:n*\\pi/12}}$ est le symétrique de celui de ${{eval:m*\\pi/12}}$ par rapport à $O$.",
-					"```trig\npreset: custom\nangles: {{n}}*pi/12\nprojections: true\n```",
+					"```trig\npreset: custom\nangles: {{if:mod(n,12)==0|{{eval:n/12}}*pi|{{eval:n/gcd(abs(n),12)}}*pi/{{eval:12/gcd(abs(n),12)}}}}\nprojections: true\n```",
 					"$\\cos\\left({{eval:m*\\pi/12}}\\right)={{eval:cos(m*\\pi/12)}}$ et $\\sin\\left({{eval:m*\\pi/12}}\\right)={{eval:sin(m*\\pi/12)}}$ ; les deux coordonnées changent de signe.",
 					"$\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:cos(n*\\pi/12)}} }$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:sin(n*\\pi/12)}} }$."
 				]
@@ -113,7 +113,7 @@
 			"correction": {
 				"steps": [
 					"Le point associé à ${{eval:n*\\pi/12}}$ est le symétrique de celui de ${{eval:m*\\pi/12}}$ par rapport à $O$.",
-					"```trig\npreset: custom\nangles: {{n}}*pi/12\nprojections: true\n```",
+					"```trig\npreset: custom\nangles: {{if:mod(n,12)==0|{{eval:n/12}}*pi|{{eval:n/gcd(abs(n),12)}}*pi/{{eval:12/gcd(abs(n),12)}}}}\nprojections: true\n```",
 					"$\\cos\\left({{eval:m*\\pi/12}}\\right)={{eval:cos(m*\\pi/12)}}$ et $\\sin\\left({{eval:m*\\pi/12}}\\right)={{eval:sin(m*\\pi/12)}}$ ; les deux coordonnées changent de signe.",
 					"$\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:cos(n*\\pi/12)}} }$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:sin(n*\\pi/12)}} }$."
 				]

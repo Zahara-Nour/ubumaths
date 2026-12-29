@@ -61,7 +61,8 @@
 			"correction": {
 				"steps": [
 					"Pour tout réel $x$, $\\cos^2x+\\sin^2x=1$, donc $\\sin^2x=1-\\cos^2x$.",
-					"$\\sin^2x=1-\\left({{eval:z*a/b}}\\right)^2={{eval:1-(a/b)^2}}$, donc $\\sin x={{eval:sqrt(1-(a/b)^2)}}$ ou $\\sin x={{eval:-sqrt(1-(a/b)^2)}}$.",
+					"$\\sin^2x=1-\\left({{eval:z*a/b}}\\right)^2={{eval:1-(a/b)^2}}$.",
+					"Donc $\\sin x={{eval:sqrt(1-(a/b)^2)}}$ ou $\\sin x={{eval:-sqrt(1-(a/b)^2)}}$.",
 					"Comme $x\\in{{if:k==1|\\left[0\\,;\\dfrac{\\pi}{2}\\right]}}{{if:k==2|\\left[\\dfrac{\\pi}{2}\\,;\\pi\\right]}}{{if:k==3|\\left[\\pi\\,;\\dfrac{3\\pi}{2}\\right]}}{{if:k==4|\\left[-\\dfrac{\\pi}{2}\\,;0\\right]}}$, $\\sin x{{if:s>0|\\geqslant|\\leqslant}}0$ : $\\sin x=\\textcolor{{{color:primary.0}}}{ {{eval:s*sqrt(1-(a/b)^2)}} }$."
 				]
 			},
@@ -123,7 +124,8 @@
 			"correction": {
 				"steps": [
 					"Pour tout réel $x$, $\\cos^2x+\\sin^2x=1$, donc $\\sin^2x=1-\\cos^2x$.",
-					"$\\sin^2x=1-\\left({{eval:z*a/b}}\\right)^2={{eval:1-(a/b)^2}}$, donc $\\sin x={{eval:sqrt(1-(a/b)^2)}}$ ou $\\sin x={{eval:-sqrt(1-(a/b)^2)}}$.",
+					"$\\sin^2x=1-\\left({{eval:z*a/b}}\\right)^2={{eval:1-(a/b)^2}}$.",
+					"Donc $\\sin x={{eval:sqrt(1-(a/b)^2)}}$ ou $\\sin x={{eval:-sqrt(1-(a/b)^2)}}$.",
 					"Comme $x\\in{{if:k==1|\\left[0\\,;\\dfrac{\\pi}{2}\\right]}}{{if:k==2|\\left[\\dfrac{\\pi}{2}\\,;\\pi\\right]}}{{if:k==3|\\left[\\pi\\,;\\dfrac{3\\pi}{2}\\right]}}{{if:k==4|\\left[-\\dfrac{\\pi}{2}\\,;0\\right]}}$, $\\sin x{{if:s>0|\\geqslant|\\leqslant}}0$ : $\\sin x=\\textcolor{{{color:primary.0}}}{ {{eval:s*sqrt(1-(a/b)^2)}} }$."
 				]
 			},

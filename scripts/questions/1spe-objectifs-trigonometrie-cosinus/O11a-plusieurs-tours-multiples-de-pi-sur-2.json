@@ -49,7 +49,7 @@
 			"correction": {
 				"steps": [
 					"Un nombre pair de fois $\\pi$ fait des tours complets ; un nombre impair ajoute un demi-tour. Le point est donc le même que pour {{if:mod(n,24)==0|$0$|$\\pi$}}.",
-					"```trig\npreset: custom\nangles: {{n}}*pi/12\nprojections: true\n```",
+					"```trig\npreset: custom\nangles: {{if:mod(n,12)==0|{{eval:n/12}}*pi|{{eval:n/gcd(abs(n),12)}}*pi/{{eval:12/gcd(abs(n),12)}}}}\nprojections: true\n```",
 					"$\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:cos(n*\\pi/12)}} }$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:sin(n*\\pi/12)}} }$."
 				]
 			},
@@ -94,7 +94,7 @@
 			"correction": {
 				"steps": [
 					"En retirant ou en ajoutant des tours complets ($2\\pi$), on obtient le même point que pour {{if:mod(n,24)==6|$\\dfrac{\\pi}{2}$|$-\\dfrac{\\pi}{2}$}}.",
-					"```trig\npreset: custom\nangles: {{n}}*pi/12\nprojections: true\n```",
+					"```trig\npreset: custom\nangles: {{if:mod(n,12)==0|{{eval:n/12}}*pi|{{eval:n/gcd(abs(n),12)}}*pi/{{eval:12/gcd(abs(n),12)}}}}\nprojections: true\n```",
 					"$\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:cos(n*\\pi/12)}} }$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:sin(n*\\pi/12)}} }$."
 				]
 			},

@@ -71,7 +71,8 @@
 				"steps": [
 					"Sur le cercle de rayon $1$, le point aurait pour coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$.",
 					"Le rayon est ${{R}}$ : on multiplie par ${{R}}$.",
-					"$x_M={{R}}\\times\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*cos(n*\\pi/12)}} }$ et $y_M={{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*sin(n*\\pi/12)}} }$."
+					"$x_M={{R}}\\times\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*cos(n*\\pi/12)}} }$.",
+					"$y_M={{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*sin(n*\\pi/12)}} }$."
 				]
 			},
 			"hint": "Commence par le cercle de rayon $1$, puis agrandis."
@@ -127,7 +128,8 @@
 				"steps": [
 					"Sur le cercle de rayon $1$, le point aurait pour coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$.",
 					"Le rayon est ${{R}}$ : on multiplie par ${{R}}$.",
-					"$x_M={{R}}\\times\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*cos(n*\\pi/12)}} }$ et $y_M={{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*sin(n*\\pi/12)}} }$."
+					"$x_M={{R}}\\times\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*cos(n*\\pi/12)}} }$.",
+					"$y_M={{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:R*sin(n*\\pi/12)}} }$."
 				]
 			},
 			"hint": "Commence par le cercle de rayon $1$, puis agrandis."

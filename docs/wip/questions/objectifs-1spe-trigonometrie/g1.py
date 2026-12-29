@@ -107,7 +107,7 @@ M(D,'O5b-lire-un-reel-entre-0-et-2-pi',"Lire le réel associé à un point du ce
  o5b('3|6','4|5|7|11',{'q':6,'p':11},['p>q','p<2*q','gcd(p,q)=1']),o5b('4','5|7',{'q':4,'p':5},[]),o5b('3|4|6','1|2|3|5',{'q':4,'p':3},['p<q','gcd(p,q)=1'])])
 
 # O6 — même point ?
-TROIS=choix(['le même point','deux points diamétralement opposés','deux autres points'],fixe=True)
+TROIS=choix(['le même point','deux points diamétralement opposés','deux points ni confondus, ni opposés'],fixe=True)
 H6="Calcule la différence des deux réels et compare-la à $2\\pi$ (un tour) et à $\\pi$ (un demi-tour)."
 def o6a(b,r,fin,dr,vs,cond=()):
     er=[('0','Même point',"Leur différence n'est pas un nombre entier de tours, c'est-à-dire un multiple de $2\\pi$."),('1','Points opposés',"Leur différence n'est pas un nombre impair de demi-tours."),('2','Autres points',"Calcule la différence des deux réels : c'est un multiple de $\\pi$.")]; del er[r]

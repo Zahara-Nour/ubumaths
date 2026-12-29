@@ -49,7 +49,7 @@
 			"correction": {
 				"steps": [
 					"On place le point de coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$ sur le cercle.",
-					"```trig\npreset: custom\nangles: {{n}}*pi/12\nmesures: 0-2pi\nprojections: true\n```",
+					"```trig\npreset: custom\nangles: {{if:mod(n,12)==0|{{eval:n/12}}*pi|{{eval:n/gcd(abs(n),12)}}*pi/{{eval:12/gcd(abs(n),12)}}}}\nmesures: 0-2pi\nprojections: true\n```",
 					"Dans $\\left[0\\,;2\\pi\\right[$, il est associé au réel $\\textcolor{{{color:primary.0}}}{ {{eval:n*\\pi/12}} }$."
 				]
 			},
@@ -94,7 +94,7 @@
 			"correction": {
 				"steps": [
 					"On place le point de coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$ sur le cercle.",
-					"```trig\npreset: custom\nangles: {{n}}*pi/12\nmesures: 0-2pi\nprojections: true\n```",
+					"```trig\npreset: custom\nangles: {{if:mod(n,12)==0|{{eval:n/12}}*pi|{{eval:n/gcd(abs(n),12)}}*pi/{{eval:12/gcd(abs(n),12)}}}}\nmesures: 0-2pi\nprojections: true\n```",
 					"Dans $\\left[0\\,;2\\pi\\right[$, il est associé au réel $\\textcolor{{{color:primary.0}}}{ {{eval:n*\\pi/12}} }$."
 				]
 			},
@@ -134,7 +134,7 @@
 			"correction": {
 				"steps": [
 					"On place le point de coordonnées $\\left({{eval:cos(n*\\pi/12)}}\\,;{{eval:sin(n*\\pi/12)}}\\right)$ sur le cercle.",
-					"```trig\npreset: custom\nangles: {{n}}*pi/12\nmesures: 0-2pi\nprojections: true\n```",
+					"```trig\npreset: custom\nangles: {{if:mod(n,12)==0|{{eval:n/12}}*pi|{{eval:n/gcd(abs(n),12)}}*pi/{{eval:12/gcd(abs(n),12)}}}}\nmesures: 0-2pi\nprojections: true\n```",
 					"Dans $\\left[0\\,;2\\pi\\right[$, il est associé au réel $\\textcolor{{{color:primary.0}}}{ {{eval:n*\\pi/12}} }$."
 				]
 			},

@@ -62,7 +62,7 @@
 			"correction": {
 				"steps": [
 					"On {{if:k>0|retire|ajoute}} des tours complets : ${{eval:n*\\pi/12}}={{eval:m*\\pi/12}}{{eval:2*k;+}}\\pi$. Les deux réels ont le même point, donc le même cosinus et le même sinus.",
-					"```trig\npreset: custom\nangles: {{n}}*pi/12\nprojections: true\n```",
+					"```trig\npreset: custom\nangles: {{if:mod(n,12)==0|{{eval:n/12}}*pi|{{eval:n/gcd(abs(n),12)}}*pi/{{eval:12/gcd(abs(n),12)}}}}\nprojections: true\n```",
 					"$\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:cos(n*\\pi/12)}} }$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:sin(n*\\pi/12)}} }$."
 				]
 			},
@@ -120,7 +120,7 @@
 			"correction": {
 				"steps": [
 					"On {{if:k>0|retire|ajoute}} des tours complets : ${{eval:n*\\pi/12}}={{eval:m*\\pi/12}}{{eval:2*k;+}}\\pi$. Les deux réels ont le même point, donc le même cosinus et le même sinus.",
-					"```trig\npreset: custom\nangles: {{n}}*pi/12\nprojections: true\n```",
+					"```trig\npreset: custom\nangles: {{if:mod(n,12)==0|{{eval:n/12}}*pi|{{eval:n/gcd(abs(n),12)}}*pi/{{eval:12/gcd(abs(n),12)}}}}\nprojections: true\n```",
 					"$\\cos\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:cos(n*\\pi/12)}} }$ et $\\sin\\left({{eval:n*\\pi/12}}\\right)=\\textcolor{{{color:primary.0}}}{ {{eval:sin(n*\\pi/12)}} }$."
 				]
 			},

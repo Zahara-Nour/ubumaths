@@ -62,7 +62,7 @@ def o17b(st,v,dr,rs,ech=True):
  g=lambda *e:[x for x in e if ech or 'échangées' not in x[1]]
  return V(st,{'R':rs,'n':v},[B(cx,*g((E('cos(n*\\pi/12)'),'Rayon oublié',"C'est le point du cercle de rayon $1$ : multiplie par le rayon."),(sx,'Abscisse et ordonnée échangées',"L'abscisse se calcule avec le cosinus."),(E('-R*cos(n*\\pi/12)'),'Signe',"Vérifie le signe : le point est-il à droite ou à gauche de l'axe des ordonnées ?")),acceptDecimal=True),
   B(sx,*g((E('sin(n*\\pi/12)'),'Rayon oublié',"C'est le point du cercle de rayon $1$ : multiplie par le rayon."),(cx,'Abscisse et ordonnée échangées',"L'ordonnée se calcule avec le sinus."),(E('-R*sin(n*\\pi/12)'),'Signe',"Vérifie le signe : le point est-il au-dessus ou en dessous de l'axe des abscisses ?")),acceptDecimal=True)],
-  ["Sur le cercle de rayon $1$, le point aurait pour coordonnées $\\left("+E('cos(n*\\pi/12)')+"\\,;"+E('sin(n*\\pi/12)')+"\\right)$.","Le rayon est ${{R}}$ : on multiplie par ${{R}}$.","$x_M={{R}}\\times\\cos\\left("+pi('n',12)+"\\right)="+coul(cx)+"$ et $y_M={{R}}\\times\\sin\\left("+pi('n',12)+"\\right)="+coul(sx)+"$."],
+  ["Sur le cercle de rayon $1$, le point aurait pour coordonnées $\\left("+E('cos(n*\\pi/12)')+"\\,;"+E('sin(n*\\pi/12)')+"\\right)$.","Le rayon est ${{R}}$ : on multiplie par ${{R}}$.","$x_M={{R}}\\times\\cos\\left("+pi('n',12)+"\\right)="+coul(cx)+"$.","$y_M={{R}}\\times\\sin\\left("+pi('n',12)+"\\right)="+coul(sx)+"$."],
   "Commence par le cercle de rayon $1$, puis agrandis.",dr)
 QM="\n\nLes coordonnées de $M$ sont $x_M=?$ et $y_M=?$ (valeurs exactes)."
 M(D,'O17b-coordonnees-du-point',T17%2,"Coordonnées sur un cercle de rayon R.",'S',305,2,90,[
@@ -71,12 +71,12 @@ M(D,'O17b-coordonnees-du-point',T17%2,"Coordonnées sur un cercle de rayon R.",'
 VT={'T':'12|24'}
 def dem0(ht): return (E('H-R*cos(m*\\pi/12)'),'Départ en bas',"Cette nacelle part de la droite, à hauteur de l'axe, pas du bas.")
 def demb(ht): return (E('H+R*sin(m*\\pi/12)'),'Départ oublié',"La nacelle part du bas, associé à $-\\dfrac{\\pi}{2}$, et non du point associé à $0$.")
-SD=["En ${{t}}$ min, la roue fait $\\dfrac{ {{t}} }{ {{T}} }$ de tour : elle tourne de $\\dfrac{ {{t}} }{ {{T}} }\\times2\\pi="+pi('m',12)+"$ rad."]
+SD=["En ${{t}}$ min, la roue fait $\\dfrac{ {{t}} }{ {{T}} }$ de tour.","Elle tourne donc de $\\dfrac{ {{t}} }{ {{T}} }\\times2\\pi="+pi('m',12)+"$ rad."]
 HD="De quel angle la roue a-t-elle tourné ? À quel réel est alors associée la nacelle ?"
 RT_=" Elle fait un tour en ${{T}}$ min, dans le sens direct."
 M(D,'O17c-hauteur-apres-une-duree',T17%3,"Hauteur après une durée.",'S',305,3,120,[
  oh(0,{'T':'12|24','m':'2|4|8|10|14|16|20|22','t':'eval:m*T/24'},'m',GR+RT_+"\n\nUne nacelle part de la droite de la roue, à hauteur de l'axe. Après ${{t}}$ min, elle "+QH,SD+["Partie du réel $0$, la nacelle est associée au réel $"+pi('m',12)+"$, d'ordonnée $"+E('sin(m*\\pi/12)')+"$."],{'R':20,'b':4,'T':12,'m':4},HD),
- oh(0,{'T':'12|24','m':'2|4|8|10|14|16|20|22','t':'eval:m*T/24','n':'eval:m-6'},'n',GR+RT_+"\n\nUne nacelle part du bas de la roue. Après ${{t}}$ min, elle "+QH,SD+["Partie du bas, associé à $-\\dfrac{\\pi}{2}$, elle est associée au réel $-\\dfrac{\\pi}{2}+"+pi('m',12)+"="+pi('n',12)+"$, d'ordonnée $"+E('sin(n*\\pi/12)')+"$."],{'R':40,'b':2,'T':24,'m':8},HD,demb)])
+ oh(0,{'T':'12|24','m':'2|4|8|10|14|16|20|22','t':'eval:m*T/24','n':'eval:m-6'},'n',GR+RT_+"\n\nUne nacelle part du bas de la roue. Après ${{t}}$ min, elle "+QH,SD+["La nacelle part du bas, associé au réel $-\\dfrac{\\pi}{2}$.","Elle arrive au réel $-\\dfrac{\\pi}{2}+"+pi('m',12)+"="+pi('n',12)+"$, d'ordonnée $"+E('sin(n*\\pi/12)')+"$."],{'R':40,'b':2,'T':24,'m':8},HD,demb)])
 
 # O18 — triangle rectangle
 ANG=lambda v='q':sel(v,{3:'π/3',4:'π/4',6:'π/6'})

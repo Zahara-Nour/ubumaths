@@ -62,7 +62,8 @@
 			"correction": {
 				"steps": [
 					"Les points associés à $x$ et à $\\pi-x$ sont symétriques par rapport à l'axe des ordonnées.",
-					"$\\cos\\left(\\pi-x\\right)=-\\cos x=\\textcolor{{{color:primary.0}}}{ {{eval:-u*({{if:t==1|3/5|{{if:t==2|4/5|{{if:t==3|5/13|{{if:t==4|12/13|{{if:t==5|8/17|7/25}}}}}}}}}})}} }$ et $\\sin\\left(\\pi-x\\right)=\\sin x=\\textcolor{{{color:primary.0}}}{ {{eval:v*({{if:t==1|4/5|{{if:t==2|3/5|{{if:t==3|12/13|{{if:t==4|5/13|{{if:t==5|15/17|24/25}}}}}}}}}})}} }$."
+					"$\\cos\\left(\\pi-x\\right)=-\\cos x=\\textcolor{{{color:primary.0}}}{ {{eval:-u*({{if:t==1|3/5|{{if:t==2|4/5|{{if:t==3|5/13|{{if:t==4|12/13|{{if:t==5|8/17|7/25}}}}}}}}}})}} }$.",
+					"$\\sin\\left(\\pi-x\\right)=\\sin x=\\textcolor{{{color:primary.0}}}{ {{eval:v*({{if:t==1|4/5|{{if:t==2|3/5|{{if:t==3|12/13|{{if:t==4|5/13|{{if:t==5|15/17|24/25}}}}}}}}}})}} }$."
 				]
 			},
 			"hint": "Dessine un cercle, place un point $M$ associé à $x$, puis le point associé à $\\pi-x$ : quelle symétrie passe de l'un à l'autre ?"
@@ -119,7 +120,8 @@
 			"correction": {
 				"steps": [
 					"Les points associés à $x$ et à $\\pi-x$ sont symétriques par rapport à l'axe des ordonnées.",
-					"$\\cos\\left(\\pi-x\\right)=-\\cos x=\\textcolor{{{color:primary.0}}}{ {{eval:-u*{{if:t==1|0.6|{{if:t==2|0.8|{{if:t==3|0.28|0.96}}}}}};d}} }$ et $\\sin\\left(\\pi-x\\right)=\\sin x=\\textcolor{{{color:primary.0}}}{ {{eval:v*{{if:t==1|0.8|{{if:t==2|0.6|{{if:t==3|0.96|0.28}}}}}};d}} }$."
+					"$\\cos\\left(\\pi-x\\right)=-\\cos x=\\textcolor{{{color:primary.0}}}{ {{eval:-u*{{if:t==1|0.6|{{if:t==2|0.8|{{if:t==3|0.28|0.96}}}}}};d}} }$.",
+					"$\\sin\\left(\\pi-x\\right)=\\sin x=\\textcolor{{{color:primary.0}}}{ {{eval:v*{{if:t==1|0.8|{{if:t==2|0.6|{{if:t==3|0.96|0.28}}}}}};d}} }$."
 				]
 			},
 			"hint": "Dessine un cercle, place un point $M$ associé à $x$, puis le point associé à $\\pi-x$ : quelle symétrie passe de l'un à l'autre ?"

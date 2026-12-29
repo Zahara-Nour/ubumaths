@@ -11,7 +11,7 @@
 	"status": "draft",
 	"variations": [
 		{
-			"statement": "Les réels ${{eval:p*\\pi/q}}$ et ${{eval:(p+2*q*k)*\\pi/q}}$ sont associés, sur le cercle trigonométrique, à :\n\n```choix\nmelanger: non\n- le même point\n- deux points diamétralement opposés\n- deux autres points\n```",
+			"statement": "Les réels ${{eval:p*\\pi/q}}$ et ${{eval:(p+2*q*k)*\\pi/q}}$ sont associés, sur le cercle trigonométrique, à :\n\n```choix\nmelanger: non\n- le même point\n- deux points diamétralement opposés\n- deux points ni confondus, ni opposés\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -53,7 +53,7 @@
 			"hint": "Calcule la différence des deux réels et compare-la à $2\\pi$ (un tour) et à $\\pi$ (un demi-tour)."
 		},
 		{
-			"statement": "Les réels ${{eval:p*\\pi/q}}$ et ${{eval:(p+q*k)*\\pi/q}}$ sont associés, sur le cercle trigonométrique, à :\n\n```choix\nmelanger: non\n- le même point\n- deux points diamétralement opposés\n- deux autres points\n```",
+			"statement": "Les réels ${{eval:p*\\pi/q}}$ et ${{eval:(p+q*k)*\\pi/q}}$ sont associés, sur le cercle trigonométrique, à :\n\n```choix\nmelanger: non\n- le même point\n- deux points diamétralement opposés\n- deux points ni confondus, ni opposés\n```",
 			"variables": [
 				{
 					"name": "q",
@@ -95,7 +95,7 @@
 			"hint": "Calcule la différence des deux réels et compare-la à $2\\pi$ (un tour) et à $\\pi$ (un demi-tour)."
 		},
 		{
-			"statement": "Les réels ${{eval:p*\\pi/q}}$ et ${{eval:(2*q*k-p)*\\pi/q}}$ sont associés, sur le cercle trigonométrique, à :\n\n```choix\nmelanger: non\n- le même point\n- deux points diamétralement opposés\n- deux autres points\n```",
+			"statement": "Les réels ${{eval:p*\\pi/q}}$ et ${{eval:(2*q*k-p)*\\pi/q}}$ sont associés, sur le cercle trigonométrique, à :\n\n```choix\nmelanger: non\n- le même point\n- deux points diamétralement opposés\n- deux points ni confondus, ni opposés\n```",
 			"variables": [
 				{
 					"name": "q",

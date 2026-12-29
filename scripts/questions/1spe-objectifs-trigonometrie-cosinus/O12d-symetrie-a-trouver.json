@@ -66,7 +66,8 @@
 			"correction": {
 				"steps": [
 					"${{eval:(q-b)*\\pi/q}}=\\pi-{{eval:b*\\pi/q}}$ : les deux points sont symétriques par rapport à l'axe des ordonnées.",
-					"$\\cos\\left({{eval:(q-b)*\\pi/q}}\\right)=-\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-cos(b*\\pi/q);a2}} }$ et $\\sin\\left({{eval:(q-b)*\\pi/q}}\\right)=\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:sin(b*\\pi/q);a2}} }$."
+					"$\\cos\\left({{eval:(q-b)*\\pi/q}}\\right)=-\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-cos(b*\\pi/q);a2}} }$.",
+					"$\\sin\\left({{eval:(q-b)*\\pi/q}}\\right)=\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:sin(b*\\pi/q);a2}} }$."
 				]
 			},
 			"hint": "Écris le second réel à l'aide du premier : est-ce $-x$, $\\pi-x$ ou $\\pi+x$ ?"
@@ -127,7 +128,8 @@
 			"correction": {
 				"steps": [
 					"${{eval:(q+b)*\\pi/q}}=\\pi+{{eval:b*\\pi/q}}$ : les deux points sont symétriques par rapport à $O$.",
-					"$\\cos\\left({{eval:(q+b)*\\pi/q}}\\right)=-\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-cos(b*\\pi/q);a2}} }$ et $\\sin\\left({{eval:(q+b)*\\pi/q}}\\right)=-\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-sin(b*\\pi/q);a2}} }$."
+					"$\\cos\\left({{eval:(q+b)*\\pi/q}}\\right)=-\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-cos(b*\\pi/q);a2}} }$.",
+					"$\\sin\\left({{eval:(q+b)*\\pi/q}}\\right)=-\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-sin(b*\\pi/q);a2}} }$."
 				]
 			},
 			"hint": "Écris le second réel à l'aide du premier : est-ce $-x$, $\\pi-x$ ou $\\pi+x$ ?"
@@ -187,8 +189,9 @@
 			],
 			"correction": {
 				"steps": [
-					"${{eval:(-b)*\\pi/q}}=-{{eval:b*\\pi/q}}$ : les deux points sont symétriques par rapport à l'axe des abscisses.",
-					"$\\cos\\left({{eval:(-b)*\\pi/q}}\\right)=\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:cos(b*\\pi/q);a2}} }$ et $\\sin\\left({{eval:(-b)*\\pi/q}}\\right)=-\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-sin(b*\\pi/q);a2}} }$."
+					"Ces deux réels sont opposés : les deux points sont symétriques par rapport à l'axe des abscisses.",
+					"$\\cos\\left({{eval:(-b)*\\pi/q}}\\right)=\\cos\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:cos(b*\\pi/q);a2}} }$.",
+					"$\\sin\\left({{eval:(-b)*\\pi/q}}\\right)=-\\sin\\left({{eval:b*\\pi/q}}\\right)\\approx\\textcolor{{{color:primary.0}}}{ {{eval:-sin(b*\\pi/q);a2}} }$."
 				]
 			},
 			"hint": "Écris le second réel à l'aide du premier : est-ce $-x$, $\\pi-x$ ou $\\pi+x$ ?"

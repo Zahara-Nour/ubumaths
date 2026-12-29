@@ -64,7 +64,8 @@
 			],
 			"correction": {
 				"steps": [
-					"En ${{t}}$ min, la roue fait $\\dfrac{ {{t}} }{ {{T}} }$ de tour : elle tourne de $\\dfrac{ {{t}} }{ {{T}} }\\times2\\pi={{eval:m*\\pi/12}}$ rad.",
+					"En ${{t}}$ min, la roue fait $\\dfrac{ {{t}} }{ {{T}} }$ de tour.",
+					"Elle tourne donc de $\\dfrac{ {{t}} }{ {{T}} }\\times2\\pi={{eval:m*\\pi/12}}$ rad.",
 					"Partie du réel $0$, la nacelle est associée au réel ${{eval:m*\\pi/12}}$, d'ordonnée ${{eval:sin(m*\\pi/12)}}$.",
 					"Par rapport à l'axe : ${{R}}\\times\\sin\\left({{eval:m*\\pi/12}}\\right)={{eval:R*sin(m*\\pi/12)}}$ m.",
 					"L'axe est à ${{H}}$ m du sol. La hauteur de la nacelle est donc $\\textcolor{{{color:primary.0}}}{ {{eval:H+(R)*sin(m*\\pi/12)}} }$ m."
@@ -130,8 +131,10 @@
 			],
 			"correction": {
 				"steps": [
-					"En ${{t}}$ min, la roue fait $\\dfrac{ {{t}} }{ {{T}} }$ de tour : elle tourne de $\\dfrac{ {{t}} }{ {{T}} }\\times2\\pi={{eval:m*\\pi/12}}$ rad.",
-					"Partie du bas, associé à $-\\dfrac{\\pi}{2}$, elle est associée au réel $-\\dfrac{\\pi}{2}+{{eval:m*\\pi/12}}={{eval:n*\\pi/12}}$, d'ordonnée ${{eval:sin(n*\\pi/12)}}$.",
+					"En ${{t}}$ min, la roue fait $\\dfrac{ {{t}} }{ {{T}} }$ de tour.",
+					"Elle tourne donc de $\\dfrac{ {{t}} }{ {{T}} }\\times2\\pi={{eval:m*\\pi/12}}$ rad.",
+					"La nacelle part du bas, associé au réel $-\\dfrac{\\pi}{2}$.",
+					"Elle arrive au réel $-\\dfrac{\\pi}{2}+{{eval:m*\\pi/12}}={{eval:n*\\pi/12}}$, d'ordonnée ${{eval:sin(n*\\pi/12)}}$.",
 					"Par rapport à l'axe : ${{R}}\\times\\sin\\left({{eval:n*\\pi/12}}\\right)={{eval:R*sin(n*\\pi/12)}}$ m.",
 					"L'axe est à ${{H}}$ m du sol. La hauteur de la nacelle est donc $\\textcolor{{{color:primary.0}}}{ {{eval:H+(R)*sin(n*\\pi/12)}} }$ m."
 				]
