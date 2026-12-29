@@ -9,8 +9,8 @@ status: étape 2, les deux paquets
 ## Reprendre ici
 
 - **État** : relevé en prod fait, liste de 32 objectifs en sept groupes validée par David le 2026-12-29, telle quelle.
-- **Prochaine action** : proposer les deux paquets du groupe 1, « Intégrale et aire » (étape 2).
-- **En attente de David** : rien.
+- **Prochaine action** : paquets du groupe 1 proposés ; une fois validés, proposer ceux du groupe 2 (étape 2).
+- **En attente de David** : la validation des paquets du groupe 1, « Intégrale et aire ».
 - **Pièges** : beaucoup de modèles servent aussi à la Terminale complémentaire (lot `tcomp-integration`), ne pas les modifier
   sur place ; `2c643669`, `2bab4895`, `cbf68747`, `caa5cd6f` et `ef513335` n'ont que le niveau `T_COMP`.
 - **Worktree** : `../ubumaths-wt-objectifs-tspe-integrales`, branche `feat/objectifs-tspe-integrales`.
@@ -109,3 +109,30 @@ Démarche : skill `/objectifs-chapitre`. Pilote : [objectifs-chapitre-progress.m
 - Approfondissements, donc jamais objectifs : 496 (suites adjacentes), 497 (encadrement de Hₙ), 498, 610, 611 (rectangles,
   milieux, trapèzes), 499 (Monte-Carlo), 500 (Brouncker). Leurs séries restent.
 - Sans modèle publié qui les travaille directement : 22 et 27. Le 21 n'a qu'une question de méthode.
+
+## Étape 2 : les deux paquets
+
+(vN = variation N, à partir de v0.) Un objectif prend un modèle **entier**.
+
+**Intégrale et aire : proposé le 2026-12-29, à valider.** 9 modèles à créer.
+
+1. Calculer une intégrale à partir de l'aire d'une figure simple
+   - M'entraîner : `6ed907d7`.
+   - Me tester, à créer, courbe donnée : trapèze (tiré de v2 ; l'erreur : ne prendre qu'une hauteur) ; figure à découper en
+     rectangle et triangle (tiré de v3).
+2. Calculer une intégrale à partir d'aires quand la fonction change de signe
+   - M'entraîner : `a32e6d38` (sa v1 demande l'aire, pas l'intégrale).
+   - Me tester, à créer : deux triangles de part et d'autre de l'axe, aires à calculer (tiré de v0) ; trois domaines dont les
+     aires sont données. L'erreur dans les deux : tout additionner.
+3. Estimer graphiquement une intégrale
+   - M'entraîner : `affbbde3`.
+   - Me tester, à créer, quatre valeurs proposées : un carreau vaut 1 unité d'aire ; un carreau n'en vaut pas 1 (l'erreur :
+     compter les carreaux).
+4. Trouver le signe d'une intégrale
+   - M'entraîner : `74da1cd6` (sa v1 compare deux intégrales) ; et le modèle neuf « courbe ».
+   - Me tester, à créer, même consigne et mêmes choix (positive, négative, nulle) : expression de signe constant, bornes
+     dans l'ordre croissant, comme ∫ de 0 à 1 de (x² − x) ; bornes dans l'ordre décroissant ; courbe d'une fonction qui change
+     de signe, aires à comparer.
+
+`6ed907d7`, `a32e6d38` et `affbbde3` servent aussi à des séries de Tle complémentaires : repris tels quels. Écarté : `2378be0c`,
+questions de cours.
