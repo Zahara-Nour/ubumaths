@@ -12,7 +12,8 @@ status: en cours
   `20261229190807` appliquée et vérifiée). Simulation de `publier-lot.ts` : 28 passent, 0 refus.
 - **Prochaine action** : lire les verdicts (`question_template_reviews`), corriger les « À revoir », puis publication par David
   (deux dossiers, chemin absolu du worktree) ; ensuite étape 4, le fichier des objectifs.
-- **En attente de David** : la relecture dans `https://www.chiph.re/dev/modeles?statut=draft`.
+- **En attente de David** : la relecture dans `/dev/modeles?statut=draft&titre=…`, avec les titres « géométrique » (18), « évolution » (7),
+  « motif » (2) et « nuage » (2, dont un déjà vu).
 - **Pièges** : termes strictement positifs seulement (BO) : des modèles de 1re spé tirent des termes ou des raisons
   négatifs (`cea65372`, `fcf1057e`, `727fb88a`, `cf51cb93`, `e67b1cbd` v3, `fc921674` v1), ne pas les prendre.
   Notation u(n) avant u_n. Ni logarithme, ni somme de termes, ni algorithme, ni démonstration. Fonctions exponentielles
