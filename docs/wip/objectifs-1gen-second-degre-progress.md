@@ -10,9 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-29._
 
-- **État** : étape 1, liste de 19 objectifs validée par David le 2026-12-29 ; étape 2 (paquets) commencée.
-- **Prochaine action** : après validation des paquets de « Problèmes », étape 3 : écrire les 34 modèles, un dossier par groupe.
-- **En attente de David** : valider les paquets de « Problèmes » (6 modèles à créer).
+- **État** : étape 1, liste de 19 objectifs validée par David le 2026-12-29 ; étape 2, tous les paquets validés le même jour.
+- **Prochaine action** : étape 3, écrire les 34 modèles, un dossier par groupe (`scripts/questions/1gen-objectifs-second-degre-<groupe>/`).
+- **En attente de David** : rien.
 - **Pièges** : ni discriminant, ni formule du sommet, ni forme canonique (hors programme de 1re générale) ; presque
   tous les modèles servent aussi en 1re spé ou en 2de : créer à côté, jamais découper sur place.
 - **Worktree / branche** : `ubumaths-wt-objectifs-1gen-second-degre`, `feat/objectifs-1gen-second-degre`.
@@ -144,7 +144,7 @@ seulement (marqués °) : corrections lues, sans discriminant. Écartés : `727e
 Défaut relevé : `e34f863d` (1re générale) propose « son discriminant Δ » comme mauvais choix et en parle dans sa
 correction, alors que la notion n'est pas au programme.
 
-**Problèmes : proposé le 2026-12-29, à valider.** 6 modèles à créer (34 en tout). Écartés, corrigés par −b/2a ou par le
+**Problèmes : validé par David le 2026-12-29.** 6 modèles à créer (34 en tout). Écartés, corrigés par −b/2a ou par le
 discriminant : `fc2ea534`, `5ca0aac5`, `32a83509`, `345fb23d`.
 
 17. Quand une grandeur est maximale, et sa valeur
